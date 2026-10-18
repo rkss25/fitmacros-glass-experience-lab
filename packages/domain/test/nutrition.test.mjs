@@ -64,3 +64,8 @@ test('invalid dates, amounts, category and schedules are rejected', () => {
   assert.throws(()=>makeLog(food,{category:'Brunch'}),/category/);
   assert.throws(()=>createAutoLogSchedule({id:'s',foodId:food.id,startDate:'2026-10-18',occurrences:[]}),/one auto-log/);
 });
+
+test('unbounded servings are rejected instead of producing overflow',()=>{
+  const food=makeFood();
+  assert.throws(()=>makeLog(food,{servings:101}),/between 0 and 100/);
+});

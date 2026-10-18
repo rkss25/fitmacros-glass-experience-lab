@@ -14,6 +14,8 @@ export function Tag({children,tone='neutral'}:{children:ReactNode;tone?:'neutral
 export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>void;title:string;children:ReactNode}){
  const root=useRef<HTMLDivElement>(null);
  const closer=useRef<HTMLButtonElement>(null);
+ const closeRef=useRef(onClose);
+ closeRef.current=onClose;
  useEffect(()=>{
   if(!open)return;
   const prior=document.activeElement instanceof HTMLElement?document.activeElement:null;
@@ -21,7 +23,7 @@ export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>vo
   document.body.style.overflow='hidden';
   closer.current?.focus();
   const handle=(event:KeyboardEvent)=>{
-   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();onClose();return;}
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRef.current();return;}
    if(event.key!=='Tab'||!root.current)return;
    const eligible=Array.from(root.current.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length>0);
    if(!eligible.length)return;
@@ -31,7 +33,7 @@ export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>vo
   };
   document.addEventListener('keydown',handle);
   return()=>{document.removeEventListener('keydown',handle);document.body.style.overflow=saved;prior?.focus()};
- },[open,onClose]);
+ },[open]);
  if(!open)return null;
  return <div className="ui-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
   <div role="dialog" aria-modal="true" aria-label={title} className="ui-dialog" ref={root}>

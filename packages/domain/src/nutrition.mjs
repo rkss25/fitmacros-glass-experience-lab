@@ -55,8 +55,8 @@ export function createFoodLog({ id, food, date, time, category, servings, photoU
   if (!MEAL_CATEGORIES.includes(category)) throw new TypeError('invalid meal category');
   validDate(date);
   validTime(time);
-  if (typeof servings !== 'number' || !Number.isFinite(servings) || servings <= 0)
-    throw new TypeError('servings must be a finite positive number');
+  if (typeof servings !== 'number' || !Number.isFinite(servings) || servings <= 0 || servings > 100)
+    throw new TypeError('servings must be a finite number between 0 and 100 (exclusive lower bound)');
   if (!food?.id) throw new TypeError('valid food definition required');
   const nutrition = Object.fromEntries(MACRO_KEYS.map(key => [key, Math.round(food[key] * servings * 10) / 10]));
   return Object.freeze({

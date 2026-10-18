@@ -19,7 +19,7 @@ export function FoodView({date,onNavigate,onAdd}:{date:string;onNavigate:(route:
   return foods;
  },[ledger,query,filter]);
  const food=ledger.foods.find(f=>f.id===selected);
- const log=()=>{if(!food||!Number.isFinite(servings)||servings<=0)return;
+ const log=()=>{if(!food||!Number.isFinite(servings)||servings<=0||servings>100)return;
   try{dispatch({type:'LOG_FOOD',foodId:food.id,date,category,servings,time:'12:30'});setConfirmed(food.name+' logged for '+date);setSelected(null);}catch{setConfirmed('Could not log food. Please review the amount.');}
  };
  return <>
@@ -32,7 +32,7 @@ export function FoodView({date,onNavigate,onAdd}:{date:string;onNavigate:(route:
   <div className="more-tools"><button onClick={()=>onNavigate('manage-meals')} type="button"><SlidersHorizontal size={20}/><span><strong>Manage Meals</strong><small>Organize saved foods and meal combinations</small></span><ArrowRight size={17}/></button><button onClick={()=>onNavigate('auto-log')} type="button"><Clock3 size={20}/><span><strong>Auto-Log</strong><small>Recurring schedules with precise timings</small></span><ArrowRight size={17}/></button></div>
   {confirmed?<p role="status" className="inline-confirm">{confirmed}</p>:null}
   <Modal title="Quick log food" open={Boolean(food)} onClose={()=>setSelected(null)}>
-   {food?<div className="log-composer"><div className="log-food-preview"><FoodArt id={food.name} emoji={(foodArt[food.id]||{emoji:'🍽️'}).emoji} background={(foodArt[food.id]||{background:'#EDEDF5'}).background}/><div><h3>{food.name}</h3><p>Per one serving · {food.servingLabel} · {food.calories} kcal</p></div></div><div className="log-form"><label>Servings<input type="number" step="0.25" min="0.25" value={servings} onChange={e=>setServings(Number(e.target.value))}/></label><label>Meal category<select value={category} onChange={e=>setCategory(e.target.value as Category)}>{(['Breakfast','Lunch','Dinner','Snack'] as const).map(c=><option key={c}>{c}</option>)}</select></label></div><div className="log-estimate"><span>Estimated total</span><strong>{Math.round(food.calories*servings)||0} kcal</strong></div><Button onClick={log} disabled={!Number.isFinite(servings)||servings<=0} className="full">Confirm & log <ArrowRight size={17}/></Button><p className="modal-hint">Logged to {date}. The food definition stays at one base serving.</p></div>:null}
+   {food?<div className="log-composer"><div className="log-food-preview"><FoodArt id={food.name} emoji={(foodArt[food.id]||{emoji:'🍽️'}).emoji} background={(foodArt[food.id]||{background:'#EDEDF5'}).background}/><div><h3>{food.name}</h3><p>Per one serving · {food.servingLabel} · {food.calories} kcal</p></div></div><div className="log-form"><label>Servings<input type="number" step="0.25" min="0.25" max="100" value={servings} onChange={e=>setServings(Number(e.target.value))}/></label><label>Meal category<select value={category} onChange={e=>setCategory(e.target.value as Category)}>{(['Breakfast','Lunch','Dinner','Snack'] as const).map(c=><option key={c}>{c}</option>)}</select></label></div><div className="log-estimate"><span>Estimated total</span><strong>{Math.round(food.calories*servings)||0} kcal</strong></div><Button onClick={log} disabled={!Number.isFinite(servings)||servings<=0||servings>100} className="full">Confirm & log <ArrowRight size={17}/></Button><p className="modal-hint">Logged to {date}. The food definition stays at one base serving.</p></div>:null}
   </Modal>
  </>;
 }
