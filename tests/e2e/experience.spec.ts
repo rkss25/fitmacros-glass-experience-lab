@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import {mkdirSync} from 'node:fs';
 
 function artifact(name:string){mkdirSync('artifacts/screenshots',{recursive:true});return 'artifacts/screenshots/'+test.info().project.name+'-'+name+'.png'}
-async function navigate(page:Page,name:string){await page.getByRole('button',{name,exact:true}).first().click()}
+async function navigate(page:Page,name:string){const target=page.getByRole('button',{name,exact:true});if(name==='More' && await target.count()===0){await page.getByRole('button',{name:'Open account menu'}).click();return;}await target.first().click()}
 test.beforeEach(async({page})=>{
  await page.goto('/',{waitUntil:'domcontentloaded'});
  await expect(page.getByRole('heading',{name:'Today.'})).toBeVisible();
@@ -31,7 +31,7 @@ test('responsive Today, Food and Insights are usable without horizontal overflow
 });
 test('quarter-serving nutrition agrees between composer and diary event snapshot',async({page})=>{
  await navigate(page,'Food');
- await page.getByRole('button',{name:'Quick log Scrambled eggs'}).click();
+ await page.getByRole('button',{name:'Quick log Scrambled eggs'}).last().click();
  const dialog=page.getByRole('dialog',{name:'Quick log'});
  await expect(dialog).toBeVisible();
  await expect(dialog.locator('.nutrition-facts.detailed')).toContainText('310');
