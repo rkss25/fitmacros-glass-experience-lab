@@ -28,7 +28,7 @@ The user accepted the high-fidelity five-step AI logging design study (Quick Log
 - Other semantic: positive, warning, destructive, guidance, selection and chart comparison/target.
 - Charts keep labels and non-color distinctions (dash/shape/pattern) for color-vision variance. Trend lines and rings must be expressive, not grayscale by default.
 - Light and dark have separately curated values; no naive CSS invert. Default appearance follows OS System. Every swatch is contrast-tested on its intended surface.
-- Token sample in \`packages/design/tokens.css\` is provisional; **not a locked production color selection**. Final token set approved only after browser screenshot review.
+- Token sample in `packages/design/tokens.css` is provisional; **not a locked production color selection**. Final token set approved only after browser screenshot review.
 
 ### Theming acceptance
 Change to Light/Dark/System from Settings; the entire product, dialogs, forms, visuals and charts switch, preserving user input and current route. System responds to OS scheme changes. On PWA/native, status bar, native control text, safe area and splash colors are aligned as supported. Manual selection overrides OS until changed.

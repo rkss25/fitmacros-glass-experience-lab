@@ -1,5 +1,7 @@
 # Experience architecture — product decisions
 
+> **Summary only.** For authoritative implementation and verification use [02_FEATURE_INVENTORY.md](02_FEATURE_INVENTORY.md), [03_PRODUCT_REQUIREMENTS.md](03_PRODUCT_REQUIREMENTS.md), [04_UX_EXPERIENCE_SPECIFICATION.md](04_UX_EXPERIENCE_SPECIFICATION.md), [05_TECHNICAL_ARCHITECTURE.md](05_TECHNICAL_ARCHITECTURE.md), and [06_IMPLEMENTATION_MASTER_PLAN.md](06_IMPLEMENTATION_MASTER_PLAN.md).
+
 **Status:** Approved direction, details subject to implementation QA.
 
 ## Product identity

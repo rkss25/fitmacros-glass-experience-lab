@@ -85,7 +85,7 @@ ACC05. About/careers/roadmap/FAQ/status/help/troubleshooting/terms/privacy/delet
 ACC06. Admin and Wiki/restricted operations: demonstrate available reference capabilities safely using mock states, separate from ordinary users.
 
 ## J. Definition of Done for the whole product
-- Every row in \`02_FEATURE_INVENTORY.md\` has implemented location, scenario, acceptance evidence and explicit status.
+- Every row in `02_FEATURE_INVENTORY.md` has implemented location, scenario, acceptance evidence and explicit status.
 - Complete public → auth → onboarding → log → selected day → historical edit → insights → simulator → report → settings journey on desktop and mobile browser, in light and dark.
 - Installed iPhone/Android PWA acceptance, offline/update testing where supported; actual native iOS + Android builds and real device evidence separately.
 - Layout fidelity to approved direction evaluated by independent visual QA, actual responsiveness/performance/accessibility tested, and no production data/service contamination.

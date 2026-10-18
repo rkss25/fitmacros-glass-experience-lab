@@ -2,7 +2,7 @@
 2026-10-18 · Authoritative working sequence for FitMacros Experience Lab. Implementation of the **UI application** begins only after planning is accepted; production is read-only.
 
 ## Overall execution rules
-- Each increment uses the current separate lab GitHub \`main\` as truth; pin HEAD, inspect latest CI, preserve concurrent work, commit one coherent increment, and never force-push/reset.
+- Each increment uses the current separate lab GitHub `main` as truth; pin HEAD, inspect latest CI, preserve concurrent work, commit one coherent increment, and never force-push/reset.
 - Every phase includes purpose, dependency, source ownership, delivered routes/flows, feature inventory keys, mandatory tests, genuine browser screenshots, explicit pending device evidence, and decision log update.
 - Implement **shared foundations and state owners before screens**. Never ship an isolated visually appealing UI card with inert interactions as 'phase complete'.
 - Establish a visual sample/review checkpoint early and validate motion on real phones later; creative decisions are delegated but rejected work cannot become the library baseline.
@@ -13,7 +13,7 @@
 ## Phase 0 — Product audit, design/engineering contract and integration spike
 **Objective:** eliminate unknown scope before UI commits. Status: planning authored; technical spike and stakeholder review not executed.
 Deliver:
-- Pinned production audit; feature/behavior parity matrix; PRD; UX spec; architecture; ordered master plan; updated \`AGENTS.md\` and skills.
+- Pinned production audit; feature/behavior parity matrix; PRD; UX spec; architecture; ordered master plan; updated `AGENTS.md` and skills.
 - Identify precise production behavior for history-adjustment deltas, quota rules, template categories and recurring schedules; write source-linked edge case matrices.
 - Spike framework compatibility: public SEO, authenticated web, PWA manifest/cache, Expo native project skeleton, consuming shared domain/tokens, responsive navigation and build scripts.
 - Confirm new GitHub lab repo is separate from production and connect it to the existing Vercel project safely through supported Git integration.

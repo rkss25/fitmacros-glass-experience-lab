@@ -4,13 +4,13 @@
 Build a fully navigable, beautiful **Minimal, Fluid & Premium** FitMacros demonstration, with consistent light/dark themes, expressive semantic colors, premium motion, and adaptive desktop/mobile/PWA/iOS/Android behavior. This is product reimagination, NOT a restyle of existing screen layouts.
 
 ## Hard safety boundary
-- \`rkss25/fitmacros-prod\` is **read-only reference material**. Never commit, deploy, or modify production fitmacros, its Firebase, authentication, billing, secrets, or user data.
+- `rkss25/fitmacros-prod` is **read-only reference material**. Never commit, deploy, or modify production fitmacros, its Firebase, authentication, billing, secrets, or user data.
 - This separate laboratory uses local, deterministic sample data only. AI recognition, billing, camera, barcode, voice and network-facing behaviors must never pretend to be connected to providers when they are mocked.
 - The design illustration is direction/reference, not permission to copy its mock content or to certify device runtime.
 
 ## Working order — mandatory
 1. Inspect live existing FitMacros source and its modernization preview; inventory actual features, flows, and data semantics. Preserve every feature even when its location changes.
-2. Read \`docs/product/EXPERIENCE_ARCHITECTURE.md\`, \`docs/product/FEATURE_PARITY.md\`, and relevant \`.agents/skills/*/SKILL.md\`.
+2. Read `docs/product/01_SOURCE_AUDIT.md` through `docs/product/07_DECISIONS_AND_GATES.md` as needed: PRD, detailed inventory, UX spec, technical architecture and phase plan are canonical. The earlier `EXPERIENCE_ARCHITECTURE.md` and `FEATURE_PARITY.md` are summaries only. Read the relevant `.agents/skills/*/SKILL.md`.
 3. Name the **canonical responsibility owner** and consumers before writing a component, utility, store, view-model, or platform capability.
 4. Build shared foundations → shared skeletons → feature view-models → screens → platform adapters. Never duplicate nearly identical screens to style web/iOS/Android.
 5. Validate domain behavior and functional flows independently from appearance. Capture actual browser/device evidence. Do not describe source checks as iOS/Android or PWA installation evidence.
@@ -43,4 +43,10 @@ Build a fully navigable, beautiful **Minimal, Fluid & Premium** FitMacros demons
 - Favor route-level lazy loading, bounded lists, stable rendering, cached derived computations, optimized image sizing, and performance budgets verified with measurements.
 - Use real buttons, labels, semantic inputs, focus management, safe areas, touch targets, and transparent errors/loading/empty states.
 - Every state mutation must be traceable and testable. No frontend mock data writes to production services.
-- Keep \`AGENTS.md\` concise; task-specific guidance lives in skills.
+- Keep `AGENTS.md` concise; task-specific guidance lives in skills.
+
+## Phase delivery gate
+- Before any feature UI implementation, reconcile requirements/inventory against the **pinned real production reference** and the newest lab main, identify the exact milestone in `docs/product/06_IMPLEMENTATION_MASTER_PLAN.md`, and state canonical code ownership.
+- Phase 0 audit/PRD/UX/technical/master-plan documents have been authored. The integration spike and tooling/builder verification remain **pending**; do not mark Phase 0 completely validated until they are executed.
+- Update inventory statuses by evidence class. Do not declare PWA/native installed merely from a web build. Keep separate GitHub and Vercel lab in sync only via a verified linked build workflow.
+- Task-focused guidance: `.agents/skills/product-audit/SKILL.md`, `.agents/skills/adaptive-platform/SKILL.md`, `.agents/skills/phase-delivery/SKILL.md`, `.agents/skills/capture-review/SKILL.md` in addition to domain/visual/QA.

@@ -6,20 +6,20 @@ Deliver a polished, maintainable full-demo ecosystem while preserving consistent
 
 ## 2. Proposed stack (lock after Phase 0 spike)
 - Monorepo with npm workspaces initially; adopt a task runner only if build graph warrants it.
-- \`apps/web\`: React + TypeScript framework suited to **crawlable public marketing, authenticated app, PWA and Vercel**. **Next.js proposed**, contingent on verified repo scaffold/build/SEO/PWA compatibility spike. Avoid migration because of fashion; justify complexity.
-- \`apps/mobile\`: Expo + React Native + TypeScript for true iOS and Android shells, configured without production bundle IDs or provider keys. React Native screens share contracts and selectively universal UI components.
-- \`packages/domain\`: pure typed/validated nutrition/entry/schedule/weight/target/simulator semantics and tests. Existing \`packages/domain/src/nutrition.mjs\` is an early JS contract; migrate or wrap incrementally **without rewriting behavior or losing tests**.
-- \`packages/features\` (after justified reuse): shared selectors, view-models, interaction state machines, provider-neutral intent contracts.
-- \`packages/design\`: one semantic token source, theme resolver, typography/spacing/radii/motion; deterministic adapters for CSS variables and React Native StyleSheet values. No parallel hardcoded palettes.
-- \`packages/mock-data\`: versioned scenario seed sets, typed local repositories, sample media metadata and state migration.
-- \`packages/ui\` (after a real cross-platform spike): shared universal components where practical; web DOM/accessibility and native component variants for genuinely different mechanics, **not whole product forks**.
-- Optional \`packages/platform\` capability ports: photo picker/camera, barcode, microphone, file export/share, offline, haptics, storage.
+- `apps/web`: React + TypeScript framework suited to **crawlable public marketing, authenticated app, PWA and Vercel**. **Next.js proposed**, contingent on verified repo scaffold/build/SEO/PWA compatibility spike. Avoid migration because of fashion; justify complexity.
+- `apps/mobile`: Expo + React Native + TypeScript for true iOS and Android shells, configured without production bundle IDs or provider keys. React Native screens share contracts and selectively universal UI components.
+- `packages/domain`: pure typed/validated nutrition/entry/schedule/weight/target/simulator semantics and tests. Existing `packages/domain/src/nutrition.mjs` is an early JS contract; migrate or wrap incrementally **without rewriting behavior or losing tests**.
+- `packages/features` (after justified reuse): shared selectors, view-models, interaction state machines, provider-neutral intent contracts.
+- `packages/design`: one semantic token source, theme resolver, typography/spacing/radii/motion; deterministic adapters for CSS variables and React Native StyleSheet values. No parallel hardcoded palettes.
+- `packages/mock-data`: versioned scenario seed sets, typed local repositories, sample media metadata and state migration.
+- `packages/ui` (after a real cross-platform spike): shared universal components where practical; web DOM/accessibility and native component variants for genuinely different mechanics, **not whole product forks**.
+- Optional `packages/platform` capability ports: photo picker/camera, barcode, microphone, file export/share, offline, haptics, storage.
 - CI: Node version pinned; lint + TS typecheck + domain tests + component tests + web builds + static security checks; web E2E and native runtime evidence on appropriate hardware.
 
-A shared codebase does not mean rendering all web screens inside WebView. Reusability target is semantic/domain logic, tokens, view-models, interaction contracts and proven universal components. Platform specialists may use \`.web\`/\`.native\` modules where necessary.
+A shared codebase does not mean rendering all web screens inside WebView. Reusability target is semantic/domain logic, tokens, view-models, interaction contracts and proven universal components. Platform specialists may use `.web`/`.native` modules where necessary.
 
 ## 3. Candidate folder layout
-\`\`\`text
+```text
 apps/
   web/
     app/ (marketing / auth / app route groups)
@@ -38,7 +38,7 @@ packages/
 docs/product/
   01_SOURCE_AUDIT.md through 07_...
 .agents/skills/
-\`\`\`
+```
 Actual file ownership must follow **responsibility, not screen name**. Create owners only after searching for equivalent behavior. Shared components must be imported by all in-scope relevant consumers.
 
 ## 4. Canonical domain contracts
@@ -53,7 +53,7 @@ Separate entity/ledger layer for manual total corrections or deltas when product
 ### Weight log and goals
 Dated check-ins, optional notes/media, unit conversion; profile/targets separate from simulation.
 ### Simulator
-Pure \`ScenarioInput → ProjectionOutput\` contract, with bounded deterministic simulation fixture or tested engine-adapter approximation. UI and PDF renderer consume the **same immutable output model**.
+Pure `ScenarioInput → ProjectionOutput` contract, with bounded deterministic simulation fixture or tested engine-adapter approximation. UI and PDF renderer consume the **same immutable output model**.
 
 **Important unresolved source reconciliation**: production templates include default-servings/category and auto-log timing values, while new target defines category on the log. Resolve via explicit migration/view-model mapping in lab; no accidental deletion of legacy capabilities.
 
@@ -76,10 +76,10 @@ Pure \`ScenarioInput → ProjectionOutput\` contract, with bounded deterministic
 
 ## 7. Product-specific optimized flows
 ### AI capture transaction
-\`Select Method → Capture Input → Simulated Processing → Draft(s) → Review/Edit → Optional Save Definition → Log Event(s) → Confirm\`.
+`Select Method → Capture Input → Simulated Processing → Draft(s) → Review/Edit → Optional Save Definition → Log Event(s) → Confirm`.
 The AI draft is **not** a Food Definition until explicitly saved, nor a Log until confirmed. Optional photo actions do not silently trigger reanalysis. Multiple items may share one transaction id but create distinct logs. Keep manual edits across retry/refine unless user accepts a diff.
 ### Date log event consistency
-\`Create/Edit/Delete dated event → store update → Today selector recalculation + Insights ranges recalculation + Adjustment selected-day recalculation\`. Unit tested in domain; E2E click tested in browser.
+`Create/Edit/Delete dated event → store update → Today selector recalculation + Insights ranges recalculation + Adjustment selected-day recalculation`. Unit tested in domain; E2E click tested in browser.
 ### Auto-Log
 Schedule occurrence applied idempotently and traced to origin schedule; disabled/expired state respected. History does not regenerate on view if events already exist.
 ### Simulator
@@ -95,7 +95,7 @@ Separate in-memory draft vs persisted scenario vs profile. Never write to real g
 - Version/license/security audit for dependencies; do not add a dependency purely to render a simple icon/animation.
 
 ## 9. Error boundaries and security
-- No \`fitmacros-prod\` imported implementation, API base URL, production Firebase config, Vercel env, Paddle/RevenueCat keys, account tokens or payment routes.
+- No `fitmacros-prod` imported implementation, API base URL, production Firebase config, Vercel env, Paddle/RevenueCat keys, account tokens or payment routes.
 - Mock submissions do not send user input to real vendors. Local sample storage excludes personally identifying real user information. Uploads are local and not transmitted; clear on demo reset.
 - Destructive actions require clear confirmation and correctly persisted result; show explicit simulated provider boundaries.
 - No admin privilege imitation that accidentally reaches real backend. Static demo role switch is labeled mock.
