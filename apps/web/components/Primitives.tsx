@@ -50,3 +50,14 @@ export function MetricTile({name,value,unit,color,progress}:{name:string;value:n
   {progress!==undefined?<div className="metric-progress"><span style={{background:color,width:Math.max(0,Math.min(100,progress))+'%'}}/></div>:null}
  </div>;
 }
+
+export function SearchField({value,onChange,placeholder='Search...',label='Search'}:{value:string;onChange:(value:string)=>void;placeholder?:string;label?:string}){
+ return <div className="searchbox"><span aria-hidden="true" className="search-icon">⌕</span><input type="search" aria-label={label} placeholder={placeholder} value={value} onChange={event=>onChange(event.target.value)} /></div>;
+}
+export function SegmentedControl<T extends string>({value,options,onChange,label}:{value:T;options:readonly {value:T;label:string}[];onChange:(next:T)=>void;label:string}){
+ return <div className="filter-switch" role="group" aria-label={label}>{options.map(o=><button key={o.value} type="button" className={o.value===value?'active':''} aria-pressed={o.value===value} onClick={()=>onChange(o.value)}>{o.label}</button>)}</div>;
+}
+export function ProgressRing({value,target,children}:{value:number;target:number;children:ReactNode}){
+ const percent=target>0?Math.min(100,Math.max(0,(value/target)*100)):0;
+ return <div className="calorie-ring" role="img" aria-label={Math.round(value)+' of '+Math.round(target)+' calories'} style={{background:'conic-gradient(var(--fm-calories) '+percent+'%, var(--fm-raised) 0%)'}}><div className="ring-inner" aria-hidden="true">{children}</div></div>;
+}

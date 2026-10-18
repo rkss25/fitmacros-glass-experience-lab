@@ -4,7 +4,7 @@ import {ArrowRight,CalendarDays,ChevronLeft,ChevronRight,Plus,Trash2,TrendingUp}
 import {selectToday,foodArt,shiftDay} from '@fitmacros/mock-data';
 import {colors} from '@fitmacros/design';
 import {useDemo} from '../components/DemoProvider';
-import {Button,Eyebrow,FoodArt,MetricTile,Surface,Tag} from '../components/Primitives';
+import {Button,Eyebrow,FoodArt,MetricTile,Surface,Tag,ProgressRing} from '../components/Primitives';
 const groups=['Breakfast','Lunch','Dinner','Snack'] as const;
 export function TodayView({date,setDate,onAdd,onNavigate}:{date:string;setDate:(s:string)=>void;onAdd:()=>void;onNavigate:(r:'food'|'insights'|'adjustment')=>void}){
  const {ledger,dispatch,mode}=useDemo();
@@ -18,7 +18,7 @@ export function TodayView({date,setDate,onAdd,onNavigate}:{date:string;setDate:(
   <div className="date-switcher"><button type="button" aria-label="Previous day" onClick={()=>setDate(shiftDay(date,-1))}><ChevronLeft size={19}/></button><div className="date-text"><CalendarDays size={17}/><strong>{label}</strong>{date===ledger.anchor?<Tag tone="accent">Today</Tag>:null}</div><button type="button" aria-label="Next day" onClick={()=>setDate(shiftDay(date,1))}><ChevronRight size={19}/></button><button type="button" className="jump-today" onClick={()=>setDate(ledger.anchor)}>Jump to today</button></div>
   <div className="today-grid">
    <Surface className="energy-card"><div className="card-heading"><div><Eyebrow>ENERGY BALANCE</Eyebrow><h2>Fuel your day</h2><p className="text-muted">Your daily calorie goal, at a glance.</p></div><span className="card-graphic" aria-hidden="true">✦</span></div>
-    <div className="energy-body"><div className="calorie-ring" style={{background:'conic-gradient(var(--fm-calories) '+percent+'%, var(--fm-raised) 0%)'}}><div className="ring-inner"><span>EATEN</span><strong>{Math.round(day.totals.calories).toLocaleString()}</strong><small>kcal</small></div></div>
+    <div className="energy-body"><ProgressRing value={day.totals.calories} target={target.calories}><span>EATEN</span><strong>{Math.round(day.totals.calories).toLocaleString()}</strong><small>kcal</small></ProgressRing>
      <div className="energy-detail"><div><span className="detail-kicker">Daily goal</span><strong>{target.calories.toLocaleString()} <small>kcal</small></strong></div><div className="subtle-divider"/><div><span className="detail-kicker">{compare>=0?'Remaining':'Over target'}</span><strong style={{color:compare>=0?'var(--fm-accent)':'var(--fm-calories)'}}>{Math.abs(Math.round(compare)).toLocaleString()} <small>kcal</small></strong></div><p className="tiny-note">{percent}% of your daily energy target logged.</p></div>
     </div>
    </Surface>
