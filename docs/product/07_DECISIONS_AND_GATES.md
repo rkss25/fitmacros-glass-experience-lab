@@ -42,3 +42,7 @@ Complete Phase 0 technical spike and source reconciliation before undertaking Ph
 ## Phase 0 actual implementation checkpoint
 
 Source commit `550e3f01a1fdaa7ded524e1bf66775896e2e72c0`. GitHub Actions succeeded; Git-sourced Vercel preview `dpl_EiqYivg91pLyc8WYewLFRR7J9Dmw` reports READY. Pilot is not the finished design; no production release. Remaining source reconciliations and device evidence remain open. The currently pinned phase-0 source SHA should be advanced to latest lab main after documentation updates.
+
+## D015 — Phase 1 visual rejection and corrective direction (2026-10-18)
+
+**LOCKED DIRECTION, NOT VISUAL ACCEPTANCE.** Replace the generic navy slate dashboard, repeated instructions, cramped center column and native carousel scrollbar with the warm/charcoal adaptive experience. Default Forest accent can be customized; consistent calories/P/C/F remain independent semantic metrics. Every daily Food log row must display all four from its stored snapshot, through reusable primitives shared with Food/Quick Log. Screen screenshots and actual iPhone verification are separate acceptance gates; source CI success never authorizes Phase 2 progression.
