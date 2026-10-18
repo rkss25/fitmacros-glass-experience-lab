@@ -5,6 +5,7 @@ function artifact(name:string){mkdirSync('artifacts/screenshots',{recursive:true
 async function navigate(page:Page,name:string){const target=page.getByRole('button',{name,exact:true});if(name==='More' && await target.count()===0){await page.getByRole('button',{name:'Open account menu'}).click();return;}await target.first().click()}
 test.beforeEach(async({page})=>{
  await page.goto('/',{waitUntil:'domcontentloaded'});
+ await expect(page.locator('.experience-app')).toHaveAttribute('data-hydrated','true');
  await expect(page.getByRole('heading',{name:'Today.'})).toBeVisible();
 });
 test('responsive Today, Food and Insights are usable without horizontal overflow',async({page})=>{
