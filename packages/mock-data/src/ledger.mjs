@@ -33,7 +33,7 @@ export function seedLedger(anchor=todayLocal(),persona='active'){
  const selected=DEMO_PERSONAS.some(p=>p.id===persona)?persona:'active';
  const base={schemaVersion:SCHEMA_VERSION,anchor,persona:selected,foods:[...foods],logs:[],weightLogs:[],
    targets:{calories:2100,proteinG:135,carbsG:225,fatG:70,weightKg:68.5,goalWeightKg:65},
-   preferences:{theme:'system',accent:'mint'},nextId:1};
+   preferences:{theme:'system',accent:'forest'},nextId:1};
  if(selected==='new')return base;
  const patterns=[
  [['oats',0.95,'Breakfast','08:10'],['chicken',1,'Lunch','12:40'],['salmon',0.8,'Dinner','19:15'],['yogurt',1,'Snack','16:20']],
@@ -59,7 +59,7 @@ export function isLedgerShape(data){
  if(typeof data.anchor!=='string'|| !/^\d{4}-\d{2}-\d{2}$/.test(data.anchor))return false;
  if(!DEMO_PERSONAS.some(p=>p.id===data.persona))return false;
  if(!Array.isArray(data.foods)||!Array.isArray(data.logs)||!Array.isArray(data.weightLogs))return false;
- if(!data.targets || !data.preferences||!['system','light','dark'].includes(data.preferences.theme))return false;
+ if(!data.targets || !data.preferences||!['system','light','dark'].includes(data.preferences.theme)||!['mint','forest','apricot','iris'].includes(data.preferences.accent))return false;
  if(!Number.isInteger(data.nextId)||data.nextId<1)return false;
  try{
   for(const food of data.foods){
@@ -86,6 +86,10 @@ export function transitionLedger(state,action){
   case 'SET_THEME':{
    if(!['system','light','dark'].includes(action.theme))return state;
    return {...state,preferences:{...state.preferences,theme:action.theme}};
+  }
+  case 'SET_ACCENT':{
+   if(!['forest','apricot','iris'].includes(action.accent))return state;
+   return {...state,preferences:{...state.preferences,accent:action.accent}};
   }
   case 'LOG_FOOD':{
    const food=state.foods.find(f=>f.id===action.foodId);
