@@ -1,8 +1,15 @@
 # FitMacros — Reimagined Experience Lab
 
-**Status: Phase 0 integration pilot; web/native source built, not the complete redesigned product.**
+**Status: Phase 1 responsive app-shell foundation in progress. Full feature parity, PWA installation and native visual adaptation remain open.**
 
 Separate from protected production `rkss25/fitmacros-prod`. Our target is a full, color-rich, Minimal/Fluid/Premium demonstration of the public website, authentication, onboarding, authenticated flows, installed PWA, and eventually native iOS/Android shells, using mock data throughout.
+
+## Phase 1 experience foundation
+
+- [Source ownership and honest validation gates](docs/architecture/PHASE_1_FOUNDATION.md)
+- [New responsive Phase 1 preview](https://fitmacros-glass-experience-lvr2exipu.vercel.app), deployed from Git commit 4bf07bac.
+- Colorful live nutrition UI, shared mock ledger, dated Today, Food, Insights, theme and personas.
+- Upcoming feature destinations are clearly labeled. The complete application is NOT done.
 
 ## Current verified evidence
 
