@@ -12,10 +12,13 @@ Make food logging effortless while preserving FitMacros' advanced nutrition, bur
 - **Secondary tools**: Auto-Log, Adjustment and historical edits, Brain guidance and Burn/Activity, Simulator with scenario-only edits and PDF/report, Profile, targets, preferences, subscription, help, legal and account actions. Preserve unique existing capabilities without crowding primary navigation.
 - **Public/auth**: coherent marketing pages, support/legal, demo login and onboarding, subscription explanation, PWA installation; native iOS/Android variants share functional semantics.
 
+## Scope assurance
+The [102-item capability matrix](08_FEATURE_PARITY_MATRIX.md) is the explicit acceptance scope. A shortened navigation does not authorize dropping production-equivalent behavior. The [read-only source trace](09_SOURCE_AUDIT_AND_NONREUSE.md) identifies selected source references, not a validated provider/runtime parity signoff.
+
 ## Functional rules
 Food definition has one canonical base serving, units and nullable nutrition values. A dated log is a separate immutable nutrition snapshot with selected meal category and portion. Auto-Log occurrence is a separate schedule and must not silently mutate the definition. All totals, charts and reports derive from canonical mock state. Changes to a library food do not silently rewrite historic logs.
 
-No fake real provider integrations: all AI, OCR, barcode, payment, auth and external activity data are simulated until explicitly authorized and connected. Mock state must remain interactive and persistent locally.
+No fake real provider integrations: all AI, OCR, barcode, payment, auth and external activity data are simulated until explicitly authorized and connected. Preserve eventual HealthKit/Health Connect normalized steps, workouts/type/duration, active energy and weight as data contracts for Burn calibration and weight check-ins—not as a new exercise-tracking app. Mock state must remain interactive and persistent locally.
 
 ## Product behavior
 Fast everyday use is prioritized. Show nutrition values and actions, not AI explanations or walls of copy. Advanced settings and ingredient inspection appear only on demand. Preserve user corrections and show clear review before logging. Support errors, offline, permissions, undo and accessibility. All desktop, mobile browser, PWA and native layouts require genuine testing, not merely a shared CSS breakpoint.
