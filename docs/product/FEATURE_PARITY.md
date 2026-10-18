@@ -30,3 +30,13 @@ Source of reference: production repository `rkss25/fitmacros-prod`, particularly
 
 ## Change control
 Each capability must be tagged **implemented**, **simulated with meaningful interaction**, or **missing** with evidence references. Never mark a capability complete because a visual card exists. Any omitted item requires explicit user acceptance.
+
+## Phase 1 corrective parity watch (2026-10-18)
+
+- Today: Food Log entry exposes snapshot calories, protein, carbs and fat; removal and day/category grouping unchanged.
+- Food: search/inline clear, correct recent set, two-level Food Definition vs Log, quarter servings, meal category picker, full nutrition preview.
+- Insights: still derived from the same ledger; presentation only changed.
+- Appearance: system/light/dark + persisted Forest/Apricot/Iris accent. Dark/light nutrition roles remain separately legible.
+- Add: four equal mock-only paths; full editable AI Review remains a later implementation gate.
+- Secondary routes: still honest placeholders. Do not classify them as implemented features.
+- Physical iPhone Safari/Android/PWA/native parity must be proven separately.
