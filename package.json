@@ -11,8 +11,8 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "node --test packages/domain/test/*.test.mjs packages/design/test/*.test.mjs",
-    "check": "node --check packages/domain/src/nutrition.mjs && node --check packages/design/src/tokens.mjs && node --check packages/design/scripts/build-tokens.mjs",
+    "test": "node --test packages/domain/test/*.test.mjs packages/design/test/*.test.mjs packages/mock-data/test/*.test.mjs",
+    "check": "node --check packages/domain/src/nutrition.mjs && node --check packages/design/src/tokens.mjs && node --check packages/design/scripts/build-tokens.mjs && node --check packages/mock-data/src/ledger.mjs",
     "tokens": "node packages/design/scripts/build-tokens.mjs",
     "build:web": "npm run tokens && npm run build -w @fitmacros/web",
     "dev:web": "npm run tokens && npm run dev -w @fitmacros/web",
