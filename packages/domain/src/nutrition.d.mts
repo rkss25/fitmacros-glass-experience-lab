@@ -4,6 +4,7 @@ export type FoodDefinition = Nutrition & {id:string;name:string;description:stri
 export type FoodLog = Nutrition & {id:string;foodId:string;name:string;description:string;servingLabel:string;date:string;time:string;category:Category;servings:number;photoUri:string|null};
 export declare const MEAL_CATEGORIES:readonly Category[];
 export declare function createFoodDefinition(input:FoodDefinition): Readonly<FoodDefinition>;
+export declare function scaleNutrition(food:Nutrition,servings:number):Nutrition;
 export declare function createFoodLog(input:{id:string;food:FoodDefinition;date:string;time:string;category:Category;servings:number;photoUri?:string|null}):Readonly<FoodLog>;
 export declare function dailyTotals(logs:readonly FoodLog[],date:string):Nutrition;
 export declare function logsForDate(logs:readonly FoodLog[],date:string):FoodLog[];
