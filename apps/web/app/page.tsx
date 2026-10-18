@@ -23,7 +23,7 @@ function Experience(){
  const navigate=(value:Route)=>{setRoute(value);window.scrollTo({top:0,behavior:'instant'});};
  const toggle=()=>{setTheme(mode==='light'?'dark':'light')};
  const isPending=route!=='today'&&route!=='food'&&route!=='insights'&&route!=='more';
- return <div data-theme={mode} data-accent={ledger.preferences.accent==='mint'?'forest':ledger.preferences.accent} className="experience-app">
+ return <div data-theme={mode} data-hydrated={loaded?'true':'false'} data-accent={ledger.preferences.accent==='mint'?'forest':ledger.preferences.accent} className="experience-app">
   <Navigation route={route} onNavigate={navigate} onAdd={()=>{setCapture(null);setAddOpen(true)}}/>
   <div className="workspace">
    <Topbar><div className="mobile-brand"><Brand/></div><div className="topbar-caption"><span className="preview-status-dot"/> Experience preview <span className="preview-caption-small">· sample data</span></div><div className="topbar-actions"><button type="button" className="top-icon" aria-label="Switch light and dark mode" onClick={toggle}><SunMoon size={20}/></button><button type="button" className="top-icon" aria-label="Preview notifications" onClick={()=>navigate('settings')}><Bell size={20}/></button><button type="button" className="avatar-button" onClick={()=>navigate('more')} aria-label="Open account menu">AM</button></div></Topbar>
