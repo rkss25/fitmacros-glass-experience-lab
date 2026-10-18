@@ -1,5 +1,6 @@
 import type {FoodDefinition,FoodLog,Nutrition,Category} from '@fitmacros/domain/nutrition';
 export type ThemeMode='system'|'light'|'dark';
+export type AccentMode='forest'|'apricot'|'iris';
 export type Persona='active'|'new'|'busy';
 export type WeightRecord={id:string;date:string;weightKg:number};
 export type Ledger={
@@ -11,6 +12,7 @@ export type LedgerAction=
  | {type:'RESTORE';ledger:Ledger}
  | {type:'RESET';anchor?:string;persona?:Persona}
  | {type:'SET_THEME';theme:ThemeMode}
+ | {type:'SET_ACCENT';accent:AccentMode}
  | {type:'LOG_FOOD';foodId:string;date:string;time?:string;category:Category;servings:number}
  | {type:'DELETE_LOG';id:string}
  | {type:'ADD_WEIGHT';date:string;weightKg:number}
