@@ -63,6 +63,10 @@ export function isLedgerShape(data){
 }
 export function transitionLedger(state,action){
  switch(action.type){
+  case 'RESTORE':{
+   if(!isLedgerShape(action.ledger))return state;
+   return action.ledger;
+  }
   case 'RESET':return seedLedger(action.anchor||state.anchor,action.persona||state.persona);
   case 'SET_THEME':{
    if(!['system','light','dark'].includes(action.theme))return state;

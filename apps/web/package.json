@@ -13,7 +13,9 @@
     "@fitmacros/design": "file:../../packages/design",
     "next": "^16.0.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "@fitmacros/mock-data": "file:../../packages/mock-data",
+    "lucide-react": "^0.468.0"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",

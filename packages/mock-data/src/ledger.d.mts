@@ -8,6 +8,7 @@ export type Ledger={
  preferences:{theme:ThemeMode;accent:string};nextId:number
 };
 export type LedgerAction=
+ | {type:'RESTORE';ledger:Ledger}
  | {type:'RESET';anchor?:string;persona?:Persona}
  | {type:'SET_THEME';theme:ThemeMode}
  | {type:'LOG_FOOD';foodId:string;date:string;time?:string;category:Category;servings:number}
