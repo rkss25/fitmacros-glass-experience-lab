@@ -61,3 +61,7 @@ Screenshot feedback from actual iPhone Safari revealed six functional/UX gaps, d
 6. Recent items must be a horizontally scrollable snap carousel, not another filter tab. Only real recent logged food IDs appear; empty accounts do not fabricate history.
 
 Evidence class: user screenshots show original defect; implementation source and automated build/testing separate; post-fix iPhone interaction and screenshots still require user verification. Keep Phase 1 source and CI commits separate from production.
+
+## Phase 1 comprehensive experience correction — 2026-10-18
+
+The initial visual shell was rejected after user desktop/iPhone evaluation. See `docs/quality/PHASE_1_EXPERIENCE_CORRECTION.md` for the new semantic palette, responsive composition, shared nutrition component ownership, browser screenshots and explicit still-open physical device gates. The correction is **not Phase 2 acceptance** and does not retroactively certify prior visuals.
