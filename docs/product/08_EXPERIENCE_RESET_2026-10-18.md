@@ -5,7 +5,7 @@ Branch: experience-reset-20261018
 Scope: isolated FitMacros Experience Lab only. Production fitmacros-prod is read-only.
 
 ## Source of truth and rejected work
-The former green/blue-tinted card-heavy Phase 1 visual direction and correction PR #1 are rejected. Do not merge or reuse their art direction, layout composition, dashboard density, carousel treatment or explanatory copy. Existing main remains an archival code baseline, NOT an approved UX baseline. Rebuild affected UI and remove obsolete files only after dependency/reference audit. Preserve git history; do not force-push main.
+The former green/blue-tinted card-heavy Phase 1 visual direction and correction PR #1 are rejected. Do not merge or reuse their art direction, layout composition, dashboard density, carousel treatment or explanatory copy. Existing main remains an archival code baseline, NOT an approved UX baseline. The obsolete Phase 1 implementation is removed from the reset branch immediately, before new implementation. Do not restore or adapt old UI source. Preserve git history; do not force-push main.
 
 This document overrides conflicting visual/interaction decisions in earlier product docs until those documents are reconciled. The old Phase 0–11 master plan is historical sequencing, not a mandate to preserve rejected layouts.
 
@@ -31,4 +31,4 @@ User-selected reorderable seven-day metric widgets, tap to detailed week/month/y
 AED 12/month is user-observed competitor context, not a FitMacros price decision. Model inference costs and entitlement rules before committing prices or quotas. A simple shared allowance across metered AI methods is preferred exploration; free manual logging remains useful.
 
 ## Implementation and acceptance
-User authorized all phases and requested removal of confusing committed UI artifacts. Execute as a coherent end-to-end rebuild, but report source implementation, browser QA, deployment, PWA, iOS/Android evidence separately. Never mark an untested route as finished. Update AGENTS.md, README, product specs, feature inventory, skills, tests and code in lockstep; remove obsolete code/assets after reference audit. Avoid modifying protected production repo or services. No forced destructive history rewrite.
+User authorized all phases and requested removal of confusing committed UI artifacts. Execute as a coherent end-to-end rebuild, but report source implementation, browser QA, deployment, PWA, iOS/Android evidence separately. Never mark an untested route as finished. Rebuild AGENTS.md, README, product specs, feature inventory, skills, tests and code in lockstep. Old code/assets and conflicting docs were removed in the clean-slate commit. Avoid modifying protected production repo or services. No forced destructive history rewrite.
