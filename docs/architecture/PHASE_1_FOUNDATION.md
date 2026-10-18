@@ -49,3 +49,15 @@ Complete shared controls and component states, flesh out typed schedule/adjustme
 - GitHub Actions workflow 39116087535 completed successfully: shared unit tests, source checks, Next.js export, Expo shell TypeScript.
 - Vercel Git-sourced preview dpl_AMZtEmEtuPSScHHpnh4d1oTowzWf reported READY, same feature-source SHA, URL https://fitmacros-glass-experience-q02jw2mb2.vercel.app.
 - Full browser E2E and screenshot QA, actual Safari/Chrome installed PWA, native device builds remain open. The existing main Glass Lab public alias has not been overwritten.
+
+
+## 2026-10-18 — Real iPhone review corrective increment
+Screenshot feedback from actual iPhone Safari revealed six functional/UX gaps, distinct from earlier CI evidence:
+1. Food search was too small: enlarge to at least 60px on touch screens, 16px input font to avoid mobile zoom.
+2. Clear search control belongs inside input and appears only with content; remove the redundant empty-result Clear Search CTA.
+3. Floating mobile bottom navigation obscured Quick Log sheet actions: shared Modal now marks document modal state and suppresses nav while open. Correct stacking order globally.
+4. Quantity should prefer touch: shared ServingStepper increments/decrements 0.25 with bounded positive quantity. Meal category becomes tap-based chips too.
+5. Food cards and Quick Log nutrition need calories + protein/carbs/fat with semantic colors. Log summary scales from canonical one-serving definition.
+6. Recent items must be a horizontally scrollable snap carousel, not another filter tab. Only real recent logged food IDs appear; empty accounts do not fabricate history.
+
+Evidence class: user screenshots show original defect; implementation source and automated build/testing separate; post-fix iPhone interaction and screenshots still require user verification. Keep Phase 1 source and CI commits separate from production.

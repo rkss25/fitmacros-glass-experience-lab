@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,type ButtonHTMLAttributes,type HTMLAttributes,type ReactNode} from 'react';
-import {X} from 'lucide-react';
+import {Minus,Plus,Search,X} from 'lucide-react';
 export function Button({variant='primary',className='',children,...props}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:'primary'|'quiet'|'outline'|'ghost';children:ReactNode}){
  return <button {...props} className={'ui-button '+variant+' '+className}>{children}</button>;
 }
@@ -21,6 +21,8 @@ export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>vo
   const prior=document.activeElement instanceof HTMLElement?document.activeElement:null;
   const saved=document.body.style.overflow;
   document.body.style.overflow='hidden';
+  const oldModalFlag=document.body.dataset.modalOpen;
+  document.body.dataset.modalOpen='true';
   closer.current?.focus();
   const handle=(event:KeyboardEvent)=>{
    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeRef.current();return;}
@@ -32,7 +34,9 @@ export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>vo
    else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
   };
   document.addEventListener('keydown',handle);
-  return()=>{document.removeEventListener('keydown',handle);document.body.style.overflow=saved;prior?.focus()};
+  return()=>{document.removeEventListener('keydown',handle);document.body.style.overflow=saved;
+   if(oldModalFlag===undefined)delete document.body.dataset.modalOpen;else document.body.dataset.modalOpen=oldModalFlag;
+   prior?.focus()};
  },[open]);
  if(!open)return null;
  return <div className="ui-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
@@ -54,7 +58,19 @@ export function MetricTile({name,value,unit,color,progress}:{name:string;value:n
 }
 
 export function SearchField({value,onChange,placeholder='Search...',label='Search'}:{value:string;onChange:(value:string)=>void;placeholder?:string;label?:string}){
- return <div className="searchbox"><span aria-hidden="true" className="search-icon">⌕</span><input type="search" aria-label={label} placeholder={placeholder} value={value} onChange={event=>onChange(event.target.value)} /></div>;
+ return <div className="searchbox">
+  <Search className="search-icon" size={21} aria-hidden="true"/>
+  <input type="search" enterKeyHint="search" aria-label={label} placeholder={placeholder} value={value} onChange={event=>onChange(event.target.value)}/>
+  {value.length>0?<button type="button" className="search-clear" aria-label="Clear search" onClick={()=>onChange('')}><X size={19}/></button>:null}
+ </div>;
+}
+export function ServingStepper({value,onChange,min=0.25,max=100,step=0.25}:{value:number;onChange:(next:number)=>void;min?:number;max?:number;step?:number}){
+ const change=(direction:-1|1)=>onChange(Math.min(max,Math.max(min,Math.round((value+direction*step)*100)/100)));
+ return <div className="serving-stepper" role="group" aria-label="Serving quantity">
+  <button type="button" aria-label="Remove 0.25 servings" disabled={value<=min} onClick={()=>change(-1)}><Minus size={20}/></button>
+  <div className="stepper-value"><strong>{Number.isInteger(value)?value.toFixed(0):value.toFixed(2).replace(/0$/,'')}</strong><small>servings</small></div>
+  <button type="button" aria-label="Add 0.25 servings" disabled={value>=max} onClick={()=>change(1)}><Plus size={20}/></button>
+ </div>;
 }
 export function SegmentedControl<T extends string>({value,options,onChange,label}:{value:T;options:readonly {value:T;label:string}[];onChange:(next:T)=>void;label:string}){
  return <div className="filter-switch" role="group" aria-label={label}>{options.map(o=><button key={o.value} type="button" className={o.value===value?'active':''} aria-pressed={o.value===value} onClick={()=>onChange(o.value)}>{o.label}</button>)}</div>;

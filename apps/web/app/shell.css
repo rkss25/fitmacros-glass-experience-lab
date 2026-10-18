@@ -248,3 +248,71 @@ h3{font-size:15px;font-weight:800;margin:0}
 @media(max-width:600px){.workspace-main{padding:23px 16px 125px}.topbar{padding:9px 17px;min-height:67px}.brand-symbol{width:34px;height:34px;border-radius:12px}.brand-text{font-size:18px}.brand-text small{font-size:7px}.topbar-actions{gap:8px}.top-icon{height:34px;width:34px;border:0;background:transparent}.avatar-button{height:34px;width:34px}.title-row{align-items:flex-start;margin-bottom:20px}.title-row h1{font-size:30px;line-height:1.18}.page-subtitle{font-size:12px}.desktop-inline{display:none}.date-switcher{flex-wrap:wrap;gap:6px}.date-text{font-size:11px;gap:7px}.date-text .ui-tag{display:none}.date-switcher .jump-today{font-size:11px;margin-left:auto}.energy-card,.macro-card,.chart-card,.week-card{padding:20px}.energy-body{gap:15px;margin-top:20px}.calorie-ring{width:146px;height:146px;flex:0 0 146px}.ring-inner{width:116px;height:116px}.ring-inner strong{font-size:29px}.energy-detail strong{font-size:19px}.energy-detail strong small{font-size:11px}.energy-detail{gap:9px}.tiny-note{font-size:10px}.macro-list{gap:23px;margin-top:26px}.section-heading{margin-top:29px}.section-heading h2{font-size:20px}.section-heading .ui-button{font-size:12px;padding:10px}.diary-groups,.food-grid,.more-grid,.more-tools,.insight-grid{grid-template-columns:1fr}.meal-heading{padding:12px 0}.meal-count{display:inline}.diary-entry{padding:9px 0}.capture-promo{padding:21px 20px}.capture-promo h2{font-size:24px}.capture-illustration{display:none}.food-tools{flex-direction:column;align-items:stretch}.filter-switch{align-self:flex-start}.insight-stats{grid-template-columns:1fr 1fr;gap:10px}.metric-tile{padding:14px}.metric-amount{font-size:21px}.insights-next{align-items:flex-start;flex-wrap:wrap}.insights-next>.ui-button{width:100%}.app-footer{flex-direction:column;align-items:flex-start;gap:6px}.ui-dialog{padding:19px;max-height:87dvh}.ui-backdrop{align-items:flex-end;padding:0}.ui-dialog{border-radius:25px 25px 0 0;width:100%;padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 @media(max-width:370px){.calorie-ring{width:123px;height:123px;flex-basis:123px}.ring-inner{width:95px;height:95px}.ring-inner strong{font-size:23px}.energy-detail strong{font-size:17px}.energy-card{padding:16px}.food-card .food-art{width:60px;height:60px;flex-basis:60px}.food-card-copy>span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important;transform:none!important}}
+
+
+/* Food discovery · user-tested mobile corrections (2026-10-18) */
+.food-tools{margin:0 0 22px}
+.searchbox{height:62px;border-radius:19px;padding:0 16px;gap:13px;box-shadow:0 6px 23px rgba(10,30,65,.035)}
+.searchbox .search-icon{flex:0 0 auto;color:var(--fm-muted);width:22px;height:22px}
+.searchbox input{font-size:16px;height:100%;line-height:1.4;-webkit-appearance:none;appearance:none}
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-clear{height:38px;width:38px;display:grid;place-items:center;flex:0 0 38px;border:0;border-radius:50%;color:var(--fm-muted);background:var(--fm-raised)}
+.search-clear:hover,.search-clear:focus-visible{color:var(--fm-text)}
+.recent-section{margin:18px 0 23px;min-width:0}
+.recent-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}
+.recent-heading h2{font-size:19px;margin:5px 0 0}
+.recent-hint{font-size:11px;display:flex;align-items:center;gap:2px;white-space:nowrap}
+.recent-carousel{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:1px;padding:2px 2px 14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.recent-card{display:flex;align-items:center;text-align:left;gap:11px;min-width:218px;width:245px;max-width:78vw;flex:0 0 auto;scroll-snap-align:start;padding:10px;border:1px solid var(--fm-outline);background:var(--fm-surface);color:var(--fm-text);border-radius:17px;transition:transform var(--fm-motion-fast),border-color var(--fm-motion-fast)}
+.recent-card:active{transform:scale(1.02)}.recent-card:hover{border-color:var(--fm-accent)}
+.recent-card .food-art{width:55px;height:55px;flex-basis:55px;border-radius:13px}.recent-card .food-art span{font-size:29px}
+.recent-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}.recent-copy strong{font-size:12px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.recent-copy small{font-size:10px;color:var(--fm-muted);white-space:nowrap}
+.recent-plus{color:var(--fm-accent);border-radius:50%;width:27px;height:27px;display:grid;place-items:center;background:color-mix(in srgb,var(--fm-accent) 10%,var(--fm-surface))}
+.capture-promo{margin-bottom:24px;padding:22px 25px}
+.capture-promo h2{font-size:23px}
+.capture-promo p{max-width:470px;margin:7px 0 13px}
+.capture-illustration{grid-template-columns:repeat(2,55px);gap:8px}
+.capture-illustration span{height:55px;font-size:25px}
+.food-card{align-items:center}
+.food-card-copy>span.food-calories{font-size:11px;color:var(--fm-text);font-weight:700}
+.food-macros{display:flex;flex-wrap:wrap;gap:6px 11px;margin-top:7px}
+.food-macro{font-size:10px;color:var(--fm-muted);display:inline-flex;gap:4px;align-items:center;white-space:nowrap;font-weight:650}
+.food-macro i,.review-macro-label i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 7px}
+.serving-stepper{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;border:1px solid var(--fm-outline);background:var(--fm-raised);padding:7px;border-radius:17px;gap:10px}
+.serving-stepper button{width:49px;height:49px;border-radius:13px;border:1px solid var(--fm-outline);background:var(--fm-surface);color:var(--fm-accent);display:grid;place-items:center;transition:transform var(--fm-motion-fast)}
+.serving-stepper button:active:not(:disabled){transform:scale(1.06)}.serving-stepper button:disabled{opacity:.3}
+.stepper-value{display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}
+.stepper-value strong{font:800 26px Manrope,'DM Sans',sans-serif;line-height:1.2}
+.stepper-value small{font-size:11px;color:var(--fm-muted)}
+.log-editor-label{font-size:12px;color:var(--fm-text);font-weight:800;margin:20px 0 9px}
+.meal-choice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.meal-choice button{border:1px solid var(--fm-outline);padding:12px 4px;min-height:45px;border-radius:12px;font-size:11px;color:var(--fm-muted);font-weight:750;background:var(--fm-raised);transition:background var(--fm-motion-fast),color var(--fm-motion-fast)}
+.meal-choice button.active{background:color-mix(in srgb,var(--fm-accent) 12%,var(--fm-surface));color:var(--fm-accent);border-color:var(--fm-accent)}
+.nutrition-review{border:1px solid var(--fm-outline);border-radius:16px;padding:14px;margin:19px 0 15px;background:var(--fm-surface)}
+.nutrition-review-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px}
+.nutrition-review-head>span{font-size:10px;color:var(--fm-muted);letter-spacing:.6px;font-weight:800}
+.nutrition-review-head strong{font:800 22px Manrope,'DM Sans',sans-serif;white-space:nowrap}
+.nutrition-review-head small,.review-macro small{font-size:11px;font-weight:550;color:var(--fm-muted)}
+.review-macro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.review-macro{background:var(--fm-raised);padding:12px 8px;border-radius:12px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.review-macro-label{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--fm-muted)}
+.review-macro strong{font-size:15px;font-variant-numeric:tabular-nums}
+body[data-modal-open="true"] .mobile-nav{visibility:hidden;pointer-events:none;opacity:0}
+.experience-app .workspace{z-index:auto}
+.ui-backdrop{z-index:100}
+@media(max-width:800px){.food-tools{margin:0 0 24px}.food-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .searchbox{height:60px;padding:0 13px}
+ .recent-card{width:225px;min-width:225px}
+ .food-card{padding:12px 13px;gap:12px}
+ .food-card .food-art{width:67px;height:67px;flex-basis:67px}
+ .food-card-copy>span.food-calories{white-space:normal}
+ .capture-promo{padding:17px 19px;margin:10px 0 22px}
+ .capture-promo h2{font-size:21px}
+ .capture-promo p{font-size:12px}
+ .meal-choice{gap:4px}
+ .meal-choice button{font-size:10px;padding:11px 1px}
+ .ui-dialog{padding-bottom:max(26px,env(safe-area-inset-bottom));max-height:calc(100dvh - 24px)}
+ .ui-backdrop{padding-bottom:0}
+ .nutrition-review{margin:16px 0 13px}
+}
