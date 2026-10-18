@@ -1,8 +1,8 @@
 'use client';
-import {createContext,useCallback,useContext,useEffect,useMemo,useReducer,useState,type ReactNode} from 'react';
+import {createContext,useCallback,useContext,useEffect,useMemo,useReducer,useState,type ReactNode,type Dispatch} from 'react';
 import {seedLedger,isLedgerShape,transitionLedger,todayLocal,type Ledger,type LedgerAction,type ThemeMode,type Persona} from '@fitmacros/mock-data';
 const STORAGE='fitmacros.lab.v1';
-type DemoContextType={ledger:Ledger;dispatch:React.Dispatch<LedgerAction>;loaded:boolean;mode:'light'|'dark';setTheme:(theme:ThemeMode)=>void;reset:(persona:Persona)=>void};
+type DemoContextType={ledger:Ledger;dispatch:Dispatch<LedgerAction>;loaded:boolean;mode:'light'|'dark';setTheme:(theme:ThemeMode)=>void;reset:(persona:Persona)=>void};
 const DemoContext=createContext<DemoContextType|null>(null);
 export function DemoProvider({children}:{children:ReactNode}){
  const [ledger,dispatch]=useReducer(transitionLedger,undefined,()=>seedLedger('2026-10-18','active'));
@@ -11,20 +11,13 @@ export function DemoProvider({children}:{children:ReactNode}){
  useEffect(()=>{
   try{
    const raw=window.localStorage.getItem(STORAGE);
-   if(raw){
-    const obj:unknown=JSON.parse(raw);
-    if(isLedgerShape(obj)){dispatch({type:'RESET',anchor:obj.anchor,persona:obj.persona}); /* overwritten via next action below */}
-   }
-  }catch{ /* recover from corrupt local demo state */ }
-  const raw=window.localStorage.getItem(STORAGE);
-  try{
    const parsed:unknown=raw?JSON.parse(raw):null;
-   if(isLedgerShape(parsed))dispatch({type:'RESTORE',ledger:parsed} as LedgerAction);
+   if(isLedgerShape(parsed))dispatch({type:'RESTORE',ledger:parsed});
    else dispatch({type:'RESET',anchor:todayLocal(),persona:'active'});
   }catch{dispatch({type:'RESET',anchor:todayLocal(),persona:'active'});}
   setLoaded(true);
  },[]);
- useEffect(()=>{if(loaded)try{window.localStorage.setItem(STORAGE,JSON.stringify(ledger))}catch{/* Storage may be blocked; demo still works in memory */}},[ledger,loaded]);
+ useEffect(()=>{if(loaded)try{window.localStorage.setItem(STORAGE,JSON.stringify(ledger))}catch{/* Storage blocked; continue in memory */}},[ledger,loaded]);
  useEffect(()=>{
   const media=window.matchMedia('(prefers-color-scheme: dark)');
   const update=()=>setSystemDark(media.matches);
