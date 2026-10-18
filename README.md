@@ -1,8 +1,15 @@
 # FitMacros — Reimagined Experience Lab
 
-**Status: Foundation checkpoint (NOT a complete app yet).**
+**Status: Phase 0 integration pilot; web/native source built, not the complete redesigned product.**
 
 Separate from protected production `rkss25/fitmacros-prod`. Our target is a full, color-rich, Minimal/Fluid/Premium demonstration of the public website, authentication, onboarding, authenticated flows, installed PWA, and eventually native iOS/Android shells, using mock data throughout.
+
+## Current verified evidence
+
+- Lab GitHub Actions: [Phase 0 workflow](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/39113936471) — shared tests, Next.js build, Expo TypeScript check succeeded.
+- Vercel Git-sourced **preview**: [Pilot URL](https://fitmacros-glass-experience-d01rajoz3.vercel.app) — deployment `dpl_EiqYivg91pLyc8WYewLFRR7J9Dmw` READY; external interactive browser smoke not confirmed.
+- Production Vercel URL is still serving the old separate experiment. Do not assume automatic Git push-to-production integration is connected.
+- Installed PWA, actual Expo native compile and real-device screenshots are **pending**.
 
 ## Source organization
 - `apps/web` — public website, responsive app, PWA (upcoming implementation).
@@ -20,10 +27,10 @@ npm test
 npm run check
 ```
 
-These currently verify the foundation contract, not app screens. The web and mobile experiences are **not yet implemented or installed**.
+These now verify the shared domain and theme contracts and an isolated Next.js/Expo technical pilot. The complete web/mobile application and installed PWA/native builds are **not yet implemented or verified**.
 
 ## Publication
-The separate Vercel project `fitmacros-glass-experience-lab` already exists. Do not redeploy its old visual design as accepted. Connect this repository to Vercel as a separate action only once a complete buildable web experience and verified output configuration exist. No production service configuration should be copied here.
+The separate Vercel project `fitmacros-glass-experience-lab` already exists. Do not redeploy its old visual design as accepted. A single Git-source preview deployment succeeded, but automatic Git-connected production deployment is not verified. Keep the existing public site until a coherent build replaces it. No production service configuration should be copied here.
 
 ## Authoritative product planning
 Read these in order before beginning application implementation:
