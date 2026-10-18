@@ -7,7 +7,7 @@ Separate from protected production `rkss25/fitmacros-prod`. Our target is a full
 ## Phase 1 experience foundation
 
 - [Source ownership and honest validation gates](docs/architecture/PHASE_1_FOUNDATION.md)
-- [New responsive Phase 1 preview](https://fitmacros-glass-experience-qjf1lz0hw.vercel.app), deployed from tested source commit b12fdf50.
+- [New responsive Phase 1 preview](https://fitmacros-glass-experience-q02jw2mb2.vercel.app), deployed from tested source commit cf5869f0.
 - Colorful live nutrition UI, shared mock ledger, dated Today, Food, Insights, theme and personas.
 - Upcoming feature destinations are clearly labeled. The complete application is NOT done.
 
@@ -53,4 +53,4 @@ Read these in order before beginning application implementation:
 
 ## Current Phase 1 implementation
 - [Latest source](https://github.com/rkss25/fitmacros-glass-experience-lab/tree/main) has stable modal focus management, shared SearchField/SegmentedControl/ProgressRing, versioned mock data and bounded serving quantities.
-- [Latest Vercel Phase 1 preview](https://fitmacros-glass-experience-qjf1lz0hw.vercel.app) is Git-sourced from commit b12fdf506cf2caa7e5741b1dcbffea688d166547. Deployment reported READY; interactive browser and real-device QA are still pending.
+- [Latest Vercel Phase 1 preview](https://fitmacros-glass-experience-q02jw2mb2.vercel.app) is Git-sourced from commit cf5869f06ddd3a96b4fcb2e50e2233695c8128e3. Deployment reported READY; interactive browser and real-device QA are still pending.

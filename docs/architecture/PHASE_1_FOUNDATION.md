@@ -40,6 +40,12 @@ Complete shared controls and component states, flesh out typed schedule/adjustme
 
 ## Latest validated publication checkpoint
 - Source commit b12fdf506cf2caa7e5741b1dcbffea688d166547. Shared search, segmented control and ProgressRing now consume central presentation primitives; modal focus is stable during input updates; maximum consumed servings capped at 100 to guard overflow.
-- Vercel deployment dpl_G2LQupeD87gzVyWdorKhtZiB2U8q: https://fitmacros-glass-experience-qjf1lz0hw.vercel.app — reported READY from that exact source SHA.
+- Vercel deployment dpl_G2LQupeD87gzVyWdorKhtZiB2U8q: https://fitmacros-glass-experience-q02jw2mb2.vercel.app — reported READY from that exact source SHA.
 - GitHub Actions source gate: https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/39115946086 . Check its final conclusion; avoid implying it passed before recorded success.
 - External browser page opening through tool unavailable. No actual screenshot QA or installed mobile app evidence can be claimed. The old main public Glass Lab domain remains unaltered.
+
+## Phase 1 refreshed passing checkpoint
+- Last validated feature-source SHA: cf5869f06ddd3a96b4fcb2e50e2233695c8128e3. The updated bound keeps both positive and maximum-servings regression tests passing.
+- GitHub Actions workflow 39116087535 completed successfully: shared unit tests, source checks, Next.js export, Expo shell TypeScript.
+- Vercel Git-sourced preview dpl_AMZtEmEtuPSScHHpnh4d1oTowzWf reported READY, same feature-source SHA, URL https://fitmacros-glass-experience-q02jw2mb2.vercel.app.
+- Full browser E2E and screenshot QA, actual Safari/Chrome installed PWA, native device builds remain open. The existing main Glass Lab public alias has not been overwritten.
