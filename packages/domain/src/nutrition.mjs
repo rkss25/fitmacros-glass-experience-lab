@@ -50,6 +50,13 @@ export function createFoodDefinition(input) {
   return Object.freeze(food);
 }
 
+/** One serving-scaled value model for previews and persisted immutable events. */
+export function scaleNutrition(food, servings) {
+ if (!food || typeof servings !== 'number' || !Number.isFinite(servings) || servings <= 0 || servings > 100)
+   throw new TypeError('Invalid serving quantity');
+ return Object.fromEntries(MACRO_KEYS.map(key => [key, Math.round(finiteNonnegative(food[key],key) * servings * 10) / 10]));
+}
+
 export function createFoodLog({ id, food, date, time, category, servings, photoUri }) {
   requiredText(id, 'log id');
   if (!MEAL_CATEGORIES.includes(category)) throw new TypeError('invalid meal category');
@@ -58,7 +65,7 @@ export function createFoodLog({ id, food, date, time, category, servings, photoU
   if (typeof servings !== 'number' || !Number.isFinite(servings) || servings <= 0 || servings > 100)
     throw new TypeError('servings must be a finite positive number between 0 and 100 (exclusive lower bound)');
   if (!food?.id) throw new TypeError('valid food definition required');
-  const nutrition = Object.fromEntries(MACRO_KEYS.map(key => [key, Math.round(food[key] * servings * 10) / 10]));
+  const nutrition = scaleNutrition(food, servings);
   return Object.freeze({
     id, foodId: food.id, name: food.name, description: food.description,
     servingLabel: food.servingLabel, date, time, category, servings,
