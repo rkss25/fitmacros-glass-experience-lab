@@ -13,21 +13,20 @@ export const SECONDARY:{route:Route;name:string;description:string;icon:LucideIc
  {route:'manage-meals',name:'Manage Meals',description:'Your saved foods and meals',icon:Layers3},
  {route:'settings',name:'Appearance',description:'Theme and demo settings',icon:Settings2},
 ];
-export function Brand(){return <div className="brand"><span className="brand-symbol" aria-hidden="true"><Flame size={23} strokeWidth={2.7}/></span><span className="brand-text">fit<span>macros</span><small>EXPERIENCE LAB</small></span></div>}
+export function Brand(){return <div className="brand"><span className="brand-symbol" aria-hidden="true"><Flame size={23} strokeWidth={2.7}/></span><span className="brand-text">fit<span>macros</span></span></div>}
 export function Navigation({route,onNavigate,onAdd}:{route:Route;onNavigate:(route:Route)=>void;onAdd:()=>void}){
  return <>
   <aside className="sidebar">
    <Brand/>
-   <div className="sidebar-section">YOUR SPACE</div>
    <nav className="sidebar-links" aria-label="Main navigation">
     {NAV_ITEMS.filter(item=>item.route!=='more').map(item=><button type="button" key={item.route} className={'nav-link '+(route===item.route?'active':'')} aria-current={route===item.route?'page':undefined} onClick={()=>onNavigate(item.route)}><item.icon size={19}/>{item.name}{route===item.route?<span className="nav-active-dot"/>:null}</button>)}
     <button type="button" className="nav-link add-side" onClick={onAdd}><Plus size={19}/> Add food</button>
    </nav>
-   <div className="sidebar-section secondary-section">PLAN & ORGANIZE</div>
+   <div className="sidebar-section secondary-section">TOOLS</div>
    <nav className="sidebar-links" aria-label="Tools">
     {SECONDARY.map(item=><button type="button" key={item.route} className={'nav-link '+(route===item.route?'active':'')} onClick={()=>onNavigate(item.route)}><item.icon size={19}/>{item.name}</button>)}
    </nav>
-   <div className="sidebar-end"><span className="status-pulse"/> Mock data · Private preview</div>
+   
   </aside>
   <nav className="mobile-nav" aria-label="Bottom navigation">
    <button className={route==='today'?'active':''} type="button" onClick={()=>onNavigate('today')} aria-label="Today" aria-current={route==='today'?'page':undefined}><Home size={21}/><span>Today</span></button>
