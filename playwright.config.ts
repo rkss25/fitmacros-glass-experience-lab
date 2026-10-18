@@ -15,5 +15,5 @@ export default defineConfig({
   {name:'phone-390',use:{...devices['Desktop Chrome'],viewport:{width:390,height:844},isMobile:true,hasTouch:true}},
   {name:'phone-440',use:{...devices['Desktop Chrome'],viewport:{width:440,height:956},isMobile:true,hasTouch:true}}
  ],
- webServer:{command:'npm run dev:web',url:'http://127.0.0.1:3000',reuseExistingServer:!process.env.CI,timeout:120000}
+ webServer:{command:'npm run build:web && python3 -m http.server 3000 --directory apps/web/out --bind 127.0.0.1',url:'http://127.0.0.1:3000',reuseExistingServer:!process.env.CI,timeout:180000}
 });
