@@ -1,0 +1,13 @@
+{
+  "name": "@fitmacros/design",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/tokens.d.mts",
+      "default": "./src/tokens.mjs"
+    },
+    "./tokens.css": "./tokens.css"
+  }
+}

@@ -1,18 +1,22 @@
 {
   "name": "fitmacros-experience-lab",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "test": "node --test packages/domain/test/*.test.mjs",
-    "check": "node --check packages/domain/src/nutrition.mjs && node --check packages/domain/test/nutrition.test.mjs"
-  },
-  "description": "Isolated premium FitMacros prototype and cross-platform experience foundation"
+    "test": "node --test packages/domain/test/*.test.mjs packages/design/test/*.test.mjs",
+    "check": "node --check packages/domain/src/nutrition.mjs && node --check packages/design/src/tokens.mjs && node --check packages/design/scripts/build-tokens.mjs",
+    "tokens": "node packages/design/scripts/build-tokens.mjs",
+    "build:web": "npm run tokens && npm run build -w @fitmacros/web",
+    "dev:web": "npm run tokens && npm run dev -w @fitmacros/web",
+    "check:mobile": "npm run typecheck -w @fitmacros/mobile",
+    "start:mobile": "npm run start -w @fitmacros/mobile"
+  }
 }
