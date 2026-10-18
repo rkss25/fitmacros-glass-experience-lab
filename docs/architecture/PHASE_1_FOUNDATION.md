@@ -31,9 +31,15 @@ Full public marketing site, authentication, onboarding, actual AI review and pro
 ## Evidence and gating
 - Phase 1 visual-shell Git SHA 4bf07bac446faf39a2d9668a21e0c6c5d53e71a8 had passing Next.js build, domain/mock/theme Node tests, and Expo TypeScript CI.
 - Vercel Git-source preview from that exact SHA: https://fitmacros-glass-experience-lvr2exipu.vercel.app (reported READY).
-- Hardening commits after this preview change source; a new preview is needed to sync latest source.
+- Hardening commits after this preview change source; the refreshed Vercel preview below corresponds to the latest functional source.
 - Browser end-to-end, screenshots, installability, performance, actual iOS and Android device execution and independent visual quality approval are still PENDING.
 - No automation should relabel a GitHub pass as real phone evidence.
 
 ## Follow-up
 Complete shared controls and component states, flesh out typed schedule/adjustment/weight ledger, test storage restoration and modal focus with browser automation, improve licensed food visuals, validate user-approved style on actual phones, then advance the phased PRD without bypassing feature parity.
+
+## Latest validated publication checkpoint
+- Source commit b12fdf506cf2caa7e5741b1dcbffea688d166547. Shared search, segmented control and ProgressRing now consume central presentation primitives; modal focus is stable during input updates; maximum consumed servings capped at 100 to guard overflow.
+- Vercel deployment dpl_G2LQupeD87gzVyWdorKhtZiB2U8q: https://fitmacros-glass-experience-qjf1lz0hw.vercel.app — reported READY from that exact source SHA.
+- GitHub Actions source gate: https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/39115946086 . Check its final conclusion; avoid implying it passed before recorded success.
+- External browser page opening through tool unavailable. No actual screenshot QA or installed mobile app evidence can be claimed. The old main public Glass Lab domain remains unaltered.
