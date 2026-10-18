@@ -23,3 +23,16 @@ jobs:
         run: npm run build:web
       - name: Typecheck Expo native shell
         run: npm run check:mobile
+      - name: Install browser for independent visual QA
+        run: npx playwright install --with-deps chromium
+      - name: Browser interactions and responsive screenshots
+        run: npm run test:e2e
+      - name: Keep browser screenshot and trace evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experience-browser-evidence
+          path: |
+            artifacts/
+            test-results/
+          retention-days: 14
