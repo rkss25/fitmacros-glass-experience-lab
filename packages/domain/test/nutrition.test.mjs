@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createFoodDefinition,createFoodLog,createAutoLogSchedule,dailyTotals,logsForDate,nutritionTrend } from '../src/nutrition.mjs';
+import {scaleNutrition,MACRO_KEYS} from '../src/nutrition.mjs';
 
 const makeFood = () => createFoodDefinition({
   id:'food-chicken',name:'Grilled Chicken',description:'100g cooked',servingLabel:'100 g',
@@ -68,4 +69,14 @@ test('invalid dates, amounts, category and schedules are rejected', () => {
 test('unbounded servings are rejected instead of producing overflow',()=>{
   const food=makeFood();
   assert.throws(()=>makeLog(food,{servings:101}),/between 0 and 100/);
+});
+
+
+test('scaled nutrition matches immutable logged snapshot at quarter servings',()=>{
+ const serving=createFoodDefinition({id:'quarter-food',name:'Quarter test',servingLabel:'1 portion',calories:385,proteinG:18,carbsG:54,fatG:12});
+ const projected=scaleNutrition(serving,0.25);
+ const logged=createFoodLog({id:'sample',food:serving,date:'2026-10-18',time:'13:00',category:'Lunch',servings:0.25});
+ for(const key of MACRO_KEYS)assert.equal(projected[key],logged[key]);
+ assert.equal(projected.calories,96.3);
+ assert.equal(serving.calories,385);
 });
