@@ -17,6 +17,10 @@
     "build:web": "npm run tokens && npm run build -w @fitmacros/web",
     "dev:web": "npm run tokens && npm run dev -w @fitmacros/web",
     "check:mobile": "npm run typecheck -w @fitmacros/mobile",
-    "start:mobile": "npm run start -w @fitmacros/mobile"
+    "start:mobile": "npm run start -w @fitmacros/mobile",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
   }
 }
