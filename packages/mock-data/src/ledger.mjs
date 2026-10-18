@@ -6,7 +6,6 @@ export const DEMO_PERSONAS=Object.freeze([
   {id:'new',label:'New account'},
   {id:'busy',label:'Busy schedule'},
 ]);
-const oneDay=24*60*60*1000;
 export function shiftDay(day,delta){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(day))throw new TypeError('ISO day required');
  const d=new Date(day+'T12:00:00Z');if(Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==day)throw new TypeError('Valid ISO day required');
@@ -56,10 +55,26 @@ export function seedLedger(anchor=todayLocal(),persona='active'){
  return base;
 }
 export function isLedgerShape(data){
- return !!data && data.schemaVersion===SCHEMA_VERSION &&
- typeof data.anchor==='string' && Array.isArray(data.foods) && Array.isArray(data.logs) &&
- Array.isArray(data.weightLogs) && data.targets && data.preferences &&
- typeof data.nextId==='number' && Number.isInteger(data.nextId) && data.nextId>=1;
+ if(!data || typeof data!=='object' || data.schemaVersion!==SCHEMA_VERSION)return false;
+ if(typeof data.anchor!=='string'|| !/^\d{4}-\d{2}-\d{2}$/.test(data.anchor))return false;
+ if(!DEMO_PERSONAS.some(p=>p.id===data.persona))return false;
+ if(!Array.isArray(data.foods)||!Array.isArray(data.logs)||!Array.isArray(data.weightLogs))return false;
+ if(!data.targets || !data.preferences||!['system','light','dark'].includes(data.preferences.theme))return false;
+ if(!Number.isInteger(data.nextId)||data.nextId<1)return false;
+ try{
+  for(const food of data.foods){
+   if(!food||typeof food.id!=='string'||typeof food.name!=='string'||typeof food.servingLabel!=='string')return false;
+   for(const key of ['calories','proteinG','carbsG','fatG'])if(typeof food[key]!=='number'||!Number.isFinite(food[key])||food[key]<0)return false;
+  }
+  for(const log of data.logs){
+   if(!log||typeof log.id!=='string'||typeof log.foodId!=='string'||!['Breakfast','Lunch','Dinner','Snack'].includes(log.category))return false;
+   shiftDay(log.date,0);
+   if(typeof log.servings!=='number'||!Number.isFinite(log.servings)||log.servings<=0)return false;
+   for(const key of ['calories','proteinG','carbsG','fatG'])if(typeof log[key]!=='number'||!Number.isFinite(log[key])||log[key]<0)return false;
+  }
+  for(const key of ['calories','proteinG','carbsG','fatG','weightKg','goalWeightKg'])if(typeof data.targets[key]!=='number'||!Number.isFinite(data.targets[key]))return false;
+  return true;
+ }catch{return false;}
 }
 export function transitionLedger(state,action){
  switch(action.type){

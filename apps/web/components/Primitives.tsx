@@ -1,5 +1,5 @@
 'use client';
-import type {ButtonHTMLAttributes,HTMLAttributes,ReactNode} from 'react';
+import {useEffect,useRef,type ButtonHTMLAttributes,type HTMLAttributes,type ReactNode} from 'react';
 import {X} from 'lucide-react';
 export function Button({variant='primary',className='',children,...props}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:'primary'|'quiet'|'outline'|'ghost';children:ReactNode}){
  return <button {...props} className={'ui-button '+variant+' '+className}>{children}</button>;
@@ -12,10 +12,30 @@ export function Tag({children,tone='neutral'}:{children:ReactNode;tone?:'neutral
  return <span className={'ui-tag '+tone}>{children}</span>;
 }
 export function Modal({open,onClose,title,children}:{open:boolean;onClose:()=>void;title:string;children:ReactNode}){
+ const root=useRef<HTMLDivElement>(null);
+ const closer=useRef<HTMLButtonElement>(null);
+ useEffect(()=>{
+  if(!open)return;
+  const prior=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const saved=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  closer.current?.focus();
+  const handle=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.preventDefault();event.stopPropagation();onClose();return;}
+   if(event.key!=='Tab'||!root.current)return;
+   const eligible=Array.from(root.current.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(el=>el.getClientRects().length>0);
+   if(!eligible.length)return;
+   const first=eligible[0],last=eligible[eligible.length-1];
+   if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+  };
+  document.addEventListener('keydown',handle);
+  return()=>{document.removeEventListener('keydown',handle);document.body.style.overflow=saved;prior?.focus()};
+ },[open,onClose]);
  if(!open)return null;
  return <div className="ui-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
-  <div role="dialog" aria-modal="true" aria-label={title} className="ui-dialog">
-   <header><div><span className="eyebrow">FITMACROS · EXPERIENCE LAB</span><h2>{title}</h2></div><button type="button" className="icon-button" aria-label="Close" onClick={onClose}><X size={19}/></button></header>
+  <div role="dialog" aria-modal="true" aria-label={title} className="ui-dialog" ref={root}>
+   <header><div><span className="eyebrow">FITMACROS · EXPERIENCE LAB</span><h2>{title}</h2></div><button type="button" ref={closer} className="icon-button" aria-label="Close" onClick={onClose}><X size={19}/></button></header>
    {children}
   </div>
  </div>;
