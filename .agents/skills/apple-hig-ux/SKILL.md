@@ -5,6 +5,8 @@ description: Apply Apple's current Human Interface Guidelines to fitmacros UX de
 
 # Apple HIG-first UX
 
+**Fitmacros redesign source rule:** [new experience policy](../../../docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) — DO NOT derive new UI/UX from existing `fitmacros-prod` screens or its Modernization Preview. Preserve functionality through UI-neutral services, not through inherited visual layouts, navigation, components or copy. Design proposed screens anew against Lab approvals and HIG.
+
 ## When to use
 
 Every time a screen, workflow, component, navigation choice, layout, or interaction is discussed or reviewed.
