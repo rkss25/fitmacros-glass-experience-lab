@@ -1,13 +1,13 @@
 # fitmacros — glass experience lab
 
-**Status:** Apple-first design foundation + approved nutrition catalog · 19 October 2026  
+**Status:** Apple-first design foundation + approved nutrition & Burn-only health scope · 19 October 2026  
 **Mode:** Discussion and design only. No app implementation or icon generation has been approved.
 
 ## Direction
 
 Design fitmacros using **Apple's Human Interface Guidelines (HIG) as the primary design authority** and **Apple's Liquid Glass guidance for the functional glass layer and motion**. Study Foodnoms as a real-world reference for clarity and usability, **not** as a template to copy or as an authority over Apple.
 
-We are defining the experience from first principles. The **37-metric nutrition catalog is approved and documented**; no screen designs, final icon artwork, or production implementation have been approved.
+We are defining the experience from first principles. The **37-metric nutrition catalog** and **five Burn-only health inputs** are approved and documented; no screen designs, final icon artwork, or production implementation have been approved.
 
 ## Non-negotiable design principles
 
@@ -29,13 +29,14 @@ We are defining the experience from first principles. The **37-metric nutrition 
 4. Wait for the user's decision. Record approved decisions only, in current project files, when asked.
 5. Inspect design output against Apple guidance, accessibility, structural parity, and the agreed behavior before declaring readiness.
 
-**Current approved tracking decision:** [37-metric nutrition tracking specification](docs/NUTRITION_TRACKING_SPEC.md), including exact metric names, units, missing-data rules, and open implementation questions. HealthKit / Health Connect are intended **only to improve Burn estimation**, with exact import permissions still to be decided.
+**Current approved tracking decisions:** [37-metric nutrition catalog](docs/NUTRITION_TRACKING_SPEC.md) and [Burn-only HealthKit / Health Connect integration](docs/HEALTH_INTEGRATION_SPEC.md). The approved health inputs are **steps, workouts, workout duration, active energy burned, and body weight**. Native integration is read-only and optional; Burn calculations and sync implementation remain undecided.
 
 **Next discussion:** Continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
 
 ## Approved product specifications
 
 - [Nutrition tracking — approved 37-metric catalog](docs/NUTRITION_TRACKING_SPEC.md) — the authoritative nutrient inventory and data integrity rules.
+- [Health integration — approved Burn-only scope](docs/HEALTH_INTEGRATION_SPEC.md) — five read-only measurements, platform mappings, explicit exclusions, and open implementation decisions.
 
 ## Agent instructions and design skills
 
