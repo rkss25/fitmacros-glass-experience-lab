@@ -18,6 +18,8 @@ The authoritative approved nutrient inventory is [docs/NUTRITION_TRACKING_SPEC.m
 
 The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md) **locks read-only Apple HealthKit / Android Health Connect imports solely for Burn estimation**: steps, workouts, workout duration (part of workout records), active energy burned, and body weight. Do not import nutrition or any other health metrics; do not invent Burn calculations, sync behavior, or further permissions. No native integration has been implemented.
 
+The approved local food-catalog decision and the **not-yet-approved** Premium sync model are distinguished in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Do not silently lock proposals about subscription tiers, billing prices, deletion/retention policy or exact sync cadence. The FoodData Central/Open Food Facts hybrid and local search approach is a design direction only, not implemented production functionality.
+
 ## Mandatory agent behaviors
 
 - **Research before prescribing.** Use official Apple sources. Do not present subjective preferences as Apple requirements.
