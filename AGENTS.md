@@ -16,7 +16,7 @@ If a proposed decision appears inconsistent with Apple guidance, explain the con
 
 The authoritative approved nutrient inventory is [docs/NUTRITION_TRACKING_SPEC.md](docs/NUTRITION_TRACKING_SPEC.md): **37 exact nutrition metrics**, with clear separation of missing and zero values, source provenance, and no invented health targets or net-carb formula. When describing foods, nutrient icons, the Food Log, or Insights, use that catalog rather than expanding or shrinking it on your own. **No implementation has been approved.**
 
-Apple HealthKit and Android Health Connect connections are intended **only to improve fitmacros' Burn estimation**, not to sync the nutrient catalog. Specific health-store import permissions remain undecided.
+The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md) **locks read-only Apple HealthKit / Android Health Connect imports solely for Burn estimation**: steps, workouts, workout duration (part of workout records), active energy burned, and body weight. Do not import nutrition or any other health metrics; do not invent Burn calculations, sync behavior, or further permissions. No native integration has been implemented.
 
 ## Mandatory agent behaviors
 
