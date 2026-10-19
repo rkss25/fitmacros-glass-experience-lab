@@ -1,13 +1,13 @@
 # fitmacros — glass experience lab
 
-**Status:** Apple-first design foundation + approved nutrition & Burn-only health scope · 19 October 2026  
+**Status:** Apple-first design foundation + approved nutrition, Burn-only health and local food-library scope · 19 October 2026  
 **Mode:** Discussion and design only. No app implementation or icon generation has been approved.
 
 ## Direction
 
 Design fitmacros using **Apple's Human Interface Guidelines (HIG) as the primary design authority** and **Apple's Liquid Glass guidance for the functional glass layer and motion**. Study Foodnoms as a real-world reference for clarity and usability, **not** as a template to copy or as an authority over Apple.
 
-We are defining the experience from first principles. The **37-metric nutrition catalog** and **five Burn-only health inputs** are approved and documented; no screen designs, final icon artwork, or production implementation have been approved.
+We are defining the experience from first principles. The **37-metric nutrition catalog**, **five Burn-only health inputs**, and **compact curated local USDA food catalog with online lookup fallbacks** are approved and documented. The proposed Free/Premium cloud-sync/retention model and subscription pricing are **not yet separately approved**. No screen designs, final icon artwork, or production implementation have been approved.
 
 ## Non-negotiable design principles
 
@@ -31,12 +31,13 @@ We are defining the experience from first principles. The **37-metric nutrition 
 
 **Current approved tracking decisions:** [37-metric nutrition catalog](docs/NUTRITION_TRACKING_SPEC.md) and [Burn-only HealthKit / Health Connect integration](docs/HEALTH_INTEGRATION_SPEC.md). The approved health inputs are **steps, workouts, workout duration, active energy burned, and body weight**. Native integration is read-only and optional; Burn calculations and sync implementation remain undecided.
 
-**Next discussion:** Continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
+**Next discussion:** Confirm remaining Free/Premium sync, cloud retention, and trial/expiry policy choices before implementation; continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
 
 ## Approved product specifications
 
 - [Nutrition tracking — approved 37-metric catalog](docs/NUTRITION_TRACKING_SPEC.md) — the authoritative nutrient inventory and data integrity rules.
 - [Health integration — approved Burn-only scope](docs/HEALTH_INTEGRATION_SPEC.md) — five read-only measurements, platform mappings, explicit exclusions, and open implementation decisions.
+- [Storage, synchronization and food data](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md) — approved local USDA food-library direction, hybrid barcode lookup and separate proposed subscription/sync/cost architecture.
 
 ## Agent instructions and design skills
 
