@@ -12,6 +12,7 @@ fitmacros will track a focused but substantial catalog of nutrition information 
 - **Normal Food Log emphasis:** calories and protein/carbs/fat. The more detailed values belong in Nutrition Facts and relevant Insights views; exact layouts have not been approved.
 - **Nutrition data provenance:** values may be present, explicitly zero, or unknown. Never invent nutrient quantities to fill blanks.
 - **Health integrations:** The [approved Burn-only health specification](HEALTH_INTEGRATION_SPEC.md) allows **read-only** imports of steps, workouts and their duration, active energy burned, and body weight. Health nutrition import/export is **outside the approved scope**. Do not conflate dietary calories with active energy burned.
+- **Onboarding and targets:** The [canonical onboarding/goal specification](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) defines the required fields, recommended core calories/macros, manual overrides and date-effective historical target rules. No new micronutrient targets are implied by that document.
 - **Future expansion:** adding nutrients requires a new decision and a deliberate catalog/version update. A data source exposing additional fields does **not** silently enlarge the product's supported catalog.
 
 ## 2. Approved catalog — exactly 37 metrics
