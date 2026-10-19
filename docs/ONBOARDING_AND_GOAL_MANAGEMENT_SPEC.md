@@ -2,9 +2,9 @@
 
 **Decision checkpoint:** 19 October 2026  
 **Authority:** User-approved onboarding field requirements, BMR calculation selection, editable calculated recommendations, historical target integrity, **unrestricted individual weight logs + weekly weight-change goals/progress measurement**, and a research-backed calculation standard in the fitmacros Glass Experience Lab discussion.  
-**Status:** **Approved product requirements + explicitly labeled implementation proposals/open decisions. DOCUMENTATION ONLY.** No application code, Firebase security rules, runtime calculation implementation, subscriptions or authentication settings changed.
+**Status:** **Approved product requirements + researched v1 engineering choices documented, including exact calculations and policies. DOCUMENTATION ONLY.** No application code, Firebase security rules, runtime calculation implementation, subscriptions or authentication settings changed.
 
-> **This is the canonical onboarding and goal-management design specification.** The former `ONBOARDING_BMR_CALCULATION_SPEC.md` is a pointer to this document, not a second source of truth. Do not silently interpret examples, proposed field names, formulas beyond the agreed BMR equation, thresholds or UX step boundaries as fully approved implementation requirements.
+> **This is the canonical onboarding and goal-management product specification.** The corresponding [Evidence-Based Target Engine v1](EVIDENCE_BASED_TARGET_ENGINE_V1.md) is the single source of truth for assistant-selected **exact technical defaults and research references**. The former `ONBOARDING_BMR_CALCULATION_SPEC.md` remains only a pointer, not a second source of truth. Preserve the distinction between **user-approved product needs**, **researched engineering choices**, and **deployed/tested behavior**.
 
 ## 1. Product intent and approved decisions
 
@@ -52,37 +52,28 @@ A compact, progressive flow is recommended; exact screen count, text, visual com
 
 The app should never claim onboarding is complete if necessary inputs or its first applied target version failed to save. Recover drafts safely if connection is interrupted. Exact UX screens, permissions, user-facing formulas and fallback messaging require design review.
 
-## 4. Computation contract — facts, approved behavior, unresolved policies
+## 4. Complete computation contract — linked evidence-based engineering baseline
 
-| Derived data | Dependency | Formula / rule | State |
-|---|---|---|---|
-| **Age in years** | Birthday + as-of date | Completed birthdays elapsed on the relevant date; account for leap birthdays/time-zone date boundaries | Required derived input; exact leap-day rule to finalize |
-| **Estimated BMR (kcal/day)** | Age, current weight (kg), height (cm), explicit BMR calculation sex | Mifflin–St Jeor: Male = 10W + 6.25H − 5A + 5; Female = 10W + 6.25H − 5A − 161 | **Calculation branch approved**; guardrails and estimate presentation need review |
-| **Estimated TDEE (kcal/day)** | Estimated resting energy, habitual activity and optional separately approved Burn inputs | **Evidence-based PAL approach**: TEE ≈ resting energy × physical activity level. FAO/WHO/UNU adult PAL ranges are 1.40–1.69 sedentary/light, 1.70–1.99 moderate/active, 2.00–2.40 vigorous. These are published ranges, **not approved exact default coefficients**; mapping to UX options, Mifflin REE versus measured BMR distinction, and wearable double-count handling need review. | Required output; established reference approved as basis, final implementation mapping open |
-| **Goal-based recommended calories (kcal/day)** | Estimated TDEE, lose/maintain/gain, selected pace/timeframe, safety policy | Maintenance close to estimated TDEE; deficit for losing and surplus for gaining, with validated individual bounds | Required output; actual deficit/surplus mathematics, safety floors and pace presets **OPEN** |
-| **Recommended macros (g/day)** | Recommended calories, goal and future nutrition policy | Protein/fat/carbs allocation must be energy consistent (conventional 4/4/9 energy factors as applicable); exact ratio, per-kg strategy, floors and rounding **OPEN** | Required outputs, algorithm not yet approved |
+**Specific numeric and algorithmic decisions have been made by the engineering assistant rather than returned to the user as unanswered questions.** The implementable v1 baseline, formula provenance, safety constraints, example fixtures and limitations are now detailed in [Evidence-Based Target Engine v1](EVIDENCE_BASED_TARGET_ENGINE_V1.md). The user approved the requirements, not every arithmetic coefficient individually.
 
-**Critical gap:** Goal direction + target weight determine *what* weight outcome is desired but **do not by themselves determine the daily calorie deficit/surplus**. To produce a defensible individual calorie target, the engine needs an explicit **weekly weight-change **goal rate** (e.g., kg/week), target date, or an approved scientifically justified default**. The user likes Foodnoms' lose/maintain/gain goal structure; **exact required pace control, choice options and safeguards have not yet been approved**. Do not silently invent a universal 0.5 kg/week prescription or a fixed calorie floor.
+| Stage | Chosen v1 solution | Research basis / qualification |
+|---|---|---|
+| Age | Completed birthdays on local civil date; date-of-birth retained, not redundant mutable age | Calendar rule; 19+ initial automated REE model validation boundary, special-population caveats |
+| Resting energy | Mifflin–St Jeor male/female selected by user's explicit required BMR calculation input | Mifflin 1990, predicted **REE** (not directly measured BMR) |
+| Activity / TDEE | PAL user choices **1.45 / 1.60 / 1.80 / 2.10**, respectively sedentary, lightly active, moderately active and very active; `TDEE ≈ REE × PAL` | Chosen representative numbers inside FAO/WHO/UNU published adult category ranges; not exact WHO-recommended coefficients |
+| Weekly weight goal | Lose: selectable **0.25%, 0.50%, 0.75% BW/week**, default **0.50%**. Maintain **0**. Gain **0.125%, 0.25%, 0.50% BW/week**, default **0.25%** | Gradual pace anchored in CDC and sports/physique research; exact options are conservative fitmacros product engineering, not individual guaranteed safe rates |
+| Starting calories | Modest goal-based deficit/surplus bounded by TDEE %, absolute daily caps and adult loss low-intake guardrails; maintenance at estimated TDEE | AHA/ACC adult obesity guidelines, NIDDK evidence that body weight responds dynamically; `7700 kcal/kg` used **only for initial goal-energy approximation**, never long-term linear projection |
+| Core macros | Weight-informed protein by goal, constrained to adult AMDR, fat ≤30% with ≥20%, carbohydrate remainder ≥45%; exact formulas in Engine v1 | National Academies AMDR, ISSN protein position statements; no invented micronutrient targets |
+| Unrestricted weight logs; weekly progress | Keep/show every real measured weight; compute robust weekly trend from time-stamped 28-day observations | Actual observations/uncertainty, not mandated weekly weigh-ins; fitmacros smoothing and minimum-data rules are engineering choices |
+| Target adaptation | Conservative trend-based **suggestion** with evidence minimums, cooldown/caps and user confirmation; profile edits recalculate locally, only meaningful applied changes create new effective-date versions | Research supports caution about fluctuations and adaptation; exact thresholds are **transparent app defaults**, not directly validated optimal clinical values |
+| Privacy & cost | Client/local deterministic math, cached results, versioned settings/targets, minimal writes; no generative AI | Approved Firebase all-tier cloud sync; engine version + history safety |
 
-For ages or conditions outside validated adult equation usage, the implementation must adopt an approved eligibility/safety/fallback policy; do not silently present adult-derived recommendations as reliable for everyone.
+### Source hierarchy and scientific integrity
 
-**No hidden redefinition of the approved 37 nutrition metrics.** Protein, carbohydrate and fat here are target quantities for the approved core metrics, not new dietary fields or invented micronutrient targets. A BMR estimate is not directly measured Burn, and TDEE is not itself a measured wearable calorie result.
-
-## 4A. Scientific foundation and multiplier provenance — mandatory engineering evidence
-
-**Research standard LOCKED:** All numerical recommendations must be traceable to high-quality scientific evidence, with reference URL/DOI, publication year, target population, exact formula/units, limitations, and the chosen local implementation/mapping version. Scientific **ranges** are not secretly exact user-facing defaults. Review updated reputable guidance when implementing and document why alternatives were not chosen.
-
-| Subsystem | Primary published source | Directly supported | What still requires a fitmacros decision |
-|---|---|---|---|
-| **Resting energy / BMR estimate** | Mifflin MD et al., *American Journal of Clinical Nutrition* (1990), DOI 10.1093/ajcn/51.2.241 — https://pubmed.ncbi.nlm.nih.gov/2305711/ | Sex-specific Mifflin–St Jeor formulas with measured reference population of healthy adults aged 19–78. The paper calls the measured quantity resting energy expenditure (REE), close to but not technically identical with strictly measured basal rate. | Eligibility limitations, estimates/uncertainty text, clinical exclusions and corrections |
-| **Activity multipliers / physical activity levels** | FAO/WHO/UNU *Human Energy Requirements*, §5.3/Table 5.3 — https://www.fao.org/4/y5686e/y5686e07.htm ; PAL definition https://www.fao.org/4/y5686e/y5686e05.htm | PAL = TEE / BMR; **1.40–1.69** for sedentary/light, **1.70–1.99** active/moderate, **2.00–2.40** vigorous. These are **ranges**, not universal fixed activity values. | UI activity choices and defensible selected points in ranges; REE/BMR proxy uncertainties; safely integrate optional observed Burn without double counting |
-| **Weekly weight-goal pace** | CDC, *Steps for Losing Weight* (2025) — https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html | Adults pursuing weight loss often benefit from a gradual pace; CDC cites about 1–2 lb/week as general guidance, **not** a blanket safe prescription for every age/body/condition or for gaining weight. | Personalized safety thresholds, lose/gain rate options, direction/target consistency and eligibility |
-| **Adaptive body weight and calorie changes** | NIDDK, *Research Behind the Body Weight Planner* — https://www.niddk.nih.gov/research-funding/at-niddk/labs-branches/laboratory-biological-modeling/integrative-physiology-section/research/body-weight-planner | Human weight response and energy use adapt over time; not justified to predict long-term progress from a permanently fixed 3,500 kcal/lb rule. | Which practical model to implement, calibration/testing, uncertainty and safe update thresholds |
-| **Macronutrient evidence** | National Academies, *Dietary Reference Intakes*, adult AMDR table — https://www.nationalacademies.org/read/27957/chapter/5 | General adult intake ranges: **carbohydrate 45–65%**, **fat 20–35%**, **protein 10–35%** of energy. These are population ranges, **not** a personalized ratio or automatic athlete/weight-loss macro formula. | Recommended percentages or protein g/kg strategy by goal, rounding, minimum nutrition requirements and opt-in manual overrides |
-
-**Important multiplier accuracy:** Do not label the familiar online 1.2/1.375/1.55/1.725/1.9 preset sequence as "the FAO/WHO standard"; it is not the above FAO/WHO adult PAL category table. The exact UX-level multiplier set requires an explicit mapping and evidence review, with sedentary population, activity intensity and uncertainty considered. **Do not add wearable active calories on top of a TDEE that already incorporates that activity.**
-
-**Scope and safety:** The NIDDK Body Weight Planner applies to adults 18+ and excludes pregnancy/breastfeeding; the original Mifflin cohort studied ages 19–78. Do not claim these formulas are automatically suitable for all ages/physiological circumstances. Formulas and weekly rates are **estimates** rather than diagnoses, guarantees, or individual medical advice. No Gemini or paid AI needed for calculations.
+- The numeric **v1 engine document is prescriptive for subsequent *authorized engineering design*** unless superseded by test evidence or a user instruction. Do not keep asking the user to select coefficients: research, choose and validate reasonable defaults independently.
+- Explicitly differentiate **published scientific ranges/guidance** from selected within-range coefficients, short-horizon heuristics and anti-noise safeguards. A paper supporting an approach does not prove a product-specific threshold.
+- Avoid medical overclaiming: adult eligibility, underweight-loss safeguards, pregnancy/breastfeeding and other clinical caveats are documented in the engine. Do not treat a nutrition tracker as clinician-directed medical therapy.
+- BMR/TDEE remain estimated; day-specific applied targets are recorded as history, with versioned algorithms enabling future improvements without retroactive grade changes.
 
 ## 5. Model current profile, recommendations and applied targets separately
 
@@ -120,24 +111,13 @@ For ages or conditions outside validated adult equation usage, the implementatio
 
 A pass/fail status, tolerance or adherence threshold is **not defined here**. The point is that dated targets must not be retroactively rewritten.
 
-## 7. Weekly weight-goal pace and progress evaluation — corrected approved behavior
+## 7. Weekly weight goals with unrestricted weight entries — implementation baseline chosen
 
-**LOCKED clarification:** **Weight-goal pace is expressed and assessed weekly.** Actual **weight logs have NO weekly-only restriction**; the user can enter them on any day or multiple times within a week. The Weight screen shows every actual logged value, with correct date, units and source. The weekly rate is a **derived comparison**, never the storage frequency.
+**User-approved behavioral correction:** Record and display **all authentic weight measurements at any frequency**. **Weekly** refers only to the chosen weight-change goal and how progress is evaluated. Never demand weekly weigh-ins, generate weekly placeholder readings or hide daily records.
 
-**Example:** A lose-weight goal might be expressed as **−0.5 kg/week** (example, not an approved or universally safe target). A user logs 80.0 kg Monday, 79.8 kg Thursday, 79.5 kg Saturday, and 79.6 kg next Tuesday. Keep and display **all four measurements**; derive an evidence-appropriate weekly progress estimate from their timestamps. Do not require a Sunday weigh-in, omit intermediate readings or invent a weight for missing days.
+**Selected technical design:** The [v1 engine](EVIDENCE_BASED_TARGET_ENGINE_V1.md) now defines weekly-rate goal choices, a 28-day lookback for derived trend, Theil–Sen median pairwise slope over daily representatives, minimum data sufficiency, guarded future-only adaptive recommendations, cooldowns and user confirmation. Those numerical safeguards are engineering proposals supported by conservative design judgment—not exact coefficients dictated by a study.
 
-**Proposed weekly progress algorithm, NOT yet approved as a fixed formula:**
-
-1. Store every genuine measurement with measured timestamp, normalized `weightKg`, source and stable ID; permit corrections with audit safety.
-2. Compute weekly progress using **recorded values over real elapsed time**, with an appropriate rolling-window, smoothed trend or robust aggregation strategy. Define day/timezone boundaries and treatment of multiple same-day measurements before coding. Never force observations into seven-day-only data rows.
-3. If observations are too sparse, stale or conflicting for a reliable weekly-rate estimate, show **insufficient data** rather than generating a made-up progress number or assuming weight change is zero.
-4. Compare **observed weekly trend** to the user-selected weekly **goal rate**; display all raw measurements and optionally an identifiable trend line separately. Measurements, smoothing, weekly goal and projection must remain distinguishable.
-5. Do not automatically overwrite previously applied calorie/macro targets on each new log. Any recommended adjustment depends on adequate observations, uncertainty and scientifically supported thresholds; apply only via new date-effective target versions under a future approved update policy.
-6. If the user edits a historical weight measurement, update affected **derived trend estimates** without silently rewriting the targets that applied in historical days.
-7. **Health boundary:** These unrestricted **manual** weight logs and weekly weight-goal evaluations are separate from optional read-only HealthKit/Health Connect imported weights for Burn. Import and deduplication must not be presumed authorized to replace the manual log series.
-8. Reminders are **not required or approved** merely because progress is evaluated weekly. Explicitly remove any requirement that the user weigh in once per week.
-
-**OPEN:** exact weekly goal pace options and individualized safety bounds; rolling vs calendar week; slope/averaging/robustness method; sparse-data minimums; time-zone rules; goal target update thresholds, confirmation and frequency. Research evidence plus user approval required before locking numerical controls.
+The UI must retain every source measurement separately from its smoothed weekly trend, handle sparse history honestly, and keep historic target versions unchanged when logged weights or future recommendations change. No per-week required write, scheduled weekly weigh-in job or arbitrary Firebase request is necessary.
 
 ## 8. UX and privacy requirements for future development
 
@@ -150,24 +130,20 @@ A pass/fail status, tolerance or adherence threshold is **not defined here**. Th
 
 ## 9. Implementation work packages and required tests (no authorization to implement)
 
-1. **Contract/engine review:** finalize age eligibility, activity categories/multipliers, weekly pace model, deficit/surplus safeguards, macro recommendation formula and rounding; validate against independent examples and boundary cases. One deterministic versioned engine must calculate suggestions for every platform, not different algorithms per device.
+1. **Evidence-backed engine implementation:** Start from the [complete v1 technical specification](EVIDENCE_BASED_TARGET_ENGINE_V1.md)—including age/eligibility policy, four activity multipliers, goal pace presets, capped initial calorie math, coherent macro formulas and rounding. Independently test published formulas and engineered safeguards on boundary cases. One deterministic versioned engine must calculate recommendations on every platform; do not independently reinvent coefficients.
 2. **Auth and onboarding:** provider-compliance review; Firebase UID/email treatment, create/resume flow, data entry validation and normalized storage; skip optional identity fields; save first weigh-in and initial target revision idempotently.
 3. **Profile and target revisions:** decide schema/indexes/security rules, profile migration, manual overrides, effective-day resolution, correction policy and multi-device edit semantics; ensure low read/write overhead.
-4. **Unrestricted weight logs + weekly-goal evaluation:** accept/show all measurements at any frequency, derive a scientifically defensible weekly progress rate only when observations support it, and avoid noisy automatic target shifts.
+4. **Weight logs and weekly goal progress:** Implement unrestricted timestamped logging and every-entry display; derive a weekly trend using the v1 28-day robust slope baseline and apply bounded, reviewed recommendation suggestions rather than automatic changes on each reading.
 5. **Offline and costs:** avoid repeated BMR/TDEE recomputation writes; use date-scoped historical target reads/cache, load only changed revisions, bound listeners and test simultaneous devices, offline edits, timezone change and subscription expiry without losing target history.
 6. **Cross-platform QA:** desktop browser, mobile browser, installed PWA, native iOS and Android. Verify conversions, local-day boundaries, birthday changes, same-day vs next-day target policies once decided, edits to historical logs, invalid/missing fields, cached browser eviction, account linking and data privacy.
 7. **Acceptance invariants:** A 2,000-kcal historical day remains attached to that target after a future change to 1,800; old macro targets also remain unchanged. Missing/unknown nutrients never become zeros, a user override survives recalculation, and a new weight log never rewrites prior applied targets; all raw weight logs remain visible while weekly goals use only valid derived trend evidence. Report implemented, runtime-tested and deployed status separately.
 
-## 10. Explicit decisions still to finalize before production coding
+## 10. Decisions now made by the assistant vs remaining implementation validation
 
-1. Age/eligibility and minors policy, supported birthday range and special leap-day rule.
-2. Final Google/magic-link login decision and iOS App Store login-compliance approach.
-3. Activity-level choices, calculation multipliers and Burn/Health contribution.
-4. Weekly goal pace selection (required setting vs recommended default), valid lose/gain pace ranges and target-weight consistency.
-5. Calorie deficit/surplus equations, safety floors, macro distribution, protein/fat policies, precision/rounding, energy consistency.
-6. Which derived values, if any, can be manually overridden (BMR/TDEE vs applied kcal/macros), and per-field vs entire-set override semantics.
-7. Whether changes take effect today/tomorrow; how backdated user corrections work without inadvertently shifting history.
-8. Weekly **goal-rate** evaluation method, sparse-data treatment, trend interval, smoothing, adaptation thresholds, automatic apply vs confirmation and any separately approved optional notifications. Logging itself remains unrestricted.
-9. Exact Firebase rules/schema, offline data/merge strategy, user time zone, legacy mapping, data retention, encryption/storage expectations and deployment validation.
+The prior list of unanswered activity coefficients, goal rates, macro formulas, change thresholds and calculator details is **superseded by [Evidence-Based Target Engine v1](EVIDENCE_BASED_TARGET_ENGINE_V1.md)**. These are no longer questions to bounce back to the user. The assistant has supplied research citations, explicit working formulas, constraints and tests.
 
-**Do not convert these open items into arbitrary defaults, code, silently approved UX or clinical advice.** The approved input inventory, calculations needed, history invariants, and weekly rhythm are documented here so implementation planning can proceed coherently.
+**Remaining engineering tasks, not user homework:** Verify exact Firebase schema/rules and current production migration, run independently checked calculation fixtures, test offline multi-device date-effective targets and rounding, validate potential clinical/safety and privacy limitations with relevant expertise, implement compliant authentication choices (including iOS sign-in rules) and conduct actual cross-platform performance/UX validation. Formal release requires explicit coding/deployment authorization.
+
+**User approval remains relevant for actual product tradeoffs** such as substantially altering the selected onboarding flow, paid features or health-data scope; the user should not be asked to choose arithmetic coefficients without a reason.
+
+**Documentation complete as a handoff; runtime implementation and deployment not performed.**
