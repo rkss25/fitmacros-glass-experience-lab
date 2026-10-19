@@ -3,6 +3,8 @@
 **Discussion checkpoint:** 19 October 2026  
 **Status:** Approved local USDA and barcode architecture plus **universal signed-in Free/Premium cloud account sync**, Free-ad-supported/Premium-ad-free business direction and cross-stack cost optimization. Mechanisms, quotas, ad service, retention and pricing remain undecided. **Documentation only**, no production change.
 
+**Implementation/UI boundary:** The [Production Logic Reuse & New UX Policy](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) is locked. Firebase data/services, security, Auto-Log and ads infrastructure are logic reuse candidates; existing production screens, navigation, styling, placements and Modernization Preview are **not UX templates**. Connect independently designed Lab experiences through UI-neutral contracts.
+
 ## 1. Decision ledger — no silent approvals
 
 ### Approved directions
