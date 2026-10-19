@@ -18,7 +18,7 @@ The authoritative approved nutrient inventory is [docs/NUTRITION_TRACKING_SPEC.m
 
 The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md) **locks read-only Apple HealthKit / Android Health Connect imports solely for Burn estimation**: steps, workouts, workout duration (part of workout records), active energy burned, and body weight. Do not import nutrition or any other health metrics; do not invent Burn calculations, sync behavior, or further permissions. No native integration has been implemented.
 
-The approved local food-catalog decision and the **not-yet-approved** Premium sync model are distinguished in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Do not silently lock proposals about subscription tiers, billing prices, deletion/retention policy or exact sync cadence. The FoodData Central/Open Food Facts hybrid and local search approach is a design direction only, not implemented production functionality.
+Approved local catalog routing and **universal cloud-backed personal records/synchronization for signed-in Free and Premium users** are in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Supersede Free-local-only and Premium-only sync/recovery proposals. Free ad-supported, Premium ad-free, higher Premium Photo/Text/Voice assisted logging allowances and server-backed Auto-Log are approved product directions. Do not silently finalize prices, ad networks/formats, quotas, retention, consent, conflict resolution or sync mechanism. Documented architecture is not implementation.
 
 ## Locked food lookup and AI boundary
 
@@ -27,6 +27,16 @@ The approved local food-catalog decision and the **not-yet-approved** Premium sy
 - **Generative-AI invocation allowed only in explicitly selected photo-scan logging, text-assisted logging and voice-assisted logging.** Do not confuse on-device ML barcode decoding with Gemini usage, or an AI-assisted text logging prompt with the normal non-AI food search field.
 - Keep normal food search and the optimized barcode-hit pipeline consistent on iOS, Android, desktop/mobile web and installed PWA. **Do not enforce a rigid provider-first request order that ignores a trusted local barcode hit.**
 - Detailed authoritative lookup workflow: [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Product policy is approved; implementation remains unauthorized.
+
+## Approved cloud and financial guardrails
+
+- **Every signed-in Free and Premium user** has cloud-stored nutrition history and automatic cross-device access/synchronization across desktop/mobile browser, PWA, iOS and Android. Ordinary sync must not stop at Premium expiry. A separate snapshot-based Free backup product is superseded.
+- **Keep offline logging fast and safe.** Evaluate Firebase's existing native and web offline persistence before introducing independent personal-record SQLite/IndexedDB stores and custom outboxes. A local **food catalog** remains a separate approved requirement. Cache loss, offline replay, conflict/deletion semantics, per-user access and data integrity need runtime tests.
+- **Do not pretend current Functions auto-sync.** Audited production `daily_logs` are server-owned and denied to direct Firestore client access; choose a secured SDK migration or a deliberately implemented sync adapter, validating rules/entitlements/operations. Preserve centralized Premium Auto-Log and server-created entries.
+- **Free can display restrained advertisements, Premium must be ad-free**; Free retains ordinary logging, history, Insights, USDA search, barcode, account storage and cross-device sync. Premium adds higher AI allowances and server-backed Auto-Log. No intrusive ads during logging/scan flows; no use of private food/HealthKit/Health Connect data for ad targeting. Decide privacy/age/region/consent and placement separately.
+- **Cost optimize across the system:** Minimize redundant Firestore reads/writes, listener churn, indexing/storage/egress (including inactive users), broad Function triggers, unnecessary catalogs/API fetches and AI calls, while retaining privacy, accuracy, security and reliability. Request batching alone does not reduce per-document bill.
+- **Financial discipline:** Model 1k/10k/100k MAU, Premium conversion, measured Free ad impressions and realized eCPM, Premium net subscription receipts, AI costs, fees and operational expenses. Previous dollar estimates are scenarios, **not verified fitmacros Firebase bills or ad income**.
+- **Approval is not implementation.** Exact sync library, security rules, ad provider, billing prices, entitlements/quotas, cloud retention, and deployed/runtime state are not yet locked. Never modify production without explicit separate authorization.
 
 ## Mandatory agent behaviors
 
