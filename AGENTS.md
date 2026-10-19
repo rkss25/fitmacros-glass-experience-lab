@@ -12,6 +12,12 @@ This is a **design discussion repository**, not permission to build, deploy, mod
 
 If a proposed decision appears inconsistent with Apple guidance, explain the concern and offer a compliant way to achieve the user's objective. Do not silently override a user-approved direction. Clearly distinguish a documented Apple requirement from a judgment call.
 
+## Approved tracking authority
+
+The authoritative approved nutrient inventory is [docs/NUTRITION_TRACKING_SPEC.md](docs/NUTRITION_TRACKING_SPEC.md): **37 exact nutrition metrics**, with clear separation of missing and zero values, source provenance, and no invented health targets or net-carb formula. When describing foods, nutrient icons, the Food Log, or Insights, use that catalog rather than expanding or shrinking it on your own. **No implementation has been approved.**
+
+Apple HealthKit and Android Health Connect connections are intended **only to improve fitmacros' Burn estimation**, not to sync the nutrient catalog. Specific health-store import permissions remain undecided.
+
 ## Mandatory agent behaviors
 
 - **Research before prescribing.** Use official Apple sources. Do not present subjective preferences as Apple requirements.
