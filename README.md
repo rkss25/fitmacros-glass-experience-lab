@@ -1,13 +1,13 @@
 # fitmacros — glass experience lab
 
-**Status:** Design foundation established · 19 October 2026  
+**Status:** Apple-first design foundation + approved nutrition catalog · 19 October 2026  
 **Mode:** Discussion and design only. No app implementation or icon generation has been approved.
 
 ## Direction
 
 Design fitmacros using **Apple's Human Interface Guidelines (HIG) as the primary design authority** and **Apple's Liquid Glass guidance for the functional glass layer and motion**. Study Foodnoms as a real-world reference for clarity and usability, **not** as a template to copy or as an authority over Apple.
 
-We are defining the experience from first principles. This repository contains no approved screen designs, final icon inventory, or production implementation.
+We are defining the experience from first principles. The **37-metric nutrition catalog is approved and documented**; no screen designs, final icon artwork, or production implementation have been approved.
 
 ## Non-negotiable design principles
 
@@ -29,7 +29,13 @@ We are defining the experience from first principles. This repository contains n
 4. Wait for the user's decision. Record approved decisions only, in current project files, when asked.
 5. Inspect design output against Apple guidance, accessibility, structural parity, and the agreed behavior before declaring readiness.
 
-**Next discussion:** Identify the UI icons required for fitmacros, then design an original coherent icon family. No list or art is preapproved yet.
+**Current approved tracking decision:** [37-metric nutrition tracking specification](docs/NUTRITION_TRACKING_SPEC.md), including exact metric names, units, missing-data rules, and open implementation questions. HealthKit / Health Connect are intended **only to improve Burn estimation**, with exact import permissions still to be decided.
+
+**Next discussion:** Continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
+
+## Approved product specifications
+
+- [Nutrition tracking — approved 37-metric catalog](docs/NUTRITION_TRACKING_SPEC.md) — the authoritative nutrient inventory and data integrity rules.
 
 ## Agent instructions and design skills
 
