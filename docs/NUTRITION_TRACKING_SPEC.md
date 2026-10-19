@@ -11,7 +11,7 @@ fitmacros will track a focused but substantial catalog of nutrition information 
 - **Catalog:** 37 individually named nutrition metrics across 6 families. See the precise canonical keys, units, and definitions below.
 - **Normal Food Log emphasis:** calories and protein/carbs/fat. The more detailed values belong in Nutrition Facts and relevant Insights views; exact layouts have not been approved.
 - **Nutrition data provenance:** values may be present, explicitly zero, or unknown. Never invent nutrient quantities to fill blanks.
-- **Health integrations:** Apple HealthKit and Android Health Connect have a separate, **Burn-estimation-only** purpose. No nutrition import/export scope has been approved. Do not conflate dietary calories with active energy burned.
+- **Health integrations:** The [approved Burn-only health specification](HEALTH_INTEGRATION_SPEC.md) allows **read-only** imports of steps, workouts and their duration, active energy burned, and body weight. Health nutrition import/export is **outside the approved scope**. Do not conflate dietary calories with active energy burned.
 - **Future expansion:** adding nutrients requires a new decision and a deliberate catalog/version update. A data source exposing additional fields does **not** silently enlarge the product's supported catalog.
 
 ## 2. Approved catalog — exactly 37 metrics
@@ -120,7 +120,7 @@ These requirements protect the agreed tracking purpose. They are design/data rul
 - Net-carb formula or rules for presenting source-reported versus calculated net carbs.
 - Food-moisture-derived water versus explicit hydration logging rules.
 - Source priority, confidence rules, data-provider contracts, rounding/precision, user-facing unit switches, and syncing details.
-- Actual Apple HealthKit / Android Health Connect permission list, Burn inputs and calibration algorithm, or nutrition data exchange. **The confirmed integration goal is to improve Burn estimation only**; import-field selection should be approved separately.
+- The five approved Apple HealthKit / Android Health Connect **Burn inputs and corresponding read permissions are documented separately** in [HEALTH_INTEGRATION_SPEC.md](HEALTH_INTEGRATION_SPEC.md). Burn calibration algorithms, source priority, sync/retention, and native implementation remain undecided. Health nutrition data exchange is excluded.
 
 ## 6. Acceptance for future authorized implementation
 
