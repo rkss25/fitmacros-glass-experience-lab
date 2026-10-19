@@ -5,6 +5,8 @@
 
 **Canonical product requirements:** [Onboarding & Goal Management](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md), [37 nutrition metrics](NUTRITION_TRACKING_SPEC.md), [Burn-only native health](HEALTH_INTEGRATION_SPEC.md), [universal cloud account architecture](STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md).
 
+**Reuse versus redesign:** The locked [Production Logic Reuse & New UX Policy](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) permits auditing and adapting correct production domain calculations, never inheriting production onboarding, profile, Insights or Modernization Preview UI. Reusing an equation does not approve its old presentation.
+
 ## A. What is already approved by the user vs chosen here
 
 **User-approved:** Eight onboarding inputs (provider-verified email; DOB; explicitly chosen male/female BMR equation selection; height; current weight; activity level; lose/maintain/gain goal; target weight). Age, estimated BMR and TDEE plus recommended calories/macros must be generated, editable later. Weight logs are **unrestricted, every real entry displayed**; weight-change **goal and progress are expressed per week**. Cloud-backed Free/Premium accounts and dated calorie/macro target histories preserve old-day results; formulas rely on scientific research, not generative AI.
