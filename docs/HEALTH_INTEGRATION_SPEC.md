@@ -11,7 +11,7 @@
 - **Android:** read corresponding observations from **Android Health Connect** with user consent.
 - **Web, mobile browser, and installed PWA:** may display authorized Burn-related values when they become available through the future product architecture, but cannot assume direct access to native HealthKit/Health Connect APIs. Universal personal nutrition-account cloud sync is approved separately; that does **not** authorize uploading or syncing raw HealthKit/Health Connect observations. Health-derived data storage, server transport, cross-device distribution and display still require a distinct privacy decision.
 - **Read-only** as approved scope: no writing nutrients, weight, workouts, calorie targets or other records back into either health platform.
-- **Weekly manual weigh-ins are separate:** The [canonical onboarding and goal-management specification](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) establishes a required initial body weight and a weekly manual weigh-in direction for goal progress. This does not extend or repurpose optional native body-weight reads; the source priority, merging and raw-health sync policy remain undecided.
+- **Unrestricted manual weight logging versus weekly goal evaluation:** The [canonical onboarding and goal-management specification](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) requires an initial body weight, allows users to log and display every weight measurement at **any frequency**, and evaluates **weight-change goals/progress** on a weekly basis. This does not authorize new native health permissions or repurpose optional raw health weight reads; their merging/sync policy remains undecided.
 
 ## 2. Exactly five approved imported measurements
 
