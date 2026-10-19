@@ -19,6 +19,13 @@ Only when the user asks to identify, discuss, design, refine, or generate icons.
 
 Apple advises consistent, recognizable symbols and using common action conventions. Apple's **app icon** rules are different from **interface symbol** rules; do not confuse the two. SF Symbols are a reference for platform legibility and conventions, **not a license to copy an Apple logo or misuse SF Symbols in trademark/app icons**.
 
+## Currently approved direction (not artwork)
+
+- **Lucide** for navigation and standard utility/action icons.
+- **Original fitmacros icons** for nutrition, metrics, and other presentation uses; do not force custom artwork to mimic Lucide's outline-only construction.
+- Related nutrient metrics may share an icon family (vitamins, minerals, sugars, fat subtypes, energy); micronutrients use a coherent shared color treatment. Specific glyphs and colors have **not** been approved.
+- Read [docs/NUTRITION_TRACKING_SPEC.md](../../../docs/NUTRITION_TRACKING_SPEC.md) before planning nutrient icons. The **37 tracked nutrition metrics are not 37 required distinct icons**.
+
 ## Approval-first workflow
 
 1. Ask which screen or action family to inventory **first**.
@@ -31,7 +38,7 @@ Apple advises consistent, recognizable symbols and using common action conventio
 
 ## Guardrails
 
-- Never pre-fill a final inventory or invent symbols without user input.
+- Do not invent a final icon inventory or symbols beyond the user-approved tracking catalog; present mappings and artwork for separate approval.
 - Don't equate all UI icons with app/launcher icon requirements.
 - Don't decorate every icon with circles, fills or glass unless its control role warrants it and the user approves.
 - Don't fabricate SVG/vector assets from a raster preview or assert scalability without checking.
