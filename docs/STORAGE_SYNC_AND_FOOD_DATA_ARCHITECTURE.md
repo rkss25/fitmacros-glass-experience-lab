@@ -82,6 +82,10 @@ These three entry points are separate, usage-metered features. **No generative-A
 
 Search quality matters as much as size: deduplication, food normalization, serving-to-grams conversion and transparent incomplete-nutrient coverage require their own implementation validation.
 
+## Onboarding, profile, weight and target history linkage
+
+The [canonical Onboarding & Goal Management spec](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) defines the **eight required profile/onboarding fields**, derived age/BMR/TDEE/target pipeline, manual user overrides, weekly manual weigh-ins and **date-effective immutable-applied historical targets**. Keep profile inputs, measured weight history, calculated recommendation and applied target revisions distinct while fitting them to a single all-tier Firebase account sync model. Never calculate historical target adherence using the user's newest target. Cost-optimize by caching derived values, coalescing safe edits, and writing target-version changes only when targets actually change; no full-history rereads or gratuitous daily target documents.
+
 ## 4. Universal cloud synchronization — approved product behavior; exact implementation pending
 
 - Free and Premium both retain cloud account history, accessible on other signed-in devices; keep responsive/offline log and Insights from locally available data, with truthful pending sync/errors.
