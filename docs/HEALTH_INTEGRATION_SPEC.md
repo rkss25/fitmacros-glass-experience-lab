@@ -3,6 +3,8 @@
 **Decision date:** 19 October 2026  
 **Status:** **Approved and locked product scope; documentation only.** Native integration, permissions, synchronization, and Burn calculations have **not** been implemented or validated.
 
+**UI/logic boundary:** Follow the locked [Production Logic Reuse & New UX Policy](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). Existing health read and Burn logic may be reused after privacy/scope verification. The new Lab's Health/Burn presentation must be designed independently of existing production screens.
+
 ## 1. Purpose
 
 **The only approved reason for connecting Apple Health and Android Health Connect is to help fitmacros better estimate calorie burn (Burn).** These integrations are an optional source of activity and body-weight observations, not a general health dashboard, nutrition synchronizer, fitness tracker, or replacement for fitmacros' own Burn logic.
