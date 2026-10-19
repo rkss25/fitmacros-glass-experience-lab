@@ -9,7 +9,7 @@
 
 1. A **compact, high-quality curated USDA-based core food library** should be available **locally** on iOS, Android, web and installed PWA, rather than requiring an API call for routine food searches.
 2. **Do not bundle the entire USDA/branded catalog** into the app. Keep an extended **shared indexed online food catalog** for searches missing locally.
-3. **Barcode lookup follows this exact priority:** (1) **fitmacros curated local USDA catalog** (including indexed USDA branded GTIN/UPC records present in the local pack); (2) **fitmacros shared online curated USDA catalog**; (3) **Open Food Facts** as the final external lookup. Cache eligible results without changing source priority, subject to attribution/license constraints. If no source finds the product, offer manual entry. **Never invoke AI for barcode lookup.**
+3. **Barcode lookup is optimized for cache hit, accuracy, response time and cost**, rather than hard-coded to USDA-first source ordering: (1) a local UPC/EAN/GTIN lookup index of previously resolved branded products from permitted sources and any local USDA branded data; (2) a single fitmacros shared indexed barcode lookup across curated USDA branded products and independently licensed, permitted cached Open Food Facts results; (3) a rate-controlled live Open Food Facts product lookup on a miss; (4) manual entry for unresolved or inadequate product data. **No generative AI calls are needed or approved for barcode lookup.** On-device ML-based decoding is allowed as a camera-reading technique, not as generative product inference.
 4. Keep the previously approved **37-metric nutrition catalog** in [NUTRITION_TRACKING_SPEC.md](NUTRITION_TRACKING_SPEC.md). Do not represent missing nutrient data as zero.
 5. HealthKit/Health Connect readings remain **limited to improving Burn estimation** under [HEALTH_INTEGRATION_SPEC.md](HEALTH_INTEGRATION_SPEC.md).
 6. **Normal food search never invokes Gemini or any AI system**, even for zero results or ambiguous food names. It uses the local library, then the shared curated online USDA catalog. **Only three explicit AI-assisted logging modes may invoke Gemini/AI: photo scan, text logging, and voice logging.**
@@ -21,7 +21,7 @@
 - **Free:** local food logging/history/Insights with essential manual export/import; **Premium:** automatic cloud backup, cross-device sync and server-owned scheduled Auto-Log. AI logging should have tier-aware allowances.
 - **Controlled/event-driven sync instead of always-on per-entry cloud writes** wherever safe.
 - **Keep Firebase** for authentication, entitlements, owned records, sync and scheduled Premium jobs until actual cost telemetry justifies re-platforming.
-- **Hard AI boundary:** AI calls are permitted **only** in explicitly initiated **photo-scan logging, text-assisted logging, or voice-assisted logging**; never in ordinary food search, barcode lookup or automatic fallbacks. Meter and budget only those approved AI-assisted logging routes.
+- **Hard generative-AI boundary:** Gemini and other generative/remote AI analysis are permitted **only** in explicitly initiated **photo-scan logging, text-assisted logging, or voice-assisted logging**; never in ordinary food search, barcode product lookup or automatic fallbacks. Conventional image-processing or on-device ML barcode decoding does not count as a Gemini request. Meter and budget only the three approved assisted-logging routes.
 - Proposed prices: **$6/month monthly** or **$48/year ($4/month equivalent)**. These are a pricing intention, **not approved billing configuration**.
 - **Cloud retention after cancellation, manual backup format, precise sync cadence and Free/Premium gates** require explicit approval before being considered locked.
 
@@ -50,14 +50,18 @@ Catalog pack updates should be versioned, integrity-checked, delivered efficient
 3. Food data imported to a log becomes an **independently stable food-entry snapshot**, so later catalog corrections don't silently rewrite historical nutrition.
 4. **No Gemini or any AI at any point in normal search, including empty results, spelling issues, ambiguity or unavailable databases.** Never silently transfer the user into an AI service. Normal food search does not fall back to Open Food Facts.
 
-### Barcode scan — strict source ordering, never AI
+### Barcode scan — optimized lookup, no generative AI
 
-1. **First:** search **fitmacros curated local USDA catalog** (including locally indexed branded GTIN/UPC records).
-2. **Second:** if not found locally, search **fitmacros online curated USDA catalog**, including its branded GTIN/UPC index.
-3. **Third:** if still not found, look up **Open Food Facts** via the authorized, rate-controlled external lookup; cache permitted results under their proper license and attribution.
-4. **No matching product:** offer **manual food entry**. Never invoke Gemini/AI to generate or guess a barcode result.
+**Stage 0 — decode on device:** Read the barcode identifier via a conventional barcode decoder or on-device machine-learning detector/decoder. Normalize UPC/EAN/GTIN variants carefully and preserve the original code. Neither technique requires a Gemini request.
 
-Cache reusable results within the appropriate lookup layers **without changing this required source order**. Respect attribution, data freshness and Open Food Facts ODbL/share-alike obligations; do not silently merge incompatible licenses into a proprietary catalog.
+1. **Local identifier index:** Check the compact local barcode cache and any locally included branded-product barcode records (USDA or legally cached other sources) for a high-confidence hit. A locally cached Open Food Facts product can be returned immediately: **do not needlessly require a USDA request first**.
+2. **Shared indexed identifier lookup:** On a local miss, query a **single fitmacros online barcode index** against curated USDA branded products and independently attributed/licensed eligible reusable Open Food Facts records. This avoids separate sequential round trips to multiple fitmacros datasets. Maintain provider attribution and quality/freshness metadata.
+3. **External source only on miss:** Use the **Open Food Facts live product-by-barcode endpoint** through a rate-controlled service when absent from both indexes, or when an indexed product is unusable and needs refresh. Cache legally permissible responses with TTL/version, source attribution and license boundaries.
+4. **Not found / insufficient nutrition:** Offer **manual entry**. If the user separately elects the existing Photo AI-assisted logging flow, that is a **new explicit user action**, never an invisible barcode fallback.
+
+**Source quality ≠ request order.** A direct barcode identifier match is authoritative for product identity, but the user's serving/nutrient data still needs validation; discrepancies may warrant user confirmation or a separately managed refresh. Prefer fresh, credible records and avoid duplicate products. The exact tie-breaking source precedence can be decided based on measured catalog coverage/quality. Preserve Open Food Facts ODbL/share-alike obligations; do not silently merge incompatible licenses into a proprietary catalog.
+
+**AI separation:** No Gemini/generative analysis, generated product guessing, or AI-driven barcode lookup. On-device ML used solely to locate/decode barcode geometry is allowed.
 
 ### AI-assisted logging — the only AI invocation routes
 
@@ -65,7 +69,7 @@ Cache reusable results within the appropriate lookup layers **without changing t
 - **Text-assisted logging:** explicit AI text-entry flow may invoke Gemini/AI; this is **not the ordinary food search box**.
 - **Voice logging:** explicit voice-assisted flow may invoke Gemini/AI.
 
-These three entry points are separate, usage-metered features. **No AI-based food search, barcode fallback, background automatic enrichment or invisible AI rerouting is approved.** Any new AI entry point requires a separate user approval.
+These three entry points are separate, usage-metered features. **No generative-AI food search, generative barcode fallback, background automatic enrichment or invisible AI rerouting is approved.** On-device barcode recognition may use machine learning to decode the printed identifier without calling Gemini. Any new generative-AI entry point requires separate user approval.
 
 Search quality matters as much as size: deduplication, food normalization, serving-to-grams conversion and transparent incomplete-nutrient coverage require their own implementation validation.
 
@@ -118,10 +122,10 @@ Search quality matters as much as size: deduplication, food normalization, servi
 1. Measure current production usage/cost baseline and validate its deployed functions against repo source.
 2. Create and quality-check curated USDA export with canonical 37-field nullable schema and versioned downloads.
 3. Validate one cross-platform catalog schema with native SQLite and web/PWA IndexedDB search, offline/restart behavior, serving conversions and integrity checks.
-4. Add shared indexed curated USDA search; implement **strict barcode ordering: curated local USDA → fitmacros online curated USDA → Open Food Facts**, with separate source attribution, caching and rate control. **No AI in either lookup path.**
+4. Add shared indexed curated USDA text search; implement **on-device barcode decoding → local cross-source barcode index → one shared indexed barcode lookup (curated USDA plus separately licensed eligible cache) → live Open Food Facts on a miss → manual entry**, with source attribution, caching and rate limits. No **generative** AI on either normal food search or barcode lookup.
 5. Implement on-device canonical food logs/local Insights and persistent mutation queue.
 6. Decide/approve Free/Premium entitlements, trial/expiry/cloud retention, sync semantics and manual backup/restore; only then implement secure premium synchronization.
 7. Preserve and optimize existing premium Auto-Log; connect server-generated log entries to local sync with duplicate handling.
-8. Integrate AI budgets, monitoring and cost gates **only for explicit photo-scan, text-assisted and voice-assisted logging**; test for zero AI calls from normal food search and barcode scanning across iOS, Android, web, mobile web and PWA.
+8. Integrate generative-AI budgets, monitoring and cost gates **only for explicit photo-scan, text-assisted and voice-assisted logging**; verify **zero Gemini/generative-AI calls** from normal food search and barcode scanning across iOS, Android, web, mobile web and PWA.
 
 **No code or deployment is authorized by this document. No pricing, retention period, quota count, or exact sync timer has been silently locked.**
