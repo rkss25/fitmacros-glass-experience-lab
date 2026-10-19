@@ -6,6 +6,8 @@
 
 > **This is the canonical onboarding and goal-management product specification.** The corresponding [Evidence-Based Target Engine v1](EVIDENCE_BASED_TARGET_ENGINE_V1.md) is the single source of truth for assistant-selected **exact technical defaults and research references**. The former `ONBOARDING_BMR_CALCULATION_SPEC.md` remains only a pointer, not a second source of truth. Preserve the distinction between **user-approved product needs**, **researched engineering choices**, and **deployed/tested behavior**.
 
+**Presentation migration boundary:** The [Production Logic Reuse & New UX Policy](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) is locked. Existing production onboarding screens and Modernization Preview are functional/validation references only; do **not** reuse their name step, visuals, navigation or question-by-question UI. Create the new Lab-designed onboarding experience for eight required fields and versioned targets; selectively adapt domain logic only after research and data-history checks.
+
 ## 1. Product intent and approved decisions
 
 - Collect **only the user information required** for personalized starting targets; do not ask for a legal/full name, profile photo, address or phone number as onboarding requirements.
