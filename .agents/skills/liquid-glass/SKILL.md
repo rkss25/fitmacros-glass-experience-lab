@@ -5,6 +5,8 @@ description: Design the navigation/control glass layer in accordance with Apple'
 
 # Liquid Glass material and motion
 
+**No old UI migration:** [new-experience policy](../../../docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). Existing production glass/blur/CSS, old navigation wrappers, control shapes, color choices and animations must not be treated as reusable design material. Apply the current Lab-approved new-glass direction; use production only for UI-neutral logic and behavioral coverage.
+
 ## When to use
 
 Navigation, top bars, toolbars, floating actions, transient controls, context menus, sheets, scrolling behind controls, and material/motion choices.
