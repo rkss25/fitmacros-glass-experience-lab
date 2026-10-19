@@ -5,6 +5,8 @@ description: Keep the same approved fitmacros screen and workflow structure acro
 
 # Cross-platform structural consistency
 
+**New-design-only baseline:** [production logic reuse/new UX policy](../../../docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). Cross-platform parity means the **new approved Lab screen contract**, never visual parity with old production or Modernization Preview. Reusable production backends are allowed; legacy navigation, components and layouts are not a source for this shared design.
+
 ## Scope
 
 Desktop browser, mobile browser, installed PWA, native iOS and native Android. Apple HIG is the primary experience reference even where native Apple Liquid Glass is unavailable.
