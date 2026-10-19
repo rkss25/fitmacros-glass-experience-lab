@@ -9,10 +9,11 @@
 
 1. A **compact, high-quality curated USDA-based core food library** should be available **locally** on iOS, Android, web and installed PWA, rather than requiring an API call for routine food searches.
 2. **Do not bundle the entire USDA/branded catalog** into the app. Keep an extended **shared indexed online food catalog** for searches missing locally.
-3. Barcode matching uses **local/owned indexed records first**, including eligible USDA branded GTIN/UPC data; **Open Food Facts** is the on-demand fallback for missing products. Cache eligible lookup results, subject to attribution/license constraints. Manual entry remains a fallback.
+3. **Barcode lookup follows this exact priority:** (1) **fitmacros curated local USDA catalog** (including indexed USDA branded GTIN/UPC records present in the local pack); (2) **fitmacros shared online curated USDA catalog**; (3) **Open Food Facts** as the final external lookup. Cache eligible results without changing source priority, subject to attribution/license constraints. If no source finds the product, offer manual entry. **Never invoke AI for barcode lookup.**
 4. Keep the previously approved **37-metric nutrition catalog** in [NUTRITION_TRACKING_SPEC.md](NUTRITION_TRACKING_SPEC.md). Do not represent missing nutrient data as zero.
 5. HealthKit/Health Connect readings remain **limited to improving Burn estimation** under [HEALTH_INTEGRATION_SPEC.md](HEALTH_INTEGRATION_SPEC.md).
-6. The user wants a cost-conscious experience across web/PWA/iOS/Android, not redundant backend work for everyday actions. The **local food library design is approved; implementation is not**.
+6. **Normal food search never invokes Gemini or any AI system**, even for zero results or ambiguous food names. It uses the local library, then the shared curated online USDA catalog. **Only three explicit AI-assisted logging modes may invoke Gemini/AI: photo scan, text logging, and voice logging.**
+7. The user wants a cost-conscious experience across web/PWA/iOS/Android, not redundant backend work for everyday actions. The **local food library design and lookup routing are approved; implementation is not**.
 
 ### Proposed architecture for final product approval
 
@@ -20,7 +21,7 @@
 - **Free:** local food logging/history/Insights with essential manual export/import; **Premium:** automatic cloud backup, cross-device sync and server-owned scheduled Auto-Log. AI logging should have tier-aware allowances.
 - **Controlled/event-driven sync instead of always-on per-entry cloud writes** wherever safe.
 - **Keep Firebase** for authentication, entitlements, owned records, sync and scheduled Premium jobs until actual cost telemetry justifies re-platforming.
-- **Meter AI/photo/voice/text assistance** and avoid AI for ordinary keyword search.
+- **Hard AI boundary:** AI calls are permitted **only** in explicitly initiated **photo-scan logging, text-assisted logging, or voice-assisted logging**; never in ordinary food search, barcode lookup or automatic fallbacks. Meter and budget only those approved AI-assisted logging routes.
 - Proposed prices: **$6/month monthly** or **$48/year ($4/month equivalent)**. These are a pricing intention, **not approved billing configuration**.
 - **Cloud retention after cancellation, manual backup format, precise sync cadence and Free/Premium gates** require explicit approval before being considered locked.
 
@@ -32,9 +33,9 @@ These proposed items are the working cost-optimized plan requested by the user, 
 |---|---|---|---|
 | **Local curated catalog** | Cleaned common USDA foods, normalized nutrients and serving data, version/attribution metadata | Offline searchable master catalog | No per-query backend request |
 | **Local personal store** | Logged food, dated entries, user templates/favorites, cached recent products and locally derived Insights, pending sync mutations | Immediate application source of truth | Avoid cloud reads/writes per UI interaction |
-| **Shared online catalog** | Broader USDA catalog, USDA branded barcode index and eligible Open Food Facts cache/index with license boundaries | Search beyond local coverage | One shared catalog, not copied into each user's Firestore tree |
+| **Shared online catalog** | fitmacros curated extended USDA catalog and USDA branded barcode index; any permitted Open Food Facts cache remains distinctly attributed/licensed | Search beyond local coverage; second barcode stage | One shared catalog, not copied into each user's Firestore tree |
 | **Firebase user cloud** | Premium synced changes, authenticated user scope, access entitlements, scheduled Auto-Log and job state | Restore and cross-device continuity | Sync only changed records, avoid redundant triggers |
-| **On-demand provider integration** | Open Food Facts fallback requests; Gemini assistance | Resolve cache misses and interpret unstructured input | Guardrails, caching and monitoring |
+| **On-demand provider integration** | Open Food Facts barcode fallback; Gemini for dedicated photo, text or voice assisted logging only | Final barcode lookup; separate explicit AI logging workflows | Per-source throttling, caching and AI budgets |
 
 **Implementation-neutral packaging:** Native platforms can use SQLite. Web/PWA can use IndexedDB or a suitable SQLite-on-IndexedDB adapter. The same catalog schema and normalization/search semantics should hold across platforms. Browser storage can be cleared/evicted and must not be sold as guaranteed backup.
 
@@ -42,20 +43,29 @@ Catalog pack updates should be versioned, integrity-checked, delivered efficient
 
 ## 3. Food lookup sequence
 
-### Normal food-name search
+### Normal food-name search — never AI
 
-1. Match against **curated local catalog** and **recent/favorite/local user foods**, with ranked names, aliases, serving formats.
-2. If needed, query the **shared indexed expanded catalog** using a bounded request pattern; debounce and cache remote results.
+1. Match **locally** against the curated USDA food catalog and applicable user-created/recent/favorite food records, with ranked names, aliases and serving formats.
+2. When needed, query the **fitmacros shared online curated USDA catalog**, with bounded requests, debouncing and eligible local caching.
 3. Food data imported to a log becomes an **independently stable food-entry snapshot**, so later catalog corrections don't silently rewrite historical nutrition.
-4. **Never call Gemini for plain library keyword search.** AI-assisted free-text interpretation is a separate metered feature.
+4. **No Gemini or any AI at any point in normal search, including empty results, spelling issues, ambiguity or unavailable databases.** Never silently transfer the user into an AI service. Normal food search does not fall back to Open Food Facts.
 
-### Barcode scan
+### Barcode scan — strict source ordering, never AI
 
-1. Query **locally known products/barcodes**, including already resolved user-scanned products.
-2. Look up **shared indexed USDA branded GTIN/UPC** and previously cached permitted branded-product results.
-3. Query **Open Food Facts** only for uncached misses, via a rate-controlled shared backend, subject to published API conditions.
-4. If not found or inadequate nutrition data, offer manual entry without inventing nutrients.
-5. Cache only records that may legally be retained/reused, with provider attribution, freshness and versioning. Maintain ODbL/share-alike compliance for Open Food Facts derivatives—**do not silently mix licenses** into a newly proprietary unified dataset.
+1. **First:** search **fitmacros curated local USDA catalog** (including locally indexed branded GTIN/UPC records).
+2. **Second:** if not found locally, search **fitmacros online curated USDA catalog**, including its branded GTIN/UPC index.
+3. **Third:** if still not found, look up **Open Food Facts** via the authorized, rate-controlled external lookup; cache permitted results under their proper license and attribution.
+4. **No matching product:** offer **manual food entry**. Never invoke Gemini/AI to generate or guess a barcode result.
+
+Cache reusable results within the appropriate lookup layers **without changing this required source order**. Respect attribution, data freshness and Open Food Facts ODbL/share-alike obligations; do not silently merge incompatible licenses into a proprietary catalog.
+
+### AI-assisted logging — the only AI invocation routes
+
+- **Photo scan logging:** explicit photo-assisted flow may invoke Gemini/AI.
+- **Text-assisted logging:** explicit AI text-entry flow may invoke Gemini/AI; this is **not the ordinary food search box**.
+- **Voice logging:** explicit voice-assisted flow may invoke Gemini/AI.
+
+These three entry points are separate, usage-metered features. **No AI-based food search, barcode fallback, background automatic enrichment or invisible AI rerouting is approved.** Any new AI entry point requires a separate user approval.
 
 Search quality matters as much as size: deduplication, food normalization, serving-to-grams conversion and transparent incomplete-nutrient coverage require their own implementation validation.
 
@@ -108,10 +118,10 @@ Search quality matters as much as size: deduplication, food normalization, servi
 1. Measure current production usage/cost baseline and validate its deployed functions against repo source.
 2. Create and quality-check curated USDA export with canonical 37-field nullable schema and versioned downloads.
 3. Validate one cross-platform catalog schema with native SQLite and web/PWA IndexedDB search, offline/restart behavior, serving conversions and integrity checks.
-4. Add shared indexed catalog search plus barcode lookup chain and Open Food Facts license separation, with caching and rate control.
+4. Add shared indexed curated USDA search; implement **strict barcode ordering: curated local USDA → fitmacros online curated USDA → Open Food Facts**, with separate source attribution, caching and rate control. **No AI in either lookup path.**
 5. Implement on-device canonical food logs/local Insights and persistent mutation queue.
 6. Decide/approve Free/Premium entitlements, trial/expiry/cloud retention, sync semantics and manual backup/restore; only then implement secure premium synchronization.
 7. Preserve and optimize existing premium Auto-Log; connect server-generated log entries to local sync with duplicate handling.
-8. Integrate AI budgets, monitoring, and cost gates; test end-to-end and cross-device across iOS, Android, web, mobile web and PWA.
+8. Integrate AI budgets, monitoring and cost gates **only for explicit photo-scan, text-assisted and voice-assisted logging**; test for zero AI calls from normal food search and barcode scanning across iOS, Android, web, mobile web and PWA.
 
 **No code or deployment is authorized by this document. No pricing, retention period, quota count, or exact sync timer has been silently locked.**
