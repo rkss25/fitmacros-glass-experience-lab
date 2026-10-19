@@ -23,9 +23,9 @@ The approved local food-catalog decision and the **not-yet-approved** Premium sy
 ## Locked food lookup and AI boundary
 
 - **Normal food search:** curated local USDA → fitmacros online curated USDA; **zero Gemini/AI calls**, including on search misses. No Open Food Facts general-search fallback is approved.
-- **Barcode scan:** **first curated local USDA**, **then fitmacros online curated USDA**, **finally Open Food Facts**. If all miss, offer manual entry. **Never use Gemini/AI for a barcode lookup or fallback.**
-- **AI invocation allowed only in explicitly selected photo-scan logging, text-assisted logging and voice-assisted logging.** Do not confuse an AI-assisted text logging prompt with the normal non-AI food search field.
-- Keep this routing consistent on iOS, Android, desktop/mobile web and installed PWA. Treat cache behavior as an optimization **within the approved order**, never an excuse to change the order.
+- **Barcode scan:** optimize by checking **local barcode index/cache across permitted sources first**, then **one shared online indexed lookup** (USDA branded GTIN/UPC and separately licensed eligible cached records), then **live Open Food Facts on a miss**, and finally manual entry. **Never use Gemini/generative AI** to guess or look up a barcode. On-device ML is allowed solely for barcode detection/decoding.
+- **Generative-AI invocation allowed only in explicitly selected photo-scan logging, text-assisted logging and voice-assisted logging.** Do not confuse on-device ML barcode decoding with Gemini usage, or an AI-assisted text logging prompt with the normal non-AI food search field.
+- Keep normal food search and the optimized barcode-hit pipeline consistent on iOS, Android, desktop/mobile web and installed PWA. **Do not enforce a rigid provider-first request order that ignores a trusted local barcode hit.**
 - Detailed authoritative lookup workflow: [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Product policy is approved; implementation remains unauthorized.
 
 ## Mandatory agent behaviors
