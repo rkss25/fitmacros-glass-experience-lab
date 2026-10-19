@@ -9,7 +9,7 @@
 
 - **iOS:** read approved observations from **Apple HealthKit** with user consent.
 - **Android:** read corresponding observations from **Android Health Connect** with user consent.
-- **Web, mobile browser, and installed PWA:** may display authorized Burn-related values when they become available through the future product architecture, but cannot assume direct access to native HealthKit/Health Connect APIs. The storage, cross-device sync and display arrangements are **not yet decided**.
+- **Web, mobile browser, and installed PWA:** may display authorized Burn-related values when they become available through the future product architecture, but cannot assume direct access to native HealthKit/Health Connect APIs. Universal personal nutrition-account cloud sync is approved separately; that does **not** authorize uploading or syncing raw HealthKit/Health Connect observations. Health-derived data storage, server transport, cross-device distribution and display still require a distinct privacy decision.
 - **Read-only** as approved scope: no writing nutrients, weight, workouts, calorie targets or other records back into either health platform.
 
 ## 2. Exactly five approved imported measurements
