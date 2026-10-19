@@ -1,20 +1,21 @@
-# Nutrition data and unified logging contract
-## Canonical model
-FoodDefinition {id, name, brand?, ingredients?, baseQuantity, baseUnit, unitConversions[], nutrients, sourceProvenance}; Nutrients is an extensible map of keyed nutrient observations {value|null, unit, basis, source, confidence?}. Null/absent = unknown; numeric 0 = measured/known zero. Store calories, protein, carbohydrate, total fat, saturated/trans fats, fiber, sugars, sodium, potassium, calcium, iron, cholesterol, vitamins and further supported minerals/vitamins; don't force every source to provide all fields. Maintain canonical unit conversions and precision rules: mass versus volume cannot be converted without food-specific density; kcal versus kJ must be normalized; sodium versus salt are not the same label field; per 100 g/ml, per label serving and ingredient yield are separate bases. If no reliable conversion exists, require an explicit compatible unit instead of guessing.
+# Nutrition, foods, logs and source fidelity
 
-LogEntry {id, foodId?, snapshot, localDate, time?, category, quantity, unit, derivedNutrients}; category is Breakfast/Lunch/Dinner/Snack. Recipe {id, ingredients with quantity/unit, yield, derived nutrition}; SavedMeal {id, components}; AutoLogSchedule {id, referenced item, occurrences, recurrence, enabled, exceptions}. Preserve separation of identity, reusable food, recipe, meal, dated log and schedule.
+## Single-source domain
+`src/nutrition.js` owns nutrient catalog, unit conversion, portion scaling, partial coverage aggregation, recipe composition, immutable log snapshots, seven-day dates and schedule deduplication. `src/data.js` supplies mock fixtures; `src/store.js` persists a versioned, user-editable local ledger.
 
-## Unified Nutrition Facts form
-Exactly one editor with every supported nutrient grouped for scannability, not separate macro/micro editors. Fields populate only when source provides evidence. Unknown remains blank. User may correct values. Nutrient units and serving basis are visible. Portion changes scale all known nutrients using a single tested function; values remain null when unknown. Preserve original per-base values and do not compound rounding. Where a label supplies % Daily Value but not a measurable amount, do not silently convert the percentage using an assumed user's limit. Show optional source/accuracy in details, not a verbose AI rationale.
+FoodDefinition: identity + one baseQuantity/baseUnit, optional conversions and density, source provenance, `nutrients: {[key]: number|null}`. Null/absent means unknown; numeric zero means a measured zero. Nutrient groups include calories/protein/carbs/fat, fiber/sugar/net carbs, saturated/trans fat/cholesterol, sodium/potassium/calcium/iron/magnesium/zinc/phosphorus/selenium, vitamins A/C/D/E/K/B6/B12/folate/thiamin/riboflavin/niacin, water/caffeine/alcohol. Units defined centrally.
 
-## Capture and review
-- Search or Ask: searchable food library and natural-language text input.
-- Voice: record/transcript/edit within one coherent surface.
-- Barcode: identify product and available nutrition.
-- Meal photo: infer plausible foods/recipe/ingredients and available nutrients.
-- Nutrition-label scan: OCR nutrition facts into the same editor, including serving size and micro values when present.
-- Quick Entry: manual entry with optional label scan.
-All converge on a shared draft, user verification, portion/unit adjustment, optional ingredient inspection, explicit save-as-food/recipe/meal and/or log. Multi-food results may be separate log entries or a recipe by explicit choice. No required photo retention.
+LogEntry: date/time/meal category, base snapshot, consumed amount/unit and scaled nutrient snapshot. A dated entry is not itself a library definition. Reusable recipes/meals hold compositional food components; AutoLogSchedule has independent day/time/category/amount occurrences and deterministic per-date IDs.
 
-## Data correctness
-Known values scale by quantity; missing data never contributes a fabricated 0 and must be distinguishable in UI from a true zero. Aggregation of incomplete nutrients must report coverage/partial data rather than implying total intake is known. Known recorded components may be summed, but a partial sum is not asserted as total intake; UI labels the coverage. A known zero is valid and visually distinct from missing. A missing nutrient value must not poison other observed nutrient totals. No invented vitamin adequacy limits. Test conversion, 0.25 serving increments where appropriate, unit change, history snapshots, edits, rounding, deduplication and scheduled occurrences.
+## Capture
+The full nutrient form is shared across manual Quick Entry, label sample recognition and all assisted review. Only available fields prefill; missing fields stay blank. In this lab voice/photo/barcode/text/label outputs are **simulation fixtures**, not real provider inference. Captured camera frames are not stored or uploaded.
+
+## Correctness rules
+- Normalize serving basis; preserve original per-base values. Unit changes scale from the same base, not from last rounded output.
+- No cross-density g/ml conversion without a verified density; sodium is not salt; %DV by itself does not establish a measurable nutrient value without reference context.
+- Aggregate known values but preserve the known/total coverage fields. A partial micronutrient sum must not be presented as total daily intake.
+- Historical log edits affect that log only; library food edits cannot rewrite older snapshots.
+- Confirmed AI/label entries are editable; no silent re-analysis overwrites user corrections.
+
+## Remaining gates
+Real OCR/barcode/meal/voice AI provider selection, nutritional source licensing, precise provenance on each nutrient, comprehensive nutrition label unit normalization and real-device scanner/permission life cycle require separate verification. Implemented demo fixtures do not satisfy those external gates.

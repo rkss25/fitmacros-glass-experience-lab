@@ -1,13 +1,7 @@
-# Insights, weight and monetization
-## Widget library
-User-selectable, reorderable widgets for Calories, Carbs, Fat, Protein, Weight, Net Carbs, Fiber, Sugars, Sodium, Water, Caffeine, Alcohol and available vitamins/minerals, plus relevant FitMacros-specific activity/Burn and adherence measures. The exact widget catalog should follow supported source data and must not invent nutrient observations.
+# User-selected Insights and commercial policy
 
-Every widget has seven-day history and opens a metric detail. Use chart forms appropriate to metric: weight trend, nutrient amount bars/line, calories/macros against existing user target, etc. Show incomplete data honestly. Detail supports week/month/year where records exist. The user's Foodnoms reference has free seven-day history with month/year behind premium; reflect this as the **intended experience pattern**, but keep the exact gated durations and entitlement enforcement provisional until product/commercial sign-off. Weight entry/edit is available from Weight widget/details and shared weight-check-in domain; wearable imported weight can use the same domain later.
-
-## Target policy
-Only compare calories/macros with established user goals. Micronutrients are *tracking-only*: observed amounts and trends, no inferred user limits, recommendations, deficiencies, goal rings, percent achieved or red/green adequacy judgments. An absent nutrient value is unknown, not zero.
-
-## Premium policy — provisional
-Potential free tier: usable manual logging, seven-day Insights and a shared quota for metered AI-assisted methods. Potential premium: extended history and higher AI allowances. These are **not approved final price/entitlement rules**. Do not hardcode a competitor price or silently treat the provisional premium duration gate as a settled business policy. Confirm inference/OCR costs, fair usage, app-store fees, geography, trials and commercial viability before implementing pricing/gates. Competitor price observed by user (AED 12/month) is research context, not our subscription price.
-
-Do not display fictional billing transactions or pretend mock paywalls are real.
+- Default metric widgets show seven recorded days and are reorderable, removable and additive. Users can track calories, P/C/F, weight, fiber, sugars, sodium, water and the supported vitamins/minerals, plus activity/Burn observations when present.
+- Tapping opens metric detail, week/month/year period options and metric-appropriate bar/line visuals. Weight check-in and deletion are available from Weight detail; profile weight is updated from a new check-in.
+- Only calories and established macronutrient targets have actual-vs-goal display. Micronutrients are *tracking only*—no invented personal limits, deficiency flags or percent-of-goal. Missing coverage is not proof of zero consumption.
+- History over seven days is currently demonstrated through a mock Premium access state. This is not a settled commercial entitlement. Shared AI quota is also a preview fixture (eight free sample uses; exact real limits undecided).
+- Plan pricing, regional tiers, free trials, backend inference costs, app store fees and legal disclosures must be approved before live billing is built. Existing FitMacros RevenueCat test configuration cannot be imported into this new isolated Lab silently.

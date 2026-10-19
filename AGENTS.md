@@ -1,12 +1,24 @@
-# FitMacros Experience Lab — clean-slate agent instructions
+# FitMacros Experience Lab — Engineering Constitution
 
-1. Read `docs/README.md` then all authoritative documentation, especially `docs/08_FEATURE_PARITY_MATRIX.md` (102 tracked requirements), `docs/06_IMPLEMENTATION_PLAN.md` and the reset decision `docs/product/08_EXPERIENCE_RESET_2026-10-18.md`.
-2. **Do not restore, copy, merge or build upon the rejected Phase 1 UI.** This is a ground-up implementation. The old app source, visual tokens and conflicting docs have been deleted from the reset branch.
-3. `rkss25/fitmacros-prod` is READ-ONLY; do not alter production app, data, providers, authentication, billing or secrets.
-4. Use one canonical food/nutrition domain with nullable micronutrients, serving-basis and provenance, and central portion scaling. Keep food definitions, historical dated logs, recipes, and scheduled Auto-Log separate.
-5. Provide four AI-assisted inputs (text, voice, photo, barcode/meal scan) and manual Quick Entry including label Nutrition Facts capture; converge on one concise editable review. Mock integrations honestly.
-6. Design native-feeling neutral light/dark modes; selective glass navigation, no tinted dark backgrounds, no card soup, no redundant explanatory text. Adapt layout to desktop/mobile rather than stretching mobile.
-7. Insights widgets are user-configurable with 7-day views and detailed history. Micronutrients are tracking-only; never invent limits or treat unknown as zero.
-8. Preserve all 102 parity-matrix capabilities, including Adjustment, Simulator, Brain, Burn, Manage Meals, Profile, public/auth/account/support and native functionality; simplified navigation may not delete features. Treat `docs/08_FEATURE_PARITY_MATRIX.md` as the acceptance inventory.
-9. Validate functionality, accessibility, visuals, performance, PWA and native devices as distinct evidence classes. Do not claim device/browser verification without actual evidence.
-10. Keep source, specs, tests, decision logs and deployment records aligned. All phases are authorized as a goal; incomplete work must be labeled incomplete. The reset branch is currently docs-only. `main` still contains rejected legacy UI and may serve a deployment; do not merge a blank app or declare deployment success. No browser/device QA is passed.
+## Boundaries
+- `rkss25/fitmacros-prod` is read-only; never modify production Firebase, credentials, billing, customer data or deployed services.
+- This Lab is mock-only unless the user separately authorizes real providers. AI recognition, audio transcribing, barcode/OCR, payments, authentication and health data must be unmistakably simulated.
+- Never restore the rejected Phase 1 UI or verbose explanatory dashboard. The clean-slate UI source is newly authored and matches `docs/02_EXPERIENCE_AND_LAYOUT.md`.
+
+## Experience principles
+- Minimal in layout; rich in meaningful color; fluid in motion; premium in execution. Near-neutral light/dark surfaces, selective translucent sheets/navigation and a single coherent navigation system.
+- Food Log / Insights / Library are primary; contextual plus/Search or Ask/mic/scanner action. Advanced features remain discoverable. Never put needless explanatory cards or repeated giant titles in each screen.
+- One concise food review and one Nutrition Facts form. Micronutrients are observational tracking; no invented user limits or adequacy claims. Unknown != zero.
+- Original Lucide-style line icons, no filled backgrounds behind ordinary icons; compact P/C/F and calorie mark. Avoid 3D emojis, unnecessary images, duplicate CTAs and clutter.
+- Adaptive mobile/tablet/desktop, not a stretched desktop version of an iPhone screen. Real 44pt/px+ touch targets where practical, keyboard labels, safe areas, reduced motion, no new console/a11y warnings.
+
+## Domain contracts
+- FoodDefinition has one base serving, units, nullable per-serving nutrient data and provenance. Separate dated category-scoped LogEntry snapshots, Recipe components, SavedMeal components, AutoLogSchedule occurrence IDs.
+- All food quantities are scaled from base, no compounded rounding. Never convert mass/volume without explicit food density; partial source data must retain coverage. Historic logs never change silently when definition changes.
+- Nutrition Facts label scan fills only fields available. Four assisted entry modes and manual Quick Entry converge on the shared verified review.
+- Insights derives from the same ledger as Today/Adjustment, Weight logs live with Weight widget, Simulator cannot overwrite saved profile. Brain's Burn estimate remains authoritative relative to imported platform observations (which are external estimated signals).
+
+## Delivery and evidence
+- New implementation is dependency-free web/PWA source; its native Capacitor shell is not device-tested. Do not claim full iOS/Android or production parity before actual build, source audit, browser and native QA.
+- Read `docs/08_FEATURE_PARITY_MATRIX.md` (102 planned parity requirements) and check statuses honestly. All phases are authorized product targets; source/visual/browser/PWA/native/external integrations have independent gates.
+- Update code/tests/docs and exact commit SHA. Prefer smallest cohesive modules, no hidden external scripts, no duplicate business logic and no source copying from protected prod.

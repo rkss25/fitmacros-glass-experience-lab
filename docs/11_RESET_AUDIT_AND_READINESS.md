@@ -1,25 +1,21 @@
-# Reset audit — findings and readiness
-Audited: 2026-10-18, `experience-reset-20261018` source commit `3992e7b446a2679ce80f54444e576fd941018f9f`.
+# Reset and implementation validation
 
-## Verified facts
-- Reset branch tree had 13 entries: 11 files + 2 directories; no application code, packages, CI workflow, runtime configs or prior component assets.
-- Previous main had 89 tree entries and still owns rejected Phase 1 lab source.
-- GitHub comparison to reset branch reported 56 removed files, 9 new documents and 2 modified root files (before this audit's new documentation changes).
-- Rejected correction PR #1 is closed and unmerged.
-- `main` is still the repository default branch. Do not mistake this reset branch for deployed production.
-- Production `rkss25/fitmacros-prod` is untouched.
+## Baseline and isolation
+The old Lab `main` from 2026-10-18 remains a rejected historical design checkpoint. Clean reset branch `experience-reset-20261018` was created and stripped of that source and conflicting docs. This rebuild is fresh code, not a modification of the rejected UI. Production `rkss25/fitmacros-prod` remains read-only.
 
-## Findings and corrections
-1. **Critical**: No executable app/build/tests/CI on clean branch. Intentional clean slate, but never advertise as deployment-ready. Rebuild all phases.
-2. **Critical**: Documentation authored after deletion initially lacked legacy feature-ID traceability. Rebuilt in `08_FEATURE_PARITY_MATRIX.md`, preserving historical scope and new nutrient/widget requirements.
-3. **High**: Detailed read-only prod source discrepancy notes had been deleted with old plan. New `09_SOURCE_AUDIT_AND_NONREUSE.md` preserves non-UI behavior/provenance.
-4. **High**: No platform-specific evidence matrix; added `10_PLATFORM_ACCEPTANCE.md`.
-5. **High**: Main/default still holds old app; reset is isolated. No forced main deletion while deployment is unknown or could become broken. The migration plan must intentionally update main after a functional tested replacement and validate the Vercel source.
-6. **High**: Original authoritative full-feature and source files no longer in branch; new comprehensive documents are planned behavior, not independent completed real-source audit.
-7. **Medium**: Pricing, free quotas, month/year paywall and AI provider costs cannot be inferred from a competitor screenshot. Listed as decisions.
-8. **Medium**: UI palette and mockup were directionally liked, not precise pixel-locked implementation approval.
-9. **Medium**: External HealthKit/Health Connect/activity data and Brain/Burn model must be incorporated without making micronutrient judgments.
-10. **Medium**: No final complete nutrient schema validation against licensed composition source. Spec requires per-unit provenance, nullable values and coverage.
+## Locally verified after fresh rebuild
+- Zero external runtime JavaScript dependencies; core model and UI authored from scratch.
+- `npm test` passes pure domain regressions (serving, missing nutrients, partial aggregation, conversions, immutable snapshot, recipe coverage, recurrence/dedupe and seeded log consistency).
+- `npm run check` validates JS syntax and scans for accidental direct production-provider endpoints.
+- `npm run build` creates a dependency-free static bundle/PWA assets and runs independent bundling.
+- Real browser *rendering* through an inline Chromium harness: phone 402×874, desktop 1440×900, overlays, comprehensive Nutrition Facts, review, Insights widgets, Weight, Library recipe composition, AutoLog, Simulator and dark theme. No pageerror or console warning encountered in covered interactions; no horizontal overflow in tested phone width.
+- A4 PDF actually generated and parsed by a PDF renderer with correct projection text.
 
-## Next execution gate
-Rebuild the actual product from scratch following the new plan and capability matrix. Preserve the approved information architecture and complete-feature requirement. Deploy and merge only after verified cohesive functioning demo, unless the user separately chooses to publish an intentionally empty placeholder.
+## Known incomplete work and blockers
+- Host Chromium administrator blocks navigation to localhost, file and other URLs. Inline browser rendering bypasses that **for testing only**, not a deployed-site smoke.
+- Vercel deployment of this exact branch, PWA installed behavior, native iOS/Android build and real-device test pending.
+- Real AI/image/voice/barcode/OCR/billing/auth/health integrations intentionally absent per Lab isolation contract.
+- Full 102-capability parity with the protected production app has not been certified. Public-site catalog and Wiki/advanced legacy workflows need further dedicated audit.
+- Final visual approval for this source, performance profiling, accessibility audit and real product release still open.
+
+Never call this a finished cross-platform product until those gates pass. The user asked all phases; continue rather than mislabeling deferred work passed.

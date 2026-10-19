@@ -1,14 +1,7 @@
-# Visual reference and originality policy
-The user provided multiple Foodnoms screenshots (dark/light app, capture bar, scanner, AI recipe review, Nutrition Facts and customizable Insights) and responded positively to a clean FitMacros illustrative mockup.
+# Visual reference policy
 
-## What is approved
-Behavioral lessons: compact Search or Ask bar with mic/scan, contextual sheets, one unified full Nutrition Facts editor, result-first AI review, editable portion/unit, optional ingredient reveal, consistent seven-day widgets and metric details, neutral black/charcoal and pale light modes, compact calorie icon and P/C/F.
+The user showed Foodnoms light/dark, modal stack, macro icon family, voice and scanner, nutrition label handling, AI recipe result, configurable seven-day Insights and Edit Widgets screens. The user strongly valued simple grouping, compact text/mic/scan controls and neutral high-quality materials. They rejected a greenish/blueish tinted first Lab and criticized excessive explanatory copy and overcompact tall-poster mockups.
 
-## What is not locked
-Do not treat the generated collage as a full screen-by-screen approved blueprint. Do not infer a chosen specific brand hue, icon geometry, dashboard grid, navigation labels, pixel-perfect layout or detailed states from it. User approved the cleanliness, requested careful comprehensive layout planning and then all-phase implementation.
+Original FitMacros implementation: neutral charcoal/white palette with persimmon accent (not a cloned Foodnoms design), original brand mark, self-contained line icons and letters for macros, bottom navigation consistency, contextual sheets, typography-first lists, natural scroll and desktop-specific composition. No Foodnoms logo, assets or copied screenshot composition belongs in the source.
 
-## Originality and assets
-Foodnoms designs and screenshots are third-party reference material, not assets to copy or bundle. Create original FitMacros icons, charts, controls, illustrations, interactions and layout adaptations. Photos need not be persisted to support scanning. Do not copy production/private user artwork or production environment into the lab without explicit licensing and authorization.
-
-## Mandatory visual acceptance
-Present real, full screen responsive screenshots for Food Log, Add Food, Nutrition Facts, AI Review, configurable Insights, Library, Settings and advanced flows. Test both themes and realistic populated and empty states; evaluate clarity and aesthetic quality independently of build correctness.
+The illustrative generated mockup was received as clean but *not* an exact pixel-approved design. The resulting app still requires user visual acceptance with actual viewport screenshots.

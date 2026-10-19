@@ -1,0 +1,10 @@
+import {rm,mkdir,cp,writeFile,readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+await rm('dist',{recursive:true,force:true});await mkdir('dist',{recursive:true});
+for(const p of ['index.html','manifest.webmanifest'])await cp(p,`dist/${p}`);
+for(const p of ['src','styles'])await cp(p,`dist/${p}`,{recursive:true});
+await cp('public','dist',{recursive:true});
+let html=await readFile('dist/index.html','utf8');html=html.replace('<script type="module" src="/src/app.js"></script>','<script defer src="/bundle.js"></script>');await writeFile('dist/index.html',html);
+execFileSync('node',['scripts/bundle.mjs'],{stdio:'inherit'});
+await writeFile('dist/robots.txt','User-agent: *\nDisallow: /\n');
+console.log('Dependency-free web/PWA output at dist/.');
