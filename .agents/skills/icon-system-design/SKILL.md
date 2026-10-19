@@ -5,6 +5,8 @@ description: Guide the user-led inventory, design, review and later generation o
 
 # Original UI icon system
 
+**Independent identity:** [new UX policy](../../../docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). Production icons, artwork and icon wrappers are NOT approved assets for the new design merely because they exist. Keep the Lab's Lucide utility-icon/original fitmacros nutrition-icon direction and obtain the user's design approvals. Reuse only appropriate icon-related nonvisual data mappings if audited.
+
 ## When to use
 
 Only when the user asks to identify, discuss, design, refine, or generate icons. This skill **does not authorize icon generation by itself**.
