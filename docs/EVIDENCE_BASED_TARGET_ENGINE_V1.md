@@ -119,7 +119,7 @@ The weekly pace converts to an illustrative target `abs(weightKg * rateFraction)
 6. Profile activity/sex/date/goal edits recompute **future** estimated values; new target revision applies on approved start day; old historical macro and calorie targets remain unchanged.
 7. All five platform contexts: account switching, offline local entries/reconnect, concurrent goal edits, timezones, old-data migration, authenticated ownership and document read/write cost counters.
 
-**Illustrative arithmetic fixture:** 30-year-old male, 175 cm, 80 kg, lightly active (PAL 1.60), losing at 0.50%/week: `REE = 1748.75` kcal/day; `TDEE = 2798.0`; desired 0.4 kg/week → initial heuristic 440 kcal/day deficit; recommended starting intake **2358 kcal/day** (display e.g. 2360 kcal). Protein target ~112 g before rounding, fat ~78.6 g, carb ~300.8 g; these are formula outputs **not medical predictions**.
+**Illustrative arithmetic fixture:** 30-year-old male, 175 cm, 80 kg, lightly active (PAL 1.60), losing at 0.50%/week: `REE = 1748.75` kcal/day; `TDEE = 2798.0`; desired 0.4 kg/week → initial heuristic 440 kcal/day deficit; recommended starting intake **2358 kcal/day** (display e.g. 2360 kcal). Protein target ~112 g before rounding, fat ~78.6 g, carb ~300.7 g; these are formula outputs **not medical predictions**.
 
 ## I. Evidence register (primary/authoritative, with limitations)
 
