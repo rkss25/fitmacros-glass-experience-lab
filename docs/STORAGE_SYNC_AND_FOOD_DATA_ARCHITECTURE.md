@@ -1,7 +1,7 @@
-# fitmacros — local-first storage, food catalog and cost architecture
+# fitmacros — universal cloud storage, offline experience, food catalog and cost architecture
 
 **Discussion checkpoint:** 19 October 2026  
-**Status:** Approved food-catalog direction recorded; recommended storage and subscription behavior identified separately. **Documentation only**; no production implementation, pricing change, billing-tier migration, or Firestore restructuring authorized by this specification.
+**Status:** Approved local USDA and barcode architecture plus **universal signed-in Free/Premium cloud account sync**, Free-ad-supported/Premium-ad-free business direction and cross-stack cost optimization. Mechanisms, quotas, ad service, retention and pricing remain undecided. **Documentation only**, no production change.
 
 ## 1. Decision ledger — no silent approvals
 
@@ -15,29 +15,38 @@
 6. **Normal food search never invokes Gemini or any AI system**, even for zero results or ambiguous food names. It uses the local library, then the shared curated online USDA catalog. **Only three explicit AI-assisted logging modes may invoke Gemini/AI: photo scan, text logging, and voice logging.**
 7. The user wants a cost-conscious experience across web/PWA/iOS/Android, not redundant backend work for everyday actions. The **local food library design and lookup routing are approved; implementation is not**.
 
-### Proposed architecture for final product approval
+### Additional approved account and business directions (19 October 2026)
 
-- **Local-first personal records and local Insights calculations** for all tiers, with automatic Premium cloud synchronization and backup.
-- **Free:** local food logging/history/Insights with essential manual export/import; **Premium:** automatic cloud backup, cross-device sync and server-owned scheduled Auto-Log. AI logging should have tier-aware allowances.
-- **Controlled/event-driven sync instead of always-on per-entry cloud writes** wherever safe.
-- **Keep Firebase** for authentication, entitlements, owned records, sync and scheduled Premium jobs until actual cost telemetry justifies re-platforming.
-- **Hard generative-AI boundary:** Gemini and other generative/remote AI analysis are permitted **only** in explicitly initiated **photo-scan logging, text-assisted logging, or voice-assisted logging**; never in ordinary food search, barcode product lookup or automatic fallbacks. Conventional image-processing or on-device ML barcode decoding does not count as a Gemini request. Meter and budget only the three approved assisted-logging routes.
-- Proposed prices: **$6/month monthly** or **$48/year ($4/month equivalent)**. These are a pricing intention, **not approved billing configuration**.
-- **Cloud retention after cancellation, manual backup format, precise sync cadence and Free/Premium gates** require explicit approval before being considered locked.
+8. **Cloud-backed personal account records for ALL signed-in Free and Premium users**. Every account's nutrition history is available across desktop web, mobile web, PWA, iOS and Android, with automatic cross-device synchronization. No Premium gate for core account data or cloud sync.
+9. **Offline-capable, responsive logging and Insights** with a useful local working set/cache; cloud is authoritative after synchronization. Never promise that a pending offline edit has already been backed up.
+10. **One common cloud synchronization system**, rather than separate Free snapshot/restore/download or Premium-only sync. Premium cancellation/expiry must not pause ordinary account history synchronization; Premium-specific privileges remain separate.
+11. **Free ad-supported / Premium ad-free**. Premium offers higher allowances for the three explicitly selected AI logging modes and server-backed scheduled Auto-Log. Free retains ordinary logs, Insights, history, food-name and barcode lookup, and cloud sync. Ads must not interrupt primary logging/scanning.
+12. **Strong cost efficiency and sustainable unit economics**, including measured Free advertising receipts and Premium net subscriptions, alongside Firestore, Functions, AI, catalogs, API requests, egress, stored histories, security and developer maintenance costs.
 
-These proposed items are the working cost-optimized plan requested by the user, **not** confirmation that product tier behavior, pricing or lifecycle policies have been individually accepted.
+**Explicitly superseded:** Free local-only histories; Premium-only cloud record storage/sync; separate Free backup snapshots; routine backup downloads for device switches; cloud sync pausing on Premium expiry. Do not revive those as approved plans.
+
+### Open details (NOT approved)
+
+- Choose between secure owner-scoped Firestore SDK offline sync and retaining current server-owned daily-log Functions with an explicit sync layer; exact native/web/PWA cache, queries, conflict/deletion/idempotency design and migration remain open.
+- Backup/disaster recovery beyond live sync, account deletion, inactive history retention and user export policy are open. No permanent storage guarantee.
+- Exact ads SDK/network/placements/format/consent, eCPM and fill, subscriber fees, ad privacy and age/region compliance, usage quotas and sync cadence are open.
+- Monthly **$6** and annual **$48** Premium prices remain proposals, not approved billing configuration.
+- Previous costs/revenues are illustrative assumptions, not audited fitmacros production bills or actual ad receipts.
+- AI remains limited to explicitly selected Photo/Text/Voice assisted logging; normal search and barcode lookup never invoke Gemini.
+
+**This approval changes product/documentation direction, NOT deployed code or Firebase behavior.**
 
 ## 2. Separate databases by purpose
 
 | Data layer | Contents | Role | Cost principle |
 |---|---|---|---|
 | **Local curated catalog** | Cleaned common USDA foods, normalized nutrients and serving data, version/attribution metadata | Offline searchable master catalog | No per-query backend request |
-| **Local personal store** | Logged food, dated entries, user templates/favorites, cached recent products and locally derived Insights, pending sync mutations | Immediate application source of truth | Avoid cloud reads/writes per UI interaction |
+| **Local personal working set** | Cached account entries, recent history, favorites and locally computed Insights; eligible pending offline edits | Instant/offline interaction reconciled with cloud | Prefer reliable SDK cache over duplicate custom stores |
 | **Shared online catalog** | fitmacros curated extended USDA catalog and USDA branded barcode index; any permitted Open Food Facts cache remains distinctly attributed/licensed | Search beyond local coverage; second barcode stage | One shared catalog, not copied into each user's Firestore tree |
-| **Firebase user cloud** | Premium synced changes, authenticated user scope, access entitlements, scheduled Auto-Log and job state | Restore and cross-device continuity | Sync only changed records, avoid redundant triggers |
+| **Firebase user cloud (Free and Premium)** | Per-account entries/history, templates, entitlements and server Auto-Log | Canonical shared history and cross-device access for all signed-in users | Owner-scope, bounded reads/listeners, eliminate redundant triggers |
 | **On-demand provider integration** | Open Food Facts barcode fallback; Gemini for dedicated photo, text or voice assisted logging only | Final barcode lookup; separate explicit AI logging workflows | Per-source throttling, caching and AI budgets |
 
-**Implementation-neutral packaging:** Native platforms can use SQLite. Web/PWA can use IndexedDB or a suitable SQLite-on-IndexedDB adapter. The same catalog schema and normalization/search semantics should hold across platforms. Browser storage can be cleared/evicted and must not be sold as guaranteed backup.
+**Separate catalog from account data:** SQLite on native and IndexedDB on web/PWA are candidates for the **locally searchable curated USDA food catalog**; these do not mandate a second personal-record database. Evaluate built-in Firestore offline persistence for personal history first. Browser cache may be evicted/cleared; successful server sync and truthful status matter.
 
 Catalog pack updates should be versioned, integrity-checked, delivered efficiently (including static/CDN hosting where appropriate), and not require reinstalling the entire application. The app must still work with the last valid pack when offline. Avoid assuming every USDA food has all 37 nutrients.
 
@@ -73,19 +82,17 @@ These three entry points are separate, usage-metered features. **No generative-A
 
 Search quality matters as much as size: deduplication, food normalization, serving-to-grams conversion and transparent incomplete-nutrient coverage require their own implementation validation.
 
-## 4. Recommended Premium synchronization contract — awaiting confirmation
+## 4. Universal cloud synchronization — approved product behavior; exact implementation pending
 
-- On-device log is saved and reflected in UI **immediately**; no internet request blocks normal logging or local Insights.
-- Premium account sync uses a **durable local mutation/outbox queue** with stable record IDs and idempotency keys.
-- Sync on meaningful **events** (e.g., app foreground/resume, return to connectivity, explicit action, sensible throttled/background opportunities), not one operation for every keystroke or UI update. A fixed cadence is **not** approved.
-- **Coalesce repeated modifications** to the same unsynced record when safe, but do not lose edits, deletions or ordering; batch transport where available, while remembering Firestore still bills **per document read/write**, not per batch.
-- Avoid whole-history downloads: incremental change cursors, revision metadata, authoritative timestamps, tombstones/deletion support and conflict resolution must be designed and tested. Do not rely on unsafely overwriting last-writer copies.
-- Local Insights calculate from canonical local entries/aggregates and update incrementally. Reconciliation must preserve numeric consistency with cloud entries from other devices.
-- A free user or expired Premium user should **not lose local records**; local logging/Insights continue to work.
-- If a trial is canceled, active trial privileges last until **actual entitlement expiration**, not the cancel action. At expiry, Premium sync pauses; reconnection/re-subscription requires safe reconciliation of local edits.
-- A user who used Premium on several devices may have **different local copies after lapse**. Explicitly explain that cloud-paused devices may diverge and cannot exchange updates until Premium resumes.
-- **No automatic deletion at lapse** without a clearly defined retention/deletion policy, and no unconditional lifetime server retention promise. A manual export/import and recovery/retention policy is a product decision that needs approval before rollout.
-- Treat offline web/PWA as **best effort** storage. A user clearing browser data without backup may lose history; users need a visible warning and manual-export route in a local-only tier.
+- Free and Premium both retain cloud account history, accessible on other signed-in devices; keep responsive/offline log and Insights from locally available data, with truthful pending sync/errors.
+- A consistent all-tier sync path should propagate edits, deletions and server-created Premium Auto-Log without duplicating records. Use stable IDs, safe retries and conflict/deletion rules. Firestore last-write-wins by itself is not adequate for competing edits.
+- **Actual production constraint:** `functions/index.js` serves server-owned food logs, and `firestore.rules` currently blocks direct client read/write of `users/{uid}/daily_logs` and nested entries. Firebase SDK offline persistence does not automatically synchronize custom HTTP Function responses. Compare SDK-native owner-scoped security/migration against preserving server APIs with an explicit reliable offline sync adapter. Do not loosen rules or bypass entitlement/validation safeguards merely to save money.
+- Candidate optimization: Firestore native offline persistence, safe browser cache on trusted devices, narrow/paginated query/listener windows, local derived Insights, safe aggregate updates and avoiding whole-history rereads, idle listeners, duplicate writes and redundant local persistence frameworks.
+- Keep all 37 nutrients nullable when unknown; preserve serving conversion/provenance and historical snapshots in sync and Insights. Never equate missing with zero.
+- Trial cancellation retains Premium-only features until actual entitlement expiry; after expiry, basic cloud records and sync **continue**. Only Premium-specific benefits (ad-free, higher AI allowance, server Auto-Log) change under later approved policy.
+- Server-side disaster recovery, export, account deletion/retention, recovery from permanent deletion and simultaneous edit conflict rules require separate review. Cross-device sync alone is not guaranteed backup from destructive mistakes.
+- Approved HealthKit/Health Connect imports are read-only/Burn-only; do **not** automatically cloud-sync raw imported health records without separate privacy approval.
+- Future validation: iOS, Android, desktop/mobile web and PWA; offline edits/reconnect, browser eviction, multi-device race, auth switching, time zones, unknown nutrients, failed sync, duplicates, deleted entries, server Auto-Log and tier transitions.
 
 ## 5. Server-owned Auto-Log — existing production audit and proposed improvements
 
@@ -106,26 +113,28 @@ Search quality matters as much as size: deduplication, food normalization, servi
 3. Monitor due-queue depth, backlog/latency, per-job operations and failure rates; default job limit of **50** and write limit **100** are operational settings to test before scale.
 4. Do not remove the entry/slot/summary/schedule operations merely to save tiny write fees at the cost of reliability; coalescing or redesign should be evidence-led.
 
-## 6. Cost and measurement principles
+## 6. Cost, advertising and measurement principles
 
-- **AI usage is the key usage-dependent risk**: record per-tier number of requests, model, token/image/audio consumption, failures, retries and dollars. Set budgets/quotas **from measured cost per successful request**, not guesses.
-- **Catalog infrastructure costs are different** from per-search API fees: account for downloads/updates, CDN egress, remote indexes, request rate, and dataset processing.
-- **Firestore cost drivers** include reads, writes, stored/indexed bytes, network transfer, listener churn, transactions, Cloud Functions runtime and background trigger amplification. Delaying writes **alone** does not lower billed document-write count.
-- Store **one shared catalog**, not an independent global food-data copy per user or personal log entry.
-- Track cost per 1,000 monthly active users, per 1,000 Premium users, per AI call, per 1,000 searches/barcodes, per Auto-Log entry, and per active synced user.
-- At proposed pricing, monitor gross-to-net revenue (platform fees, taxes/payment fees and refunds), not just gross subscription price.
-- Previous conversational cost examples were **scenarios, not forecasts or verified production bills**. Review live Firebase/Gemini billing/usage before committing to thresholds.
-- Retain usable manual logging when a free user's AI allotment runs out; avoid suggesting unlimited free AI calls.
+- Budget **all signed-in accounts** (Free and Premium), not only paid ones. Measure Firestore document reads/writes/deletes, indexes, storage (including inactive history), egress, listeners, Functions invocations/CPU and redundant triggers. Batching alone does not lower per-document Firestore fees.
+- Optimize local USDA library packaging, curated online search/cache, barcode shared index hit rate and Open Food Facts on-miss usage. Respect provider licensing and rate limiting; no AI on normal food search/barcode.
+- AI Photo/Text/Voice logging only: meter model, image/audio/text tokens, retries, success rate and cost per successful assisted log. Enforce tier allowances without disabling conventional free logging.
+- Track Free **real ad impressions, fill, opt-in/consent, geography, effective eCPM, ad blocking, network and invalid-traffic adjustments**. Estimate *net* Free contribution after Free marginal costs; do not assume every session displays ads or that any eCPM is guaranteed. Do not target using sensitive nutrition/health records.
+- Track Premium monthly/annual subscription mix, store/payment fees, refunds/taxes, higher AI use and server Auto-Log. $6 monthly/$48 annual is still **proposed pricing**.
+- Build 1k/10k/100k MAU scenarios varying Premium conversion, device/activity, usage, ad fill/eCPM and cloud history age. Always distinguish **published provider rates, measured production usage, assumed workload, estimated bill and unknown costs**; verify project Firebase region/free quotas and price revisions.
+- Use authentication, per-user ownership, relevant app attestation, endpoint rate limits and anomaly/billing monitoring without interfering with essential Free features. Include operational/engineering complexity, not just raw cloud charges.
+- Existing high-priority Auto-Log optimization: skip irrelevant user-profile-triggered schedule rebuilds while preserving central scheduler, eligibility, duplicates and safety.
+- Prior conversational cost/ad projections are illustrations, **not verified invoices or revenue**.
 
-## 7. Implementation sequencing, only when explicitly authorized
+## 7. Future implementation order — ONLY after explicit separate authorization
 
-1. Measure current production usage/cost baseline and validate its deployed functions against repo source.
-2. Create and quality-check curated USDA export with canonical 37-field nullable schema and versioned downloads.
-3. Validate one cross-platform catalog schema with native SQLite and web/PWA IndexedDB search, offline/restart behavior, serving conversions and integrity checks.
-4. Add shared indexed curated USDA text search; implement **on-device barcode decoding → local cross-source barcode index → one shared indexed barcode lookup (curated USDA plus separately licensed eligible cache) → live Open Food Facts on a miss → manual entry**, with source attribution, caching and rate limits. No **generative** AI on either normal food search or barcode lookup.
-5. Implement on-device canonical food logs/local Insights and persistent mutation queue.
-6. Decide/approve Free/Premium entitlements, trial/expiry/cloud retention, sync semantics and manual backup/restore; only then implement secure premium synchronization.
-7. Preserve and optimize existing premium Auto-Log; connect server-generated log entries to local sync with duplicate handling.
-8. Integrate generative-AI budgets, monitoring and cost gates **only for explicit photo-scan, text-assisted and voice-assisted logging**; verify **zero Gemini/generative-AI calls** from normal food search and barcode scanning across iOS, Android, web, mobile web and PWA.
+1. Validate deployed Firebase rules/functions/regions, usage/billing, read/write/storage/egress, active accounts/devices and available ad/AI telemetry against repository audits.
+2. Choose simple secure universal cloud sync: SDK-native cache and owner-scoped access **or** server API with deliberate offline reconciliation; plan migration preserving security, entitlement, correct deletions and conflict semantics. Avoid separate Free backup product.
+3. Implement and test canonical account records, accurate local Insights, bounded listeners/queries and offline/multi-device behavior on all five platforms. Track real document ops and traffic.
+4. Preserve and optimize shared Premium Auto-Log, especially irrelevant profile-write trigger amplification; safely sync server-created entries to all user's devices.
+5. Prepare versioned curated local USDA packs and larger shared online curated USDA catalog; verify 37 nullable nutrients, serving/provenance and bandwidth.
+6. Implement on-device barcode decoding → local permitted index → shared index → rate-controlled live Open Food Facts on miss → manual. No generative AI.
+7. Separately specify/approve privacy-compliant Free ads, Premium ad-free behavior, AI limits, billing, retention and recovery details; test costs, revenue and accessibility without intrusive interruptions.
+8. Meter/gate only explicit Gemini Photo/Text/Voice workflows; retain functional non-AI logging.
+9. Validate actual device/browser offline, account sync, conflict, security, cost, ad and recovery behavior; only then label implementation/runtime gates passed.
 
-**No code or deployment is authorized by this document. No pricing, retention period, quota count, or exact sync timer has been silently locked.**
+**No production code, Firebase deploy, ad network activation, pricing change, or exact numerical quota/retention is authorized by this document.**
