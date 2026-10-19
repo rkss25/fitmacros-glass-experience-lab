@@ -31,6 +31,8 @@ We are defining the experience from first principles. The **37-metric nutrition 
 
 **Current approved tracking decisions:** [37-metric nutrition catalog](docs/NUTRITION_TRACKING_SPEC.md) and [Burn-only HealthKit / Health Connect integration](docs/HEALTH_INTEGRATION_SPEC.md). The approved health inputs are **steps, workouts, workout duration, active energy burned, and body weight**. Native integration is read-only and optional; Burn calculations and sync implementation remain undecided.
 
+**Approved lookup and AI routing:** Regular food search uses **curated local USDA → fitmacros online curated USDA**, without Gemini/AI. Barcode uses exactly **curated local USDA → fitmacros online curated USDA → Open Food Facts**, without Gemini/AI. **Only explicit photo-scan, text-assisted, and voice-assisted logging may use Gemini/AI**; there is no AI fallback for missing food/barcode matches. See [storage and food data architecture](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md).
+
 **Next discussion:** Confirm remaining Free/Premium sync, cloud retention, and trial/expiry policy choices before implementation; continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
 
 ## Approved product specifications
