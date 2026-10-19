@@ -20,11 +20,16 @@ The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md)
 
 Approved local catalog routing and **universal cloud-backed personal records/synchronization for signed-in Free and Premium users** are in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Supersede Free-local-only and Premium-only sync/recovery proposals. Free ad-supported, Premium ad-free, higher Premium Photo/Text/Voice assisted logging allowances and server-backed Auto-Log are approved product directions. Do not silently finalize prices, ad networks/formats, quotas, retention, consent, conflict resolution or sync mechanism. Documented architecture is not implementation.
 
-## Locked onboarding BMR input
+## Approved onboarding, goal history and weekly weigh-in direction
 
-- [Onboarding BMR calculation basis](docs/ONBOARDING_BMR_CALCULATION_SPEC.md): Ask for a required, explicitly selected **Sex (for BMR calculation)**: Male or Female. Save as a private, user-editable `bmrCalculationSex` value (`male`/`female`); use the selected Mifflin–St Jeor male/female equation terms in initial BMR estimates. Do **not** infer the choice from authentication, name or other data, and do not add a separate gender-identity question.
-- Revisions to this field can change **future** estimates, but never silently rewrite targets applied on historical dates. Date-effective goal versions and rules for automatically applying recommended targets still require their own decisions.
-- The complete onboarding flow, formula details beyond sex-specific BMR, safe ranges and weekly check-in logic are **not yet locked or implemented**. Do not treat this limited approval as permission to implement onboarding or edit production.
+**Canonical and mandatory:** [Onboarding & Goal Management](docs/ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md). Never use the former BMR-only note as an independent requirement.
+
+- **All eight required onboarding inputs:** verified email automatically from authentication; explicit birthday; explicit Male/Female **Sex (for BMR calculation)** selection saved as `bmrCalculationSex`; height; current weight; activity level; goal (Lose/Maintain/Gain); target weight. Name/photo/phone/address are not required.
+- **Derived and editable targets:** Compute age from birthday, estimated Mifflin–St Jeor BMR (male/female selection), estimated TDEE and proposed goal-based calories/protein/carbs/fats. Treat BMR/TDEE as estimates; separate current profile, computed recommendation and user-applied targets. Do not silently overwrite manual target overrides.
+- **Historical invariants:** Preserve date-effective calorie + macro target versions and historical daily Insights. A new 1,800-kcal target must not change a prior day's 2,000-kcal target. Save meaningful versions only; avoid duplicative per-day writes, and support safe offline multi-device history.
+- **Weight progress:** Weekly weigh-ins are the user's preferred default rhythm, with optional extra logs and no penalty for missed weeks. Require initial weight and target weight; recalculate recommendations in response to changes without blindly rewriting applied history or reacting noisily to one weight fluctuation.
+- **Respect open decisions:** Exact Google/magic-link-only authentication choice and iOS-compliance; weight pace and deficit/surplus policy; activity factors, macro formulas, underage policy, overrides, apply-today/tomorrow behavior, weight-trend thresholds and Firestore physical schema are NOT locked. Do not invent defaults. No app implementation is authorized.
+- **Privacy/health:** Don't infer sex selection from account data; do not use body or nutritional records for advertising targeting. Weekly manual weights are not automatic import of raw HealthKit/Health Connect measurements.
 
 ## Locked food lookup and AI boundary
 
