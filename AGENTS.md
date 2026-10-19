@@ -20,6 +20,14 @@ The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md)
 
 The approved local food-catalog decision and the **not-yet-approved** Premium sync model are distinguished in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Do not silently lock proposals about subscription tiers, billing prices, deletion/retention policy or exact sync cadence. The FoodData Central/Open Food Facts hybrid and local search approach is a design direction only, not implemented production functionality.
 
+## Locked food lookup and AI boundary
+
+- **Normal food search:** curated local USDA → fitmacros online curated USDA; **zero Gemini/AI calls**, including on search misses. No Open Food Facts general-search fallback is approved.
+- **Barcode scan:** **first curated local USDA**, **then fitmacros online curated USDA**, **finally Open Food Facts**. If all miss, offer manual entry. **Never use Gemini/AI for a barcode lookup or fallback.**
+- **AI invocation allowed only in explicitly selected photo-scan logging, text-assisted logging and voice-assisted logging.** Do not confuse an AI-assisted text logging prompt with the normal non-AI food search field.
+- Keep this routing consistent on iOS, Android, desktop/mobile web and installed PWA. Treat cache behavior as an optimization **within the approved order**, never an excuse to change the order.
+- Detailed authoritative lookup workflow: [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Product policy is approved; implementation remains unauthorized.
+
 ## Mandatory agent behaviors
 
 - **Research before prescribing.** Use official Apple sources. Do not present subjective preferences as Apple requirements.
