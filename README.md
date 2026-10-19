@@ -37,8 +37,11 @@ We are defining the experience from first principles. The **37-metric nutrition 
 
 **Next discussion:** Confirm the secure sync implementation, offline conflicts, backup/recovery and deletion policy, ad formats/consent and subscription limits before implementation; continue user-led icon and tracking design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
 
+**Approved onboarding calculation input:** A required, explicitly selected **Male/Female Sex (for BMR calculation)** choice is saved privately as the user's `bmrCalculationSex` profile value, can be edited later, and must not retroactively rewrite historical targets. See [Onboarding BMR Calculation Basis](docs/ONBOARDING_BMR_CALCULATION_SPEC.md). Other onboarding/calculation details remain in discussion.
+
 ## Approved product specifications
 
+- [Onboarding BMR calculation basis](docs/ONBOARDING_BMR_CALCULATION_SPEC.md) — approved required Male/Female calculation choice, private profile storage and history safety; no runtime implementation.
 - [Nutrition tracking — approved 37-metric catalog](docs/NUTRITION_TRACKING_SPEC.md) — the authoritative nutrient inventory and data integrity rules.
 - [Health integration — approved Burn-only scope](docs/HEALTH_INTEGRATION_SPEC.md) — five read-only measurements, platform mappings, explicit exclusions, and open implementation decisions.
 - [Storage, synchronization and food data](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md) — approved local USDA catalog, hybrid barcode lookup, universal all-tier cloud account sync, Free ad-supported/Premium ad-free direction and cost optimization constraints; technical parameters are still open.
