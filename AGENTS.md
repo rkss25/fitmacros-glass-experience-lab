@@ -12,6 +12,17 @@ This is a **design discussion repository**, not permission to build, deploy, mod
 
 If a proposed decision appears inconsistent with Apple guidance, explain the concern and offer a compliant way to achieve the user's objective. Do not silently override a user-approved direction. Clearly distinguish a documented Apple requirement from a judgment call.
 
+## Locked production logic reuse / new-experience UI boundary
+
+**AUTHORITATIVE:** [Production Logic Reuse & New UX Policy](docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). User explicitly approved **auditing and reusing/refactoring correct production logic only, NOT retaining production UI/UX**.
+
+- Source and adapt domain/engine, Brain, Firebase security/data, API, Auto-Log, auth/billing/ad/consent and data-integrity logic *only where verified correct for the new requirements*. Do not copy/port legacy `fitmacros-prod` screens, layouts, navigation, components, CSS, icons, copy-heavy UI or old Modernization Preview as a visual baseline.
+- The **new Glass Experience Lab design**, HIG-first research and later individually user-approved screens govern all UI/UX. Existing production UI can be audited for missing functions/actions, **not borrowed as a design template**. A functional equivalence check is not visual parity.
+- Maintain UI-neutral contracts separating reusable domain services from presentation; replace legacy visuals without discarding essential behavior. No separate Brain/target calculation path in UI.
+- Continue **isolated mock-data preview-first design** when separately authorized; evaluate real desktop/mobile browser, installed PWA, iOS and Android. Do not touch live accounts, Firebase, billing or advertising in the preview.
+- For each migrated subsystem record `reuse-as-is / refactor / replace / retire` with reasons, risks, tests, and its actual **implemented/verified** state. Reject incompatible legacy formulas/rules despite code reuse convenience.
+- This policy overrides earlier handoff implications that old production or Modernization Preview UI should be preserved. This does not preapprove replacement screen designs or authorize code work.
+
 ## Approved tracking authority
 
 The authoritative approved nutrient inventory is [docs/NUTRITION_TRACKING_SPEC.md](docs/NUTRITION_TRACKING_SPEC.md): **37 exact nutrition metrics**, with clear separation of missing and zero values, source provenance, and no invented health targets or net-carb formula. When describing foods, nutrient icons, the Food Log, or Insights, use that catalog rather than expanding or shrinking it on your own. **No implementation has been approved.**
