@@ -9,6 +9,8 @@ Design fitmacros using **Apple's Human Interface Guidelines (HIG) as the primary
 
 We are defining the experience from first principles. The **37-metric nutrition catalog**, **five Burn-only health inputs**, and **compact curated local USDA food catalog with online lookup fallbacks** are approved and documented. Universal cloud-backed personal records and automatic cross-device access for signed-in Free and Premium users are **approved**. Free is ad-supported; Premium is ad-free, with higher AI-assisted logging allowances and server-backed scheduled Auto-Log. Subscription prices, ad network/placements, data retention, exact sync design and cost thresholds remain undecided. Older Free-local-only/Premium-only sync proposals are superseded. No screen designs, final icon artwork, or production implementation have been approved.
 
+**Locked implementation boundary:** The [Production Logic Reuse & New UX Policy](docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) authorizes *selective reuse of audited, correct domain/backend logic*, **not reuse of existing production UI/UX**. Production and its Modernization Preview are functional/technical inventories, never screen/layout/navigation/art sources of truth. New user-facing experiences are designed exclusively from this Lab direction and later user-approved mockups.
+
 ## Non-negotiable design principles
 
 - Honor Apple's **Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, and Delight**.
@@ -40,6 +42,8 @@ We are defining the experience from first principles. The **37-metric nutrition 
 **Approved onboarding and intelligent target direction:** The [complete Onboarding & Goal Management specification](docs/ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) is the single source of truth for all eight required onboarding inputs (verified email, birthday, Male/Female BMR basis, height, current weight, activity level, lose/maintain/gain goal, target weight), derived age/BMR/TDEE and recommended calories/macros, editable user targets, **unrestricted dated weight logs with weekly weight-goal rate/progress calculations**, and **date-effective historical target preservation**. Research-backed exact engineering defaults are now specified in [Evidence-Based Target Engine v1](docs/EVIDENCE_BASED_TARGET_ENGINE_V1.md), including four PAL choices, weekly lose/gain goal rates, bounded initial calories, complete macro math, robust weight trends, adaptive suggestion criteria and historical versioning. Scientific ranges and assistant-chosen UX coefficients are distinguished. Implementation/security/privacy validation and final auth-provider compliance remain; **no production feature has been implemented**.
 
 ## Approved product specifications
+
+- [Production Logic Reuse & New UX Policy](docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) — locked reuse/refactor/replace boundaries, production comparison references, preview-first design and quality gates.
 
 - [Onboarding & Goal Management — canonical product specification](docs/ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md) — required eight fields, unrestricted weights versus weekly goals, editable targets and history integrity.
 - [Evidence-Based Target Engine v1 — implementable engineering baseline](docs/EVIDENCE_BASED_TARGET_ENGINE_V1.md) — sourced PAL coefficients, starting calorie and macro algorithms, safety/eligibility, weight trend, adaptation gates, worked fixture and tests.
