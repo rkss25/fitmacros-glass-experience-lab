@@ -5,6 +5,8 @@ description: Independently evaluate approved fitmacros UI/UX work against Apple'
 
 # Independent UX quality gate
 
+**Mandatory anti-legacy design gate:** [new UI/logic boundary](../../../docs/PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md). Reject proposed screens that copy old production or the old Modernization Preview merely to preserve visual parity. Verify **new Lab design fidelity** and independently check that production functional behavior was preserved through reusable or adapted nonvisual logic. Legacy appearance is not an acceptance criterion.
+
 ## When to use
 
 Before accepting a mockup, icon family, prototype, interaction, or implementation as final; also when an earlier output needs critique.
