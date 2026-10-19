@@ -4,6 +4,8 @@
 **Status:** **Approved scope** — 37 nutritional metrics (catalog only); implementation has **not** been authorized or verified.  
 **Authority:** Explicit user approval of the 37-metric list in the current design discussion. This document does **not** reinstate any older Lab features, source code, targets, or plans.
 
+**Presentation authority:** The [Production Logic Reuse & New UX Policy](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md) is locked. Current production Food Log, Nutrition Facts and Insights visual designs are **not reused**. Correct 37-metric normalization, data integrity and domain algorithms may be selectively adapted, but UI/UX must follow new Lab decisions.
+
 ## 1. Purpose and boundaries
 
 fitmacros will track a focused but substantial catalog of nutrition information commonly useful for general health and available in food databases. It is **not** limited to what appears on packaged nutrition labels, and it does **not** attempt to track every micronutrient in USDA or other databases.
