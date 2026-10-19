@@ -1,13 +1,13 @@
 # fitmacros — glass experience lab
 
-**Status:** Apple-first design foundation + approved nutrition, Burn-only health and local food-library scope · 19 October 2026  
+**Status:** Approved nutrition, Burn-only health, local food library, universal account cloud sync and Free/Premium monetization direction · 19 October 2026  
 **Mode:** Discussion and design only. No app implementation or icon generation has been approved.
 
 ## Direction
 
 Design fitmacros using **Apple's Human Interface Guidelines (HIG) as the primary design authority** and **Apple's Liquid Glass guidance for the functional glass layer and motion**. Study Foodnoms as a real-world reference for clarity and usability, **not** as a template to copy or as an authority over Apple.
 
-We are defining the experience from first principles. The **37-metric nutrition catalog**, **five Burn-only health inputs**, and **compact curated local USDA food catalog with online lookup fallbacks** are approved and documented. The proposed Free/Premium cloud-sync/retention model and subscription pricing are **not yet separately approved**. No screen designs, final icon artwork, or production implementation have been approved.
+We are defining the experience from first principles. The **37-metric nutrition catalog**, **five Burn-only health inputs**, and **compact curated local USDA food catalog with online lookup fallbacks** are approved and documented. Universal cloud-backed personal records and automatic cross-device access for signed-in Free and Premium users are **approved**. Free is ad-supported; Premium is ad-free, with higher AI-assisted logging allowances and server-backed scheduled Auto-Log. Subscription prices, ad network/placements, data retention, exact sync design and cost thresholds remain undecided. Older Free-local-only/Premium-only sync proposals are superseded. No screen designs, final icon artwork, or production implementation have been approved.
 
 ## Non-negotiable design principles
 
@@ -33,13 +33,15 @@ We are defining the experience from first principles. The **37-metric nutrition 
 
 **Approved lookup and AI routing:** Normal food search uses **curated local USDA → fitmacros online curated USDA**, with **no Gemini/generative AI**. Barcode lookup is optimized by **on-device barcode decoding → local cached/indexed barcodes from permitted sources → one shared online indexed lookup (curated USDA branded and separately attributed/licensed eligible caches) → live Open Food Facts on misses → manual entry**. It does **not** require a rigid USDA-first round trip when a local barcode match already exists. Barcode decoding may use on-device machine learning, but **no Gemini/generative AI**. Only explicitly selected **photo-scan, text-assisted, and voice-assisted logging** may invoke Gemini. See [storage and food data architecture](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md).
 
-**Next discussion:** Confirm remaining Free/Premium sync, cloud retention, and trial/expiry policy choices before implementation; continue the user-led icon and tracking experience design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
+**Approved account architecture:** A shared Firebase-backed account history and efficient offline working set for all signed-in users across desktop/mobile web, PWA, iOS and Android. Optimize actual document reads/writes, listeners, Functions, food API calls, AI and bandwidth; factor privacy-conscious Free advertising and Premium subscription revenue into unit economics. Firestore SDK access and offline persistence must be reconciled with current production server-owned daily-log endpoints and rules before implementing. **No code, ads or sync migration has been implemented.**
+
+**Next discussion:** Confirm the secure sync implementation, offline conflicts, backup/recovery and deletion policy, ad formats/consent and subscription limits before implementation; continue user-led icon and tracking design. Navigation/utility icons use Lucide; nutrition presentation icons are original fitmacros artwork, with related nutrients sharing families. Specific artwork is not approved.
 
 ## Approved product specifications
 
 - [Nutrition tracking — approved 37-metric catalog](docs/NUTRITION_TRACKING_SPEC.md) — the authoritative nutrient inventory and data integrity rules.
 - [Health integration — approved Burn-only scope](docs/HEALTH_INTEGRATION_SPEC.md) — five read-only measurements, platform mappings, explicit exclusions, and open implementation decisions.
-- [Storage, synchronization and food data](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md) — approved local USDA food-library direction, hybrid barcode lookup and separate proposed subscription/sync/cost architecture.
+- [Storage, synchronization and food data](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md) — approved local USDA catalog, hybrid barcode lookup, universal all-tier cloud account sync, Free ad-supported/Premium ad-free direction and cost optimization constraints; technical parameters are still open.
 
 ## Agent instructions and design skills
 
