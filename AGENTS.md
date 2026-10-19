@@ -20,6 +20,12 @@ The approved [Health integration specification](docs/HEALTH_INTEGRATION_SPEC.md)
 
 Approved local catalog routing and **universal cloud-backed personal records/synchronization for signed-in Free and Premium users** are in [docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md](docs/STORAGE_SYNC_AND_FOOD_DATA_ARCHITECTURE.md). Supersede Free-local-only and Premium-only sync/recovery proposals. Free ad-supported, Premium ad-free, higher Premium Photo/Text/Voice assisted logging allowances and server-backed Auto-Log are approved product directions. Do not silently finalize prices, ad networks/formats, quotas, retention, consent, conflict resolution or sync mechanism. Documented architecture is not implementation.
 
+## Locked onboarding BMR input
+
+- [Onboarding BMR calculation basis](docs/ONBOARDING_BMR_CALCULATION_SPEC.md): Ask for a required, explicitly selected **Sex (for BMR calculation)**: Male or Female. Save as a private, user-editable `bmrCalculationSex` value (`male`/`female`); use the selected Mifflin–St Jeor male/female equation terms in initial BMR estimates. Do **not** infer the choice from authentication, name or other data, and do not add a separate gender-identity question.
+- Revisions to this field can change **future** estimates, but never silently rewrite targets applied on historical dates. Date-effective goal versions and rules for automatically applying recommended targets still require their own decisions.
+- The complete onboarding flow, formula details beyond sex-specific BMR, safe ranges and weekly check-in logic are **not yet locked or implemented**. Do not treat this limited approval as permission to implement onboarding or edit production.
+
 ## Locked food lookup and AI boundary
 
 - **Normal food search:** curated local USDA → fitmacros online curated USDA; **zero Gemini/AI calls**, including on search misses. No Open Food Facts general-search fallback is approved.
