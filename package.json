@@ -19,12 +19,14 @@
     "agents:verify": "node scripts/verify-agent-system.mjs",
     "audit": "node scripts/audit-repository.mjs",
     "test": "node --test tests/*.test.mjs",
-    "validate": "npm run agents:verify && npm test && node scripts/verify-platform-gates.mjs",
+    "validate": "npm run agents:verify && npm test && npm run data:verify && node scripts/verify-platform-gates.mjs",
     "release:preflight": "npm run validate && node scripts/verify-release.mjs --remote",
     "deploy:verify": "node scripts/verify-deployment.mjs",
     "test:e2e": "playwright test",
     "serve:web": "node scripts/serve-web.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "postinstall": "node scripts/build-usda-catalog.mjs",
+    "data:verify": "node scripts/verify-usda-catalog.mjs"
   },
   "dependencies": {
     "expo": "~57.0.22",

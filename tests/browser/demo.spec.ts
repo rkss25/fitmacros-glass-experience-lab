@@ -2,12 +2,12 @@ import {test,expect} from '@playwright/test';
 test('real demo food logging and editable Insights survive reload',async({page})=>{
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
- await expect(page.getByText('Today',{exact:true}).first()).toBeVisible();
- await page.getByRole('button',{name:'Food Log'}).first().click();
+ await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await page.getByTestId('today-log-food').first().click();
  await page.getByTestId('food-search').fill('almonds');
  await page.getByTestId('food-usda-almond-12061').click();
  await page.getByTestId('serving-grams').fill('30');
- await page.getByTestId('toggle-nutrition-facts').click();
+ await page.getByRole('button',{name:'View all 37 nutrients'}).click();
  await expect(page.getByText('Minerals')).toBeVisible();
  await page.getByTestId('save-food').click();
  await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
@@ -20,7 +20,7 @@ test('real demo food logging and editable Insights survive reload',async({page})
 });
 test('verified barcode maps only to the bundled matching product',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Food Log'}).first().click();
+ await page.getByTestId('today-log-food').first().click();
  await page.getByRole('button',{name:'Barcode'}).click();
  await page.getByTestId('barcode-input').fill('016000275263');
  await page.getByTestId('barcode-find').click();
@@ -32,7 +32,7 @@ test('verified barcode maps only to the bundled matching product',async({page})=
 test('manual creation, edit and delete are real persisted diary actions',async({page})=>{
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Food Log'}).first().click();
+ await page.getByTestId('today-log-food').first().click();
  await page.getByRole('button',{name:'Create manual food'}).click();
  await page.getByRole('textbox',{name:'Food name'}).fill('QA custom bowl');
  await page.getByRole('textbox',{name:'Serving (grams)'}).fill('100');

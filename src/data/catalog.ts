@@ -1,3 +1,4 @@
+import packedRows from './usda-bundled.generated.json';
 import type {Food,Nutrients} from '../domain/types';
 import {nutrientKeys} from '../domain/types';
 // Every bundled record exposes the complete approved 37-nutrient contract. Only reported
@@ -11,7 +12,7 @@ function item(id:string,name:string,subtitle:string,source:string,sourceUrl:stri
  barcode:string|null,per100:Partial<Nutrients>):Food {
  return {id,name,subtitle,source,sourceUrl,barcode,per100:full(per100)};
 }
-export const foodCatalog:Food[]=[
+const seedCatalog:Food[]=[
  item('usda-banana-9040','Banana','Raw, ripe · 100 g','USDA SR Legacy · NDB 09040',
   'https://fdc.nal.usda.gov/food-search/?query=Bananas%2C%20raw',null,
   {calories:89,protein:1.09,carbohydrates:22.84,total_fat:.33,fiber:2.6,total_sugars:12.23,
@@ -45,5 +46,18 @@ export const foodCatalog:Food[]=[
   total_sugars:5.13,added_sugars:2.6,saturated_fat:1.28,trans_fat:0,
   cholesterol:0,sodium:487,calcium:333,iron:32.31,potassium:641})
 ];
+/** Frozen-source USDA per-100g records imported at npm install from official archives.
+ * Each row: [FDC id, description, 1=FNDDS prepared / 0=SR Legacy, 37 nutrient slots].
+ * Source nulls remain null; no fabricated barcodes or derived net carbs. */
+type PackedRow=[number,string,number,(number|null)[]];
+const bundledFoods=(packedRows as PackedRow[]).map(([fdcId,name,kind,amounts]):Food=>{
+ const per100={} as Nutrients;
+ nutrientKeys.forEach((key,index)=>{per100[key]=amounts[index]??null;});
+ return {id:'fdc-'+fdcId,name,subtitle:kind===1?'Prepared dish · 100 g':'Food / ingredient · 100 g',
+  source:kind===1?'USDA FNDDS 2021–2023':'USDA SR Legacy 2018',
+  sourceUrl:'https://fdc.nal.usda.gov/food-details/'+fdcId+'/nutrients',barcode:null,per100};
+});
+export const bundledFoodCount=bundledFoods.length;
+export const foodCatalog:Food[]=[...seedCatalog,...bundledFoods];
 export const CATALOG_VERSION='usda-lab-2026-10-20-02-37-nutrients';
-export const catalogNote='Bundled USDA demo records support all 37 nutrient fields. A dash means not reported; never an assumed zero. Unbranded values await frozen USDA export reconciliation.';
+export const catalogNote='Authentic USDA FoodData Central ingredient and prepared-food records stored on-device. Each record supports 37 nutrient fields; a dash is unreported, never zero. USDA survey dishes are nutrient records, not editable recipes.';

@@ -22,7 +22,7 @@ export type Profile = {
   weeklyPaceFraction: number; // selected percentage of weight per week; 0 for maintenance
 };
 export type Targets = { effectiveDate: string; calories: number; protein: number; carbohydrates: number; total_fat: number; };
-export type WidgetMetric = 'calories'|'protein'|'carbohydrates'|'total_fat'|'fiber'|'weight'|'entries';
+export type WidgetMetric = NutrientKey|'weight'|'entries'|'streak';
 export type InsightWidget = { id: string; metric: WidgetMetric };
 export type DemoState = { mode: 'welcome'|'active'|'onboarding'; profile: Profile; targets: Targets[];
   entries: LogEntry[]; widgets: InsightWidget[]; };

@@ -33,3 +33,11 @@ Foundation + app CI run [39364655805](https://github.com/rkss25/fitmacros-glass-
 **ACTIVE A — ChatGPT Direct GitHub.** B — Codex Local GitHub-Connected Repo is preserved for native/device and hard debugging when specifically useful. Read [DEVELOPMENT_WORKFLOWS.md](DEVELOPMENT_WORKFLOWS.md). A publishes **one complete prevalidated detached candidate**; B validates in the real local checkout before one normal push. Do not replace either with an improvised third workflow.
 
 The rejected Lab UI and tiny five-food sample are NOT the requested complete Foodnoms-inspired app and large authentic USDA library. Those remain a separate **open** implementation task. Earlier sandbox drafts were not published and are not approved. This change only stores workflow governance.
+
+## Current Foodnoms-inspired corrective implementation candidate — 20 October 2026
+
+User rejected the previous generic Food Log/Insights visual delivery and tiny USDA sample as inadequate. **Workflow A** is selected. The current candidate is not approved until full prepublication checks and rendered UI inspection pass. Foodnoms is a design/interaction reference, not a request to copy its brand/assets: simplified bottom nav, compact meal groups, daily goal rings, inline macro indicators, prominent Add Food, adaptive sheets, nutrient-specific Insights charts and curated offline search. Existing domain targets and local demo CRUD/persistence are retained.
+
+Food catalog now uses official USDA FNDDS 2021–2023 and SR Legacy bulk JSON **at npm install/build time**, packs nutrient records into the shipped app, preserves 37 keys with null for unknown, and keeps verified original sample barcode. No generated JSON is tracked, no runtime API calls or live services; source import requires network at install. See [USDA_LAB_CATALOG.md](USDA_LAB_CATALOG.md).
+
+Release must stay BLOCKED until actual `npm run validate`, USDA coverage check, Expo web export, desktop/mobile Playwright screenshots and critical interaction flows pass on the **detached candidate**. Native device gates remain NOT TESTED until native testing occurs. Never declare interface visually approved based on build alone.

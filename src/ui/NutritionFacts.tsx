@@ -14,7 +14,7 @@ const names:Partial<Record<NutrientKey,string>>={
  vitamin_b9:'Vitamin B9 (Folate)',vitamin_b12:'Vitamin B12'
 };
 function unit(key:NutrientKey){
- if(key==='calories')return 'kcal';if(key==='water')return 'mL';
+ if(key==='calories')return 'kcal';if(key==='water')return 'g';
  if(['cholesterol','caffeine','vitamin_c','vitamin_e','vitamin_b1','vitamin_b2',
  'vitamin_b3','vitamin_b6','calcium','iron','magnesium','potassium','sodium','zinc',
  'phosphorus','copper'].includes(key))return 'mg';

@@ -25,13 +25,16 @@ export function findByBarcode(catalog: Food[], barcode: string): Food | undefine
   if(!candidate || candidate.length<8) return undefined;
   return catalog.find(f=>f.barcode!==null && normalizeBarcode(f.barcode)===candidate);
 }
-export function searchFoods(catalog: Food[], term: string): Food[] {
+export function searchFoods(catalog: Food[], term: string, limit=80): Food[] {
   const q=term.trim().toLowerCase();
-  if(!q) return catalog;
+  const max=Math.max(1,Math.min(500,Math.floor(limit)||80));
+  if(!q)return catalog.slice(0,Math.min(max,24));
   return catalog.filter(f=>(f.name+' '+f.subtitle).toLowerCase().includes(q)).sort((a,b)=>{
-    const ap=a.name.toLowerCase().startsWith(q)?0:1, bp=b.name.toLowerCase().startsWith(q)?0:1;
-    return ap-bp || a.name.localeCompare(b.name);
-  });
+    // Keep user-curated verified branded entries prominent and prefer prefix matches.
+    const rank=(f:Food)=>(f.barcode?-4:0)+(f.name.toLowerCase()===q?-3:0)+
+      (f.name.toLowerCase().startsWith(q)?-2:0);
+    return rank(a)-rank(b)||a.name.length-b.name.length||a.name.localeCompare(b.name);
+  }).slice(0,max);
 }
 export function sumNutrient(entries: LogEntry[], metric: keyof Nutrients) {
   const known=entries.filter(e=>e.nutrients[metric]!==null);
@@ -87,5 +90,11 @@ export function targetsForDay(targets:Targets[],day:string):Targets {
  return active || targets[0] || {effectiveDate:day,calories:0,protein:0,carbohydrates:0,total_fat:0};
 }
 export function widgetLabel(metric:WidgetMetric):string {
- return ({calories:'Calories',protein:'Protein',carbohydrates:'Carbs',total_fat:'Fat',fiber:'Fiber',weight:'Weight',entries:'Food entries'})[metric];
+ const labels:Record<string,string>={calories:'Calories',protein:'Protein',
+  carbohydrates:'Carbs',total_fat:'Fat',fiber:'Fiber',weight:'Weight',entries:'Foods logged',
+  streak:'Logging streak',net_carbs:'Net carbs',total_sugars:'Total sugars',
+  added_sugars:'Added sugars',sugar_alcohols:'Sugar alcohols',
+  vitamin_b1:'Vitamin B1',vitamin_b2:'Vitamin B2',vitamin_b3:'Vitamin B3',
+  vitamin_b6:'Vitamin B6',vitamin_b9:'Folate',vitamin_b12:'Vitamin B12'};
+ return labels[metric]||metric.replaceAll('_',' ').replace(/\b\w/g,char=>char.toUpperCase());
 }

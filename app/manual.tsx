@@ -24,7 +24,7 @@ export default function ManualFood(){
     calories:(values[1]??0)*factor,protein:(values[2]??0)*factor,
     carbohydrates:(values[3]??0)*factor,total_fat:(values[4]??0)*factor}};
   addEntry(makeEntry(food,g,meal,dateKey(),'log-'+Date.now(),Date.now()));
-  router.replace('/food-log');
+  router.replace('/today');
  }
  return <Shell active="/food-log">
   <Heading eyebrow="Food Log" title="Manual food" subtitle="Create an entry without a catalog match."/>

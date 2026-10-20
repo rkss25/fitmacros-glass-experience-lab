@@ -8,7 +8,7 @@ import {colors} from '../src/ui/tokens';
 export default function Settings(){
  const {state,reset,startOnboarding}=useDemo();const [confirm,setConfirm]=useState(false);const router=useRouter();
  return <Shell active="/settings">
-  <Heading eyebrow="Demo workspace" title="More" subtitle="Your preferences and sample data stay on this device."/>
+  <Heading eyebrow="" title="Settings" subtitle="Profile and local demo data."/>
   <Panel style={{gap:19}}>
    <View style={{gap:5}}><Text style={{fontSize:12,color:colors.muted}}>DEMO ACCOUNT</Text>
     <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>{state.profile.email}</Text>
