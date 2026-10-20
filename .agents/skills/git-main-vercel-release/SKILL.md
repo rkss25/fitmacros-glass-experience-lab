@@ -14,6 +14,9 @@ Read `docs/DEVELOPMENT_WORKFLOWS.md`. **A is active**: ChatGPT builds and valida
 ## Prerequisites
 Workflow A: pin latest Lab remote HEAD; no local worktree required. Workflow B: inspect actual local Git worktree, remote and preserved changes. Both require approved scope, prepublication QA and verified Lab Vercel project.
 
+## User-reviewed Lab preview publication
+For the current screen-by-screen Food Log phase, release one complete, functionally tested, accessible **screen-scoped** candidate via active Workflow A. Perform critical desktop/mobile rendered smoke before the guarded main fast-forward; user visually accepts/rejects on the live Lab **after** deployment. Mark the release PREVIEW READY, not VISUAL ACCEPTED. Record separately: Vercel READY at exact SHA versus the deployment-verification GitHub Action result. No reactive half-finished main commits or changing execution workflow mid-task.
+
 ## Procedure
 1. Run `npm run validate`, `npm run audit`, review `git diff` and `npm run release:preflight`.
 2. Only Release Engineer fast-forward commits against latest remote with no `--force`; stop on head change.

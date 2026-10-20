@@ -2,7 +2,9 @@
 
 **Current goal:** Build an excellent, fully interactive fitmacros app with realistic **locally persistent sample data**. The application must have working navigation, real onboarding/validation, food search, serving selection, food diary CRUD, and add/reorder/remove/configure Insights widgets. This is **not** a mockup gallery or a live Firebase app. UX quality and device-adaptive behavior are mandatory release gates.
 
-Read [AGENTS.md](AGENTS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), [rejected historical attempts](docs/REJECTED_LEGACY_ATTEMPTS.md) and [USDA sample-catalog provenance](docs/USDA_LAB_CATALOG.md).
+Read [AGENTS.md](AGENTS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), [rejected historical attempts](docs/REJECTED_LEGACY_ATTEMPTS.md) and [USDA bundled-catalog provenance](docs/USDA_LAB_CATALOG.md), [session learnings](docs/SESSION_LEARNINGS_2026-10-20.md).
+
+**Current status:** 12,682 genuine bundled USDA records and functional first-pass UI are deployed; user visual acceptance is **PENDING**. Next revision: Food Log diary first, one screen at a time. Reference exact implementation SHA `8cd4ec6`, but read latest main. Native runtime NOT TESTED.
 
 ## Local app setup (Node 22.13+ required)
 
@@ -39,4 +41,4 @@ A config file is not proof an agent actually ran. CI validates source structure;
 
 ## Product and environment constraints
 
-The seven original specs are preserved; date-effective historical targets, unlimited weights (weekly **goal pace**, not weekly logs), 37 nutrients and null-vs-zero semantics apply to implementation. Production logic may be tested for reuse but never import the old UI. Native build/simulator and production Vercel connection remain separate verification gates. The Lab Vercel project has had a 403 scope-permission blocker: do not assume Git deployment or use the `fitmacros-prod` project/domain.
+The seven original specs are preserved; date-effective historical targets, unlimited weights (weekly **goal pace**, not weekly logs), 37 nutrients and null-vs-zero semantics apply to implementation. Production logic may be tested for reuse but never import the old UI. Native build/simulator remains NOT TESTED. Lab Vercel deployment was READY at commit `8cd4ec6`, but the separate GitHub deployment-verifier workflow FAILED for missing GitHub Actions configuration. Do not treat that workflow as passed or use `fitmacros-prod` services.

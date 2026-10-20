@@ -10,6 +10,9 @@ Use after UI work or before release, independently from the maker.
 ## Prerequisites
 Get actual commit/build, flow ticket and installed Playwright/real browser or device.
 
+## Lab two-stage acceptance (20 October 2026)
+Before preview publication, verify real mobile/desktop screenshots, functional flows, focus/keyboard/touch and no new touched-scope accessibility/console warnings. Block serious functional or broken-layout defects. For a working Lab preview, mark **PREVIEW READY / VISUAL REVIEW PENDING** and let the user personally evaluate the deployed screen. Only explicit user feedback can mark **VISUAL ACCEPTED**. Start with Food Log / Today; keep other screens out of scope.
+
 ## Procedure
 1. Use desktop and mobile viewport screenshots; test real navigation, keyboard, focus, touch and scrolling.
 2. Review VoiceOver/TalkBack, labels, contrast, dynamic text, reduced motion and safe areas.

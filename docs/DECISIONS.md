@@ -30,3 +30,9 @@ Past instructions demanding user approval for every normal design detail are ret
 ## User-confirmed workflow choice — 20 October 2026
 
 Keep **both** proven workflows. **A — ChatGPT Direct GitHub: ACTIVE** for current Lab implementation; **B — Codex Local GitHub-Connected Repo: AVAILABLE** especially for native apps, device testing and difficult bugs where Codex helps. Intentional selection and task-to-task switching; never silently switch mid-delivery. [Canonical procedures](DEVELOPMENT_WORKFLOWS.md). No change to 8 roles, 17 skills or product contracts; no application changes in this decision-only delivery.
+
+## Superseding session decisions — 20 October 2026
+
+The original table's “not implemented” statuses for the Expo app, functional widgets and substantial USDA library are **historical and superseded**. App source commit `8cd4ec69f4c6407fe8aa1285a8c4e3af53fc7214` implements real demo workflows and **12,682** genuine bundled USDA FNDDS/SR Legacy records with 37 nutrient slots. Functionality, desktop/mobile browser tests and Vercel deployment were verified; the user has **NOT approved the visual design**. The standalone deployment-verifier CI job failed because its Vercel Actions configuration is blank, although the deployment itself is READY at matching SHA. Native and PWA runtime still NOT TESTED.
+
+**New instruction from user:** next development is screen-by-screen revision, **Food Log / Today diary first**. The user personally verifies aesthetics on a live Lab preview; passing tests never imply visual approval. Publish one complete, functionally tested screen iteration via **Workflow A** and gather user feedback before the next screen; **Workflow B** remains available for native/Codex or difficult debugging when selected. Learnings and latest handoff in [SESSION_LEARNINGS_2026-10-20.md](SESSION_LEARNINGS_2026-10-20.md) and [HANDOFF.md](HANDOFF.md). This decision is a documentation update; no application features are modified by it.

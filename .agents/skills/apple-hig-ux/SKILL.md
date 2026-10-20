@@ -10,6 +10,9 @@ Use for screen flows, labels, hierarchy, navigation, content density and interac
 ## Prerequisites
 Read affected spec and current Apple HIG; review real reference imagery without copying.
 
+## Food Log visual-review correction (20 October 2026)
+Study the real current Foodnoms diary and Apple HIG **before** choosing the next layout. One screen ticket at a time: Food Log / Today first; then Food Log search; then portion editor. Preserve accepted app behavior and fitmacros branding; do not import branded assets. Prepublication test real accessible desktop/mobile interactions. The user gives final visual approval **on the deployed Lab**, not from maker assertion or unit tests.
+
 ## Procedure
 1. Identify one primary task, primary action, secondary actions and predictable back/cancel behavior.
 2. Specify loading/empty/error/retry/offline and accessible keyboard/focus/touch behavior, safe area and text scaling.

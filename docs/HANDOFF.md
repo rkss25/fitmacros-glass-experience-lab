@@ -1,43 +1,54 @@
-# fitmacros Lab — first interactive experience implementation (20 October 2026)
+# COPY-PASTE NEXT-SESSION HANDOFF — fitmacros Glass Experience Lab
+Date: 20 October 2026
+Project: `rkss25/fitmacros-glass-experience-lab`
+Branch: `main`
+Implementation checkpoint: `8cd4ec69f4c6407fe8aa1285a8c4e3af53fc7214`
+Live Lab: https://fitmacros-glass-experience-lab.vercel.app
+Workflow: **A — ChatGPT Direct GitHub (ACTIVE)**; B — Codex Local GitHub-Connected Repo retained for native/device/difficult debugging.
 
-## Canonical state
-Repo `rkss25/fitmacros-glass-experience-lab`, branch `main`. **Always fetch live SHA.** Approved objective: real functional premium UI/UX, local sample data, no Firebase / advanced caching / live AI. Current implementation began from UI-free Lab SHA `5b56f79b6c7e0f4da018ca899d112adbd0c54d5e`. Historical rejected branches are documented in [REJECTED_LEGACY_ATTEMPTS](REJECTED_LEGACY_ATTEMPTS.md); never merge or visually reuse them. Production reference `rkss25/fitmacros-prod` is read-only.
+## Your mission
+Continue improving the existing **functional** Lab app **SCREEN BY SCREEN, starting with the Food Log diary/Today screen**. The user reports we are making progress but are still very far from Foodnoms-level visual quality. **Do not treat the current UI as approved.** Preserve the app's functionality, nutrition integrity and current source while improving UX. User will personally verify and approve visuals on the deployed Lab. Do not reopen workflow debates, demand a new tool environment or rewrite the entire application.
 
-## Implemented source scope / test honesty
-Phase 1 app source adds Expo Router entry, mobile/desktop Shell, demo workspace, locally persistent state, complete onboarding inputs and target estimates, real local food search + verified branded UPC lookup, servings and meal assignment, food log CRUD, live Today aggregation, configurable/reorderable/removeable Insights widgets, Library and Settings reset/redo. Data under `src/data/` is deterministic / no live services. This describes **source code**, not confirmed rendered quality.
+## Read first
+1. Fetch live Lab `main`; record new SHA. Do not rely on this handoff's implementation SHA if a later documentation commit exists.
+2. Read `AGENTS.md`, `docs/DEVELOPMENT_WORKFLOWS.md`, `docs/SESSION_LEARNINGS_2026-10-20.md`, `docs/CURRENT_STATE.md`, `docs/QUALITY_GATES.md`, relevant original product contracts, `.agents/skills/apple-hig-ux/SKILL.md`, `design-system-and-visual-craft`, `nutrition-and-food-logging`, `visual-accessibility-functional-qa`, and release skill. Production `rkss25/fitmacros-prod` is reference-only, never a write target.
+3. Review the **actual latest Foodnoms iOS food diary experience and relevant Apple HIG**. Derive task flow, hierarchy, typography, spacing, density, controls and navigation; no copying protected branded assets/code.
 
-Expo versions initially based on production declared Expo ~57.0.22 / RN 0.86.3 / React 19.2.3; dependency installation, `expo install --check`, TypeScript, export and rendered Playwright must be proven by actual CI/device runs before PASS. Run `npm run validate`. Record latest CI against pushed SHA in delivery report. Do not claim native simulator, browser QA, external build or Vercel verification if unavailable.
+## Session accomplishments
+- Published one functional Foodnoms-inspired first-pass app to Lab `main`: compact Food Log with weekly date strip, macro goal rings, grouped meals and Add Food; searchable food and serving editor; USDA Library; customizable Insights; demo welcome/onboarding/Settings.
+- **12,682** official USDA FNDDS 2021–2023 and SR Legacy 2018 food records packaged locally after build, with unique FDC IDs, source provenance, 37 nutrient slots and null-vs-zero handling. FNDDS prepared dishes are nutrition records **not ingredient-list recipes**. Only verified sample UPC retained; no fake barcode coverage, no AI ordinary food search.
+- Preserved locally persistent demo entries/profile/widgets, date-effective targets, diary CRUD and Insights behavior.
+- TypeScript, ESLint, 10 domain tests, USDA integrity checks, Expo web export and **14/14 Playwright desktop/mobile** interactions passed.
+- CI for app commit: Validate Lab foundation PASS `39383221817`; Lab rendered browser QA PASS `39383488684`. Verify Lab deployment FAIL `39383488670` because required GitHub Actions configuration values are blank. **Vercel was independently READY** at same commit via deployment `dpl_7Qd6MQSEcjBopWX9bmqpHazEZB77`.
+- iOS/Android simulator/device, installed PWA and aesthetic acceptance have NOT been completed; be honest.
 
-## Pending critical UX evidence
-- Real iPhone-sized mobile browser and 1200+px desktop screenshot review; design quality MUST be inspected, not inferred from code.
-- Real search → food selection → serving → meal → Save → Today + Insights updates; editing/deleting/restarting/persistence replay.
-- Widget add, reorder, configure, remove and relaunch retention (currently explicit move-up/down instead of drag gesture; check usability, refine).
-- Browser keyboard/accessibility/tap regions/scroll/console + native iOS/Android runtime.
-- Source provenance note: generic-food nutrient figures are rounded working values pending frozen USDA export reconciliation. Branded Cheerios UPC + per-100g record independently corroborated.
-- Installation lockfile and production Expo/web build, offline demo persistence runtime, native simulator and Vercel deployment are release blockers until verified.
+## Critical learnings
+- Keep user-approved **Workflow A**: complete detached candidate, prepublication functional/browser checks, one guarded non-force update of Lab `main`, then exact Actions/Vercel verification. **Workflow B** is available for later native/Codex-heavy work; no ad hoc Workflow C or unapproved mid-task switching.
+- Stop tool loops. Playwright screenshots are review evidence, not a reason to endlessly transfer/encode images. Do not claim independent agent execution if the same AI performed sequential roles.
+- **Separate PREVIEW READY from VISUAL ACCEPTED**. Shipping one functionally tested Lab screen iteration allows the user to assess visuals. The user alone can approve it. Do not block the entire Lab review for subjective preapproval; serious functional/a11y issues must still be fixed before publishing.
+- Preserve accepted interactions and UI outside current ticket. No generic cards/decorative background, redundant explanatory copy, giant simultaneous redesign, or speculative new caching/Firebase.
+- Beware retained hidden route instances and selectors: recent Playwright failures involved duplicate hidden Food Log controls. Tests were changed to visible matches; verify actual focus/overlay/navigation behavior if modifying those components.
+- The bundled USDA source is a build-time network download. Do not describe the clean source checkout as containing 12,682 committed records; built app has offline local search. Performance/bundle costs require measurement.
 
-## Existing Vercel blocker
-Only `fitmacros-glass-experience-lab` project is authorized. ID `prj_G1aTSVUtXPQSZMHi4M9XvQEaY3gE`, team ID `team_xPcMj8sbulV4LPuyj942YEro`. Scoped inspections returned 403; inspect exact Git linkage, branch, SHA and deployment before claiming web release. No production service modifications.
+## Next ticket: FOOD LOG (one screen first)
+**Scope A: Food Log / Today diary only.** Inspect `app/today.tsx`, `src/ui/Shell.tsx`, `src/ui/kit.tsx`, `src/ui/tokens.ts`, `src/data/demo.tsx`, relevant pure domain logic/tests. Compare the deployed desktop and mobile Food Log to current Foodnoms diary UX. Improve visual hierarchy, density, date navigation, calories/macros overview, grouped meals, visible nutrient row values, Add Food affordance, editing affordance, dividers, empty states, and responsive navigation without removing functionality. Account for safe areas, touch targets, dynamic text, keyboard and accessibility.
+**Do not redesign Insights, Library or onboarding concurrently.** Preserve their navigation and data updates.
+**Scope B, only after user feedback/acceptance of diary:** Food Log Add/Search (`app/food-log.tsx`)—search relevance, large USDA data discoverability, category filtering, serving and meal entry flow.
+**Scope C, after that:** Food/serving editor, all 37 nutrients, edit/delete/cancel/return behavior; preserve nutrient snapshots and barcodes.
+Other screens follow later, with user choosing priority.
 
-## Integrated extension — nutrients and workflow proof
-The next direct-to-main increment expands all five bundled USDA foods to the complete 37-key nutrient schema, retaining documented nulls for unreported micro values. Food editor exposes all 37 in Nutrition Facts, manual foods can be created and edited/deleted from their saved nutrient snapshots, and desktop/mobile Playwright workflow tests cover food save, Insights persistence and a verified sample barcode. Recheck exact latest SHA and CI; actual visual quality, PWA/native runtimes and Vercel linkage remain unverified until observed. Historical rejected branches stay excluded.
+## Acceptance procedure for each screen
+1. Build/verify complete revision **off-main** using Workflow A, with zero incidental feature removal or new touched-scope console/a11y warnings.
+2. Run actual relevant tests, Expo TypeScript/lint/build, Playwright phone+desktop actions/screenshots; correct serious bugs first.
+3. Publish **one complete screen-scoped candidate** to Lab `main` (guarded non-force fast-forward, never incremental main fixes).
+4. Verify exact main SHA, CI and Lab Vercel READY SHA/URL. Clearly report independent verifier CI failure if still unconfigured; do not confuse it with deployed READY.
+5. **Let user visually review the live Food Log**. Note specific accepted/rejected details and only then proceed with next screen/subflow. Use the user's review as the aesthetic gate, not maker optimism.
+6. Update current state, decisions, lessons and handoff whenever delivering.
 
-## Rendered QA correction (20 October)
-Real Playwright desktop/mobile screenshots identified a **mobile onboarding vertical flex-shrink defect**, where the first form panel border crossed its bottom input fields. Correct mobile stacked panels by disabling `flex:1` on the narrow screen while retaining desktop equal columns. Add browser assertion that the food editor closes before proceeding to Today and preserve sub-cent micronutrient values during serving scaling (do not round an observed nonzero into fake zero). Retest latest pushed SHA. Browser screenshot evidence is available in the Lab workflow run artifacts; visually inspect it before approval.
+## Limits and known blockers
+- Lab Vercel project: `prj_1lAX4B642GVtOON7h5TprFTNyHIO` (recheck live; older ID in legacy notes is obsolete). Live: `https://fitmacros-glass-experience-lab.vercel.app`.
+- Failed deployment-verification GitHub Action needs `LAB_VERCEL_PROJECT_ID`, `LAB_VERCEL_TEAM_ID`, `LAB_DEPLOYMENT_URL`, `VERCEL_TOKEN`. Do not invent/commit token.
+- No live Firebase, commercial billing, Gemini normal search, barcode camera, device-native PASS or production `fitmacros-prod` writes.
+- Native iOS/Android remain NOT TESTED. User did not approve current aesthetics; do not call the full design complete.
 
-## Verified source/runtime milestone — October 20, 2026
-Foundation + app CI run [39364655805](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/39364655805) passed for commit `e3308d81d7336a3e4a14674b1bc5dfc20b50cb39`: agent/adapter checks, 5 harness tests, 9 domain tests, strict lint and TypeScript, Expo dependency check, Expo static web export, **10/10 real desktop/mobile Playwright tests**. Browser screenshots and report artifact ID `12239285423` were downloaded and inspected. **Visual QA found a persistent/closing food-editor overlay in Today screenshot immediately after navigating from Food Log.** This corrective commit adds route-aware web modal visibility and regression assertion. Reinspect the new exact-commit screenshot after CI; do not count previous screenshot as repaired. Native iOS/Android and Vercel project-deployment linkage remain NOT TESTED/BLOCKED (scope 403); UX approval still pending broader visual review. The previous unsuccessful branches remain rejected and excluded.
-
-## Workflow routing confirmed — 20 October 2026
-
-**ACTIVE A — ChatGPT Direct GitHub.** B — Codex Local GitHub-Connected Repo is preserved for native/device and hard debugging when specifically useful. Read [DEVELOPMENT_WORKFLOWS.md](DEVELOPMENT_WORKFLOWS.md). A publishes **one complete prevalidated detached candidate**; B validates in the real local checkout before one normal push. Do not replace either with an improvised third workflow.
-
-The rejected Lab UI and tiny five-food sample are NOT the requested complete Foodnoms-inspired app and large authentic USDA library. Those remain a separate **open** implementation task. Earlier sandbox drafts were not published and are not approved. This change only stores workflow governance.
-
-## Current Foodnoms-inspired corrective implementation candidate — 20 October 2026
-
-User rejected the previous generic Food Log/Insights visual delivery and tiny USDA sample as inadequate. **Workflow A** is selected. The current candidate is not approved until full prepublication checks and rendered UI inspection pass. Foodnoms is a design/interaction reference, not a request to copy its brand/assets: simplified bottom nav, compact meal groups, daily goal rings, inline macro indicators, prominent Add Food, adaptive sheets, nutrient-specific Insights charts and curated offline search. Existing domain targets and local demo CRUD/persistence are retained.
-
-Food catalog now uses official USDA FNDDS 2021–2023 and SR Legacy bulk JSON **at npm install/build time**, packs nutrient records into the shipped app, preserves 37 keys with null for unknown, and keeps verified original sample barcode. No generated JSON is tracked, no runtime API calls or live services; source import requires network at install. See [USDA_LAB_CATALOG.md](USDA_LAB_CATALOG.md).
-
-Release must stay BLOCKED until actual `npm run validate`, USDA coverage check, Expo web export, desktop/mobile Playwright screenshots and critical interaction flows pass on the **detached candidate**. Native device gates remain NOT TESTED until native testing occurs. Never declare interface visually approved based on build alone.
+**Immediate action:** perform the **Food Log / Today** screen review and one focused complete implementation using Workflow A; deploy so user can inspect it. No extended new planning exercise or another tool-workflow detour.

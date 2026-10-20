@@ -1,12 +1,12 @@
 # Quality gates — UI/UX-first, evidence-driven
 
-**Current Lab objective:** a real, excellent application experience with realistic locally persistent sample data. Passing unit tests, GitHub CI or a deployment by itself never means the UI/UX is acceptable. Every check must be labelled PASS / FAIL / BLOCKED / NOT TESTED / NOT APPLICABLE and cite actual code, command, running build, screenshot or log. Maker self-review is not independent QA.
+**Current Lab objective:** functional preview releases **one screen at a time**, with user-led live visual approval. Green tests or a Vercel READY deployment are not proof of aesthetic approval. Before each preview publish, the AI must run real functional desktop/mobile interaction checks and screen/accessibility smoke, correcting material defects; **the user decides aesthetic acceptance after opening the deployed Lab**. Label unrun checks NOT TESTED, not PASS. Same-executor reviews are not independent.
 
 ## Current experience release gates (Phase 1 and beyond)
 
 | Gate | Evidence required | Block release when |
 | --- | --- | --- |
-| **Visual craft (primary)** | Real desktop and iPhone-sized browser screenshots plus reviewer critique of content hierarchy, typography, spacing, density, navigation, controls and coherent component language | Cluttered/generic decoration, inconsistent/poor UI or obvious visual regressions despite green tests |
+| **Visual craft (two-stage)** | Prepreview: real phone/desktop screenshot smoke for clipped/hidden controls, accessibility and obvious broken layout. Postdeploy: **user review of the actual Lab** for hierarchy, density, style and interaction | Block preview for serious functional/accessibility/broken-layout faults. Do not call the screen VISUAL ACCEPTED until user explicitly approves it |
 | **Real functional flows** | Complete login/demo entry → onboarding → food log; actual add/edit/delete/search/portion/meal actions, validation, back/retry/error and cross-screen updates; no nonfunctional shells | Any presented control fails to perform its advertised action or user data changes fail to propagate |
 | **Widget functionality** | When Insights is built: actually add, remove, rearrange and configure widgets, with reflected data, preferences and restored order on relaunch | Widgets are merely positioned example cards or rearrangement isn't persisted |
 | **Sample-data integrity** | Genuine curated USDA source identifiers, verified GTINs where applicable, stable serving/nutrient values; local search and barcode test fixtures | Invented barcode mappings, missing-vs-zero confusion, generative AI in normal/barcode search |
@@ -15,7 +15,7 @@
 | **Engineering correctness** | Strict TS, lint, domain and integration tests, Expo dependency check, web export + routes, release preflight | Failing tests, unreviewed warnings, false completion labels or wrong release destination |
 | **Source release / deployed Lab** | Exact main SHA and Actions runs; authenticated Lab Vercel project/team/Git link; deployed SHA, correct route and rendered smoke | Wrong project, 403 authorization, unknown SHA, broken deep link or failed smoke |
 
-Review process: Product Experience Director provides an implementable flow/visual contract; Design System Engineer implements cohesive primitives; Cross-Platform Engineer builds working screens; Independent QA challenges screenshots and flows **without accepting maker assertions**. Any serious visual defect returns to the maker; do not advance to the next feature on a low-quality screen. When all roles are fulfilled sequentially by one executor, label review sequential instead of inventing separate reviewers.
+Review process: Product Experience Director provides an implementable flow/visual contract; Design System Engineer implements cohesive primitives; Cross-Platform Engineer builds working screens; Independent QA challenges screenshots and flows **without accepting maker assertions**. Any serious usability defect returns to implementation before preview; the user's visual feedback returns the **same screen** to the next iteration. Proceed to another screen only after user acceptance or their explicit redirection. When all roles are fulfilled sequentially by one executor, label review sequential instead of inventing separate reviewers.
 
 ## Phase 0 and future live-service checks
 
@@ -29,3 +29,7 @@ Review process: Product Experience Director provides an implementable flow/visua
 | Real production deployment | OUT OF SCOPE; Lab Vercel project inspection was 403 |
 
 Direct-main CI runs **after** push; before pushing use local/isolated prepush validation and branch SHA check. GitHub build success cannot approve visual craft and deployment success cannot approve user flow. Preserve production security/cost review skills for later; mock adapters must not touch live services. Roll back/fix critical failures and record accurate outcomes.
+
+## New distinction: preview ready vs visually accepted (20 October 2026)
+
+A **PREVIEW READY** Lab revision is screen-scoped and functionally complete, built off-main and validated with relevant desktop/mobile browser, focus/keyboard/accessible control and console checks, with one guarded publication and exact SHA verification. It can be delivered for user visual review even if subjective aesthetics remain disputed. **VISUAL ACCEPTED** only follows user's explicit approval of deployed screen. Record user's specific rejection/acceptance in CURRENT_STATE and HANDOFF. Do not create fake independent approvals. Native iOS/Android and installed PWA remain NOT TESTED until actual runs. A Vercel READY result and a failed GitHub deployment-verifier Action due missing configuration are **separate facts**; report both.

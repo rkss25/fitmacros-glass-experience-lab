@@ -10,6 +10,9 @@ Use after every delivery or handoff; use at task start for orientation.
 ## Prerequisites
 Read live branch SHA and `docs/CURRENT_STATE.md`, not a remembered older snapshot.
 
+## Preserve working and failed approaches
+For each user-reviewed screen release, record what worked, what failed, what was explicitly rejected, and which accepted elements stay locked. Update `docs/CURRENT_STATE.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md` and the dated session-learnings file, keeping actual CI/deployment and user aesthetic acceptance separate. Do not allow older “five-food catalog” or outdated Vercel ID notes to supersede current implementation facts.
+
 ## Procedure
 1. Record stable behavioral choices in `docs/DECISIONS.md` with authority and superseded rule.
 2. Update `docs/CURRENT_STATE.md` with implemented vs planned and PASS/FAIL/NOT TESTED by platform.
