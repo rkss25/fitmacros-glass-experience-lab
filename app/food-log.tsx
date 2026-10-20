@@ -54,7 +54,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  function choose(food:Food){setSelected(food);setEditing(null);setGrams('100');setMeal(mealParam??'Breakfast');
   setShowFacts(false);setConfirmDelete(false);setFormError('');}
  function close(){setSelected(null);setEditing(null);setShowFacts(false);setConfirmDelete(false);setFormError('');}
- function done(){close();router.replace('/today');}
+ function done(){const returnDay=editing?.date??today;close();router.replace({pathname:'/today',params:{day:returnDay}});}
  function save(){
   if(!selected)return;
   const n=Number(grams);
@@ -69,7 +69,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  }
  return <Shell active="/food-log">
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20}}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Back to Food Log" onPress={()=>router.replace('/today')}
+   <Pressable accessibilityRole="button" accessibilityLabel="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
     style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:5}}>
     <ArrowLeft color={colors.forest} size={19}/>
     <Text style={{fontSize:15,color:colors.forest,fontWeight:'600'}}>Food Log</Text>
