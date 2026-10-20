@@ -1,5 +1,5 @@
 # CURRENT STATE — fitmacros Glass Experience Lab
-Updated 20 October 2026. **Always fetch live `main` HEAD.** Latest **application** feature commit verified: `8cd4ec69f4c6407fe8aa1285a8c4e3af53fc7214`. Documentation-only successor commits do not change this implementation baseline.
+Updated 20 October 2026. **Always fetch live `main` HEAD.** Prior latest validated diary implementation: `c6d04f18ee0e85ea0239ed151b59c151916d834e`. The newer circular-navigation/icon candidate is documented in the appended 20 October section; fetch live main to confirm its final published SHA.
 
 ## Product and user acceptance
 - **FUNCTIONAL FIRST PASS DEPLOYED; USER VISUAL ACCEPTANCE PENDING.** The user says we are progressing but still far from their Foodnoms-level UI/UX target. Do not present the interface as completed/approved.
@@ -30,3 +30,10 @@ Vercel project currently `prj_1lAX4B642GVtOON7h5TprFTNyHIO` (earlier `prj_G1aTSV
 
 ## What comes next
 Use `docs/HANDOFF.md` and `docs/SESSION_LEARNINGS_2026-10-20.md`. Research real Foodnoms diary task flow and current Apple HIG, implement **Food Log diary only** in a complete off-main candidate, test actual desktop/mobile functions and gross layout, publish ONE guarded Lab update, and ask user to visually inspect. Record exact accepted/rejected detail before beginning Add/Search. Do not introduce a third workflow or generic UI redesign.
+
+## 20 October 2026 — approved circular icon/navigation revision
+The user reviewed deployed diary screenshot and rejected the dashboard-heavy style, then explicitly approved a **bounded first update** for icon/navigation craft. Use bright filled round nutrient badges with white Lucide outlines: Flame for kcal (#F04438), Ham for protein (#F28A36), Carrot for carbohydrates (#4DA3F5), Droplet for fats (#44B85A), Droplets for water (#38BDF8). Food rows, meal totals and search/library use the same compact five-metric composition. Four logged nutrient totals are distinct from missing/unknown.
+
+Shared header layouts: Food Logs (Share, Notifications, Settings), Insights (Edit), Library (none), Simulator (none); focused Add Food closes via a circular control and hides bottom navigation. Floating capsule nav has Logs / Insights / unlabeled circular Plus / Library / Simulator with enlarged bold Lucide icons and close labels; selection indicator slides between destinations. Simulator route is an explicitly non-computational Lab placeholder to prevent inventing projections. Existing demo workflows and 12,682 USDA records remain unchanged. This is a visual review candidate, **NOT user approved** until actual live feedback.
+
+**Other discussed but not implemented in this first update:** daily centered gesture carousel, compact independent daily metric widgets with shared details, full Nutrient Totals modal and percent modes, and tapping a food for the new all-nutrient detail modal separate from the existing functional serving editor. Do not imply they are done; prioritize after user verifies this pass. Native runtime/PWA installation remain NOT TESTED.

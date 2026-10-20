@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 test('real demo food logging and editable Insights survive reload',async({page})=>{
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
- await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
  await page.getByTestId('today-log-food').first().click();
  await page.getByTestId('food-search').fill('almonds');
  await page.getByTestId('food-usda-almond-12061').click();

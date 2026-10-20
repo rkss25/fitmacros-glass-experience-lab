@@ -1,7 +1,7 @@
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Modal,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
-import {ArrowLeft,ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
+import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/domain/logic';
@@ -10,6 +10,7 @@ import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {colors,macroColors} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
+import {NutrientStrip} from '../src/ui/NutrientIcons';
 
 type Filter='All'|'Ingredients'|'Prepared dishes';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -68,16 +69,15 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
  }
  return <Shell active="/food-log">
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20}}>
+  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:17}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
-    style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:5}}>
-    <ArrowLeft color={colors.forest} size={19}/>
-    <Text style={{fontSize:15,color:colors.forest,fontWeight:'600'}}>Food Log</Text>
+    style={{width:46,height:46,borderRadius:23,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}>
+    <X size={23} strokeWidth={2.5} color={colors.ink}/>
    </Pressable>
-   <Text style={{fontSize:18,fontWeight:'700',color:colors.ink}}>Add Food</Text>
+   <Text style={{fontSize:21,fontWeight:'700',color:colors.ink}}>Add Food</Text>
    <Pressable accessibilityRole="button" accessibilityLabel="Create manual food" onPress={()=>router.push('/manual')}
-    style={{minHeight:44,justifyContent:'center',paddingHorizontal:3}}>
-    <Text style={{color:colors.forest,fontSize:14,fontWeight:'600'}}>Manual</Text>
+    style={{minHeight:44,minWidth:46,justifyContent:'center',alignItems:'center'}}>
+    <Text style={{color:colors.accent,fontSize:13,fontWeight:'700'}}>Manual</Text>
    </Pressable>
   </View>
   <View style={{flexDirection:'row',gap:9,marginBottom:17}}>
@@ -127,12 +127,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     <View style={{flex:1,gap:5}}>
      <Text numberOfLines={2} style={{fontSize:15,color:'#25332B',fontWeight:'600'}}>{food.name}</Text>
      <Text numberOfLines={1} style={{fontSize:12,color:'#89968E'}}>{food.subtitle}</Text>
-     <View style={{flexDirection:'row',alignItems:'center',gap:11,flexWrap:'wrap'}}>
-      {macros.map(([k,c])=><View key={k} style={{flexDirection:'row',alignItems:'center',gap:3}}>
-       <View style={{backgroundColor:c,width:7,height:7,borderRadius:4}}/>
-       <Text style={{fontSize:11,color:'#6E7D73'}}>{label(food.per100[k])}</Text>
-      </View>)}
-     </View>
+     <NutrientStrip nutrients={food.per100} compact/>
     </View>
     <Plus size={20} color={colors.forest}/>
    </Pressable>)}

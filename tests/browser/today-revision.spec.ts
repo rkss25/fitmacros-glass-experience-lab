@@ -7,7 +7,7 @@ test('diary date selection, empty meals, collapse and meal-specific add work',as
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
  await expect(page.getByTestId('daily-nutrition-summary').filter({visible:true})).toBeVisible();
- await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
  await expect(page.getByRole('button',{name:/^Edit (?!daily goals)/}).filter({visible:true}).first()).toBeVisible();
  await page.getByTestId('day-previous').filter({visible:true}).click();
  await expect(page.getByTestId('day-return-today').filter({visible:true})).toBeVisible();
@@ -27,13 +27,13 @@ test('diary date selection, empty meals, collapse and meal-specific add work',as
  await expect(errors).toEqual([]);
 });
 
-test('diary displays calorie and P C F values on food rows',async({page})=>{
+test('diary uses the same five bright nutrient badges on foods and meal totals',async({page})=>{
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
  const diary=page.getByRole('button',{name:/^Edit (?!daily goals)/}).filter({visible:true}).first();
  await expect(diary).toBeVisible();
- await expect(diary.getByText(/P [\d—]/)).toBeVisible();
- await expect(diary.getByText(/C [\d—]/)).toBeVisible();
- await expect(diary.getByText(/F [\d—]/)).toBeVisible();
- await expect(diary.getByText('kcal',{exact:true})).toBeVisible();
+ for(const name of ['Calories','Protein','Carbs','Fat','Water']){
+  await expect(diary.locator('[aria-label^="'+name+':"]')).toBeVisible();
+  await expect(page.getByTestId('meal-nutrients-Breakfast').locator('[aria-label^="'+name+':"]')).toBeVisible();
+ }
 });

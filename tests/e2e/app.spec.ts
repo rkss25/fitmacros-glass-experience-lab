@@ -10,7 +10,7 @@ test('Foodnoms-inspired food diary, catalog, serving CRUD, Insights and persiste
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  await page.goto('/');
  await page.getByRole('button',{name:'Continue as Demo User'}).click();
- await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
  await shot(page,'today');
  await page.getByTestId('today-log-food').filter({visible:true}).click();
  await expect(page.getByRole('textbox',{name:'Search food'})).toBeVisible();
@@ -43,9 +43,9 @@ test('onboarding is editable and not repeated after saved demo session',async({p
  await page.getByRole('textbox',{name:'Weight (kg)',exact:true}).fill('68');
  await page.getByRole('button',{name:'Lose'}).click();
  await page.getByRole('button',{name:'Save & enter fitmacros'}).click();
- await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
  await page.reload();
- await expect(page.getByText('Meals',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
 });
 test('authentic USDA library is locally searchable and verified barcode works',async({page})=>{
  await page.goto('/');

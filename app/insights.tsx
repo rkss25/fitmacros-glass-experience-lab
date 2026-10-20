@@ -4,9 +4,10 @@ import {ArrowDown,ArrowUp,Plus,Search,Trash2,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,sumNutrient,targetsForDay,widgetLabel} from '../src/domain/logic';
 import {nutrientKeys,type WidgetMetric} from '../src/domain/types';
-import {Shell} from '../src/ui/Shell';
+import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {Chip} from '../src/ui/kit';
 import {colors,macroColors} from '../src/ui/tokens';
+import {NutrientIcon,visibleNutrients} from '../src/ui/NutrientIcons';
 
 const options:WidgetMetric[]=['streak','weight','entries',...nutrientKeys];
 const goalKeys=new Set(['calories','protein','carbohydrates','total_fat']);
@@ -46,16 +47,15 @@ export default function Insights(){
     sum.missing?sum.missing+' food(s) without data':goal!==null?'Daily goal: '+goal+' '+unit(metric):'From reported food data'};
  }
  return <Shell active="/insights">
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:20,gap:11}}>
-   <View style={{flex:1,gap:5}}>
-    <Text style={{fontSize:30,fontWeight:'700',color:colors.ink,letterSpacing:-1}}>Insights</Text>
-    <Text style={{fontSize:13,color:'#87958B'}}>Your nutrition at a glance</Text>
-   </View>
-   <Pressable accessibilityRole="button" accessibilityLabel="Add widget" testID="insight-add"
-    onPress={()=>{setAdding(v=>!v);setSearch('');}}
-    style={{width:46,height:46,borderRadius:23,backgroundColor:colors.forest,
-     alignItems:'center',justifyContent:'center'}}><Plus size={22} color="#FFFFFF"/></Pressable>
-  </View>
+  <ScreenHeader title="Insights" actions={['edit']} onEdit={()=>{
+   const first=state.widgets[0]?.id; if(first)setEditing(v=>v===first?null:first);
+  }}/>
+  <Pressable accessibilityRole="button" accessibilityLabel="Add widget" testID="insight-add"
+   onPress={()=>{setAdding(v=>!v);setSearch('');}} style={{alignSelf:'flex-end',minHeight:44,
+    flexDirection:'row',alignItems:'center',gap:6,marginTop:-9,marginBottom:13,paddingHorizontal:8}}>
+   <Plus size={19} strokeWidth={2.4} color={colors.accent}/>
+   <Text style={{fontSize:13,fontWeight:'700',color:colors.accent}}>Add widget</Text>
+  </Pressable>
   {adding&&<View style={{backgroundColor:'#FFFFFF',borderRadius:20,padding:17,marginBottom:16,gap:11}}>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
     <Text style={{fontSize:16,fontWeight:'700',color:colors.ink}}>Add an insight</Text>
@@ -85,7 +85,9 @@ export default function Insights(){
      flexGrow:feature||open?0:1}}>
      <View style={{padding:17,borderRadius:20,backgroundColor:feature?'#E7F2E9':'#FFFFFF',gap:13}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
-       <View style={{backgroundColor:c,width:8,height:8,borderRadius:5}}/>
+       {visibleNutrients.includes(widget.metric as typeof visibleNutrients[number])?
+        <NutrientIcon metric={widget.metric as typeof visibleNutrients[number]} size={24}/>:
+        <View style={{backgroundColor:c,width:8,height:8,borderRadius:5}}/>}
        <Text numberOfLines={1} style={{flex:1,fontSize:13,fontWeight:'700',color:colors.ink}}>{widgetLabel(widget.metric)}</Text>
        <Pressable accessibilityRole="button" accessibilityLabel={'Configure '+widgetLabel(widget.metric)}
         onPress={()=>setEditing(open?null:widget.id)} style={{minHeight:38,justifyContent:'center'}}>

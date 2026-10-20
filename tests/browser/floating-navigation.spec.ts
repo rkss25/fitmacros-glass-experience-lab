@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test('floating navigation has four destinations, sliding selection and a focused plus flow',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ await page.goto('/');
+ await page.getByTestId('demo-enter').click();
+ await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Simulator'}).filter({visible:true})).toBeVisible();
+ await page.getByRole('button',{name:'Insights'}).filter({visible:true}).click();
+ await expect(page.getByRole('button',{name:'Insights'}).filter({visible:true})).toHaveAttribute('aria-current','page');
+ await page.getByRole('button',{name:'Library'}).filter({visible:true}).click();
+ await expect(page.getByRole('textbox',{name:'Search library'})).toBeVisible();
+ await page.getByRole('button',{name:'Simulator'}).filter({visible:true}).click();
+ await expect(page.getByText('Simulator is coming to the Lab')).toBeVisible();
+ await page.getByRole('button',{name:'Food Log'}).filter({visible:true}).click();
+ await page.getByTestId('today-log-food').filter({visible:true}).click();
+ await expect(page.getByRole('textbox',{name:'Search food'})).toBeVisible();
+ await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Back to Food Log'}).filter({visible:true}).click();
+ await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toBeVisible();
+ await expect(errors).toEqual([]);
+});
+test('Food Logs header keeps working settings and honest demo notifications',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Notifications'}).filter({visible:true}).click();
+ await expect(page.getByText('No notifications for this demo account yet.')).toBeVisible();
+ await page.getByRole('button',{name:'Close dialog'}).click();
+ await page.getByRole('button',{name:'Settings'}).filter({visible:true}).click();
+ await expect(page.getByText('DEMO ACCOUNT')).toBeVisible();
+});

@@ -52,3 +52,10 @@ Other screens follow later, with user choosing priority.
 - Native iOS/Android remain NOT TESTED. User did not approve current aesthetics; do not call the full design complete.
 
 **Immediate action:** perform the **Food Log / Today** screen review and one focused complete implementation using Workflow A; deploy so user can inspect it. No extended new planning exercise or another tool-workflow detour.
+
+## 20 October 2026 — approved circular icon/navigation revision
+The user reviewed deployed diary screenshot and rejected the dashboard-heavy style, then explicitly approved a **bounded first update** for icon/navigation craft. Use bright filled round nutrient badges with white Lucide outlines: Flame for kcal (#F04438), Ham for protein (#F28A36), Carrot for carbohydrates (#4DA3F5), Droplet for fats (#44B85A), Droplets for water (#38BDF8). Food rows, meal totals and search/library use the same compact five-metric composition. Four logged nutrient totals are distinct from missing/unknown.
+
+Shared header layouts: Food Logs (Share, Notifications, Settings), Insights (Edit), Library (none), Simulator (none); focused Add Food closes via a circular control and hides bottom navigation. Floating capsule nav has Logs / Insights / unlabeled circular Plus / Library / Simulator with enlarged bold Lucide icons and close labels; selection indicator slides between destinations. Simulator route is an explicitly non-computational Lab placeholder to prevent inventing projections. Existing demo workflows and 12,682 USDA records remain unchanged. This is a visual review candidate, **NOT user approved** until actual live feedback.
+
+**Other discussed but not implemented in this first update:** daily centered gesture carousel, compact independent daily metric widgets with shared details, full Nutrient Totals modal and percent modes, and tapping a food for the new all-nutrient detail modal separate from the existing functional serving editor. Do not imply they are done; prioritize after user verifies this pass. Native runtime/PWA installation remain NOT TESTED.
