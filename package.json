@@ -42,7 +42,8 @@
     "react-native-safe-area-context": "~5.7.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "lucide-react-native": "^0.577.0",
-    "react-native-svg": "15.15.4"
+    "react-native-svg": "15.15.4",
+    "expo-glass-effect": "~57.0.3"
   },
   "devDependencies": {
     "typescript": "~6.0.3",

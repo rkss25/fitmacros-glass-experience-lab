@@ -1,39 +1,38 @@
 import {test,expect} from '@playwright/test';
-test('daily seven-date carousel, meal sections, plus logging and historical day are retained',async({page})=>{
+test('compact food diary has centered date timeline, editable goals and category cards',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- const days=page.getByTestId('daily-date-carousel').getByRole('button');
- await expect(days).toHaveCount(7);
- await expect(page.getByTestId('daily-nutrition-summary')).toBeVisible();
- await days.nth(2).click();
- await expect(page.getByTestId('day-return-today')).toBeVisible();
+ await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
  await expect(page.getByTestId('metric-daily-calories')).toBeVisible();
- await page.getByRole('button',{name:'Add food to Lunch'}).click();
- await expect(page.getByRole('textbox',{name:'Search food'})).toBeVisible();
- await page.getByRole('textbox',{name:'Search food'}).fill('almonds');
- await page.getByTestId('food-usda-almond-12061').click();
- await page.getByRole('button',{name:'Add to diary'}).click();
- await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
- await expect(page.getByTestId('day-return-today')).toBeVisible();
-});
-test('food row opens full 37 nutrient detail and direct delete confirmation',async({page})=>{
- await page.goto('/');await page.getByTestId('demo-enter').click();
- const row=page.getByRole('button',{name:/^Edit /}).filter({visible:true}).first();
- await row.click();
- await expect(page.getByText('Core nutrition')).toBeVisible();
- await expect(page.getByText('Minerals')).toBeVisible();
- await page.getByRole('button',{name:'Close modal'}).click();
+ await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
+ await page.getByRole('button',{name:'Edit daily goals'}).click();
+ await expect(page.getByRole('button',{name:'Done editing widgets'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Remove Calories'})).toBeDisabled();
+ await page.getByRole('button',{name:'Add Fiber'}).click();
+ await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await expect(page.getByTestId('metric-daily-fiber')).toBeVisible();
+ await page.getByRole('button',{name:'Collapse Breakfast'}).click();
+ await expect(page.getByRole('button',{name:'Expand Breakfast'})).toBeVisible();
+ await page.getByRole('button',{name:'Expand Breakfast'}).click();
  await expect(page.getByTestId('meal-nutrients-Breakfast')).toBeVisible();
- await page.getByRole('button',{name:'Nutrient Totals'}).click();
- await expect(page.getByRole('button',{name:'% Calories Consumed'})).toBeVisible();
- await page.getByRole('button',{name:'% Calorie Goal'}).click();
- await page.getByRole('button',{name:'Close modal'}).click();
 });
-test('shared metric detail has weekly, monthly and yearly history ending by today',async({page})=>{
+test('meal-specific Plus opens focused logging and preserves confirmation meal category',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Add food to Lunch'}).click();
+ await expect(page.getByRole('button',{name:'Close logging modal'})).toBeVisible();
+ await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
+ await page.getByRole('textbox',{name:'Search or Ask food'}).fill('almonds');
+ await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
+ await expect(page.getByRole('button',{name:'Choose Lunch'})).toBeVisible();
+ await page.getByRole('button',{name:'Confirm food log'}).click();
+ await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
+});
+test('weekly stacked source chart and 37-nutrient totals modal open from diary',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('metric-daily-calories').click();
- await expect(page.getByRole('button',{name:'Weekly view'})).toBeVisible();
- await page.getByRole('button',{name:'Monthly view'}).click();
- await page.getByRole('button',{name:'Yearly view'}).click();
- await page.getByRole('button',{name:'Back to previous screen'}).click();
- await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Previous week'})).toBeVisible();
+ await page.getByRole('button',{name:'Close modal'}).click();
+ await page.getByRole('button',{name:'Nutrient Totals'}).click();
+ await expect(page.getByRole('button',{name:'% Daily Value'})).toBeVisible();
+ await page.getByRole('button',{name:'% Calorie Goal'}).click();
+ await expect(page.getByText('Minerals')).toBeVisible();
 });

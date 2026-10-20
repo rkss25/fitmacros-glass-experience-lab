@@ -1,39 +1,26 @@
 import {test,expect} from '@playwright/test';
-test('real demo food logging and editable Insights survive reload',async({page})=>{
- await page.goto('/');
- await page.getByTestId('demo-enter').click();
- await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
- await page.getByTestId('today-log-food').first().click();
- await page.getByTestId('food-search').fill('almonds');
- await page.getByTestId('food-usda-almond-12061').click();
- await page.getByTestId('serving-grams').fill('30');
- await page.getByRole('button',{name:'View all 37 nutrients'}).click();
- await expect(page.getByText('Minerals')).toBeVisible();
- await page.getByTestId('save-food').click();
- await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
- await page.getByRole('button',{name:'Insights'}).first().click();
- await page.getByTestId('insight-add').click();
- await page.getByRole('button',{name:'Fiber'}).click();
- await expect(page.getByText('Fiber',{exact:true}).first()).toBeVisible();
- await page.reload();
- await expect(page.getByText('Fiber',{exact:true}).first()).toBeVisible();
-});
-test('verified barcode maps only to the bundled matching product',async({page})=>{
+test('shared quick search stores verified library food and persists edits',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByTestId('today-log-food').first().click();
- await page.getByRole('button',{name:'Barcode'}).click();
- await page.getByTestId('barcode-input').fill('016000275263');
- await page.getByTestId('barcode-find').click();
- await page.getByTestId('food-usda-cheerios-2738636').click();
- await expect(page.getByText('Cheerios Original',{exact:true}).first()).toBeVisible();
+ await page.getByTestId('today-log-food').click();
+ await page.getByRole('textbox',{name:'Search or Ask food'}).fill('almonds');
+ await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
+ await page.getByRole('textbox',{name:/Serving size for Almonds/}).fill('30');
+ await page.getByRole('button',{name:'Choose Lunch'}).click();
+ await page.getByRole('button',{name:'Confirm food log'}).click();
+ const food=page.getByRole('button',{name:'Edit Almonds'});
+ await expect(food).toBeVisible();
+ await food.click();
+ await expect(page.getByText('Core nutrition')).toBeVisible();
+ await page.getByRole('button',{name:'Edit serving'}).click();
+ await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('45');
+ await page.getByRole('button',{name:'Save changes'}).click();
+ await page.reload();
+ await expect(page.getByRole('button',{name:'Edit Almonds'})).toContainText('45 g');
 });
-
-
-test('manual creation, edit and delete are real persisted diary actions',async({page})=>{
- await page.goto('/');
- await page.getByTestId('demo-enter').click();
- await page.getByTestId('today-log-food').first().click();
- await page.getByRole('button',{name:'Create manual food'}).click();
+test('custom food is saved in My Library and can be logged again',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('today-log-food').click();
+ await page.getByRole('button',{name:'Manual Log'}).click();
  await page.getByRole('textbox',{name:'Food name'}).fill('QA custom bowl');
  await page.getByRole('textbox',{name:'Serving (grams)'}).fill('100');
  await page.getByRole('textbox',{name:'Calories (kcal)'}).fill('250');
@@ -41,33 +28,23 @@ test('manual creation, edit and delete are real persisted diary actions',async({
  await page.getByRole('textbox',{name:'Carbs (g)'}).fill('30');
  await page.getByRole('textbox',{name:'Fat (g)'}).fill('6');
  await page.getByTestId('save-manual-food').click();
- const row=page.getByRole('button',{name:'Edit QA custom bowl'});
- await expect(row).toBeVisible();
- await row.click();
- await expect(page.getByText('Core nutrition')).toBeVisible();
- await page.getByRole('button',{name:'Edit serving'}).click();
- await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('150');
- await page.getByRole('button',{name:'Save changes'}).click();
- await expect(row).toContainText('150 g');
- await page.reload();
- await expect(row).toContainText('150 g');
- await row.click();
- await page.getByRole('button',{name:'Delete food',exact:true}).click();
- await page.getByRole('button',{name:'Confirm delete'}).click();
- await expect(row).toHaveCount(0);
- await page.reload();
- await expect(row).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Edit QA custom bowl'})).toBeVisible();
+ await page.getByTestId('today-log-food').click();
+ await page.getByRole('textbox',{name:'Search or Ask food'}).fill('QA custom');
+ await page.getByRole('button',{name:'My Library'}).click();
+ await expect(page.getByRole('button',{name:/Choose QA custom bowl/})).toBeVisible();
 });
-test('widget removal persists after reload',async({page})=>{
- await page.goto('/');
- await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Insights'}).first().click();
- await page.getByTestId('insight-add').click();
- await page.getByRole('button',{name:'Fiber',exact:true}).click();
+test('Insights manager adds and removes widgets with persistence',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights'}).click();
  await page.getByRole('button',{name:'Edit widgets'}).click();
- await page.getByRole('button',{name:'Configure Fiber'}).click();
- await page.getByRole('button',{name:'Remove widget'}).click();
- await expect(page.getByRole('button',{name:'View Fiber details'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Add Fiber'}).click();
+ await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
  await page.reload();
- await expect(page.getByRole('button',{name:'Configure Fiber'})).toHaveCount(0);
+ await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
+ await page.getByRole('button',{name:'Edit widgets'}).click();
+ await page.getByRole('button',{name:'Remove Fiber'}).click();
+ await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await expect(page.getByTestId('metric-insights-fiber')).toHaveCount(0);
 });

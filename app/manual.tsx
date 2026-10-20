@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {useRouter} from 'expo-router';
+import {useRouter,useLocalSearchParams} from 'expo-router';
 import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,makeEntry} from '../src/domain/logic';
@@ -9,11 +9,13 @@ import {Shell} from '../src/ui/Shell';
 import {colors} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
- const router=useRouter(),{addEntry}=useDemo();
+ const router=useRouter(),{addEntry,saveUserFood}=useDemo();
+ const {day,meal:mealParam}=useLocalSearchParams<{day?:string;meal?:Meal}>();
+ const selectedDay=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();
  const [name,setName]=useState(''),[grams,setGrams]=useState('100');
  const [calories,setCalories]=useState(''),[protein,setProtein]=useState('');
  const [carbs,setCarbs]=useState(''),[fat,setFat]=useState('');
- const [meal,setMeal]=useState<Meal>('Breakfast'),[error,setError]=useState('');
+ const [meal,setMeal]=useState<Meal>(mealParam??'Breakfast'),[error,setError]=useState('');
  function save(){
   const values=[grams,calories,protein,carbs,fat].map(Number),g=values[0]??0;
   if(!name.trim()||g<=0||g>5000||values.some(v=>!Number.isFinite(v)||v<0)){
@@ -23,8 +25,9 @@ export default function ManualFood(){
    source:'Manual demo entry',sourceUrl:'',barcode:null,per100:{
     calories:(values[1]??0)*factor,protein:(values[2]??0)*factor,
     carbohydrates:(values[3]??0)*factor,total_fat:(values[4]??0)*factor}};
-  addEntry(makeEntry(food,g,meal,dateKey(),'log-'+Date.now(),Date.now()));
-  router.replace('/today');
+  saveUserFood(food);
+  addEntry(makeEntry(food,g,meal,selectedDay,'log-'+Date.now(),Date.now()));
+  router.replace({pathname:'/today',params:{day:selectedDay}});
  }
  return <Shell active="/food-log">
   <Heading eyebrow="Food Log" title="Manual food" subtitle="Create an entry without a catalog match."/>
