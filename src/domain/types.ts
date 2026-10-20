@@ -10,7 +10,7 @@ export type NutrientKey = typeof nutrientKeys[number];
 export type Nutrients = Record<NutrientKey, number | null>;
 export type Food = {
   id: string; name: string; subtitle: string; source: string; sourceUrl: string;
-  barcode: string | null; per100: Partial<Record<NutrientKey, number>>;
+  barcode: string | null; per100: Partial<Record<NutrientKey, number | null>>;
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
 export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number; };
