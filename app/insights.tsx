@@ -57,7 +57,7 @@ export default function Insights(){
        <Text style={{fontSize:14,color:colors.muted}}>{v.unit}</Text>
       </View>
       {v.progress!==null&&<View style={{height:6,backgroundColor:colors.line,borderRadius:6,overflow:'hidden'}}>
-       <View style={{height:'100%',width:v.progress+'%',backgroundColor:c,borderRadius:6}}/>
+       <View style={{height:'100%',width:(v.progress+'%') as `${number}%`,backgroundColor:c,borderRadius:6}}/>
       </View>}
       <Text style={{fontSize:12,color:colors.muted}}>{v.note}</Text>
       {editing===widget.id&&<View style={{borderTopWidth:1,borderColor:colors.line,paddingTop:14,gap:12}}>

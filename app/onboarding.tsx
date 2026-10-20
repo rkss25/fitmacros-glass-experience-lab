@@ -13,9 +13,9 @@ export default function Onboarding(){
  const [touched,setTouched]=useState(false);const router=useRouter();
  const {width}=useWindowDimensions();const wide=width>=750;
  const update=<K extends keyof Profile>(key:K,v:Profile[K])=>setProfile(p=>({...p,[key]:v}));
- const error=validateProfile(profile,dateKey());
+ let error=validateProfile(profile,dateKey());
  let proposal:ReturnType<typeof estimateTargets>|null=null;
- if(!error){try{proposal=estimateTargets(profile,dateKey())}catch{proposal=null}}
+ if(!error){try{proposal=estimateTargets(profile,dateKey())}catch(e){error=e instanceof Error?e.message:'Cannot estimate targets at this pace'}}
  return <View style={{flex:1,backgroundColor:colors.canvas}}>
   <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{alignSelf:'center',width:'100%',maxWidth:800,
     paddingHorizontal:22,paddingTop:40,paddingBottom:65}}>
@@ -53,8 +53,17 @@ export default function Onboarding(){
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
       {([['lose','Lose'],['maintain','Maintain'],['gain','Gain']] as [Goal,string][]).map(([k,label])=>
        <Chip key={k} label={label} selected={profile.goal===k} onPress={()=>{
-        setProfile(p=>({...p,goal:k,targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>)}
+        setProfile(p=>({...p,goal:k,weeklyPaceFraction:k==='lose'?.005:k==='gain'?.0025:0,targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>)}
      </View>
+     {profile.goal!=='maintain'&&<>
+      <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Weekly weight-goal pace</Text>
+      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+       {(profile.goal==='lose'?[.0025,.005,.0075]:[.00125,.0025,.005]).map(rate=>
+        <Chip key={rate} label={(rate*100).toFixed(rate===.00125?3:rate===.0075?2:2)+'% per week'}
+         selected={profile.weeklyPaceFraction===rate} onPress={()=>update('weeklyPaceFraction',rate)}/>)}
+      </View>
+      <Text style={{fontSize:12,color:colors.muted}}>About {(profile.weightKg*profile.weeklyPaceFraction).toFixed(2)} kg/week, estimated—not guaranteed.</Text>
+     </>}
      <Field label="Target weight (kg)" keyboardType="decimal-pad" value={String(profile.targetWeightKg)}
       onChangeText={v=>update('targetWeightKg',Number(v))}/>
      {error&&touched&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>}

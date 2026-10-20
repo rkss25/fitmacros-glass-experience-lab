@@ -32,7 +32,7 @@ export function Shell({active,children}:{active:string;children:React.ReactNode}
       style={({pressed})=>({minHeight:49,borderRadius:12,flexDirection:'row',gap:13,alignItems:'center',
        paddingHorizontal:14,backgroundColor:active===route?colors.forestLight:pressed?'#F2F5F1':'transparent'})}>
       <Icon size={19} strokeWidth={1.8} color={active===route?colors.forestDeep:colors.muted}/>
-      <Text style={{fontSize:14,color:active===route?colors.forestDeep:colors.muted,fontWeight:active===route?'700':'550'}}>{label}</Text>
+      <Text style={{fontSize:14,color:active===route?colors.forestDeep:colors.muted,fontWeight:active===route?'700':'500'}}>{label}</Text>
      </Pressable>)}
     </View>
     <View style={{flex:1}}/>
@@ -61,7 +61,7 @@ export function Shell({active,children}:{active:string;children:React.ReactNode}
      onPress={()=>router.push(route)} style={{flex:1,minHeight:52,gap:5,alignItems:'center',justifyContent:'center'}}>
      <Icon size={21} strokeWidth={1.8} color={active===route?colors.forestDeep:colors.quiet}/>
      <Text numberOfLines={1} style={{fontSize:10.5,color:active===route?colors.forestDeep:colors.muted,
-      fontWeight:active===route?'750':'550'}}>{label}</Text>
+      fontWeight:active===route?'700':'500'}}>{label}</Text>
     </Pressable>)}
    </View>}
   </View>

@@ -25,7 +25,7 @@ export default function Today(){
       justifyContent:'center',alignItems:'center'}}><Plus color="white" size={23}/></Pressable>
    </View>
    <View style={{height:8,borderRadius:8,backgroundColor:'#E9EBE6',overflow:'hidden'}}>
-    <View style={{height:8,width:(Math.min(cal.value/Math.max(targets.calories,1),1)*100)+'%',backgroundColor:colors.orange,borderRadius:8}}/>
+    <View style={{height:8,width:((Math.min(cal.value/Math.max(targets.calories,1),1)*100)+'%') as `${number}%`,backgroundColor:colors.orange,borderRadius:8}}/>
    </View>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:13}}>
     {metrics.slice(1).map(([key,label,unit])=>{const total=sumNutrient(entries,key),target=targets[key as 'protein'|'carbohydrates'|'total_fat'];
@@ -34,7 +34,7 @@ export default function Today(){
        <View style={{width:8,height:8,borderRadius:5,backgroundColor:macroColors[key as 'protein'|'carbohydrates'|'total_fat'],marginTop:4}}/></View>
       <Text style={{fontSize:16,color:colors.ink,fontWeight:'700'}}>{Math.round(total.value)}<Text style={{fontSize:12,color:colors.muted}}> / {target}{unit}</Text></Text>
       <View style={{height:5,backgroundColor:colors.line,borderRadius:3,overflow:'hidden'}}>
-       <View style={{height:5,width:(Math.min(total.value/Math.max(target,1),1)*100)+'%',backgroundColor:macroColors[key as 'protein'|'carbohydrates'|'total_fat']}}/>
+       <View style={{height:5,width:((Math.min(total.value/Math.max(target,1),1)*100)+'%') as `${number}%`,backgroundColor:macroColors[key as 'protein'|'carbohydrates'|'total_fat']}}/>
       </View>
      </View>})}
    </View>

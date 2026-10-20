@@ -4,7 +4,7 @@ import {foodCatalog} from '../../src/data/catalog';
 import {nutrientKeys} from '../../src/domain/types';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods,sumNutrient,ageYears,estimateTargets,targetsForDay,validateProfile} from '../../src/domain/logic';
 import type {Profile} from '../../src/domain/types';
-const demoProfile:Profile={email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5};
+const demoProfile:Profile={email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5,weeklyPaceFraction:0};
 
 const day='2026-10-20';
 test('exact 37 tracked nutrients without invented values',()=>{
@@ -53,4 +53,18 @@ test('each catalog barcode is unique and each food has explicit source',()=>{
  const barcodes=foodCatalog.filter(x=>x.barcode!==null).map(x=>x.barcode);
  assert.equal(new Set(barcodes).size,barcodes.length);
  for(const food of foodCatalog){assert.ok(food.sourceUrl.startsWith('https://'));assert.ok(food.source.length>5);assert.ok(food.per100.calories!==undefined)}
+});
+
+test('canonical male Mifflin + 0.50% weekly lose example gives 2360 kcal',()=>{
+ const p:Profile={...demoProfile,birthday:'1996-01-01',bmrCalculationSex:'male',
+  heightCm:175,weightKg:80,activity:'light',goal:'lose',targetWeightKg:75,weeklyPaceFraction:.005};
+ const targets=estimateTargets(p,day);
+ assert.equal(targets.calories,2360);
+ const macros=targets.protein*4+targets.carbohydrates*4+targets.total_fat*9;
+ assert.ok(Math.abs(macros-targets.calories)<15);
+});
+test('weekly pace does not restrict dated weight observations',()=>{
+ const p={...demoProfile,weeklyPaceFraction:0};
+ assert.equal(validateProfile(p,day),null);
+ assert.ok(validateProfile({...p,weeklyPaceFraction:.0075},day)?.includes('weekly goal pace'));
 });

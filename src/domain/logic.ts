@@ -56,6 +56,8 @@ export function validateProfile(p: Profile, today: string): string | null {
   if(p.goal==='lose' && p.targetWeightKg>=p.weightKg)return 'For weight loss, target must be below current weight';
   if(p.goal==='gain' && p.targetWeightKg<=p.weightKg)return 'For weight gain, target must be above current weight';
   if(p.goal==='lose' && p.targetWeightKg / ((p.heightCm/100)**2)<18.5)return 'Automatic loss targets are unavailable below BMI 18.5';
+  const permitted=p.goal==='lose'?[.0025,.005,.0075]:p.goal==='gain'?[.00125,.0025,.005]:[0];
+  if(!permitted.includes(p.weeklyPaceFraction))return 'Select a weekly goal pace';
   return null;
 }
 export const pal: Record<Activity,number>={sedentary:1.45,light:1.60,moderate:1.80,very:2.10};
@@ -64,9 +66,14 @@ export function estimateTargets(p:Profile, day:string):Targets {
   const age=ageYears(p.birthday,day);
   const ree=10*p.weightKg+6.25*p.heightCm-5*age+(p.bmrCalculationSex==='male'?5:-161);
   const tdee=ree*pal[p.activity];
-  // Initial demo estimate: bounded calorie adjustment. Not a long-term prediction or medical recommendation.
-  const adjustment=p.goal==='lose'?-Math.min(tdee*.20,500):p.goal==='gain'?Math.min(tdee*.10,300):0;
-  const calories=Math.round(Math.max(p.bmrCalculationSex==='male'?1500:1200,tdee+adjustment));
+  // Exact documented v1 starting heuristic. The 7700 kcal/kg coefficient is ONLY an initial short-horizon approximation.
+  const weeklyKg=p.weightKg*p.weeklyPaceFraction;
+  const raw=Math.abs(weeklyKg)*7700/7;
+  const adjustment=p.goal==='lose'?-Math.min(raw,500,tdee*.20):p.goal==='gain'?Math.min(raw,350,tdee*.15):0;
+  const unrounded=tdee+adjustment;
+  if(p.goal==='lose' && unrounded < (p.bmrCalculationSex==='male'?1500:1200))
+    throw new Error('The chosen pace would put the estimate below the safety floor. Choose a gentler weekly goal.');
+  const calories=Math.round(unrounded/10)*10;
   const gramsPerKg=p.goal==='lose'?1.4:p.goal==='gain'?1.6:1;
   const proteinPct=Math.max(.10,Math.min(.35,(gramsPerKg*p.weightKg*4)/calories));
   const fatPct=Math.min(.30,.55-proteinPct);

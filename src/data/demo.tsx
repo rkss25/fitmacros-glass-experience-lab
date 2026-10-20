@@ -7,7 +7,7 @@ import {foodCatalog} from './catalog';
 const KEY='fitmacros-lab-demo-v1';
 export const demoProfile: Profile = {
  email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
- heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5
+ heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5,weeklyPaceFraction:0
 };
 function initialState():DemoState {
  const today=dateKey();
@@ -36,7 +36,10 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   if(json){try{
     const parsed=JSON.parse(json) as DemoState;
     if(parsed && Array.isArray(parsed.entries)&&Array.isArray(parsed.widgets)&&Array.isArray(parsed.targets)
-      &&parsed.profile?.email && ['welcome','active','onboarding'].includes(parsed.mode))setState(parsed);
+      &&parsed.profile?.email && ['welcome','active','onboarding'].includes(parsed.mode)){
+      parsed.profile.weeklyPaceFraction ??= parsed.profile.goal==='lose'?.005:parsed.profile.goal==='gain'?.0025:0;
+      setState(parsed);
+    }
   }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
  }).catch(()=>{if(live)setStorageError('Local storage is unavailable. Changes may not survive restart.');})
  .finally(()=>{if(live)setHydrated(true)});return()=>{live=false};},[]);

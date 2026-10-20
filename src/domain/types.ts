@@ -19,6 +19,7 @@ export type Activity = 'sedentary'|'light'|'moderate'|'very';
 export type Profile = {
   email: string; verifiedInDemo: true; birthday: string; bmrCalculationSex: 'male'|'female';
   heightCm: number; weightKg: number; activity: Activity; goal: Goal; targetWeightKg: number;
+  weeklyPaceFraction: number; // selected percentage of weight per week; 0 for maintenance
 };
 export type Targets = { effectiveDate: string; calories: number; protein: number; carbohydrates: number; total_fat: number; };
 export type WidgetMetric = 'calories'|'protein'|'carbohydrates'|'total_fat'|'fiber'|'weight'|'entries';
