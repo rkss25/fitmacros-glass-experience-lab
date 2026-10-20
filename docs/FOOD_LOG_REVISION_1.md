@@ -1,3 +1,5 @@
+# Historical revision — visually rejected/incomplete, superseded by APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md
+
 # Food Log diary — Revision 1 preview ticket (20 October 2026)
 
 ## Scope and source

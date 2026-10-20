@@ -44,13 +44,15 @@ test('manual creation, edit and delete are real persisted diary actions',async({
  const row=page.getByRole('button',{name:'Edit QA custom bowl'});
  await expect(row).toBeVisible();
  await row.click();
+ await expect(page.getByText('Core nutrition')).toBeVisible();
+ await page.getByRole('button',{name:'Edit serving'}).click();
  await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('150');
  await page.getByRole('button',{name:'Save changes'}).click();
  await expect(row).toContainText('150 g');
  await page.reload();
  await expect(row).toContainText('150 g');
  await row.click();
- await page.getByRole('button',{name:'Delete this entry'}).click();
+ await page.getByRole('button',{name:'Delete food',exact:true}).click();
  await page.getByRole('button',{name:'Confirm delete'}).click();
  await expect(row).toHaveCount(0);
  await page.reload();
@@ -62,9 +64,10 @@ test('widget removal persists after reload',async({page})=>{
  await page.getByRole('button',{name:'Insights'}).first().click();
  await page.getByTestId('insight-add').click();
  await page.getByRole('button',{name:'Fiber',exact:true}).click();
+ await page.getByRole('button',{name:'Edit widgets'}).click();
  await page.getByRole('button',{name:'Configure Fiber'}).click();
  await page.getByRole('button',{name:'Remove widget'}).click();
- await expect(page.getByRole('button',{name:'Configure Fiber'})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'View Fiber details'})).toHaveCount(0);
  await page.reload();
  await expect(page.getByRole('button',{name:'Configure Fiber'})).toHaveCount(0);
 });

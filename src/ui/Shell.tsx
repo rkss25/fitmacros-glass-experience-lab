@@ -7,7 +7,7 @@ import {colors} from './tokens';
 import {useDemo} from '../data/demo';
 
 const nav=[
- {route:'/today' as const,label:'Food Log',Icon:NotebookPen},
+ {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
@@ -51,7 +51,7 @@ function NavBar({active}:{active:string}){
        <Plus size={32} strokeWidth={3} color="#FFFFFF"/>
       </View>
      </Pressable>
-    :<Pressable key={item.route} accessibilityRole="button" accessibilityLabel={item.label}
+    :<Pressable key={item.route} accessibilityRole="button" accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}}
       aria-current={active===item.route?'page':undefined}
       onPress={()=>{move(index);router.replace(item.route);}}
@@ -73,14 +73,14 @@ export function Logo({small=false}:{small?:boolean}){
 }
 type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
 const actionIcons={share:Share2,notifications:Bell,settings:Settings2,edit:Pencil,close:X};
-export function ScreenHeader({title,actions=[],onEdit,onClose}:{title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void}){
+export function ScreenHeader({title,actions=[],onEdit,onClose,shareText}:{title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string}){
  const router=useRouter(),[notice,setNotice]=useState<'notifications'|'share'|null>(null);
  const share=async()=>{
-  const url='https://fitmacros-glass-experience-lab.vercel.app';
+  const message=shareText??'https://fitmacros-glass-experience-lab.vercel.app';
   try{
-   if(Platform.OS!=='web'){await Share.share({message:url});return;}
-   if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros',url});return;}
-   if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(url);setNotice('share');return;}
+   if(Platform.OS!=='web'){await Share.share({message});return;}
+   if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros',text:message});return;}
+   if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(message);setNotice('share');return;}
    setNotice('share');
   }catch{setNotice('share');}
  };
@@ -116,7 +116,7 @@ export function ScreenHeader({title,actions=[],onEdit,onClose}:{title:string;act
       </View>
       <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
        {notice==='notifications'?'No notifications for this demo account yet.':
-        'Use your browser share or copy the Lab URL: https://fitmacros-glass-experience-lab.vercel.app'}
+        'Shared text copied when available; use your device share options if copying is unavailable.'}
       </Text>
      </View>
     </View>
@@ -125,7 +125,7 @@ export function ScreenHeader({title,actions=[],onEdit,onClose}:{title:string;act
 }
 export function Shell({active,children}:{active:string;children:React.ReactNode;showAdd?:boolean}){
  const {width}=useWindowDimensions(),insets=useSafeAreaInsets(),{storageError}=useDemo();
- const focused=active==='/food-log'||active==='/manual';
+ const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const wide=width>=850;
  return <View style={{flex:1,backgroundColor:'#F6F7F8'}}>
   <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}

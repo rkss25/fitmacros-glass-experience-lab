@@ -1,6 +1,6 @@
 # fitmacros Lab — engineering entry contract
 
-**Current milestone (20 October 2026):** Functional Expo Lab with **12,682 bundled USDA food records** is deployed but **user has not visually approved the design**. Revise **Food Log / Today diary first**, then its Add/Search, then food serving editor, one bounded user-reviewed screen iteration at a time. Preserve all working app logic, the 8 agents/17 skills and cross-platform responsibilities. Work only in the Lab repo; `fitmacros-prod` is READ-ONLY.
+**Active milestone:** Deliver the COMPLETE approved Food Logs and linked Insights redesign in docs/APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md as one coherent update. Icons-only is incomplete. User explicitly owns actual device/visual/functionality acceptance; executor owns clean implementation, repo hygiene, approved full scope, exact Lab deployment. Workflow A ChatGPT Direct GitHub active; B Codex local available for native/debug only. Fitmacros-prod READ-ONLY. Preserve 8 agents / 17 skills and 7 original product specifications.
 
 ## Immediate development priorities
 1. **Experience first:** Content-first Apple HIG-informed craft: elegant and quiet typography, hierarchy, spacing, navigation, useful density, controls and accessible motion. No decorative background imagery, gratuitous glass/cards or generic dashboard decoration. The Experience Director and Design System Engineer shape UI contracts; independent QA reviews **actual running screens**. Tests or a passing Git commit alone cannot approve an unattractive or confusing interface.
@@ -12,7 +12,7 @@
 
 ## Active screen-by-screen UX iteration
 
-**Food Log diary first.** Follow [the current handoff](docs/HANDOFF.md), [session learnings](docs/SESSION_LEARNINGS_2026-10-20.md), and current real Foodnoms/HIG reference. Protect functioning diary CRUD, source nutrients, target history, persistence and navigation while refining visual hierarchy, density, typography, date strip, meal rows, macros and Add Food. **User performs visual acceptance on the live Lab preview.** PREVIEW READY requires real functional and responsive/accessibility smoke testing; it is not VISUAL ACCEPTED until user explicitly approves. Do not redesign all other screens or block a functional preview on an endless screenshot-transfer loop.
+**Full approved Food Logs + Insights experience.** Follow [the current handoff](docs/HANDOFF.md), [session learnings](docs/SESSION_LEARNINGS_2026-10-20.md), and current real Foodnoms/HIG reference. Protect functioning diary CRUD, source nutrients, target history, persistence and navigation while refining visual hierarchy, density, typography, date strip, meal rows, macros and Add Food. **User performs visual acceptance on the live Lab preview.** PREVIEW READY requires real functional and responsive/accessibility smoke testing; it is not VISUAL ACCEPTED until user explicitly approves. Do not redesign all other screens or block a functional preview on an endless screenshot-transfer loop.
 
 ## Workflows — both supported
 

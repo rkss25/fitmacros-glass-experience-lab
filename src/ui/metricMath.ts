@@ -1,0 +1,53 @@
+import {dateKey,sumNutrient,targetsForDay} from '../domain/logic';
+import type {LogEntry,NutrientKey,Targets,WidgetMetric} from '../domain/types';
+
+export function shiftDate(day:string,offset:number):string{
+ const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+offset);return dateKey(d);
+}
+export function daysBetween(first:string,second:string):number{
+ return Math.round((Date.parse(second+'T00:00:00Z')-Date.parse(first+'T00:00:00Z'))/86400000);
+}
+export function metricUnit(key:WidgetMetric){
+ if(key==='calories')return 'kcal';
+ if(key==='weight')return 'kg';
+ if(key==='entries')return 'foods';
+ if(key==='streak')return 'days';
+ if(key==='water')return 'g';
+ if(['cholesterol','caffeine','vitamin_c','vitamin_e','vitamin_b1','vitamin_b2','vitamin_b3','vitamin_b6','calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','copper'].includes(key))return 'mg';
+ if(['vitamin_a','vitamin_d','vitamin_k','vitamin_b9','vitamin_b12','selenium'].includes(key))return 'µg';
+ return 'g';
+}
+export function displayNumber(n:number|null|undefined){
+ if(n==null||!Number.isFinite(n))return '—';
+ return n.toLocaleString(undefined,{maximumFractionDigits:Math.abs(n)<10?1:0});
+}
+export function dailyAmount(entries:LogEntry[],metric:NutrientKey,day:string){
+ const matched=entries.filter(e=>e.date===day);
+ const n=sumNutrient(matched,metric);
+ return {value:n.value,known:n.count===0||n.missing<n.count,partial:n.missing>0};
+}
+export function dailyGoal(targets:Targets[],metric:WidgetMetric,day:string):number|null{
+ if(!['calories','protein','carbohydrates','total_fat'].includes(metric))return null;
+ const t=targetsForDay(targets,day);
+ return t[metric as 'calories'|'protein'|'carbohydrates'|'total_fat'];
+}
+export function metricDaily(entries:LogEntry[],metric:WidgetMetric,day:string,weightKg:number){
+ if(metric==='weight')return {value:weightKg,known:true,partial:false};
+ const found=entries.filter(e=>e.date===day);
+ if(metric==='entries')return {value:found.length,known:true,partial:false};
+ if(metric==='streak'){
+  let n=0;for(let i=0;i<365;i++){if(!entries.some(e=>e.date===shiftDate(day,-i)))break;n++;}
+  return {value:n,known:true,partial:false};
+ }
+ return dailyAmount(entries,metric,day);
+}
+export function lastDays(today:string,count:number){
+ return Array.from({length:count},(_,i)=>shiftDate(today,i-count+1));
+}
+export function metricWeek(entries:LogEntry[],metric:WidgetMetric,today:string,weightKg:number){
+ const days=lastDays(today,7);
+ const points=days.map(day=>metricDaily(entries,metric,day,weightKg));
+ const available=points.filter(p=>p.known);
+ const avg=available.length?available.reduce((s,v)=>s+v.value,0)/available.length:null;
+ return {days,points,average:metric==='weight'?weightKg:avg,partial:points.some(p=>p.partial)};
+}

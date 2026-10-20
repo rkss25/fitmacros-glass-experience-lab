@@ -22,6 +22,8 @@ test('Foodnoms-inspired food diary, catalog, serving CRUD, Insights and persiste
  await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
  await shot(page,'today-after-log');
  await page.getByRole('button',{name:'Edit Almonds'}).click();
+ await expect(page.getByText('Core nutrition')).toBeVisible();
+ await page.getByRole('button',{name:'Edit serving'}).click();
  await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('40');
  await page.getByRole('button',{name:'Save changes'}).click();
  await expect(page.getByText('40 g',{exact:true}).filter({visible:true}).first()).toBeVisible();
@@ -29,7 +31,7 @@ test('Foodnoms-inspired food diary, catalog, serving CRUD, Insights and persiste
  await page.getByRole('button',{name:'Add widget'}).click();
  await page.getByRole('textbox',{name:'Search nutrients'}).fill('Vitamin C');
  await page.getByRole('button',{name:'Vitamin C',exact:true}).click();
- await expect(page.getByRole('button',{name:'Configure Vitamin C'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'View Vitamin C details'})).toBeVisible();
  await shot(page,'insights');
  await page.reload();
  await expect(page.getByRole('button',{name:'Configure Vitamin C'})).toBeVisible();

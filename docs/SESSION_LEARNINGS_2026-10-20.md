@@ -32,3 +32,6 @@ Work **screen by screen**, starting with the **Food Log diary/Today view**, then
 - `Verify Lab deployment` GitHub Action still needs its configuration: `LAB_VERCEL_PROJECT_ID`, `LAB_VERCEL_TEAM_ID`, `LAB_DEPLOYMENT_URL` and confidential `VERCEL_TOKEN`. The verification workflow FAILED; don't misreport it as PASS.
 - USDA JSON is built at fresh npm install and the builder downloads two fixed archive URLs; built app search is offline but a clean source build currently requires network access. JS web bundle observed around 5.7 MB; measure before optimizing.
 - Live Firebase, Gemini assisted modes, OFF fallback, camera barcode, native device verification, and user final UX approval are not included.
+
+## Correction: scope and QA ownership, 20 October
+The published 51be87f6 candidate was only a partial navigation/icon update even though full Food Logs and Insights UX had been authorized. Several unnecessary full CI/USDA/browser cycles lengthened delivery. Do not repeat. User explicitly owns manual functionality and visual validation; executor owns completed scope, clean source/repo and prompt direct Lab release. Updated docs DEVELOPMENT_WORKFLOWS.md and APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md override previous narrow icon-only and one-small-screen delivery instructions.
