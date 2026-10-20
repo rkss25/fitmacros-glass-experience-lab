@@ -10,6 +10,10 @@
 5. **Adaptive execution:** Desktop browser, mobile browser, installed PWA, native iOS and Android retain real task/data parity with appropriately different layouts and controls. Actual rendered browser/device evidence is required for claimed PASS. An unrun native gate is NOT TESTED.
 6. **Deferred now, not abandoned:** Advanced caching and offline-sync design, actual Firebase Auth/Firestore/Functions, live USDA/OFF/Gemini services, Health integrations, billing, ads and commercial/production migrations remain future phases, requiring authorization. Preserve architecture seams and product contracts so demo workflow logic can later connect to verified services without rebuilding the experience.
 
+## Workflows — both supported
+
+Read [Development workflows](docs/DEVELOPMENT_WORKFLOWS.md) before implementation. **A (ChatGPT Direct GitHub) is active now**, using one validated detached candidate and one guarded non-force fast-forward of `main`. **B (Codex in a real local Git checkout)** remains available, especially for native/device work and difficult debugging: implement and test locally, then one normal safe commit/push. Switch deliberately by task, not as an improvisation after a tool fails. The 8 agents and 17 skills remain unchanged.
+
 ## Source of truth and startup
 1. Fetch real Lab `origin/main`, record SHA, inspect status and [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md).
 2. Read [docs/PRODUCT_CONTRACT.md](docs/PRODUCT_CONTRACT.md), then only applicable original seven product specs. The current **demo implementation mode** does not repeal future production behavior (cloud history for Free/Premium, historical target integrity, 37 nutrients).

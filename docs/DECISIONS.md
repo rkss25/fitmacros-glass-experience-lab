@@ -26,3 +26,7 @@
 **Important:** Local persistence for functional demo user data does not mean implementing advanced caching, personalized cloud synchronization, Firestore migrations or production offline replay. Product specs continue to determine actual production behavior once integration is separately authorized.
 
 Past instructions demanding user approval for every normal design detail are retired. UX quality is release-blocking even if automated engineering tests pass.
+
+## User-confirmed workflow choice — 20 October 2026
+
+Keep **both** proven workflows. **A — ChatGPT Direct GitHub: ACTIVE** for current Lab implementation; **B — Codex Local GitHub-Connected Repo: AVAILABLE** especially for native apps, device testing and difficult bugs where Codex helps. Intentional selection and task-to-task switching; never silently switch mid-delivery. [Canonical procedures](DEVELOPMENT_WORKFLOWS.md). No change to 8 roles, 17 skills or product contracts; no application changes in this decision-only delivery.

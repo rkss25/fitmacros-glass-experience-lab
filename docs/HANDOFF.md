@@ -27,3 +27,9 @@ Real Playwright desktop/mobile screenshots identified a **mobile onboarding vert
 
 ## Verified source/runtime milestone — October 20, 2026
 Foundation + app CI run [39364655805](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/39364655805) passed for commit `e3308d81d7336a3e4a14674b1bc5dfc20b50cb39`: agent/adapter checks, 5 harness tests, 9 domain tests, strict lint and TypeScript, Expo dependency check, Expo static web export, **10/10 real desktop/mobile Playwright tests**. Browser screenshots and report artifact ID `12239285423` were downloaded and inspected. **Visual QA found a persistent/closing food-editor overlay in Today screenshot immediately after navigating from Food Log.** This corrective commit adds route-aware web modal visibility and regression assertion. Reinspect the new exact-commit screenshot after CI; do not count previous screenshot as repaired. Native iOS/Android and Vercel project-deployment linkage remain NOT TESTED/BLOCKED (scope 403); UX approval still pending broader visual review. The previous unsuccessful branches remain rejected and excluded.
+
+## Workflow routing confirmed — 20 October 2026
+
+**ACTIVE A — ChatGPT Direct GitHub.** B — Codex Local GitHub-Connected Repo is preserved for native/device and hard debugging when specifically useful. Read [DEVELOPMENT_WORKFLOWS.md](DEVELOPMENT_WORKFLOWS.md). A publishes **one complete prevalidated detached candidate**; B validates in the real local checkout before one normal push. Do not replace either with an improvised third workflow.
+
+The rejected Lab UI and tiny five-food sample are NOT the requested complete Foodnoms-inspired app and large authentic USDA library. Those remain a separate **open** implementation task. Earlier sandbox drafts were not published and are not approved. This change only stores workflow governance.
