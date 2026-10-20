@@ -76,3 +76,11 @@ test('each USDA source record exposes all 37 nutrient keys with genuine unknowns
  assert.equal(foodCatalog[4]!.per100.vitamin_b6,null);
  assert.equal(foodCatalog[4]!.per100.trans_fat,0);
 });
+
+test('precision of very small reported micronutrients is retained for small servings',()=>{
+ const serving=makeNutrients(foodCatalog[0]!,10);
+ assert.ok((serving.vitamin_b1??0)>0);
+ assert.ok(Math.abs((serving.vitamin_b1??0)-0.0031)<1e-9);
+ assert.equal(serving.sugar_alcohols,null);
+ assert.equal(makeNutrients(foodCatalog[4]!,10).trans_fat,0);
+});

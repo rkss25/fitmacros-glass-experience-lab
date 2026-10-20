@@ -21,6 +21,8 @@ test('demo account → genuine food CRUD → dashboard and configurable Insights
  await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('30');
  await page.getByRole('button',{name:'Lunch'}).click();
  await page.getByRole('button',{name:'Add to diary'}).click();
+ // Closing overlays must be gone before the next destination is considered usable.
+ await expect(page.getByRole('button',{name:'Close',exact:true})).toBeHidden();
  await expect(page.getByText('Today’s entries')).toBeVisible();
  await page.getByRole('button',{name:'Today'}).click();
  await expect(page.getByRole('button',{name:/Almonds 30 g/})).toBeVisible();

@@ -26,7 +26,7 @@ export default function Onboarding(){
    <Heading eyebrow="Demo onboarding" title="Make it yours."
     subtitle="A few details help estimate your starting targets. You can change them later."/>
    <View style={{flexDirection:wide?'row':'column',gap:18}}>
-    <Panel style={{flex:1,gap:18}}>
+    <Panel style={{flex:wide?1:undefined,gap:18}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>About you</Text>
      <Field label="Verified demo email" value={profile.email} editable={false}/>
      <Field label="Birthday (YYYY-MM-DD)" value={profile.birthday} placeholder="1994-05-14" onChangeText={v=>update('birthday',v)}/>
@@ -42,7 +42,7 @@ export default function Onboarding(){
        onChangeText={v=>update('weightKg',Number(v))}/></View>
      </View>
     </Panel>
-    <Panel style={{flex:1,gap:16}}>
+    <Panel style={{flex:wide?1:undefined,gap:16}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>Lifestyle & goal</Text>
      <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Activity level</Text>
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>

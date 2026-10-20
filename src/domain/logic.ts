@@ -8,7 +8,8 @@ export function makeNutrients(food: Food, grams: number): Nutrients {
   const result = {} as Nutrients;
   for(const key of nutrientKeys) {
     const value = food.per100[key];
-    result[key] = value == null ? null : Math.round(value * grams / 100 * 100) / 100;
+    // Preserve precise quantities; rounding tiny reported micronutrients into zero loses provenance.
+    result[key] = value == null ? null : value * grams / 100;
   }
   return result;
 }
