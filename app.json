@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "fitmacros Lab",
+    "slug": "fitmacros-glass-experience-lab",
+    "scheme": "fitmacros-lab",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router"
+    ],
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "fitmacros Lab",
+      "shortName": "fitmacros"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.fitmacros.lab"
+    },
+    "android": {
+      "package": "app.fitmacros.lab"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

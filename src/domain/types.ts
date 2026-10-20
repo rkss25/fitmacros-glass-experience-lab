@@ -1,0 +1,27 @@
+export const nutrientKeys = [
+  'calories','protein','carbohydrates','total_fat','fiber','total_sugars','added_sugars',
+  'sugar_alcohols','net_carbs','saturated_fat','trans_fat','monounsaturated_fat',
+  'polyunsaturated_fat','cholesterol','water','caffeine','alcohol','vitamin_a','vitamin_c',
+  'vitamin_d','vitamin_e','vitamin_k','vitamin_b1','vitamin_b2','vitamin_b3',
+  'vitamin_b6','vitamin_b9','vitamin_b12','calcium','iron','magnesium','potassium',
+  'sodium','zinc','phosphorus','selenium','copper'
+] as const;
+export type NutrientKey = typeof nutrientKeys[number];
+export type Nutrients = Record<NutrientKey, number | null>;
+export type Food = {
+  id: string; name: string; subtitle: string; source: string; sourceUrl: string;
+  barcode: string | null; per100: Partial<Record<NutrientKey, number>>;
+};
+export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
+export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number; };
+export type Goal = 'lose'|'maintain'|'gain';
+export type Activity = 'sedentary'|'light'|'moderate'|'very';
+export type Profile = {
+  email: string; verifiedInDemo: true; birthday: string; bmrCalculationSex: 'male'|'female';
+  heightCm: number; weightKg: number; activity: Activity; goal: Goal; targetWeightKg: number;
+};
+export type Targets = { effectiveDate: string; calories: number; protein: number; carbohydrates: number; total_fat: number; };
+export type WidgetMetric = 'calories'|'protein'|'carbohydrates'|'total_fat'|'fiber'|'weight'|'entries';
+export type InsightWidget = { id: string; metric: WidgetMetric };
+export type DemoState = { mode: 'welcome'|'active'|'onboarding'; profile: Profile; targets: Targets[];
+  entries: LogEntry[]; widgets: InsightWidget[]; };

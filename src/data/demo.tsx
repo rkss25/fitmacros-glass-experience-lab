@@ -1,0 +1,69 @@
+import React,{createContext,useContext,useEffect,useRef,useState} from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
+import type {DemoState,InsightWidget,LogEntry,Profile,Targets} from '../domain/types';
+import {foodCatalog} from './catalog';
+
+const KEY='fitmacros-lab-demo-v1';
+export const demoProfile: Profile = {
+ email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
+ heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5
+};
+function initialState():DemoState {
+ const today=dateKey();
+ return {mode:'welcome',profile:{...demoProfile},targets:[estimateTargets(demoProfile,today)],
+   entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
+     makeEntry(foodCatalog[1]!,100,'Breakfast',today,'seed-egg',2)],
+   widgets:[{id:'widget-cals',metric:'calories'},{id:'widget-protein',metric:'protein'},
+     {id:'widget-weight',metric:'weight'},{id:'widget-entries',metric:'entries'}]};
+}
+type DemoContextValue={
+ state:DemoState; hydrated:boolean; storageError:string|null;
+ enterDemo:()=>void; startOnboarding:()=>void; finishOnboarding:(profile:Profile)=>void;
+ reset:()=>void; updateProfile:(profile:Profile)=>void;
+ addEntry:(entry:LogEntry)=>void; updateEntry:(entry:LogEntry)=>void; deleteEntry:(id:string)=>void;
+ addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
+ moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
+};
+const Context=createContext<DemoContextValue|null>(null);
+export function DemoProvider({children}:{children:React.ReactNode}) {
+ const [state,setState]=useState<DemoState>(initialState);
+ const [hydrated,setHydrated]=useState(false);
+ const [storageError,setStorageError]=useState<string|null>(null);
+ const saveChain=useRef(Promise.resolve());
+ useEffect(()=>{let live=true;AsyncStorage.getItem(KEY).then(json=>{
+  if(!live)return;
+  if(json){try{
+    const parsed=JSON.parse(json) as DemoState;
+    if(parsed && Array.isArray(parsed.entries)&&Array.isArray(parsed.widgets)&&Array.isArray(parsed.targets)
+      &&parsed.profile?.email && ['welcome','active','onboarding'].includes(parsed.mode))setState(parsed);
+  }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
+ }).catch(()=>{if(live)setStorageError('Local storage is unavailable. Changes may not survive restart.');})
+ .finally(()=>{if(live)setHydrated(true)});return()=>{live=false};},[]);
+ useEffect(()=>{if(!hydrated)return;
+  saveChain.current=saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(state)))
+   .then(()=>setStorageError(null)).catch(()=>setStorageError('Could not save demo changes on this device.'));
+ },[state,hydrated]);
+ const update=(f:(s:DemoState)=>DemoState)=>setState(s=>f(s));
+ const value:DemoContextValue={
+  state,hydrated,storageError,
+  enterDemo:()=>update(s=>({...s,mode:'active'})),
+  startOnboarding:()=>update(s=>({...s,mode:'onboarding'})),
+  finishOnboarding:profile=>update(s=>{const day=dateKey();const proposed=estimateTargets(profile,day);
+   const existing=s.targets.filter(t=>t.effectiveDate!==day);
+   return {...s,mode:'active',profile,targets:[...existing,proposed]};}),
+  reset:()=>setState(initialState()),
+  updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
+   return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
+  addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
+  updateEntry:entry=>update(s=>({...s,entries:s.entries.map(x=>x.id===entry.id?entry:x)})),
+  deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id)})),
+  addWidget:metric=>update(s=>({...s,widgets:[...s.widgets,{id:'widget-'+Date.now()+'-'+Math.random().toString(36).slice(2),metric}]})),
+  removeWidget:id=>update(s=>({...s,widgets:s.widgets.filter(w=>w.id!==id)})),
+  moveWidget:(id,delta)=>update(s=>{const next=[...s.widgets],a=next.findIndex(w=>w.id===id),b=a+delta;
+   if(a<0||b<0||b>=next.length)return s;[next[a],next[b]]=[next[b]!,next[a]!];return {...s,widgets:next};}),
+  setWidgetMetric:(id,metric)=>update(s=>({...s,widgets:s.widgets.map(w=>w.id===id?{...w,metric}:w)})),
+ };
+ return <Context.Provider value={value}>{children}</Context.Provider>;
+}
+export function useDemo():DemoContextValue{const ctx=useContext(Context);if(!ctx)throw new Error('DemoProvider missing');return ctx;}

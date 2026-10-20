@@ -1,28 +1,42 @@
 # fitmacros — Glass Experience Lab
 
-**Status 20 October 2026:** Phase 0 engineering foundation; **no Expo app has been built in this repository yet**. The Lab, not `fitmacros-prod`, is the authorized development target. Live accounts, Firebase, billing, ads and production domains are out of scope.
+**Current goal:** Build an excellent, fully interactive fitmacros app with realistic **locally persistent sample data**. The application must have working navigation, real onboarding/validation, food search, serving selection, food diary CRUD, and add/reorder/remove/configure Insights widgets. This is **not** a mockup gallery or a live Firebase app. UX quality and device-adaptive behavior are mandatory release gates.
 
-## Start here
-- [Agent contract](AGENTS.md) and [handoff](docs/HANDOFF.md)
-- [Product contract index](docs/PRODUCT_CONTRACT.md) → seven preserved canonical specifications
-- [Architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [quality gates](docs/QUALITY_GATES.md)
-- [Cleanup ledger](docs/CLEANUP_LEDGER.md), [current state](docs/CURRENT_STATE.md)
+Read [AGENTS.md](AGENTS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), [rejected historical attempts](docs/REJECTED_LEGACY_ATTEMPTS.md) and [USDA sample-catalog provenance](docs/USDA_LAB_CATALOG.md).
 
-## Local engineering foundation (Node 22+, git)
+## Local app setup (Node 22.13+ required)
+
 ```sh
+npm install
 npm run agents:verify
-npm run test
-npm run audit
-npm run agents:sync       # regenerate Claude Code adapters when editing canonical contracts
-npm run release:preflight # on a clean checked-out main with origin configured
+npm run validate
+npm run web                     # browser dev session
+npm run build:web               # Expo Router web.output: single → dist/
 ```
 
-`npm run agents:verify` validates the eight roles, seventeen skills, exact generated adapters, doc links and forbidden stale Phase 0 assertions. `npm test` exercises validator failure paths. `npm run audit` inventories tracked files read-only. `npm run validate` runs all Phase 0 gates and, when an Expo app is introduced, requires its lint/type/test/web-export scripts rather than silently skipping them.
+Web routes: `/` demo welcome, `/onboarding`, `/today`, `/food-log`, `/insights`, `/library`, `/settings`. Direct deep links require host SPA rewrite to `index.html`.
 
-## How agents run
-Run Claude Code from the repository root; use `/agents` or explicitly ask for the `fitmacros-02-experience` agent. Skills are exposed as `/apple-hig-ux` etc. Files in `.claude/` are generated mirrors of `.agents/`; CI rejects drift. When CLI/subagent invocation is unavailable, follow the sequential role handoff contract; these files are configuration, **not proof that agents were launched**.
+**Demo options:** Continue as Demo User loads preconfigured history and goals. Test Onboarding runs real local validation and computed targets. Changes, logs, widgets and profile values persist locally using AsyncStorage. More → Restart Onboarding / Reset Demo Data. No repeated onboarding on relaunch. The current demo email is an explicitly simulated verification, not Firebase Auth.
 
-## Deployment
-Only the Vercel **fitmacros-glass-experience-lab** project is authorized. A project listing succeeded but scoped project/deployment inspection returned 403 on 20 October 2026. Do not publish or claim Git linkage until scope, Git repo/production branch, output mode, build and commit attribution are verified. `verify-deploy.yml` will require credentials and route evidence once real `app/` and `src/` exist.
+**Barcode:** The bundled USDA-linked branded Cheerios example matches `016000275263`. Entering UPC/EAN is functional. Camera decoding, online USDA/OFF fallback and AI are not connected; they must not appear to be live.
 
-Next milestone (not implemented yet): an integrated login → onboarding → food logging vertical slice with safe deterministic fixtures and real rendered QA on mobile + desktop web, followed by native evidence when available.
+## Engineering team
+
+Eight canonical agent contracts: `.agents/agents/`. Seventeen source skills: `.agents/skills/`. Claude adapters are generated mirrors under `.claude/`.
+
+```sh
+npm run agents:sync
+npm run agents:verify
+npm run test
+npm run test:app
+npm run typecheck
+npm run lint
+npm run expo:deps:check
+npm run release:preflight
+```
+
+A config file is not proof an agent actually ran. CI validates source structure; runtime UI/device assertions require actual rendered evidence.
+
+## Product and environment constraints
+
+The seven original specs are preserved; date-effective historical targets, unlimited weights (weekly **goal pace**, not weekly logs), 37 nutrients and null-vs-zero semantics apply to implementation. Production logic may be tested for reuse but never import the old UI. Native build/simulator and production Vercel connection remain separate verification gates. The Lab Vercel project has had a 403 scope-permission blocker: do not assume Git deployment or use the `fitmacros-prod` project/domain.
