@@ -1,6 +1,6 @@
 import React,{useMemo,useState} from 'react';
-import {useLocalSearchParams,useRouter} from 'expo-router';
-import {ActivityIndicator,Modal,Pressable,ScrollView,Text,View} from 'react-native';
+import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
+import {ActivityIndicator,Modal,Platform,Pressable,ScrollView,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog} from '../src/data/catalog';
@@ -19,6 +19,7 @@ export default function FoodLogRoute(){
 function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
  const {state,addEntry,updateEntry,deleteEntry}=useDemo();
  const router=useRouter();
+ const pathname=usePathname();
  const [showFacts,setShowFacts]=useState(false),[confirmDelete,setConfirmDelete]=useState(false);
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
  const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
@@ -100,7 +101,8 @@ function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
      <Text style={{fontSize:14,color:colors.ink}}>{Math.round(entry.nutrients.calories??0)} kcal</Text>
    </Pressable>):<Text style={{color:colors.muted,paddingVertical:20}}>Your diary is empty.</Text>}
   </Panel>
-  <Modal visible={Boolean(selected)} transparent animationType="slide" onRequestClose={close}>
+  <Modal visible={Boolean(selected)&&pathname==='/food-log'} transparent
+   animationType={Platform.OS==='web'?'none':'slide'} onRequestClose={close}>
    <View style={{flex:1,backgroundColor:'rgba(21,31,26,.36)',justifyContent:'flex-end',alignItems:'center'}}>
     <Pressable accessibilityLabel="Close food editor" onPress={close} style={{flex:1,width:'100%'}}/>
     <View style={{width:'100%',maxWidth:620,maxHeight:'86%',backgroundColor:colors.paper,

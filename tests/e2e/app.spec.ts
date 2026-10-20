@@ -26,6 +26,8 @@ test('demo account → genuine food CRUD → dashboard and configurable Insights
  await expect(page.getByText('Today’s entries')).toBeVisible();
  await page.getByRole('button',{name:'Today'}).click();
  await expect(page.getByRole('button',{name:/Almonds 30 g/})).toBeVisible();
+ // A previous route must not keep its food editor on top of Today.
+ await expect(page.getByRole('textbox',{name:'Serving size (grams)'})).toBeHidden();
  await shot(page,'today-after-log');
  await page.getByRole('button',{name:'Insights'}).click();
  await expect(page.getByRole('button',{name:'Add widget'})).toBeVisible();

@@ -16,3 +16,6 @@ Real UI/UX-first interactive application with genuine local state and determinis
 
 ## Next
 Resolve any CI issues on the exact code SHA; install and freeze dependency lock, test web export and screenshots on actual browser. UX issues return to implementer instead of being signed off by successful code checks. Test local storage on reload and barcode with real `016000275263`; expand authentic USDA catalog only with verified source. Native and Vercel remain NOT TESTED/BLOCKED without real proof.
+
+## Verified browser checkpoint
+GitHub Actions for `e3308d81d7336a3e4a14674b1bc5dfc20b50cb39`: PASS agents (8)/skills (17), 5 harness tests, 9 domain tests, TypeScript, ESLint, Expo dependency and web export, 10/10 browser interaction tests on desktop/mobile. Real screenshot QA exposed a stale food editor overlay during the Food Log → Today transition, now under correction. Follow `docs/HANDOFF.md`; do not claim corrected until new screenshot evidence. Vercel Lab verification failed due required credentials/scope, not a product deployment; iOS/Android not tested.
