@@ -10,7 +10,7 @@ test('real demo food logging and editable Insights survive reload',async({page})
  await page.getByTestId('toggle-nutrition-facts').click();
  await expect(page.getByText('Minerals')).toBeVisible();
  await page.getByTestId('save-food').click();
- await expect(page.getByText('Almonds',{exact:true}).first()).toBeVisible();
+ await expect(page.getByRole('button',{name:'Edit Almonds'})).toBeVisible();
  await page.getByRole('button',{name:'Insights'}).first().click();
  await page.getByTestId('insight-add').click();
  await page.getByRole('button',{name:'Fiber'}).click();

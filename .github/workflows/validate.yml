@@ -27,6 +27,16 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test rendered desktop + mobile browser workflows
         run: npm run test:browser
+      - name: Upload desktop/mobile rendered test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lab-browser-qa-on-validate
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Verify exported web routes and assets
         run: |
           test -s dist/index.html

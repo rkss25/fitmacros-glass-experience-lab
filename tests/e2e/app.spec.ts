@@ -23,7 +23,7 @@ test('demo account → genuine food CRUD → dashboard and configurable Insights
  await page.getByRole('button',{name:'Add to diary'}).click();
  await expect(page.getByText('Today’s entries')).toBeVisible();
  await page.getByRole('button',{name:'Today'}).click();
- await expect(page.getByText('Almonds')).toBeVisible();
+ await expect(page.getByRole('button',{name:/Almonds 30 g/})).toBeVisible();
  await shot(page,'today-after-log');
  await page.getByRole('button',{name:'Insights'}).click();
  await expect(page.getByRole('button',{name:'Add widget'})).toBeVisible();
@@ -42,7 +42,7 @@ test('onboarding is fully editable and returning demo bypasses repeated onboardi
  await page.getByRole('button',{name:'Test Onboarding'}).click();
  await expect(page.getByText('Make it yours.')).toBeVisible();
  await shot(page,'onboarding');
- await page.getByRole('textbox',{name:'Weight (kg)'}).fill('68');
+ await page.getByRole('textbox',{name:'Weight (kg)',exact:true}).fill('68');
  await page.getByRole('button',{name:'Lose'}).click();
  await page.getByRole('button',{name:'Save & enter fitmacros'}).click();
  await expect(page.getByText('Food diary')).toBeVisible();
