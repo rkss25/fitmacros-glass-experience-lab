@@ -1,0 +1,21 @@
+# Architecture — Phase 0 decision and untested gates
+
+## Chosen direction
+Feature-first modular monolith: Expo SDK / React Native / Expo Router / TypeScript strict, Expo web static export to verified Vercel Git project, with native dev builds when needed. Routes in `app/` compose `src/features/`; `src/ui/` owns tokens and accessible primitives; `src/domain/` pure target/nutrient policies; `src/data/` typed repository adapters and curated catalog; `src/platform/` native/web I/O boundaries; `src/testing/` fixtures.
+
+**Phase 0 installed runtime:** Node >=22 only, zero app dependencies. The actual Expo compatibility spike (install, `expo install --check`, typecheck, web export, web deep links, React Native/Skia runtime) is **NOT TESTED** and is a *blocking first task in Phase 1*, not a claimed success.
+
+## Read-only production reference snapshot (20 October 2026)
+`rkss25/fitmacros-prod` main `86d83e80d25dc0d50a86540606d21b313c5ad6b9`. Its published `package.json` declares Expo `~57.0.22`, Expo Router `~57.0.21`, React Native `0.86.3`, React `19.2.3`, React Native Web `~0.21.0`, Skia + Victory packages. `tsconfig.json` enables `strict: true`. **These are inspected declared versions, not proof that this Lab stack was installed or executed.** Inspect Expo peer compatibility from lockfiles/official `expo install --check` before pinning.
+
+## Bounded libraries / ownership
+React Hook Form + Zod only after a working install spike; TanStack Query only if its ownership does not duplicate Firebase caches. SQLite native and IndexedDB/browser equivalent for **curated catalog** (not duplicated personal-data databases). Victory Native XL + Skia is the accepted chart direction, subject to a browser/native adapter proof. Firebase Auth, Firestore, Functions, rules and tests are read-only production reuse candidates until a separate backend authorization. Never compute a separate Brain in view components.
+
+## Platform adaptation
+Common task/data/action contracts; desktop, mobile browser, installed PWA, iOS and Android may use different navigation placement, responsive columns, density and modality as long as access remains equivalent. Build from HIG-informed content-first hierarchy, not imagery or decorative glass. Real device and browser evidence required. Static export output type must be checked (`single`, `static`, `server`); do not deploy server routes as a static export by accident.
+
+## ADR-0001 — Do not add application dependencies in foundation phase
+Decision: use Node standard library for agent registry, adapter sync, CI and inspection. Reason: avoids claiming unverified Expo app compatibility and eliminates install latency/security churn. Consequence: Phase 1 must build a real npm dependency lockfile, source, routing, accessibility and e2e proofs before a product deploy. No invisible mock app.
+
+## ADR-0002 — Canonical agent sources
+`.agents` owns role/skill source. `.claude` is a generated **exact mirror**; `npm run agents:sync` writes it and CI `npm run agents:verify` prevents drift. GitHub-connected ChatGPT is a manual sequential-role executor; live Claude Code subagent launch remains to be proven on an authorized Claude runtime.

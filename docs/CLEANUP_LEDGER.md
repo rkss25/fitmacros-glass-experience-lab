@@ -1,0 +1,18 @@
+# Phase 0 cleanup ledger (preflight 20 October 2026)
+
+Baseline: Lab `17940615e2425f2c60b471639e983308f608667b`; original Git commit remains recoverable (no force push / no production change).
+
+| Source | Action | Reason / blast radius |
+| --- | --- | --- |
+| Seven `docs/*_SPEC.md` plus reuse + architecture specs | KEEP all seven original files | Preserve approved product behavior and scientific caveats; no data migrations |
+| `AGENTS.md`, `README.md` | REWRITE | Retire user-superseded design-only authorization and approval-loop text |
+| `.agents/skills/apple-hig-ux/SKILL.md` | REWRITE | Implementation-ready HIG task/state guidance |
+| `.agents/skills/cross-platform-consistency/SKILL.md` | DELETE | Superseded by adaptive-cross-platform-ui: strict pixel/structure parity contradicted user instruction |
+| `.agents/skills/ux-quality-gate/SKILL.md` | DELETE | Merged into independent visual-accessibility-functional-qa, eliminates overlapping completion gates |
+| `.agents/skills/icon-system-design/SKILL.md` | REWRITE | Preserve original editable-SVG-only intent when artwork explicitly requested; no artwork is approved |
+| `.agents/skills/liquid-glass/SKILL.md` | REWRITE | Optional native-material expertise, not baseline style |
+| New registry/adapters/CI/Node scripts/docs | ADD | No product runtime or dependencies affected |
+| Rejected legacy implementation assets | NONE FOUND in Lab initial tracked tree | Only 14 tracked files, all docs/skills/entrypoints |
+| Production repository | READ ONLY | No modifications, data, provider credentials or deployment access used |
+
+Deletion proof: old paths exist in baseline tree; no code imports reference them because Lab has no app code. New entrypoints route only replacement skills. Inspect before/after with `git diff --name-status 17940615e2425f2c60b471639e983308f608667b..HEAD` and `npm run agents:verify`. Recover any deleted original from baseline commit.

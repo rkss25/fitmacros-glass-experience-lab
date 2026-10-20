@@ -1,0 +1,32 @@
+---
+name: design-system-and-visual-craft
+description: "Use when adding tokens, components, typography, icons, motion or reviewing consistency."
+---
+# design-system-and-visual-craft
+
+## Trigger
+Use when adding tokens, components, typography, icons, motion or reviewing consistency.
+
+## Prerequisites
+Obtain approved product tasks and current base primitives; check HIG and contrast.
+
+## Procedure
+1. Define few semantic colors, type scales, spacing intervals, widths and focus/touch thresholds in `src/ui/` once app exists.
+2. Build accessible primitives with disabled/loading/error variants, system safe-area and text-scale support.
+3. Validate rendering in desktop/mobile web plus native evidence; compare real screenshots and fix alignment/density drift.
+4. Use reduced-motion path and avoid duplicate CSS/native versions without reason.
+
+## Output
+Reusable accessible source primitives, measured visual review and token decisions.
+
+## Acceptance
+No decorative dashboard bloat; controls look and behave coherently across screens.
+
+## Recovery
+Isolate offending token/component change and visual-regression test.
+
+## Anti-pattern
+No giant UI kit by default, gratuitous gradient, blurred content overlay or imagery filler.
+
+## Example
+FormField shows label, input, error and focus in compact mobile and spacious desktop.

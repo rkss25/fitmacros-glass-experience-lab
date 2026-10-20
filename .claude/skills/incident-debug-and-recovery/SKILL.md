@@ -1,0 +1,32 @@
+---
+name: incident-debug-and-recovery
+description: "Use on broken web/native UX, failed CI or unexpected production-like incident."
+---
+# incident-debug-and-recovery
+
+## Trigger
+Use on broken web/native UX, failed CI or unexpected production-like incident.
+
+## Prerequisites
+Collect exact bad SHA, expected vs actual output, reproduction and previous known-good state.
+
+## Procedure
+1. Reproduce with logs/test/screenshots; isolate first divergent commit and failing state.
+2. Fix smallest root cause, add regression test, run foundation and affected platform gates.
+3. After authorized Lab release, confirm deployed SHA, route interaction and absence of regression.
+4. Update handoff with cause, rollback/restore reference and prevention check.
+
+## Output
+Repro evidence, causality, minimal diff, regression and release result.
+
+## Acceptance
+Observed failure resolved on same surface without an unrelated redesign.
+
+## Recovery
+Revert bad Lab commit safely with fast-forward revert; investigate before another fix.
+
+## Anti-pattern
+Never react to a crash with speculative styling changes or fake test result.
+
+## Example
+Login redirect loop: test deep links and auth guard, not color palettes.

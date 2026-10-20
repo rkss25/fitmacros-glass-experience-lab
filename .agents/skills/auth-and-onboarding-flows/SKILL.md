@@ -1,0 +1,32 @@
+---
+name: auth-and-onboarding-flows
+description: "Use when building sign-in, verified email, profile setup or target editing."
+---
+# auth-and-onboarding-flows
+
+## Trigger
+Use when building sign-in, verified email, profile setup or target editing.
+
+## Prerequisites
+Read onboarding, BMR engine and historic target canonical specs; no production auth credentials.
+
+## Procedure
+1. Model verified email, birthday, explicit BMR sex, height, current weight, activity, goal and target weight as typed fields.
+2. Keep profile, computed recommendation and applied target history separate; never rewrite earlier target versions.
+3. Implement accessible validation, user controlled edit, back, retry/resume, offline/error states with test fixtures.
+4. Test edge birthdays, target versions, user correction, auth failure and no unauthorized live writes.
+
+## Output
+Connected auth→onboarding flow with target contracts and deterministic tests.
+
+## Acceptance
+All mandatory inputs protected; every historical daily target remains as applied on that date.
+
+## Recovery
+Reopen failing step from saved fixture and add reproduction for resume/back policy.
+
+## Anti-pattern
+Do not interpret weekly goal pace as weekly weigh-in requirement.
+
+## Example
+Returning user resumes target review and can modify macros without changing previous days.

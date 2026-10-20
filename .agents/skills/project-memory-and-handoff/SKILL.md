@@ -1,0 +1,31 @@
+---
+name: project-memory-and-handoff
+description: "Use after every delivery or handoff; use at task start for orientation."
+---
+# project-memory-and-handoff
+
+## Trigger
+Use after every delivery or handoff; use at task start for orientation.
+
+## Prerequisites
+Read live branch SHA and `docs/CURRENT_STATE.md`, not a remembered older snapshot.
+
+## Procedure
+1. Record stable behavioral choices in `docs/DECISIONS.md` with authority and superseded rule.
+2. Update `docs/CURRENT_STATE.md` with implemented vs planned and PASS/FAIL/NOT TESTED by platform.
+3. Update `docs/HANDOFF.md` with minimal next ticket, exact test evidence, commit link, CI/deploy blockers.
+
+## Output
+Short accurate decisions/current-state/handoff documents without history dump.
+
+## Acceptance
+Latest SHA can be recovered; no untested gate labeled pass or unclear next action.
+
+## Recovery
+Correct the claim against logs and commit; preserve prior baseline for forensic recovery.
+
+## Anti-pattern
+Do not rewrite a narrative about approval as proof of code or real agents.
+
+## Example
+Vercel GET 403 is BLOCKED, not a deployment success.
