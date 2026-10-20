@@ -1,16 +1,28 @@
 # Durable decisions — 20 October 2026
 
+## Current objective supersession
+**User approved 20 October 2026:** Lab development is **UI/UX-first implementation of a genuinely functional cross-platform application using local sample data**, not mockup screens and not yet a production-integrated service. This redirects priority, **not** the engineering architecture, eight agents, 17 skills or seven canonical product specifications. The prior Phase 0 foundation is retained.
+
 | Decision | Authority | Status |
 | --- | --- | --- |
-| Phase 0 build multi-agent harness only in Lab main | user 20 October handoff | AUTHORIZED; this phase |
+| Phase 0 build multi-agent harness only in Lab main | user 20 October handoff | COMPLETED; foundation commit `3485c32ee65f1c9ebdc0e7029fb049a0d5e8320f` |
+| Real, polished UI/UX is active product goal; not static facades | user follow-up 20 October | LOCKED ACTIVE PRIORITY |
+| All interactions and app state real, external services simulated | user follow-up 20 October | LOCKED ACTIVE IMPLEMENTATION MODE |
+| Sample data locally persistent across restarts (edits, profiles, logs, widgets) | user follow-up 20 October | LOCKED ACTIVE IMPLEMENTATION MODE |
+| Demo account skips repeated onboarding; full onboarding still testable; reset/restart controls | user follow-up 20 October | APPROVED IMPLEMENTATION APPROACH |
+| Insights widgets are functioning: add, reorder, remove, configure and persist | user example 20 October | LOCKED FEATURE EXPECTATION; NOT IMPLEMENTED |
+| Small in-app curated authentic USDA dataset, with verified real barcode values | user follow-up 20 October | REQUIRED; NOT IMPLEMENTED |
+| Advanced caching/sync and live Firebase integration deferred | user follow-up 20 October | DEFERRED, not deleted from architecture |
 | Seven canonical product specifications retained | Lab original docs | PRESERVED |
 | Earlier design-only AGENTS/README execution prohibitions | superseded by current user authorization | REWRITTEN |
 | Single Expo + React Native app, feature-first TypeScript | user technical default | ARCHITECTURE SELECTED; compatibility NOT TESTED |
-| Premium content-first quiet UI / adaptive by platform / no background imagery | user 20 October | LOCKED DIRECTION |
+| Quiet premium content-first HIG-informed UI / adaptive by platform / no background imagery | user 20 October | LOCKED DIRECTION; render QA REQUIRED |
 | Logic reuse from prod, no visual reuse | Lab product reuse policy | LOCKED |
-| 37 exact nutrients, target history, cloud Free+Premium, food/AI boundary, five health measurements | seven product specs | LOCKED |
-| Claude adapters generated from one canonical role/skill registry | Phase 0 implementation decision | SOURCE CONFIG; runtime launch NOT TESTED |
-| Direct main, preflight, independent QA, Vercel exact SHA verification | user handoff | ENGINEERING POLICY; remote deploy blocked |
-| Production Firebase/ads/billing/data | separate authorization needed | OUT OF SCOPE |
+| 37 exact nutrients, target history, future cloud Free+Premium, food/AI boundary, five Health measurements | seven product specs | LOCKED FOR FUTURE LIVE SERVICES |
+| Claude adapters generated from one canonical role/skill registry | Phase 0 implementation decision | CONFIG VERIFIED; runtime launch NOT TESTED |
+| Direct main, preflight, independent QA, exact Vercel SHA verification | user handoff | ENGINEERING POLICY; project-scoped access blocked |
+| Production Firebase/ads/billing/user data | separate authorization needed | OUT OF SCOPE |
 
-Past instructions demanding user approval for every normal design detail are retired. Existing skill content is routed through this registry; only consequential behavior/security/cost changes require escalation.
+**Important:** Local persistence for functional demo user data does not mean implementing advanced caching, personalized cloud synchronization, Firestore migrations or production offline replay. Product specs continue to determine actual production behavior once integration is separately authorized.
+
+Past instructions demanding user approval for every normal design detail are retired. UX quality is release-blocking even if automated engineering tests pass.
