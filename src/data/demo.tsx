@@ -1,7 +1,7 @@
 import React,{createContext,useContext,useEffect,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
-import type {DemoState,InsightWidget,LogEntry,Profile,Targets} from '../domain/types';
+import type {DemoState,InsightWidget,LogEntry,Profile} from '../domain/types';
 import {foodCatalog} from './catalog';
 
 const KEY='fitmacros-lab-demo-v1';

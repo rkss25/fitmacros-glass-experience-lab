@@ -1,6 +1,6 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
-import {Modal,Pressable,ScrollView,Text,View} from 'react-native';
+import {ActivityIndicator,Modal,Pressable,ScrollView,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog} from '../src/data/catalog';
@@ -9,16 +9,23 @@ import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {colors} from '../src/ui/tokens';
-export default function FoodLog(){
+export default function FoodLogRoute(){
+ const {entryId,foodId}=useLocalSearchParams<{entryId?:string;foodId?:string}>();
+ const {hydrated}=useDemo();
+ if(!hydrated)return <View style={{flex:1,justifyContent:'center',alignItems:'center'}}><ActivityIndicator color={colors.forest}/></View>;
+ return <FoodLogScreen key={(entryId??'')+':'+(foodId??'')} entryId={entryId} foodId={foodId}/>;
+}
+function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
  const {state,addEntry,updateEntry,deleteEntry}=useDemo();
- const {foodId,entryId}=useLocalSearchParams<{foodId?:string;entryId?:string}>();
+ const initialEntry=state.entries.find(e=>e.id===entryId)??null;
+ const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
  const [mode,setMode]=useState<'search'|'barcode'>('search');
  const [query,setQuery]=useState(''); const [barcode,setBarcode]=useState('');
  const [barcodeAsked,setBarcodeAsked]=useState(false);
- const [selected,setSelected]=useState<Food|null>(null);
- const [editing,setEditing]=useState<LogEntry|null>(null);
- const [grams,setGrams]=useState('100');
- const [meal,setMeal]=useState<Meal>('Breakfast');
+ const [selected,setSelected]=useState<Food|null>(initialFood);
+ const [editing,setEditing]=useState<LogEntry|null>(initialEntry);
+ const [grams,setGrams]=useState(initialEntry?String(initialEntry.grams):'100');
+ const [meal,setMeal]=useState<Meal>(initialEntry?.meal??'Breakfast');
  const [formError,setFormError]=useState('');
  const results=useMemo(()=>mode==='barcode'?
   (barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((x):x is Food=>!!x):[]):
@@ -28,22 +35,6 @@ export default function FoodLog(){
  function chooseEntry(entry:LogEntry){setEditing(entry);setSelected(foodCatalog.find(f=>f.id===entry.foodId)??null);
   setGrams(String(entry.grams));setMeal(entry.meal);setFormError('')}
  function close(){setSelected(null);setEditing(null);setFormError('')}
- const handledParam=useRef<string|null>(null);
- useEffect(()=>{
-  const key=entryId?'entry:'+entryId:foodId?'food:'+foodId:null;
-  if(!key||key===handledParam.current)return;
-  handledParam.current=key;
-  if(entryId){
-   const item=state.entries.find(e=>e.id===entryId);
-   if(item){
-    setEditing(item);setSelected(foodCatalog.find(f=>f.id===item.foodId)??null);
-    setGrams(String(item.grams));setMeal(item.meal);setFormError('');
-   }
-  }else if(foodId){
-   const item=foodCatalog.find(f=>f.id===foodId);
-   if(item){setSelected(item);setEditing(null);setGrams('100');setMeal('Breakfast');setFormError('');}
-  }
- },[entryId,foodId,state.entries]);
  function save(){if(!selected)return;
   const n=Number(grams);
   if(!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a serving between 1 and 5000 g.');return}

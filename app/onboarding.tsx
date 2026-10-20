@@ -53,7 +53,7 @@ export default function Onboarding(){
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
       {([['lose','Lose'],['maintain','Maintain'],['gain','Gain']] as [Goal,string][]).map(([k,label])=>
        <Chip key={k} label={label} selected={profile.goal===k} onPress={()=>{
-        setProfile(p=>({...p,goal:k,targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}/>)}
+        setProfile(p=>({...p,goal:k,targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>)}
      </View>
      <Field label="Target weight (kg)" keyboardType="decimal-pad" value={String(profile.targetWeightKg)}
       onChangeText={v=>update('targetWeightKg',Number(v))}/>
