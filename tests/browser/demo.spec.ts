@@ -27,3 +27,44 @@ test('verified barcode maps only to the bundled matching product',async({page})=
  await page.getByTestId('food-usda-cheerios-2738636').click();
  await expect(page.getByText('Cheerios Original',{exact:true}).first()).toBeVisible();
 });
+
+
+test('manual creation, edit and delete are real persisted diary actions',async({page})=>{
+ await page.goto('/');
+ await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Food Log'}).first().click();
+ await page.getByRole('button',{name:'Create manual food'}).click();
+ await page.getByRole('textbox',{name:'Food name'}).fill('QA custom bowl');
+ await page.getByRole('textbox',{name:'Serving (grams)'}).fill('100');
+ await page.getByRole('textbox',{name:'Calories (kcal)'}).fill('250');
+ await page.getByRole('textbox',{name:'Protein (g)'}).fill('20');
+ await page.getByRole('textbox',{name:'Carbs (g)'}).fill('30');
+ await page.getByRole('textbox',{name:'Fat (g)'}).fill('6');
+ await page.getByTestId('save-manual-food').click();
+ const row=page.getByRole('button',{name:'Edit QA custom bowl'});
+ await expect(row).toBeVisible();
+ await row.click();
+ await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('150');
+ await page.getByRole('button',{name:'Save changes'}).click();
+ await expect(row).toContainText('150 g');
+ await page.reload();
+ await expect(row).toContainText('150 g');
+ await row.click();
+ await page.getByRole('button',{name:'Delete this entry'}).click();
+ await page.getByRole('button',{name:'Confirm delete'}).click();
+ await expect(row).toHaveCount(0);
+ await page.reload();
+ await expect(row).toHaveCount(0);
+});
+test('widget removal persists after reload',async({page})=>{
+ await page.goto('/');
+ await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights'}).first().click();
+ await page.getByTestId('insight-add').click();
+ await page.getByRole('button',{name:'Fiber',exact:true}).click();
+ await page.getByRole('button',{name:'Configure Fiber'}).click();
+ await page.getByRole('button',{name:'Remove widget'}).click();
+ await expect(page.getByRole('button',{name:'Configure Fiber'})).toHaveCount(0);
+ await page.reload();
+ await expect(page.getByRole('button',{name:'Configure Fiber'})).toHaveCount(0);
+});
