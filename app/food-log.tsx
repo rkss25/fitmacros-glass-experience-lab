@@ -1,14 +1,15 @@
 import React,{useMemo,useState} from 'react';
-import {useLocalSearchParams} from 'expo-router';
+import {useLocalSearchParams,useRouter} from 'expo-router';
 import {ActivityIndicator,Modal,Pressable,ScrollView,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog} from '../src/data/catalog';
-import {dateKey,findByBarcode,makeEntry,searchFoods,sumNutrient} from '../src/domain/logic';
+import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods,sumNutrient} from '../src/domain/logic';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {colors} from '../src/ui/tokens';
+import {NutritionFacts} from '../src/ui/NutritionFacts';
 export default function FoodLogRoute(){
  const {entryId,foodId}=useLocalSearchParams<{entryId?:string;foodId?:string}>();
  const {hydrated}=useDemo();
@@ -17,6 +18,8 @@ export default function FoodLogRoute(){
 }
 function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
  const {state,addEntry,updateEntry,deleteEntry}=useDemo();
+ const router=useRouter();
+ const [showFacts,setShowFacts]=useState(false),[confirmDelete,setConfirmDelete]=useState(false);
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
  const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
  const [mode,setMode]=useState<'search'|'barcode'>('search');
@@ -31,10 +34,17 @@ function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
   (barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((x):x is Food=>!!x):[]):
   searchFoods(foodCatalog,query),[mode,query,barcode,barcodeAsked]);
  const day=dateKey(),entries=state.entries.filter(e=>e.date===day);
- function choose(food:Food){setSelected(food);setEditing(null);setGrams('100');setMeal('Breakfast');setFormError('')}
- function chooseEntry(entry:LogEntry){setEditing(entry);setSelected(foodCatalog.find(f=>f.id===entry.foodId)??null);
+ function choose(food:Food){setShowFacts(false);setConfirmDelete(false);setSelected(food);setEditing(null);setGrams('100');setMeal('Breakfast');setFormError('')}
+ function chooseEntry(entry:LogEntry){
+  setShowFacts(false);setConfirmDelete(false);setEditing(entry);
+  const restored=foodCatalog.find(f=>f.id===entry.foodId);
+  const per100=Object.fromEntries(Object.entries(entry.nutrients)
+   .filter(([,amount])=>amount!==null)
+   .map(([key,amount])=>[key,(amount as number)*100/entry.grams])) as Food['per100'];
+  setSelected(restored??{id:entry.foodId,name:entry.foodName,subtitle:'Saved manual food',
+   source:'Manual food snapshot',sourceUrl:'',barcode:null,per100});
   setGrams(String(entry.grams));setMeal(entry.meal);setFormError('')}
- function close(){setSelected(null);setEditing(null);setFormError('')}
+ function close(){setSelected(null);setEditing(null);setFormError('');setShowFacts(false);setConfirmDelete(false)}
  function save(){if(!selected)return;
   const n=Number(grams);
   if(!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a serving between 1 and 5000 g.');return}
@@ -74,6 +84,9 @@ function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
        {mode==='barcode'?'No verified local barcode match. Live providers are disabled.':'Try another food in the small bundled demo catalog.'}
       </Text></View>}
   </Panel>
+  <View style={{marginTop:17,maxWidth:240}}>
+    <Button title="Create manual food" kind="secondary" onPress={()=>router.push('/manual')}/>
+  </View>
   <View style={{marginTop:30,marginBottom:13,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
     <Text style={{fontSize:19,fontWeight:'700',color:colors.ink}}>Today’s entries</Text>
     <Text style={{fontSize:12,color:colors.muted}}>{entries.length} foods · {Math.round(sumNutrient(entries,'calories').value)} kcal</Text>
@@ -112,9 +125,19 @@ function FoodLogScreen({entryId,foodId}:{entryId?:string;foodId?:string}){
          </View>)}
        </View>
       </Panel>
+      {selected&&Number(grams)>0&&Number.isFinite(Number(grams))?
+       <View style={{gap:9}}>
+        <Button title={showFacts?'Hide nutrition facts':'View all 37 nutrients'} kind="secondary"
+         onPress={()=>setShowFacts(!showFacts)} testID="toggle-nutrition-facts"/>
+        {showFacts?<NutritionFacts nutrients={makeNutrients(selected,Number(grams))} source={selected.source}/>:null}
+       </View>:null}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
       <Button title={editing?'Save changes':'Add to diary'} onPress={save} testID="save-food"/>
-      {editing&&<Button title="Delete this entry" kind="danger" onPress={()=>{deleteEntry(editing.id);close()}} testID="delete-food"/>}
+      {editing&&(!confirmDelete?
+        <Button title="Delete this entry" kind="danger" onPress={()=>setConfirmDelete(true)} testID="delete-food"/>:
+        <View style={{gap:9}}><Text style={{color:colors.danger}}>Delete this entry permanently from the demo diary?</Text>
+          <Button title="Confirm delete" kind="danger" onPress={()=>{deleteEntry(editing.id);close()}} testID="confirm-delete"/>
+          <Button title="Cancel" kind="quiet" onPress={()=>setConfirmDelete(false)}/></View>)}
      </ScrollView>
     </View>
    </View>

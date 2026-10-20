@@ -23,7 +23,8 @@
     "release:preflight": "npm run validate && node scripts/verify-release.mjs --remote",
     "deploy:verify": "node scripts/verify-deployment.mjs",
     "test:e2e": "playwright test",
-    "serve:web": "node scripts/serve-web.mjs"
+    "serve:web": "node scripts/serve-web.mjs",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "expo": "~57.0.22",
@@ -48,6 +49,7 @@
     "eslint": "^9.39.3",
     "eslint-config-expo": "~57.0.0",
     "tsx": "^4.20.0",
-    "@playwright/test": "^1.56.0"
+    "@playwright/test": "1.56.1",
+    "serve": "14.2.4"
   }
 }

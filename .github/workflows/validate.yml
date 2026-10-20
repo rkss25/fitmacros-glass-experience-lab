@@ -11,7 +11,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -23,6 +23,10 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate agents and actual app gates
         run: npm run validate
+      - name: Install headless Chromium for interaction tests
+        run: npx playwright install --with-deps chromium
+      - name: Test rendered desktop + mobile browser workflows
+        run: npm run test:browser
       - name: Verify exported web routes and assets
         run: |
           test -s dist/index.html

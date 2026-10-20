@@ -1,0 +1,50 @@
+import React,{useState} from 'react';
+import {useRouter} from 'expo-router';
+import {Text,View} from 'react-native';
+import {useDemo} from '../src/data/demo';
+import {dateKey,makeEntry} from '../src/domain/logic';
+import type {Food,Meal} from '../src/domain/types';
+import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
+import {Shell} from '../src/ui/Shell';
+import {colors} from '../src/ui/tokens';
+const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
+export default function ManualFood(){
+ const router=useRouter(),{addEntry}=useDemo();
+ const [name,setName]=useState(''),[grams,setGrams]=useState('100');
+ const [calories,setCalories]=useState(''),[protein,setProtein]=useState('');
+ const [carbs,setCarbs]=useState(''),[fat,setFat]=useState('');
+ const [meal,setMeal]=useState<Meal>('Breakfast'),[error,setError]=useState('');
+ function save(){
+  const values=[grams,calories,protein,carbs,fat].map(Number),g=values[0]??0;
+  if(!name.trim()||g<=0||g>5000||values.some(v=>!Number.isFinite(v)||v<0)){
+   setError('Enter food name, serving weight and valid nonnegative nutrients.');return;
+  }
+  const factor=100/g,food:Food={id:'manual-'+Date.now(),name:name.trim(),subtitle:'Custom food',
+   source:'Manual demo entry',sourceUrl:'',barcode:null,per100:{
+    calories:(values[1]??0)*factor,protein:(values[2]??0)*factor,
+    carbohydrates:(values[3]??0)*factor,total_fat:(values[4]??0)*factor}};
+  addEntry(makeEntry(food,g,meal,dateKey(),'log-'+Date.now(),Date.now()));
+  router.replace('/food-log');
+ }
+ return <Shell active="/food-log">
+  <Heading eyebrow="Food Log" title="Manual food" subtitle="Create an entry without a catalog match."/>
+  <Panel style={{gap:16}}>
+   <Field label="Food name" value={name} onChangeText={setName} placeholder="e.g. Homemade dish"/>
+   <Field label="Serving (grams)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
+   <View style={{flexDirection:'row',gap:12,flexWrap:'wrap'}}>
+    {([['Calories (kcal)',calories,setCalories],['Protein (g)',protein,setProtein],
+       ['Carbs (g)',carbs,setCarbs],['Fat (g)',fat,setFat]] as const).map(([label,value,change])=>
+     <View key={label} style={{flexBasis:'46%',flexGrow:1}}>
+      <Field label={label} value={value} onChangeText={change} keyboardType="decimal-pad"/></View>)}
+   </View>
+   <Text style={{fontSize:12,color:colors.muted}}>Other nutrients remain unknown (not zero) unless verified.</Text>
+   <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Meal</Text>
+   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+    {meals.map(m=><Chip key={m} selected={meal===m} label={m} onPress={()=>setMeal(m)}/>)}
+   </View>
+   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
+   <Button title="Save manual food" testID="save-manual-food" onPress={save}/>
+   <Button title="Cancel" kind="quiet" onPress={()=>router.back()}/>
+  </Panel>
+ </Shell>;
+}

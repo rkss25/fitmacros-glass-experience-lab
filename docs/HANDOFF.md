@@ -18,3 +18,6 @@ Expo versions initially based on production declared Expo ~57.0.22 / RN 0.86.3 /
 
 ## Existing Vercel blocker
 Only `fitmacros-glass-experience-lab` project is authorized. ID `prj_G1aTSVUtXPQSZMHi4M9XvQEaY3gE`, team ID `team_xPcMj8sbulV4LPuyj942YEro`. Scoped inspections returned 403; inspect exact Git linkage, branch, SHA and deployment before claiming web release. No production service modifications.
+
+## Integrated extension — nutrients and workflow proof
+The next direct-to-main increment expands all five bundled USDA foods to the complete 37-key nutrient schema, retaining documented nulls for unreported micro values. Food editor exposes all 37 in Nutrition Facts, manual foods can be created and edited/deleted from their saved nutrient snapshots, and desktop/mobile Playwright workflow tests cover food save, Insights persistence and a verified sample barcode. Recheck exact latest SHA and CI; actual visual quality, PWA/native runtimes and Vercel linkage remain unverified until observed. Historical rejected branches stay excluded.

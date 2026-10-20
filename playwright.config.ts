@@ -1,9 +1,14 @@
-import {defineConfig} from '@playwright/test';
+import {defineConfig,devices} from '@playwright/test';
 export default defineConfig({
- testDir:'./tests/e2e',timeout:45000,expect:{timeout:12000},retries:1,reporter:[['list'],['html',{open:'never'}]],
+ testDir:'./tests/browser',
+ timeout:45000,
+ retries:process.env.CI?1:0,
+ reporter:'list',
  use:{baseURL:'http://127.0.0.1:4173',trace:'retain-on-failure',screenshot:'only-on-failure'},
- projects:[{name:'desktop-chromium',use:{viewport:{width:1280,height:800}}},
-  {name:'mobile-chromium',use:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}],
- webServer:{command:'node scripts/serve-web.mjs',url:'http://127.0.0.1:4173',timeout:30000,reuseExistingServer:false},
- outputDir:'test-results'
+ projects:[
+  {name:'desktop',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:900}}},
+  {name:'mobile',use:{...devices['iPhone 13'],browserName:'chromium'}}
+ ],
+ webServer:{command:'npx serve -s dist -l 4173 --no-clipboard',port:4173,
+   reuseExistingServer:!process.env.CI,timeout:30000}
 });

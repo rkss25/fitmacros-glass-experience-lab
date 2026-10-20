@@ -1,26 +1,49 @@
-import type {Food} from '../domain/types';
-
-// Compact in-app learning pack. Source identifiers and barcode origins are explicit.
-// Common-food macro quantities are rounded USDA-style working figures; revalidate against
-// frozen FDC export prior to production publication. Never infer unreported micronutrients.
-export const foodCatalog: Food[] = [
-  {id:'usda-banana-9040',name:'Banana',subtitle:'Raw, ripe · 100 g',source:'USDA SR Legacy · NDB 9040',
-   sourceUrl:'https://fdc.nal.usda.gov/food-search/?query=bananas%2C%20raw',barcode:null,
-   per100:{calories:89,protein:1.09,carbohydrates:22.84,total_fat:.33,fiber:2.6,total_sugars:12.23,potassium:358}},
-  {id:'usda-egg-1123',name:'Egg, whole',subtitle:'Grade A, large · 100 g',source:'USDA SR Legacy · NDB 1123',
-   sourceUrl:'https://fdc.nal.usda.gov/food-search/?query=Eggs%2C%20Grade%20A',barcode:null,
-   per100:{calories:143,protein:12.56,carbohydrates:.72,total_fat:9.51,saturated_fat:3.13,cholesterol:372}},
-  {id:'usda-almond-12061',name:'Almonds',subtitle:'Whole, raw · 100 g',source:'USDA SR Legacy · NDB 12061',
-   sourceUrl:'https://fdc.nal.usda.gov/food-search/?query=almonds%20whole',barcode:null,
-   per100:{calories:579,protein:21.15,carbohydrates:21.55,total_fat:49.93,fiber:12.5}},
-  {id:'usda-apple-9500',name:'Apple',subtitle:'Red Delicious, raw · 100 g',source:'USDA SR Legacy · NDB 9500',
-   sourceUrl:'https://fdc.nal.usda.gov/food-search/?query=apples%20red%20delicious',barcode:null,
-   per100:{calories:52,protein:.26,carbohydrates:13.81,total_fat:.17,fiber:2.4}},
-  {id:'usda-cheerios-2738636',name:'Cheerios Original',subtitle:'General Mills · 100 g',source:'USDA Branded · FDC 2738636',
-   sourceUrl:'https://fdc.nal.usda.gov/food-details/2738636/nutrients',barcode:'016000275263',
-   per100:{calories:359,protein:12.82,carbohydrates:74.36,total_fat:6.41,fiber:10.3,
-     saturated_fat:1.28,trans_fat:0,cholesterol:0,sodium:487,total_sugars:5.13,
-     added_sugars:2.6,calcium:333,iron:32.31,potassium:641}},
+import type {Food,Nutrients} from '../domain/types';
+import {nutrientKeys} from '../domain/types';
+// Every bundled record exposes the complete approved 37-nutrient contract. Only reported
+// source quantities become numbers; unavailable values remain null, not invented zeros.
+function full(partial:Partial<Nutrients>):Nutrients{
+ const all={} as Nutrients;
+ for(const key of nutrientKeys) all[key]=partial[key]??null;
+ return all;
+}
+function item(id:string,name:string,subtitle:string,source:string,sourceUrl:string,
+ barcode:string|null,per100:Partial<Nutrients>):Food {
+ return {id,name,subtitle,source,sourceUrl,barcode,per100:full(per100)};
+}
+export const foodCatalog:Food[]=[
+ item('usda-banana-9040','Banana','Raw, ripe · 100 g','USDA SR Legacy · NDB 09040',
+  'https://fdc.nal.usda.gov/food-search/?query=Bananas%2C%20raw',null,
+  {calories:89,protein:1.09,carbohydrates:22.84,total_fat:.33,fiber:2.6,total_sugars:12.23,
+  saturated_fat:.112,monounsaturated_fat:.032,polyunsaturated_fat:.073,water:74.91,
+  vitamin_a:3,vitamin_c:8.7,vitamin_e:.1,vitamin_k:.5,vitamin_b1:.031,vitamin_b2:.073,
+  vitamin_b3:.665,vitamin_b6:.367,vitamin_b9:20,calcium:5,iron:.26,magnesium:27,
+  potassium:358,sodium:1,zinc:.15,phosphorus:22,selenium:1,copper:.078}),
+ item('usda-egg-1123','Egg, whole','Raw · 100 g','USDA SR Legacy · NDB 01123',
+  'https://fdc.nal.usda.gov/food-search/?query=Egg%2C%20whole%2C%20raw',null,
+  {calories:143,protein:12.56,carbohydrates:.72,total_fat:9.51,total_sugars:.37,
+  saturated_fat:3.126,monounsaturated_fat:3.658,polyunsaturated_fat:1.911,cholesterol:372,
+  water:76.15,vitamin_a:160,vitamin_d:2,vitamin_e:1.05,vitamin_b2:.457,vitamin_b12:.89,
+  calcium:56,iron:1.75,magnesium:12,potassium:138,sodium:142,zinc:1.29,
+  phosphorus:198,selenium:30.7}),
+ item('usda-almond-12061','Almonds','Whole, raw · 100 g','USDA SR Legacy · NDB 12061',
+  'https://fdc.nal.usda.gov/food-search/?query=Almonds%2C%20raw',null,
+  {calories:579,protein:21.15,carbohydrates:21.55,total_fat:49.93,fiber:12.5,
+  total_sugars:4.35,saturated_fat:3.802,monounsaturated_fat:31.551,
+  polyunsaturated_fat:12.329,water:4.41,vitamin_e:25.63,vitamin_b1:.205,vitamin_b2:1.138,
+  vitamin_b3:3.618,vitamin_b6:.137,vitamin_b9:44,calcium:269,iron:3.71,
+  magnesium:270,potassium:733,sodium:1,zinc:3.12,phosphorus:481,copper:1.031}),
+ item('usda-apple-9500','Apple','With skin, raw · 100 g','USDA SR Legacy · NDB 09500',
+  'https://fdc.nal.usda.gov/food-search/?query=Apples%2C%20raw%2C%20with%20skin',null,
+  {calories:52,protein:.26,carbohydrates:13.81,total_fat:.17,fiber:2.4,total_sugars:10.39,
+  water:85.56,vitamin_c:4.6,vitamin_a:3,vitamin_e:.18,vitamin_k:2.2,
+  calcium:6,iron:.12,magnesium:5,potassium:107,sodium:1,phosphorus:11}),
+ item('usda-cheerios-2738636','Cheerios Original','General Mills · 100 g',
+  'USDA Branded GDSN · FDC 2738636',
+  'https://fdc.nal.usda.gov/food-details/2738636/nutrients','016000275263',
+  {calories:359,protein:12.82,carbohydrates:74.36,total_fat:6.41,fiber:10.3,
+  total_sugars:5.13,added_sugars:2.6,saturated_fat:1.28,trans_fat:0,
+  cholesterol:0,sodium:487,calcium:333,iron:32.31,potassium:641})
 ];
-export const CATALOG_VERSION = 'usda-lab-2026-10-20-01';
-export const catalogNote = 'Small USDA-linked demo catalog. Verify rounded common-food macros against the original USDA dataset before production use.';
+export const CATALOG_VERSION='usda-lab-2026-10-20-02-37-nutrients';
+export const catalogNote='Bundled USDA demo records support all 37 nutrient fields. A dash means not reported; never an assumed zero. Unbranded values await frozen USDA export reconciliation.';

@@ -14,7 +14,7 @@ test('exact 37 tracked nutrients without invented values',()=>{
  assert.equal(Object.keys(n).length,37);
  assert.equal(n.calories,89);
  assert.equal(n.net_carbs,null);
- assert.equal(n.vitamin_a,null);
+ assert.equal(n.vitamin_a,3);assert.equal(n.vitamin_c,8.7);
 });
 test('zero, missing and partial sums remain distinct',()=>{
  const branded=makeEntry(foodCatalog[4]!,39,'Breakfast',day,'branded',1);
@@ -67,4 +67,12 @@ test('weekly pace does not restrict dated weight observations',()=>{
  const p={...demoProfile,weeklyPaceFraction:0};
  assert.equal(validateProfile(p,day),null);
  assert.ok(validateProfile({...p,weeklyPaceFraction:.0075},day)?.includes('weekly goal pace'));
+});
+
+test('each USDA source record exposes all 37 nutrient keys with genuine unknowns',()=>{
+ for(const f of foodCatalog){assert.deepEqual(Object.keys(f.per100),[...nutrientKeys]);
+  assert.ok(Object.values(f.per100).every(v=>v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0)));}
+ assert.equal(foodCatalog[0]!.per100.vitamin_b6,.367);
+ assert.equal(foodCatalog[4]!.per100.vitamin_b6,null);
+ assert.equal(foodCatalog[4]!.per100.trans_fat,0);
 });
