@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
@@ -81,7 +81,7 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
  const [offset]=useState(()=>new Animated.Value(300));
  const [backdrop]=useState(()=>new Animated.Value(0));
  const [drag]=useState(()=>new Animated.Value(0));
- const scrollTop=useRef(0);
+ const [scrollAtTop,setScrollAtTop]=useState(true);
  useEffect(()=>{
   if(visible){
    offset.setValue(300);backdrop.setValue(0);drag.setValue(0);
@@ -92,14 +92,14 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
   }
  },[visible,offset,backdrop,drag]);
  const responder=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollTop.current<=1,
+  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>115||g.vy>1.1){onClose();return;}
    Animated.spring(drag,{toValue:0,useNativeDriver:true,friction:9,tension:110}).start();
   },
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,onClose]);
+ }),[drag,onClose,scrollAtTop]);
  const desktop=isDesktopExperience(Platform.OS,width);
  const webBlur=Platform.OS==='web'?({backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)'} as const):{};
  return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
@@ -132,7 +132,7 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
      </Pressable>
     </View>
     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-     onScroll={e=>{scrollTop.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16}
+     onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16}
      contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg}}>
      {children}
     </ScrollView>

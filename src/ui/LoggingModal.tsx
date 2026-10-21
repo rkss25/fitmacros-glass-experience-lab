@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
+import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from 'react';
 import {Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,ScrollView,Text,TextInput,View,useWindowDimensions} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search,X} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
@@ -36,7 +36,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [keyboardInset,setKeyboardInset]=useState(0);
  const [sheetOffset]=useState(()=>new Animated.Value(300));
  const [dragOffset]=useState(()=>new Animated.Value(0));
- const innerScroll=useRef(0);
+ const [scrollAtTop,setScrollAtTop]=useState(true);
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -60,18 +60,18 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const closeVoice=useCallback(()=>{recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
  const swipe=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&innerScroll.current<=1,
+  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
   onPanResponderMove:(_,g)=>dragOffset.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>125||g.vy>1.2){hide();return;}
    Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start();
   },
   onPanResponderTerminate:()=>Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start()
- }),[dragOffset,hide]);
+ }),[dragOffset,hide,scrollAtTop]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);dragOffset.setValue(0);innerScroll.current=0;setOpen(true);
+  setMessage('');setBarcode('');setVoiceOpen(false);dragOffset.setValue(0);setScrollAtTop(true);setOpen(true);
  };
  const select=(food:Food,amount=100)=>{setItems([{food,grams:amount,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
  const interpret=()=>{
@@ -120,7 +120,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </Text>
       <GlassButton label="Close logging modal" onPress={hide}><X size={22} color={colors.ink}/></GlassButton>
      </View>
-     {screen==='review'?<ScrollView onScroll={e=>{innerScroll.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
+     {screen==='review'?<ScrollView onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:'#FFFFFF',borderRadius:20,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
@@ -192,7 +192,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
        </Pressable>)}
       </View>
-      <ScrollView onScroll={e=>{innerScroll.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
         onPress={()=>select(food)} style={{padding:12,minHeight:60,backgroundColor:'#FFFFFF',
          marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
