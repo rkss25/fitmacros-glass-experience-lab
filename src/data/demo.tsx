@@ -1,10 +1,12 @@
-import React,{createContext,useContext,useEffect,useRef,useState} from 'react';
+import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,NutrientKey,WidgetMetric,Food} from '../domain/types';
 import {foodCatalog} from './catalog';
+import {generateDemoHistory} from './demoHistory';
 
 const KEY='fitmacros-lab-demo-v1';
+const history=generateDemoHistory(dateKey(),foodCatalog);
 export const mandatoryGoals:NutrientKey[]=['calories','protein','carbohydrates','total_fat','water'];
 const normalizeGoals=(keys?:NutrientKey[])=>[...(keys??mandatoryGoals),...mandatoryGoals].filter((key,i,all)=>all.indexOf(key)===i);
 
@@ -54,8 +56,13 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
    .then(()=>setStorageError(null)).catch(()=>setStorageError('Could not save demo changes on this device.'));
  },[state,hydrated]);
  const update=(f:(s:DemoState)=>DemoState)=>setState(s=>f(s));
+ const combined=useMemo(()=>{
+  const deleted=new Set(state.deletedDemoEntryIds??[]);
+  const overridden=new Set(state.entries.map(e=>e.id));
+  return {...state,entries:[...history.filter(e=>!deleted.has(e.id)&&!overridden.has(e.id)),...state.entries]};
+ },[state]);
  const value:DemoContextValue={
-  state,hydrated,storageError,
+  state:combined,hydrated,storageError,
   enterDemo:()=>update(s=>({...s,mode:'active'})),
   startOnboarding:()=>update(s=>({...s,mode:'onboarding'})),
   finishOnboarding:profile=>update(s=>{const day=dateKey();const proposed=estimateTargets(profile,day);
@@ -65,8 +72,10 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
   addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
-  updateEntry:entry=>update(s=>({...s,entries:s.entries.map(x=>x.id===entry.id?entry:x)})),
-  deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id)})),
+  updateEntry:entry=>update(s=>({...s,entries:s.entries.some(x=>x.id===entry.id)?
+   s.entries.map(x=>x.id===entry.id?entry:x):[...s.entries,entry]})),
+  deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id),
+   deletedDemoEntryIds:id.startsWith('demo-history-')?[...(s.deletedDemoEntryIds??[]),id]:s.deletedDemoEntryIds})),
   addWidget:metric=>update(s=>({...s,widgets:[...s.widgets,{id:'widget-'+Date.now()+'-'+Math.random().toString(36).slice(2),metric}]})),
   removeWidget:id=>update(s=>({...s,widgets:s.widgets.filter(w=>w.id!==id)})),
   moveWidget:(id,delta)=>update(s=>{const next=[...s.widgets],a=next.findIndex(w=>w.id===id),b=a+delta;

@@ -1,9 +1,8 @@
-import {dateKey,sumNutrient,targetsForDay} from '../domain/logic';
+import {sumNutrient,targetsForDay} from '../domain/logic';
+import {moveDate} from './weekCalendar';
 import type {LogEntry,NutrientKey,Targets,WidgetMetric} from '../domain/types';
 
-export function shiftDate(day:string,offset:number):string{
- const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+offset);return dateKey(d);
-}
+export const shiftDate=moveDate;
 export function daysBetween(first:string,second:string):number{
  return Math.round((Date.parse(second+'T00:00:00Z')-Date.parse(first+'T00:00:00Z'))/86400000);
 }

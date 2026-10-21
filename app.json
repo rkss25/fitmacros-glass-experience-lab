@@ -6,7 +6,23 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow fitmacros to scan food barcodes and take food photos",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow fitmacros to select food photos",
+          "cameraPermission": "Allow fitmacros to take food photos",
+          "microphonePermission": false
+        }
+      ]
     ],
     "web": {
       "output": "single",

@@ -1,6 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
-import {Pressable,Text,View} from 'react-native';
+import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {ArrowLeft} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,widgetLabel} from '../src/domain/logic';
@@ -9,6 +9,8 @@ import {Shell} from '../src/ui/Shell';
 import {dailyGoal,displayNumber,lastDays,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {NutrientIcon,visibleNutrients,type VisibleNutrient} from '../src/ui/NutrientIcons';
 import {colors,macroColors} from '../src/ui/tokens';
+import {TrendChart} from '../src/ui/TrendChart';
+import {isDesktopExperience} from '../src/ui/platformLayout';
 
 type Horizon='Weekly'|'Monthly'|'Yearly';
 const validMetrics:Set<string>=new Set(['weight','entries','streak',...nutrientKeys]);
@@ -22,11 +24,12 @@ function range(anchor:string,horizon:Horizon){
  });
 }
 export default function MetricDetail(){
- const router=useRouter(),{state}=useDemo();
+ const router=useRouter(),{state}=useDemo(),{width}=useWindowDimensions();
  const {metric,day}=useLocalSearchParams<{metric?:WidgetMetric;day?:string}>();
  const metricKey:WidgetMetric=metric&&validMetrics.has(metric)?metric:'calories';
  const today=dateKey(),anchor=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&day<=today?day:today;
  const [horizon,setHorizon]=useState<Horizon>('Weekly');
+ const [selectedIndex,setSelectedIndex]=useState(-1);
  const points=useMemo(()=>{
   const periods=range(anchor,horizon);
   return periods.map(({date,label})=>{
@@ -44,23 +47,24 @@ export default function MetricDetail(){
  const average=relevant.length?relevant.reduce((s,p)=>s+p.value,0)/relevant.length:null;
  const target=dailyGoal(state.targets,metricKey,anchor);
  const color=macroColors[metricKey as keyof typeof macroColors]??colors.accent;
- const max=Math.max(...points.map(p=>p.value),target??0,1);
  const longName=widgetLabel(metricKey);
  const canTrend=metricKey!=='weight';
+ const chosen=selectedIndex<0||selectedIndex>=points.length?points.length-1:selectedIndex;
+ const focused=points[chosen];
  return <Shell active="/metric">
   <View style={{flexDirection:'row',alignItems:'center',gap:11,marginBottom:18}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>router.back()}
     style={{width:44,height:44,borderRadius:22,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}>
     <ArrowLeft size={22} color={colors.ink}/>
    </Pressable>
-   <Text style={{fontSize:23,fontWeight:'800',color:colors.ink}}>{longName}</Text>
+   <Text style={{fontSize:23,fontWeight:'600',color:colors.ink}}>{longName}</Text>
   </View>
   <View style={{flexDirection:'row',gap:8,marginBottom:15}}>
    {(['Weekly','Monthly','Yearly'] as Horizon[]).map(name=><Pressable key={name}
     accessibilityRole="button" accessibilityLabel={name+' view'} accessibilityState={{selected:horizon===name}}
-    onPress={()=>setHorizon(name)} style={{flex:1,minHeight:45,borderRadius:23,backgroundColor:horizon===name?'#FFE5D6':'#FFFFFF',
+    onPress={()=>{setHorizon(name);setSelectedIndex(-1);}} style={{flex:1,minHeight:45,borderRadius:23,backgroundColor:horizon===name?'#E3F5E9':'#FFFFFF',
      alignItems:'center',justifyContent:'center'}}>
-    <Text style={{fontSize:13,fontWeight:'700',color:horizon===name?colors.accent:colors.muted}}>{name}</Text>
+    <Text style={{fontSize:13,fontWeight:'600',color:horizon===name?colors.accent:colors.muted}}>{name}</Text>
    </Pressable>)}
   </View>
   <View style={{borderRadius:25,padding:19,backgroundColor:'#FFFFFF',gap:13}}>
@@ -68,24 +72,21 @@ export default function MetricDetail(){
     {visibleNutrients.includes(metricKey as VisibleNutrient)?<NutrientIcon metric={metricKey as VisibleNutrient} size={35}/>:null}
     <View style={{gap:3}}>
      <Text style={{fontSize:12,color:colors.muted}}>{canTrend?'Average per day':'Current profile value'}</Text>
-     <Text style={{fontSize:27,fontWeight:'800',color:colors.ink}}>{displayNumber(average)} {metricUnit(metricKey)}</Text>
+     <Text style={{fontSize:27,fontWeight:'600',color:colors.ink}}>{displayNumber(average)} {metricUnit(metricKey)}</Text>
     </View>
    </View>
    {target!=null&&<Text style={{fontSize:12,color:colors.muted}}>Daily goal at this date: {displayNumber(target)} {metricUnit(metricKey)}</Text>}
-   {canTrend?<View style={{gap:8}}>
-    <View style={{height:165,flexDirection:'row',gap:horizon==='Monthly'?2:5,alignItems:'flex-end'}}>
-     {points.map((p,i)=><View key={p.date} style={{flex:1,alignItems:'center',justifyContent:'flex-end',height:'100%'}}>
-      <View style={{height:p.known?Math.max(5,140*p.value/max):5,width:'90%',
-       borderTopLeftRadius:5,borderTopRightRadius:5,backgroundColor:p.known?color:'#DEE4DF',
-       opacity:i===points.length-1?1:.72}}/>
-     </View>)}
-    </View>
-    <View style={{flexDirection:'row',gap:horizon==='Monthly'?2:5}}>
-     {points.map((p,i)=><View key={p.date} style={{flex:1,alignItems:'center'}}>
-      {(horizon==='Monthly'?i%5===0:true)&&<Text numberOfLines={1} style={{fontSize:horizon==='Monthly'?8:10,color:colors.muted}}>{p.label}</Text>}
-     </View>)}
-    </View>
-   </View>:<Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>
+   {canTrend?<View style={{gap:12}}>
+     <TrendChart points={points.map(p=>({label:p.label,value:p.value,known:p.known,partial:p.partial}))}
+      color={color} target={target} height={isDesktopExperience(Platform.OS,width)?240:192} selectedIndex={chosen}
+      onSelect={setSelectedIndex} unit={metricUnit(metricKey)}/>
+     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:8}}>
+      <Text style={{color:colors.muted,fontSize:12}}>{focused?.label??''}</Text>
+      <Text style={{color:colors.ink,fontSize:15,fontWeight:'600'}}>
+       {focused?.known?displayNumber(focused.value)+' '+metricUnit(metricKey):'No reported data'}
+      </Text>
+     </View>
+    </View>:<Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>
     Historical weight observations are not available in the current demo. The displayed value is your current profile weight, not an invented history.
    </Text>}
    {points.some(p=>p.partial)&&<Text style={{fontSize:12,color:colors.muted}}>Some foods have unreported nutrient values. Averages include reported data only.</Text>}

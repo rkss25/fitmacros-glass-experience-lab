@@ -1,5 +1,5 @@
 export const colors={
- canvas:'#F6F7F5',paper:'#FFFFFF',ink:'#000000',muted:'#5F6561',quiet:'#8F9892',
+ canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#5F6561',quiet:'#8F9892',
  line:'#EEF0ED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',
  orange:'#FF842D',rose:'#EF383D',olive:'#25B954',violet:'#19BEE8',danger:'#C12B38',
  accent:'#16A34A',glass:'rgba(255,255,255,0.93)',

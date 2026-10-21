@@ -17,10 +17,10 @@ export function MetricTile({metric,value,goal=null,mode,history=[],partial=false
  return <Pressable accessibilityRole="button" accessibilityLabel={'View '+label+' details'}
   testID={'metric-'+mode+'-'+metric} onPress={open} style={({pressed})=>({
    width:'100%',minWidth:0,backgroundColor:pressed?'#F3FBF5':'#FFFFFF',borderRadius:21,
-   paddingHorizontal:13,paddingVertical:mode==='insights'?14:12,gap:mode==='insights'?8:6})}>
+   paddingHorizontal:13,paddingVertical:mode==='insights'?16:13,gap:mode==='insights'?8:6})}>
   <Text numberOfLines={1} style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{label}</Text>
   <View style={{flexDirection:'row',alignItems:'baseline',gap:4,flexWrap:'wrap'}}>
-   <Text style={{fontSize:mode==='insights'?25:23,fontWeight:'600',color:colors.ink,letterSpacing:-.5,fontVariant:['tabular-nums']}}>{displayNumber(value)}</Text>
+   <Text style={{fontSize:mode==='insights'?26:24,fontWeight:'600',color:metric==='entries'||metric==='streak'||metric==='weight'?colors.ink:color,letterSpacing:-.5,fontVariant:['tabular-nums']}}>{displayNumber(value)}</Text>
    <Text style={{fontSize:12,color:colors.muted}}>{goal!=null?' / '+displayNumber(goal):unit}</Text>
    {goal!=null&&<Text style={{fontSize:10,color:colors.muted}}>{unit}</Text>}
   </View>
@@ -33,10 +33,14 @@ export function MetricTile({metric,value,goal=null,mode,history=[],partial=false
      value===null?'Not reported':partial?'Partial food data':'No daily target'}
    </Text>
   </>:<>
-   <View style={{height:43,flexDirection:'row',alignItems:'flex-end',gap:4}}>
-    {history.map((p,i)=><View key={i} style={{flex:1,height:p.known?Math.max(3,41*p.value/ceiling):3,
-     backgroundColor:p.known?color:track,opacity:i===history.length-1?1:.64,
-     borderTopLeftRadius:3,borderTopRightRadius:3}}/>)}
+   <View style={{height:70,marginTop:2,justifyContent:'flex-end'}}>
+    {[.25,.5,.75].map(frac=><View key={frac} pointerEvents="none" style={{position:'absolute',left:0,right:0,
+     bottom:frac*65,height:1,backgroundColor:'#E9EEEB'}}/>)}
+    <View style={{height:67,flexDirection:'row',alignItems:'flex-end',gap:5}}>
+     {history.map((p,i)=><View key={i} style={{flex:1,height:p.known?Math.max(3,65*p.value/ceiling):3,
+      backgroundColor:p.known?color:'#C9D1CB',opacity:i===history.length-1?1:.72,
+      borderTopLeftRadius:5,borderTopRightRadius:5}}/>)}
+    </View>
    </View>
    <Text style={{fontSize:11,color:colors.muted}}>Last 7 days · average{partial?' · partial':''}</Text>
   </>}

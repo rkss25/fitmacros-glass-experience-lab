@@ -1,6 +1,7 @@
-import React,{useState} from 'react';
-import {Modal,Pressable,ScrollView,Text,View} from 'react-native';
+import React,{useEffect,useState} from 'react';
+import {Animated,Modal,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {X} from 'lucide-react-native';
+import {isDesktopExperience} from './platformLayout';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors} from './tokens';
@@ -74,25 +75,33 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
  </View>;
 }
 export function OverlaySheet({visible,onClose,title,children}:{visible:boolean;onClose:()=>void;title:string;children:React.ReactNode}){
- return <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-  <View style={{flex:1,backgroundColor:'rgba(22,29,26,.36)',justifyContent:'flex-end'}}>
+ const {width}=useWindowDimensions();
+ const [offset]=useState(()=>new Animated.Value(250));
+ useEffect(()=>{if(visible)Animated.spring(offset,{toValue:0,useNativeDriver:true,friction:10,tension:95}).start();
+  else offset.setValue(250);},[visible,offset]);
+ return <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
+  <View style={{flex:1,backgroundColor:'rgba(22,29,26,.34)',justifyContent:isDesktopExperience(Platform.OS,width)?'center':'flex-end',
+   alignItems:'center'}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
-    style={{flex:1}}/>
-   <View style={{backgroundColor:'#F8F9F8',borderTopLeftRadius:30,borderTopRightRadius:30,
-    maxHeight:'91%',minHeight:250,paddingTop:12,paddingHorizontal:18,paddingBottom:16}}>
-    <View style={{width:38,height:4,borderRadius:2,backgroundColor:'#D2D8D4',alignSelf:'center',marginBottom:12}}/>
+    style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
+   <Animated.View style={{backgroundColor:colors.canvas,
+    borderRadius:isDesktopExperience(Platform.OS,width)?28:0,borderTopLeftRadius:30,borderTopRightRadius:30,
+    width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,maxHeight:'91%',minHeight:250,
+    paddingTop:12,paddingHorizontal:18,paddingBottom:16,transform:[{translateY:offset}]}}>
+    <View style={{width:38,height:4,borderRadius:2,backgroundColor:'#CBD5CE',alignSelf:'center',marginBottom:12}}/>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
-     <Text style={{flex:1,fontSize:21,fontWeight:'800',color:colors.ink}}>{title}</Text>
+     <Text style={{flex:1,fontSize:20,fontWeight:'600',color:colors.ink}}>{title}</Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Close modal" onPress={onClose}
       style={{height:44,width:44,backgroundColor:'#FFFFFF',borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-      <X color={colors.ink} size={22}/>
+      <X color={colors.ink} size={21}/>
      </Pressable>
     </View>
     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
-   </View>
+   </Animated.View>
   </View>
  </Modal>;
 }
+
 export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,incomplete}:{visible:boolean;onClose:()=>void;nutrients:Nutrients;day:string;calorieGoal:number;incomplete:boolean}){
  const [mode,setMode]=useState<PercentMode>('dv');
  return <OverlaySheet visible={visible} onClose={onClose} title="Nutrient Totals">
@@ -102,8 +111,8 @@ export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,i
     <Pressable key={key} accessibilityRole="button" accessibilityState={{selected:mode===key}}
      onPress={()=>setMode(key)}
      style={{flex:1,paddingHorizontal:5,alignItems:'center',justifyContent:'center',
-      minHeight:46,borderRadius:16,backgroundColor:mode===key?'#FFE6D6':'#FFFFFF'}}>
-     <Text style={{fontSize:11,fontWeight:'700',textAlign:'center',color:mode===key?colors.accent:colors.muted}}>{label}</Text>
+      minHeight:46,borderRadius:16,backgroundColor:mode===key?'#E3F5E9':'#FFFFFF'}}>
+     <Text style={{fontSize:11,fontWeight:'600',textAlign:'center',color:mode===key?colors.accent:colors.muted}}>{label}</Text>
     </Pressable>)}
   </View>
   <NutritionFacts nutrients={nutrients} source="Selected day's logged food snapshots" percentMode={mode} calorieGoal={calorieGoal}/>

@@ -1,5 +1,5 @@
 import React,{useMemo,useState} from 'react';
-import {Pressable,Text,View,useWindowDimensions} from 'react-native';
+import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {Plus} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey} from '../src/domain/logic';
@@ -8,10 +8,12 @@ import {WidgetManager} from '../src/ui/WidgetManager';
 import {MetricTile} from '../src/ui/MetricTile';
 import {lastDays,metricDaily} from '../src/ui/metricMath';
 import {colors} from '../src/ui/tokens';
+import {isDesktopExperience} from '../src/ui/platformLayout';
 export default function Insights(){
  const {state}=useDemo(),{width}=useWindowDimensions(),[editing,setEditing]=useState(false);
  const today=dateKey();
- const usableWidth=width>=850?Math.min(width,900)-60:width-34;
+ const wide=isDesktopExperience(Platform.OS,width);
+ const usableWidth=wide?Math.min(width-244,1160)-60:width>=850?Math.min(width,900)-60:width-34;
  const widgetWidth=(usableWidth-10)/2;
  const days=useMemo(()=>lastDays(today,7),[today]);
  return <Shell active="/insights">

@@ -1,5 +1,5 @@
 # CURRENT STATE — fitmacros Glass Experience Lab
-Updated 20 October 2026. **Fetch live GitHub main SHA before every implementation.** No hard-coded old checkpoint is authoritative.
+Updated 21 October 2026. **Fetch live GitHub main SHA before every implementation.** No hard-coded old checkpoint is authoritative.
 
 **Active approved deliverable:** Entire Food Logs + linked Insights experience in APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md. The icon/navigation-only commit 51be87f6 was an incomplete intermediate implementation; it did NOT satisfy the approved full scope.
 
@@ -11,3 +11,6 @@ Read DEVELOPMENT_WORKFLOWS.md, APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md and HANDOFF.m
 
 ## 20 October — approved complete redesigned Lab delivery candidate
 Read docs/NEXT_DELIVERY_SCOPE_2026-10-20.md. User approved full cohesive Food Logs + Insights + logging modal, not an icons-only revision. Workflow A remains direct GitHub tree/candidate and one guarded nonforce push; no destructive changes. Preserve prod repo read-only. AI/provider, native camera/speech and photo estimation are not connected to this Lab: do not present them as functioning. User personally validates UI and behaviors after deployment, which is USER REVIEW PENDING until explicit approval. Green Vercel/build alone is not acceptance. Do a source/type/import hygiene pass before handoff. Keep true black/green palette, glass fallback, meal/Goal modal behavior and search/library nutrition integrity.
+
+## 21 October — 12-issue corrective source candidate
+The approved design platform contract is mobile web/PWA/Android/native iOS sharing information architecture; native iOS uses system Liquid Glass where available; desktop browser receives a separate wider coach-friendly sidebar layout. See `docs/REPO_HEALTH_AUDIT_2026-10-21.md` for component ownership, verified sandbox checks and outstanding runtime gates. Do not confuse source-ready with device-tested or user-approved. Real camera capture is source-implemented through expo-camera, but runtime is not device-verified. Browser transcription is conditional; native speech and AI photo inference remain unavailable. All 12 corrective issues are tracked, not yet visually accepted.
