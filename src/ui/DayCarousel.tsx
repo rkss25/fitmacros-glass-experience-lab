@@ -11,7 +11,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  const [offset]=useState(()=>new Animated.Value(-viewport));
  const [highlight]=useState(()=>new Animated.Value(index));
  const lastIndex=useRef(index);
- const moving=useRef(false);
+ const [moving,setMoving]=useState(false);
  const today=new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
  useLayoutEffect(()=>{offset.setValue(-viewport);},[selected,viewport,offset]);
  React.useEffect(()=>{
@@ -22,7 +22,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  },[index,highlight]);
  const responder=useMemo(()=>PanResponder.create({
   onStartShouldSetPanResponder:()=>false,
-  onMoveShouldSetPanResponderCapture:(_,g)=>!moving.current&&Math.abs(g.dx)>12&&
+  onMoveShouldSetPanResponderCapture:(_,g)=>!moving&&Math.abs(g.dx)>12&&
    Math.abs(g.dx)>Math.abs(g.dy)*1.4,
   onPanResponderGrant:()=>{offset.stopAnimation();},
   onPanResponderMove:(_,g)=>offset.setValue(
@@ -35,21 +35,21 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      friction:11,tension:115}).start();
     return;
    }
-   moving.current=true;
+   setMoving(true);
    Animated.timing(offset,{toValue:-viewport*(decision.delta+1),
     duration:190,easing:Easing.out(Easing.cubic),useNativeDriver:true})
     .start(({finished})=>{
-     moving.current=false;
+     setMoving(false);
      if(finished)onSelect(decision.selected);
      else offset.setValue(-viewport);
     });
   },
   onPanResponderTerminate:()=>{
-   moving.current=false;
+   setMoving(false);
    Animated.spring(offset,{toValue:-viewport,useNativeDriver:true,
     friction:11,tension:115}).start();
   }
- }),[offset,onSelect,selected,viewport]);
+ }),[offset,onSelect,selected,viewport,moving]);
  const pages=[-1,0,1].map(n=>({page:n,week:weekDates(
   // Use the selected date itself to retain weekday during week changes.
   new Date(Date.parse(selected+'T12:00:00Z')+n*7*86400000).toISOString().slice(0,10)
@@ -74,7 +74,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      const active=page===0&&highlighted,isToday=day===today;
      return <Pressable key={day} accessibilityRole="button"
       accessibilityLabel={'View '+date.toDateString()}
-      accessibilityState={{selected:active}} onPress={()=>{if(!moving.current)onSelect(day);}}
+      accessibilityState={{selected:active}} onPress={()=>{if(!moving)onSelect(day);}}
       style={{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3}}>
       <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
        color:highlighted?'#FFFFFF':isToday?colors.accent:colors.muted}}>
