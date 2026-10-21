@@ -124,7 +124,7 @@ export default function MetricDetail(){
    }
   }
   return Math.ceil(highest*1.16);
- },[state.entries,metricKey,anchor,state.profile.weightKg,target]);
+ },[state.entries,metricKey,anchor,target]);
  return <Shell active="/metric">
   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md,marginBottom:spacing.base}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>router.back()}
