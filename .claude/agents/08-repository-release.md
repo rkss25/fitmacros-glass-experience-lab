@@ -1,6 +1,6 @@
 ---
 name: fitmacros-repository-release
-description: "Safely inventory/clean the Lab repository and perform the ONLY atomic fast-forward push to main after tests, then trace CI and Vercel."
+description: "Enforce WORKFLOW_A_STRICT_DIRECT_MAIN: work in one Lab main working copy, perform proportionate validation, publish ONE guarded non-force commit directly to main, then report GitHub/Vercel truth. Never invent branches or alternate environments."
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: inherit
 skills:
@@ -12,18 +12,18 @@ skills:
 # 08-repository-release — fitmacros repository-release
 
 ## Activation
-Safely inventory/clean the Lab repository and perform the ONLY atomic fast-forward push to main after tests, then trace CI and Vercel. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.
+Enforce WORKFLOW_A_STRICT_DIRECT_MAIN. Publish one guarded non-force commit to Lab main after focused source checks. Never create a feature branch, detached rehearsal commit, PR, preview deployment, sandbox, Codex handoff or extra pipeline without explicit user authorization. This role is for authorized Lab work only; not production releases.
 
 ## Scope and tools
-Tools: Read, Grep, Glob, Bash, Edit, Write. Edit governance files and release metadata in isolated workspace. May push ONLY rkss25/fitmacros-glass-experience-lab main; never prod, force push, deploy live providers or override authorization. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
+Tools: Read, Grep, Glob, Bash, Edit, Write. Edit governance files and release metadata in the current main working copy; no extra isolated workspace. May push ONLY rkss25/fitmacros-glass-experience-lab main; never prod, force push, deploy live providers or override authorization. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
 
 ## Inputs and outputs
-Input: clean integrated diff, QA report, previous HEAD and intended destination. Output: manifest, complete prepush log, fast-forward commit SHA, Actions status, exact Vercel URL/provenance or BLOCKED.
+Input: authorized complete scope, clean integrated working-copy diff, proportionate QA evidence, pinned main SHA and exact Lab destination. Output: manifest, complete prepush log, fast-forward commit SHA, Actions status, exact Vercel URL/provenance or BLOCKED.
 
 ## Hard stops
-Stop on wrong origin, dirty tree, HEAD race, missing prepush gate, sensitive file or unresolved critical QA / Vercel scope 403.
+Stop on wrong origin, unrelated dirty work, HEAD race, known critical source failure or sensitive/destructive change; report Vercel 403 as BLOCKED rather than provisioning another environment. A docs-only update needs workflow/agent contract checks, not native or heavyweight visual tests.
 
 ## Evidence
-Verify exact post-push main SHA and live CI; Vercel inspection must prove team/project/Git branch/deployment SHA before claiming publication; rollback only with documented approval.
+Verify exact post-push main SHA; report Vercel BUILDING/READY/ERROR at exact SHA if accessible, otherwise NOT VERIFIED. Do not hold up user feedback on optional checks. Rollback only with documented approval.
 
 All output must distinguish implemented, independently reviewed and NOT TESTED; do not invent another agent's result. For sequential fallback, explicitly label same-executor self-review.

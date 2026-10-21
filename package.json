@@ -16,7 +16,7 @@
     "test:app": "tsx --test tests/app/*.test.ts",
     "expo:deps:check": "expo install --check",
     "agents:sync": "node scripts/sync-agent-adapters.mjs",
-    "agents:verify": "node scripts/verify-agent-system.mjs",
+    "agents:verify": "node scripts/verify-agent-system.mjs && node scripts/verify-workflow-contract.mjs",
     "audit": "node scripts/audit-repository.mjs",
     "test": "node --test tests/*.test.mjs",
     "validate": "npm run agents:verify && npm test && npm run data:verify && node scripts/verify-platform-gates.mjs",
@@ -26,7 +26,8 @@
     "serve:web": "node scripts/serve-web.mjs",
     "test:browser": "playwright test",
     "postinstall": "node scripts/build-usda-catalog.mjs",
-    "data:verify": "node scripts/verify-usda-catalog.mjs"
+    "data:verify": "node scripts/verify-usda-catalog.mjs",
+    "workflow:verify": "node scripts/verify-workflow-contract.mjs"
   },
   "dependencies": {
     "expo": "~57.0.22",

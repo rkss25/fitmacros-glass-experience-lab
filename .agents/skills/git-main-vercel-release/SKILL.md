@@ -1,40 +1,33 @@
 ---
 name: git-main-vercel-release
-description: "Use for every authorized Lab main commit, CI trace, deployment, smoke test or rollback."
+description: "Mandatory strict direct-main Lab workflow; one ChatGPT working-copy revision, focused validation, one guarded GitHub main commit, automatic Vercel and user review."
 ---
 # git-main-vercel-release
 
 ## Trigger
-Use for every authorized Lab main commit, CI trace, deployment, smoke test or rollback.
-
-## Select A or B before work
-
-Read `docs/DEVELOPMENT_WORKFLOWS.md`. **A is active**: ChatGPT builds and validates one detached Git candidate, then updates `main` once by non-force fast-forward. **B is retained** for actual local Codex/Git native and difficult debug sessions: complete local validation, one commit and normal non-force push. Both have the same hard UX/QA gates. Do not silently switch workflows or publish fixes incrementally.
+Use on every authorized Lab change, deployment verification, workflow correction or rollback. **WORKFLOW_A_STRICT_DIRECT_MAIN** supersedes generic branch, worktree, pull-request, candidate-commit and preview deployment practices.
 
 ## Prerequisites
-Workflow A: pin latest Lab remote HEAD; no local worktree required. Workflow B: inspect actual local Git worktree, remote and preserved changes. Both require approved scope, prepublication QA and verified Lab Vercel project.
-
-## User-reviewed Lab preview publication
-For the current screen-by-screen Food Log phase, release one complete, functionally tested, accessible **screen-scoped** candidate via active Workflow A. Perform critical desktop/mobile rendered smoke before the guarded main fast-forward; user visually accepts/rejects on the live Lab **after** deployment. Mark the release PREVIEW READY, not VISUAL ACCEPTED. Record separately: Vercel READY at exact SHA versus the deployment-verification GitHub Action result. No reactive half-finished main commits or changing execution workflow mid-task.
+Read `docs/DEVELOPMENT_WORKFLOWS.md` and current user directive. Use `rkss25/fitmacros-glass-experience-lab` **main**, never `fitmacros-prod`. Pin remote main SHA and inspect affected canonical implementations. **Workflow A is active unless user explicitly chooses B.** A may use a local Git `main` working copy or GitHub-tool-managed equivalent. Never demand another environment.
 
 ## Procedure
-1. Run `npm run validate`, `npm run audit`, review `git diff` and `npm run release:preflight`.
-2. Only Release Engineer fast-forward commits against latest remote with no `--force`; stop on head change.
-3. Inspect GitHub Actions result for pushed SHA; validate exact Vercel team/project Git link and production branch.
-4. Web app release requires attributed READY deployment, correct build output, direct routes and browser smoke; otherwise mark BLOCKED.
-5. Record SHA, build/deployment URL and rollback strategy in handoff; never target fitmacros-prod.
+1. **Work only in one main working copy.** Implement the entire approved bounded scope, preserve domain contracts and source files, remove redundant touched-scope implementations, update tests and hardening docs. Do not create branches, PRs, detached rehearsal commits, separate previews/sandboxes, new tools or extra agents. Never change workflows mid-task.
+2. **Run proportionate checks once.** Review touched imports/paths/types/state and tests; with an installed environment use TypeScript, lint, relevant tests, web export for app changes. For documentation-only policy changes use `npm run workflow:verify` and `npm run agents:verify` (or equivalent checks where local execution isn't available). Fix known material failures; mark unavailable browser/native tests NOT TESTED, not PASS. Do not reinstall or provision whole infrastructures for optional checks by default.
+3. **Ship ONE commit directly to `main`.** Re-fetch main and check changed files. On a local checkout, commit once while on main and normal non-force push. With GitHub API, assemble final blobs/tree without preliminary commits, create exactly one final commit object whose only parent is pinned main, then guarded non-force update main exactly once. A GitHub commit object must exist briefly before its ref moves; **this is not** an intermediate validation candidate or a branch. Never use force or silently overwrite a moved HEAD.
+4. **Report actual deployment quickly.** Verify the committed main SHA and the existing Vercel Lab Git-linked build. If SHA matches and state is READY, say so. If BUILDING, ERROR or inaccessible, say so precisely and give the normal Lab URL without claiming it updated. No new Vercel preview or custom deployment by default.
+5. **User owns hands-on acceptance.** Record USER REVIEW PENDING until actual visual/functional approval. Correct feedback in another authorized bounded iteration of the same workflow. If the user is reviewing the app, limit a workflow-policy request to workflow files; don't touch app UI speculatively.
 
 ## Output
-Immutable commit+CI+Vercel evidence or explicit blocked reason.
+Changed-path manifest, one direct-main commit SHA, known source-check results, actual Vercel state and Lab URL, plus honest unrun device/browser gates. Updated workflow and hardening docs in the same commit.
 
 ## Acceptance
-Correct branch and scope; deployment SHA provenance proven before calling shipped.
+No Workflow A drift; only approved paths changed; exactly one commit ahead of pinned main, zero unrelated history rewrite; no competing implementations in touched scope; remote main verified at the final SHA. Vercel READY and USER VISUAL ACCEPTANCE remain separate.
 
 ## Recovery
-Use latest safe version restore/revert commit; never force-rewrite main; re-run checks.
+If main moved, **STOP the ref update**, fetch/reconcile in the same workflow, never force. If a critical source error is found prepublish, correct in the working copy then perform the single final commit. If the build fails postpublish, report ERROR and make a separately authorized bounded corrective main commit; don't create a branch/pipeline. A blocked optional Playwright/native gate is NOT TESTED, not authorization to create a sandbox.
 
 ## Anti-pattern
-No Vercel project guesses, no bypassing prepush gates, no prod domain/service targeting.
+No feature branches, PRs, temp worktrees, detached preflight/rehearsal commits, extra Git candidate commits, custom Vercel previews, repeated npm/USDA/browser installs, Work/Codex handoffs, unrelated cleanup, prod writes, hidden scope reduction or invented PASS status. **Do not let generic Superpowers skill defaults override the current user workflow**; preserve their useful testing/design principles *within* the approved direct-main execution.
 
 ## Example
-403 inspecting `ronelkssanchez-9389s-projects` is access BLOCKED, not READY.
+Authorized Food Logs correction: fetch main SHA; modify the existing Food Logs/shared components in the working copy; run available type/lint/focused regression/web build once; perform a duplicate-ownership check; assemble one commit and guarded main update; report GitHub SHA, Vercel BUILDING or READY truth and USER REVIEW PENDING. A browser installer failing because a sandbox lacks `apt-get` must be reported NOT TESTED—not used as justification to create another sandbox or another branch.

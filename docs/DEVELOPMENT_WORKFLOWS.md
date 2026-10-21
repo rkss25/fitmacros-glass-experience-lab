@@ -1,25 +1,51 @@
-# fitmacros Lab — working development procedures (revised 20 October 2026)
+# fitmacros Lab — strict development workflows
+Updated 21 October 2026.
 
-There are TWO workflows, no third. A = ChatGPT Direct GitHub (ACTIVE). B = Codex Local GitHub-Connected Repo (AVAILABLE for native/device work or complex debugging). Do not demand a clone, Work mode or a new publishing path when executing A. Fitmacros-prod is READ-ONLY.
+**WORKFLOW_A_STRICT_DIRECT_MAIN — BINDING EXECUTION CONTRACT.**
+The user's current instruction overrides older session handoffs, agent preferences, planning templates and any default branching workflow. This is a **development Lab**, not a production release pipeline. The priority is **implement → run focused validation → ONE commit directly to GitHub main → let Vercel deploy → user validates quickly**.
 
-## A — direct GitHub, complete request, user-led acceptance
-1. Pin current Lab main SHA/tree; inspect the actual current repository, product constraints and COMPLETE approved scope in APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md. Create internal checklist. Never quietly shrink a fully approved request to icons, isolated components or one subfeature.
-2. Assemble full updated affected-file blobs as ONE internally coherent candidate tree and commit based on pinned main. Preserve existing USDA/37-nutrient, source snapshots, date-effective targets, demo local history, logging/editor and widget CRUD. Review imports, types, navigation, accessible controls, state transitions and other callers before committing. No unrelated changes, new providers, generated assets, secrets or invented behavior.
-3. Executor remains responsible for **code and repository hygiene**: reason through types and syntax, prevent new touched-scope warnings where feasible, maintain focused regression checks/documentation, keep features working. Tooling/type/lint/build/CI are diagnostic aids, not user acceptance. Avoid repeated long USDA-install/Playwright loops for trivial mistakes. Be explicit when a check is unrun or fails. Do not imply unverified source is clean.
-4. Compare final candidate to base: exactly one complete coherent commit ahead, zero behind, approved-only paths. Recheck main and stop safely if moved. Fast-forward exactly once, guarded and non-force. No per-file main repair commits or destructive reset.
-5. Confirm exact published main SHA and the linked Vercel Lab deployment (project prj_1lAX4B642GVtOON7h5TprFTNyHIO) has matching SHA and READY. Actions can run asynchronously. Deliver URL and clear actual completion/unverified statuses promptly, without blocking on repeated full automated suites.
-6. **USER owns actual visual and functional validation.** Mark USER REVIEW PENDING until explicit approval. When user reports issues, correct real code efficiently in one bounded coherent new release. Tests and Vercel success do not override user feedback.
+There are **exactly two authorized workflows**. **A is active by default**. B is available only when the user explicitly chooses local Codex/native-device work or explicitly switches. **Never silently switch workflows.** Never change this policy because a tool is inconvenient. Repository: `rkss25/fitmacros-glass-experience-lab`; branch: `main`; Lab Vercel project: `prj_1lAX4B642GVtOON7h5TprFTNyHIO`. **`fitmacros-prod` is READ-ONLY.**
 
-The user's testing responsibility is NOT permission to publish knowingly broken buttons, placeholder calculations masquerading as real, stale docs, or incomplete requested scope.
+## Workflow A — ChatGPT working copy → ONE direct-main commit (ACTIVE)
 
-## B — local Codex GitHub checkout
-Use an actual authenticated local clone with clean working tree/remote awareness. Preserve valid work, implement same full approved ticket, check and commit a coherent diff once, ordinary non-force git push only, then verify SHA/Vercel. Run relevant native tooling if this is explicitly chosen. User still performs final UI and functionality review. Never silently switch.
+1. **Pin main once.** Fetch the actual latest `main` SHA and complete relevant source/docs. Use the ChatGPT execution workspace as the working copy of GitHub main. When a normal Git checkout is available, work directly on the local `main` checkout. If only GitHub repository tools are available, maintain one coherent file/tree working copy using those tools. **Do not require the user's Mac, Work mode, Codex, a new connector, a different machine or another environment to use A.**
+2. **Implement everything approved.** Inspect current ownership before editing. Extend existing canonical components and domain functions, consolidate demonstrable duplication in the *touched scope*, remove superseded implementations and update affected tests/hardening docs. Preserve functioning interactions, cross-platform parity and product decisions. No independent design-reapproval loop for an already authorized implementation.
+3. **Validate once, proportionately, in the working copy.** UI/application changes: source/import review, focused regressions and, if already available, TypeScript, lint and web export. Run the essential full checks when needed, but do not repeatedly reinstall dependencies, rebuild the USDA catalog, bootstrap fresh VMs, install browsers, or run lengthy full suites to satisfy optional gates. Docs/workflow-only revisions require a contract/adapter check, not a full app rebuild. Fix any **known** material source error before publishing. If a test cannot run, record **NOT TESTED/BLOCKED**, never PASS. The user owns live visual and hands-on functional acceptance.
+4. **ONE commit to `main`, no branch.** Re-fetch the remote `main` SHA immediately before commit/push; review final changed paths for approved scope, secrets and duplicate ownership. With a Git working copy: remain on `main`, stage the finished diff, make **one commit** and push with ordinary non-force fast-forward. With GitHub API tools: assemble final blobs/tree in the working copy, create **one final Git commit object with the pinned main as its single parent**, then guarded non-force update `main` exactly once. (The Git API necessarily creates that final commit object before its ref update; this is **not** permission to create extra candidate/rehearsal commits.) If main moved, rebase/reconcile safely *in the same workflow*; never overwrite another change.
+5. **Ship immediately for user review.** **User visual acceptance** is always a separate gate from code and Vercel readiness. GitHub `main` commit and Vercel build are separate facts. Verify `main` now points to the commit. Let the connected Vercel project auto-deploy; confirm matching SHA and READY if accessible. If still BUILDING or deployment inspection is blocked, report that promptly **without inventing deployment success** or launching an alternative pipeline. Give the user the Lab URL and exact status so they can validate as soon as deployment is ready.
+6. **Capture feedback without destabilizing current review.** Label **USER REVIEW PENDING** until the user accepts the experience. When they report changes, address them as the next bounded iteration using this *same* Workflow A. Do not modify or redeploy the app under active user validation for speculative changes.
 
-## 20 October lessons
-- Failure: assistant interpreted full Food Logs/Insights approval as icons-only and published 51be87f6. Scope fidelity is mandatory.
-- Failure: repeated heavyweight candidate CI/USDA downloads/Playwright runs for avoidable syntax, hooks, TypeScript and locator issues caused major delay. Code review/preflight should catch these; user does end validation.
-- Success: GitHub direct tree/commit and guarded non-force main update, exact linked Vercel SHA. Keep this workflow simple.
-- No invented independent agents or checks, no stale SHAs in authoritative source status, no new Workflow C.
+### Non-negotiable anti-drift rules
 
-## 20 October — approved complete redesigned Lab delivery candidate
-Read docs/NEXT_DELIVERY_SCOPE_2026-10-20.md. User approved full cohesive Food Logs + Insights + logging modal, not an icons-only revision. Workflow A remains direct GitHub tree/candidate and one guarded nonforce push; no destructive changes. Preserve prod repo read-only. AI/provider, native camera/speech and photo estimation are not connected to this Lab: do not present them as functioning. User personally validates UI and behaviors after deployment, which is USER REVIEW PENDING until explicit approval. Green Vercel/build alone is not acceptance. Do a source/type/import hygiene pass before handoff. Keep true black/green palette, glass fallback, meal/Goal modal behavior and search/library nutrition integrity.
+- **No feature branches**, pull requests, branch recreation, temporary Git worktrees, detached *validation* commits or speculative intermediate commits.
+- **No preview deployment, sandbox, alternate CI infrastructure, cloud VM, remote clone, new branch-based review pipeline or Codex handoff by default.** Use one only if the user explicitly requests it or an essential blocker is explained and the user authorizes that deviation. Do not convert a blocked optional check into a multi-hour setup exercise.
+- **No multiple incremental main commits for one approved ticket** and no unapproved partial-scope delivery. Do not let a generic Superpowers or Git best-practice template override the user's exact direct-main delivery method.
+- **No repeated permission/approval questions** after implementation is authorized. Stop for destructive/irreversible changes, sensitive data, actual security risk, unresolved conflicting product requirements or a changed shared `main` head.
+- **No silent scope shrinking.** Keep all approved requirements in a checkable ticket; implement them together unless the user changes scope. Mark omitted functionality clearly as OPEN, not implemented.
+- **No duplicate implementations.** Before handoff name canonical owners for touched UI components, state, domain logic and modal/navigation patterns. Remove superseded paths, update callers and tests; do not implement a second competing version as a quick fix.
+- **No unverified claims.** `source checks PASS`, `Vercel READY`, `native NOT TESTED`, and `USER REVIEW PENDING` are distinct facts. Never call visual quality accepted without the user's approval.
+- **No production impact**: `fitmacros-prod` stays read-only; no new live providers, backend writes, billing or Firebase deployment without explicit authorization.
+
+### Locked cross-platform product contract
+
+Mobile browser, installed PWA and Android native share the same mobile experience and task flows. Native iOS shares those flows but uses **platform-native Liquid Glass materials where supported**, with a safe fallback. Desktop **web browser** deliberately uses a distinct premium, spacious, coach-friendly laptop experience. Keep underlying functionality, state and domain logic shared, but do not shrink a desktop layout into mobile or force mobile navigation onto laptop users. Validate each surface when tooling/device access exists and label untested surfaces honestly.
+
+### Fast validation checklist (not a new execution phase)
+
+- Scope complete; repo-health/duplicate-owner check performed; no secrets or unrelated files.
+- `npm run workflow:verify` and `npm run agents:verify` for workflow/skill changes; `npm run typecheck && npm run lint && npm run test:app && npm run build:web` for substantive app changes when a working dependency environment exists.
+- No new touched-scope console/a11y warnings where checks are available.
+- One normal safe main commit; publish exact SHA; Vercel result reported precisely; user review pending.
+- If an optional browser/native runtime cannot be run, document it, do not spin up replacement environments by default.
+
+## Workflow B — local Codex/native debugging (ON DEMAND ONLY)
+
+Use B **only after explicit user selection**. In the user's authenticated local GitHub checkout: inspect `main` and dirty state, preserve existing work, implement the complete authorized task, run device/native checks as needed, create one normal commit on `main`, ordinary non-force push, and verify the Lab deployment. The user still owns final UI/UX validation. After B, A remains the default for subsequent work unless the user directs otherwise.
+
+## If a tool or deployment check fails
+
+State the specific blocker. Continue implementing within the chosen workflow if safe. Never invent branches, alternative hosting, substitute services, forced pushes or long setup rituals. A build blocked by missing browser dependencies is **NOT TESTED**, not proof of a broken app or an invitation to provision a new sandbox. If a known compile or functional defect exists, fix that actual defect in the working copy before the one allowed commit. If the deployment remains BUILDING, report it as BUILDING and let the normal Git-linked deployment complete.
+
+## Change-control precedence
+
+Current direct user instruction → this execution contract → `AGENTS.md` and canonical `.agents/` skills → current product specs → historical handoffs. Historical records may document what happened, but **cannot revive a rejected workflow**. A different workflow requires the user's explicit approval, recorded here first. There is **no Workflow C**.
