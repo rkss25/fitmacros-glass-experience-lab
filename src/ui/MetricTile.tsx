@@ -2,10 +2,12 @@ import React from 'react';
 import {Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
 import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
-import {widgetLabel} from '../domain/logic';
+import {dateKey,widgetLabel} from '../domain/logic';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
-import {macroDistribution} from './widgetMath';
+import {macroStacksForIntervals} from './widgetMath';
+import {weekDates} from './weekCalendar';
+import {TrendChart} from './TrendChart';
 import {MetricGlyph} from './MetricGlyph';
 import {usePressPop} from './usePressPop';
 
@@ -58,7 +60,8 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
  const router=useRouter(),{scale,trigger}=usePressPop();
  const color=metricColor(metric),unit=metricUnit(metric);
  const combo=metric==='combined_macros';
- const distribution=combo?macroDistribution(macroEntries):null;
+ const days=weekDates(selectedDay??dateKey());
+ const stacks=combo?macroStacksForIntervals(macroEntries,days.map((day,i)=>({label:['M','T','W','T','F','S','S'][i]!,start:day,end:day}))):[];
  const ceiling=Math.max(...history.map(p=>p.value),1);
  const height=combo?widgetHeight.combined:widgetHeight.insights;
  const open=onPress??(()=>router.push({pathname:'/metric',params:{metric,day:selectedDay}}));
@@ -74,20 +77,17 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
      {widgetLabel(metric)}
     </Text>
    </View>
-   {combo&&distribution?<View style={{gap:spacing.md,justifyContent:'center',flex:1}}>
-    <View style={{height:15,borderRadius:8,overflow:'hidden',flexDirection:'row',gap:2,
-     backgroundColor:'#E4E8EE'}}>
-     {distribution.percent.map((percentage,index)=>percentage>0?<View key={index}
-      style={{width:(percentage+'%') as DimensionValue,
-       backgroundColor:[metricColor('protein'),metricColor('carbohydrates'),metricColor('total_fat')][index]}}/>:null)}
-    </View>
-    <View style={{flexDirection:'row',gap:spacing.sm}}>
-     {(['Protein','Carbs','Fats'] as const).map((label,index)=><View key={label} style={{flex:1,gap:3}}>
-      <Text style={{fontSize:11,color:colors.muted}}>{label}</Text>
-      <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>
-       {distribution.total>0?displayNumber(distribution.percent[index])+'%':'—'}
-      </Text>
-     </View>)}
+   {combo?<View style={{gap:spacing.xs,justifyContent:'center',flex:1}}>
+    <TrendChart compact height={104} points={stacks.map(row=>({label:row.label,value:row.total,
+     known:row.known,partial:row.partial}))}
+     stacks={stacks.map(row=>row.parts)} color={color} unit="kcal"/>
+    <View style={{flexDirection:'row',justifyContent:'center',gap:spacing.lg}}>
+     {(['Protein','Carbs','Fat'] as const).map((label,index)=>
+      <View key={label} style={{flexDirection:'row',alignItems:'center',gap:4}}>
+       <View style={{width:9,height:9,borderRadius:5,
+        backgroundColor:[metricColor('protein'),metricColor('carbohydrates'),metricColor('total_fat')][index]}}/>
+       <Text style={{fontSize:11,color:colors.muted}}>{label}</Text>
+      </View>)}
     </View>
    </View>:<>
     <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>

@@ -10,6 +10,7 @@ import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition} from './headerTransition';
 import {usePressPop} from './usePressPop';
+import {EdgeBlur} from './HeaderChrome';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
@@ -17,20 +18,6 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
-// One shared fading blur for screen chrome; only the gradient direction changes.
-function EdgeBlur({edge,height}:{edge:'top'|'bottom';height:number}){
- const mask=edge==='top'?
-  'linear-gradient(to bottom,black 54%,transparent 100%)':
-  'linear-gradient(to bottom,transparent 0%,black 65%)';
- return <View testID={edge+'-navigation-blur'} pointerEvents="none" style={{
-  position:'absolute',left:0,right:0,[edge]:0,height,
-  ...(Platform.OS==='web'?({
-   backgroundColor:'rgba(238,240,241,.24)',
-   backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
-   maskImage:mask,WebkitMaskImage:mask,
-  } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.07)'})
- }}/>;
-}
 const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.64)':'rgba(255,255,255,0.88)',
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
@@ -231,10 +218,10 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {wide&&<DesktopSidebar active={active}/>}
   <View style={{flex:1}}>
   <ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-   style={[{flex:1},Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined]}
+   style={{flex:1}}
    scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
-    paddingTop:stickyHeader?Math.max(72,insets.top+56):wide?34:Math.max(8,insets.top),
+    paddingTop:stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top),
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
@@ -244,8 +231,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-   <EdgeBlur edge="top" height={Math.max(insets.top,8)+82}/>
-   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}> {typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
+   <EdgeBlur edge="top" height={Math.max(insets.top,8)+58}/>
+   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
   </View>}
   {!wide&&!focused&&!logging.isOpen&&<>
    <EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+118}/>

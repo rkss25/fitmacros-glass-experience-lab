@@ -12,6 +12,7 @@ import {colors,spacing,radii} from './tokens';
 import {CameraCapture} from './CameraCapture';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {isDesktopExperience} from './platformLayout';
+import {ModalHeaderBlur} from './HeaderChrome';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -111,10 +112,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     <Pressable accessibilityRole="button" accessibilityLabel="Dismiss logging" onPress={hide} style={{flex:1}}/>
     <Animated.View {...swipe.panHandlers} style={{alignSelf:'center',width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,
      height:Math.min(680,screen==='suggestions'?535:710,Math.max(280,height-keyboardInset-28)),transform:[{translateY:Animated.add(sheetOffset,dragOffset)}],
-     maxHeight:'93%',backgroundColor:colors.canvas,borderTopLeftRadius:radii.sheet,borderTopRightRadius:radii.sheet,
+     maxHeight:'93%',backgroundColor:colors.canvas,borderRadius:radii.sheet,overflow:'hidden',
      paddingHorizontal:spacing.screen,paddingTop:spacing.md,paddingBottom:spacing.xl,gap:spacing.md}}>
 
-     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+     <ModalHeaderBlur height={80}/>
+     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+      minHeight:49,zIndex:1}}>
       <Text style={{fontSize:23,fontWeight:'600',color:colors.ink}}>
        {screen==='review'?'Confirm Food':screen==='photo'?'Photo Log':screen==='barcode'?'Barcode Scan':screen==='search'?'Search or Ask':''}
       </Text>

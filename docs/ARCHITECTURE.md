@@ -19,3 +19,6 @@ Decision: use Node standard library for agent registry, adapter sync, CI and ins
 
 ## ADR-0002 — Canonical agent sources
 `.agents` owns role/skill source. `.claude` is a generated **exact mirror**; `npm run agents:sync` writes it and CI `npm run agents:verify` prevents drift. GitHub-connected ChatGPT is a manual sequential-role executor; live Claude Code subagent launch remains to be proven on an authorized Claude runtime.
+
+## ADR-0003 — Shared chrome and independent metrics (21 Oct 2026)
+Top/bottom fading blur is a shared Chrome owner (`src/ui/HeaderChrome.tsx`) used by `Shell` and scrolling `OverlaySheet`; screen title shrink is driven by the `Shell` scroll progress, never duplicated in each route. All major screen routes use `stickyHeader`; Food Logs alone also coordinates its date selector. Ordinary cards use `flatCardSurface` and must never borrow the `GlassSurface` material. Source icons live in `NutrientIcons` / `MetricGlyph`; specific primary metric colors remain strictly bounded. Food Logs/Insights share domain math but retain independent widget layouts/presets. Metric chart geometric constants are owned by `TrendChart`, with grouped macro calculations in `widgetMath`. See `docs/FINAL_CORRECTIVE_IMPLEMENTATION_2026-10-21.md`.

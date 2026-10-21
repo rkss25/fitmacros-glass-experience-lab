@@ -1,14 +1,13 @@
-import React,{useMemo,useState} from 'react';
-import {Animated,PanResponder,Pressable,Text,View} from 'react-native';
-import {ChevronDown,ChevronUp,GripVertical,LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
+import React,{useState} from 'react';
+import {Pressable,Text,View} from 'react-native';
+import {ChevronDown,ChevronUp,LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {OverlaySheet} from './NutritionFacts';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {widgetLabel} from '../domain/logic';
-import {colors,spacing,radii} from './tokens';
+import {colors,spacing,flatCardSurface} from './tokens';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
-import {widgetGroupPreview} from './widgetGroupPreview';
 
 type Kind='goals'|'insights';
 type Section={title:string;metrics:WidgetMetric[]};
@@ -26,44 +25,27 @@ const sections:Section[]=[
  {title:'Vitamins',metrics:vitamins},{title:'Minerals',metrics:minerals},
  {title:'Other',metrics:extra}
 ];
-const iconButton={width:36,height:44,alignItems:'center' as const,justifyContent:'center' as const};
-function DragHandle({onDrop,label}:{onDrop:(delta:number)=>void;label:string}){
- const [offset]=useState(()=>new Animated.Value(0));
- const [dragging,setDragging]=useState(false);
- const responder=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponder:(_,g)=>Math.abs(g.dy)>7&&Math.abs(g.dy)>Math.abs(g.dx),
-  onPanResponderGrant:()=>setDragging(true),
-  onPanResponderMove:(_,g)=>offset.setValue(g.dy),
-  onPanResponderRelease:(_,g)=>{
-   setDragging(false);offset.setValue(0);
-   const delta=Math.round(g.dy/54);if(delta)onDrop(delta);
-  },
-  onPanResponderTerminate:()=>{setDragging(false);offset.setValue(0)}
- }),[offset,onDrop]);
- return <Animated.View {...responder.panHandlers} accessibilityLabel={'Drag to reorder '+label}
-  style={[iconButton,{zIndex:dragging?10:0,transform:[{translateY:offset}]}]}>
-  <GripVertical size={19} color={dragging?colors.accent:colors.muted}/>
- </Animated.View>;
+const actionHit={width:35,height:44,justifyContent:'center' as const,alignItems:'center' as const};
+function metricCategory(metric:WidgetMetric):string{
+ if(metric==='streak')return 'Activity';
+ if(metric==='calories')return 'Energy';
+ if(metric==='water')return 'Hydration';
+ const group=sections.find(s=>s.metrics.includes(metric));
+ return group?.title??'Other';
 }
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
-  style={{minHeight:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
-  <Text style={{fontSize:16,fontWeight:'600',color:colors.ink,flex:1}}>{label}</Text>
-  {expanded?<ChevronUp size={20} color={colors.muted}/>:<ChevronDown size={20} color={colors.muted}/>}
+  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+  <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
+  {expanded?<ChevronUp color={colors.muted} size={20}/>:<ChevronDown color={colors.muted} size={20}/>}
  </Pressable>;
 }
-function GroupSummary({metrics,active}:{metrics:WidgetMetric[];active:WidgetMetric[]}){
- const summary=widgetGroupPreview(metrics,active);
- const preview=summary.names.map(widgetLabel).join(' · ')+(summary.overflow?' · …':'');
- return <View testID="widget-group-summary" style={{minHeight:69,paddingHorizontal:spacing.base,
-  paddingVertical:spacing.md,gap:spacing.xs,justifyContent:'center'}}>
-  <Text style={{fontSize:12,color:colors.muted}}>
-   {summary.activeCount} of {summary.totalCount} active
-  </Text>
-  <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>
-   {preview||'No metrics'}
-  </Text>
+function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
+ const displayed=metrics.slice(0,3).map(widgetLabel).join(' · ')+(metrics.length>3?' · …':'');
+ return <View testID="widget-group-summary" style={{padding:spacing.base,gap:spacing.xs,minHeight:67}}>
+  <Text style={{fontSize:12,color:colors.muted}}>{metrics.length} {active?'widgets':'available'}</Text>
+  <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>{displayed}</Text>
  </View>;
 }
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
@@ -74,73 +56,64 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
  const [expanded,setExpanded]=useState<Record<string,boolean>>({'Active Metrics':true});
- const toggle=(label:string)=>setExpanded(prev=>({...prev,[label]:!prev[label]}));
+ const toggle=(label:string)=>setExpanded(old=>({...old,[label]:!old[label]}));
  const locked:WidgetMetric[]=kind==='insights'?['streak','calories']:['calories'];
- const move=(metric:WidgetMetric,delta:number)=>setActive(old=>moveMetric(old,metric,delta,kind));
  const save=()=>{
   if(kind==='goals')setGoalsWidgets(normalizeGoalMetrics(active));
   else setInsightsWidgets(normalizeInsightMetrics(active));
   onClose();
  };
- const groups=sections.map(section=>({
-  ...section,
-  metrics:section.metrics.filter(metric=>kind==='insights'||isGoalMetric(metric))
- })).filter(section=>section.metrics.length>0);
+ const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
+  (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
+ })).filter(group=>group.metrics.length>0);
  return <OverlaySheet visible onClose={onClose} onConfirm={save}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}>
-  <View style={{gap:spacing.md,paddingTop:spacing.sm}}>
+  <View style={{gap:spacing.md,paddingTop:spacing.xs}}>
    <View>
-    <SectionHeader label="Active Metrics" expanded={expanded['Active Metrics']===true}
+    <SectionHeader label="Active Metrics" expanded={!!expanded['Active Metrics']}
      onToggle={()=>toggle('Active Metrics')}/>
-    <View style={{borderRadius:radii.card,backgroundColor:colors.paper,overflow:'hidden',
-     paddingHorizontal:expanded['Active Metrics']===true?spacing.md:0}}>
-     {expanded['Active Metrics']===true?active.map((metric,index)=>{
-      const isLocked=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
-      return <View key={metric} style={{minHeight:54,flexDirection:'row',alignItems:'center',
-       borderTopWidth:index?1:0,borderTopColor:colors.line,gap:spacing.xs}}>
-       {!isLocked&&<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+widgetLabel(metric)}
+    <View style={{...flatCardSurface,overflow:'hidden',paddingHorizontal:expanded['Active Metrics']?spacing.md:0}}>
+     {expanded['Active Metrics']?active.map((metric,index)=>{
+      const fixed=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
+      return <View key={metric} style={{minHeight:62,flexDirection:'row',alignItems:'center',gap:spacing.xs,
+       borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
+       {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
+        <LockKeyhole size={17} color={colors.muted}/>
+       </View>:<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+widgetLabel(metric)}
         onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
-        style={[iconButton,{width:28}]}><Minus size={17} color={colors.danger}/></Pressable>}
-       {isLocked?<LockKeyhole size={17} color={colors.muted}/>:<MetricGlyph metric={metric} size={17}/>}
-       <Text numberOfLines={1} style={{flex:1,minWidth:0,fontSize:14.5,
-        fontWeight:'500',color:colors.ink}}>{widgetLabel(metric)}</Text>
-       {!isLocked&&<>
+        style={[actionHit,{width:28}]}><Minus size={18} color={colors.danger}/></Pressable>}
+       <MetricGlyph metric={metric} badge size={32}/>
+       <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
+        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)}</Text>
+        <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
+       </View>
+       {!fixed&&<>
         <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' up'}
-         disabled={first} onPress={()=>move(metric,-1)} style={[iconButton,{opacity:first?.3:1}]}>
-         <MoveUp size={19} color={colors.ink}/>
-        </Pressable>
+         accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
+         style={[actionHit,{opacity:first?.28:1}]}><MoveUp size={19} color={colors.ink}/></Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' down'}
-         disabled={last} onPress={()=>move(metric,1)} style={[iconButton,{opacity:last?.3:1}]}>
-         <MoveDown size={19} color={colors.ink}/>
-        </Pressable>
-        <DragHandle label={widgetLabel(metric)} onDrop={delta=>move(metric,delta)}/>
+         accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
+         style={[actionHit,{opacity:last?.28:1}]}><MoveDown size={19} color={colors.ink}/></Pressable>
        </>}
       </View>;
-     }):<GroupSummary metrics={active} active={active}/>}
+     }):<Summary metrics={active} active/>}
     </View>
    </View>
    {groups.map(group=>{
     const open=expanded[group.title]===true;
-    const available=group.metrics.filter(metric=>!active.includes(metric));
     return <View key={group.title}>
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
-     <View style={{borderRadius:radii.card,backgroundColor:colors.paper,overflow:'hidden',
-      paddingHorizontal:open?spacing.md:0}}>
-      {open?(available.length?available.map((metric,index)=><Pressable key={metric}
+     <View style={{...flatCardSurface,overflow:'hidden',paddingHorizontal:open?spacing.md:0}}>
+      {open?group.metrics.map((metric,index)=><Pressable key={metric}
        accessibilityRole="button" accessibilityLabel={'Add '+widgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
-       style={{minHeight:52,flexDirection:'row',alignItems:'center',gap:spacing.sm,
+       style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,
         borderTopWidth:index?1:0,borderTopColor:colors.line}}>
-       <View style={[iconButton,{width:28}]}><Plus size={17} color={colors.accent}/></View>
-       <MetricGlyph metric={metric} size={17}/>
-       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>
-        {widgetLabel(metric)}
-       </Text>
-      </Pressable>):<Text style={{padding:spacing.base,fontSize:13,color:colors.muted}}>
-       All metrics in this group are active
-      </Text>):
-       <GroupSummary metrics={group.metrics} active={active}/>}
+       <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
+       <MetricGlyph metric={metric} size={32} badge/>
+       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{widgetLabel(metric)}</Text>
+      </Pressable>):<Summary metrics={group.metrics}/>}
      </View>
     </View>;
    })}

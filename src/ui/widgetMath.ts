@@ -60,3 +60,18 @@ export function macroDistribution(entries:LogEntry[]){
  return {kcal,total,percent:kcal.map(v=>total>0?v/total*100:0),
   incomplete:entries.some(e=>keys.some(k=>e.nutrients[k]===null))};
 }
+
+export type MacroStack={label:string;parts:[number,number,number];total:number;known:boolean;partial:boolean};
+export function macroStacksForIntervals(entries:LogEntry[],intervals:Interval[]):MacroStack[]{
+ return intervals.map(interval=>{
+  const subset=entriesInRange(entries,interval.start,interval.end);
+  const calculated=macroDistribution(subset);
+  const observedDays=new Set(subset.map(entry=>entry.date)).size;
+  const denominator=Math.max(1,observedDays);
+  const parts=calculated.kcal.map(n=>n/denominator) as [number,number,number];
+  return {label:interval.label,parts,total:parts.reduce((sum,n)=>sum+n,0),
+   known:subset.some(e=>['protein','carbohydrates','total_fat'].some(k=>
+    e.nutrients[k as 'protein'|'carbohydrates'|'total_fat']!==null)),
+   partial:calculated.incomplete};
+ });
+}

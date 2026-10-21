@@ -1,6 +1,6 @@
 import React from 'react';
 import {Pressable,StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
-import {colors,spacing} from './tokens';
+import {colors,spacing,flatCardSurface} from './tokens';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
  return <View style={{gap:spacing.xs,marginBottom:spacing.lg}}>
   {eyebrow?<Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>:null}
@@ -44,5 +44,5 @@ export const styles=StyleSheet.create({
   borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:41,justifyContent:'center'},
  chipActive:{backgroundColor:colors.forestLight,borderColor:colors.forestLight},
  chipText:{fontSize:13,color:colors.muted},
- panel:{backgroundColor:colors.paper,borderRadius:22,borderWidth:1,borderColor:colors.line,padding:spacing.lg},
+ panel:{...flatCardSurface,padding:spacing.lg},
 });

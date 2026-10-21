@@ -1,17 +1,16 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
-import {Animated,Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
+import {Animated,Platform,Pressable,Text,View} from 'react-native';
 import {ArrowLeft,ChevronDown,ChevronUp} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,widgetLabel} from '../src/domain/logic';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
-import {NutrientIcon,visibleNutrients,type VisibleNutrient} from '../src/ui/NutrientIcons';
+import {MetricGlyph} from '../src/ui/MetricGlyph';
 import {colors,metricColor,spacing} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
-import {isDesktopExperience} from '../src/ui/platformLayout';
-import {chartIntervals,entriesInRange,foodContributors,macroDistribution,type Period} from '../src/ui/widgetMath';
+import {chartIntervals,entriesInRange,foodContributors,macroDistribution,macroStacksForIntervals,type Period} from '../src/ui/widgetMath';
 
 const validMetrics:Set<string>=new Set(['weight','entries','streak','combined_macros',...nutrientKeys]);
 const horizons:Period[]=['Weekly','Monthly','Yearly'];
@@ -22,9 +21,7 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
  return <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
   <View style={{gap:3}}>
    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Food Contributors</Text>
-   <Text style={{fontSize:12,color:colors.muted}}>
-    {rows.missing?'Based on reported nutrients · '+rows.missing+' incomplete entr'+(rows.missing===1?'y':'ies'):'Ranked by nutrient contribution'}
-   </Text>
+
   </View>
   <View style={{flexDirection:'row',gap:spacing.sm,paddingBottom:spacing.xs}}>
    <Text style={{flex:1,fontSize:11,color:colors.muted}}>Food</Text>
@@ -63,7 +60,7 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
  </View>;
 }
 export default function MetricDetail(){
- const router=useRouter(),{state}=useDemo(),{width}=useWindowDimensions();
+ const router=useRouter(),{state}=useDemo();
  const {metric,day}=useLocalSearchParams<{metric?:WidgetMetric;day?:string}>();
  const metricKey:WidgetMetric=metric&&validMetrics.has(metric)?metric:'calories';
  const today=dateKey(),anchor=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&day<=today?day:today;
@@ -101,6 +98,33 @@ export default function MetricDetail(){
  const segmentWidth=Math.max(0,(pillWidth-8)/3);
  const selectedPoint=selectedIndex===null?null:points[selectedIndex];
  const combo=macroDistribution(intervalEntries);
+ const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
+  [state.entries,intervals]);
+ const chartMax=useMemo(()=>{
+  const from=shiftDate(anchor,-365);
+  const daily=new Map<string,number>();
+  let highest=Math.max(1,target??0);
+  for(const entry of state.entries){
+   if(entry.date<from||entry.date>anchor)continue;
+   let amount=0;
+   if(metricKey==='combined_macros')amount=(entry.nutrients.protein??0)*4+
+    (entry.nutrients.carbohydrates??0)*4+(entry.nutrients.total_fat??0)*9;
+   else if(metricKey==='entries')amount=1;
+   else if(nutrientKeys.includes(metricKey as NutrientKey))
+    amount=entry.nutrients[metricKey as NutrientKey]??0;
+   daily.set(entry.date,(daily.get(entry.date)??0)+amount);
+  }
+  for(const amount of daily.values())highest=Math.max(highest,amount);
+  if(metricKey==='streak'){
+   let run=0;
+   for(let offset=364;offset>=0;offset--){
+    const date=shiftDate(anchor,-offset);
+    run=daily.has(date)?run+1:0;
+    highest=Math.max(highest,run);
+   }
+  }
+  return Math.ceil(highest*1.16);
+ },[state.entries,metricKey,anchor,state.profile.weightKg,target]);
  return <Shell active="/metric">
   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md,marginBottom:spacing.base}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>router.back()}
@@ -124,8 +148,7 @@ export default function MetricDetail(){
   </View>
   <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center'}}>
-    {visibleNutrients.includes(metricKey as VisibleNutrient)?
-     <NutrientIcon metric={metricKey as VisibleNutrient} size={35}/>:null}
+    <MetricGlyph metric={metricKey} size={35} badge/>
     <View style={{gap:3}}>
      <Text style={{fontSize:12,color:colors.muted}}>{metricKey==='streak'?'Current streak':canTrend?'Average per day':'Current profile value'}</Text>
      <Text style={{fontSize:27,fontWeight:'600',color:colors.ink}}>
@@ -133,26 +156,26 @@ export default function MetricDetail(){
      </Text>
     </View>
    </View>
-   {target!=null&&<Text style={{fontSize:12,color:colors.muted}}>
-    Daily goal: {displayNumber(target)} {metricUnit(metricKey)}
-   </Text>}
-   {canTrend?<View style={{gap:spacing.sm}}>
-    <TrendChart points={points.map(p=>({label:p.label,value:p.value,known:p.known,partial:p.partial}))}
-     color={metricColor(metricKey)} target={target}
-     height={isDesktopExperience(Platform.OS,width)?240:192} selectedIndex={selectedIndex??-1}
+
+   {canTrend?<View style={{height:270,gap:spacing.sm}}>
+    <TrendChart points={metricKey==='combined_macros'?
+      macroSeries.map(row=>({label:row.label,value:row.total,known:row.known,partial:row.partial})):
+      points.map(p=>({label:p.label,value:p.value,known:p.known,partial:p.partial}))}
+     color={metricColor(metricKey)} target={target} scaleMax={chartMax}
+     stacks={metricKey==='combined_macros'?macroSeries.map(row=>row.parts):undefined}
+     height={228} selectedIndex={selectedIndex??-1}
      onSelect={i=>{setSelectedIndex(i);setExpandedKey(v=>v+1);}} unit={metricUnit(metricKey)}/>
-    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',gap:spacing.sm}}>
-     <Text style={{color:colors.muted,fontSize:12}}>{chosen?chosen.start+' – '+chosen.end:'Entire '+period.toLowerCase()+' period'}</Text>
-     <Text style={{color:colors.ink,fontSize:14,fontWeight:'600'}}>
-      {selectedPoint?(selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'No reported data'):'All entries'}
+    <View style={{height:27,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+     <Text numberOfLines={1} style={{color:colors.muted,fontSize:12,flex:1}}>
+      {chosen?chosen.start+' – '+chosen.end:period}
+     </Text>
+     <Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
+      {selectedPoint?(selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'—'):''}
      </Text>
     </View>
-   </View>:<Text style={{fontSize:13,color:colors.muted,lineHeight:20}}>
-    Historical weight observations are not available in this demo; a trend would invent data.
-   </Text>}
-   {points.some(p=>p.partial)&&<Text style={{fontSize:12,color:colors.muted}}>
-    Some logged foods have unreported nutrient quantities; calculations use reported values only.
-   </Text>}
+   </View>:<View style={{height:270,justifyContent:'center'}}>
+    <Text style={{fontSize:13,color:colors.muted}}>No historical measurements</Text>
+   </View>}
   </View>
   <View key={expandedKey} style={{marginTop:spacing.base}}>
    {isNutrient?<ContributorsCard entries={intervalEntries} metric={metricKey as NutrientKey}/>:
@@ -163,14 +186,12 @@ export default function MetricDetail(){
       <Text style={{color:colors.muted}}>{label}</Text>
       <Text style={{color:colors.ink,fontWeight:'600'}}>{displayNumber(combo.percent[i])}%</Text>
      </View>)}
-     {combo.incomplete&&<Text style={{fontSize:12,color:colors.muted}}>Some macro values were not reported.</Text>}
     </View>:<View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.sm}}>
      <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>
       {metricKey==='streak'?'Logging streak':'Metric details'}
      </Text>
      <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>
-      {metricKey==='streak'?'Consecutive days with at least one food log. Today does not break yesterday’s streak until the day is over.':
-       metricKey==='entries'?'Counts of recorded foods for this period.':'No historical observations are available for this metric.'}
+      {metricKey==='streak'?'Consecutive logging days':metricKey==='entries'?'Food log entries':'Measurements'}
      </Text>
     </View>}
   </View>

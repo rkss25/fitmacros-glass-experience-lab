@@ -2,7 +2,7 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
-import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
+import {ModalHeaderBlur} from './HeaderChrome';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,spacing,radii} from './tokens';
@@ -104,7 +104,7 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
  }),[drag,onClose,scrollAtTop]);
  const desktop=isDesktopExperience(Platform.OS,width);
  const floating=presentation==='floating';
- const webBlur=Platform.OS==='web'?({backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)'} as const):{};
+
  return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
   <View style={{flex:1,justifyContent:floating||desktop?'center':'flex-end',alignItems:'center',
    paddingHorizontal:floating?spacing.screen:0,paddingBottom:floating?0:spacing.sm}}>
@@ -119,13 +119,10 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
     maxHeight:floating?'86%':'90%',minHeight:floating?undefined:250,
     paddingBottom:spacing.base,
     transform:[{translateY:Animated.add(offset,drag)}]}}>
-    <View style={[{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-     minHeight:64,paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs,
-     backgroundColor:'rgba(238,240,241,.64)',zIndex:2},webBlur]}>
-     <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:0}}>
-      {Platform.OS==='ios'&&isGlassEffectAPIAvailable()?
-       <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={{flex:1}}/>:null}
-     </View>
+    <View style={{position:'absolute',top:0,left:0,right:0,zIndex:3,
+     minHeight:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs}}>
+     <ModalHeaderBlur height={82}/>
      {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
       onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
        justifyContent:'center',alignItems:'center'}}>
@@ -141,8 +138,9 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
      </Pressable>
     </View>
     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+     style={{flexShrink:1}}
      onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16}
-     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg}}>
+     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:74,paddingBottom:spacing.lg}}>
      {children}
     </ScrollView>
    </Animated.View>

@@ -59,12 +59,12 @@ test('Food Logs manager locks Calories first and retains informative collapsed w
  await expect(page.getByRole('button',{name:'Move Calories up'})).toHaveCount(0);
  await page.getByRole('button',{name:'Collapse Active Metrics'}).click();
  const summary=page.getByTestId('widget-group-summary').first();
- await expect(summary).toContainText('active');
+ await expect(summary).toContainText('widgets');
  await expect(summary).toContainText('Calories');
  await page.getByRole('button',{name:'Expand Active Metrics'}).click();
  await page.getByRole('button',{name:'Expand Carbs'}).click();
  await page.getByRole('button',{name:'Collapse Carbs'}).click();
- await expect(page.getByTestId('widget-group-summary').filter({hasText:'Carbs'})).toHaveCount(1);
+ await expect(page.getByTestId('widget-group-summary').filter({hasText:'Fiber'})).toHaveCount(1);
  await page.getByRole('button',{name:'Save changes'}).click();
  await expect(page.getByTestId('metric-daily-calories')).toBeVisible();
 });
@@ -82,4 +82,19 @@ test('meal categories keep expand controls and nutrient totals inside both card 
  await expect(total).toBeVisible();
  await page.getByRole('button',{name:'Expand Breakfast'}).click();
  await expect(total).toBeVisible();
+});
+
+test('meal summary remains stable while list content expands and collapses',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const summary=page.getByTestId('meal-summary-Breakfast');
+ await expect(summary.getByText('Total')).toBeVisible();
+ await expect(summary.getByText(/Entries/)).toBeVisible();
+ const before=await summary.boundingBox();
+ await page.getByRole('button',{name:'Collapse Breakfast'}).click();
+ await expect(summary.getByText('Total')).toBeVisible();
+ await expect(summary.getByText(/Entries/)).toBeVisible();
+ const after=await summary.boundingBox();
+ expect(Math.abs((before?.height??0)-(after?.height??0))).toBeLessThan(3);
+ await page.getByRole('button',{name:'Expand Breakfast'}).click();
+ await expect(page.getByTestId('meal-nutrients-Breakfast')).toBeVisible();
 });

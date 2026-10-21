@@ -19,9 +19,10 @@ export default function Insights(){
  const widgetWidth=(usableWidth-spacing.widgetGap)/2;
  const days=useMemo(()=>weekDates(today),[today]);
  const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
- return <Shell active="/insights">
-  <ScreenHeader title="Insights" actions={['share','edit','settings']} onEdit={()=>setEditing(true)} shareText="My fitmacros nutrition insights"/>
-  <View style={{height:spacing.base}}/>
+ return <Shell active="/insights" stickyHeader={progress=><ScreenHeader title="Insights" progress={progress}
+   actions={['share','edit','settings']} onEdit={()=>setEditing(true)}
+   shareText="My fitmacros nutrition insights"/>}>
+  <View style={{height:spacing.sm}}/>
   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
    {normalizeInsightMetrics(state.widgets.map(w=>w.metric)).map(metric=>{
     const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,metric,day,state.profile.weightKg));
@@ -31,7 +32,7 @@ export default function Insights(){
     const combo=metric==='combined_macros';
     return <View key={metric} style={{width:combo?usableWidth:widgetWidth}}>
      <MetricTile metric={metric} mode="insights" value={average}
-      history={metric==='weight'?[]:points} macroEntries={combo?weekEntries:undefined}
+      history={metric==='weight'?[]:points} macroEntries={combo?weekEntries:undefined} selectedDay={today}
       partial={points.some(p=>p.partial)}/>
     </View>;
    })}

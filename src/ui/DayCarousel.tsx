@@ -26,21 +26,27 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
   }
  },[index,highlight]);
  // Recenter only when the displayed WEEK changes. A weekday tap must not reset scroll mid-gesture.
- useEffect(()=>{const week=weekDates(selected)[0];
-  if(weekRef.current!==week){weekRef.current=week;pager.current?.scrollTo({x:viewport,animated:false});}
+ useEffect(()=>{
+  const week=weekDates(selected)[0];
+  if(weekRef.current!==week){
+   weekRef.current=week;
+   // Commit the new selected date first, then restore the pager's middle page.
+   pager.current?.scrollTo({x:viewport,animated:false});
+   moving.current=false;
+  }
  },[selected,viewport]);
  useEffect(()=>{pager.current?.scrollTo({x:viewport,animated:false});},[viewport]);
  const navigate=(delta:number)=>{
   if(!delta||moving.current)return;
   moving.current=true;
-  onSelect(moveWeekKeepingWeekday(selected,delta));
-  // Wait for the new pages to render before re-centering.
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{pager.current?.scrollTo({x:viewport,animated:false});moving.current=false;}));
+  const next=moveWeekKeepingWeekday(selected,delta);
+  // A week swipe is a date selection, not a visual-only page shift.
+  onSelect(next);
  };
  const settle=(event:NativeSyntheticEvent<NativeScrollEvent>)=>{
   const dx=event.nativeEvent.contentOffset.x-viewport;
   if(Math.abs(dx)>=viewport*.27)navigate(dx>0?1:-1);
-  else pager.current?.scrollTo({x:viewport,animated:true});
+  else if(!moving.current)pager.current?.scrollTo({x:viewport,animated:true});
  };
  const pages=[moveWeekKeepingWeekday(selected,-1),selected,moveWeekKeepingWeekday(selected,1)];
  return <Animated.View testID="daily-date-carousel" pointerEvents={transition.weeklyInteractive?'auto':'none'}
