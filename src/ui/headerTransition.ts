@@ -1,11 +1,20 @@
-// One timeline for the sticky title, compact date and weekly carousel.
-// The weekly selector must be invisible before the compact date can appear.
+// One scroll geometry for the compact header. The calendar stays in normal scroll
+// flow: it is never faded or removed to fake its disappearance under the header.
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
-export function headerTransition(scrollY:number){
+export function calendarHiddenBelowFade(scrollY:number,calendarTop:number,
+ calendarHeight:number,fadeBottom:number){
+ return scrollY>=calendarTop+calendarHeight-fadeBottom;
+}
+export function calendarDateProgress(scrollY:number,calendarTop:number,
+ calendarHeight:number,fadeBottom:number){
+ const coveredAt=calendarTop+calendarHeight-fadeBottom;
+ return clamp((scrollY-coveredAt)/15);
+}
+export function headerTransition(scrollY:number,calendarTop=78,
+ calendarHeight=72,fadeBottom=65){
  const y=Math.max(0,scrollY);
  const title=clamp((y-10)/100);
- const weeklyOpacity=1-clamp((y-6)/62);
- const dateOpacity=clamp((y-100)/32);
- return {title,weeklyOpacity,dateOpacity,showCompactDate:y>100,
-  weeklyInteractive:y<62};
+ const dateOpacity=calendarDateProgress(y,calendarTop,calendarHeight,fadeBottom);
+ return {title,dateOpacity,showCompactDate:calendarHiddenBelowFade(
+  y,calendarTop,calendarHeight,fadeBottom)};
 }

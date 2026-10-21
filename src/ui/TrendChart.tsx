@@ -1,38 +1,51 @@
-import React from 'react';
+import React,{useState} from 'react';
 import {Pressable,Text,View,type DimensionValue} from 'react-native';
 import {displayNumber} from './metricMath';
 import {colors,metricColor} from './tokens';
+import {chartAxis,visibleXAxisTicks,type PeriodAxis} from './chartAxis';
 
 export type ChartPoint={label:string;value:number;known:boolean;partial?:boolean};
 type Props={points:ChartPoint[];color:string;target?:number|null;height?:number;
  selectedIndex?:number;onSelect?:(index:number)=>void;unit?:string;
- stacks?:[number,number,number][];scaleMax?:number;compact?:boolean};
+ stacks?:[number,number,number][];compact?:boolean;period?:PeriodAxis};
 export function TrendChart({points,color,target=null,height=222,selectedIndex=-1,onSelect,
- unit='',stacks,scaleMax,compact=false}:Props){
+ unit='',stacks,compact=false,period='Weekly'}:Props){
+ const [plotWidth,setPlotWidth]=useState(0);
  const plotHeight=Math.max(42,height-34);
- const ceiling=Math.max(1,scaleMax??0,...points.filter(p=>p.known).map(p=>p.value),target??0);
- const axisWidth=compact?0:44;
- const labels=[1,.75,.5,.25,0];
+ const axis=chartAxis(points);
+ const ceiling=axis.max;
+ const gap=compact?7:3;
+ const ticks=compact?axis.ticks.slice(1):axis.ticks;
+ const axisWidth=compact?0:49;
+ const leftInset=compact?0:5;
+ const innerWidth=Math.max(0,plotWidth-axisWidth-leftInset);
  const macroColors=[metricColor('protein'),metricColor('carbohydrates'),metricColor('total_fat')];
  return <View testID="fixed-trend-chart" style={{height,width:'100%',overflow:'hidden'}}>
-  <View style={{height:plotHeight,paddingLeft:axisWidth}}>
-   {!compact&&labels.map(step=><React.Fragment key={step}>
-    <Text style={{position:'absolute',top:Math.max(0,(1-step)*(plotHeight-1)-8),
-     left:0,width:39,textAlign:'right',fontSize:10,color:colors.muted,
-     fontVariant:['tabular-nums']}}>{displayNumber(ceiling*step)}</Text>
-    {step>0&&<View pointerEvents="none" style={{position:'absolute',
-     top:(1-step)*(plotHeight-1),left:axisWidth+5,right:0,height:1,
-     backgroundColor:colors.line}}/>}
-   </React.Fragment>)}
-   {compact&&labels.slice(0,4).map(step=><View pointerEvents="none" key={step}
-    style={{position:'absolute',top:(1-step)*(plotHeight-1),left:0,right:0,
+  <View onLayout={e=>setPlotWidth(Math.round(e.nativeEvent.layout.width))} style={{height:plotHeight,paddingLeft:axisWidth}}>
+   {!compact&&axis.ticks.map((value,i)=>{
+    const y=(1-i/3)*(plotHeight-1);
+    return <React.Fragment key={i}>
+     <Text testID="chart-y-axis-tick" style={{position:'absolute',top:Math.max(0,y-8),
+      left:0,width:41,textAlign:'right',fontSize:10,color:colors.muted,
+      fontVariant:['tabular-nums']}}>
+      {value.toLocaleString(undefined,{maximumFractionDigits:Math.abs(axis.step)<1?3:0})}
+     </Text>
+     {i>0&&i<3&&<View pointerEvents="none" style={{position:'absolute',top:y,
+      left:axisWidth+leftInset,right:0,height:1,backgroundColor:colors.line}}/>}
+    </React.Fragment>;
+   })}
+   {compact&&ticks.slice(0,3).map((value,i)=><View key={value} pointerEvents="none"
+    style={{position:'absolute',top:(1-(i+1)/3)*(plotHeight-1),left:0,right:0,
      height:1,backgroundColor:colors.line}}/>)}
-   {target!=null&&target>0&&!compact&&<View pointerEvents="none"
+   {!compact&&<View testID="chart-y-axis-line" pointerEvents="none"
+    style={{position:'absolute',left:axisWidth+leftInset,top:0,
+     width:1,height:plotHeight,backgroundColor:'#B9C2CC'}}/>}
+   {target!=null&&target>0&&target<=ceiling&&!compact&&<View pointerEvents="none"
     style={{position:'absolute',top:(1-target/ceiling)*(plotHeight-1),
-     left:axisWidth,right:0,borderTopColor:colors.accent,
+     left:axisWidth+leftInset,right:0,borderTopColor:colors.accent,
      borderTopWidth:1,borderStyle:'dashed'}}/>}
    <View style={{height:plotHeight-1,flexDirection:'row',alignItems:'flex-end',
-    marginLeft:compact?0:5,gap:compact?7:3}}>
+    marginLeft:leftInset,gap}}>
     {points.map((point,i)=>{
      const selected=i===selectedIndex;
      const barHeight=point.known?Math.max(point.value>0?3:1,point.value/ceiling*(plotHeight-1)):0;
@@ -55,16 +68,20 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
     })}
    </View>
    <View testID="chart-x-axis-baseline" pointerEvents="none"
-    style={{position:'absolute',top:plotHeight-1,left:axisWidth+(compact?0:5),right:0,
+    style={{position:'absolute',top:plotHeight-1,left:axisWidth+leftInset,right:0,
      height:1,backgroundColor:'#B9C2CC',zIndex:2}}/>
   </View>
-  <View testID="chart-x-labels" style={{height:26,marginTop:8,flexDirection:'row',
-   paddingLeft:axisWidth+(compact?0:5),gap:compact?7:3}}>
-   {points.map((p,i)=><Text key={i} numberOfLines={1} style={{flex:1,
-    textAlign:'center',fontSize:points.length>14?9:11,
-    color:selectedIndex===i?colors.accent:colors.muted}}>
-    {points.length>14&&i%5!==0?'':p.label}
-   </Text>)}
+  <View testID="chart-x-labels" style={{height:26,marginTop:8,
+   marginLeft:axisWidth+leftInset,position:'relative'}}>
+   {plotWidth>0&&visibleXAxisTicks(points.map(p=>p.label),period,innerWidth).map(({index,label})=>{
+    const slot=(innerWidth-Math.max(0,points.length-1)*gap)/Math.max(1,points.length);
+    const center=(index+.5)*slot+index*gap;
+    const labelWidth=period==='Yearly'?42:period==='Monthly'?30:28;
+    return <Text testID="chart-x-visible-tick" key={index} numberOfLines={1}
+     style={{position:'absolute',left:Math.max(0,Math.min(innerWidth-labelWidth,center-labelWidth/2)),
+      width:labelWidth,textAlign:'center',fontSize:11,
+      color:selectedIndex===index?colors.accent:colors.muted}}>{label}</Text>;
+   })}
   </View>
  </View>;
 }

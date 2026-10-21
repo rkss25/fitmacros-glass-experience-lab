@@ -1,14 +1,14 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Animated,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {Animated,Easing,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X,Pencil} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
-import {headerTransition} from './headerTransition';
+import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {EdgeBlur} from './HeaderChrome';
 
@@ -45,11 +45,20 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const move=useCallback((slot:number)=>{
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
-  Animated.spring(position,{toValue:slot,useNativeDriver:true,friction:9,tension:105}).start();
+  Animated.timing(position,{toValue:slot,duration:285,
+   easing:Easing.inOut(Easing.cubic),useNativeDriver:true}).start();
  },[position]);
  return <NavContext.Provider value={{position,move,registerHeader,getHeader}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/></View>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/><PersistentBottomNav/></View>
  </NavContext.Provider>;
+}
+function PersistentBottomNav(){
+ const pathname=usePathname();
+ const {width}=useWindowDimensions();
+ const logging=useLogging();
+ const visible=nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
+ if(!visible)return null;
+ return <NavBar active={pathname}/>;
 }
 function NavBar({active}:{active:string}){
  const router=useRouter(),{width}=useWindowDimensions(),insets=useSafeAreaInsets(),logging=useLogging();
@@ -216,10 +225,10 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   </Modal>
  </View>;
 }
-export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress}:{
+export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress}:{
  route:'/today'|'/insights'|'/library'|'/simulator';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
- subtitle?:string;compact?:boolean;progress?:number;
+ subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
 }){
  const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
  useEffect(()=>{
@@ -227,17 +236,18 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   return registerHeader(route,{onEdit,onClose,shareText});
  },[registerHeader,route,onEdit,onClose,shareText]);
  const motionState=headerTransition((progress??0)*170);
+ const compactVisibility=progress===undefined?1:(dateProgress??motionState.dateOpacity);
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
   gap:spacing.sm,minHeight:62}}>
   <View style={{flex:1,height:62,justifyContent:'center'}}>
    <Animated.Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*motionState.title:compact?20:26,
     fontWeight:'600',letterSpacing:-.7,color:colors.ink,
     transform:[{translateY:progress!==undefined?-8*motionState.title:0}]}}>{title}</Animated.Text>
-   {subtitle&&(progress===undefined||motionState.showCompactDate)&&<Animated.Text
+   {subtitle&&compactVisibility>0&&<Animated.Text
     testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
      fontSize:12,lineHeight:17,color:colors.ink,
-     opacity:progress===undefined?1:motionState.dateOpacity,
-     transform:[{translateY:progress===undefined?0:(1-motionState.dateOpacity)*3}]}}>
+     opacity:compactVisibility,
+     transform:[{translateY:(1-compactVisibility)*3}]}}>
     {subtitle}
    </Animated.Text>}
   </View>
@@ -269,11 +279,14 @@ function DesktopSidebar({active}:{active:string}){
   <Text style={{color:colors.muted,fontSize:12,marginBottom:20}}>fitmacros · Coach workspace preview</Text>
  </View>;
 }
-export function Shell({active,children,stickyHeader}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number)=>React.ReactNode)}){
+export function Shell({active,children,stickyHeader}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode)}){
  const {width}=useWindowDimensions(),insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const wide=isDesktopExperience(Platform.OS,width),logging=useLogging();
  const [scrollY,setScrollY]=useState(0);
+ const contentTop=stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
+ const fadeBottom=Math.max(insets.top,8)+57;
+ const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}
   <View style={{flex:1}}>
@@ -281,7 +294,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    style={{flex:1}}
    scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
-    paddingTop:stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top),
+    paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
@@ -291,13 +304,10 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-   <EdgeBlur edge="top" height={Math.max(insets.top,8)+57}/>
-   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
+   <EdgeBlur edge="top" height={fadeBottom}/>
+   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
-  {!wide&&!focused&&!logging.isOpen&&<>
-   <EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+118}/>
-   <NavBar active={active}/>
-  </>}
+  {!wide&&!focused&&!logging.isOpen&&<EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+118}/>}
   </View>
  </View>;
 }

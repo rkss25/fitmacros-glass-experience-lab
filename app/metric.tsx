@@ -100,31 +100,6 @@ export default function MetricDetail(){
  const combo=macroDistribution(intervalEntries);
  const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
   [state.entries,intervals]);
- const chartMax=useMemo(()=>{
-  const from=shiftDate(anchor,-365);
-  const daily=new Map<string,number>();
-  let highest=Math.max(1,target??0);
-  for(const entry of state.entries){
-   if(entry.date<from||entry.date>anchor)continue;
-   let amount=0;
-   if(metricKey==='combined_macros')amount=(entry.nutrients.protein??0)*4+
-    (entry.nutrients.carbohydrates??0)*4+(entry.nutrients.total_fat??0)*9;
-   else if(metricKey==='entries')amount=1;
-   else if(nutrientKeys.includes(metricKey as NutrientKey))
-    amount=entry.nutrients[metricKey as NutrientKey]??0;
-   daily.set(entry.date,(daily.get(entry.date)??0)+amount);
-  }
-  for(const amount of daily.values())highest=Math.max(highest,amount);
-  if(metricKey==='streak'){
-   let run=0;
-   for(let offset=364;offset>=0;offset--){
-    const date=shiftDate(anchor,-offset);
-    run=daily.has(date)?run+1:0;
-    highest=Math.max(highest,run);
-   }
-  }
-  return Math.ceil(highest*1.16);
- },[state.entries,metricKey,anchor,target]);
  return <Shell active="/metric">
   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md,marginBottom:spacing.base}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>router.back()}
@@ -161,7 +136,7 @@ export default function MetricDetail(){
     <TrendChart points={metricKey==='combined_macros'?
       macroSeries.map(row=>({label:row.label,value:row.total,known:row.known,partial:row.partial})):
       points.map(p=>({label:p.label,value:p.value,known:p.known,partial:p.partial}))}
-     color={metricColor(metricKey)} target={target} scaleMax={chartMax}
+     color={metricColor(metricKey)} target={target} period={period}
      stacks={metricKey==='combined_macros'?macroSeries.map(row=>row.parts):undefined}
      height={228} selectedIndex={selectedIndex??-1}
      onSelect={i=>{setSelectedIndex(i);setExpandedKey(v=>v+1);}} unit={metricUnit(metricKey)}/>

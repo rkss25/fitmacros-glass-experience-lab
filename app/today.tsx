@@ -53,8 +53,8 @@ function Diary({initialDay}:{initialDay:string}){
  const add=(meal:Meal)=>logging.open({day:selected,meal});
  const edit=(entry:LogEntry)=>{setFood(null);router.push({pathname:'/food-log',params:{entryId:entry.id,day:selected}});};
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbs '+displayNumber(totals.carbohydrates)+' g · Fat '+displayNumber(totals.total_fat)+' g';
- return <Shell active="/today" stickyHeader={(progress:number)=><ScreenHeader route="/today" title="Food Logs"
-  progress={progress} subtitle={when} shareText={shareText}
+ return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Food Logs"
+  progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
   actions={['share','notifications','settings']}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
