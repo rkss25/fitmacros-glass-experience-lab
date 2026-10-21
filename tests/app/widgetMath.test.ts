@@ -10,7 +10,7 @@ const entry=(id:string,name:string,protein:number|null,carbs:number|null,fat:num
 test('weekly intervals are Monday through Sunday and use stable weekday labels',()=>{
  const w=chartIntervals('2026-10-21','Weekly');
  assert.equal(w.length,7);assert.equal(w[0]?.start,'2026-10-19');
- assert.equal(w[6]?.start,'2026-10-25');assert.deepEqual(w.map(x=>x.label),['M','T','W','T','F','S','S']);
+ assert.equal(w[6]?.start,'2026-10-25');assert.deepEqual(w.map(x=>x.label),['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
 });
 test('monthly intervals cover calendar month; yearly intervals cover twelve calendar months',()=>{
  const m=chartIntervals('2026-10-21','Monthly');

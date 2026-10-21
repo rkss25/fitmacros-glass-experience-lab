@@ -124,3 +124,29 @@ test('weekly Food Logs detail keeps a four-part stacked chart, common axis and b
  await pill.getByRole('button',{name:'Previous week'}).click();
  await expect(pill).not.toContainText(before);
 });
+
+test('food deletion confirmation is compact and uses the logged day as Oct 21, 2026',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.goto('/today?day=2026-10-21');
+ await page.getByRole('button',{name:'Delete Egg, whole'}).first().click();
+ await expect(page.getByText('Egg, whole will be removed from Oct 21, 2026.')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Cancel deletion'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Confirm delete'})).toBeVisible();
+ await page.getByRole('button',{name:'Cancel deletion'}).click();
+ await expect(page.getByRole('button',{name:'Edit Egg, whole'})).toBeVisible();
+});
+test('weekly Food Logs detail places navigation within its chart card and keeps it visible',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile','Mobile sheet viewport');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('metric-daily-calories').click();
+ const pill=page.getByTestId('week-navigation-pill');
+ await expect(pill).toBeVisible();
+ const box=await pill.boundingBox();
+ expect(box).toBeTruthy();
+ expect(box!.y+box!.height).toBeLessThanOrEqual(page.viewportSize()!.height-8);
+ const initial=await pill.innerText();
+ await page.getByRole('button',{name:'Previous week'}).click();
+ await expect(pill).not.toContainText(initial);
+ await page.getByRole('button',{name:'Next week'}).click();
+ await expect(pill).toContainText(initial);
+});

@@ -32,13 +32,15 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "app.fitmacros.lab"
+      "bundleIdentifier": "app.fitmacros.lab",
+      "buildNumber": "1"
     },
     "android": {
       "package": "app.fitmacros.lab"
     },
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "version": "0.1.0"
   }
 }

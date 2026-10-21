@@ -61,3 +61,23 @@ test('Macro Split has legend above chart and left-side Y reference values',async
  const lb=await legend.boundingBox(),cb=await chart.boundingBox();
  expect(lb!.y+lb!.height).toBeLessThanOrEqual(cb!.y+2);
 });
+
+test('Insights chart labels use full three-letter weekdays and the shared period pill navigates real data',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile','Mobile chart layout');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await page.getByTestId('metric-insights-calories').click();
+ const chart=page.getByTestId('fixed-trend-chart').last();
+ await expect(chart.getByTestId('chart-x-visible-tick')).toHaveText(['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);
+ const pill=page.getByTestId('insights-period-navigation-pill');
+ await expect(pill).toContainText('Oct 19 – Oct 25');
+ await expect(pill.getByRole('button',{name:'Next period'})).toBeDisabled();
+ await pill.getByRole('button',{name:'Previous period'}).click();
+ await expect(pill).toContainText('Oct 12 – Oct 18');
+ await pill.getByRole('button',{name:'Next period'}).click();
+ await expect(pill).toContainText('Oct 19 – Oct 25');
+ await page.getByRole('button',{name:'Monthly view'}).click();
+ await expect(pill).toContainText('October 2026');
+ await pill.getByRole('button',{name:'Previous period'}).click();
+ await expect(pill).toContainText('September 2026');
+});

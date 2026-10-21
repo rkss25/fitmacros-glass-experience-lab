@@ -17,7 +17,7 @@ function InsightsEdit({onPress}:{onPress:()=>void}){
  return <Pressable testID="insights-section-edit" accessibilityRole="button"
   accessibilityLabel="Edit insights widgets" disabled={hidden>=.95} onPress={onPress}
   style={{minHeight:44,justifyContent:'center',paddingHorizontal:7,opacity:1-hidden}}>
-  <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Edit</Text>
+  <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Edit</Text>
  </Pressable>;
 }
 export default function Insights(){

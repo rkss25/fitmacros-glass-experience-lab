@@ -18,14 +18,14 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
-const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.78)':'rgba(255,255,255,0.88)',
- borderWidth:1,borderColor:'rgba(255,255,255,.95)',
+const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(222,226,231,.73)':'rgba(229,234,238,.65)',
+ borderWidth:0,
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
- boxShadow:'inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.98), 0 4px 18px rgba(44,59,67,.14)'} as unknown as ViewStyle):{})};
+ boxShadow:'inset 0 2px 2px rgba(255,255,255,.97), inset 0 -2px 2px rgba(255,255,255,.94), 0 5px 16px rgba(54,66,78,.16)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF"
-  style={[{borderWidth:1,borderColor:'rgba(255,255,255,.95)'},style]}>{children}</GlassView>;
+ if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#DFE5EB"
+  style={style}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
 }
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};
@@ -82,9 +82,9 @@ function NavBar({active}:{active:string}){
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
      <View testID="bottom-indicator-glass" style={{flex:1,borderRadius:29,overflow:'hidden',
-      borderWidth:1,borderColor:'rgba(255,255,255,.95)',
-      backgroundColor:'rgba(255,255,255,.10)',
-      ...(Platform.OS==='web'?{boxShadow:'inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.95)'}:{})}}/>
+      borderWidth:0,
+      backgroundColor:'rgba(178,192,206,.40)',
+      ...(Platform.OS==='web'?{boxShadow:'inset 0 2px 2px rgba(255,255,255,.92), inset 0 -2px 2px rgba(255,255,255,.88), 0 1px 4px rgba(75,88,99,.10)'}:{})}}/>
     </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
@@ -230,7 +230,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
     pointerEvents={contextVisibility<.95?'none':'auto'}
     style={{position:'absolute',top:33,left:0,minHeight:44,justifyContent:'center',
      opacity:contextVisibility,transform:[{translateY:(1-contextVisibility)*5}]}}>
-    <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>{contextAction.label}</Text>
+    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>{contextAction.label}</Text>
    </Pressable>}
    {subtitle&&compactVisibility>0&&<Animated.Text
     testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
@@ -296,7 +296,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    <EdgeBlur edge="top" height={fadeBottom}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
-  {!wide&&!focused&&!logging.isOpen&&<EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+118}/>}
+  {!wide&&!focused&&!logging.isOpen&&<EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+73}/>}
   </View>
  </View>;
 }

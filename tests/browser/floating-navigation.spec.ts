@@ -42,7 +42,8 @@ test('mobile bottom navigation floats over scrolling content with a fading blur,
    blurFilter:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).backdropFilter,
    mask:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).maskImage,
    indicatorColor:getComputedStyle(indicator.firstElementChild as Element).backgroundColor,
-   indicatorBorder:getComputedStyle(indicator.firstElementChild as Element).borderColor
+   indicatorBorderWidth:getComputedStyle(indicator.firstElementChild as Element).borderWidth,
+   navTop:document.querySelector('[data-testid="floating-bottom-nav"]')!.getBoundingClientRect().top
   };
  });
  expect(reading).not.toBeNull();
@@ -50,8 +51,9 @@ test('mobile bottom navigation floats over scrolling content with a fading blur,
  expect(reading!.scrollPadding).toBeGreaterThan(100);
  expect(reading!.blurFilter).toContain('blur(');
  expect(reading!.mask).toContain('linear-gradient');
- expect(reading!.indicatorColor).toMatch(/255,\s*255,\s*255,\s*0\.1/);
- expect(reading!.indicatorBorder).toMatch(/255,\s*255,\s*255/);
+ expect(reading!.indicatorColor).toMatch(/178,\s*192,\s*206,\s*0\.4/);
+ expect(reading!.indicatorBorderWidth).toBe('0px');
+ expect(Math.abs(reading!.blurTop-reading!.navTop)).toBeLessThanOrEqual(11);
 });
 
 test('Food Logs widgets stay flat and date selection remains solid green',async({page},testInfo)=>{

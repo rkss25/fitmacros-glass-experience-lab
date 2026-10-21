@@ -10,6 +10,8 @@ import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/u
 import {MetricGlyph} from '../src/ui/MetricGlyph';
 import {colors,metricColor,spacing} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
+import {PeriodNavPill} from '../src/ui/PeriodNavPill';
+import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
 import {chartIntervals,entriesInRange,foodContributors,macroDistribution,macroStacksForIntervals,type Period} from '../src/ui/widgetMath';
 
 const validMetrics:Set<string>=new Set(['weight','entries','streak','combined_macros',...nutrientKeys]);
@@ -65,13 +67,14 @@ export default function MetricDetail(){
  const metricKey:WidgetMetric=metric&&validMetrics.has(metric)?metric:'calories';
  const today=dateKey(),anchor=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)&&day<=today?day:today;
  const [period,setPeriod]=useState<Period>('Weekly');
+ const [viewAnchor,setViewAnchor]=useState(anchor);
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
  const [pillWidth,setPillWidth]=useState(0);
  const [slide]=useState(()=>new Animated.Value(0));
  const [expandedKey,setExpandedKey]=useState(0);
  useEffect(()=>{Animated.spring(slide,{toValue:horizons.indexOf(period),useNativeDriver:true,
   friction:10,tension:95}).start();},[period,slide]);
- const intervals=useMemo(()=>chartIntervals(anchor,period),[anchor,period]);
+ const intervals=useMemo(()=>chartIntervals(viewAnchor,period),[viewAnchor,period]);
  const points=useMemo(()=>intervals.map(interval=>{
   const end=interval.end>today?today:interval.end;
   if(interval.start>today)return {...interval,value:0,known:false,partial:false,label:interval.label};
@@ -91,13 +94,20 @@ export default function MetricDetail(){
  const last=chosen?.end??intervals[intervals.length-1]?.end??anchor;
  const intervalEntries=useMemo(()=>entriesInRange(state.entries,first,last>today?today:last),
   [state.entries,first,last,today]);
- const target=dailyGoal(state.targets,metricKey,anchor);
+ const target=dailyGoal(state.targets,metricKey,viewAnchor);
  const canTrend=metricKey!=='weight';
  const isNutrient=nutrientKeys.includes(metricKey as NutrientKey);
  const longName=widgetLabel(metricKey);
  const segmentWidth=Math.max(0,(pillWidth-8)/3);
  const selectedPoint=selectedIndex===null?null:points[selectedIndex];
  const combo=macroDistribution(intervalEntries);
+ const nextAnchor=shiftPeriodAnchor(viewAnchor,period,1);
+ const canNext=nextAnchor<=today;
+ const navigatePeriod=(direction:-1|1)=>{
+  if(direction===1&&!canNext)return;
+  setViewAnchor(previous=>shiftPeriodAnchor(previous,period,direction));
+  setSelectedIndex(null);setExpandedKey(v=>v+1);
+ };
  const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
   [state.entries,intervals]);
  return <Shell active="/metric">
@@ -116,7 +126,7 @@ export default function MetricDetail(){
     height:41,width:segmentWidth,borderRadius:22,backgroundColor:'rgba(218,223,230,.85)',
     transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}/>}
    {horizons.map(name=><Pressable key={name} accessibilityRole="button" accessibilityLabel={name+' view'}
-    accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
+    accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
     style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
     <Text style={{fontSize:13,fontWeight:period===name?'600':'500',color:colors.ink}}>{name}</Text>
    </Pressable>)}
@@ -127,12 +137,12 @@ export default function MetricDetail(){
     <View style={{gap:3}}>
      <Text style={{fontSize:12,color:colors.muted}}>{metricKey==='streak'?'Current streak':canTrend?'Average per day':'Current profile value'}</Text>
      <Text style={{fontSize:27,fontWeight:'600',color:colors.ink}}>
-      {displayNumber(metricKey==='streak'?metricDaily(state.entries,'streak',anchor,state.profile.weightKg).value:avg)} <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
+      {displayNumber(metricKey==='streak'?metricDaily(state.entries,'streak',viewAnchor,state.profile.weightKg).value:avg)} <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
      </Text>
     </View>
    </View>
 
-   {canTrend?<View style={{height:270,gap:spacing.sm}}>
+   {canTrend?<View style={{gap:spacing.sm}}>
     <TrendChart points={metricKey==='combined_macros'?
       macroSeries.map(row=>({label:row.label,value:row.total,known:row.known,partial:row.partial})):
       points.map(p=>({label:p.label,value:p.value,known:p.known,partial:p.partial}))}
@@ -140,14 +150,13 @@ export default function MetricDetail(){
      stacks={metricKey==='combined_macros'?macroSeries.map(row=>row.parts):undefined}
      height={228} selectedIndex={selectedIndex??-1}
      onSelect={i=>{setSelectedIndex(i);setExpandedKey(v=>v+1);}} unit={metricUnit(metricKey)}/>
-    <View style={{height:27,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-     <Text numberOfLines={1} style={{color:colors.muted,fontSize:12,flex:1}}>
-      {chosen?chosen.start+' – '+chosen.end:period}
-     </Text>
-     <Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
-      {selectedPoint?(selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'—'):''}
-     </Text>
+    <View style={{minHeight:24,flexDirection:'row',justifyContent:'flex-end',alignItems:'center'}}>
+     {selectedPoint&&<Text testID="insights-selected-value" style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
+      {selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'—'}
+     </Text>}
     </View>
+    <PeriodNavPill testID="insights-period-navigation-pill" label={periodRangeLabel(viewAnchor,period)}
+     onPrevious={()=>navigatePeriod(-1)} onNext={()=>navigatePeriod(1)} nextDisabled={!canNext}/>
    </View>:<View style={{height:270,justifyContent:'center'}}>
     <Text style={{fontSize:13,color:colors.muted}}>No historical measurements</Text>
    </View>}

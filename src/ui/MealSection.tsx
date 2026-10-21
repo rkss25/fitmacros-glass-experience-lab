@@ -54,7 +54,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete}:Props){
   <Pressable accessibilityRole="button" accessibilityLabel={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
     paddingHorizontal:spacing.sm}}>
-   <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Add Food</Text>
+   <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
   </Pressable>
  </View>;
 }

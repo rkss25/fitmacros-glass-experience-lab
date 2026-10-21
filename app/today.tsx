@@ -19,6 +19,7 @@ import {useLogging} from '../src/ui/LoggingModal';
 import {foodCatalog} from '../src/data/catalog';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
+import {formatLogDate} from '../src/ui/periodNavigation';
 
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 function aggregate(foods:LogEntry[]):Nutrients{
@@ -63,7 +64,7 @@ function Diary({initialDay}:{initialDay:string}){
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
     <Pressable accessibilityRole="button" accessibilityLabel="Edit daily goals" onPress={()=>setManage(true)}
      style={{minHeight:44,paddingHorizontal:7,justifyContent:'center'}}>
-     <Text style={{fontSize:16,color:colors.accent,fontWeight:'600'}}>Edit</Text>
+     <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
     </Pressable>
    </View>
    <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
@@ -81,7 +82,7 @@ function Diary({initialDay}:{initialDay:string}){
    <Pressable testID="nutrient-totals-button" accessibilityRole="button" accessibilityLabel="Nutrient Totals"
     onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',alignItems:'center',gap:6,marginTop:4}}>
     <FileText size={17} color={colors.accent}/>
-    <Text style={{fontSize:16,color:colors.accent,fontWeight:'600'}}>Nutrient Totals</Text>
+    <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
    </Pressable>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
@@ -111,15 +112,15 @@ function Diary({initialDay}:{initialDay:string}){
     <NutritionFacts nutrients={food.nutrients} source={foodCatalog.find(f=>f.id===food.foodId)?.source??'Saved food snapshot'}/>
    </View>}
   </OverlaySheet>
-  <OverlaySheet visible={pendingDelete!==null} onClose={()=>setPendingDelete(null)} title="Delete logged food?">
-   <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>{pendingDelete?.foodName} will be removed from {selectedDate.toLocaleDateString()}.</Text>
-   <View style={{flexDirection:'row',gap:9,marginTop:19,marginBottom:22}}>
+  <OverlaySheet visible={pendingDelete!==null} onClose={()=>setPendingDelete(null)} title="Delete logged food?" presentation="confirmation">
+   <Text style={{fontSize:15,lineHeight:23,color:colors.muted}}>{pendingDelete?.foodName} will be removed from {pendingDelete?formatLogDate(pendingDelete.date):''}.</Text>
+   <View style={{flexDirection:'row',gap:10,marginTop:22,marginBottom:4}}>
     <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion" onPress={()=>setPendingDelete(null)}
-     style={{flex:1,minHeight:48,borderRadius:24,backgroundColor:'#E9EEEA',alignItems:'center',justifyContent:'center'}}>
+     style={{flex:1,minHeight:46,borderRadius:23,backgroundColor:'#E7EBEE',alignItems:'center',justifyContent:'center'}}>
      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
     </Pressable>
     <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete" onPress={()=>{if(pendingDelete)deleteEntry(pendingDelete.id);setPendingDelete(null);}}
-     style={{flex:1,minHeight:48,borderRadius:24,backgroundColor:colors.danger,alignItems:'center',justifyContent:'center'}}>
+     style={{flex:1,minHeight:46,borderRadius:23,backgroundColor:colors.danger,alignItems:'center',justifyContent:'center'}}>
      <Text style={{fontWeight:'600',color:'#FFFFFF'}}>Delete food</Text>
     </Pressable>
    </View>

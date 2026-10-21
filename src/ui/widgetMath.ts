@@ -32,7 +32,7 @@ export function monthEnd(first:string):string{
 }
 export function chartIntervals(anchor:string,period:Period):Interval[]{
  if(period==='Weekly')return weekDates(anchor).map((day,i)=>({
-  label:['M','T','W','T','F','S','S'][i]!,start:day,end:day
+  label:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]!,start:day,end:day
  }));
  if(period==='Monthly'){
   const first=anchor.slice(0,7)+'-01',last=monthEnd(first),count=Number(last.slice(8));
