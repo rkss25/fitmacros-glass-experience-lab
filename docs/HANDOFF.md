@@ -30,3 +30,6 @@ Latest user screenshots rejected the previous visual QA, despite its successful 
 
 ## 21 October — Food Logs UI corrective follow-up
 Read `docs/FOOD_LOG_UI_CORRECTIVE_2026-10-21.md` for user directives superseding the prior UI interpretation: primary icon set Ham/Carrot centralized, Food Logs Calories pinned first/locked, section-collapse summaries retain white wrappers, no category-heading icons, selected bottom-nav glass (not flat fill), shared top/overlay blurred chrome, meal chevron always available, totals inside expanded and collapsed cards, text Add Food action. Continue strict Workflow A and label visual acceptance pending.
+
+## 21 October — focused floating navigation corrective delivery
+User requested restoring the floating bottom nav by removing ScrollView `marginBottom:88`, not redesigning its capsule. Top and bottom get the same fading backdrop-blur utility in opposite directions. Selected tab indicator remains neutral gray, not white. Food Logs/Insights cards use shared flat white card surface; solid selected date highlighter has no glass border; tapping any top action animates the whole shared pill. Exact instructions and verification scope: `docs/FLOATING_NAV_CORRECTIVE_2026-10-21.md`. Strict Workflow A; leave `fitmacros-prod` untouched; user visual acceptance pending.

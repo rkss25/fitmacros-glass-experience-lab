@@ -4,7 +4,7 @@ import {ChevronDown,Trash2} from 'lucide-react-native';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing} from './tokens';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void};
@@ -20,7 +20,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete}:Props){
      style={{transform:[{rotate:collapsed?'0deg':'180deg'}]}}/>
    </Pressable>
   </View>
-  <View style={{backgroundColor:colors.paper,borderRadius:radii.card,overflow:'hidden'}}>
+  <View style={{...flatCardSurface,overflow:'hidden'}}>
    {collapsed?
     <View style={{paddingHorizontal:spacing.base,paddingTop:spacing.md,
      paddingBottom:totals?spacing.xs:spacing.md,gap:spacing.xs}}>

@@ -4,7 +4,7 @@ import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
 import {widgetLabel} from '../domain/logic';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
+import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
 import {macroDistribution} from './widgetMath';
 import {MetricGlyph} from './MetricGlyph';
 import {usePressPop} from './usePressPop';
@@ -27,7 +27,7 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
   <Pressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
    onPressIn={trigger} onPress={()=>{if(onPress)setTimeout(onPress,150);}}
-   style={{flex:1,backgroundColor:colors.paper,borderRadius:22,
+   style={{...flatCardSurface,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={17}/>
@@ -66,7 +66,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
   <Pressable testID={'metric-insights-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' insights'}
    onPressIn={trigger} onPress={()=>setTimeout(open,150)}
-   style={{flex:1,backgroundColor:colors.paper,borderRadius:22,
+   style={{...flatCardSurface,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={18}/>

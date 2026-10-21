@@ -17,6 +17,20 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
+// One shared fading blur for screen chrome; only the gradient direction changes.
+function EdgeBlur({edge,height}:{edge:'top'|'bottom';height:number}){
+ const mask=edge==='top'?
+  'linear-gradient(to bottom,black 54%,transparent 100%)':
+  'linear-gradient(to bottom,transparent 0%,black 65%)';
+ return <View testID={edge+'-navigation-blur'} pointerEvents="none" style={{
+  position:'absolute',left:0,right:0,[edge]:0,height,
+  ...(Platform.OS==='web'?({
+   backgroundColor:'rgba(238,240,241,.24)',
+   backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
+   maskImage:mask,WebkitMaskImage:mask,
+  } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.07)'})
+ }}/>;
+}
 const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.64)':'rgba(255,255,255,0.88)',
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
@@ -53,11 +67,11 @@ function NavBar({active}:{active:string}){
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <GlassSurface style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
-    <Animated.View pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
+    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
      <GlassSurface style={{flex:1,borderRadius:29,overflow:'hidden',
       borderWidth:1,borderColor:'rgba(255,255,255,.62)',
-      backgroundColor:'rgba(255,255,255,.20)'}}>
+      backgroundColor:'rgba(222,226,232,.67)'}}>
       <View style={{flex:1}}/>
      </GlassSurface>
     </Animated.View>
@@ -94,14 +108,15 @@ export function Logo({small=false}:{small?:boolean}){
 }
 type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
 const actionIcons={share:Share2,notifications:Bell,settings:Settings,edit:Pencil,close:X};
-function HeaderActionButton({action,onAction,opacity}:{
- action:HeaderAction;onAction:(action:HeaderAction)=>void;opacity:Animated.Value;
+function HeaderActionButton({action,onAction,opacity,onInteraction}:{
+ action:HeaderAction;onAction:(action:HeaderAction)=>void;
+ opacity:Animated.Value;onInteraction:()=>void;
 }){
- const Icon=actionIcons[action],{scale,trigger}=usePressPop();
- return <Animated.View style={{opacity,transform:[{scale}]}}>
+ const Icon=actionIcons[action];
+ return <Animated.View style={{opacity}}>
   <Pressable accessibilityRole="button"
    accessibilityLabel={action==='edit'?'Edit widgets':action.charAt(0).toUpperCase()+action.slice(1)}
-   onPressIn={trigger} onPress={()=>setTimeout(()=>onAction(action),130)}
+   onPressIn={onInteraction} onPress={()=>setTimeout(()=>onAction(action),130)}
    style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
    <Icon size={21} strokeWidth={2.35} color={colors.ink}/>
   </Pressable>
@@ -112,6 +127,7 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
  subtitle?:string;compact?:boolean;progress?:number;
 }){
  const router=useRouter(),[notice,setNotice]=useState<'notifications'|'share'|null>(null);
+ const {scale:pillScale,trigger:animatePill}=usePressPop();
  const motion=useContext(NavContext);
  const [localWidth]=useState(()=>new Animated.Value(actions.length*47+8));
  const widthMotion=motion?.actionWidth??localWidth;
@@ -155,10 +171,11 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
     {subtitle}
    </Animated.Text>}
   </View>
-  {actions.length>0&&<Animated.View style={{width:widthMotion,overflow:'hidden',borderRadius:30}}>
+  {actions.length>0&&<Animated.View testID="header-action-pill" style={{width:widthMotion,
+   overflow:'hidden',borderRadius:30,transform:[{scale:pillScale}]}}>
    <GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4,alignSelf:'flex-end'}}>
     {actions.map(action=><HeaderActionButton key={action} action={action} onAction={doAction}
-     opacity={iconsOpacity}/>)}
+     onInteraction={animatePill} opacity={iconsOpacity}/>)}
    </GlassSurface>
   </Animated.View>}
   <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
@@ -214,11 +231,11 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {wide&&<DesktopSidebar active={active}/>}
   <View style={{flex:1}}>
   <ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-   style={[{flex:1,marginBottom:!wide&&!focused&&!logging.isOpen?88:0},Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined]}
+   style={[{flex:1},Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined]}
    scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:stickyHeader?Math.max(72,insets.top+56):wide?34:Math.max(8,insets.top),
-    paddingBottom:focused?spacing.xxl:wide?44:spacing.xxl,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+    paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
@@ -227,16 +244,13 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-   <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:-18,
-    ...(Platform.OS==='web'?({
-     backgroundColor:'rgba(238,240,241,.24)',
-     backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
-     maskImage:'linear-gradient(to bottom,black 54%,transparent 100%)',
-     WebkitMaskImage:'linear-gradient(to bottom,black 54%,transparent 100%)'
-    } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.07)'})}}/>
+   <EdgeBlur edge="top" height={Math.max(insets.top,8)+82}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}> {typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
   </View>}
-  {!wide&&!focused&&!logging.isOpen&&<NavBar active={active}/>}
+  {!wide&&!focused&&!logging.isOpen&&<>
+   <EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+118}/>
+   <NavBar active={active}/>
+  </>}
   </View>
  </View>;
 }

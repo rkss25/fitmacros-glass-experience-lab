@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Animated,Platform,Pressable,ScrollView,Text,View,useWindowDimensions,type NativeSyntheticEvent,type NativeScrollEvent} from 'react-native';
+import {Animated,Pressable,ScrollView,Text,View,useWindowDimensions,type NativeSyntheticEvent,type NativeScrollEvent} from 'react-native';
 import {colors,spacing} from './tokens';
 import {moveWeekKeepingWeekday,weekDates,weekdayIndex} from './weekCalendar';
 import {useShellScrollProgress} from './Shell';
@@ -54,12 +54,8 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
     <Animated.View pointerEvents="none" style={{position:'absolute',top:3,left:(slot-pill)/2,
      width:pill,height:61,borderRadius:20,overflow:'hidden',
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],outputRange:[0,slot*6]})}]}}>
-     <View style={{flex:1,backgroundColor:colors.accent,borderRadius:20,
-      borderWidth:1.5,borderColor:'rgba(255,255,255,.76)',
-      ...(Platform.OS==='web'?{boxShadow:'inset 0 2px 0 rgba(255,255,255,.38),0 0 0 1px rgba(20,130,69,.22)'}:{})}}>
-      <View style={{position:'absolute',top:2,left:5,right:5,height:1.5,
-       backgroundColor:'rgba(255,255,255,.24)',borderRadius:1}}/>
-     </View>
+     <View testID="date-selection-fill" style={{flex:1,backgroundColor:colors.accent,
+      borderRadius:20}}/>
     </Animated.View>
     {weekDates(anchor).map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),active=page===1&&i===index,isToday=day===today;
