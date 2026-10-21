@@ -22,22 +22,31 @@ test('header fade ends at action pill, weekly selections remain clipped, and the
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const geometry=await page.evaluate(()=>{
   const pill=document.querySelector('[data-testid="header-action-pill"]') as HTMLElement;
-  const blur=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
-  const bottom=document.querySelector('[data-testid="bottom-navigation-blur"]') as HTMLElement;
-  return {pillBottom:pill.getBoundingClientRect().bottom,fadeBottom:blur.getBoundingClientRect().bottom,
-   mask:getComputedStyle(blur).maskImage,fill:getComputedStyle(blur).backgroundColor,
-   blur:getComputedStyle(blur).backdropFilter,
-   bottomFill:getComputedStyle(bottom).backgroundColor,
-   bottomBlur:getComputedStyle(bottom).backdropFilter};
+  const root=(edge:'top'|'bottom')=>document.querySelector('[data-testid="'+edge+'-navigation-blur"]') as HTMLElement;
+  const layers=(edge:'top'|'bottom')=>['soft','medium','strong'].map(name=>{
+   const el=root(edge).querySelector('[data-testid="'+edge+'-blur-'+name+'"]') as HTMLElement;
+   return {name,blur:getComputedStyle(el).backdropFilter,mask:getComputedStyle(el).maskImage};
+  });
+  return {pillBottom:pill.getBoundingClientRect().bottom,fadeBottom:root('top').getBoundingClientRect().bottom,
+   top:layers('top'),bottom:layers('bottom'),
+   topTint:getComputedStyle(root('top').querySelector('[data-testid="top-blur-tint"]')!).maskImage,
+   bottomTint:getComputedStyle(root('bottom').querySelector('[data-testid="bottom-blur-tint"]')!).maskImage,
+   rootColor:getComputedStyle(root('top')).backgroundColor};
  });
  expect(Math.abs(geometry.fadeBottom-geometry.pillBottom)).toBeLessThan(8);
- expect(geometry.mask).toContain('linear-gradient');
- // The top must diffuse underlying calendar colors like the already-approved bottom,
- // not flatten them with an almost opaque gray overlay.
- expect(geometry.fill).toBe(geometry.bottomFill);
- expect(geometry.blur).toBe(geometry.bottomBlur);
- expect(geometry.fill).toContain('0.12');
- expect(geometry.blur).toContain('17px');
+ expect(geometry.top).toHaveLength(3);
+ expect(geometry.bottom).toHaveLength(3);
+ expect(geometry.top.map(layer=>layer.blur)).toEqual(geometry.bottom.map(layer=>layer.blur));
+ expect(geometry.top.map(layer=>layer.blur)).toEqual(['blur(10px)','blur(17px)','blur(29px)']);
+ for(let i=0;i<3;i++){
+  expect(geometry.top[i]!.mask).toContain('to bottom');
+  expect(geometry.bottom[i]!.mask).toContain('to top');
+  expect(geometry.top[i]!.mask.replace('to bottom','to top')).toBe(geometry.bottom[i]!.mask);
+ }
+ expect(geometry.topTint).toContain('to bottom');
+ expect(geometry.bottomTint).toContain('to top');
+ expect(geometry.topTint.replace('to bottom','to top')).toBe(geometry.bottomTint);
+ expect(geometry.rootColor).toBe('rgba(0, 0, 0, 0)');
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
  for(const pagePanel of await pages.all())expect(await pagePanel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');

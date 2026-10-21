@@ -39,8 +39,8 @@ test('mobile bottom navigation floats over scrolling content with a fading blur,
    scrollBottom:scroll.getBoundingClientRect().bottom,
    blurTop:blur.getBoundingClientRect().top,
    scrollPadding:parseFloat(getComputedStyle(scroll).paddingBottom),
-   blurFilter:getComputedStyle(blur).backdropFilter,
-   mask:getComputedStyle(blur).maskImage,
+   blurFilter:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).backdropFilter,
+   mask:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).maskImage,
    indicatorColor:getComputedStyle(indicator.firstElementChild as Element).backgroundColor
   };
  });
