@@ -24,10 +24,13 @@ test('header fade ends at action pill, weekly selections remain clipped, and the
   const pill=document.querySelector('[data-testid="header-action-pill"]') as HTMLElement;
   const blur=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
   return {pillBottom:pill.getBoundingClientRect().bottom,fadeBottom:blur.getBoundingClientRect().bottom,
-   mask:getComputedStyle(blur).maskImage};
+   mask:getComputedStyle(blur).maskImage,fill:getComputedStyle(blur).backgroundColor,
+   blur:getComputedStyle(blur).backdropFilter};
  });
  expect(Math.abs(geometry.fadeBottom-geometry.pillBottom)).toBeLessThan(8);
  expect(geometry.mask).toContain('linear-gradient');
+ expect(geometry.fill).toContain('0.82');
+ expect(geometry.blur).toContain('32px');
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
  for(const pagePanel of await pages.all())expect(await pagePanel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');

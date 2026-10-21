@@ -17,11 +17,11 @@ test('Insights lock Streak and Calories, but allow every other widget to move',(
  assert.deepEqual(normalizeInsightMetrics(['calories','protein','weight','entries']),defaultInsightMetrics);
 });
 test('compact date appears only when the naturally scrolling calendar is under the header',()=>{
- for(const y of [0,35,65,84]){
+ for(const y of [0,35,65,84,95,115,118]){
   assert.equal(headerTransition(y).dateOpacity,0,'too early at '+y);
   assert.equal(headerTransition(y).showCompactDate,false);
  }
- for(const y of [86,95,120,130,145,160,200]){
+ for(const y of [120,130,145,160,200]){
   assert.ok(headerTransition(y).dateOpacity>0,'hidden at '+y);
   assert.equal(headerTransition(y).showCompactDate,true);
  }

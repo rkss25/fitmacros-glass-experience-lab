@@ -3,12 +3,12 @@
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 export function calendarHiddenBelowFade(scrollY:number,calendarTop:number,
  calendarHeight:number,fadeBottom:number){
- return scrollY>=calendarTop+calendarHeight-fadeBottom;
+ return scrollY>=calendarTop+calendarHeight-fadeBottom*.48;
 }
 export function calendarDateProgress(scrollY:number,calendarTop:number,
  calendarHeight:number,fadeBottom:number){
- const coveredAt=calendarTop+calendarHeight-fadeBottom;
- return clamp((scrollY-coveredAt)/15);
+ const coveredAt=calendarTop+calendarHeight-fadeBottom*.48;
+ return clamp((scrollY-coveredAt)/20);
 }
 export function headerTransition(scrollY:number,calendarTop=78,
  calendarHeight=72,fadeBottom=65){

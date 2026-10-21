@@ -5,15 +5,16 @@ import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 /** Shared non-interactive fade-blur chrome for screen and modal headers. */
 export function EdgeBlur({edge,height}:{edge:'top'|'bottom';height:number}){
  const mask=edge==='top'?
-  'linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0,0,0,.68) 34%,rgba(0,0,0,.40) 68%,transparent 100%)':
+  'linear-gradient(to bottom,black 0%,black 22%,rgba(0,0,0,.96) 44%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.57) 78%,rgba(0,0,0,.27) 90%,transparent 100%)':
   'linear-gradient(to bottom,transparent 0%,black 65%)';
  return <View testID={edge+'-navigation-blur'} pointerEvents="none" style={{
   position:'absolute',left:0,right:0,[edge]:0,height,
   ...(Platform.OS==='web'?({
-   backgroundColor:'rgba(238,240,241,.12)',
-   backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
+   backgroundColor:edge==='top'?'rgba(238,240,241,.82)':'rgba(238,240,241,.12)',
+   backdropFilter:edge==='top'?'blur(32px)':'blur(17px)',
+   WebkitBackdropFilter:edge==='top'?'blur(32px)':'blur(17px)',
    maskImage:mask,WebkitMaskImage:mask,
-  } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.06)'})
+  } as unknown as ViewStyle):{backgroundColor:edge==='top'?'rgba(238,240,241,.67)':'rgba(238,240,241,.06)'})
  }}>
   {Platform.OS==='ios'&&isGlassEffectAPIAvailable()?
    <GlassView glassEffectStyle="regular" tintColor="#EEF0F1" style={{flex:1,opacity:.28}}/>:null}

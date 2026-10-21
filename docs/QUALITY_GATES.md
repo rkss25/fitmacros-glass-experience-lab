@@ -45,3 +45,9 @@ Review `docs/FINAL_CORRECTIVE_IMPLEMENTATION_2026-10-21.md`. Gate results must d
 
 ## 2026-10-21 — approved corrective: scrolling weekly calendar, persistent nav, adaptive axes
 See `docs/superpowers/plans/2026-10-21-adaptive-axes-date-navigation-corrective.md`. Changes address real week selection (not just visual highlighting), natural under-header calendar scrolling with selected date revealed only after actual obscuration, smooth non-restarting bottom navigation glide, more gradual backdrop fade, chart axis maxima computed per visible period, four evenly spaced Y-axis labels, vertical chart boundary and sparse horizontal X-axis labels. Original cards, persistent top-action pill, logging and domain semantics are preserved. User visual approval and native device validations remain pending, and older browser suite failures must be reported separately.
+
+## Repeated mobile-web week swipe / blur hardening
+- Ensure a complete swipe to an adjacent week updates actual selected ISO date and Calories totals, not only a green highlight. Verify previous and following weeks, same weekday, tap selection, and untouched vertical scroll.
+- Assert a single controlled gesture completion rather than relying on potentially absent mobile Safari ScrollView momentum callbacks.
+- Validate the header's visual mask strength and smooth fade to the bottom of the persistent action pill; do not use a solid rectangular header panel or prematurely display the compact date.
+- Browser Chromium interaction tests plus actual iPhone Safari inspection are required to call the issue closed. Native iOS/Android checks remain pending until explicitly run.

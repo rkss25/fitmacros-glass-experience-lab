@@ -46,7 +46,8 @@ test('compact date appears only after weekly navigation leaves, and reverses on 
  const scroller=page.getByTestId('screen-scroll');
  await scroller.evaluate((node)=>{node.scrollTop=185;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
  await expect(headerDate).toBeVisible();
- await expect(page.getByTestId('daily-date-carousel')).toHaveCSS('opacity','0');
+ // The calendar is naturally scrolling behind the strong blur, not artificially faded.
+ await expect(page.getByTestId('daily-date-carousel')).toHaveCSS('opacity','1');
  await scroller.evaluate((node)=>{node.scrollTop=0;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
  await expect(headerDate).toHaveCount(0);
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
