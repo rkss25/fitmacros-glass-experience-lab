@@ -10,7 +10,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  const moving=useRef(false);
  const skipMomentum=useRef(false);
  const selectedRef=useRef(selected);
- selectedRef.current=selected;
+ useEffect(()=>{selectedRef.current=selected;},[selected]);
  const index=weekdayIndex(selected);
  const [highlight]=useState(()=>new Animated.Value(index));
  const indexRef=useRef(index);
