@@ -5,10 +5,12 @@ test('compact food diary has centered date timeline, editable goals and category
  await expect(page.getByTestId('metric-daily-calories')).toBeVisible();
  await expect(page.getByRole('button',{name:'Collapse Breakfast'})).toBeVisible();
  await page.getByRole('button',{name:'Edit daily goals'}).click();
- await expect(page.getByRole('button',{name:'Done editing widgets'})).toBeVisible();
- await expect(page.getByRole('button',{name:'Remove Calories'})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Save changes'})).toBeVisible();
+ await expect(page.getByTestId('metric-daily-streak')).toHaveCount(0);
+ await expect(page.getByTestId('metric-daily-combined_macros')).toHaveCount(0);
+ await page.getByRole('button',{name:'Expand Carbs'}).click();
  await page.getByRole('button',{name:'Add Fiber'}).click();
- await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await page.getByRole('button',{name:'Save changes'}).click();
  await expect(page.getByTestId('metric-daily-fiber')).toBeVisible();
  await page.getByRole('button',{name:'Collapse Breakfast'}).click();
  await expect(page.getByRole('button',{name:'Expand Breakfast'})).toBeVisible();
@@ -35,4 +37,17 @@ test('weekly stacked source chart and 37-nutrient totals modal open from diary',
  await expect(page.getByRole('button',{name:'% Daily Value'})).toBeVisible();
  await page.getByRole('button',{name:'% Calorie Goal'}).click();
  await expect(page.getByText('Minerals')).toBeVisible();
+});
+
+test('compact date appears only after weekly navigation leaves, and reverses on scroll up',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const headerDate=page.getByTestId('compact-header-date');
+ await expect(headerDate).toHaveCount(0);
+ const scroller=page.getByTestId('screen-scroll');
+ await scroller.evaluate((node)=>{node.scrollTop=185;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(headerDate).toBeVisible();
+ await expect(page.getByTestId('daily-date-carousel')).toHaveCSS('opacity','0');
+ await scroller.evaluate((node)=>{node.scrollTop=0;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(headerDate).toHaveCount(0);
+ await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
 });

@@ -74,10 +74,11 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
   </View>)}
  </View>;
 }
-export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
- visible:boolean;onClose:()=>void;title:string;children:React.ReactNode;onConfirm?:()=>void;
+export function OverlaySheet({visible,onClose,title,children,onConfirm,presentation='sheet'}:{
+ visible:boolean;onClose:()=>void;title:string;children:React.ReactNode;
+ onConfirm?:()=>void;presentation?:'sheet'|'floating';
 }){
- const {width}=useWindowDimensions();
+ const {width,height}=useWindowDimensions();
  const [offset]=useState(()=>new Animated.Value(300));
  const [backdrop]=useState(()=>new Animated.Value(0));
  const [drag]=useState(()=>new Animated.Value(0));
@@ -92,7 +93,7 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
   }
  },[visible,offset,backdrop,drag]);
  const responder=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
+  onMoveShouldSetPanResponder:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>115||g.vy>1.1){onClose();return;}
@@ -101,22 +102,25 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
  }),[drag,onClose,scrollAtTop]);
  const desktop=isDesktopExperience(Platform.OS,width);
+ const floating=presentation==='floating';
  const webBlur=Platform.OS==='web'?({backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)'} as const):{};
  return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
-  <View style={{flex:1,justifyContent:desktop?'center':'flex-end',alignItems:'center'}}>
+  <View style={{flex:1,justifyContent:floating||desktop?'center':'flex-end',alignItems:'center',
+   paddingHorizontal:floating?spacing.screen:0,paddingBottom:floating?0:spacing.sm}}>
    <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
     backgroundColor:'rgba(22,29,26,.34)',opacity:backdrop}}/>
    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...responder.panHandlers} style={{
-    backgroundColor:colors.canvas,borderRadius:desktop?radii.sheet:0,
-    borderTopLeftRadius:radii.sheet,borderTopRightRadius:radii.sheet,width:'100%',
-    maxWidth:desktop?760:640,maxHeight:'91%',minHeight:250,
+    backgroundColor:colors.canvas,borderRadius:radii.sheet,overflow:'hidden',
+    width:'100%',maxWidth:floating?600:desktop?760:640,
+    height:floating?Math.min(height*.79,615):undefined,
+    maxHeight:floating?'86%':'90%',minHeight:floating?undefined:250,
     paddingBottom:spacing.base,
     transform:[{translateY:Animated.add(offset,drag)}]}}>
     <View style={[{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
      minHeight:64,paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs,
-     backgroundColor:'rgba(238,240,241,.90)',zIndex:2},webBlur]}>
+     backgroundColor:'rgba(238,240,241,.94)',zIndex:2},webBlur]}>
      {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
       onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
        justifyContent:'center',alignItems:'center'}}>
@@ -126,9 +130,9 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
       textAlign:'center',flex:1}}>{title}</Text>
      <Pressable accessibilityRole="button" accessibilityLabel={onConfirm?'Save changes':'Close modal'}
       onPress={onConfirm??onClose}
-      style={{height:44,width:44,backgroundColor:colors.paper,borderRadius:22,
-       alignItems:'center',justifyContent:'center'}}>
-      {onConfirm?<Check color={colors.accent} size={21}/>:<X color={colors.ink} size={21}/>}
+      style={{height:44,width:44,backgroundColor:onConfirm?colors.accent:colors.paper,
+       borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+      {onConfirm?<Check color="#FFFFFF" size={23}/>:<X color={colors.ink} size={21}/>}
      </Pressable>
     </View>
     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}

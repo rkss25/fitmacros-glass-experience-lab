@@ -35,7 +35,7 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
  const max=Math.max(...data.map(v=>v.total),...weekDays.map(d=>dailyGoal(state.targets,metric,d)??0),1);
  const active=data.find(v=>v.date===selected)??data[0];
  const color=metricColor(metric);
- return <OverlaySheet visible onClose={onClose} title={metric?widgetLabel(metric):'Weekly breakdown'}>
+ return <OverlaySheet visible onClose={onClose} presentation="floating" title={widgetLabel(metric)}>
   {metric&&<View style={{gap:spacing.base,paddingBottom:spacing.lg}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
     <Pressable accessibilityRole="button" accessibilityLabel="Previous week" onPress={()=>{const next=shiftDate(start,-7);setStart(next);setSelected(shiftDate(selected,-7));}}
@@ -49,7 +49,7 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
     </Pressable>
    </View>
    <Text style={{fontSize:26,fontWeight:'600',color:color}}>{active?.hasEntries&&!active.known?'—':displayNumber(active?.total??0)} <Text style={{fontSize:12,fontWeight:'400',color:colors.muted}}>{metricUnit(metric)} · {new Date(selected+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})}</Text></Text>
-   <View style={{height:244,padding:spacing.base,backgroundColor:colors.paper,borderRadius:radii.card}}><View style={{height:202,paddingLeft:41}}>
+   <View style={{minHeight:278,padding:spacing.base,backgroundColor:colors.paper,borderRadius:radii.card}}><View style={{height:202,paddingLeft:41}}>
     {[1,.75,.5,.25,0].map(step=><View key={step} pointerEvents="none"
      style={{position:'absolute',left:0,right:0,top:(1-step)*162,
       flexDirection:'row',alignItems:'center'}}>
@@ -79,15 +79,14 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      </Text>)}
     </View>
    </View>
-   </View>
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>
+   <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.md,paddingTop:spacing.sm}}>
     {MEALS.map((meal,i)=><View key={meal} style={{flexDirection:'row',alignItems:'center',gap:5}}>
      <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealPalette[i]}}/>
      <Text style={{fontSize:12,color:colors.ink}}>{meal} {displayNumber(active?.parts[i]??0)}</Text>
     </View>)}
-   </View>
+   </View></View>
    {active?.partial&&<Text style={{fontSize:11,color:colors.muted}}>Partial nutrition: some foods have unreported values.</Text>}
-   <Text style={{fontSize:12,color:colors.muted}}>Goal: {displayNumber(dailyGoal(state.targets,metric,selected))} {metricUnit(metric)} · Food values are based on reported nutrient data.</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Goal: {displayNumber(dailyGoal(state.targets,metric,selected))} {metricUnit(metric)}</Text>
   </View>}
  </OverlaySheet>;
 }

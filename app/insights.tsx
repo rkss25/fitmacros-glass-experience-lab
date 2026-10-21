@@ -2,6 +2,7 @@ import React,{useMemo,useState} from 'react';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {Plus} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
+import {normalizeInsightMetrics} from '../src/ui/widgetPresets';
 import {dateKey} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
@@ -15,22 +16,22 @@ export default function Insights(){
  const today=dateKey();
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-244,1160)-60:width>=850?Math.min(width,900)-60:width-34;
- const widgetWidth=(usableWidth-10)/2;
+ const widgetWidth=(usableWidth-spacing.widgetGap)/2;
  const days=useMemo(()=>weekDates(today),[today]);
  const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
  return <Shell active="/insights">
   <ScreenHeader title="Insights" actions={['share','edit','settings']} onEdit={()=>setEditing(true)} shareText="My fitmacros nutrition insights"/>
   <View style={{height:spacing.base}}/>
   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
-   {state.widgets.map(widget=>{
-    const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,widget.metric,day,state.profile.weightKg));
+   {normalizeInsightMetrics(state.widgets.map(w=>w.metric)).map(metric=>{
+    const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,metric,day,state.profile.weightKg));
     const known=points.filter(p=>p.known);
-    const average=widget.metric==='streak'?metricDaily(state.entries,'streak',today,state.profile.weightKg).value:
+    const average=metric==='streak'?metricDaily(state.entries,'streak',today,state.profile.weightKg).value:
      known.length?known.reduce((sum,p)=>sum+p.value,0)/known.length:null;
-    const combo=widget.metric==='combined_macros';
-    return <View key={widget.id} style={{width:combo?usableWidth:widgetWidth}}>
-     <MetricTile metric={widget.metric} mode="insights" value={average}
-      history={widget.metric==='weight'?[]:points} macroEntries={combo?weekEntries:undefined}
+    const combo=metric==='combined_macros';
+    return <View key={metric} style={{width:combo?usableWidth:widgetWidth}}>
+     <MetricTile metric={metric} mode="insights" value={average}
+      history={metric==='weight'?[]:points} macroEntries={combo?weekEntries:undefined}
       partial={points.some(p=>p.partial)}/>
     </View>;
    })}

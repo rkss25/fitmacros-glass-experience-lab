@@ -8,6 +8,8 @@ import {isDesktopExperience} from './platformLayout';
 import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
+import {headerTransition} from './headerTransition';
+import {usePressPop} from './usePressPop';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
@@ -18,7 +20,7 @@ const nav=[
 const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.64)':'rgba(255,255,255,0.88)',
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
- boxShadow:'inset 0 1px 1px rgba(255,255,255,.8),0 5px 19px rgba(53,58,65,.10)'} as unknown as ViewStyle):{})};
+ boxShadow:'inset 0 1px 0 rgba(255,255,255,.82)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={style}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
@@ -40,8 +42,7 @@ function NavBar({active}:{active:string}){
  const move=useCallback((slot:number)=>fallback.setValue(slot),[fallback]);
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const [measured,setMeasured]=useState(0);
- const [plusScale]=useState(()=>new Animated.Value(1));
- const animatePlus=(scale:number)=>Animated.spring(plusScale,{toValue:scale,useNativeDriver:true,friction:5,tension:210}).start();
+ const {scale:plusScale,trigger:animatePlus}=usePressPop();
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
@@ -68,7 +69,7 @@ function NavBar({active}:{active:string}){
     </View>
    </GlassSurface>
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
-    onPress={()=>logging.open()} onPressIn={()=>animatePlus(1.12)} onPressOut={()=>animatePlus(1)}
+    onPress={()=>setTimeout(()=>logging.open(),140)} onPressIn={animatePlus}
     style={{width:62,height:62,borderRadius:32}}>
     <Animated.View style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center',
      backgroundColor:colors.accent,transform:[{scale:plusScale}]}}>
@@ -87,6 +88,19 @@ export function Logo({small=false}:{small?:boolean}){
 }
 type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
 const actionIcons={share:Share2,notifications:Bell,settings:Settings,edit:Pencil,close:X};
+function HeaderActionButton({action,onAction,opacity}:{
+ action:HeaderAction;onAction:(action:HeaderAction)=>void;opacity:Animated.Value;
+}){
+ const Icon=actionIcons[action],{scale,trigger}=usePressPop();
+ return <Animated.View style={{opacity,transform:[{scale}]}}>
+  <Pressable accessibilityRole="button"
+   accessibilityLabel={action==='edit'?'Edit widgets':action.charAt(0).toUpperCase()+action.slice(1)}
+   onPressIn={trigger} onPress={()=>setTimeout(()=>onAction(action),130)}
+   style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
+   <Icon size={21} strokeWidth={2.35} color={colors.ink}/>
+  </Pressable>
+ </Animated.View>;
+}
 export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress}:{
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;
@@ -120,25 +134,27 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
   if(action==='notifications')setNotice('notifications');
   if(action==='share')void share();
  };
+ const motionState=headerTransition((progress??0)*170);
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-  gap:spacing.sm,minHeight:66}}>
-  <View style={{flex:1,gap:0,justifyContent:'center',minHeight:62}}>
-   <Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*Math.max(0,Math.min(1,progress)):compact?20:26,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>{title}</Text>
-   {subtitle&&<Animated.Text numberOfLines={1} style={{fontSize:12,lineHeight:17,color:colors.ink,height:18,
-    opacity:progress===undefined?1:Math.max(0,Math.min(1,(progress-.45)/.45)),
-    transform:[{translateY:progress===undefined?0:(1-progress)*2}]}}>{subtitle}</Animated.Text>}
+  gap:spacing.sm,minHeight:62}}>
+  <View style={{flex:1,height:62,justifyContent:'center'}}>
+   <Animated.Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*motionState.title:compact?20:26,
+    fontWeight:'600',letterSpacing:-.7,color:colors.ink,
+    transform:[{translateY:progress!==undefined?-8*motionState.title:0}]}}>{title}</Animated.Text>
+   {subtitle&&(progress===undefined||motionState.showCompactDate)&&<Animated.Text
+    testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
+     fontSize:12,lineHeight:17,color:colors.ink,
+     opacity:progress===undefined?1:motionState.dateOpacity,
+     transform:[{translateY:progress===undefined?0:(1-motionState.dateOpacity)*3}]}}>
+    {subtitle}
+   </Animated.Text>}
   </View>
-  {actions.length>0&&<Animated.View style={{width:widthMotion,overflow:'hidden',borderRadius:30}}><GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4,alignSelf:'flex-end'}}>
-   {actions.map(action=>{
-    const Icon=actionIcons[action];
-    return <Animated.View key={action} style={{opacity:iconsOpacity}}><Pressable accessibilityRole="button"
-     accessibilityLabel={action==='edit'?'Edit widgets':action.charAt(0).toUpperCase()+action.slice(1)}
-     onPress={()=>doAction(action)} style={({pressed})=>({width:44,height:44,borderRadius:22,
-      justifyContent:'center',alignItems:'center',backgroundColor:pressed?'rgba(230,237,231,.75)':'transparent'})}>
-     <Icon size={21} strokeWidth={2.35} color={colors.ink}/>
-    </Pressable></Animated.View>;
-   })}
-  </GlassSurface></Animated.View>}
+  {actions.length>0&&<Animated.View style={{width:widthMotion,overflow:'hidden',borderRadius:30}}>
+   <GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4,alignSelf:'flex-end'}}>
+    {actions.map(action=><HeaderActionButton key={action} action={action} onAction={doAction}
+     opacity={iconsOpacity}/>)}
+   </GlassSurface>
+  </Animated.View>}
   <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
    <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
     <View style={{backgroundColor:'#FFFFFF',borderRadius:25,padding:22,gap:12,maxWidth:440,alignSelf:'center',width:'100%'}}>
@@ -191,22 +207,22 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}
   <View style={{flex:1}}>
-  <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-   style={Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined}
+  <ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+   style={[{flex:1,marginBottom:!wide&&!focused&&!logging.isOpen?88:0},Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined]}
    scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
-    paddingTop:stickyHeader?Math.max(72,insets.top+56):wide?34:Math.max(14,insets.top+5),
-    paddingBottom:focused?spacing.xxl:wide?44:190,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+    paddingTop:stickyHeader?Math.max(72,insets.top+56):wide?34:Math.max(8,insets.top),
+    paddingBottom:focused?spacing.xxl:wide?44:spacing.xxl,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
-   <ShellScrollContext.Provider value={Math.max(0,Math.min(1,(scrollY-6)/82))}>{children}</ShellScrollContext.Provider>
+   <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
 
-   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,(scrollY-6)/82))):stickyHeader}</View>
+   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
   </View>}
   {!wide&&!focused&&!logging.isOpen&&<NavBar active={active}/>}
   </View>

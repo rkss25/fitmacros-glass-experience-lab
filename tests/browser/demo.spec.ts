@@ -38,13 +38,14 @@ test('Insights manager adds and removes widgets with persistence',async({page})=
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByRole('button',{name:'Insights'}).click();
  await page.getByRole('button',{name:'Edit widgets'}).click();
+ await page.getByRole('button',{name:'Expand Carbs'}).click();
  await page.getByRole('button',{name:'Add Fiber'}).click();
- await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await page.getByRole('button',{name:'Save changes'}).click();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
  await page.reload();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
  await page.getByRole('button',{name:'Edit widgets'}).click();
  await page.getByRole('button',{name:'Remove Fiber'}).click();
- await page.getByRole('button',{name:'Done editing widgets'}).click();
+ await page.getByRole('button',{name:'Save changes'}).click();
  await expect(page.getByTestId('metric-insights-fiber')).toHaveCount(0);
 });

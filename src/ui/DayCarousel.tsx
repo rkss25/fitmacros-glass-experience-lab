@@ -1,16 +1,17 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Animated,Platform,Pressable,ScrollView,Text,View,useWindowDimensions,type NativeSyntheticEvent,type NativeScrollEvent} from 'react-native';
-import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {colors,spacing} from './tokens';
 import {moveWeekKeepingWeekday,weekDates,weekdayIndex} from './weekCalendar';
 import {useShellScrollProgress} from './Shell';
+import {headerTransition} from './headerTransition';
 
 export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:string)=>void}){
  const {width}=useWindowDimensions();
  const viewport=Math.min(690,Math.max(280,width>=1024?690:width-2*spacing.screen));
  const pager=useRef<ScrollView>(null);
  const progress=useShellScrollProgress();
- const [moving,setMoving]=useState(false);
+ const transition=headerTransition(progress*170);
+ const moving=useRef(false);
  const index=weekdayIndex(selected);
  const [highlight]=useState(()=>new Animated.Value(index));
  const indexRef=useRef(index);
@@ -30,11 +31,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  },[selected,viewport]);
  useEffect(()=>{pager.current?.scrollTo({x:viewport,animated:false});},[viewport]);
  const navigate=(delta:number)=>{
-  if(!delta||moving)return;
-  setMoving(true);
+  if(!delta||moving.current)return;
+  moving.current=true;
   onSelect(moveWeekKeepingWeekday(selected,delta));
   // Wait for the new pages to render before re-centering.
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{pager.current?.scrollTo({x:viewport,animated:false});setMoving(false);}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{pager.current?.scrollTo({x:viewport,animated:false});moving.current=false;}));
  };
  const settle=(event:NativeSyntheticEvent<NativeScrollEvent>)=>{
   const dx=event.nativeEvent.contentOffset.x-viewport;
@@ -42,9 +43,9 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
   else pager.current?.scrollTo({x:viewport,animated:true});
  };
  const pages=[moveWeekKeepingWeekday(selected,-1),selected,moveWeekKeepingWeekday(selected,1)];
- return <Animated.View testID="daily-date-carousel" pointerEvents={progress>=.55?'none':'auto'}
+ return <Animated.View testID="daily-date-carousel" pointerEvents={transition.weeklyInteractive?'auto':'none'}
   style={{alignSelf:'center',width:viewport,height:72,marginBottom:spacing.sm,
-   opacity:Math.max(0,1-progress*2.3)}}>
+   opacity:transition.weeklyOpacity}}>
   <ScrollView ref={pager} horizontal pagingEnabled showsHorizontalScrollIndicator={false}
    scrollEventThrottle={16} onLayout={()=>pager.current?.scrollTo({x:viewport,animated:false})}
    onMomentumScrollEnd={settle}
@@ -53,11 +54,12 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
     <Animated.View pointerEvents="none" style={{position:'absolute',top:3,left:(slot-pill)/2,
      width:pill,height:61,borderRadius:20,overflow:'hidden',
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],outputRange:[0,slot*6]})}]}}>
-     {Platform.OS==='ios'&&isGlassEffectAPIAvailable()?
-      <GlassView glassEffectStyle="regular" tintColor="#BEEFD0" style={{flex:1,borderRadius:20}}/>:
-      <View style={{flex:1,backgroundColor:'rgba(56,177,104,.18)',
-       borderColor:'rgba(42,151,83,.23)',borderWidth:1,borderRadius:20,
-       ...(Platform.OS==='web'?{backdropFilter:'blur(13px)',WebkitBackdropFilter:'blur(13px)'}:{})}}/>}
+     <View style={{flex:1,backgroundColor:colors.accent,borderRadius:20,
+      borderWidth:1.5,borderColor:'rgba(255,255,255,.76)',
+      ...(Platform.OS==='web'?{boxShadow:'inset 0 2px 0 rgba(255,255,255,.38),0 0 0 1px rgba(20,130,69,.22)'}:{})}}>
+      <View style={{position:'absolute',top:2,left:5,right:5,height:1.5,
+       backgroundColor:'rgba(255,255,255,.24)',borderRadius:1}}/>
+     </View>
     </Animated.View>
     {weekDates(anchor).map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),active=page===1&&i===index,isToday=day===today;
@@ -65,11 +67,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       accessibilityState={{selected:active}} onPress={()=>onSelect(day)}
       style={{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3}}>
       <Text style={{fontSize:11.5,fontWeight:active?'600':'500',
-       color:active?colors.forestDeep:isToday?colors.accent:colors.muted}}>
+       color:active?'#FFFFFF':isToday?colors.accent:colors.muted}}>
        {date.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}
       </Text>
       <Text style={{fontSize:19,fontWeight:active||isToday?'700':'500',
-       color:active?colors.forestDeep:isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
+       color:active?'#FFFFFF':isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
      </Pressable>;
     })}
    </View>)}
