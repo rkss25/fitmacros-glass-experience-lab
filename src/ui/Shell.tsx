@@ -108,7 +108,6 @@ export function Logo({small=false}:{small?:boolean}){
  </View>;
 }
 type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
-const actionIcons={share:Share2,notifications:Bell,settings:Settings,edit:Pencil,close:X};
 // The action pill stays mounted in NavMotionProvider while the screen routes change.
 const routeActions:Record<string,HeaderAction[]>={
  '/today':['share','notifications','settings'],
