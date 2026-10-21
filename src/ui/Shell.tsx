@@ -18,12 +18,14 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
-const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.64)':'rgba(255,255,255,0.88)',
+const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.78)':'rgba(255,255,255,0.88)',
+ borderWidth:1,borderColor:'rgba(255,255,255,.95)',
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
- boxShadow:'inset 0 1px 0 rgba(255,255,255,.82)'} as unknown as ViewStyle):{})};
+ boxShadow:'inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.98), 0 4px 18px rgba(44,59,67,.14)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={style}>{children}</GlassView>;
+ if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF"
+  style={[{borderWidth:1,borderColor:'rgba(255,255,255,.95)'},style]}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
 }
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};
@@ -79,11 +81,10 @@ function NavBar({active}:{active:string}){
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
-     <GlassSurface style={{flex:1,borderRadius:29,overflow:'hidden',
-      borderWidth:1,borderColor:'rgba(255,255,255,.62)',
-      backgroundColor:'rgba(222,226,232,.67)'}}>
-      <View style={{flex:1}}/>
-     </GlassSurface>
+     <View testID="bottom-indicator-glass" style={{flex:1,borderRadius:29,overflow:'hidden',
+      borderWidth:1,borderColor:'rgba(255,255,255,.95)',
+      backgroundColor:'rgba(255,255,255,.10)',
+      ...(Platform.OS==='web'?{boxShadow:'inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.95)'}:{})}}/>
     </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
@@ -116,13 +117,12 @@ export function Logo({small=false}:{small?:boolean}){
   {!small&&<Text style={{fontSize:19,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
  </View>;
 }
-type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
+type HeaderAction='share'|'notifications'|'settings'|'close';
 // The action pill stays mounted in NavMotionProvider while the screen routes change.
+const standardActions:HeaderAction[]=['share','notifications','settings'];
 const routeActions:Record<string,HeaderAction[]>={
- '/today':['share','notifications','settings'],
- '/insights':['share','edit','settings'],
- '/library':['settings'],
- '/simulator':['settings']
+ '/today':standardActions,'/insights':standardActions,
+ '/library':standardActions,'/simulator':standardActions
 };
 const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
 function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
@@ -130,7 +130,6 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const [middleBlend]=useState(()=>new Animated.Value(pathname==='/insights'?1:0));
  const {scale,trigger}=usePressPop();
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
  useEffect(()=>{
@@ -138,15 +137,10 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   Animated.spring(pillWidth,{toValue:actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH,
    useNativeDriver:false,friction:11,tension:105}).start();
  },[actions.length,pillWidth]);
- useEffect(()=>{
-  Animated.timing(middleBlend,{toValue:pathname==='/insights'?1:0,
-   duration:165,useNativeDriver:true}).start();
- },[pathname,middleBlend]);
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
   if(action==='settings')router.push('/settings');
-  if(action==='edit')header?.onEdit?.();
   if(action==='close')header?.onClose?.();
   if(action==='notifications')setNotice('notifications');
   if(action==='share'){
@@ -172,28 +166,14 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
    transform:[{scale}]}}>
    <GlassSurface style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
     borderRadius:30,overflow:'hidden'}}>
-    <View style={{flexDirection:'row',gap:3,padding:4,height:52}}>
+    <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>
      <Pressable accessibilityRole="button" accessibilityLabel="Share" disabled={short}
       onPressIn={trigger} onPress={()=>handle('share')}
       style={buttonStyle}><Share2 color={colors.ink} size={21} strokeWidth={2.35}/></Pressable>
-     <View style={{width:44,height:44}}>
-      <Animated.View pointerEvents={pathname==='/insights'?'none':'auto'}
-       style={{position:'absolute',top:0,left:0,opacity:middleBlend.interpolate({inputRange:[0,1],outputRange:[1,0]})}}>
-       <Pressable accessibilityRole="button" accessibilityLabel="Notifications"
-        disabled={short||pathname==='/insights'} onPressIn={trigger}
-        onPress={()=>handle('notifications')} style={buttonStyle}>
-        <Bell size={21} strokeWidth={2.35} color={colors.ink}/>
-       </Pressable>
-      </Animated.View>
-      <Animated.View pointerEvents={pathname==='/insights'?'auto':'none'}
-       style={{position:'absolute',top:0,left:0,opacity:middleBlend}}>
-       <Pressable accessibilityRole="button" accessibilityLabel="Edit widgets"
-        disabled={short||pathname!=='/insights'} onPressIn={trigger}
-        onPress={()=>handle('edit')} style={buttonStyle}>
-        <Pencil size={21} strokeWidth={2.35} color={colors.ink}/>
-       </Pressable>
-      </Animated.View>
-     </View>
+     <Pressable accessibilityRole="button" accessibilityLabel="Notifications"
+      onPressIn={trigger} onPress={()=>handle('notifications')} disabled={short} style={buttonStyle}>
+      <Bell size={21} strokeWidth={2.35} color={colors.ink}/>
+     </Pressable>
      <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPressIn={trigger}
       onPress={()=>handle('settings')} style={buttonStyle}>
       <Settings color={colors.ink} size={21} strokeWidth={2.35}/>
@@ -225,10 +205,11 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   </Modal>
  </View>;
 }
-export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress}:{
+export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress,contextAction}:{
  route:'/today'|'/insights'|'/library'|'/simulator';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
+ contextAction?:{label:string;onPress:()=>void};
 }){
  const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
  useEffect(()=>{
@@ -237,12 +218,20 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  },[registerHeader,route,onEdit,onClose,shareText]);
  const motionState=headerTransition((progress??0)*170);
  const compactVisibility=progress===undefined?1:(dateProgress??motionState.dateOpacity);
+ const contextVisibility=Math.max(0,Math.min(1,((progress??0)*170-38)/56));
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
   gap:spacing.sm,minHeight:62}}>
   <View style={{flex:1,height:62,justifyContent:'center'}}>
    <Animated.Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*motionState.title:compact?20:26,
     fontWeight:'600',letterSpacing:-.7,color:colors.ink,
     transform:[{translateY:progress!==undefined?-8*motionState.title:0}]}}>{title}</Animated.Text>
+   {contextAction&&<Pressable testID="compact-insights-edit" accessibilityRole="button"
+    accessibilityLabel={contextAction.label} disabled={contextVisibility<.95} onPress={contextAction.onPress}
+    pointerEvents={contextVisibility<.95?'none':'auto'}
+    style={{position:'absolute',top:33,left:0,minHeight:44,justifyContent:'center',
+     opacity:contextVisibility,transform:[{translateY:(1-contextVisibility)*5}]}}>
+    <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>{contextAction.label}</Text>
+   </Pressable>}
    {subtitle&&compactVisibility>0&&<Animated.Text
     testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
      fontSize:12,lineHeight:17,color:colors.ink,

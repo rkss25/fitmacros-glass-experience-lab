@@ -8,10 +8,12 @@ test('the top-action glass pill keeps one DOM instance across all four screens',
  await pill.evaluate(node=>node.setAttribute('data-instance-proof','persisted'));
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Insights',exact:true}).click();
  await expect(pill).toHaveAttribute('data-instance-proof','persisted');
- await expect(pill.getByRole('button',{name:'Edit widgets'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Library',exact:true}).click();
  await expect(pill).toHaveAttribute('data-instance-proof','persisted');
  await expect(pill.getByRole('button',{name:'Settings'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Share'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Simulator',exact:true}).click();
  await expect(pill).toHaveAttribute('data-instance-proof','persisted');
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Food Log',exact:true}).click();

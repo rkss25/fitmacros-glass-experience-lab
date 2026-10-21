@@ -99,3 +99,28 @@ test('meal summary remains stable while list content expands and collapses',asyn
  await page.getByRole('button',{name:'Expand Breakfast'}).click();
  await expect(page.getByTestId('meal-nutrients-Breakfast')).toBeVisible();
 });
+
+test('expanded meal Entries gets a balanced divider and Food Logs actions are 16pt',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const divider=page.getByTestId('entries-divider-Breakfast');
+ await expect(divider).toBeVisible();
+ await expect(divider.locator('div')).toHaveCount(2);
+ await expect(page.getByRole('button',{name:'Edit daily goals'}).getByText('Edit')).toHaveCSS('font-size','16px');
+ await expect(page.getByRole('button',{name:'Add food to Breakfast'}).getByText('Add Food')).toHaveCSS('font-size','16px');
+ await expect(page.getByRole('button',{name:'Nutrient Totals'}).getByText('Nutrient Totals')).toHaveCSS('font-size','16px');
+});
+test('weekly Food Logs detail keeps a four-part stacked chart, common axis and borderless navigation pill',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('metric-daily-protein').click();
+ await expect(page.getByTestId('week-meal-legend')).toBeVisible();
+ await expect(page.getByTestId('week-consumed-goal')).toContainText(' / ');
+ const chart=page.getByTestId('fixed-trend-chart').last();
+ await expect(chart.getByTestId('chart-y-axis-tick')).toHaveCount(4);
+ await expect(chart.getByTestId('chart-x-axis-baseline')).toBeVisible();
+ const pill=page.getByTestId('week-navigation-pill');
+ await expect(pill).toBeVisible();
+ await expect(pill).toHaveCSS('border-width','0px');
+ const before=await pill.innerText();
+ await pill.getByRole('button',{name:'Previous week'}).click();
+ await expect(pill).not.toContainText(before);
+});

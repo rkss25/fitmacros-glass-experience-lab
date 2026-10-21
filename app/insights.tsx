@@ -4,13 +4,22 @@ import {Plus} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {normalizeInsightMetrics} from '../src/ui/widgetPresets';
 import {dateKey} from '../src/domain/logic';
-import {Shell,ScreenHeader} from '../src/ui/Shell';
+import {Shell,ScreenHeader,useShellScrollProgress} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {MetricTile} from '../src/ui/MetricTile';
 import {metricDaily} from '../src/ui/metricMath';
 import {weekDates} from '../src/ui/weekCalendar';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
+function InsightsEdit({onPress}:{onPress:()=>void}){
+ const scroll=useShellScrollProgress()*170;
+ const hidden=Math.max(0,Math.min(1,(scroll-38)/56));
+ return <Pressable testID="insights-section-edit" accessibilityRole="button"
+  accessibilityLabel="Edit insights widgets" disabled={hidden>=.95} onPress={onPress}
+  style={{minHeight:44,justifyContent:'center',paddingHorizontal:7,opacity:1-hidden}}>
+  <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Edit</Text>
+ </Pressable>;
+}
 export default function Insights(){
  const {state}=useDemo(),{width}=useWindowDimensions(),[editing,setEditing]=useState(false);
  const today=dateKey();
@@ -20,9 +29,12 @@ export default function Insights(){
  const days=useMemo(()=>weekDates(today),[today]);
  const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
  return <Shell active="/insights" stickyHeader={progress=><ScreenHeader route="/insights" title="Insights" progress={progress}
-   actions={['share','edit','settings']} onEdit={()=>setEditing(true)}
+   actions={['share','notifications','settings']} contextAction={{label:'Edit widgets',onPress:()=>setEditing(true)}}
    shareText="My fitmacros nutrition insights"/>}>
-  <View style={{height:spacing.sm}}/>
+  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:44,marginBottom:spacing.sm}}>
+   <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Widgets</Text>
+   <InsightsEdit onPress={()=>setEditing(true)}/>
+  </View>
   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
    {normalizeInsightMetrics(state.widgets.map(w=>w.metric)).map(metric=>{
     const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,metric,day,state.profile.weightKg));

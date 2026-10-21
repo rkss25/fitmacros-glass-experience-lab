@@ -28,7 +28,11 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete}:Props){
     </View>
    </View>
    {!collapsed&&foods.length>0&&<View style={{gap:spacing.xs}}>
-    <Text style={{fontSize:12,fontWeight:'600',color:colors.muted}}>Entries</Text>
+    <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',gap:spacing.md}}>
+     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
+     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
+     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
+    </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
      <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
@@ -50,7 +54,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete}:Props){
   <Pressable accessibilityRole="button" accessibilityLabel={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
     paddingHorizontal:spacing.sm}}>
-   <Text style={{fontSize:13.5,fontWeight:'600',color:colors.accent}}>Add Food</Text>
+   <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Add Food</Text>
   </Pressable>
  </View>;
 }

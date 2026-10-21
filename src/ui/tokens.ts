@@ -19,7 +19,7 @@ export const nutrientTracks={
 };
 export const macroColors={...nutrientColors};
 export const mealColors={
- Breakfast:'#9255F5',Lunch:'#456CFA',Dinner:'#ED4EA9',Snack:'#7550DF',
+ Breakfast:'#9565CE',Lunch:'#477FE4',Dinner:'#E16F9A',Snack:'#43A899',
 } as const;
 export function metricColor(metric:string):string{
  return macroColors[metric as keyof typeof macroColors]??(metric==='streak'?'#C69B32':colors.micro);

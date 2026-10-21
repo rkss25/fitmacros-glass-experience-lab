@@ -78,10 +78,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
     </Text>
    </View>
    {combo?<View style={{gap:spacing.xs,justifyContent:'center',flex:1}}>
-    <TrendChart compact height={104} points={stacks.map(row=>({label:row.label,value:row.total,
-     known:row.known,partial:row.partial}))}
-     stacks={stacks.map(row=>row.parts)} color={color} unit="kcal"/>
-    <View style={{flexDirection:'row',justifyContent:'center',gap:spacing.lg}}>
+    <View testID="macro-split-legend" style={{flexDirection:'row',justifyContent:'center',gap:spacing.md}}>
      {(['Protein','Carbs','Fat'] as const).map((label,index)=>
       <View key={label} style={{flexDirection:'row',alignItems:'center',gap:4}}>
        <View style={{width:9,height:9,borderRadius:5,
@@ -89,6 +86,9 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
        <Text style={{fontSize:11,color:colors.muted}}>{label}</Text>
       </View>)}
     </View>
+    <TrendChart compact showYAxis height={103} points={stacks.map(row=>({label:row.label,value:row.total,
+     known:row.known,partial:row.partial}))}
+     stacks={stacks.map(row=>row.parts)} color={color} unit="kcal"/>
    </View>:<>
     <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
      <Text adjustsFontSizeToFit numberOfLines={1} style={{fontSize:28,fontWeight:'600',
