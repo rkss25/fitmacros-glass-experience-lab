@@ -26,3 +26,12 @@ test('compact header date never overlaps visible weekly navigation and returns o
  assert.equal(headerTransition(180).weeklyOpacity,0);
  assert.equal(headerTransition(180).dateOpacity,1);
 });
+
+test('Food Logs always pins Calories first, including migrated layouts missing Calories',()=>{
+ assert.deepEqual(normalizeGoalMetrics(['protein','water']),['calories','protein','water']);
+ assert.deepEqual(normalizeGoalMetrics(['water','calories','protein']),['calories','water','protein']);
+ assert.deepEqual(normalizeGoalMetrics([]),['calories']);
+ assert.deepEqual(moveMetric(['calories','protein','water'],'calories',2,'goals'),['calories','protein','water']);
+ assert.deepEqual(moveMetric(['calories','protein','water'],'protein',-1,'goals'),['calories','protein','water']);
+ assert.deepEqual(moveMetric(['calories','protein','water'],'water',-1,'goals'),['calories','water','protein']);
+});

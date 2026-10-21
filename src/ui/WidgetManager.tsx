@@ -6,8 +6,9 @@ import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {widgetLabel} from '../domain/logic';
 import {colors,spacing,radii} from './tokens';
-import {CategoryGlyph,MetricGlyph} from './MetricGlyph';
-import {lockedInsightMetrics,moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
+import {MetricGlyph} from './MetricGlyph';
+import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
+import {widgetGroupPreview} from './widgetGroupPreview';
 
 type Kind='goals'|'insights';
 type Section={title:string;metrics:WidgetMetric[]};
@@ -17,9 +18,8 @@ const fat:WidgetMetric[]=['total_fat','saturated_fat','trans_fat','monounsaturat
 const sugar:WidgetMetric[]=['total_sugars','added_sugars','sugar_alcohols'];
 const vitamins:WidgetMetric[]=nutrientKeys.filter(k=>k.startsWith('vitamin_'));
 const minerals:WidgetMetric[]=['calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','selenium','copper'];
-const classified=new Set<WidgetMetric>([...core,...carb,...fat,...sugar,...vitamins,...minerals,...lockedInsightMetrics]);
-const extra=([...nutrientKeys,'weight','entries','caffeine','alcohol'] as WidgetMetric[])
- .filter(m=>!classified.has(m));
+const classified=new Set<WidgetMetric>([...core,...carb,...fat,...sugar,...vitamins,...minerals,'streak','calories']);
+const extra=([...nutrientKeys,'weight','entries'] as WidgetMetric[]).filter(m=>!classified.has(m));
 const sections:Section[]=[
  {title:'Core Nutrition',metrics:core},{title:'Carbs',metrics:carb},
  {title:'Fats',metrics:fat},{title:'Sugar',metrics:sugar},
@@ -48,11 +48,23 @@ function DragHandle({onDrop,label}:{onDrop:(delta:number)=>void;label:string}){
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
-  style={{minHeight:48,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-  {label!=='Active Metrics'&&<CategoryGlyph category={label}/>}
+  style={{minHeight:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink,flex:1}}>{label}</Text>
   {expanded?<ChevronUp size={20} color={colors.muted}/>:<ChevronDown size={20} color={colors.muted}/>}
  </Pressable>;
+}
+function GroupSummary({metrics,active}:{metrics:WidgetMetric[];active:WidgetMetric[]}){
+ const summary=widgetGroupPreview(metrics,active);
+ const preview=summary.names.map(widgetLabel).join(' · ')+(summary.overflow?' · …':'');
+ return <View testID="widget-group-summary" style={{minHeight:69,paddingHorizontal:spacing.base,
+  paddingVertical:spacing.md,gap:spacing.xs,justifyContent:'center'}}>
+  <Text style={{fontSize:12,color:colors.muted}}>
+   {summary.activeCount} of {summary.totalCount} active
+  </Text>
+  <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>
+   {preview||'No metrics'}
+  </Text>
+ </View>;
 }
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
  return visible?<ManagerContents kind={kind} onClose={onClose}/>:null;
@@ -63,26 +75,26 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
  const [expanded,setExpanded]=useState<Record<string,boolean>>({'Active Metrics':true});
  const toggle=(label:string)=>setExpanded(prev=>({...prev,[label]:!prev[label]}));
- const locked=kind==='insights'?lockedInsightMetrics:[];
+ const locked:WidgetMetric[]=kind==='insights'?['streak','calories']:['calories'];
  const move=(metric:WidgetMetric,delta:number)=>setActive(old=>moveMetric(old,metric,delta,kind));
  const save=()=>{
   if(kind==='goals')setGoalsWidgets(normalizeGoalMetrics(active));
   else setInsightsWidgets(normalizeInsightMetrics(active));
   onClose();
  };
- const groups=sections.map(group=>({
-  ...group,metrics:group.metrics.filter(m=>kind==='insights'||isGoalMetric(m))
-   .filter(m=>!active.includes(m))
- })).filter(group=>group.metrics.length>0);
+ const groups=sections.map(section=>({
+  ...section,
+  metrics:section.metrics.filter(metric=>kind==='insights'||isGoalMetric(metric))
+ })).filter(section=>section.metrics.length>0);
  return <OverlaySheet visible onClose={onClose} onConfirm={save}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}>
   <View style={{gap:spacing.md,paddingTop:spacing.sm}}>
    <View>
     <SectionHeader label="Active Metrics" expanded={expanded['Active Metrics']===true}
      onToggle={()=>toggle('Active Metrics')}/>
-    {expanded['Active Metrics']===true&&<View style={{borderRadius:radii.card,
-     backgroundColor:colors.paper,overflow:'hidden',paddingHorizontal:spacing.md}}>
-     {active.map((metric,index)=>{
+    <View style={{borderRadius:radii.card,backgroundColor:colors.paper,overflow:'hidden',
+     paddingHorizontal:expanded['Active Metrics']===true?spacing.md:0}}>
+     {expanded['Active Metrics']===true?active.map((metric,index)=>{
       const isLocked=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
       return <View key={metric} style={{minHeight:54,flexDirection:'row',alignItems:'center',
        borderTopWidth:index?1:0,borderTopColor:colors.line,gap:spacing.xs}}>
@@ -104,17 +116,18 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
         <DragHandle label={widgetLabel(metric)} onDrop={delta=>move(metric,delta)}/>
        </>}
       </View>;
-     })}
-    </View>}
+     }):<GroupSummary metrics={active} active={active}/>}
+    </View>
    </View>
    {groups.map(group=>{
     const open=expanded[group.title]===true;
+    const available=group.metrics.filter(metric=>!active.includes(metric));
     return <View key={group.title}>
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
-     {open&&<View style={{borderRadius:radii.card,backgroundColor:colors.paper,
-      overflow:'hidden',paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><Pressable key={metric} accessibilityRole="button"
-       accessibilityLabel={'Add '+widgetLabel(metric)}
+     <View style={{borderRadius:radii.card,backgroundColor:colors.paper,overflow:'hidden',
+      paddingHorizontal:open?spacing.md:0}}>
+      {open?(available.length?available.map((metric,index)=><Pressable key={metric}
+       accessibilityRole="button" accessibilityLabel={'Add '+widgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
        style={{minHeight:52,flexDirection:'row',alignItems:'center',gap:spacing.sm,
@@ -124,8 +137,11 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>
         {widgetLabel(metric)}
        </Text>
-      </Pressable>)}
-     </View>}
+      </Pressable>):<Text style={{padding:spacing.base,fontSize:13,color:colors.muted}}>
+       All metrics in this group are active
+      </Text>):
+       <GroupSummary metrics={group.metrics} active={active}/>}
+     </View>
     </View>;
    })}
   </View>

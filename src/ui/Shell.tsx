@@ -54,7 +54,13 @@ function NavBar({active}:{active:string}){
    <GlassSurface style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
     <Animated.View pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
-     height:57,borderRadius:29,backgroundColor:'rgba(222,226,232,0.77)',transform:[{translateX}]}}/>
+     height:57,borderRadius:29,transform:[{translateX}]}}>
+     <GlassSurface style={{flex:1,borderRadius:29,overflow:'hidden',
+      borderWidth:1,borderColor:'rgba(255,255,255,.62)',
+      backgroundColor:'rgba(255,255,255,.20)'}}>
+      <View style={{flex:1}}/>
+     </GlassSurface>
+    </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
@@ -221,8 +227,14 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-
-   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
+   <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:-18,
+    ...(Platform.OS==='web'?({
+     backgroundColor:'rgba(238,240,241,.24)',
+     backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
+     maskImage:'linear-gradient(to bottom,black 54%,transparent 100%)',
+     WebkitMaskImage:'linear-gradient(to bottom,black 54%,transparent 100%)'
+    } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.07)'})}}/>
+   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}> {typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
   </View>}
   {!wide&&!focused&&!logging.isOpen&&<NavBar active={active}/>}
   </View>

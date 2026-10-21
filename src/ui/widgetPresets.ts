@@ -9,10 +9,9 @@ export function isGoalMetric(metric:WidgetMetric):metric is NutrientKey{
  return nutrientSet.has(metric);
 }
 export function normalizeGoalMetrics(keys?:WidgetMetric[]):NutrientKey[]{
- const source=keys?.length?keys:defaultGoalMetrics;
- const filtered=source.filter(isGoalMetric);
- const unique=filtered.filter((key,index)=>filtered.indexOf(key)===index);
- return unique.length?unique:[...defaultGoalMetrics];
+ const source=keys===undefined?defaultGoalMetrics:keys;
+ const customizable=source.filter(isGoalMetric).filter(metric=>metric!=='calories');
+ return ['calories',...customizable.filter((metric,index)=>customizable.indexOf(metric)===index)];
 }
 export function normalizeInsightMetrics(keys?:WidgetMetric[]):WidgetMetric[]{
  const source=keys?.length?keys:defaultInsightMetrics;
@@ -23,7 +22,7 @@ export function normalizeInsightMetrics(keys?:WidgetMetric[]):WidgetMetric[]{
 }
 export function moveMetric(metrics:WidgetMetric[],metric:WidgetMetric,by:number,kind:'goals'|'insights'):WidgetMetric[]{
  const source:WidgetMetric[]=kind==='insights'?normalizeInsightMetrics(metrics):normalizeGoalMetrics(metrics);
- const first=kind==='insights'?2:0;
+ const first=kind==='insights'?2:1;
  const from=source.indexOf(metric);
  if(from<first)return [...source];
  const to=Math.min(source.length-1,Math.max(first,from+by));

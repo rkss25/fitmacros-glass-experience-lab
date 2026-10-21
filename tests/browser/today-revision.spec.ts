@@ -51,3 +51,35 @@ test('compact date appears only after weekly navigation leaves, and reverses on 
  await expect(headerDate).toHaveCount(0);
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
 });
+
+test('Food Logs manager locks Calories first and retains informative collapsed wrappers',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Edit daily goals'}).click();
+ await expect(page.getByRole('button',{name:'Remove Calories'})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Move Calories up'})).toHaveCount(0);
+ await page.getByRole('button',{name:'Collapse Active Metrics'}).click();
+ const summary=page.getByTestId('widget-group-summary').first();
+ await expect(summary).toContainText('active');
+ await expect(summary).toContainText('Calories');
+ await page.getByRole('button',{name:'Expand Active Metrics'}).click();
+ await page.getByRole('button',{name:'Expand Carbs'}).click();
+ await page.getByRole('button',{name:'Collapse Carbs'}).click();
+ await expect(page.getByTestId('widget-group-summary').filter({hasText:'Carbs'})).toHaveCount(1);
+ await page.getByRole('button',{name:'Save changes'}).click();
+ await expect(page.getByTestId('metric-daily-calories')).toBeVisible();
+});
+
+test('meal categories keep expand controls and nutrient totals inside both card states',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await expect(page.getByRole('button',{name:'Collapse Lunch'})).toBeVisible();
+ await page.getByRole('button',{name:'Collapse Lunch'}).click();
+ await expect(page.getByRole('button',{name:'Expand Lunch'})).toBeVisible();
+ await page.getByRole('button',{name:'Expand Lunch'}).click();
+ await expect(page.getByRole('button',{name:'Add food to Lunch'})).toContainText('Add Food');
+ const total=page.getByTestId('meal-nutrients-Breakfast');
+ await expect(total).toBeVisible();
+ await page.getByRole('button',{name:'Collapse Breakfast'}).click();
+ await expect(total).toBeVisible();
+ await page.getByRole('button',{name:'Expand Breakfast'}).click();
+ await expect(total).toBeVisible();
+});

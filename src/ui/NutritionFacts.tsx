@@ -2,6 +2,7 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
+import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,spacing,radii} from './tokens';
@@ -120,7 +121,11 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
     transform:[{translateY:Animated.add(offset,drag)}]}}>
     <View style={[{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
      minHeight:64,paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs,
-     backgroundColor:'rgba(238,240,241,.94)',zIndex:2},webBlur]}>
+     backgroundColor:'rgba(238,240,241,.64)',zIndex:2},webBlur]}>
+     <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:0}}>
+      {Platform.OS==='ios'&&isGlassEffectAPIAvailable()?
+       <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={{flex:1}}/>:null}
+     </View>
      {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
       onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
        justifyContent:'center',alignItems:'center'}}>

@@ -5,14 +5,14 @@ import type {NutrientKey} from '../domain/types';
 import {nutrientColors} from './tokens';
 export const visibleNutrients=['calories','protein','carbohydrates','total_fat','water'] as const;
 export type VisibleNutrient=typeof visibleNutrients[number];
-const icons={calories:Flame,protein:Ham,carbohydrates:Carrot,total_fat:Droplet,water:Droplets};
+export const nutrientIconComponents={calories:Flame,protein:Ham,carbohydrates:Carrot,total_fat:Droplet,water:Droplets};
 const names={calories:'Calories',protein:'Protein',carbohydrates:'Carbs',total_fat:'Fats',water:'Water'};
 const format=(amount:number|null|undefined)=>{
  if(amount==null)return '—';
  return new Intl.NumberFormat(undefined,{maximumFractionDigits:Math.abs(amount)<10?1:0}).format(amount);
 };
 export function NutrientIcon({metric,size=21}:{metric:VisibleNutrient;size?:number}){
- const Icon=icons[metric];
+ const Icon=nutrientIconComponents[metric];
  return <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
   style={{width:size,height:size,borderRadius:size/2,backgroundColor:nutrientColors[metric],
    alignItems:'center',justifyContent:'center'}}>
