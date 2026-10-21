@@ -16,14 +16,16 @@ test('Insights lock Streak and Calories, but allow every other widget to move',(
  assert.equal(moveMetric(items,'water',-1,'insights')[2],'water');
  assert.deepEqual(normalizeInsightMetrics(['calories','protein','weight','entries']),defaultInsightMetrics);
 });
-test('compact header date never overlaps visible weekly navigation and returns on scroll up',()=>{
- for(const y of [0,35,65,95,120,130,145,160,200]){
-  const t=headerTransition(y);
-  assert.ok(!(t.weeklyOpacity>0&&t.dateOpacity>0),'overlap at '+y);
+test('compact date appears only when the naturally scrolling calendar is under the header',()=>{
+ for(const y of [0,35,65,84]){
+  assert.equal(headerTransition(y).dateOpacity,0,'too early at '+y);
+  assert.equal(headerTransition(y).showCompactDate,false);
+ }
+ for(const y of [86,95,120,130,145,160,200]){
+  assert.ok(headerTransition(y).dateOpacity>0,'hidden at '+y);
+  assert.equal(headerTransition(y).showCompactDate,true);
  }
  assert.equal(headerTransition(0).dateOpacity,0);
- assert.equal(headerTransition(0).weeklyOpacity,1);
- assert.equal(headerTransition(180).weeklyOpacity,0);
  assert.equal(headerTransition(180).dateOpacity,1);
 });
 
