@@ -2,21 +2,21 @@ import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {FileText} from 'lucide-react-native';
-import {useDemo,mandatoryGoals} from '../src/data/demo';
+import {useDemo,normalizeWidgets} from '../src/data/demo';
 import {dateKey,sumNutrient,targetsForDay} from '../src/domain/logic';
-import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../src/domain/types';
+import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type WidgetMetric} from '../src/domain/types';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {MealSection} from '../src/ui/MealSection';
 import {DayCarousel} from '../src/ui/DayCarousel';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
-import {displayNumber} from '../src/ui/metricMath';
+import {displayNumber,metricDaily} from '../src/ui/metricMath';
 import {NutritionFacts,NutrientTotalsSheet,OverlaySheet} from '../src/ui/NutritionFacts';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
 import {useLogging} from '../src/ui/LoggingModal';
 import {foodCatalog} from '../src/data/catalog';
-import {colors} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -38,13 +38,13 @@ function Diary({initialDay}:{initialDay:string}){
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
- const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
+ const [selectedMetric,setSelectedMetric]=useState<WidgetMetric|null>(null);
  const entries=state.entries.filter(e=>e.date===selected);
  const target=targetsForDay(state.targets,selected);
  const totals=aggregate(entries);
  const selectedDate=new Date(selected+'T12:00:00');
  const when=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
- const widgets=[...new Set([...(state.goalsWidgets??mandatoryGoals),...mandatoryGoals])];
+ const widgets=normalizeWidgets(state.goalsWidgets);
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-300,1160)-60:width-34;
  const goalsWidth=wide?Math.min(420,usableWidth*.40):usableWidth;
@@ -65,15 +65,20 @@ function Diary({initialDay}:{initialDay:string}){
      <Text style={{fontSize:13,color:colors.accent,fontWeight:'600'}}>Edit</Text>
     </Pressable>
    </View>
-   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:10,rowGap:10}}>
+   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
     {widgets.map(metric=>{
-     const result=sumNutrient(entries,metric);
-     const value=entries.length>0&&result.missing===entries.length?null:result.value;
+     const special=metric==='streak'||metric==='combined_macros';
+     const result=special?metricDaily(state.entries,metric,selected,state.profile.weightKg):
+      sumNutrient(entries,metric as typeof nutrientKeys[number]);
+     const missing='missing' in result?result.missing:0;
+     const value=entries.length>0&&missing===entries.length&&!special?null:result.value;
      const goal=metric==='calories'?target.calories:metric==='protein'?target.protein:
       metric==='carbohydrates'?target.carbohydrates:metric==='total_fat'?target.total_fat:null;
-     return <View key={metric} style={{width:widgetWidth}}>
+     return <View key={metric} style={{width:metric==='combined_macros'?goalsWidth:widgetWidth}}>
       <MetricTile metric={metric} value={value} goal={goal} selectedDay={selected} mode="daily"
-       partial={result.missing>0} onPress={()=>setSelectedMetric(metric)}/>
+       macroEntries={entries} partial={'partial' in result?result.partial:missing>0}
+       onPress={()=>metric==='streak'||metric==='combined_macros'?
+        router.push({pathname:'/metric',params:{metric,day:selected}}):setSelectedMetric(metric)}/>
      </View>;
     })}
    </View>
@@ -92,7 +97,7 @@ function Diary({initialDay}:{initialDay:string}){
   </View>
   </View>
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
-  <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
+  <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric as typeof nutrientKeys[number] | null} day={selected}/>
   <OverlaySheet visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'}>
    {food&&<View style={{gap:14,paddingBottom:20}}>
     <Text style={{fontSize:13,color:colors.muted}}>{displayNumber(food.grams)} g · {food.meal} · {food.date}</Text>

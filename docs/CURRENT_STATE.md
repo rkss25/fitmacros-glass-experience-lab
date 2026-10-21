@@ -17,3 +17,6 @@ The approved design platform contract is mobile web/PWA/Android/native iOS shari
 
 ## 21 October — strict workflow lock while user tests UI
 **WORKFLOW_A_STRICT_DIRECT_MAIN** is the execution policy in `docs/DEVELOPMENT_WORKFLOWS.md`. A = single ChatGPT working copy of current GitHub `main`, focused implementation/validation, **one guarded direct-main commit**, automatic Lab Vercel, rapid user review. No feature branch, detached rehearsal commit, preview deployment or optional sandbox setup; B only by explicit opt-in. The workflow revision is documentation/process-only and does not constitute additional approval of the active Food Logs/Insights UI revision.
+
+## 21 October — complete corrective scope source update
+Approval covers application-wide spacing plus Food Logs and Insights refinement; see `docs/FOOD_LOG_INSIGHTS_REFINEMENT_2026-10-21.md` for implementation contracts and canonical file owners. Real browser/PWA/iOS/Android runs are not to be relabeled passed without evidence. The user continues live visual acceptance on the Lab. WORKFLOW_A_STRICT_DIRECT_MAIN remains mandatory.

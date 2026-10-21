@@ -6,7 +6,7 @@ import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
 import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
-import {colors} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
  const router=useRouter(),{addEntry,saveUserFood}=useDemo();
@@ -34,7 +34,7 @@ export default function ManualFood(){
   <Panel style={{gap:16}}>
    <Field label="Food name" value={name} onChangeText={setName} placeholder="e.g. Homemade dish"/>
    <Field label="Serving (grams)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
-   <View style={{flexDirection:'row',gap:12,flexWrap:'wrap'}}>
+   <View style={{flexDirection:'row',gap:spacing.md,flexWrap:'wrap'}}>
     {([['Calories (kcal)',calories,setCalories],['Protein (g)',protein,setProtein],
        ['Carbs (g)',carbs,setCarbs],['Fat (g)',fat,setFat]] as const).map(([label,value,change])=>
      <View key={label} style={{flexBasis:'46%',flexGrow:1}}>

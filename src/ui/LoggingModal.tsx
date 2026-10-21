@@ -1,5 +1,5 @@
-import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
-import {Animated,KeyboardAvoidingView,Modal,Platform,Pressable,ScrollView,Text,TextInput,View,useWindowDimensions} from 'react-native';
+import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
+import {Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,ScrollView,Text,TextInput,View,useWindowDimensions} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search,X} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
@@ -8,7 +8,7 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../doma
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {colors} from './tokens';
+import {colors,spacing,radii} from './tokens';
 import {CameraCapture} from './CameraCapture';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {isDesktopExperience} from './platformLayout';
@@ -35,6 +35,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const router=useRouter(),{state,addEntry}=useDemo(),{width,height}=useWindowDimensions();
  const [keyboardInset,setKeyboardInset]=useState(0);
  const [sheetOffset]=useState(()=>new Animated.Value(300));
+ const [dragOffset]=useState(()=>new Animated.Value(0));
+ const innerScroll=useRef(0);
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -55,12 +57,21 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
- const closeVoice=()=>{recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);};
- const hide=()=>{closeVoice();setOpen(false);setMessage('');};
+ const closeVoice=useCallback(()=>{recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer]);
+ const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
+ const swipe=useMemo(()=>PanResponder.create({
+  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&innerScroll.current<=1,
+  onPanResponderMove:(_,g)=>dragOffset.setValue(Math.max(0,g.dy)),
+  onPanResponderRelease:(_,g)=>{
+   if(g.dy>125||g.vy>1.2){hide();return;}
+   Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start();
+  },
+  onPanResponderTerminate:()=>Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start()
+ }),[dragOffset,hide]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);setOpen(true);
+  setMessage('');setBarcode('');setVoiceOpen(false);dragOffset.setValue(0);innerScroll.current=0;setOpen(true);
  };
  const select=(food:Food,amount=100)=>{setItems([{food,grams:amount,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
  const interpret=()=>{
@@ -98,18 +109,18 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
     style={{flex:1,backgroundColor:'rgba(0,0,0,.31)',justifyContent:'flex-end',paddingBottom:keyboardInset}}>
     <Pressable accessibilityRole="button" accessibilityLabel="Dismiss logging" onPress={hide} style={{flex:1}}/>
-    <Animated.View style={{alignSelf:'center',width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,
-     height:Math.min(680,screen==='suggestions'?535:710,Math.max(280,height-keyboardInset-28)),transform:[{translateY:sheetOffset}],
-     maxHeight:'93%',backgroundColor:'#F6F7F5',borderTopLeftRadius:30,borderTopRightRadius:30,
-     paddingHorizontal:18,paddingTop:14,paddingBottom:24,gap:12}}>
-     <View style={{alignItems:'center',marginBottom:1}}><View style={{width:40,height:4,borderRadius:3,backgroundColor:'#DBE1DC'}}/></View>
+    <Animated.View {...swipe.panHandlers} style={{alignSelf:'center',width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,
+     height:Math.min(680,screen==='suggestions'?535:710,Math.max(280,height-keyboardInset-28)),transform:[{translateY:Animated.add(sheetOffset,dragOffset)}],
+     maxHeight:'93%',backgroundColor:colors.canvas,borderTopLeftRadius:radii.sheet,borderTopRightRadius:radii.sheet,
+     paddingHorizontal:spacing.screen,paddingTop:spacing.md,paddingBottom:spacing.xl,gap:spacing.md}}>
+
      <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
       <Text style={{fontSize:23,fontWeight:'600',color:colors.ink}}>
        {screen==='review'?'Confirm Food':screen==='photo'?'Photo Log':screen==='barcode'?'Barcode Scan':screen==='search'?'Search or Ask':''}
       </Text>
       <GlassButton label="Close logging modal" onPress={hide}><X size={22} color={colors.ink}/></GlassButton>
      </View>
-     {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
+     {screen==='review'?<ScrollView onScroll={e=>{innerScroll.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:'#FFFFFF',borderRadius:20,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
@@ -181,7 +192,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
        </Pressable>)}
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView onScroll={e=>{innerScroll.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
         onPress={()=>select(food)} style={{padding:12,minHeight:60,backgroundColor:'#FFFFFF',
          marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>

@@ -6,8 +6,9 @@ import {dateKey} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {MetricTile} from '../src/ui/MetricTile';
-import {lastDays,metricDaily} from '../src/ui/metricMath';
-import {colors} from '../src/ui/tokens';
+import {metricDaily} from '../src/ui/metricMath';
+import {weekDates} from '../src/ui/weekCalendar';
+import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 export default function Insights(){
  const {state}=useDemo(),{width}=useWindowDimensions(),[editing,setEditing]=useState(false);
@@ -15,18 +16,22 @@ export default function Insights(){
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-244,1160)-60:width>=850?Math.min(width,900)-60:width-34;
  const widgetWidth=(usableWidth-10)/2;
- const days=useMemo(()=>lastDays(today,7),[today]);
+ const days=useMemo(()=>weekDates(today),[today]);
+ const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
  return <Shell active="/insights">
-  <ScreenHeader title="Insights" actions={['edit']} onEdit={()=>setEditing(true)}/>
-  <Text style={{fontSize:13,color:colors.muted,marginBottom:15}}>Last seven days · through today</Text>
-  <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:10,rowGap:10}}>
+  <ScreenHeader title="Insights" actions={['share','edit','settings']} onEdit={()=>setEditing(true)} shareText="My fitmacros nutrition insights"/>
+  <View style={{height:spacing.base}}/>
+  <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
    {state.widgets.map(widget=>{
-    const points=days.map(day=>metricDaily(state.entries,widget.metric,day,state.profile.weightKg));
+    const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,widget.metric,day,state.profile.weightKg));
     const known=points.filter(p=>p.known);
-    const average=known.length?known.reduce((sum,p)=>sum+p.value,0)/known.length:null;
-    return <View key={widget.id} style={{width:widgetWidth}}>
+    const average=widget.metric==='streak'?metricDaily(state.entries,'streak',today,state.profile.weightKg).value:
+     known.length?known.reduce((sum,p)=>sum+p.value,0)/known.length:null;
+    const combo=widget.metric==='combined_macros';
+    return <View key={widget.id} style={{width:combo?usableWidth:widgetWidth}}>
      <MetricTile metric={widget.metric} mode="insights" value={average}
-      history={widget.metric==='weight'?[]:points} partial={points.some(p=>p.partial)}/>
+      history={widget.metric==='weight'?[]:points} macroEntries={combo?weekEntries:undefined}
+      partial={points.some(p=>p.partial)}/>
     </View>;
    })}
   </View>

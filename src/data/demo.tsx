@@ -1,14 +1,26 @@
 import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
-import type {DemoState,InsightWidget,LogEntry,Profile,NutrientKey,WidgetMetric,Food} from '../domain/types';
+import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food} from '../domain/types';
 import {foodCatalog} from './catalog';
 import {generateDemoHistory} from './demoHistory';
 
 const KEY='fitmacros-lab-demo-v1';
 const history=generateDemoHistory(dateKey(),foodCatalog);
-export const mandatoryGoals:NutrientKey[]=['calories','protein','carbohydrates','total_fat','water'];
-const normalizeGoals=(keys?:NutrientKey[])=>[...(keys??mandatoryGoals),...mandatoryGoals].filter((key,i,all)=>all.indexOf(key)===i);
+export const mandatoryGoals:WidgetMetric[]=['streak','calories'];
+export const defaultMetrics:WidgetMetric[]=['streak','calories','combined_macros','protein','carbohydrates','total_fat','water'];
+export function normalizeWidgets(keys?:WidgetMetric[]):WidgetMetric[]{
+ const tail=(keys&&keys.length?keys:defaultMetrics).filter(m=>m!=='streak'&&m!=='calories');
+ const items=[...mandatoryGoals,...tail];
+ return items.filter((metric,index)=>items.indexOf(metric)===index);
+}
+const normalizeGoals=normalizeWidgets;
+const normalizeInsights=(widgets:InsightWidget[]):InsightWidget[]=>{
+ const keys=widgets.map(w=>w.metric);
+ const legacy=keys.join(',')==='calories,protein,weight,entries';
+ const wanted=normalizeWidgets(legacy?defaultMetrics:keys);
+ return wanted.map(metric=>widgets.find(w=>w.metric===metric)??{id:'default-'+metric,metric});
+};
 
 export const demoProfile: Profile = {
  email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
@@ -17,10 +29,9 @@ export const demoProfile: Profile = {
 function initialState():DemoState {
  const today=dateKey();
  return {mode:'welcome',profile:{...demoProfile},targets:[estimateTargets(demoProfile,today)],
-   goalsWidgets:[...mandatoryGoals],userFoods:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
+   goalsWidgets:[...defaultMetrics],userFoods:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
      makeEntry(foodCatalog[1]!,100,'Breakfast',today,'seed-egg',2)],
-   widgets:[{id:'widget-cals',metric:'calories'},{id:'widget-protein',metric:'protein'},
-     {id:'widget-weight',metric:'weight'},{id:'widget-entries',metric:'entries'}]};
+   widgets:defaultMetrics.map(metric=>({id:'default-'+metric,metric}))};
 }
 type DemoContextValue={
  state:DemoState; hydrated:boolean; storageError:string|null;
@@ -29,7 +40,7 @@ type DemoContextValue={
  addEntry:(entry:LogEntry)=>void; updateEntry:(entry:LogEntry)=>void; deleteEntry:(id:string)=>void;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
- setGoalsWidgets:(keys:NutrientKey[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;saveUserFood:(food:Food)=>void;
+ setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;saveUserFood:(food:Food)=>void;
 };
 const Context=createContext<DemoContextValue|null>(null);
 export function DemoProvider({children}:{children:React.ReactNode}) {
@@ -44,7 +55,8 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
     if(parsed && Array.isArray(parsed.entries)&&Array.isArray(parsed.widgets)&&Array.isArray(parsed.targets)
       &&parsed.profile?.email && ['welcome','active','onboarding'].includes(parsed.mode)){
       parsed.profile.weeklyPaceFraction ??= parsed.profile.goal==='lose'?.005:parsed.profile.goal==='gain'?.0025:0;
-      parsed.goalsWidgets=normalizeGoals(parsed.goalsWidgets);
+      parsed.goalsWidgets=normalizeGoals(parsed.goalsWidgets&&parsed.goalsWidgets.join(',')==='calories,protein,carbohydrates,total_fat,water'?defaultMetrics:parsed.goalsWidgets);
+      parsed.widgets=normalizeInsights(parsed.widgets);
       parsed.userFoods??=[];
       setState(parsed);
     }
@@ -82,7 +94,7 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
    if(a<0||b<0||b>=next.length)return s;[next[a],next[b]]=[next[b]!,next[a]!];return {...s,widgets:next};}),
   setWidgetMetric:(id,metric)=>update(s=>({...s,widgets:s.widgets.map(w=>w.id===id?{...w,metric}:w)})),
   setGoalsWidgets:keys=>update(s=>({...s,goalsWidgets:normalizeGoals(keys)})),
-  setInsightsWidgets:keys=>update(s=>({...s,widgets:keys.map((metric,i)=>({id:'managed-'+i+'-'+metric,metric}))})),
+  setInsightsWidgets:keys=>update(s=>({...s,widgets:normalizeInsights(keys.map((metric,i)=>({id:'managed-'+i+'-'+metric,metric})))})),
   saveUserFood:food=>update(s=>({...s,userFoods:[...(s.userFoods??[]).filter(f=>f.id!==food.id),food]})),
  };
  return <Context.Provider value={value}>{children}</Context.Provider>;

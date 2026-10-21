@@ -1,14 +1,23 @@
+// Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
+export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
+export const radii={button:22,card:22,sheet:30} as const;
+export const widgetHeight={daily:136,insights:166,combined:150} as const;
 export const colors={
- canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#5F6561',quiet:'#8F9892',
- line:'#EEF0ED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',
- orange:'#FF842D',rose:'#EF383D',olive:'#25B954',violet:'#19BEE8',danger:'#C12B38',
- accent:'#16A34A',glass:'rgba(255,255,255,0.93)',
+ canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
+ line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',
+ orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
+ accent:'#16A34A',glass:'rgba(255,255,255,0.77)',micro:'#5686D6',
 };
 export const nutrientColors={
- calories:'#EF383D',protein:'#FF842D',carbohydrates:'#25B954',total_fat:'#E9B818',water:'#19BEE8',
+ calories:'#FB3C43',protein:'#FF8725',carbohydrates:'#1BC65D',total_fat:'#E8B917',water:'#12BFF0',
 };
 export const nutrientTracks={
- calories:'#FCE3E4',protein:'#FFEDD9',carbohydrates:'#DAF5E2',total_fat:'#FBF0C3',water:'#DEF7FC',
+ calories:'#FDE4E5',protein:'#FFE9D5',carbohydrates:'#DCF8E8',total_fat:'#FAF0C6',water:'#DDF7FE',
 };
-export const macroColors={calories:nutrientColors.calories,protein:nutrientColors.protein,
- carbohydrates:nutrientColors.carbohydrates,total_fat:nutrientColors.total_fat,water:nutrientColors.water};
+export const macroColors={...nutrientColors};
+export const mealColors={
+ Breakfast:'#8E61D7',Lunch:'#607BC6',Dinner:'#BB699C',Snack:'#75839B',
+} as const;
+export function metricColor(metric:string):string{
+ return macroColors[metric as keyof typeof macroColors]??(metric==='streak'?'#C69B32':colors.micro);
+}

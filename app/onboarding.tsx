@@ -5,7 +5,7 @@ import {useDemo} from '../src/data/demo';
 import type {Activity,Goal,Profile} from '../src/domain/types';
 import {dateKey,estimateTargets,validateProfile} from '../src/domain/logic';
 import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
-import {colors} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
 export default function Onboarding(){
  const {state,finishOnboarding,enterDemo}=useDemo();
@@ -16,16 +16,16 @@ export default function Onboarding(){
  let error=validateProfile(profile,dateKey());
  let proposal:ReturnType<typeof estimateTargets>|null=null;
  if(!error){try{proposal=estimateTargets(profile,dateKey())}catch(e){error=e instanceof Error?e.message:'Cannot estimate targets at this pace'}}
- return <View style={{flex:1,backgroundColor:'#F6F7F8'}}>
+ return <View style={{flex:1,backgroundColor:colors.canvas}}>
   <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{alignSelf:'center',width:'100%',maxWidth:800,
-    paddingHorizontal:22,paddingTop:25,paddingBottom:65}}>
-   <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:22}}>
+    paddingHorizontal:spacing.screen,paddingTop:spacing.xl,paddingBottom:65}}>
+   <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:spacing.xl}}>
     <Logo/><Pressable onPress={()=>{enterDemo();router.replace('/today')}} accessibilityRole="button"
      style={{padding:10}}><Text style={{color:colors.muted,fontWeight:'600'}}>Skip to demo</Text></Pressable>
    </View>
    <Heading eyebrow="" title="Make it yours."
     subtitle="Set your starting goals. You can adjust these anytime."/>
-   <View style={{flexDirection:wide?'row':'column',gap:18}}>
+   <View style={{flexDirection:wide?'row':'column',gap:spacing.lg}}>
     <Panel style={{flex:wide?1:undefined,gap:18}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>About you</Text>
      <Field label="Verified demo email" value={profile.email} editable={false}/>
@@ -42,7 +42,7 @@ export default function Onboarding(){
        onChangeText={v=>update('weightKg',Number(v))}/></View>
      </View>
     </Panel>
-    <Panel style={{flex:wide?1:undefined,gap:16}}>
+    <Panel style={{flex:wide?1:undefined,gap:spacing.base}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>Lifestyle & goal</Text>
      <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Activity level</Text>
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
@@ -69,7 +69,7 @@ export default function Onboarding(){
      {error&&touched&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>}
     </Panel>
    </View>
-   <View style={{marginTop:18}}>
+   <View style={{marginTop:spacing.lg}}>
     <Panel style={{gap:13}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>Your estimated daily targets</Text>
      <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>

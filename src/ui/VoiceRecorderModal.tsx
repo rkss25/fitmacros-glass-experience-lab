@@ -1,13 +1,23 @@
-import React from 'react';
-import {Modal,Pressable,Text,View} from 'react-native';
+import React,{useMemo,useState} from 'react';
+import {Animated,Modal,PanResponder,Pressable,Text,View} from 'react-native';
 import {Mic,RefreshCw,X} from 'lucide-react-native';
-import {colors} from './tokens';
+import {colors,spacing,radii} from './tokens';
 type Props={visible:boolean;listening:boolean;transcript:string;error:string;
  onRestart:()=>void;onClose:()=>void;onUse:()=>void};
 export function VoiceRecorderModal({visible,listening,transcript,error,onRestart,onClose,onUse}:Props){
+ const [drag]=useState(()=>new Animated.Value(0));
+ const swipe=useMemo(()=>PanResponder.create({
+  onMoveShouldSetPanResponder:(_,g)=>g.dy>12&&Math.abs(g.dy)>Math.abs(g.dx),
+  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
+  onPanResponderRelease:(_,g)=>{
+   if(g.dy>95||g.vy>1.1){onClose();drag.setValue(0);}
+   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+  },
+  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
+ }),[drag,onClose]);
  return <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
   <View style={{flex:1,justifyContent:'center',alignItems:'center',padding:22,backgroundColor:'rgba(15,23,19,.36)'}}>
-   <View style={{width:'100%',maxWidth:420,borderRadius:28,padding:19,gap:17,backgroundColor:'#F2F4F3'}}>
+   <Animated.View {...swipe.panHandlers} style={{width:'100%',maxWidth:420,borderRadius:radii.sheet,padding:spacing.lg,gap:spacing.base,backgroundColor:colors.canvas,transform:[{translateY:drag}]}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Pressable accessibilityRole="button" accessibilityLabel="Restart voice recording" onPress={onRestart}
       style={{width:44,height:44,borderRadius:22,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center'}}>
@@ -31,7 +41,7 @@ export function VoiceRecorderModal({visible,listening,transcript,error,onRestart
       backgroundColor:transcript.trim()?colors.accent:'#AFBBB4'}}>
      <Text style={{fontSize:15,color:'#FFFFFF',fontWeight:'600'}}>Use Transcript</Text>
     </Pressable>
-   </View>
+   </Animated.View>
   </View>
  </Modal>;
 }

@@ -6,11 +6,11 @@ import {dateKey,widgetLabel} from '../domain/logic';
 import type {Meal,NutrientKey} from '../domain/types';
 import {OverlaySheet} from './NutritionFacts';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
-import {colors,macroColors} from './tokens';
+import {colors,mealColors,metricColor,spacing,radii} from './tokens';
 import {startOfWeek} from './weekCalendar';
 
 const MEALS:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
-const mealColors=['#FF842D','#338BEA','#22A85D','#9166D6'];
+const mealPalette=MEALS.map(meal=>mealColors[meal]);
 const monday=startOfWeek;
 export function GoalWeekSheet({visible,onClose,metric,day}:{visible:boolean;onClose:()=>void;metric:NutrientKey|null;day:string}){
  if(!visible||!metric)return null;
@@ -34,9 +34,9 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
  }):[];
  const max=Math.max(...data.map(v=>v.total),...weekDays.map(d=>dailyGoal(state.targets,metric,d)??0),1);
  const active=data.find(v=>v.date===selected)??data[0];
- const color=metric?macroColors[metric as keyof typeof macroColors]??colors.accent:colors.accent;
+ const color=metricColor(metric);
  return <OverlaySheet visible onClose={onClose} title={metric?widgetLabel(metric):'Weekly breakdown'}>
-  {metric&&<View style={{gap:15,paddingBottom:22}}>
+  {metric&&<View style={{gap:spacing.base,paddingBottom:spacing.lg}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
     <Pressable accessibilityRole="button" accessibilityLabel="Previous week" onPress={()=>{const next=shiftDate(start,-7);setStart(next);setSelected(shiftDate(selected,-7));}}
      style={{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',backgroundColor:'#FFFFFF'}}>
@@ -49,7 +49,7 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
     </Pressable>
    </View>
    <Text style={{fontSize:26,fontWeight:'600',color:color}}>{active?.hasEntries&&!active.known?'—':displayNumber(active?.total??0)} <Text style={{fontSize:12,fontWeight:'400',color:colors.muted}}>{metricUnit(metric)} · {new Date(selected+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})}</Text></Text>
-   <View style={{height:202,paddingLeft:41}}>
+   <View style={{height:244,padding:spacing.base,backgroundColor:colors.paper,borderRadius:radii.card}}><View style={{height:202,paddingLeft:41}}>
     {[1,.75,.5,.25,0].map(step=><View key={step} pointerEvents="none"
      style={{position:'absolute',left:0,right:0,top:(1-step)*162,
       flexDirection:'row',alignItems:'center'}}>
@@ -64,11 +64,11 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
       accessibilityLabel={'View breakdown for '+item.date}
       accessibilityState={{selected:item.date===selected}} onPress={()=>setSelected(item.date)}
       style={{flex:1,height:162,alignItems:'center',justifyContent:'flex-end',
-       backgroundColor:item.date===selected?'rgba(22,163,74,.06)':'transparent',borderRadius:9}}>
+       backgroundColor:item.date===selected?'rgba(78,93,112,.08)':'transparent',borderRadius:9}}>
       <View style={{width:'72%',height:item.future?0:Math.max(item.total>0?3:0,(item.total/max)*161),
        borderTopLeftRadius:5,borderTopRightRadius:5,overflow:'hidden',justifyContent:'flex-end'}}>
        {item.parts.map((amount,i)=>amount>0?<View key={MEALS[i]}
-        style={{height:((amount/Math.max(item.total,1)*100)+'%') as DimensionValue,backgroundColor:mealColors[i]}}/>:null)}
+        style={{height:((amount/Math.max(item.total,1)*100)+'%') as DimensionValue,backgroundColor:mealPalette[i]}}/>:null)}
       </View>
      </Pressable>)}
     </View>
@@ -79,9 +79,10 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      </Text>)}
     </View>
    </View>
+   </View>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>
     {MEALS.map((meal,i)=><View key={meal} style={{flexDirection:'row',alignItems:'center',gap:5}}>
-     <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealColors[i]}}/>
+     <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealPalette[i]}}/>
      <Text style={{fontSize:12,color:colors.ink}}>{meal} {displayNumber(active?.parts[i]??0)}</Text>
     </View>)}
    </View>

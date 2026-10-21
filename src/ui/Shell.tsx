@@ -3,7 +3,7 @@ import {useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X,Pencil} from 'lucide-react-native';
-import {colors} from './tokens';
+import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {useDemo} from '../data/demo';
@@ -18,17 +18,21 @@ const nav=[
 const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(255,255,255,0.64)':'rgba(255,255,255,0.88)',
  ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
  WebkitBackdropFilter:'blur(24px) saturate(175%)',
- boxShadow:'inset 0 1px 1px rgba(255,255,255,.9),0 5px 22px rgba(37,52,43,.09)'} as unknown as ViewStyle):{})};
+ boxShadow:'inset 0 1px 1px rgba(255,255,255,.8),0 5px 19px rgba(53,58,65,.10)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={style}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
 }
-type NavMotion={position:Animated.Value;move:(slot:number)=>void};
+type NavMotion={position:Animated.Value;move:(slot:number)=>void;actionWidth:Animated.Value;setActions:(count:number)=>void};
+const ShellScrollContext=createContext(0);
+export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
 export function NavMotionProvider({children}:{children:React.ReactNode}){
  const [position]=useState(()=>new Animated.Value(0));
+ const [actionWidth]=useState(()=>new Animated.Value(0));
+ const setActions=useCallback((count:number)=>{Animated.spring(actionWidth,{toValue:count?count*47+8:0,useNativeDriver:false,friction:10,tension:92}).start();},[actionWidth]);
  const move=useCallback((slot:number)=>{Animated.timing(position,{toValue:slot,duration:230,useNativeDriver:true}).start();},[position]);
- return <NavContext.Provider value={{position,move}}>{children}</NavContext.Provider>;
+ return <NavContext.Provider value={{position,move,actionWidth,setActions}}>{children}</NavContext.Provider>;
 }
 function NavBar({active}:{active:string}){
  const router=useRouter(),{width}=useWindowDimensions(),insets=useSafeAreaInsets(),logging=useLogging();
@@ -49,7 +53,7 @@ function NavBar({active}:{active:string}){
    <GlassSurface style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
     <Animated.View pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
-     height:57,borderRadius:29,backgroundColor:'rgba(217,225,219,0.78)',transform:[{translateX}]}}/>
+     height:57,borderRadius:29,backgroundColor:'rgba(222,226,232,0.77)',transform:[{translateX}]}}/>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
@@ -88,6 +92,18 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
  subtitle?:string;compact?:boolean;progress?:number;
 }){
  const router=useRouter(),[notice,setNotice]=useState<'notifications'|'share'|null>(null);
+ const motion=useContext(NavContext);
+ const [localWidth]=useState(()=>new Animated.Value(actions.length*47+8));
+ const widthMotion=motion?.actionWidth??localWidth;
+ const actionSignature=actions.join(',');
+ const sharedSetActions=motion?.setActions;
+ const [iconsOpacity]=useState(()=>new Animated.Value(0));
+ useEffect(()=>{
+  if(sharedSetActions)sharedSetActions(actions.length);
+  else Animated.spring(localWidth,{toValue:actions.length*47+8,useNativeDriver:false}).start();
+  iconsOpacity.setValue(0);
+  Animated.timing(iconsOpacity,{toValue:1,duration:190,useNativeDriver:true}).start();
+ },[actionSignature,sharedSetActions,localWidth,iconsOpacity,actions.length]);
  const share=async()=>{
   const message=shareText??'https://fitmacros-glass-experience-lab.vercel.app';
   try{
@@ -105,22 +121,24 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
   if(action==='share')void share();
  };
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-  gap:8,minHeight:48}}>
-  <View style={{flex:1,gap:0,justifyContent:'center'}}>
-   <Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*progress:compact?20:26,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>{title}</Text>
-   {subtitle&&<Text numberOfLines={1} style={{fontSize:12,color:colors.ink,opacity:progress??1,height:progress!==undefined?15*progress:16}}>{subtitle}</Text>}
+  gap:spacing.sm,minHeight:66}}>
+  <View style={{flex:1,gap:0,justifyContent:'center',minHeight:62}}>
+   <Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*Math.max(0,Math.min(1,progress)):compact?20:26,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>{title}</Text>
+   {subtitle&&<Animated.Text numberOfLines={1} style={{fontSize:12,lineHeight:17,color:colors.ink,height:18,
+    opacity:progress===undefined?1:Math.max(0,Math.min(1,(progress-.45)/.45)),
+    transform:[{translateY:progress===undefined?0:(1-progress)*2}]}}>{subtitle}</Animated.Text>}
   </View>
-  {actions.length>0&&<GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4}}>
+  {actions.length>0&&<Animated.View style={{width:widthMotion,overflow:'hidden',borderRadius:30}}><GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4,alignSelf:'flex-end'}}>
    {actions.map(action=>{
     const Icon=actionIcons[action];
-    return <Pressable key={action} accessibilityRole="button"
+    return <Animated.View key={action} style={{opacity:iconsOpacity}}><Pressable accessibilityRole="button"
      accessibilityLabel={action==='edit'?'Edit widgets':action.charAt(0).toUpperCase()+action.slice(1)}
      onPress={()=>doAction(action)} style={({pressed})=>({width:44,height:44,borderRadius:22,
       justifyContent:'center',alignItems:'center',backgroundColor:pressed?'rgba(230,237,231,.75)':'transparent'})}>
      <Icon size={21} strokeWidth={2.35} color={colors.ink}/>
-    </Pressable>;
+    </Pressable></Animated.View>;
    })}
-  </GlassSurface>}
+  </GlassSurface></Animated.View>}
   <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
    <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
     <View style={{backgroundColor:'#FFFFFF',borderRadius:25,padding:22,gap:12,maxWidth:440,alignSelf:'center',width:'100%'}}>
@@ -176,16 +194,16 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
    style={Platform.OS==='web'&&stickyHeader&&scrollY>5?({maskImage:'linear-gradient(to bottom,transparent 0px,black 78px)',WebkitMaskImage:'linear-gradient(to bottom,transparent 0px,black 78px)'} as unknown as ViewStyle):undefined}
    scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
-   contentContainerStyle={{paddingHorizontal:wide?30:17,
+   contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:stickyHeader?Math.max(72,insets.top+56):wide?34:Math.max(14,insets.top+5),
-    paddingBottom:focused?56:wide?44:134,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+    paddingBottom:focused?spacing.xxl:wide?44:190,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
-   {children}
+   <ShellScrollContext.Provider value={Math.max(0,Math.min(1,(scrollY-6)/82))}>{children}</ShellScrollContext.Provider>
   </ScrollView>
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
-   paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:17}}
+   paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
 
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,(scrollY-6)/82))):stickyHeader}</View>

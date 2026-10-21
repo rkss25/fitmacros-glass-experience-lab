@@ -6,7 +6,7 @@ import {foodCatalog,bundledFoodCount,catalogNote} from '../src/data/catalog';
 import {searchFoods} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
-import {colors} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
  const router=useRouter();
@@ -16,10 +16,10 @@ export default function Library(){
   return found.filter(f=>category==='All'||(category==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));
  },[category,limit,query]);
  return <Shell active="/library">
-  <ScreenHeader title="Library"/>
-  <Text style={{fontSize:13,color:'#8E9A91',marginTop:-9,marginBottom:17}}>{bundledFoodCount.toLocaleString()} USDA foods on this device</Text>
+  <ScreenHeader title="Library" actions={['settings']}/>
+  <Text style={{fontSize:13,color:'#8E9A91',marginTop:-9,marginBottom:spacing.base}}>{bundledFoodCount.toLocaleString()} USDA foods on this device</Text>
   <View style={{backgroundColor:'#E9ECEA',borderRadius:15,paddingHorizontal:14,minHeight:54,
-   flexDirection:'row',alignItems:'center',gap:10,marginBottom:12}}>
+   flexDirection:'row',alignItems:'center',gap:spacing.sm,marginBottom:spacing.md}}>
    <Search size={20} color="#8C9890"/>
    <TextInput accessibilityLabel="Search library" testID="library-search" placeholder="Search foods and ingredients"
     placeholderTextColor="#8C9890" value={query} onChangeText={v=>{setQuery(v);setLimit(30);}}
@@ -27,7 +27,7 @@ export default function Library(){
    {query.length>0&&<Pressable accessibilityRole="button" accessibilityLabel="Clear library search"
     onPress={()=>setQuery('')}><X size={19} color="#8C9890"/></Pressable>}
   </View>
-  <View style={{flexDirection:'row',gap:18,marginBottom:17}}>
+  <View style={{flexDirection:'row',gap:18,marginBottom:spacing.base}}>
    {(['All','Ingredients','Prepared dishes'] as Category[]).map(item=><Pressable key={item}
     accessibilityRole="button" accessibilityState={{selected:category===item}}
     onPress={()=>{setCategory(item);setLimit(30);}}
@@ -41,7 +41,7 @@ export default function Library(){
    {result.slice(0,limit).map((food,i)=><Pressable key={food.id} accessibilityRole="button"
     accessibilityLabel={'View '+food.name} onPress={()=>router.push({pathname:'/food-log',params:{foodId:food.id}})}
     style={({pressed})=>({minHeight:78,paddingVertical:13,flexDirection:'row',alignItems:'center',
-     gap:10,borderTopWidth:i===0?0:1,borderTopColor:'#F0F2F0',opacity:pressed?.65:1})}>
+     gap:spacing.sm,borderTopWidth:i===0?0:1,borderTopColor:'#F0F2F0',opacity:pressed?.65:1})}>
     <View style={{flex:1,gap:6}}>
      <Text style={{fontSize:15,fontWeight:'600',color:'#25332B'}} numberOfLines={2}>{food.name}</Text>
      <Text numberOfLines={1} style={{fontSize:12,color:'#89958E'}}>{food.subtitle}</Text>

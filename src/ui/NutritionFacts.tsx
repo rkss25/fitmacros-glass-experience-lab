@@ -1,10 +1,10 @@
-import React,{useEffect,useState} from 'react';
-import {Animated,Modal,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
-import {X} from 'lucide-react-native';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
+import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors} from './tokens';
+import {colors,spacing,radii} from './tokens';
 
 const groups:[string,number,number][]=[
  ['Core nutrition',0,4],['Carbohydrate details',4,9],['Fat details',9,14],
@@ -74,29 +74,68 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
   </View>)}
  </View>;
 }
-export function OverlaySheet({visible,onClose,title,children}:{visible:boolean;onClose:()=>void;title:string;children:React.ReactNode}){
+export function OverlaySheet({visible,onClose,title,children,onConfirm}:{
+ visible:boolean;onClose:()=>void;title:string;children:React.ReactNode;onConfirm?:()=>void;
+}){
  const {width}=useWindowDimensions();
- const [offset]=useState(()=>new Animated.Value(250));
- useEffect(()=>{if(visible)Animated.spring(offset,{toValue:0,useNativeDriver:true,friction:10,tension:95}).start();
-  else offset.setValue(250);},[visible,offset]);
- return <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
-  <View style={{flex:1,backgroundColor:'rgba(22,29,26,.34)',justifyContent:isDesktopExperience(Platform.OS,width)?'center':'flex-end',
-   alignItems:'center'}}>
+ const [offset]=useState(()=>new Animated.Value(300));
+ const [backdrop]=useState(()=>new Animated.Value(0));
+ const [drag]=useState(()=>new Animated.Value(0));
+ const scrollTop=useRef(0);
+ useEffect(()=>{
+  if(visible){
+   offset.setValue(300);backdrop.setValue(0);drag.setValue(0);
+   Animated.parallel([
+    Animated.spring(offset,{toValue:0,useNativeDriver:true,friction:10,tension:95}),
+    Animated.timing(backdrop,{toValue:1,duration:220,useNativeDriver:true})
+   ]).start();
+  }
+ },[visible,offset,backdrop,drag]);
+ const responder=useMemo(()=>PanResponder.create({
+  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollTop.current<=1,
+  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
+  onPanResponderRelease:(_,g)=>{
+   if(g.dy>115||g.vy>1.1){onClose();return;}
+   Animated.spring(drag,{toValue:0,useNativeDriver:true,friction:9,tension:110}).start();
+  },
+  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
+ }),[drag,onClose]);
+ const desktop=isDesktopExperience(Platform.OS,width);
+ const webBlur=Platform.OS==='web'?({backdropFilter:'blur(22px)',WebkitBackdropFilter:'blur(22px)'} as const):{};
+ return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
+  <View style={{flex:1,justifyContent:desktop?'center':'flex-end',alignItems:'center'}}>
+   <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+    backgroundColor:'rgba(22,29,26,.34)',opacity:backdrop}}/>
    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
-   <Animated.View style={{backgroundColor:colors.canvas,
-    borderRadius:isDesktopExperience(Platform.OS,width)?28:0,borderTopLeftRadius:30,borderTopRightRadius:30,
-    width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,maxHeight:'91%',minHeight:250,
-    paddingTop:12,paddingHorizontal:18,paddingBottom:16,transform:[{translateY:offset}]}}>
-    <View style={{width:38,height:4,borderRadius:2,backgroundColor:'#CBD5CE',alignSelf:'center',marginBottom:12}}/>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:8}}>
-     <Text style={{flex:1,fontSize:20,fontWeight:'600',color:colors.ink}}>{title}</Text>
-     <Pressable accessibilityRole="button" accessibilityLabel="Close modal" onPress={onClose}
-      style={{height:44,width:44,backgroundColor:'#FFFFFF',borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-      <X color={colors.ink} size={21}/>
+   <Animated.View {...responder.panHandlers} style={{
+    backgroundColor:colors.canvas,borderRadius:desktop?radii.sheet:0,
+    borderTopLeftRadius:radii.sheet,borderTopRightRadius:radii.sheet,width:'100%',
+    maxWidth:desktop?760:640,maxHeight:'91%',minHeight:250,
+    paddingBottom:spacing.base,
+    transform:[{translateY:Animated.add(offset,drag)}]}}>
+    <View style={[{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+     minHeight:64,paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs,
+     backgroundColor:'rgba(238,240,241,.90)',zIndex:2},webBlur]}>
+     {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
+      onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
+       justifyContent:'center',alignItems:'center'}}>
+      <X size={21} color={colors.ink}/>
+     </Pressable>:<View style={{width:44,height:44}}/>}
+     <Text numberOfLines={1} style={{fontSize:19,fontWeight:'600',color:colors.ink,
+      textAlign:'center',flex:1}}>{title}</Text>
+     <Pressable accessibilityRole="button" accessibilityLabel={onConfirm?'Save changes':'Close modal'}
+      onPress={onConfirm??onClose}
+      style={{height:44,width:44,backgroundColor:colors.paper,borderRadius:22,
+       alignItems:'center',justifyContent:'center'}}>
+      {onConfirm?<Check color={colors.accent} size={21}/>:<X color={colors.ink} size={21}/>}
      </Pressable>
     </View>
-    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
+    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+     onScroll={e=>{scrollTop.current=e.nativeEvent.contentOffset.y}} scrollEventThrottle={16}
+     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg}}>
+     {children}
+    </ScrollView>
    </Animated.View>
   </View>
  </Modal>;

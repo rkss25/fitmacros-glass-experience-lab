@@ -1,8 +1,8 @@
 import React from 'react';
 import {Pressable,StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
-import {colors} from './tokens';
+import {colors,spacing} from './tokens';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
- return <View style={{gap:4,marginBottom:22}}>
+ return <View style={{gap:spacing.xs,marginBottom:spacing.lg}}>
   {eyebrow?<Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>:null}
   <Text style={styles.title}>{title}</Text>
   {subtitle?<Text style={styles.subtitle}>{subtitle}</Text>:null}
@@ -15,7 +15,7 @@ export function Button({title,onPress,kind='primary',disabled=false,testID}:{tit
  </Pressable>;
 }
 export function Field({label,...props}:TextInputProps&{label:string}){
- return <View style={{gap:7}}>
+ return <View style={{gap:spacing.sm}}>
   <Text style={styles.fieldLabel}>{label}</Text>
   <TextInput {...props} accessibilityLabel={label} placeholderTextColor={colors.quiet}
    style={[styles.field,props.style]} selectionColor={colors.forest}/>
@@ -33,16 +33,16 @@ export const styles=StyleSheet.create({
  eyebrow:{fontSize:11,letterSpacing:1.7,color:colors.forest,fontWeight:'700'},
  title:{fontSize:31,letterSpacing:-1.1,color:colors.ink,fontWeight:'700'},
  subtitle:{fontSize:14,lineHeight:21,color:colors.muted,maxWidth:600},
- button:{minHeight:46,paddingHorizontal:20,borderRadius:13,alignItems:'center',justifyContent:'center',alignSelf:'stretch'},
+ button:{minHeight:46,paddingHorizontal:spacing.lg,borderRadius:13,alignItems:'center',justifyContent:'center',alignSelf:'stretch'},
  primary:{backgroundColor:colors.forest},secondary:{backgroundColor:colors.forestLight},
  quiet:{backgroundColor:'transparent'},danger:{backgroundColor:'#F9ECEB'},
  buttonText:{fontSize:15,color:'#FFFFFF',fontWeight:'700'},
  field:{minHeight:49,borderWidth:1,borderColor:colors.line,borderRadius:12,
-   backgroundColor:colors.paper,fontSize:16,paddingHorizontal:14,color:colors.ink},
+   backgroundColor:colors.paper,fontSize:16,paddingHorizontal:spacing.md,color:colors.ink},
  fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink},
  chip:{borderWidth:1,borderColor:colors.line,backgroundColor:colors.paper,
   borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:41,justifyContent:'center'},
  chipActive:{backgroundColor:colors.forestLight,borderColor:colors.forestLight},
  chipText:{fontSize:13,color:colors.muted},
- panel:{backgroundColor:colors.paper,borderRadius:19,borderWidth:1,borderColor:colors.line,padding:20},
+ panel:{backgroundColor:colors.paper,borderRadius:22,borderWidth:1,borderColor:colors.line,padding:spacing.lg},
 });

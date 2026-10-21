@@ -8,7 +8,7 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/
 import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
-import {colors,macroColors} from '../src/ui/tokens';
+import {colors,macroColors,spacing} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 
@@ -69,7 +69,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
  }
  return <Shell active="/food-log">
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:17}}>
+  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:spacing.base}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
     style={{width:46,height:46,borderRadius:23,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}>
     <X size={23} strokeWidth={2.5} color={colors.ink}/>
@@ -80,7 +80,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     <Text style={{color:colors.accent,fontSize:13,fontWeight:'700'}}>Manual</Text>
    </Pressable>
   </View>
-  <View style={{flexDirection:'row',gap:9,marginBottom:17}}>
+  <View style={{flexDirection:'row',gap:spacing.sm,marginBottom:spacing.base}}>
    <Chip label="Food search" selected={mode==='search'} onPress={()=>setMode('search')}/>
    <Chip label="Barcode" selected={mode==='barcode'} onPress={()=>{setMode('barcode');setBarcodeAsked(false);}}/>
   </View>
@@ -195,7 +195,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <Button title={editing?'Save changes':'Add to diary'} onPress={save} testID="save-food"/>
       {editing&&<View style={{gap:10}}>
        {!confirmDelete?<Button title="Delete this entry" kind="danger" onPress={()=>setConfirmDelete(true)} testID="delete-food"/>:
-        <View style={{gap:9}}>
+        <View style={{gap:spacing.sm}}>
          <Text style={{fontSize:13,color:colors.danger}}>Delete this food entry?</Text>
          <Button title="Confirm delete" kind="danger" testID="confirm-delete"
           onPress={()=>{deleteEntry(editing.id);done();}}/>

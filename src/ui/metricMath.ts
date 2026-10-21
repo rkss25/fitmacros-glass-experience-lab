@@ -11,7 +11,8 @@ export function metricUnit(key:WidgetMetric){
  if(key==='weight')return 'kg';
  if(key==='entries')return 'foods';
  if(key==='streak')return 'days';
- if(key==='water')return 'g';
+ if(key==='water')return 'mL';
+ if(key==='combined_macros')return 'kcal';
  if(['cholesterol','caffeine','vitamin_c','vitamin_e','vitamin_b1','vitamin_b2','vitamin_b3','vitamin_b6','calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','copper'].includes(key))return 'mg';
  if(['vitamin_a','vitamin_d','vitamin_k','vitamin_b9','vitamin_b12','selenium'].includes(key))return 'µg';
  return 'g';
@@ -23,7 +24,7 @@ export function displayNumber(n:number|null|undefined){
 export function dailyAmount(entries:LogEntry[],metric:NutrientKey,day:string){
  const matched=entries.filter(e=>e.date===day);
  const n=sumNutrient(matched,metric);
- return {value:n.value,known:n.count===0||n.missing<n.count,partial:n.missing>0};
+ return {value:n.value,known:n.count>0&&n.missing<n.count,partial:n.missing>0};
 }
 export function dailyGoal(targets:Targets[],metric:WidgetMetric,day:string):number|null{
  if(!['calories','protein','carbohydrates','total_fat'].includes(metric))return null;
@@ -32,10 +33,16 @@ export function dailyGoal(targets:Targets[],metric:WidgetMetric,day:string):numb
 }
 export function metricDaily(entries:LogEntry[],metric:WidgetMetric,day:string,weightKg:number){
  if(metric==='weight')return {value:weightKg,known:true,partial:false};
+ if(metric==='combined_macros'){
+  const parts=(['protein','carbohydrates','total_fat'] as const).map(k=>dailyAmount(entries,k,day));
+  const reported=parts.some(v=>v.known&&v.value!==null);
+  return {value:parts.reduce((sum,v,i)=>sum+(v.value??0)*([4,4,9][i]??0),0),known:reported,partial:parts.some(v=>v.partial||!v.known)};
+ }
  const found=entries.filter(e=>e.date===day);
  if(metric==='entries')return {value:found.length,known:true,partial:false};
  if(metric==='streak'){
-  let n=0;for(let i=0;i<365;i++){if(!entries.some(e=>e.date===shiftDate(day,-i)))break;n++;}
+  const start=day===new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)&&!found.length?shiftDate(day,-1):day;
+  let n=0;for(let i=0;i<365;i++){if(!entries.some(e=>e.date===shiftDate(start,-i)))break;n++;}
   return {value:n,known:true,partial:false};
  }
  return dailyAmount(entries,metric,day);
