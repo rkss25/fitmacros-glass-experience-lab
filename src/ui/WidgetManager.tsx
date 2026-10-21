@@ -17,7 +17,7 @@ const sugar:WidgetMetric[]=['total_sugars','added_sugars','sugar_alcohols'];
 const vitamins:WidgetMetric[]=nutrientKeys.filter(k=>k.startsWith('vitamin_'));
 const minerals:WidgetMetric[]=['calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','selenium','copper'];
 const known=new Set<WidgetMetric>([...core,...carb,...fat,...sugar,...vitamins,...minerals,...mandatoryGoals]);
-const extra:WidgetMetric[]=[...nutrientKeys,'weight','entries'].filter(metric=>!known.has(metric));
+const extra:WidgetMetric[]=([...nutrientKeys,'weight','entries'] as WidgetMetric[]).filter(metric=>!known.has(metric));
 const sections:Section[]=[
  {title:'Core Nutrition',metrics:core},{title:'Carbs',metrics:carb},
  {title:'Fats',metrics:fat},{title:'Sugar',metrics:sugar},
