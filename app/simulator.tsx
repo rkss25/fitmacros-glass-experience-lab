@@ -5,7 +5,7 @@ import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {colors,spacing} from '../src/ui/tokens';
 
 export default function Simulator(){
- return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader title="Simulator"
+ return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader route="/simulator" title="Simulator"
    progress={progress} actions={['settings']}/>}>
   <View style={{borderRadius:26,backgroundColor:'#FFFFFF',padding:spacing.xl,alignItems:'center',gap:spacing.md,marginTop:spacing.md}}>
    <View style={{width:64,height:64,borderRadius:32,backgroundColor:'#FFE8DC',

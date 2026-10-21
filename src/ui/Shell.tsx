@@ -1,5 +1,5 @@
-import React,{createContext,useCallback,useContext,useEffect,useState} from 'react';
-import {useRouter,type Href} from 'expo-router';
+import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
+import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X,Pencil} from 'lucide-react-native';
@@ -26,16 +26,30 @@ export function GlassSurface({children,style}:{children:React.ReactNode;style?:V
  if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#FFFFFF" style={style}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
 }
-type NavMotion={position:Animated.Value;move:(slot:number)=>void;actionWidth:Animated.Value;setActions:(count:number)=>void};
+type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};
+type NavMotion={position:Animated.Value;move:(slot:number)=>void;
+ registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
+ getHeader:(route:string)=>HeaderConfig|undefined};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
 export function NavMotionProvider({children}:{children:React.ReactNode}){
  const [position]=useState(()=>new Animated.Value(0));
- const [actionWidth]=useState(()=>new Animated.Value(0));
- const setActions=useCallback((count:number)=>{Animated.spring(actionWidth,{toValue:count?count*47+8:0,useNativeDriver:false,friction:10,tension:92}).start();},[actionWidth]);
- const move=useCallback((slot:number)=>{Animated.timing(position,{toValue:slot,duration:230,useNativeDriver:true}).start();},[position]);
- return <NavContext.Provider value={{position,move,actionWidth,setActions}}>{children}</NavContext.Provider>;
+ const lastNavTarget=useRef(0);
+ const handlers=useRef(new Map<string,HeaderConfig>());
+ const registerHeader=useCallback((route:string,config:HeaderConfig)=>{
+  handlers.current.set(route,config);
+  return ()=>{if(handlers.current.get(route)===config)handlers.current.delete(route);};
+ },[]);
+ const getHeader=useCallback((route:string)=>handlers.current.get(route),[]);
+ const move=useCallback((slot:number)=>{
+  if(lastNavTarget.current===slot)return;
+  lastNavTarget.current=slot;
+  Animated.spring(position,{toValue:slot,useNativeDriver:true,friction:9,tension:105}).start();
+ },[position]);
+ return <NavContext.Provider value={{position,move,registerHeader,getHeader}}>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/></View>
+ </NavContext.Provider>;
 }
 function NavBar({active}:{active:string}){
  const router=useRouter(),{width}=useWindowDimensions(),insets=useSafeAreaInsets(),logging=useLogging();
@@ -48,7 +62,7 @@ function NavBar({active}:{active:string}){
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
- const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3]});
+ const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
@@ -95,54 +109,124 @@ export function Logo({small=false}:{small?:boolean}){
 }
 type HeaderAction='share'|'notifications'|'settings'|'edit'|'close';
 const actionIcons={share:Share2,notifications:Bell,settings:Settings,edit:Pencil,close:X};
-function HeaderActionButton({action,onAction,opacity,onInteraction}:{
- action:HeaderAction;onAction:(action:HeaderAction)=>void;
- opacity:Animated.Value;onInteraction:()=>void;
-}){
- const Icon=actionIcons[action];
- return <Animated.View style={{opacity}}>
-  <Pressable accessibilityRole="button"
-   accessibilityLabel={action==='edit'?'Edit widgets':action.charAt(0).toUpperCase()+action.slice(1)}
-   onPressIn={onInteraction} onPress={()=>setTimeout(()=>onAction(action),130)}
-   style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
-   <Icon size={21} strokeWidth={2.35} color={colors.ink}/>
-  </Pressable>
- </Animated.View>;
+// The action pill stays mounted in NavMotionProvider while the screen routes change.
+const routeActions:Record<string,HeaderAction[]>={
+ '/today':['share','notifications','settings'],
+ '/insights':['share','edit','settings'],
+ '/library':['settings'],
+ '/simulator':['settings']
+};
+const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
+function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
+ const pathname=usePathname(),router=useRouter(),insets=useSafeAreaInsets();
+ const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
+ const actions=routeActions[pathname]??[];
+ const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
+ const [middleBlend]=useState(()=>new Animated.Value(pathname==='/insights'?1:0));
+ const {scale,trigger}=usePressPop();
+ const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
+ useEffect(()=>{
+  if(!actions.length)return;
+  Animated.spring(pillWidth,{toValue:actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH,
+   useNativeDriver:false,friction:11,tension:105}).start();
+ },[actions.length,pillWidth]);
+ useEffect(()=>{
+  Animated.timing(middleBlend,{toValue:pathname==='/insights'?1:0,
+   duration:165,useNativeDriver:true}).start();
+ },[pathname,middleBlend]);
+ if(!actions.length)return null;
+ const handle=(action:HeaderAction)=>{
+  const header=getHeader(pathname);
+  if(action==='settings')router.push('/settings');
+  if(action==='edit')header?.onEdit?.();
+  if(action==='close')header?.onClose?.();
+  if(action==='notifications')setNotice('notifications');
+  if(action==='share'){
+   const message=header?.shareText??'https://fitmacros-glass-experience-lab.vercel.app';
+   const share=async()=>{
+    try{
+     if(Platform.OS!=='web'){await Share.share({message});return;}
+     if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros',text:message});return;}
+     if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(message);setNotice('share');return;}
+     setNotice('share');
+    }catch{setNotice('share');}
+   };
+   void share();
+  }
+ };
+ const short=actions.length===1;
+ const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
+ const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
+ return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
+  height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
+  <Animated.View testID="header-action-pill" style={{position:'absolute',top:Math.max(insets.top,8)+5,
+   right,width:pillWidth,height:52,borderRadius:30,overflow:'hidden',
+   transform:[{scale}]}}>
+   <GlassSurface style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
+    borderRadius:30,overflow:'hidden'}}>
+    <View style={{flexDirection:'row',gap:3,padding:4,height:52}}>
+     <Pressable accessibilityRole="button" accessibilityLabel="Share" disabled={short}
+      onPressIn={trigger} onPress={()=>handle('share')}
+      style={buttonStyle}><Share2 color={colors.ink} size={21} strokeWidth={2.35}/></Pressable>
+     <View style={{width:44,height:44}}>
+      <Animated.View pointerEvents={pathname==='/insights'?'none':'auto'}
+       style={{position:'absolute',top:0,left:0,opacity:middleBlend.interpolate({inputRange:[0,1],outputRange:[1,0]})}}>
+       <Pressable accessibilityRole="button" accessibilityLabel="Notifications"
+        disabled={short||pathname==='/insights'} onPressIn={trigger}
+        onPress={()=>handle('notifications')} style={buttonStyle}>
+        <Bell size={21} strokeWidth={2.35} color={colors.ink}/>
+       </Pressable>
+      </Animated.View>
+      <Animated.View pointerEvents={pathname==='/insights'?'auto':'none'}
+       style={{position:'absolute',top:0,left:0,opacity:middleBlend}}>
+       <Pressable accessibilityRole="button" accessibilityLabel="Edit widgets"
+        disabled={short||pathname!=='/insights'} onPressIn={trigger}
+        onPress={()=>handle('edit')} style={buttonStyle}>
+        <Pencil size={21} strokeWidth={2.35} color={colors.ink}/>
+       </Pressable>
+      </Animated.View>
+     </View>
+     <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPressIn={trigger}
+      onPress={()=>handle('settings')} style={buttonStyle}>
+      <Settings color={colors.ink} size={21} strokeWidth={2.35}/>
+     </Pressable>
+    </View>
+   </GlassSurface>
+  </Animated.View>
+  <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
+   <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
+    <View style={{backgroundColor:'#FFFFFF',borderRadius:25,padding:22,gap:12,maxWidth:440,
+     alignSelf:'center',width:'100%'}}>
+     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+      <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>
+       {notice==='notifications'?'Notifications':'Share fitmacros'}
+      </Text>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close dialog"
+       onPress={()=>setNotice(null)}
+       style={{width:44,height:44,borderRadius:22,backgroundColor:'#F3F5F3',
+        alignItems:'center',justifyContent:'center'}}>
+       <X size={20} color={colors.ink}/>
+      </Pressable>
+     </View>
+     <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
+      {notice==='notifications'?'No notifications for this demo account yet.':
+       'Shared text copied when available; use your device share options if copying is unavailable.'}
+     </Text>
+    </View>
+   </View>
+  </Modal>
+ </View>;
 }
-export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress}:{
+export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress}:{
+ route:'/today'|'/insights'|'/library'|'/simulator';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;
 }){
- const router=useRouter(),[notice,setNotice]=useState<'notifications'|'share'|null>(null);
- const {scale:pillScale,trigger:animatePill}=usePressPop();
- const motion=useContext(NavContext);
- const [localWidth]=useState(()=>new Animated.Value(actions.length*47+8));
- const widthMotion=motion?.actionWidth??localWidth;
- const actionSignature=actions.join(',');
- const sharedSetActions=motion?.setActions;
- const [iconsOpacity]=useState(()=>new Animated.Value(0));
+ const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
  useEffect(()=>{
-  if(sharedSetActions)sharedSetActions(actions.length);
-  else Animated.spring(localWidth,{toValue:actions.length*47+8,useNativeDriver:false}).start();
-  iconsOpacity.setValue(0);
-  Animated.timing(iconsOpacity,{toValue:1,duration:190,useNativeDriver:true}).start();
- },[actionSignature,sharedSetActions,localWidth,iconsOpacity,actions.length]);
- const share=async()=>{
-  const message=shareText??'https://fitmacros-glass-experience-lab.vercel.app';
-  try{
-   if(Platform.OS!=='web'){await Share.share({message});return;}
-   if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros',text:message});return;}
-   if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(message);setNotice('share');return;}
-   setNotice('share');
-  }catch{setNotice('share');}
- };
- const doAction=(action:HeaderAction)=>{
-  if(action==='settings')router.push('/settings');
-  if(action==='edit')onEdit?.();
-  if(action==='close')onClose?.();
-  if(action==='notifications')setNotice('notifications');
-  if(action==='share')void share();
- };
+  if(!registerHeader)return;
+  return registerHeader(route,{onEdit,onClose,shareText});
+ },[registerHeader,route,onEdit,onClose,shareText]);
  const motionState=headerTransition((progress??0)*170);
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
   gap:spacing.sm,minHeight:62}}>
@@ -158,30 +242,7 @@ export function ScreenHeader({title,actions=[],onEdit,onClose,shareText,subtitle
     {subtitle}
    </Animated.Text>}
   </View>
-  {actions.length>0&&<Animated.View testID="header-action-pill" style={{width:widthMotion,
-   overflow:'hidden',borderRadius:30,transform:[{scale:pillScale}]}}>
-   <GlassSurface style={{flexDirection:'row',gap:3,borderRadius:30,padding:4,alignSelf:'flex-end'}}>
-    {actions.map(action=><HeaderActionButton key={action} action={action} onAction={doAction}
-     onInteraction={animatePill} opacity={iconsOpacity}/>)}
-   </GlassSurface>
-  </Animated.View>}
-  <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
-   <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
-    <View style={{backgroundColor:'#FFFFFF',borderRadius:25,padding:22,gap:12,maxWidth:440,alignSelf:'center',width:'100%'}}>
-     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-      <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>{notice==='notifications'?'Notifications':'Share fitmacros'}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close dialog" onPress={()=>setNotice(null)}
-       style={{width:44,height:44,borderRadius:22,backgroundColor:'#F3F5F3',alignItems:'center',justifyContent:'center'}}>
-       <X size={20} color={colors.ink}/>
-      </Pressable>
-     </View>
-     <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
-      {notice==='notifications'?'No notifications for this demo account yet.':
-       'Shared text copied when available; use your device share options if copying is unavailable.'}
-     </Text>
-    </View>
-   </View>
-  </Modal>
+  {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>}
  </View>;
 }
 function DesktopSidebar({active}:{active:string}){
@@ -231,7 +292,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-   <EdgeBlur edge="top" height={Math.max(insets.top,8)+58}/>
+   <EdgeBlur edge="top" height={Math.max(insets.top,8)+57}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170))):stickyHeader}</View>
   </View>}
   {!wide&&!focused&&!logging.isOpen&&<>

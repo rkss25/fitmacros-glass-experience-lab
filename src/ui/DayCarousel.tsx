@@ -22,7 +22,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  useEffect(()=>{
   if(indexRef.current!==index){
    indexRef.current=index;
-   Animated.spring(highlight,{toValue:index,useNativeDriver:true,friction:9,tension:95}).start();
+   Animated.spring(highlight,{toValue:index,useNativeDriver:true,friction:9,tension:110}).start();
   }
  },[index,highlight]);
  // Recenter only when the displayed WEEK changes. A weekday tap must not reset scroll mid-gesture.
@@ -56,10 +56,10 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
    scrollEventThrottle={16} onLayout={()=>pager.current?.scrollTo({x:viewport,animated:false})}
    onMomentumScrollEnd={settle}
    onScrollEndDrag={e=>{if(Math.abs(e.nativeEvent.velocity?.x??0)<.06)settle(e);}}>
-   {pages.map((anchor,page)=><View key={page} style={{width:viewport,height:70,flexDirection:'row',alignItems:'center'}}>
+   {pages.map((anchor,page)=><View key={page} testID="weekly-date-page" style={{width:viewport,height:70,flexDirection:'row',alignItems:'center',overflow:'hidden'}}>
     <Animated.View pointerEvents="none" style={{position:'absolute',top:3,left:(slot-pill)/2,
      width:pill,height:61,borderRadius:20,overflow:'hidden',
-     transform:[{translateX:highlight.interpolate({inputRange:[0,6],outputRange:[0,slot*6]})}]}}>
+     transform:[{translateX:highlight.interpolate({inputRange:[0,6],outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
      <View testID="date-selection-fill" style={{flex:1,backgroundColor:colors.accent,
       borderRadius:20}}/>
     </Animated.View>

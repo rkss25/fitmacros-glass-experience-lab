@@ -19,7 +19,7 @@ export default function Insights(){
  const widgetWidth=(usableWidth-spacing.widgetGap)/2;
  const days=useMemo(()=>weekDates(today),[today]);
  const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
- return <Shell active="/insights" stickyHeader={progress=><ScreenHeader title="Insights" progress={progress}
+ return <Shell active="/insights" stickyHeader={progress=><ScreenHeader route="/insights" title="Insights" progress={progress}
    actions={['share','edit','settings']} onEdit={()=>setEditing(true)}
    shareText="My fitmacros nutrition insights"/>}>
   <View style={{height:spacing.sm}}/>

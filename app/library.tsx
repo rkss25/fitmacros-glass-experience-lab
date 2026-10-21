@@ -15,7 +15,7 @@ export default function Library(){
   const found=searchFoods(foodCatalog,query,Math.max(limit,80));
   return found.filter(f=>category==='All'||(category==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));
  },[category,limit,query]);
- return <Shell active="/library" stickyHeader={progress=><ScreenHeader title="Library"
+ return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
    progress={progress} actions={['settings']}/>}>
   <Text style={{fontSize:13,color:'#8E9A91',marginTop:spacing.xs,marginBottom:spacing.base}}>{bundledFoodCount.toLocaleString()} USDA foods on this device</Text>
   <View style={{backgroundColor:'#E9ECEA',borderRadius:15,paddingHorizontal:14,minHeight:54,

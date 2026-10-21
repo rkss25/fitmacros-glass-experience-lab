@@ -5,12 +5,12 @@ import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 /** Shared non-interactive fade-blur chrome for screen and modal headers. */
 export function EdgeBlur({edge,height}:{edge:'top'|'bottom';height:number}){
  const mask=edge==='top'?
-  'linear-gradient(to bottom,black 38%,transparent 100%)':
+  'linear-gradient(to bottom,black 0%,black 76%,rgba(0,0,0,.7) 86%,transparent 100%)':
   'linear-gradient(to bottom,transparent 0%,black 65%)';
  return <View testID={edge+'-navigation-blur'} pointerEvents="none" style={{
   position:'absolute',left:0,right:0,[edge]:0,height,
   ...(Platform.OS==='web'?({
-   backgroundColor:'rgba(238,240,241,.20)',
+   backgroundColor:'rgba(238,240,241,.15)',
    backdropFilter:'blur(17px)',WebkitBackdropFilter:'blur(17px)',
    maskImage:mask,WebkitMaskImage:mask,
   } as unknown as ViewStyle):{backgroundColor:'rgba(238,240,241,.06)'})
