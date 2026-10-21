@@ -29,12 +29,21 @@ test('header fade ends at action pill, weekly selections remain clipped, and the
  });
  expect(Math.abs(geometry.fadeBottom-geometry.pillBottom)).toBeLessThan(8);
  expect(geometry.mask).toContain('linear-gradient');
- expect(geometry.fill).toContain('0.82');
- expect(geometry.blur).toContain('32px');
+ expect(geometry.fill).toContain('0.97');
+ expect(geometry.blur).toContain('42px');
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
  for(const pagePanel of await pages.all())expect(await pagePanel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');
  await expect(page.getByTestId('bottom-active-indicator')).toBeVisible();
+ // Keep the concealment gradual, but fully hide the calendar under the title.
+ const scroller=page.getByTestId('screen-scroll');
+ await scroller.evaluate(node=>{node.scrollTop=94;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
+ await scroller.evaluate(node=>{node.scrollTop=180;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(page.getByTestId('compact-header-date')).toBeVisible();
+ await page.screenshot({path:'test-results/food-logs-strong-header-fade.png'});
+ await scroller.evaluate(node=>{node.scrollTop=0;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
 });
 test('detail charts render a baseline, with bars anchored to it and dates below it',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();

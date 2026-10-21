@@ -1,31 +1,47 @@
 import {test,expect} from '@playwright/test';
-test('weekly swipe selects actual day and keeps totals in sync with selected typography',async({page},testInfo)=>{
- test.skip(testInfo.project.name!=='mobile','Mobile layout');
+
+// Use a real mobile touch stream, not a click on the pre-painted neighboring pill.
+async function swipeCalendar(page:import('@playwright/test').Page,direction:'previous'|'next'){
+ const calendar=page.getByTestId('daily-date-carousel').filter({visible:true}).last();
+ const bounds=await calendar.boundingBox();
+ expect(bounds).toBeTruthy();
+ const cdp=await page.context().newCDPSession(page);
+ const y=bounds!.y+bounds!.height/2;
+ const start=bounds!.x+bounds!.width*(direction==='previous'?.23:.77);
+ const end=bounds!.x+bounds!.width*(direction==='previous'?.77:.23);
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:start,y}]});
+ for(let i=1;i<=8;i++){
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start+(end-start)*i/8,y}]});
+  await page.waitForTimeout(16); // Physically paced touch moves, not an app-state timeout.
+ }
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await cdp.detach();
+}
+test('weekly swipes commit the actual day, totals, and header date in both directions',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile','Mobile touch behavior');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.goto('/today?day=2026-10-21');
  const calendar=page.getByTestId('daily-date-carousel').filter({visible:true}).last();
- await expect(calendar).toBeVisible();
- await expect(calendar.getByRole('button',{name:'View Wed Oct 21 2026'})).toHaveAttribute('aria-selected','true');
- const current=await calendar.locator('[aria-selected="true"]').first().getAttribute('aria-label');
  const calories=page.getByTestId('metric-daily-calories');
+ await expect(calendar.getByRole('button',{name:'View Wed Oct 21 2026'})).toHaveAttribute('aria-current','date');
+ await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);
  const before=await calories.innerText();
- const rect=await calendar.boundingBox();expect(rect).toBeTruthy();
- const cdp=await page.context().newCDPSession(page);
- const y=rect!.y+rect!.height/2,start=rect!.x+rect!.width*.23,end=rect!.x+rect!.width*.79;
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:start,y}]});
- for(let i=1;i<=8;i++)await cdp.send('Input.dispatchTouchEvent',{
-  type:'touchMove',touchPoints:[{x:start+(end-start)*i/8,y}]});
- await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
- await expect(calendar.getByRole('button',{name:'View Wed Oct 14 2026'})).toHaveAttribute('aria-selected','true');
+ await swipeCalendar(page,'previous');
+ await expect(calendar.getByRole('button',{name:'View Wed Oct 14 2026'})).toHaveAttribute('aria-current','date');
+ await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);
  await expect.poll(async()=>calories.innerText()).not.toBe(before);
- await expect.poll(async()=>calendar.locator('[aria-selected="true"]').first().getAttribute('aria-label')).not.toBe(current);
- const selectedCell=calendar.locator('[aria-selected="true"]').first();
- expect(await selectedCell.evaluate(el=>[...el.querySelectorAll('*')].some(child=>
+ const selectedCell=calendar.locator('[aria-current="date"]');
+ expect(await selectedCell.evaluate(el=>[...el.querySelectorAll('*')].every(child=>
   getComputedStyle(child).color==='rgb(255, 255, 255)'))).toBe(true);
- await expect(calories).toBeVisible();
- const date=await calendar.locator('[aria-selected="true"]').first().getAttribute('aria-label');
- expect(date).toContain('Oct 14 2026');
- expect(await calories.innerText()).not.toBe(before);
+ const scroller=page.getByTestId('screen-scroll');
+ await scroller.evaluate(node=>{node.scrollTop=185;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(page.getByTestId('compact-header-date')).toContainText('Oct 14');
+ await scroller.evaluate(node=>{node.scrollTop=0;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
+ await swipeCalendar(page,'next');
+ await expect(calendar.getByRole('button',{name:'View Wed Oct 21 2026'})).toHaveAttribute('aria-current','date');
+ await expect.poll(async()=>calories.innerText()).toBe(before);
+ await expect(calendar.locator('[aria-current="date"]')).toHaveCount(1);
 });
 test('bottom navigation highlight keeps its DOM instance and translates after navigation',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile layout');

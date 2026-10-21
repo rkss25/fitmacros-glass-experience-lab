@@ -7,13 +7,15 @@ import {swipeWeekDecision} from './weekSwipe';
 export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:string)=>void}){
  const {width}=useWindowDimensions();
  const viewport=Math.min(690,Math.max(280,width>=1024?690:width-2*spacing.screen));
- const index=weekdayIndex(selected),slot=viewport/7,pill=Math.min(48,slot-3);
+ // Flight freezes only the painted strip during the slide; selected remains the single diary authority.
+ const [flight,setFlight]=useState<string|null>(null);
+ const index=weekdayIndex(flight??selected),slot=viewport/7,pill=Math.min(48,slot-3);
  const [offset]=useState(()=>new Animated.Value(-viewport));
  const [highlight]=useState(()=>new Animated.Value(index));
  const lastIndex=useRef(index);
  const [moving,setMoving]=useState(false);
  const today=new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
- useLayoutEffect(()=>{offset.setValue(-viewport);},[selected,viewport,offset]);
+ useLayoutEffect(()=>{if(!flight)offset.setValue(-viewport);},[selected,viewport,offset,flight]);
  React.useEffect(()=>{
   if(lastIndex.current===index)return;
   lastIndex.current=index;
@@ -35,13 +37,16 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      friction:11,tension:115}).start();
     return;
    }
+   // Commit on gesture release, never after an animation callback. All nutrient data
+   // and the compact date are derived from this one selected ISO date immediately.
    setMoving(true);
+   setFlight(selected);
+   onSelect(decision.selected);
    Animated.timing(offset,{toValue:-viewport*(decision.delta+1),
     duration:190,easing:Easing.out(Easing.cubic),useNativeDriver:true})
-    .start(({finished})=>{
+    .start(()=>{
      setMoving(false);
-     if(finished)onSelect(decision.selected);
-     else offset.setValue(-viewport);
+     setFlight(null);
     });
   },
   onPanResponderTerminate:()=>{
@@ -52,7 +57,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  }),[offset,onSelect,selected,viewport,moving]);
  const pages=[-1,0,1].map(n=>({page:n,week:weekDates(
   // Use the selected date itself to retain weekday during week changes.
-  new Date(Date.parse(selected+'T12:00:00Z')+n*7*86400000).toISOString().slice(0,10)
+  new Date(Date.parse((flight??selected)+'T12:00:00Z')+n*7*86400000).toISOString().slice(0,10)
  )}));
  return <View testID="daily-date-carousel" {...responder.panHandlers}
   style={{alignSelf:'center',width:viewport,height:72,marginBottom:spacing.sm,
@@ -71,10 +76,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
     </Animated.View>
     {week.map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),highlighted=i===index;
-     const active=page===0&&highlighted,isToday=day===today;
+     const active=day===selected,isToday=day===today;
      return <Pressable key={day} accessibilityRole="button"
       accessibilityLabel={'View '+date.toDateString()}
-      accessibilityState={{selected:active}} onPress={()=>{if(!moving)onSelect(day);}}
+      accessibilityState={{selected:active}} aria-current={active?'date':undefined}
+      onPress={()=>{if(!moving)onSelect(day);}}
       style={{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3}}>
       <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
        color:highlighted?'#FFFFFF':isToday?colors.accent:colors.muted}}>
