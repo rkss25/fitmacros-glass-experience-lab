@@ -23,14 +23,21 @@ test('header fade ends at action pill, weekly selections remain clipped, and the
  const geometry=await page.evaluate(()=>{
   const pill=document.querySelector('[data-testid="header-action-pill"]') as HTMLElement;
   const blur=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
+  const bottom=document.querySelector('[data-testid="bottom-navigation-blur"]') as HTMLElement;
   return {pillBottom:pill.getBoundingClientRect().bottom,fadeBottom:blur.getBoundingClientRect().bottom,
    mask:getComputedStyle(blur).maskImage,fill:getComputedStyle(blur).backgroundColor,
-   blur:getComputedStyle(blur).backdropFilter};
+   blur:getComputedStyle(blur).backdropFilter,
+   bottomFill:getComputedStyle(bottom).backgroundColor,
+   bottomBlur:getComputedStyle(bottom).backdropFilter};
  });
  expect(Math.abs(geometry.fadeBottom-geometry.pillBottom)).toBeLessThan(8);
  expect(geometry.mask).toContain('linear-gradient');
- expect(geometry.fill).toContain('0.97');
- expect(geometry.blur).toContain('42px');
+ // The top must diffuse underlying calendar colors like the already-approved bottom,
+ // not flatten them with an almost opaque gray overlay.
+ expect(geometry.fill).toBe(geometry.bottomFill);
+ expect(geometry.blur).toBe(geometry.bottomBlur);
+ expect(geometry.fill).toContain('0.12');
+ expect(geometry.blur).toContain('17px');
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
  for(const pagePanel of await pages.all())expect(await pagePanel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');
