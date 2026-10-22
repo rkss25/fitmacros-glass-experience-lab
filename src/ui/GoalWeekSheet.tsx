@@ -5,7 +5,7 @@ import {dateKey,widgetLabel} from '../domain/logic';
 import type {Meal,NutrientKey} from '../domain/types';
 import {OverlaySheet} from './NutritionFacts';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
-import {colors,mealColors,metricColor,spacing,radii} from './tokens';
+import {colors,mealColors,metricColor,radii} from './tokens';
 import {startOfWeek} from './weekCalendar';
 import {TrendChart} from './TrendChart';
 import {PeriodNavPill} from './PeriodNavPill';
