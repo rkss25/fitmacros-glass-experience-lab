@@ -42,7 +42,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16)),[dim]=useState(()=>new Animated.Value(0));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
- const closing=useRef(false);
+ const [closing,setClosing]=useState(false);
  useEffect(()=>{
   if(!visible)return;
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
@@ -57,7 +57,6 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
-  closing.current=false;
   entrance.setValue(reduceMotion?0:open?8:16);drag.setValue(0);dim.setValue(0);
   Animated.parallel([
    Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:10,tension:105}),
@@ -74,14 +73,14 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
  },[visible,open,anchorRef,width,height,keyboardHeight]);
  const requestClose=useCallback(()=>{
-  if(closing.current)return;
-  closing.current=true;
-  if(reduceMotion){onClose();return;}
+  if(closing)return;
+  setClosing(true);
+  if(reduceMotion){setClosing(false);onClose();return;}
   Animated.parallel([
    Animated.timing(dim,{toValue:0,duration:motion.floatingExit,useNativeDriver:true}),
    Animated.timing(entrance,{toValue:open?8:14,duration:motion.floatingExit,useNativeDriver:true})
-  ]).start(({finished})=>{if(finished)onClose();else closing.current=false;});
- },[reduceMotion,onClose,dim,entrance,open]);
+  ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
+ },[closing,reduceMotion,onClose,dim,entrance,open]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
