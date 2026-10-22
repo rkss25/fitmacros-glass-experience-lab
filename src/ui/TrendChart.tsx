@@ -12,7 +12,7 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
  unit='',stacks,stackColors,compact=false,showYAxis=false,period='Weekly'}:Props){
  const [plotWidth,setPlotWidth]=useState(0);
  const plotHeight=Math.max(42,height-34);
- const axis=chartAxis(points);
+ const axis=chartAxis(points,target);
  const ceiling=axis.max;
  const gap=compact?7:3;
  const scaled=!compact||showYAxis;
@@ -41,10 +41,10 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
    {scaled&&<View testID="chart-y-axis-line" pointerEvents="none"
     style={{position:'absolute',left:axisWidth+leftInset,top:0,
      width:1,height:plotHeight,backgroundColor:'#B9C2CC'}}/>}
-   {target!=null&&target>0&&target<=ceiling&&!compact&&<View pointerEvents="none"
+   {target!=null&&target>0&&Number.isFinite(target)&&!compact&&<View testID="chart-goal-line" pointerEvents="none"
     style={{position:'absolute',top:(1-target/ceiling)*(plotHeight-1),
      left:axisWidth+leftInset,right:0,borderTopColor:colors.accent,
-     borderTopWidth:1,borderStyle:'dashed'}}/>}
+     borderTopWidth:1.5,borderStyle:'dashed',zIndex:1}}/>}
    <View style={{height:plotHeight-1,flexDirection:'row',alignItems:'flex-end',
     marginLeft:leftInset,gap}}>
     {points.map((point,i)=>{

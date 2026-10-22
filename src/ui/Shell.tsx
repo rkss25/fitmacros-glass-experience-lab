@@ -18,13 +18,13 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
-const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(222,226,231,.73)':'rgba(229,234,238,.65)',
+const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(250,252,250,.62)':'rgba(250,252,250,.70)',
  borderWidth:0,
- ...(Platform.OS==='web'?({backdropFilter:'blur(24px) saturate(175%)',
- WebkitBackdropFilter:'blur(24px) saturate(175%)',
- boxShadow:'inset 0 2px 2px rgba(255,255,255,.97), inset 0 -2px 2px rgba(255,255,255,.94), 0 5px 16px rgba(54,66,78,.16)'} as unknown as ViewStyle):{})};
+ ...(Platform.OS==='web'?({backdropFilter:'blur(20px) saturate(120%)',
+ WebkitBackdropFilter:'blur(20px) saturate(120%)',
+ boxShadow:'0 2px 12px rgba(36,51,43,.07)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#DFE5EB"
+ if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#F7FAF8"
   style={style}>{children}</GlassView>;
  return <View style={[glass,style]}>{children}</View>;
 }
@@ -83,8 +83,9 @@ function NavBar({active}:{active:string}){
      height:57,borderRadius:29,transform:[{translateX}]}}>
      <View testID="bottom-indicator-glass" style={{flex:1,borderRadius:29,overflow:'hidden',
       borderWidth:0,
-      backgroundColor:'rgba(178,192,206,.40)',
-      ...(Platform.OS==='web'?{boxShadow:'inset 0 2px 2px rgba(255,255,255,.92), inset 0 -2px 2px rgba(255,255,255,.88), 0 1px 4px rgba(75,88,99,.10)'}:{})}}/>
+      backgroundColor:'rgba(63,117,101,.13)',borderWidth:1,
+      borderColor:'rgba(63,117,101,.18)',
+      ...(Platform.OS==='web'?{boxShadow:'0 1px 4px rgba(36,51,43,.07)'}:{})}}/>
     </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"

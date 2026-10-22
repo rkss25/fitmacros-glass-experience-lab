@@ -11,7 +11,7 @@ import {MealSection} from '../src/ui/MealSection';
 import {DayCarousel} from '../src/ui/DayCarousel';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
-import {displayNumber} from '../src/ui/metricMath';
+import {displayNumber,shiftDate} from '../src/ui/metricMath';
 import {NutritionFacts,NutrientTotalsSheet,OverlaySheet} from '../src/ui/NutritionFacts';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
@@ -36,9 +36,11 @@ export default function Today(){
  return <Diary key={key} initialDay={key}/>;
 }
 function Diary({initialDay}:{initialDay:string}){
- const router=useRouter(),{state,deleteEntry}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
+ const router=useRouter(),{state,deleteEntry,addEntry}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
+ const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
+ const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
  const entries=state.entries.filter(e=>e.date===selected);
@@ -52,6 +54,12 @@ function Diary({initialDay}:{initialDay:string}){
  const goalsWidth=wide?Math.min(420,usableWidth*.40):usableWidth;
  const widgetWidth=(goalsWidth-spacing.widgetGap)/2;
  const add=(meal:Meal)=>logging.open({day:selected,meal});
+ const copyMeal=(foods:LogEntry[])=>{
+  const tomorrow=shiftDate(selected,1),stamp=Date.now();
+  foods.forEach((entry,i)=>addEntry({...entry,id:'copied-'+stamp+'-'+i+'-'+Math.random().toString(36).slice(2),
+   date:tomorrow,createdAt:stamp+i}));
+  setCopyFeedback(foods.length+' '+(foods.length===1?'food':'foods')+' copied to '+formatLogDate(tomorrow));
+ };
  const edit=(entry:LogEntry)=>{setFood(null);router.push({pathname:'/food-log',params:{entryId:entry.id,day:selected}});};
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbs '+displayNumber(totals.carbohydrates)+' g · Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Food Logs"
@@ -89,10 +97,16 @@ function Diary({initialDay}:{initialDay:string}){
    {meals.map(meal=>{
     const foods=entries.filter(e=>e.meal===meal).sort((a,b)=>a.createdAt-b.createdAt);
     return <MealSection key={meal} meal={meal} foods={foods} totals={foods.length?aggregate(foods):null}
-     onAdd={()=>add(meal)} onDetails={setFood} onDelete={setPendingDelete}/>;
+     onAdd={()=>add(meal)} onDetails={setFood} onDelete={setPendingDelete}
+     onCopy={()=>copyMeal(foods)} onDeleteAll={()=>setPendingDeleteMeal(meal)}/>;
    })}
   </View>
   </View>
+  {copyFeedback!==''&&<Pressable accessibilityRole="button" accessibilityLabel="Dismiss copy confirmation"
+   onPress={()=>setCopyFeedback('')} style={{paddingVertical:10,paddingHorizontal:14,
+    borderRadius:14,backgroundColor:'#E5F1EA',marginVertical:8}}>
+   <Text accessibilityRole="alert" style={{color:colors.forestDeep,fontSize:13}}>{copyFeedback} · Dismiss</Text>
+  </Pressable>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
   <OverlaySheet visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'}>
@@ -112,16 +126,23 @@ function Diary({initialDay}:{initialDay:string}){
     <NutritionFacts nutrients={food.nutrients} source={foodCatalog.find(f=>f.id===food.foodId)?.source??'Saved food snapshot'}/>
    </View>}
   </OverlaySheet>
-  <OverlaySheet visible={pendingDelete!==null} onClose={()=>setPendingDelete(null)} title="Delete logged food?" presentation="confirmation">
-   <Text style={{fontSize:15,lineHeight:23,color:colors.muted}}>{pendingDelete?.foodName} will be removed from {pendingDelete?formatLogDate(pendingDelete.date):''}.</Text>
-   <View style={{flexDirection:'row',gap:10,marginTop:22,marginBottom:4}}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion" onPress={()=>setPendingDelete(null)}
-     style={{flex:1,minHeight:46,borderRadius:23,backgroundColor:'#E7EBEE',alignItems:'center',justifyContent:'center'}}>
+  <OverlaySheet visible={pendingDelete!==null||pendingDeleteMeal!==null}
+   onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
+   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} presentation="confirmation">
+   <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>
+    {pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
+     pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
+   </Text>
+   <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion" onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
+     style={{flex:1,minHeight:42,borderRadius:21,backgroundColor:'#F0F1EF',alignItems:'center',justifyContent:'center'}}>
      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
     </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete" onPress={()=>{if(pendingDelete)deleteEntry(pendingDelete.id);setPendingDelete(null);}}
-     style={{flex:1,minHeight:46,borderRadius:23,backgroundColor:colors.danger,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{fontWeight:'600',color:'#FFFFFF'}}>Delete food</Text>
+    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete" onPress={()=>{if(pendingDeleteMeal)entries.filter(e=>e.meal===pendingDeleteMeal).forEach(e=>deleteEntry(e.id));
+      else if(pendingDelete)deleteEntry(pendingDelete.id);
+      setPendingDelete(null);setPendingDeleteMeal(null);}}
+     style={{flex:1,minHeight:42,borderRadius:21,backgroundColor:colors.danger,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{fontWeight:'600',color:'#FFFFFF'}}>{pendingDeleteMeal?'Delete All':'Delete food'}</Text>
     </Pressable>
    </View>
   </OverlaySheet>

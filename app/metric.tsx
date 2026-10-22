@@ -123,7 +123,7 @@ export default function MetricDetail(){
     padding:4,marginBottom:spacing.base,overflow:'hidden',flexDirection:'row',
     ...(Platform.OS==='web'?{backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)'}:{})}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
-    height:41,width:segmentWidth,borderRadius:22,backgroundColor:'rgba(218,223,230,.85)',
+    height:41,width:segmentWidth,borderRadius:22,backgroundColor:'rgba(63,117,101,.14)',
     transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}/>}
    {horizons.map(name=><Pressable key={name} accessibilityRole="button" accessibilityLabel={name+' view'}
     accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}

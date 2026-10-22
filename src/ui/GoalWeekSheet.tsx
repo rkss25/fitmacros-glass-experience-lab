@@ -41,12 +41,12 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
  });
  const total=active.total;
  const headline=active.hasEntries&&!active.known?'—':displayNumber(total);
- return <OverlaySheet visible onClose={onClose} presentation="floating" title={widgetLabel(metric)}>
-  <View style={{gap:spacing.md,paddingBottom:spacing.sm}}>
+ return <OverlaySheet visible onClose={onClose} presentation="compact" title={widgetLabel(metric)}>
+  <View style={{gap:8,paddingBottom:0}}>
    <View testID="week-consumed-goal" style={{gap:3}}>
     <View style={{flexDirection:'row',alignItems:'baseline',gap:8}}>
-     <Text style={{fontSize:27,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
-     <Text style={{fontSize:16,color:colors.muted}}>
+     <Text style={{fontSize:25,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
+     <Text style={{fontSize:14,color:colors.muted}}>
       {goal==null?' '+unit:' / '+displayNumber(goal)+' '+unit}
      </Text>
     </View>
@@ -56,28 +56,28 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      {goal!=null?' · Consumed / Goal':''}
     </Text>
    </View>
-   <View testID="week-meal-legend" style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.sm,rowGap:spacing.sm}}>
+   <View testID="week-meal-legend" style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:6}}>
     {MEALS.map((meal,i)=>{
      const amount=active.parts[i]??0;
      const share=total>0?Math.round(amount/total*100):0;
-     return <View key={meal} style={{width:'48%',minHeight:72,backgroundColor:colors.paper,
-      borderRadius:20,padding:spacing.sm,justifyContent:'center',gap:5}}>
+     return <View key={meal} style={{width:'49%',minHeight:57,backgroundColor:colors.paper,
+      borderRadius:14,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
        <View style={{width:10,height:10,borderRadius:6,backgroundColor:mealPalette[i]}}/>
-       <Text style={{fontSize:13,color:colors.ink}}>{meal}</Text>
+       <Text style={{fontSize:12,color:colors.ink}}>{meal}</Text>
       </View>
       <View style={{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:4}}>
-       <Text numberOfLines={1} style={{fontSize:15,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+       <Text numberOfLines={1} style={{flex:1,fontSize:14,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
         {active.hasEntries&&!active.known?'—':displayNumber(amount)+' '+unit}
        </Text>
-       <Text style={{fontSize:12,color:colors.muted}}>{active.hasEntries?share+'%':'—'}</Text>
+       <Text style={{width:36,textAlign:'right',fontSize:11,color:colors.muted}}>{active.hasEntries?share+'%':'—'}</Text>
       </View>
      </View>;
     })}
    </View>
-   <View style={{backgroundColor:colors.paper,borderRadius:radii.card,padding:spacing.md,gap:spacing.sm}}>
+   <View testID="week-chart-card" style={{backgroundColor:colors.paper,borderRadius:radii.card,padding:11,gap:5}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)} by Meal</Text>
+     <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)} by Meal</Text>
      {goal!=null&&<Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>
       {displayNumber(goal)} {unit} goal
      </Text>}
@@ -86,13 +86,13 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
       .toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),value:item.total,
       known:item.known,partial:item.partial}))}
      stacks={data.map(item=>item.parts)} stackColors={mealPalette}
-     color={color} period="Weekly" height={182} unit={unit}
+     color={color} target={goal} period="Weekly" height={150} unit={unit}
      selectedIndex={data.findIndex(item=>item.date===selected)}
      onSelect={i=>{if(!data[i]!.future)setSelected(data[i]!.date);}}/>
-    <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
-     label={periodRangeLabel(selected,'Weekly')}
-     onPrevious={()=>navigate(-1)} onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
    </View>
+   <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
+    label={periodRangeLabel(selected,'Weekly')}
+    onPrevious={()=>navigate(-1)} onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
    {active.partial&&<Text style={{fontSize:12,color:colors.muted}}>
     Partial nutrition: some foods have unreported values.
    </Text>}

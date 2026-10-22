@@ -1,20 +1,15 @@
 /** Consistent count of chart ticks, with values recomputed from the visible period only. */
 export type AxisPoint={value:number;known:boolean};
 export type PeriodAxis='Weekly'|'Monthly'|'Yearly';
-export function chartAxis(points:AxisPoint[]){
+export function chartAxis(points:AxisPoint[],target:number|null=null){
  const observed=points.filter(p=>p.known&&Number.isFinite(p.value)&&p.value>=0)
   .map(p=>p.value);
- const peak=Math.max(0,...observed);
- if(peak<=0)return {min:0,max:3,step:1,ticks:[0,1,2,3]};
- const rawStep=peak/3;
- const magnitude=10**Math.floor(Math.log10(rawStep));
- const scaled=rawStep/magnitude;
- const rounded=[1,2,2.5,5,10].find(n=>n>=scaled-1e-10)??10;
- const step=rounded*magnitude;
- const decimals=Math.max(0,Math.ceil(-Math.log10(step))+1);
- const round=(n:number)=>Number(n.toFixed(Math.min(8,decimals)));
- return {min:0,max:round(step*3),step:round(step),
-  ticks:[0,1,2,3].map(i=>round(step*i))};
+ const goal=target!=null&&Number.isFinite(target)&&target>0?target:0;
+ const peak=Math.max(0,goal,...observed);
+ // Only the visible period and positive goal affect the Y-axis; avoid coarse ceiling rounding.
+ const max=peak>0?Number((peak*1.085).toPrecision(10)):3;
+ const step=max/3;
+ return {min:0,max,step,ticks:[0,step,step*2,max]};
 }
 export function visibleXAxisTicks(labels:string[],period:PeriodAxis,width:number){
  const indices=period==='Weekly'?labels.map((_,i)=>i):

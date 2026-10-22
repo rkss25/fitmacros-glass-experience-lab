@@ -77,7 +77,7 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
 }
 export function OverlaySheet({visible,onClose,title,children,onConfirm,presentation='sheet'}:{
  visible:boolean;onClose:()=>void;title:string;children:React.ReactNode;
- onConfirm?:()=>void;presentation?:'sheet'|'floating'|'confirmation';
+ onConfirm?:()=>void;presentation?:'sheet'|'floating'|'compact'|'confirmation';
 }){
  const {width,height}=useWindowDimensions();
  const [offset]=useState(()=>new Animated.Value(300));
@@ -103,33 +103,35 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
  }),[drag,onClose,scrollAtTop]);
  const desktop=isDesktopExperience(Platform.OS,width);
- const floating=presentation==='floating';
+ const compact=presentation==='compact';
+ const floating=compact||presentation==='floating';
  const confirmation=presentation==='confirmation';
 
  return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
-  <View style={{flex:1,justifyContent:floating||desktop?'center':'flex-end',alignItems:'center',
+  <View style={{flex:1,justifyContent:floating||confirmation||desktop?'center':'flex-end',alignItems:'center',
    paddingHorizontal:floating||confirmation?spacing.screen:0,paddingBottom:floating?0:spacing.sm}}>
    <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
     backgroundColor:'rgba(22,29,26,.34)',opacity:backdrop}}/>
    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...responder.panHandlers} style={{
-    backgroundColor:colors.canvas,borderRadius:radii.sheet,overflow:'hidden',
-    width:'100%',maxWidth:confirmation?500:floating?600:desktop?760:640,
-    height:floating?Math.min(height*.89,760):undefined,
-    maxHeight:floating?'92%':confirmation?'70%':'90%',minHeight:floating||confirmation?undefined:250,
-    paddingBottom:spacing.base,
+    backgroundColor:confirmation?'#FFFFFF':colors.canvas,borderRadius:confirmation?23:radii.sheet,overflow:'hidden',
+    width:'100%',maxWidth:confirmation?390:compact?530:floating?600:desktop?760:640,
+    height:floating&&!compact?Math.min(height*.89,760):undefined,
+    maxHeight:compact?Math.max(320,height-24):floating?'92%':confirmation?'70%':'90%',
+    minHeight:floating||confirmation?undefined:250,
+    paddingBottom:confirmation?0:compact?6:spacing.base,
     transform:[{translateY:Animated.add(offset,drag)}]}}>
     <View style={{position:'absolute',top:0,left:0,right:0,zIndex:3,
-     minHeight:confirmation?62:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+     minHeight:confirmation?56:compact?60:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
      paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs}}>
-     <ModalHeaderBlur height={confirmation?70:82}/>
+     {!confirmation&&<ModalHeaderBlur height={compact?66:82}/>}
      {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
       onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
        justifyContent:'center',alignItems:'center'}}>
       <X size={21} color={colors.ink}/>
      </Pressable>:<View style={{width:44,height:44}}/>}
-     <Text numberOfLines={1} style={{fontSize:confirmation?19:19,fontWeight:'600',color:colors.ink,
+     <Text numberOfLines={1} style={{fontSize:confirmation?18:compact?18:19,fontWeight:'600',color:colors.ink,
       textAlign:'center',flex:1}}>{title}</Text>
      <Pressable accessibilityRole="button" accessibilityLabel={onConfirm?'Save changes':'Close modal'}
       onPress={onConfirm??onClose}
@@ -138,12 +140,15 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
       {onConfirm?<Check color="#FFFFFF" size={23}/>:<X color={colors.ink} size={21}/>}
      </Pressable>
     </View>
-    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+    {compact||confirmation?<View testID={compact?'compact-detail-content':'compact-confirmation-content'}
+     style={{paddingHorizontal:spacing.screen,paddingTop:compact?62:59,paddingBottom:compact?8:12}}>
+     {children}
+    </View>:<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
      style={{flexShrink:1}}
      onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16}
      contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:confirmation?68:74,paddingBottom:confirmation?spacing.base:spacing.lg}}>
      {children}
-    </ScrollView>
+    </ScrollView>}
    </Animated.View>
   </View>
  </Modal>;
