@@ -8,7 +8,7 @@ import {colors} from './tokens';
 export function PeriodNavPill({label,onPrevious,onNext,nextDisabled=false,testID='period-navigation-pill',previousLabel='Previous period',nextLabel='Next period'}:{
  label:string;onPrevious:()=>void;onNext:()=>void;nextDisabled?:boolean;testID?:string;previousLabel?:string;nextLabel?:string;
 }){
- return <GlassSurface radius={27} variant="floating" style={{height:44,borderRadius:27,overflow:'hidden'}}>
+ return <GlassSurface radius={27} variant="quiet" style={{height:44,borderRadius:27,overflow:'hidden'}}>
   <View testID={testID} style={{height:44,flexDirection:'row',alignItems:'center'}}>
    <Pressable accessibilityRole="button" accessibilityLabel={previousLabel}
     onPress={onPrevious} style={{width:48,height:44,justifyContent:'center',alignItems:'center'}}>

@@ -76,13 +76,14 @@ test('mobile navigation and period pills use distinct bright floating glass surf
  const surface=await capsule.evaluate(el=>({background:getComputedStyle(el).backgroundColor,
   border:getComputedStyle(el).borderWidth,filter:getComputedStyle(el).backdropFilter}));
  expect(surface.background).toContain('255');
- expect(surface.border).toBe('1px');
+ expect(surface.border).toBe('0px');
  expect(surface.filter).toContain('blur(');
  const highlighter=page.getByTestId('bottom-indicator-glass');
- await expect(highlighter).toHaveCSS('border-width','1px');
+ await expect(highlighter).toHaveCSS('border-width','0px');
+ await expect(highlighter).toHaveCSS('background-color','rgba(157, 162, 171, 0.19)');
  await page.getByTestId('metric-daily-calories').click();
  const period=page.getByTestId('week-navigation-pill').locator('xpath=..');
- await expect(period).toHaveCSS('border-width','1px');
+ await expect(period).toHaveCSS('border-width','0px');
  await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
 });
 
@@ -99,4 +100,18 @@ test('active nav label and icon have no glow or text-shadow',async({page},info)=
  });
  expect(shadow.label).toBe('none');
  expect(shadow.icon).toBe('none');
+});
+
+test('compact delete confirmation uses frosted popup, solid semantic actions, no rings',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ await page.getByRole('button',{name:'Delete all Breakfast entries'}).click();
+ const glass=page.getByTestId('confirmation-frosted-surface');
+ await expect(glass).toHaveCSS('border-width','0px');
+ await expect(glass).toHaveCSS('box-shadow','none');
+ await expect(glass).toHaveCSS('backdrop-filter',/blur/);
+ const cancel=page.getByRole('button',{name:'Cancel deletion'});
+ await expect(cancel).toHaveCSS('background-color','rgb(233, 234, 236)');
+ await cancel.click();
+ await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
 });

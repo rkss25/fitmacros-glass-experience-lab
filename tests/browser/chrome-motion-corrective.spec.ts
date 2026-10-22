@@ -19,50 +19,41 @@ test('the top-action glass pill keeps one DOM instance across all four screens',
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Food Log',exact:true}).click();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
 });
-test('header fade ends at action pill, weekly selections remain clipped, and the nav indicator follows a spring',async({page},testInfo)=>{
- test.skip(testInfo.project.name!=='mobile','Mobile chrome');
+test('calibrated top-only blur fades below header and separate bottom blur is absent',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile chrome');
  await page.goto('/');await page.getByTestId('demo-enter').click();
- const geometry=await page.evaluate(()=>{
+ const data=await page.evaluate(()=>{
+  const top=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
   const pill=document.querySelector('[data-testid="header-action-pill"]') as HTMLElement;
-  const root=(edge:'top'|'bottom')=>document.querySelector('[data-testid="'+edge+'-navigation-blur"]') as HTMLElement;
-  const layers=(edge:'top'|'bottom')=>['soft','medium','strong'].map(name=>{
-   const el=root(edge).querySelector('[data-testid="'+edge+'-blur-'+name+'"]') as HTMLElement;
-   return {name,blur:getComputedStyle(el).backdropFilter,mask:getComputedStyle(el).maskImage};
+  const layers=['soft','medium','strong'].map(name=>{
+   const el=top.querySelector('[data-testid="top-blur-'+name+'"]') as HTMLElement;
+   return {filter:getComputedStyle(el).backdropFilter,mask:getComputedStyle(el).maskImage};
   });
-  return {pillBottom:pill.getBoundingClientRect().bottom,fadeBottom:root('top').getBoundingClientRect().bottom,
-   top:layers('top'),bottom:layers('bottom'),
-   topTint:getComputedStyle(root('top').querySelector('[data-testid="top-blur-tint"]')!).maskImage,
-   bottomTint:getComputedStyle(root('bottom').querySelector('[data-testid="bottom-blur-tint"]')!).maskImage,
-   rootColor:getComputedStyle(root('top')).backgroundColor};
+  const tint=top.querySelector('[data-testid="top-blur-tint"]') as HTMLElement;
+  return {fadeEnd:top.getBoundingClientRect().bottom,
+   pillEnd:pill.getBoundingClientRect().bottom,layers,
+   tint:getComputedStyle(tint).maskImage,
+   rootColor:getComputedStyle(top).backgroundColor};
  });
- expect(Math.abs(geometry.fadeBottom-geometry.pillBottom)).toBeLessThan(8);
- expect(geometry.top).toHaveLength(3);
- expect(geometry.bottom).toHaveLength(3);
- expect(geometry.top.map(layer=>layer.blur)).toEqual(geometry.bottom.map(layer=>layer.blur));
- expect(geometry.top.map(layer=>layer.blur)).toEqual(['blur(10px)','blur(17px)','blur(29px)']);
- for(let i=0;i<3;i++){
-  expect(geometry.top[i]!.mask).toContain('to bottom');
-  expect(geometry.bottom[i]!.mask).toContain('to top');
-  expect(geometry.top[i]!.mask.replace('to bottom','to top')).toBe(geometry.bottom[i]!.mask);
- }
- expect(geometry.topTint).toContain('to bottom');
- expect(geometry.bottomTint).toContain('to top');
- expect(geometry.topTint.replace('to bottom','to top')).toBe(geometry.bottomTint);
- expect(geometry.rootColor).toBe('rgba(0, 0, 0, 0)');
+ expect(data.fadeEnd).toBeGreaterThan(data.pillEnd+12);
+ expect(data.fadeEnd).toBeLessThan(data.pillEnd+40);
+ expect(data.layers.map(x=>x.filter)).toEqual(['blur(12px)','blur(23px)','blur(38px)']);
+ expect(data.layers.every(x=>x.mask.includes('to bottom'))).toBe(true);
+ expect(data.tint).toContain('to bottom');
+ expect(data.rootColor).toBe('rgba(0, 0, 0, 0)');
+ await expect(page.getByTestId('bottom-navigation-blur')).toHaveCount(0);
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
- for(const pagePanel of await pages.all())expect(await pagePanel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');
- await expect(page.getByTestId('bottom-active-indicator')).toBeVisible();
- // Keep the concealment gradual, but fully hide the calendar under the title.
+ for(const panel of await pages.all())expect(await panel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');
  const scroller=page.getByTestId('screen-scroll');
- await scroller.evaluate(node=>{node.scrollTop=94;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await scroller.evaluate(el=>{el.scrollTop=94;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
  await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
- await scroller.evaluate(node=>{node.scrollTop=180;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await scroller.evaluate(el=>{el.scrollTop=180;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
  await expect(page.getByTestId('compact-header-date')).toBeVisible();
- await page.screenshot({path:'test-results/food-logs-strong-header-fade.png'});
- await scroller.evaluate(node=>{node.scrollTop=0;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await scroller.evaluate(el=>{el.scrollTop=0;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
  await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
 });
+
 test('detail charts render a baseline, with bars anchored to it and dates below it',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByRole('button',{name:'Insights',exact:true}).click();

@@ -146,16 +146,20 @@ function Diary({initialDay}:{initialDay:string}){
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
    </Text>
    <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
-    <GlassControl label="Cancel deletion" onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,height:44}}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion"
+     onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
+      justifyContent:'center',alignItems:'center'}}>
      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
-    </GlassControl>
-    <GlassControl label="Confirm delete" onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
+    </Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete"
+     onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
-     variant="destructive" style={{flex:1,height:44}}>
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#F7E5E6',
+      justifyContent:'center',alignItems:'center'}}>
      <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete food'}</Text>
-    </GlassControl>
+    </Pressable>
    </View>
   </OverlaySheet>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}

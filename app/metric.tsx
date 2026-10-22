@@ -119,7 +119,7 @@ export default function MetricDetail(){
    </GlassControl>
    <Text style={{fontSize:23,fontWeight:'600',color:colors.ink,flex:1}}>{longName}</Text>
   </View>
-  <GlassSurface radius={25} onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
+  <GlassSurface radius={25} variant="quiet" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
     overflow:'hidden',flexDirection:'row'}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,

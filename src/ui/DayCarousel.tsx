@@ -72,7 +72,10 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
      <View testID="date-selection-fill" style={{flex:1,
-      backgroundColor:colors.accent,borderRadius:20}}/>
+      backgroundColor:colors.accent,borderRadius:20}}>
+      <View pointerEvents="none" style={{position:'absolute',top:1,left:6,right:6,height:1,
+       backgroundColor:'rgba(255,255,255,.42)',borderRadius:1}}/>
+     </View>
     </Animated.View>
     {week.map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),highlighted=i===index;

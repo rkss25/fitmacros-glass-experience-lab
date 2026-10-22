@@ -3,7 +3,7 @@ import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useW
 import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {GlassControl} from './GlassSurface';
+import {GlassControl,GlassSurface} from './GlassSurface';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,spacing,radii} from './tokens';
@@ -116,13 +116,16 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...responder.panHandlers} style={{
-    backgroundColor:confirmation?'#FFFFFF':colors.canvas,borderRadius:confirmation?23:radii.sheet,overflow:'hidden',
+    backgroundColor:confirmation?'transparent':colors.canvas,borderRadius:confirmation?23:radii.sheet,overflow:'hidden',
     width:'100%',maxWidth:confirmation?390:compact?530:floating?600:desktop?760:640,
     height:floating&&!compact?Math.min(height*.89,760):undefined,
     maxHeight:compact?Math.max(320,height-24):floating?'92%':confirmation?'70%':'90%',
     minHeight:floating||confirmation?undefined:250,
     paddingBottom:confirmation?0:compact?6:spacing.base,
     transform:[{translateY:Animated.add(offset,drag)}]}}>
+    {confirmation&&<GlassSurface variant="popup" radius={23} pointerEvents="none"
+     testID="confirmation-frosted-surface"
+     style={{position:'absolute',top:0,right:0,bottom:0,left:0,borderRadius:23}}/>}
     <View style={{position:'absolute',top:0,left:0,right:0,zIndex:3,
      minHeight:confirmation?56:compact?60:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
      paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs}}>

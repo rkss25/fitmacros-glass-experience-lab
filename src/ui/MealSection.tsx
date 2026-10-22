@@ -37,7 +37,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
      <NutrientStrip nutrients={totals??{}}/>
     </View>
-    {menuOpen&&<GlassSurface radius={16} testID={'meal-actions-'+meal} variant="floating"
+    {menuOpen&&<GlassSurface radius={16} testID={'meal-actions-'+meal} variant="popup"
      style={{position:'absolute',right:0,top:32,width:188,borderRadius:16,padding:5,zIndex:40}}>
      <Pressable accessibilityRole="button" accessibilityLabel={'Copy '+meal+' entries'}
       onPress={()=>{setMenuOpen(false);onCopy();}}

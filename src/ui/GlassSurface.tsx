@@ -1,65 +1,78 @@
-import React from 'react';
-import {Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
+import React,{useEffect,useState} from 'react';
+import {AccessibilityInfo,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {radii} from './tokens';
 
 /**
- * Canonical floating-control material. Regular content cards deliberately stay flat.
- * Native Liquid Glass is used only when the compiled iOS app supports the API;
- * mobile Safari/PWA, Android and desktop get the same bright rim language.
- * Never animate parent opacity to zero around an iOS GlassView.
+ * Native-iOS-first material vocabulary for the *functional* chrome only.
+ * iOS gets Apple's own interactive UIVisualEffectView; it needs no handmade rim
+ * and must not have an ancestor animated to opacity zero.
+ * Web/PWA/Android use a restrained, shared approximation. Ordinary cards are
+ * always owned by flatCardSurface in tokens.ts instead.
  */
-export type GlassVariant='floating'|'selection'|'accent'|'destructive';
-const palette={
- floating:{fill:'rgba(255,255,255,.78)',native:'#FFFFFF'},
- selection:{fill:'rgba(248,255,251,.79)',native:'#F2FFF7'},
- accent:{fill:'rgba(228,252,238,.88)',native:'#D8F5E4'},
- destructive:{fill:'rgba(255,235,237,.91)',native:'#FCE3E7'},
+export type GlassVariant='floating'|'quiet'|'selection'|'popup'|'accent'|'destructive';
+const surface={
+ floating:{fill:'rgba(255,255,255,.78)',solid:'#FFFFFF',tint:'#FFFFFF',blur:21},
+ quiet:{fill:'rgba(250,251,252,.76)',solid:'#FAFBFC',tint:'#FFFFFF',blur:14},
+ selection:{fill:'rgba(157,162,171,.19)',solid:'#E3E5E7',tint:'#D1D4D8',blur:0},
+ popup:{fill:'rgba(250,251,252,.85)',solid:'#FAFBFC',tint:'#FFFFFF',blur:26},
+ accent:{fill:'rgba(229,247,235,.91)',solid:'#E5F7EB',tint:'#E5F7EB',blur:8},
+ destructive:{fill:'rgba(253,237,238,.95)',solid:'#FDEDEE',tint:'#FDEDEE',blur:8},
 } as const;
-export const glassDesign={
- rim:'rgba(255,255,255,.98)',
- innerRim:'rgba(95,117,107,.17)',
- shadow:'rgba(49,67,57,.16)',
-} as const;
-const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-export function GlassSurface({variant='floating',radius=radii.button,style,children,...props}:ViewProps&{
- variant?:GlassVariant;radius?:number;children?:React.ReactNode;
+const canNativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
+function useReduceTransparency(){
+ const [reduced,setReduced]=useState(false);
+ useEffect(()=>{
+  if(Platform.OS!=='ios')return;
+  let active=true;
+  AccessibilityInfo.isReduceTransparencyEnabled().then(value=>{if(active)setReduced(value);}).catch(()=>{});
+  const listener=AccessibilityInfo.addEventListener('reduceTransparencyChanged',setReduced);
+  return ()=>{active=false;listener.remove();};
+ },[]);
+ return reduced;
+}
+/** No shadows, continuous outlined rims, inner rings, or tinted/blurred icon layers. */
+export function GlassSurface({variant='floating',radius=radii.button,interactive=false,style,children,...props}:ViewProps&{
+ variant?:GlassVariant;radius?:number;interactive?:boolean;children?:React.ReactNode;
 }){
- const tone=palette[variant];
- if(nativeGlass){
+ const reduced=useReduceTransparency();
+ const tone=surface[variant];
+ if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'?'clear':'regular'}
-   colorScheme="light" tintColor={tone.native} isInteractive={variant!=='selection'}
+   colorScheme="light" tintColor={tone.tint} isInteractive={interactive}
    style={[{borderRadius:radius},style]}>{children}</GlassView>;
  }
  const fallback:ViewStyle={
-  backgroundColor:tone.fill,borderWidth:1,borderColor:glassDesign.rim,
-  ...(Platform.OS==='web'?{
-   backdropFilter:'blur(24px) saturate(155%)',WebkitBackdropFilter:'blur(24px) saturate(155%)',
-   boxShadow:'inset 0 2px 1px rgba(255,255,255,.96), inset 0 -1px 0 rgba(110,134,119,.11), 0 4px 14px rgba(49,67,57,.13)'
-  } as unknown as ViewStyle:{
-   shadowColor:glassDesign.shadow,shadowOpacity:.16,shadowRadius:11,
-   shadowOffset:{width:0,height:4},elevation:4
-  }),
-  borderRadius:radius
+  backgroundColor:reduced?tone.solid:tone.fill,
+  borderWidth:0,borderRadius:radius,shadowOpacity:0,elevation:0,
+  ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
+   backdropFilter:'blur('+tone.blur+'px) saturate(118%)',
+   WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(118%)',
+  } as unknown as ViewStyle):{}),
  };
  return <View {...props} style={[fallback,style]}>
-  <View pointerEvents="none" style={{position:'absolute',top:1,left:1,right:1,bottom:1,
-   borderRadius:Math.max(0,radius-1),borderWidth:.65,borderColor:glassDesign.innerRim}}/>
-  <View pointerEvents="none" style={{position:'absolute',top:1,left:14,right:14,height:1.5,
-   borderRadius:2,backgroundColor:'rgba(255,255,255,.96)'}}/>
+  {variant!=='selection'&&<View pointerEvents="none" style={{
+   position:'absolute',top:1,left:radius*.48,right:radius*.48,height:1,
+   borderRadius:1,backgroundColor:'rgba(255,255,255,.64)'
+  }}/>}
   {children}
  </View>;
 }
 
+/** Touch target remains distinct from the material; iOS glass handles optical touch motion. */
 export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID}:{
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;
 }){
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
   accessibilityState={{disabled}} disabled={disabled} onPress={onPress}
-  style={[{minWidth:44,minHeight:44,borderRadius:radii.button},style]}>
-  <GlassSurface variant={variant} style={{flex:1,borderRadius:radii.button,
-   alignItems:'center',justifyContent:'center',overflow:'hidden'}}>
+  style={({pressed})=>[
+   {minWidth:44,minHeight:44,borderRadius:radii.button},style,
+   Platform.OS==='ios'?null:{transform:[{scale:pressed?.985:1}]},
+   Platform.OS==='web'?({transition:'transform 150ms ease-out'} as unknown as ViewStyle):null
+  ]}>
+  <GlassSurface variant={variant} interactive={!disabled}
+   style={{flex:1,borderRadius:radii.button,alignItems:'center',justifyContent:'center'}}>
    {children}
   </GlassSurface>
  </Pressable>;

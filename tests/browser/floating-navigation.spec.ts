@@ -21,39 +21,30 @@ test('Food Logs settings pill keeps existing Settings route',async({page})=>{
  await expect(page.getByText('DEMO ACCOUNT')).toBeVisible();
 });
 
-test('mobile bottom navigation floats over scrolling content with a fading blur, not a solid footer',async({page},testInfo)=>{
- test.skip(testInfo.project.name!=='mobile','The four-tab capsule is mobile-only');
+test('bottom nav floats with no separate blur; selected capsule stays silver-gray and sharp',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile floating nav');
  await page.goto('/');await page.getByTestId('demo-enter').click();
- const blur=page.getByTestId('bottom-navigation-blur');
+ await expect(page.getByTestId('bottom-navigation-blur')).toHaveCount(0);
+ await expect(page.getByTestId('bottom-blur-strong')).toHaveCount(0);
  const nav=page.getByTestId('floating-bottom-nav');
  const indicator=page.getByTestId('bottom-active-indicator');
- await expect(blur).toBeVisible();
  await expect(nav).toBeVisible();
  await expect(indicator).toBeVisible();
- const reading=await page.evaluate(()=>{
-  const scroll=document.querySelector('[data-testid="screen-scroll"]') as HTMLElement|null;
-  const blur=document.querySelector('[data-testid="bottom-navigation-blur"]') as HTMLElement|null;
-  const indicator=document.querySelector('[data-testid="bottom-active-indicator"]') as HTMLElement|null;
-  if(!scroll||!blur||!indicator)return null;
-  return {
-   scrollBottom:scroll.getBoundingClientRect().bottom,
-   blurTop:blur.getBoundingClientRect().top,
-   scrollPadding:parseFloat(getComputedStyle(scroll).paddingBottom),
-   blurFilter:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).backdropFilter,
-   mask:getComputedStyle(blur.querySelector('[data-testid="bottom-blur-strong"]')!).maskImage,
-   indicatorColor:getComputedStyle(indicator.firstElementChild as Element).backgroundColor,
-   indicatorBorderWidth:getComputedStyle(indicator.firstElementChild as Element).borderWidth,
-   navTop:document.querySelector('[data-testid="floating-bottom-nav"]')!.getBoundingClientRect().top
-  };
+ const actual=await page.evaluate(()=>{
+  const scroll=document.querySelector('[data-testid="screen-scroll"]') as HTMLElement;
+  const nav=document.querySelector('[data-testid="floating-bottom-nav"]') as HTMLElement;
+  const glass=document.querySelector('[data-testid="bottom-indicator-glass"]') as HTMLElement;
+  return {scrollBottom:scroll.getBoundingClientRect().bottom,
+   navTop:nav.getBoundingClientRect().top,
+   scrollPadding:parseFloat(getComputedStyle(scroll.firstElementChild as HTMLElement).paddingBottom),
+   fill:getComputedStyle(glass).backgroundColor,border:getComputedStyle(glass).borderWidth,
+   filter:getComputedStyle(nav.parentElement as HTMLElement).backdropFilter};
  });
- expect(reading).not.toBeNull();
- expect(reading!.scrollBottom).toBeGreaterThan(reading!.blurTop);
- expect(reading!.scrollPadding).toBeGreaterThan(100);
- expect(reading!.blurFilter).toContain('blur(');
- expect(reading!.mask).toContain('linear-gradient');
- expect(reading!.indicatorColor).toMatch(/248,\s*255,\s*251,\s*0\.79/);
- expect(reading!.indicatorBorderWidth).toBe('1px');
- expect(Math.abs(reading!.blurTop-reading!.navTop)).toBeLessThanOrEqual(11);
+ expect(actual.scrollBottom).toBeGreaterThan(actual.navTop);
+ expect(actual.scrollPadding).toBeGreaterThan(100);
+ expect(actual.fill).toMatch(/157,\s*162,\s*171,\s*0\.19/);
+ expect(actual.border).toBe('0px');
+ expect(actual.filter).toContain('blur(');
 });
 
 test('Food Logs widgets stay flat and date selection remains solid green',async({page},testInfo)=>{

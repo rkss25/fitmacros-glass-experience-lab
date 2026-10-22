@@ -11,6 +11,7 @@ import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {EdgeBlur} from './HeaderChrome';
+import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -68,7 +69,7 @@ function NavBar({active}:{active:string}){
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
-   <GlassSurface radius={35} style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
+   <GlassSurface radius={35} interactive style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
@@ -114,6 +115,7 @@ const routeActions:Record<string,HeaderAction[]>={
  '/library':standardActions,'/simulator':standardActions
 };
 const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
+const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
  const pathname=usePathname(),router=useRouter(),insets=useSafeAreaInsets();
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
@@ -148,31 +150,37 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const short=actions.length===1;
  const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
  const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
+ const buttons=[
+  {action:'share' as const,label:'Share',Icon:Share2},
+  {action:'notifications' as const,label:'Notifications',Icon:Bell},
+  {action:'settings' as const,label:'Settings',Icon:Settings}
+ ];
+ const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
+  <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
+   onPressIn={nativeActionGlass?undefined:trigger} onPress={()=>handle(action)}
+   style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
+   <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
+  </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'hidden',
-   transform:[{scale}]}}>
-   <GlassSurface radius={30} style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
-    borderRadius:30,overflow:'hidden'}}>
-    <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>
-     <Pressable accessibilityRole="button" accessibilityLabel="Share" disabled={short}
-      onPressIn={trigger} onPress={()=>handle('share')}
-      style={buttonStyle}><Share2 color={colors.ink} size={21} strokeWidth={2.35}/></Pressable>
-     <Pressable accessibilityRole="button" accessibilityLabel="Notifications"
-      onPressIn={trigger} onPress={()=>handle('notifications')} disabled={short} style={buttonStyle}>
-      <Bell size={21} strokeWidth={2.35} color={colors.ink}/>
-     </Pressable>
-     <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPressIn={trigger}
-      onPress={()=>handle('settings')} style={buttonStyle}>
-      <Settings color={colors.ink} size={21} strokeWidth={2.35}/>
-     </Pressable>
-    </View>
-   </GlassSurface>
+   transform:Platform.OS==='ios'?undefined:[{scale}]}}>
+   {nativeActionGlass?
+    <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
+     {buttons.map(button=><GlassView key={button.action} glassEffectStyle="regular" isInteractive
+      colorScheme="light" tintColor="#FFFFFF" style={buttonStyle}>
+      {renderButton(button)}
+     </GlassView>)}
+    </GlassContainer>:
+    <GlassSurface radius={30} interactive style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
+     borderRadius:30,overflow:'hidden'}}>
+     <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
+    </GlassSurface>}
   </Animated.View>
   <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
    <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
-    <View style={{backgroundColor:'#FFFFFF',borderRadius:25,padding:22,gap:12,maxWidth:440,
+    <GlassSurface radius={25} variant="popup" style={{borderRadius:25,padding:22,gap:12,maxWidth:440,
      alignSelf:'center',width:'100%'}}>
      <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
       <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>
@@ -187,7 +195,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       {notice==='notifications'?'No notifications for this demo account yet.':
        'Shared text copied when available; use your device share options if copying is unavailable.'}
      </Text>
-    </View>
+    </GlassSurface>
    </View>
   </Modal>
  </View>;
@@ -261,7 +269,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  const wide=isDesktopExperience(Platform.OS,width),logging=useLogging();
  const [scrollY,setScrollY]=useState(0);
  const contentTop=stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
- const fadeBottom=Math.max(insets.top,8)+57;
+ // Top blur extends beyond the title/action pill, then falls off continuously.
+ const fadeBottom=Math.max(insets.top,8)+82;
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}
@@ -283,8 +292,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    <EdgeBlur edge="top" height={fadeBottom}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
-  {!wide&&!focused&&!logging.isOpen&&<EdgeBlur edge="bottom" height={Math.max(insets.bottom,8)+73}/>}
-  </View>
+   </View>
  </View>;
 }
 export function TextLink({title,route}:{title:string;route:Href}){

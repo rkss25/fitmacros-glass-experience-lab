@@ -1,8 +1,10 @@
 # fitmacros — Native iOS First: Material and Motion Contract
 
+**IMPLEMENTATION UPDATE (22 October 2026):** [Native iOS First source corrective](NATIVE_IOS_FIRST_IMPLEMENTATION_2026-10-22.md) supersedes the historical 'implementation pending' status below. Source now includes eligible native `GlassView`/`GlassContainer`, restrained fallbacks, **bottom blur overlay removal** and graduated top blur. This does **not** mark native iOS/Android/PWA or iPhone visual acceptance passed.
+
 **Authority:** User-approved 22 October 2026.  
 **Decision ID:** `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`  
-**Status:** LOCKED DESIGN DIRECTION; IMPLEMENTATION PENDING; NATIVE RUNTIME NOT TESTED; USER VISUAL REVIEW PENDING.  
+**Status:** LOCKED DESIGN DIRECTION; SOURCE CORRECTIVE CANDIDATE IMPLEMENTED 22 OCT 2026; NATIVE RUNTIME NOT TESTED; USER VISUAL REVIEW PENDING.  
 **Execution:** `WORKFLOW_A_STRICT_DIRECT_MAIN` in `docs/DEVELOPMENT_WORKFLOWS.md`.  
 **Scope:** fitmacros Glass Experience Lab. `fitmacros-prod` stays read-only.
 
