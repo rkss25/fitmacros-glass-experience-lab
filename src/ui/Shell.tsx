@@ -5,7 +5,6 @@ import {Animated,Easing,Modal,Platform,Pressable,ScrollView,Share,Text,View,useW
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassView,isGlassEffectAPIAvailable} from 'expo-glass-effect';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -24,8 +23,7 @@ const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(250,252,250,.62
  WebkitBackdropFilter:'blur(20px) saturate(120%)',
  boxShadow:'0 2px 12px rgba(36,51,43,.07)'} as unknown as ViewStyle):{})};
 export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- if(Platform.OS==='ios'&&isGlassEffectAPIAvailable())return <GlassView glassEffectStyle="regular" tintColor="#F7FAF8"
-  style={style}>{children}</GlassView>;
+ // The rejected metallic iOS surface must not reappear on device.
  return <View style={[glass,style]}>{children}</View>;
 }
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};

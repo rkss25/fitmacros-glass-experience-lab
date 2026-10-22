@@ -46,12 +46,12 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
       borderRadius:16,backgroundColor:'#FFFFFF',padding:5,zIndex:20,elevation:12,
       borderWidth:1,borderColor:colors.line,
       shadowColor:'#26352B',shadowOpacity:.12,shadowRadius:12,shadowOffset:{width:0,height:4}}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Copy '+meal+' entries to tomorrow'}
+      <Pressable accessibilityRole="button" accessibilityLabel={'Copy '+meal+' entries'}
        onPress={()=>{setMenuOpen(false);onCopy();}} style={{minHeight:43,flexDirection:'row',
         alignItems:'center',gap:10,paddingHorizontal:10}}>
        <Copy size={17} color={colors.ink}/>
        <View><Text style={{fontSize:14,color:colors.ink}}>Copy</Text>
-        <Text style={{fontSize:10,color:colors.muted}}>To tomorrow</Text></View>
+        <Text style={{fontSize:10,color:colors.muted}}>Choose dates</Text></View>
       </Pressable>
       <View style={{height:1,backgroundColor:colors.line,marginHorizontal:7}}/>
       <Pressable accessibilityRole="button" accessibilityLabel={'Delete all '+meal+' entries'}

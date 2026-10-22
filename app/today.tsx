@@ -8,10 +8,12 @@ import {dateKey,sumNutrient,targetsForDay} from '../src/domain/logic';
 import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../src/domain/types';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {MealSection} from '../src/ui/MealSection';
+import {MealCopySheet} from '../src/ui/MealCopySheet';
+import {copyMealEntries,mealEntryIds} from '../src/domain/mealBulk';
 import {DayCarousel} from '../src/ui/DayCarousel';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
-import {displayNumber,shiftDate} from '../src/ui/metricMath';
+import {displayNumber} from '../src/ui/metricMath';
 import {NutritionFacts,NutrientTotalsSheet,OverlaySheet} from '../src/ui/NutritionFacts';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
@@ -30,23 +32,17 @@ function aggregate(foods:LogEntry[]):Nutrients{
  }
  return output;
 }
-// Keep ID generation inside an explicit event-driven domain helper, never React render.
-function copyEntriesForDate(foods:LogEntry[],newDay:string,addEntry:(entry:LogEntry)=>void){
- const stamp=Date.now();
- foods.forEach((entry,i)=>addEntry({...entry,
-  id:'copied-'+stamp+'-'+i+'-'+Math.random().toString(36).slice(2),
-  date:newDay,createdAt:stamp+i}));
-}
 export default function Today(){
  const {day}=useLocalSearchParams<{day?:string}>();
  const key=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();
  return <Diary key={key} initialDay={key}/>;
 }
 function Diary({initialDay}:{initialDay:string}){
- const router=useRouter(),{state,deleteEntry,addEntry}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
+ const router=useRouter(),{state,deleteEntry,addEntries,deleteEntries}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
+ const [copyMealChoice,setCopyMealChoice]=useState<Meal|null>(null);
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
@@ -61,10 +57,18 @@ function Diary({initialDay}:{initialDay:string}){
  const goalsWidth=wide?Math.min(420,usableWidth*.40):usableWidth;
  const widgetWidth=(goalsWidth-spacing.widgetGap)/2;
  const add=(meal:Meal)=>logging.open({day:selected,meal});
- const copyMeal=(foods:LogEntry[])=>{
-  const tomorrow=shiftDate(selected,1);
-  copyEntriesForDate(foods,tomorrow,addEntry);
-  setCopyFeedback(foods.length+' '+(foods.length===1?'food':'foods')+' copied to '+formatLogDate(tomorrow));
+ const mealEntries=(meal:Meal)=>entries.filter(e=>e.meal===meal);
+ const performCopy=(meal:Meal,days:string[])=>{
+  const now=Date.now();
+  const copies=copyMealEntries(mealEntries(meal),days,selected,
+   now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+  if(copies.length){
+   addEntries(copies);
+   const destinations=new Set(copies.map(entry=>entry.date)).size;
+   setCopyFeedback(mealEntries(meal).length+' '+(mealEntries(meal).length===1?'entry':'entries')+
+    ' copied to '+destinations+' '+(destinations===1?'day':'days'));
+  }
+  setCopyMealChoice(null);
  };
  const edit=(entry:LogEntry)=>{setFood(null);router.push({pathname:'/food-log',params:{entryId:entry.id,day:selected}});};
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbs '+displayNumber(totals.carbohydrates)+' g · Fat '+displayNumber(totals.total_fat)+' g';
@@ -104,7 +108,7 @@ function Diary({initialDay}:{initialDay:string}){
     const foods=entries.filter(e=>e.meal===meal).sort((a,b)=>a.createdAt-b.createdAt);
     return <MealSection key={meal} meal={meal} foods={foods} totals={foods.length?aggregate(foods):null}
      onAdd={()=>add(meal)} onDetails={setFood} onDelete={setPendingDelete}
-     onCopy={()=>copyMeal(foods)} onDeleteAll={()=>setPendingDeleteMeal(meal)}/>;
+     onCopy={()=>setCopyMealChoice(meal)} onDeleteAll={()=>setPendingDeleteMeal(meal)}/>;
    })}
   </View>
   </View>
@@ -114,6 +118,9 @@ function Diary({initialDay}:{initialDay:string}){
    <Text accessibilityRole="alert" style={{color:colors.forestDeep,fontSize:13}}>{copyFeedback} · Dismiss</Text>
   </Pressable>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
+  {copyMealChoice!==null&&<MealCopySheet key={copyMealChoice+'-'+selected} meal={copyMealChoice} day={selected}
+   count={mealEntries(copyMealChoice).length} onClose={()=>setCopyMealChoice(null)}
+   onCopy={days=>performCopy(copyMealChoice,days)}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
   <OverlaySheet visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'}>
    {food&&<View style={{gap:14,paddingBottom:20}}>
@@ -144,7 +151,7 @@ function Diary({initialDay}:{initialDay:string}){
      style={{flex:1,minHeight:42,borderRadius:21,backgroundColor:'#F0F1EF',alignItems:'center',justifyContent:'center'}}>
      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
     </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete" onPress={()=>{if(pendingDeleteMeal)entries.filter(e=>e.meal===pendingDeleteMeal).forEach(e=>deleteEntry(e.id));
+    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete" onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
      style={{flex:1,minHeight:42,borderRadius:21,backgroundColor:colors.danger,alignItems:'center',justifyContent:'center'}}>

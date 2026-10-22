@@ -32,7 +32,8 @@ type DemoContextValue={
  state:DemoState; hydrated:boolean; storageError:string|null;
  enterDemo:()=>void; startOnboarding:()=>void; finishOnboarding:(profile:Profile)=>void;
  reset:()=>void; updateProfile:(profile:Profile)=>void;
- addEntry:(entry:LogEntry)=>void; updateEntry:(entry:LogEntry)=>void; deleteEntry:(id:string)=>void;
+ addEntry:(entry:LogEntry)=>void; addEntries:(entries:LogEntry[])=>void; updateEntry:(entry:LogEntry)=>void;
+ deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
  setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;saveUserFood:(food:Food)=>void;
@@ -79,10 +80,17 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
   addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
+  addEntries:entries=>update(s=>({...s,entries:[...s.entries,...entries]})),
   updateEntry:entry=>update(s=>({...s,entries:s.entries.some(x=>x.id===entry.id)?
    s.entries.map(x=>x.id===entry.id?entry:x):[...s.entries,entry]})),
   deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id),
    deletedDemoEntryIds:id.startsWith('demo-history-')?[...(s.deletedDemoEntryIds??[]),id]:s.deletedDemoEntryIds})),
+  deleteEntries:ids=>update(s=>{
+   const removed=new Set(ids);
+   const hidden=ids.filter(id=>id.startsWith('demo-history-'));
+   return {...s,entries:s.entries.filter(x=>!removed.has(x.id)),
+    deletedDemoEntryIds:hidden.length?[...new Set([...(s.deletedDemoEntryIds??[]),...hidden])]:s.deletedDemoEntryIds};
+  }),
   addWidget:metric=>update(s=>({...s,widgets:[...s.widgets,{id:'widget-'+Date.now()+'-'+Math.random().toString(36).slice(2),metric}]})),
   removeWidget:id=>update(s=>({...s,widgets:s.widgets.filter(w=>w.id!==id)})),
   moveWidget:(id,delta)=>update(s=>{const next=[...s.widgets],a=next.findIndex(w=>w.id===id),b=a+delta;
