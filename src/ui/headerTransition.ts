@@ -8,7 +8,7 @@ export function calendarHiddenBelowFade(scrollY:number,calendarTop:number,
 export function calendarDateProgress(scrollY:number,calendarTop:number,
  calendarHeight:number,fadeBottom:number){
  const coveredAt=calendarTop+calendarHeight-fadeBottom*.48;
- return clamp((scrollY-coveredAt)/20);
+ return scrollY>=coveredAt?1:0;
 }
 export function headerTransition(scrollY:number,calendarTop=78,
  calendarHeight=72,fadeBottom=65){

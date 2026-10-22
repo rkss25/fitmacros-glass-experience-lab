@@ -6,7 +6,7 @@ description: "Use for any destination on desktop, mobile browser, PWA, iOS or An
 
 ## Binding modal presentation contract
 
-**TWO_MODAL_TYPES_PLUS_CAMERA**: Real iOS native material/motion first, then accurate Safari/PWA/Android fallback. Floating centered/anchored auto-flips safely around keyboard/safe area, no X; Fixed is full-width bottom-attached ~90% viewport with X and solid green/white Check; FullscreenCamera remains immersive. Avoid hidden actions and clipped overlays. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current task is docs/skills only, not migrated UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Real iOS native material/motion first, then accurate Safari/PWA/Android fallback. Floating centered/anchored auto-flips safely around keyboard/safe area, no X; Fixed is full-width bottom-attached ~90% viewport with X and solid green/white Check; FullscreenCamera remains immersive. Avoid hidden actions and clipped overlays. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Source migration candidate implemented 22 October (validation and visual review still pending); `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
 
 ## Native iOS First — binding
 

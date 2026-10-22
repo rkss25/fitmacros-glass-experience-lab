@@ -1,3 +1,5 @@
+**22 OCT 2026 — CANONICAL MODAL SOURCE IMPLEMENTATION CANDIDATE:** Shared `FloatingModal` and `FixedModal` presentation primitives are implemented in `src/ui/ModalPresentation.tsx`, with standalone `FullscreenCamera`. The previously duplicated OverlaySheet presentation switches and affected call sites were migrated. Confirmation/menu/meal copy/detail, widget, logging, food serving, manual and notification presentations now target the two primitives. Header/date/Insights and reflective rims were revised. **This is source work, not verified browser/native visual acceptance.** Workflow A main release/deployment and user review are independent gates. Consult `docs/MODAL_SOURCE_IMPLEMENTATION_2026-10-22.md` for file map, evidence and outstanding issues.
+
 # fitmacros — Modal Architecture Next Development Implementation Plan
 
 **Date:** 22 October 2026  

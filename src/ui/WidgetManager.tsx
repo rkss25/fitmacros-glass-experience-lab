@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {Pressable,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
-import {OverlaySheet} from './NutritionFacts';
+import {FixedModal} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {widgetLabel} from '../domain/logic';
@@ -66,7 +66,8 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
  const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
   (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
  })).filter(group=>group.metrics.length>0);
- return <OverlaySheet visible onClose={onClose} onConfirm={save}
+ return <FixedModal visible onClose={onClose} onConfirm={save}
+  dirty={active.join('|')!==(kind==='goals'?normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric))).join('|')}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}>
   <View style={{gap:spacing.md,paddingTop:spacing.xs}}>
    <View>
@@ -118,5 +119,5 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
     </View>;
    })}
   </View>
- </OverlaySheet>;
+ </FixedModal>;
 }

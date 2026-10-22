@@ -1,0 +1,199 @@
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {Check,X} from 'lucide-react-native';
+import {GlassControl,GlassSurface,ReflectiveRim} from './GlassSurface';
+import {positionAnchoredMenu,type Rect} from './modalGeometry';
+import {colors,spacing} from './tokens';
+
+function useReducedMotion(){
+ const [reduced,setReduced]=useState(false);
+ useEffect(()=>{
+  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
+  return ()=>sub.remove();
+ },[]);
+ return reduced;
+}
+function useKeyboardHeight(enabled:boolean){
+ const [height,setHeight]=useState(0);
+ useEffect(()=>{
+  if(!enabled)return;
+  const show=Keyboard.addListener('keyboardDidShow',event=>setHeight(event.endCoordinates.height));
+  const hide=Keyboard.addListener('keyboardDidHide',()=>setHeight(0));
+  if(Platform.OS!=='web')return ()=>{show.remove();hide.remove();};
+  const viewport=typeof window!=='undefined'?window.visualViewport:null;
+  const measure=()=>{if(viewport)setHeight(Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop));};
+  viewport?.addEventListener('resize',measure);
+  viewport?.addEventListener('scroll',measure);
+  return ()=>{show.remove();hide.remove();viewport?.removeEventListener('resize',measure);viewport?.removeEventListener('scroll',measure);};
+ },[enabled]);
+ return height;
+}
+type FloatingProps={
+ visible:boolean;title?:string;onClose:()=>void;children:React.ReactNode;
+ placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
+ maxWidth?:number;scrollContent?:boolean;testID?:string;
+};
+export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID}:FloatingProps){
+ const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
+ const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
+ useEffect(()=>{if(!visible)setAnchor(null);},[visible]);
+ const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16)),[dim]=useState(()=>new Animated.Value(0));
+ const [scrollAtTop,setScrollAtTop]=useState(true);
+ const focusBefore=useRef<{focus:()=>void}|null>(null);
+ useEffect(()=>{
+  if(!visible)return;
+  if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
+  return ()=>{
+   if(Platform.OS==='web')focusBefore.current?.focus?.();
+   else if(anchorRef?.current){const node=findNodeHandle(anchorRef.current);
+    if(node)AccessibilityInfo.setAccessibilityFocus(node);}
+  };
+ },[visible,anchorRef]);
+ const open=placement==='anchored';
+ const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
+ useEffect(()=>{
+  if(!visible)return;
+  entrance.setValue(reduceMotion?0:open?8:16);drag.setValue(0);dim.setValue(0);
+  Animated.parallel([
+   Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:10,tension:105}),
+   Animated.timing(dim,{toValue:1,duration:reduceMotion?0:160,useNativeDriver:true})
+  ]).start();
+ },[visible,open,reduceMotion,entrance,drag,dim]);
+ useEffect(()=>{
+  if(!visible||!open||!anchorRef?.current)return;
+  const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>setAnchor({x,y,width:w,height:h}));
+  measure();
+  if(Platform.OS!=='web')return;
+  const update=()=>measure();
+  window.addEventListener('resize',update);window.addEventListener('scroll',update,true);
+  return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
+ },[visible,open,anchorRef,width,height,keyboardHeight]);
+ const pan=useMemo(()=>PanResponder.create({
+  onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
+  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
+  onPanResponderRelease:(_,g)=>{
+   if(g.dy>120||(g.dy>38&&g.vy>1.15)){onClose();drag.setValue(0);}
+   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+  },
+  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
+ }),[drag,onClose,scrollAtTop]);
+ const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
+ const maxHeight=Math.max(180,usableHeight-24);
+ const currentAnchor=anchor??anchorRect;
+ const placementInfo=currentAnchor&&open?positionAnchoredMenu(currentAnchor,{
+  width,height,top:insets.top,bottom:insets.bottom+keyboardHeight
+ },{width:contentWidth,height:Math.min(maxHeight,contentHeight)}):null;
+ const position:ViewStyle=open&&placementInfo?{
+  position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
+  maxHeight:placementInfo.height
+ }:{width:contentWidth,maxHeight};
+ return <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}
+  statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
+  <View style={{flex:1,alignItems:'center',justifyContent:'center',
+   paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
+   <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+    backgroundColor:'rgba(17,25,21,.32)',opacity:dim}}/>
+   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
+    accessibilityLabel="Dismiss dialog" onPress={onClose}
+    style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
+   <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
+    accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
+    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]}]}>
+    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
+     overflow:'hidden',maxHeight:placementInfo?.height??maxHeight,padding:open?6:spacing.base}}>
+     {title?<Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
+      color:colors.ink,textAlign:open?'left':'center',paddingVertical:open?8:6,
+      paddingHorizontal:open?9:0,marginBottom:open?0:8}}>{title}</Text>:null}
+     {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      style={{flexShrink:1}} onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)}
+      scrollEventThrottle={16}>{children}</ScrollView>:children}
+    </GlassSurface>
+   </Animated.View>
+  </View>
+ </Modal>;
+}
+type FixedProps={
+ visible:boolean;title:string;onClose:()=>void;onConfirm?:()=>void;children:React.ReactNode;
+ dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
+};
+/** Long-form, edge-to-edge, bottom-attached presentation. Closing a dirty draft is always confirmed. */
+export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
+ confirmDisabled=false,scrollContent=true,testID}:FixedProps){
+ const {height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(),reduceMotion=useReducedMotion();
+ const [discard,setDiscard]=useState(false),[drag]=useState(()=>new Animated.Value(0));
+ const [scrollAtTop,setScrollAtTop]=useState(true);
+ const focusBefore=useRef<{focus:()=>void}|null>(null);
+ useEffect(()=>{
+  if(!visible)return;
+  if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
+  return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
+ },[visible]);
+ useEffect(()=>{if(!visible){setDiscard(false);drag.setValue(0);}},[visible,drag]);
+ const dismiss=()=>{if(dirty){setDiscard(true);}else onClose();};
+ const pan=useMemo(()=>PanResponder.create({
+  onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
+  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
+  onPanResponderRelease:(_,g)=>{
+   if(g.dy>145||(g.dy>55&&g.vy>1.2))dismiss();
+   Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+  },
+  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
+ }),[drag,scrollAtTop,dirty,onClose]);
+ const usable=Math.max(320,height-keyboardHeight);
+ return <>
+  <Modal visible={visible} transparent animationType={reduceMotion?'none':'slide'}
+   statusBarTranslucent navigationBarTranslucent onRequestClose={dismiss} accessibilityViewIsModal>
+   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
+    style={{flex:1,justifyContent:'flex-end'}}>
+    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss sheet" onPress={dismiss}
+     style={{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:'rgba(18,25,21,.28)'}}/>
+    <Animated.View testID={testID??'fixed-modal'} style={{height:Math.round(usable*.9),width:'100%',
+     backgroundColor:colors.canvas,borderTopLeftRadius:28,borderTopRightRadius:28,
+     borderBottomLeftRadius:0,borderBottomRightRadius:0,overflow:'hidden',
+     paddingBottom:Math.max(insets.bottom,8),transform:[{translateY:drag}]}}>
+     <View {...pan.panHandlers} style={{minHeight:68,flexDirection:'row',alignItems:'center',
+      paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
+      <GlassControl label="Cancel changes" onPress={dismiss} style={{width:44,height:44}}>
+       <X color={colors.ink} size={21}/>
+      </GlassControl>
+      <Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
+       fontSize:19,fontWeight:'600',color:colors.ink}}>{title}</Text>
+      <Pressable testID="fixed-modal-confirm" accessibilityRole="button"
+       accessibilityLabel="Save changes" accessibilityState={{disabled:!onConfirm||confirmDisabled}}
+       disabled={!onConfirm||confirmDisabled} onPress={onConfirm} style={{
+        width:44,height:44,backgroundColor:colors.accent,borderRadius:22,
+        opacity:(!onConfirm||confirmDisabled)?0.45:1,alignItems:'center',justifyContent:'center'}}>
+       <ReflectiveRim radius={22}/>
+       <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
+      </Pressable>
+     </View>
+     {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)} scrollEventThrottle={16}
+      contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg,
+       paddingTop:spacing.sm}}>{children}</ScrollView>:
+      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm}}>{children}</View>}
+    </Animated.View>
+   </KeyboardAvoidingView>
+  </Modal>
+  <FloatingModal visible={discard&&visible} title="Discard changes?" onClose={()=>setDiscard(false)}
+   maxWidth={390}>
+   <Text style={{color:colors.muted,fontSize:14,lineHeight:20,marginBottom:16}}>
+    Your unsaved changes will be lost.
+   </Text>
+   <View style={{flexDirection:'row',gap:10}}>
+    <Pressable accessibilityRole="button" onPress={()=>setDiscard(false)}
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
+      alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
+    </Pressable>
+    <Pressable accessibilityRole="button" onPress={()=>{setDiscard(false);onClose();}}
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
+      alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
+    </Pressable>
+   </View>
+  </FloatingModal>
+ </>;
+}

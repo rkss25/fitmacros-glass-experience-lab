@@ -14,7 +14,8 @@ import {DayCarousel} from '../src/ui/DayCarousel';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
 import {displayNumber} from '../src/ui/metricMath';
-import {NutritionFacts,NutrientTotalsSheet,OverlaySheet} from '../src/ui/NutritionFacts';
+import {NutritionFacts,NutrientTotalsSheet} from '../src/ui/NutritionFacts';
+import {FloatingModal} from '../src/ui/ModalPresentation';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
 import {useLogging} from '../src/ui/LoggingModal';
@@ -120,7 +121,7 @@ function Diary({initialDay}:{initialDay:string}){
    count={mealEntries(copyMealChoice).length} onClose={()=>setCopyMealChoice(null)}
    onCopy={days=>performCopy(copyMealChoice,days)}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
-  <OverlaySheet visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'}>
+  <FloatingModal visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'} scrollContent>
    {food&&<View style={{gap:14,paddingBottom:20}}>
     <Text style={{fontSize:13,color:colors.muted}}>{displayNumber(food.grams)} g · {food.meal} · {food.date}</Text>
     <NutrientStrip nutrients={food.nutrients} compact={false}/>
@@ -136,10 +137,10 @@ function Diary({initialDay}:{initialDay:string}){
     </View>
     <NutritionFacts nutrients={food.nutrients} source={foodCatalog.find(f=>f.id===food.foodId)?.source??'Saved food snapshot'}/>
    </View>}
-  </OverlaySheet>
-  <OverlaySheet visible={pendingDelete!==null||pendingDeleteMeal!==null}
+  </FloatingModal>
+  <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
    onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} presentation="confirmation">
+   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} maxWidth={390} testID="meal-delete-floating">
    <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>
     {pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
@@ -155,12 +156,12 @@ function Diary({initialDay}:{initialDay:string}){
      onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#F7E5E6',
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
       justifyContent:'center',alignItems:'center'}}>
-     <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete food'}</Text>
+     <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
     </Pressable>
    </View>
-  </OverlaySheet>
+  </FloatingModal>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}
    nutrients={totals} day={selected} calorieGoal={target.calories}
    incomplete={entries.some(e=>Object.values(e.nutrients).some(v=>v===null))}/>

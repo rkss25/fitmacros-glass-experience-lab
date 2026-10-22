@@ -4,8 +4,9 @@ import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
-import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
+import {Button,Chip,Field,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
+import {FixedModal} from '../src/ui/ModalPresentation';
 import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
@@ -30,7 +31,12 @@ export default function ManualFood(){
   router.replace({pathname:'/today',params:{day:selectedDay}});
  }
  return <Shell active="/food-log">
-  <Heading eyebrow="Food Log" title="Manual food" subtitle="Create an entry without a catalog match."/>
+  <FixedModal visible title="Manual food" onClose={()=>router.back()} onConfirm={save}
+   dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
+   testID="manual-food-fixed-modal">
+   <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>
+    Create an entry without a catalog match.
+   </Text>
   <Panel style={{gap:16}}>
    <Field label="Food name" value={name} onChangeText={setName} placeholder="e.g. Homemade dish"/>
    <Field label="Serving (grams)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
@@ -47,7 +53,7 @@ export default function ManualFood(){
    </View>
    {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
    <Button title="Save manual food" testID="save-manual-food" onPress={save}/>
-   <Button title="Cancel" kind="quiet" onPress={()=>router.back()}/>
   </Panel>
+  </FixedModal>
  </Shell>;
 }

@@ -31,6 +31,12 @@ function useReduceTransparency(){
  },[]);
  return reduced;
 }
+/** A single upper curved catchlight works on solid accent as well as fallback glass. */
+export function ReflectiveRim({radius=22}:{radius?:number}){
+ return <View pointerEvents="none" style={{position:'absolute',left:1,right:1,top:1,
+  height:Math.min(radius+3,35),borderTopWidth:.85,borderTopColor:'rgba(255,255,255,.63)',
+  borderTopLeftRadius:radius,borderTopRightRadius:radius}}/>;
+}
 /** No shadows, continuous outlined rims, inner rings, or tinted/blurred icon layers. */
 export function GlassSurface({variant='floating',radius=radii.button,interactive=false,style,children,...props}:ViewProps&{
  variant?:GlassVariant;radius?:number;interactive?:boolean;children?:React.ReactNode;
@@ -51,10 +57,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
   } as unknown as ViewStyle):{}),
  };
  return <View {...props} style={[fallback,style]}>
-  {variant!=='selection'&&<View pointerEvents="none" style={{
-   position:'absolute',top:1,left:radius*.48,right:radius*.48,height:1,
-   borderRadius:1,backgroundColor:'rgba(255,255,255,.64)'
-  }}/>}
+  {variant!=='selection'&&<ReflectiveRim radius={radius}/>}
   {children}
  </View>;
 }

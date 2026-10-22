@@ -1,6 +1,7 @@
 import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,PanResponder,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {colors,spacing} from './tokens';
+import {ReflectiveRim} from './GlassSurface';
 import {weekDates,weekdayIndex} from './weekCalendar';
 import {swipeWeekDecision} from './weekSwipe';
 
@@ -73,8 +74,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
      <View testID="date-selection-fill" style={{flex:1,
       backgroundColor:colors.accent,borderRadius:20}}>
-      <View pointerEvents="none" style={{position:'absolute',top:1,left:6,right:6,height:1,
-       backgroundColor:'rgba(255,255,255,.42)',borderRadius:1}}/>
+      <ReflectiveRim radius={20}/>
      </View>
     </Animated.View>
     {week.map((day,i)=>{

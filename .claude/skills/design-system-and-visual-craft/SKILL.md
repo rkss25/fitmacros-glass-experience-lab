@@ -6,7 +6,7 @@ description: "Use when adding tokens, components, typography, icons, motion or r
 
 ## Binding modal presentation contract
 
-**TWO_MODAL_TYPES_PLUS_CAMERA**: Build only FloatingModal and FixedModal public presentation components, plus separate FullscreenCamera; share backdrop, stack, focus and gesture infrastructure. Floating uses frosted genuine iOS glass/fallback with subtle shiny edge; Fixed is calm full-width neutral sheet; solid Check/date selections need directional shiny rim but no thick border, shadow or halo. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. **Not implemented yet:** the current request is documents/skills only; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Build only FloatingModal and FixedModal public presentation components, plus separate FullscreenCamera; share backdrop, stack, focus and gesture infrastructure. Floating uses frosted genuine iOS glass/fallback with subtle shiny edge; Fixed is calm full-width neutral sheet; solid Check/date selections need directional shiny rim but no thick border, shadow or halo. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. **Source migration candidate implemented 22 October; browser/native/user acceptance remains pending;** `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
 
 ## Native iOS First — binding
 

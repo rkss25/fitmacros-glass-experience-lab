@@ -157,12 +157,14 @@ export default function MetricDetail(){
       {selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'—'}
      </Text>}
     </View>
-    <PeriodNavPill testID="insights-period-navigation-pill" label={periodRangeLabel(viewAnchor,period)}
-     onPrevious={()=>navigatePeriod(-1)} onNext={()=>navigatePeriod(1)} nextDisabled={!canNext}/>
+
    </View>:<View style={{height:270,justifyContent:'center'}}>
     <Text style={{fontSize:13,color:colors.muted}}>No historical measurements</Text>
    </View>}
   </View>
+  {canTrend&&<View style={{marginTop:spacing.sm}}><PeriodNavPill testID="insights-period-navigation-pill"
+   label={periodRangeLabel(viewAnchor,period)} onPrevious={()=>navigatePeriod(-1)}
+   onNext={()=>navigatePeriod(1)} nextDisabled={!canNext}/></View>}
   <View key={expandedKey} style={{marginTop:spacing.base}}>
    {isNutrient?<ContributorsCard entries={intervalEntries} metric={metricKey as NutrientKey}/>:
     metricKey==='combined_macros'?<View style={{backgroundColor:colors.paper,borderRadius:24,

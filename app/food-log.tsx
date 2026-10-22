@@ -1,6 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
-import {ActivityIndicator,Modal,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
 import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
@@ -9,6 +9,7 @@ import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {GlassControl} from '../src/ui/GlassSurface';
+import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
@@ -147,23 +148,11 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   <Text style={{fontSize:11,color:'#9BA69F',marginTop:18}}>
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
-  <Modal visible={Boolean(selected)&&pathname==='/food-log'} transparent
-   animationType={Platform.OS==='web'?'none':'slide'} onRequestClose={close}>
-   <View style={{flex:1,justifyContent:'flex-end',alignItems:'center',backgroundColor:'rgba(25,34,29,.38)'}}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss food editor"
-     onPress={close} style={{flex:1,width:'100%'}}/>
-    <View style={{width:'100%',maxWidth:620,maxHeight:'87%',backgroundColor:'#FFFFFF',
-     borderTopLeftRadius:26,borderTopRightRadius:26,paddingTop:18,paddingHorizontal:21,paddingBottom:28}}>
+  <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
+   onClose={close} onConfirm={save} dirty={Boolean(selected)} scrollContent={false}
+   testID="food-serving-fixed-modal">
      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{gap:16}}>
-      <View style={{flexDirection:'row',alignItems:'flex-start',gap:12}}>
-       <View style={{flex:1,gap:5}}>
-        <Text style={{fontSize:21,color:colors.ink,fontWeight:'700'}}>{selected?.name}</Text>
-        <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
-       </View>
-       <GlassControl label="Close food editor" onPress={close} style={{width:44,height:44}}>
-        <X color={colors.ink} size={22}/>
-       </GlassControl>
-      </View>
+      <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
       <Field label="Serving size (grams)" value={grams} onChangeText={setGrams}
        keyboardType="decimal-pad" testID="serving-grams"/>
       <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Meal</Text>
@@ -193,18 +182,28 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       </View>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
       <Button title={editing?'Save changes':'Add to diary'} onPress={save} testID="save-food"/>
-      {editing&&<View style={{gap:10}}>
-       {!confirmDelete?<Button title="Delete this entry" kind="danger" onPress={()=>setConfirmDelete(true)} testID="delete-food"/>:
-        <View style={{gap:spacing.sm}}>
-         <Text style={{fontSize:13,color:colors.danger}}>Delete this food entry?</Text>
-         <Button title="Confirm delete" kind="danger" testID="confirm-delete"
-          onPress={()=>{deleteEntry(editing.id);done();}}/>
-         <Button title="Cancel" kind="quiet" onPress={()=>setConfirmDelete(false)}/>
-        </View>}
-      </View>}
+      {editing&&<Button title="Delete this entry" kind="danger"
+       onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}
      </ScrollView>
-    </View>
+  </FixedModal>
+  <FloatingModal visible={confirmDelete} title="Delete this food entry?"
+   onClose={()=>setConfirmDelete(false)} maxWidth={390}>
+   <Text style={{fontSize:14,color:colors.muted,marginBottom:15}}>
+    This entry will be removed from your diary.
+   </Text>
+   <View style={{flexDirection:'row',gap:9}}>
+    <Pressable accessibilityRole="button" onPress={()=>setConfirmDelete(false)}
+     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
+      alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
+    </Pressable>
+    <Pressable accessibilityRole="button" testID="confirm-delete" onPress={()=>{
+     if(editing){deleteEntry(editing.id);done();}
+    }} style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
+     alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
+    </Pressable>
    </View>
-  </Modal>
+  </FloatingModal>
  </Shell>;
 }

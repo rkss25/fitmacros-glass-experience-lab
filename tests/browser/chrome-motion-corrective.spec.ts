@@ -24,19 +24,19 @@ test('calibrated top-only blur fades below header and separate bottom blur is ab
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const data=await page.evaluate(()=>{
   const top=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
-  const pill=document.querySelector('[data-testid="header-action-pill"]') as HTMLElement;
+  const selected=document.querySelector('[data-testid="date-selection-fill"]') as HTMLElement;
   const layers=['soft','medium','strong'].map(name=>{
    const el=top.querySelector('[data-testid="top-blur-'+name+'"]') as HTMLElement;
    return {filter:getComputedStyle(el).backdropFilter,mask:getComputedStyle(el).maskImage};
   });
   const tint=top.querySelector('[data-testid="top-blur-tint"]') as HTMLElement;
   return {fadeEnd:top.getBoundingClientRect().bottom,
-   pillEnd:pill.getBoundingClientRect().bottom,layers,
+   selectedStart:selected.getBoundingClientRect().top,layers,
    tint:getComputedStyle(tint).maskImage,
    rootColor:getComputedStyle(top).backgroundColor};
  });
- expect(data.fadeEnd).toBeGreaterThan(data.pillEnd+12);
- expect(data.fadeEnd).toBeLessThan(data.pillEnd+40);
+ expect(data.fadeEnd).toBeLessThan(data.selectedStart-5);
+ expect(data.selectedStart-data.fadeEnd).toBeLessThan(35);
  expect(data.layers.map(x=>x.filter)).toEqual(['blur(12px)','blur(23px)','blur(38px)']);
  expect(data.layers.every(x=>x.mask.includes('to bottom'))).toBe(true);
  expect(data.tint).toContain('to bottom');

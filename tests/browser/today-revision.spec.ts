@@ -20,7 +20,7 @@ test('compact food diary has centered date timeline, editable goals and category
 test('meal-specific Plus opens focused logging and preserves confirmation meal category',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByRole('button',{name:'Add food to Lunch'}).click();
- await expect(page.getByRole('button',{name:'Close logging modal'})).toBeVisible();
+ await expect(page.getByTestId('logging-fixed-modal')).toBeVisible();
  await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
  await page.getByRole('textbox',{name:'Search or Ask food'}).fill('almonds');
  await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
@@ -32,7 +32,7 @@ test('weekly stacked source chart and 37-nutrient totals modal open from diary',
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('metric-daily-calories').click();
  await expect(page.getByRole('button',{name:'Previous week'})).toBeVisible();
- await page.getByRole('button',{name:'Close modal'}).click();
+ await page.getByTestId('floating-outside-dismiss').click({position:{x:8,y:8}});
  await page.getByRole('button',{name:'Nutrient Totals'}).click();
  await expect(page.getByRole('button',{name:'% Daily Value'})).toBeVisible();
  await page.getByRole('button',{name:'% Calorie Goal'}).click();

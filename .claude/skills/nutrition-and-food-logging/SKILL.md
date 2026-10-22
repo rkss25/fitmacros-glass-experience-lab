@@ -6,7 +6,7 @@ description: "Use for manual search/add/edit/delete log, barcode and explicit AI
 
 ## Binding modal presentation contract
 
-**TWO_MODAL_TYPES_PLUS_CAMERA**: Food Log detail, individual-delete and meal Delete All confirmation, Copy and More Actions are Floating; More Actions contextual/anchored and viewport-aware. Plus logging, manual and AI-assisted portion/serving finalization are Fixed; actual capture is dedicated FullscreenCamera. Preserve selected ISO date, nutrient snapshots, entry CRUD, target history and meaningful saves; no destructive dismissal. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` when relevant. Documentation change only, not source implementation; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Food Log detail, individual-delete and meal Delete All confirmation, Copy and More Actions are Floating; More Actions contextual/anchored and viewport-aware. Plus logging, manual and AI-assisted portion/serving finalization are Fixed; actual capture is dedicated FullscreenCamera. Preserve selected ISO date, nutrient snapshots, entry CRUD, target history and meaningful saves; no destructive dismissal. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` when relevant. Source migration candidate implemented 22 October (validation and visual review still pending); `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
 
 ## Native iOS First — binding
 

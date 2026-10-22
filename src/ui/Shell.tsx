@@ -1,16 +1,17 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Animated,Easing,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X} from 'lucide-react-native';
+import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
+import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,GlassControl} from './GlassSurface';
+import {GlassSurface} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {EdgeBlur} from './HeaderChrome';
+import {FloatingModal} from './ModalPresentation';
 import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
@@ -178,26 +179,13 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
      <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
     </GlassSurface>}
   </Animated.View>
-  <Modal transparent visible={notice!==null} animationType="fade" onRequestClose={()=>setNotice(null)}>
-   <View style={{flex:1,backgroundColor:'rgba(0,0,0,.3)',justifyContent:'center',padding:22}}>
-    <GlassSurface radius={25} variant="popup" style={{borderRadius:25,padding:22,gap:12,maxWidth:440,
-     alignSelf:'center',width:'100%'}}>
-     <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-      <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>
-       {notice==='notifications'?'Notifications':'Share fitmacros'}
-      </Text>
-      <GlassControl label="Close dialog" onPress={()=>setNotice(null)}
-       style={{width:44,height:44}}>
-       <X size={20} color={colors.ink}/>
-      </GlassControl>
-     </View>
-     <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
-      {notice==='notifications'?'No notifications for this demo account yet.':
-       'Shared text copied when available; use your device share options if copying is unavailable.'}
-     </Text>
-    </GlassSurface>
-   </View>
-  </Modal>
+  <FloatingModal visible={notice!==null} onClose={()=>setNotice(null)}
+   title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>
+   <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
+    {notice==='notifications'?'No notifications for this demo account yet.':
+     'Shared text copied when available; use your device share options if copying is unavailable.'}
+   </Text>
+  </FloatingModal>
  </View>;
 }
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress,contextAction}:{
@@ -212,7 +200,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   return registerHeader(route,{onEdit,onClose,shareText});
  },[registerHeader,route,onEdit,onClose,shareText]);
  const motionState=headerTransition((progress??0)*170);
- const compactVisibility=progress===undefined?1:(dateProgress??motionState.dateOpacity);
+ const compactVisibility=progress===undefined?1:((dateProgress??motionState.dateOpacity)>0?1:0);
  const contextVisibility=Math.max(0,Math.min(1,((progress??0)*170-38)/56));
  return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
   gap:spacing.sm,minHeight:62}}>
@@ -230,8 +218,8 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
    {subtitle&&compactVisibility>0&&<Animated.Text
     testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
      fontSize:12,lineHeight:17,color:colors.ink,
-     opacity:compactVisibility,
-     transform:[{translateY:(1-compactVisibility)*3}]}}>
+     opacity:1,
+     transform:[{translateY:0}]}}>
     {subtitle}
    </Animated.Text>}
   </View>
@@ -270,7 +258,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  const [scrollY,setScrollY]=useState(0);
  const contentTop=stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
  // Top blur extends beyond the title/action pill, then falls off continuously.
- const fadeBottom=Math.max(insets.top,8)+82;
+ // Geometry: progressive concealment ends just before the date strip starts.\n const fadeBottom=contentTop-10;
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}

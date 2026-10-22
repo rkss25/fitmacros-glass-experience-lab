@@ -5,7 +5,7 @@ import type {Meal} from '../domain/types';
 import {shiftDate} from './metricMath';
 import {weekDates} from './weekCalendar';
 import {periodRangeLabel} from './periodNavigation';
-import {OverlaySheet} from './NutritionFacts';
+import {FloatingModal} from './ModalPresentation';
 import {PeriodNavPill} from './PeriodNavPill';
 import {colors} from './tokens';
 import {GlassControl} from './GlassSurface';
@@ -18,7 +18,7 @@ export function MealCopySheet({meal,day,count,onClose,onCopy}:{
  const week=weekDates(anchor);
  const move=(delta:number)=>setAnchor(previous=>shiftDate(previous,delta*7));
  const toggle=(value:string)=>setSelected(old=>old.includes(value)?old.filter(d=>d!==value):[...old,value]);
- return <OverlaySheet visible title={'Copy '+meal} presentation="compact" onClose={onClose}>
+ return <FloatingModal visible title={'Copy '+meal} maxWidth={530} onClose={onClose}>
   <View style={{gap:12}}>
    <Text style={{fontSize:13,lineHeight:19,color:colors.muted}}>
     Copy {count} {count===1?'entry':'entries'} from {day} to one or more dates. The originals stay unchanged.
@@ -48,5 +48,5 @@ export function MealCopySheet({meal,day,count,onClose,onCopy}:{
     </Text>
    </GlassControl>
   </View>
- </OverlaySheet>;
+ </FloatingModal>;
 }

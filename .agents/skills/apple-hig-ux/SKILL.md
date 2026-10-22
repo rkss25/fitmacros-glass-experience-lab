@@ -6,7 +6,7 @@ description: "Use for screen flows, labels, hierarchy, navigation, content densi
 
 ## Binding modal presentation contract
 
-**TWO_MODAL_TYPES_PLUS_CAMERA**: Classify by interaction length, not screen size: short Floating (center or intelligently anchored; no X, dismiss outside/action/drag); sustained Fixed (bottom-attached ~90% full-width, X + solid green white Check); camera full screen exception. Protect focus/gesture/safe area and dirty edits. Use Foodnoms action popover as a style/placement reference without copying assets. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. **Not implemented yet:** the current request is documents/skills only; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Classify by interaction length, not screen size: short Floating (center or intelligently anchored; no X, dismiss outside/action/drag); sustained Fixed (bottom-attached ~90% full-width, X + solid green white Check); camera full screen exception. Protect focus/gesture/safe area and dirty edits. Use Foodnoms action popover as a style/placement reference without copying assets. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. **Source migration candidate implemented 22 October; browser/native/user acceptance remains pending;** `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
 
 ## Native iOS First — binding
 

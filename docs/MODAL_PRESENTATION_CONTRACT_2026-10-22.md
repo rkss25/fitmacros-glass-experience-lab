@@ -1,7 +1,9 @@
+**22 OCT 2026 — CANONICAL MODAL SOURCE IMPLEMENTATION CANDIDATE:** Shared `FloatingModal` and `FixedModal` presentation primitives are implemented in `src/ui/ModalPresentation.tsx`, with standalone `FullscreenCamera`. The previously duplicated OverlaySheet presentation switches and affected call sites were migrated. Confirmation/menu/meal copy/detail, widget, logging, food serving, manual and notification presentations now target the two primitives. Header/date/Insights and reflective rims were revised. **This is source work, not verified browser/native visual acceptance.** Workflow A main release/deployment and user review are independent gates. Consult `docs/MODAL_SOURCE_IMPLEMENTATION_2026-10-22.md` for file map, evidence and outstanding issues.
+
 # fitmacros — Canonical Modal Presentation Contract
 
 **Decision:** `TWO_MODAL_TYPES_PLUS_CAMERA` — user-approved 22 October 2026.  
-**State:** BINDING DESIGN / BEHAVIOR CONTRACT; **SOURCE MIGRATION NOT YET IMPLEMENTED**.  
+**State:** BINDING DESIGN / BEHAVIOR CONTRACT; source migration candidate 22 OCT, validation pending.  
 **Execution:** `WORKFLOW_A_STRICT_DIRECT_MAIN`; native iOS-first materials/motion per [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md).  
 **Scope:** Glass Experience Lab; `fitmacros-prod` READ-ONLY.
 

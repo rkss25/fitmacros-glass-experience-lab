@@ -4,11 +4,11 @@ test('Lab diary, library, Insights and logging modal are navigable',async({page}
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
  await page.getByTestId('today-log-food').click();
  await expect(page.getByRole('button',{name:'Manual Log'})).toBeVisible();
- await page.getByRole('button',{name:'Close logging modal'}).click();
+ await page.getByRole('button',{name:'Cancel changes'}).click();
  await page.getByRole('button',{name:'Insights'}).click();
- await page.getByRole('button',{name:'Edit widgets'}).click();
- await expect(page.getByRole('button',{name:'Done editing widgets'})).toBeVisible();
- await page.getByRole('button',{name:'Close widget editor'}).click();
+ await page.getByRole('button',{name:'Edit insights widgets'}).click();
+ await expect(page.getByTestId('fixed-modal-confirm')).toBeVisible();
+ await page.getByTestId('fixed-modal-confirm').click();
  await page.getByRole('button',{name:'Library'}).click();
  await page.getByRole('textbox',{name:'Search library'}).fill('chicken');
  await expect(page.getByText(/Chicken/i).first()).toBeVisible();
@@ -27,7 +27,7 @@ test('verified barcode manual lookup uses offline catalog without fake scans',as
  await page.goto('/');await page.getByRole('button',{name:'Continue as Demo User'}).click();
  await page.getByTestId('today-log-food').click();
  await page.getByRole('button',{name:'Scan food or barcode'}).click();
- await page.getByRole('button',{name:'Change scan mode'}).click();
+ await page.getByRole('button',{name:'Barcode scan'}).click();
  await page.getByRole('textbox',{name:'Barcode number'}).fill('016000275263');
  await page.getByRole('button',{name:'Look up barcode'}).click();
  await expect(page.getByText('Cheerios Original',{exact:true}).first()).toBeVisible();

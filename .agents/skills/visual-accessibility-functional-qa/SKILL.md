@@ -6,7 +6,7 @@ description: "Use after UI work or before release, independently from the maker.
 
 ## Binding modal presentation contract
 
-**TWO_MODAL_TYPES_PLUS_CAMERA**: Assert just two modal types plus camera; Floating no X/center margins or anchor auto-flip/outside-button-drag close; Fixed full-width 90% bottom edge, X + solid green white Check, dirty-state protection; popup rim without shadow/outline, safe dismissal, focus restore and no gesture/scroll conflicts. Test date blur/date label/confirmation/Insights and preserve functionality; native/user evidence separate. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current task is docs/skills only, not migrated UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Assert just two modal types plus camera; Floating no X/center margins or anchor auto-flip/outside-button-drag close; Fixed full-width 90% bottom edge, X + solid green white Check, dirty-state protection; popup rim without shadow/outline, safe dismissal, focus restore and no gesture/scroll conflicts. Test date blur/date label/confirmation/Insights and preserve functionality; native/user evidence separate. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Source migration candidate implemented 22 October (validation and visual review still pending); `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
 
 ## Native iOS First — binding
 

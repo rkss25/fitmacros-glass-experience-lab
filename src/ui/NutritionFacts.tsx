@@ -1,12 +1,9 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
-import {Check,X} from 'lucide-react-native';
-import {isDesktopExperience} from './platformLayout';
-import {ModalHeaderBlur} from './HeaderChrome';
-import {GlassControl,GlassSurface} from './GlassSurface';
+import React,{useState} from 'react';
+import {Pressable,Text,View} from 'react-native';
+import {FloatingModal} from './ModalPresentation';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors,spacing,radii} from './tokens';
+import {colors} from './tokens';
 
 const groups:[string,number,number][]=[
  ['Core nutrition',0,4],['Carbohydrate details',4,9],['Fat details',9,14],
@@ -76,89 +73,9 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
   </View>)}
  </View>;
 }
-export function OverlaySheet({visible,onClose,title,children,onConfirm,presentation='sheet'}:{
- visible:boolean;onClose:()=>void;title:string;children:React.ReactNode;
- onConfirm?:()=>void;presentation?:'sheet'|'floating'|'compact'|'confirmation';
-}){
- const {width,height}=useWindowDimensions();
- const [offset]=useState(()=>new Animated.Value(300));
- const [backdrop]=useState(()=>new Animated.Value(0));
- const [drag]=useState(()=>new Animated.Value(0));
- const [scrollAtTop,setScrollAtTop]=useState(true);
- useEffect(()=>{
-  if(visible){
-   offset.setValue(300);backdrop.setValue(0);drag.setValue(0);
-   Animated.parallel([
-    Animated.spring(offset,{toValue:0,useNativeDriver:true,friction:10,tension:95}),
-    Animated.timing(backdrop,{toValue:1,duration:220,useNativeDriver:true})
-   ]).start();
-  }
- },[visible,offset,backdrop,drag]);
- const responder=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponder:(_,g)=>g.dy>15&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
-  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
-  onPanResponderRelease:(_,g)=>{
-   if(g.dy>115||g.vy>1.1){onClose();return;}
-   Animated.spring(drag,{toValue:0,useNativeDriver:true,friction:9,tension:110}).start();
-  },
-  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,onClose,scrollAtTop]);
- const desktop=isDesktopExperience(Platform.OS,width);
- const compact=presentation==='compact';
- const floating=compact||presentation==='floating';
- const confirmation=presentation==='confirmation';
-
- return <Modal visible={visible} animationType="none" transparent onRequestClose={onClose}>
-  <View style={{flex:1,justifyContent:floating||confirmation||desktop?'center':'flex-end',alignItems:'center',
-   paddingHorizontal:floating||confirmation?spacing.screen:0,paddingBottom:floating?0:spacing.sm}}>
-   <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:'rgba(22,29,26,.34)',opacity:backdrop}}/>
-   <Pressable accessibilityRole="button" accessibilityLabel="Dismiss modal" onPress={onClose}
-    style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
-   <Animated.View {...responder.panHandlers} style={{
-    backgroundColor:confirmation?'transparent':colors.canvas,borderRadius:confirmation?23:radii.sheet,overflow:'hidden',
-    width:'100%',maxWidth:confirmation?390:compact?530:floating?600:desktop?760:640,
-    height:floating&&!compact?Math.min(height*.89,760):undefined,
-    maxHeight:compact?Math.max(320,height-24):floating?'92%':confirmation?'70%':'90%',
-    minHeight:floating||confirmation?undefined:250,
-    paddingBottom:confirmation?0:compact?6:spacing.base,
-    transform:[{translateY:Animated.add(offset,drag)}]}}>
-    {confirmation&&<GlassSurface variant="popup" radius={23} pointerEvents="none"
-     testID="confirmation-frosted-surface"
-     style={{position:'absolute',top:0,right:0,bottom:0,left:0,borderRadius:23}}/>}
-    <View style={{position:'absolute',top:0,left:0,right:0,zIndex:3,
-     minHeight:confirmation?56:compact?60:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs}}>
-     {!confirmation&&<ModalHeaderBlur height={compact?66:82}/>}
-     {onConfirm?<GlassControl label="Cancel changes" onPress={onClose}
-      style={{width:44,height:44}}>
-      <X size={21} color={colors.ink}/>
-     </GlassControl>:<View style={{width:44,height:44}}/>}
-     <Text numberOfLines={1} style={{fontSize:confirmation?18:compact?18:19,fontWeight:'600',color:colors.ink,
-      textAlign:'center',flex:1}}>{title}</Text>
-     <GlassControl label={onConfirm?'Save changes':'Close modal'}
-      onPress={onConfirm??onClose} variant={onConfirm?'accent':'floating'}
-      style={{height:44,width:44}}>
-      {onConfirm?<Check color={colors.accent} size={23}/>:<X color={colors.ink} size={21}/>}
-     </GlassControl>
-    </View>
-    {compact||confirmation?<View testID={compact?'compact-detail-content':'compact-confirmation-content'}
-     style={{paddingHorizontal:spacing.screen,paddingTop:compact?62:59,paddingBottom:compact?8:12}}>
-     {children}
-    </View>:<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-     style={{flexShrink:1}}
-     onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16}
-     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:confirmation?68:74,paddingBottom:confirmation?spacing.base:spacing.lg}}>
-     {children}
-    </ScrollView>}
-   </Animated.View>
-  </View>
- </Modal>;
-}
-
 export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,incomplete}:{visible:boolean;onClose:()=>void;nutrients:Nutrients;day:string;calorieGoal:number;incomplete:boolean}){
  const [mode,setMode]=useState<PercentMode>('dv');
- return <OverlaySheet visible={visible} onClose={onClose} title="Nutrient Totals">
+ return <FloatingModal visible={visible} onClose={onClose} title="Nutrient Totals" scrollContent>
   <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>{day}{incomplete?' · Some logged foods have unreported nutrients':''}</Text>
   <View style={{flexDirection:'row',gap:5,marginBottom:15}}>
    {([['dv','% Daily Value'],['consumed','% Calories Consumed'],['goal','% Calorie Goal']] as const).map(([key,label])=>
@@ -170,5 +87,5 @@ export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,i
     </Pressable>)}
   </View>
   <NutritionFacts nutrients={nutrients} source="Selected day's logged food snapshots" percentMode={mode} calorieGoal={calorieGoal}/>
- </OverlaySheet>;
+ </FloatingModal>;
 }

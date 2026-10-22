@@ -10,9 +10,9 @@ test('four-tab capsule and separate Plus open/close shared modal',async({page})=
  await expect(page.getByText('Simulator is coming to the Lab')).toBeVisible();
  await page.getByRole('button',{name:'Food Log'}).click();
  await page.getByTestId('today-log-food').click();
- await expect(page.getByRole('button',{name:'Close logging modal'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Cancel changes'})).toBeVisible();
  await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
- await page.getByRole('button',{name:'Close logging modal'}).click();
+ await page.getByRole('button',{name:'Cancel changes'}).click();
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
 });
 test('Food Logs settings pill keeps existing Settings route',async({page})=>{

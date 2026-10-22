@@ -1,6 +1,6 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from 'react';
-import {Animated,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,ScrollView,Text,TextInput,View,useWindowDimensions} from 'react-native';
-import {Mic,Plus,ScanBarcode,Search,X} from 'lucide-react-native';
+import React,{createContext,useCallback,useContext,useMemo,useState} from 'react';
+import {Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
@@ -8,11 +8,10 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../doma
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {colors,spacing,radii} from './tokens';
-import {CameraCapture} from './CameraCapture';
+import {colors,spacing} from './tokens';
+import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
-import {isDesktopExperience} from './platformLayout';
-import {ModalHeaderBlur} from './HeaderChrome';
+import {FixedModal} from './ModalPresentation';
 import {GlassControl} from './GlassSurface';
 
 type SpeechRecognizer={
@@ -35,11 +34,7 @@ function GlassButton({label,children,onPress}:{label:string;children:React.React
  </GlassControl>;
 }
 export function LoggingProvider({children}:{children:React.ReactNode}){
- const router=useRouter(),{state,addEntry}=useDemo(),{width,height}=useWindowDimensions();
- const [keyboardInset,setKeyboardInset]=useState(0);
- const [sheetOffset]=useState(()=>new Animated.Value(300));
- const [dragOffset]=useState(()=>new Animated.Value(0));
- const [scrollAtTop,setScrollAtTop]=useState(true);
+ const router=useRouter(),{state,addEntry}=useDemo();
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -48,33 +43,16 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
- useEffect(()=>{if(open)Animated.spring(sheetOffset,{toValue:0,useNativeDriver:true,friction:10,tension:90}).start();else sheetOffset.setValue(300);},[open,sheetOffset]);
- useEffect(()=>{
-  if(Platform.OS!=='web'||typeof window==='undefined'||!window.visualViewport)return;
-  const viewport=window.visualViewport;
-  const measure=()=>setKeyboardInset(Math.max(0,Math.round(window.innerHeight-viewport.height-viewport.offsetTop)));
-  viewport.addEventListener('resize',measure);viewport.addEventListener('scroll',measure);
-  return ()=>{viewport.removeEventListener('resize',measure);viewport.removeEventListener('scroll',measure);};
- },[]);
  const allFoods=useMemo(()=>[...(state.userFoods??[]),...foodCatalog],[state.userFoods]);
  const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
  const closeVoice=useCallback(()=>{recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
- const swipe=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponderCapture:(_,g)=>g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.3&&scrollAtTop,
-  onPanResponderMove:(_,g)=>dragOffset.setValue(Math.max(0,g.dy)),
-  onPanResponderRelease:(_,g)=>{
-   if(g.dy>125||g.vy>1.2){hide();return;}
-   Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start();
-  },
-  onPanResponderTerminate:()=>Animated.spring(dragOffset,{toValue:0,useNativeDriver:true}).start()
- }),[dragOffset,hide,scrollAtTop]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);dragOffset.setValue(0);setScrollAtTop(true);setOpen(true);
+  setMessage('');setBarcode('');setVoiceOpen(false);setOpen(true);
  };
  const select=(food:Food,amount=100)=>{setItems([{food,grams:amount,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
  const interpret=()=>{
@@ -108,24 +86,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   hide();router.replace({pathname:'/today',params:{day}});
  };
  return <Context.Provider value={{open:start,close:hide,isOpen:open}}>{children}
-  <Modal visible={open} animationType="fade" transparent onRequestClose={hide}>
-   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
-    style={{flex:1,backgroundColor:'rgba(0,0,0,.31)',justifyContent:'flex-end',paddingBottom:keyboardInset}}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Dismiss logging" onPress={hide} style={{flex:1}}/>
-    <Animated.View {...swipe.panHandlers} style={{alignSelf:'center',width:'100%',maxWidth:isDesktopExperience(Platform.OS,width)?760:640,
-     height:Math.min(680,screen==='suggestions'?535:710,Math.max(280,height-keyboardInset-28)),transform:[{translateY:Animated.add(sheetOffset,dragOffset)}],
-     maxHeight:'93%',backgroundColor:colors.canvas,borderRadius:radii.sheet,overflow:'hidden',
-     paddingHorizontal:spacing.screen,paddingTop:spacing.md,paddingBottom:spacing.xl,gap:spacing.md}}>
-
-     <ModalHeaderBlur height={80}/>
-     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-      minHeight:49,zIndex:1}}>
-      <Text style={{fontSize:23,fontWeight:'600',color:colors.ink}}>
-       {screen==='review'?'Confirm Food':screen==='photo'?'Photo Log':screen==='barcode'?'Barcode Scan':screen==='search'?'Search or Ask':''}
-      </Text>
-      <GlassButton label="Close logging modal" onPress={hide}><X size={22} color={colors.ink}/></GlassButton>
-     </View>
-     {screen==='review'?<ScrollView onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
+  <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'}
+   title={screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food'}
+   onClose={hide} onConfirm={screen==='review'?save:undefined}
+   dirty={screen==='review'||query.trim().length>0||screen==='search'}
+   scrollContent={false} testID="logging-fixed-modal">
+     {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:'#FFFFFF',borderRadius:20,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
@@ -150,30 +116,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        style={{backgroundColor:colors.accent,borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'}}>
        <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Confirm & Save</Text>
       </Pressable>
-     </ScrollView>:screen==='photo'||screen==='barcode'?<View style={{flex:1,gap:9}}>
-      <CameraCapture key={screen} mode={screen} onPhoto={()=>{setMessage('Photo captured. AI image nutrition analysis is not connected; use Search or Manual to log this meal.');}}
-       onMessage={setMessage} onBarcode={code=>{setBarcode(code);const found=findByBarcode(allFoods,code);
-        if(found)select(found);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
-      {screen==='barcode'&&<View style={{flexDirection:'row',gap:7}}>
-       <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN" value={barcode} onChangeText={setBarcode}
-        keyboardType="number-pad" style={{flex:1,minHeight:46,borderRadius:20,backgroundColor:'#FFFFFF',paddingHorizontal:15,fontSize:15,color:colors.ink}}/>
-       <Pressable accessibilityRole="button" accessibilityLabel="Look up barcode" onPress={()=>{
-        const found=findByBarcode(allFoods,barcode);if(found)select(found);else setMessage('No verified barcode match in this demo.');
-       }} style={{minWidth:85,minHeight:46,backgroundColor:colors.accent,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-        <Text style={{color:'#FFFFFF'}}>Look up</Text>
-       </Pressable>
-      </View>}
-      <View style={{flexDirection:'row',gap:9}}>
-       <Pressable accessibilityRole="button" accessibilityLabel="Switch to photo camera" onPress={()=>setScreen('photo')}
-        style={{flex:1,minHeight:44,borderRadius:23,backgroundColor:screen==='photo'?'#DDF3E5':'#FFFFFF',justifyContent:'center',alignItems:'center'}}>
-        <Text style={{color:colors.ink}}>Photo</Text>
-       </Pressable>
-       <Pressable accessibilityRole="button" accessibilityLabel="Switch to barcode camera" onPress={()=>setScreen('barcode')}
-        style={{flex:1,minHeight:44,borderRadius:23,backgroundColor:screen==='barcode'?'#DDF3E5':'#FFFFFF',justifyContent:'center',alignItems:'center'}}>
-        <Text style={{color:colors.ink}}>Barcode</Text>
-       </Pressable>
-      </View>
-     </View>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
+     </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
       <View style={{gap:13}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
@@ -197,7 +140,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
        </Pressable>)}
       </View>
-      <ScrollView onScroll={e=>{const atTop=e.nativeEvent.contentOffset.y<=1;setScrollAtTop(prev=>prev===atTop?prev:atTop)}} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
         onPress={()=>select(food)} style={{padding:12,minHeight:60,backgroundColor:'#FFFFFF',
          marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
@@ -229,9 +172,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>
       <GlassButton label="Scan food or barcode" onPress={()=>setScreen('photo')}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
      </View>}
-    </Animated.View>
-   </KeyboardAvoidingView>
-  </Modal>
+  </FixedModal>
+  <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')}
+   mode={screen==='barcode'?'barcode':'photo'}
+   onClose={()=>setScreen(query.trim()?'search':'suggestions')}
+   onModeChange={setScreen} onMessage={setMessage}
+   barcode={barcode} onBarcodeChange={setBarcode}
+   onBarcodeLookup={()=>{const found=findByBarcode(allFoods,barcode);
+    if(found)select(found);else setMessage('No verified barcode match in this demo.');}}
+   onPhoto={()=>setMessage('Photo captured. AI image nutrition analysis is not connected; use Search or Manual to log this meal.')}
+   onBarcode={code=>{setBarcode(code);const found=findByBarcode(allFoods,code);
+    if(found)select(found);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
   <VoiceRecorderModal visible={voiceOpen&&open} listening={listening} transcript={voiceText}
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{

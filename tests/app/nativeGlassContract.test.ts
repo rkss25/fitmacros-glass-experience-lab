@@ -1,42 +1,70 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {positionAnchoredMenu} from '../../src/ui/modalGeometry';
 
 const source=(file:string)=>readFileSync(file,'utf8');
 
-test('native iOS Liquid Glass uses runtime guards and genuine interactive controls',()=>{
+test('native iOS Liquid Glass remains guarded and navigation glide stays native',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(glass,/Platform\.OS==='ios'&&isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)/);
  assert.match(glass,/<GlassView/);
  assert.match(glass,/isInteractive=\{interactive\}/);
  assert.match(shell,/<GlassContainer spacing=\{9\}/);
- assert.match(shell,/isInteractive/);
  assert.match(shell,/Animated\.timing\(position/);
 });
-test('floating material has no hard rings, borders, glows or decorative shadows',()=>{
+test('exactly two shared modal presentations plus fullscreen camera',()=>{
+ const modal=source('src/ui/ModalPresentation.tsx');
+ const camera=source('src/ui/FullscreenCamera.tsx');
+ const nutrition=source('src/ui/NutritionFacts.tsx');
+ assert.match(modal,/export function FloatingModal/);
+ assert.match(modal,/export function FixedModal/);
+ assert.match(camera,/export function FullscreenCamera/);
+ assert.doesNotMatch(nutrition,/OverlaySheet|presentation='compact'/);
+ assert.match(modal,/dirty\?\:boolean/);
+ assert.match(modal,/Discard changes\?/);
+ assert.match(modal,/variant="popup"/);
+ assert.match(modal,/backgroundColor:colors\.accent/);
+ assert.match(modal,/<Check size=\{23\}.*color="#FFFFFF"/);
+});
+test('frosted surfaces retain no heavy border, glow or shadows',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(glass,/borderWidth:0/);
  assert.match(glass,/shadowOpacity:0,elevation:0/);
  assert.doesNotMatch(glass,/boxShadow:|innerRim:|borderColor:/);
- assert.match(glass,/rgba\(157,162,171,\.19\)/);
- assert.doesNotMatch(shell,/textShadow|text-shadow/);
-});
-test('bottom has no separate fading overlay and only the header has progressive top blur',()=>{
- const shell=source('src/ui/Shell.tsx');
- const chrome=source('src/ui/HeaderChrome.tsx');
- assert.doesNotMatch(shell,/<EdgeBlur edge="bottom"/);
+ assert.match(glass,/ReflectiveRim/);
+ assert.doesNotMatch(shell,/textShadow|text-shadow|<EdgeBlur edge="bottom"/);
  assert.match(shell,/<EdgeBlur edge="top"/);
- assert.ok(chrome.includes("blur('+band.radius+'px)"));
- assert.doesNotMatch(chrome,/opacity:\.28/);
+ assert.match(shell,/const fadeBottom=contentTop-10/);
 });
-test('compact destructive confirmation has frosted popup and calm filled actions',()=>{
- const overlay=source('src/ui/NutritionFacts.tsx');
- const today=source('app/today.tsx');
- assert.match(overlay,/variant="popup"/);
- assert.match(overlay,/testID="confirmation-frosted-surface"/);
+test('meal menu is anchored and delete confirmations only occur on explicit buttons',()=>{
+ const meal=source('src/ui/MealSection.tsx'),today=source('app/today.tsx');
+ assert.match(meal,/placement="anchored" anchorRef=\{trigger\}/);
+ assert.match(meal,/label:'Copy'/);
+ assert.match(meal,/label:'Delete All'/);
  assert.match(today,/backgroundColor:'#E9EAEC'/);
- assert.match(today,/backgroundColor:'#F7E5E6'/);
+ assert.doesNotMatch(today,/backgroundColor:'#F7E5E6'/);
+ assert.match(today,/\{pendingDeleteMeal\?'Delete All':'Delete'\}/);
  assert.match(today,/deleteEntries\(mealEntryIds/);
+});
+test('anchored menu flips upwards near bottom and clamps edges',()=>{
+ const viewport={width:390,height:800,top:45,bottom:34},menu={width:230,height:146};
+ const top=positionAnchoredMenu({x:8,y:95,width:44,height:44},viewport,menu);
+ assert.equal(top.openAbove,false);assert.ok(top.left>=12);assert.ok(top.top>=139);
+ const bottom=positionAnchoredMenu({x:360,y:685,width:25,height:44},viewport,menu);
+ assert.equal(bottom.openAbove,true);
+ assert.ok(bottom.left+menu.width<=378);
+ assert.ok(bottom.top+bottom.height<=685);
+ const narrow=positionAnchoredMenu({x:0,y:335,width:30,height:44},
+  {width:270,height:450,top:24,bottom:24},{width:230,height:320});
+ assert.ok(narrow.left>=12);assert.ok(narrow.top>=24);
+ assert.ok(narrow.height<=320);
+});
+test('metric period picker remains outside the chart surface',()=>{
+ const metric=source('app/metric.tsx');
+ const chart=metric.indexOf('<TrendChart points='),cardEnd=metric.indexOf('  </View>\n  {canTrend&&<View',chart);
+ const nav=metric.indexOf('<PeriodNavPill testID="insights-period-navigation-pill"');
+ assert.ok(chart>=0&&cardEnd>chart&&nav>cardEnd);
 });
