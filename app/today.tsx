@@ -9,7 +9,7 @@ import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} fr
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {MealSection} from '../src/ui/MealSection';
 import {MealCopySheet} from '../src/ui/MealCopySheet';
-import {copyMealEntries,mealEntryIds} from '../src/domain/mealBulk';
+import {copyMealEntriesForDays,mealEntryIds} from '../src/domain/mealBulk';
 import {DayCarousel} from '../src/ui/DayCarousel';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
@@ -59,9 +59,7 @@ function Diary({initialDay}:{initialDay:string}){
  const add=(meal:Meal)=>logging.open({day:selected,meal});
  const mealEntries=(meal:Meal)=>entries.filter(e=>e.meal===meal);
  const performCopy=(meal:Meal,days:string[])=>{
-  const now=Date.now();
-  const copies=copyMealEntries(mealEntries(meal),days,selected,
-   now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+  const copies=copyMealEntriesForDays(mealEntries(meal),days,selected);
   if(copies.length){
    addEntries(copies);
    const destinations=new Set(copies.map(entry=>entry.date)).size;

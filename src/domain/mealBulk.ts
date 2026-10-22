@@ -19,3 +19,10 @@ export function copyMealEntries(foods:LogEntry[],destinationDays:string[],source
   nutrients:{...food.nutrients},createdAt:timestamp+dayIndex*uniqueFoods.length+index
  })));
 }
+
+/** Clock and unique IDs live outside a render function; invoked only by the Copy event. */
+export function copyMealEntriesForDays(foods:LogEntry[],destinationDays:string[],sourceDay:string):LogEntry[]{
+ const now=Date.now();
+ return copyMealEntries(foods,destinationDays,sourceDay,
+  now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+}
