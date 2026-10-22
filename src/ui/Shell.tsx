@@ -258,7 +258,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  const [scrollY,setScrollY]=useState(0);
  const contentTop=stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
  // Top blur extends beyond the title/action pill, then falls off continuously.
- // Geometry: progressive concealment ends just before the date strip starts.\n const fadeBottom=contentTop-10;
+ // Geometry: progressive concealment ends just before the date strip starts.
+ const fadeBottom=contentTop-10;
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}

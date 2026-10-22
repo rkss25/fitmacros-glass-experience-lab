@@ -121,7 +121,7 @@ type FixedProps={
 /** Long-form, edge-to-edge, bottom-attached presentation. Closing a dirty draft is always confirmed. */
 export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
  confirmDisabled=false,scrollContent=true,testID}:FixedProps){
- const {height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(),reduceMotion=useReducedMotion();
+ const {height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [discard,setDiscard]=useState(false),[drag]=useState(()=>new Animated.Value(0));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
