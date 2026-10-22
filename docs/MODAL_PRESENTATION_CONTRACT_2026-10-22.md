@@ -1,0 +1,91 @@
+# fitmacros — Canonical Modal Presentation Contract
+
+**Decision:** `TWO_MODAL_TYPES_PLUS_CAMERA` — user-approved 22 October 2026.  
+**State:** BINDING DESIGN / BEHAVIOR CONTRACT; **SOURCE MIGRATION NOT YET IMPLEMENTED**.  
+**Execution:** `WORKFLOW_A_STRICT_DIRECT_MAIN`; native iOS-first materials/motion per [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md).  
+**Scope:** Glass Experience Lab; `fitmacros-prod` READ-ONLY.
+
+## Exactly two canonical modal types
+
+### 1. FloatingModal — brief interactions
+
+For small/medium/large **short** engagements: confirmations (individual Delete, Delete All), notification/notice popups, More Actions and other compact action menus, Food Log detailed and other quick information/metric detail modals, meal copy picker and comparable temporary interactions. **Content size does not create a new modal type.**
+
+**Presentation / material**
+- Native iOS: supported genuine Liquid Glass/frosted system material, interactive motion and subtle **glossy reflective rim** where appropriate; avoid fake piled borders/shadows over native glass.
+- Mobile Safari, PWA, Android and desktop fallback: translucent frosted content/backdrop, subtle **directional light-catching edge** (including nearly solid fills), sharp text/icons, almost no shadow, no thick continuous strokes, double rings or glow. Shared `GlassSurface` is the material owner.
+- Default center of the **usable viewport**, respecting keyboard and safe areas. Variable width/height based on content with clear side/top/bottom gaps; **never touch viewport edges**. Keep short tasks compact. A tall quick detail may use a capped height and internal scroll/accessibility fallback on smaller devices, without clipping information or actions; typical Food Log detail should stay compact and non-scrolling as previously requested.
+- **No X/close button on any FloatingModal**, including Food Log detail and notification, unless the user explicitly revises the global rule.
+- Dismiss via (a) outside tap, (b) an explicit applicable action such as Cancel, selecting menu item, or completing the task, (c) deliberate downward drag. iOS native dismiss / escape gestures may be used when compatible. All dismiss pathways are non-destructive and must **never** confirm a Delete/Save.
+- A short drag/scroll inside content must not accidentally close a modal. Drag dismissal should be axis/velocity and scroll-position aware. On close, restore trigger focus, stop background interactions, respect reduced motion, keep live scroll position and data unchanged.
+
+**Contextual mode of the same FloatingModal (NOT a third type)**
+- More Actions / small menus anchor to the trigger, with a motion origin at the pressed element when feasible. Determine usable viewport bounds (keyboard, safe area, screen edges and scroll) **at opening and on resize**.
+- Prefer opening below a near-top trigger, above a near-bottom trigger; choose side with room, otherwise reposition/clamp within safe margins, cap height and scroll the menu if necessary. Do not crop beneath the bottom nav or force the popup off-screen. Return focus on close. The menu may have clear grouped sections and consistent icon/label rows with a quiet divider.
+- Only current working actions appear. For the meal card preserve Copy and Delete All, with optional future grouped actions supported by data-driven action descriptors. Do not implement placeholders such as Share/Save/Meal Type until actual behavior is authorized. Keep the trigger ellipsis **inside the top-right of the meal card** and restore the balanced full Entries divider.
+
+**Confirmation**
+- Compact centered frosted FloatingModal, **no X**. Identical quiet silver/neutral material for Cancel and Delete / Delete All; text/icon color (dark vs red) conveys destructive meaning. Labels exactly **Cancel**, **Delete** (one entry), **Delete All** (meal scope). Avoid pale-red fill differences if requirement is color-only.
+- Outside tap / downward drag / Cancel = cancellation, never deletion. Destructive action requires its explicit labeled confirmation; delete remains scoped to the chosen food entry or current meal+date.
+
+### 2. FixedModal — sustained / multi-step activity
+
+For Plus logging workflow, Widget Manager/Edit Goals, manual food logging, serving/portion finalization, AI-assisted logging finalization and other longer configuration/editing experiences.
+
+**Geometry**
+- **Bottom-attached, edge-to-edge in width**, occupies about **90% of the currently usable viewport height** (adapt intelligently for landscape, small heights, keyboard, safe areas and system insets).
+- Rounded **top corners only**; left/right touch screen edges; **bottom continues to and under the visible bottom safe area**, with no detached gap, bottom radius or floating outer rim.
+- Calm solid/neutral sheet body; **not one enormous floating glass card**. Internal scrolling permitted for longer input forms with a stable header/footer if relevant. Keyboard avoidance must not hide fields or confirmation actions.
+- Usually upper-left **X** (cancel/close) and upper-right **Check** (save/complete). Use accessible touch targets. Check control: **solid fitmacros green accent, white check mark, delicate reflective rim** (shiny catchlight on a solid fill), not faded glass green or stacked outline. X: restrained native glass / fallback.
+- Native presentation/motion first where supported; platform fallbacks with equivalent opening from bottom, gestures and accessibility. Treat confirmation/save as explicit stateful actions, not implicit swipe-down submission.
+
+**Dismissal / safety**
+- X is primary cancellation affordance. Swipe-down or outside-tap behavior must never silently lose unsaved changes; dirty drafts must be preserved or trigger a clearly labeled Discard Changes confirmation (FloatingModal), with Cancel keeping the FixedModal open.
+- Completion by Check validates and persists/commits only on success; show pending/errors and retain form on failure.
+- Modal closing/back gestures, stacking, keyboard and scrolling must be consistent. A deeply nested screen may require explicit cancellation routing, never an accidental loss.
+
+### Exception — FullscreenCamera (not a third modal family)
+
+Only dedicated fullscreen capture surfaces: food-photo capture, barcode scanner, manual meal camera input and profile-photo capture when camera is used. Existing photo-log camera visual and control patterns remain the canonical reference. Occupy the **full usable screen**, provide own camera controls/permissions/recovery, no Floating or Fixed geometry. Selecting an existing library image uses native picker behavior, not this fullscreen camera presentation.
+
+## Exactly one host / role-based implementations
+
+A shared overlay/portal/backdrop/focus/stack infrastructure may underpin these, but **exactly two public modal presentation components**: `FloatingModal` (with `placement="center"|"anchored"` as a *position* prop, not a type) and `FixedModal`. `FullscreenCamera` is a separate media workflow. Do not create new independent `CompactModal`, `MenuModal`, `ConfirmationModal`, `BottomSheet` families merely because content differs. Content composition may use small reusable non-presentation pieces (action row, title, footer, destructive button).
+
+**Source inventory at decision time; migration targets, not completed code:**
+- `src/ui/NutritionFacts.tsx` currently exports `OverlaySheet` with `sheet|floating|compact|confirmation`: consolidate the competing geometry paths behind FloatingModal/FixedModal; update callers.
+- `src/ui/WidgetManager.tsx` uses generic OverlaySheet: migrate to FixedModal. Maintain metric add/remove/reorder and persistence.
+- `src/ui/LoggingModal.tsx` presently has an independent modal body: migrate sustained logging to FixedModal without losing source selection, log state or controls.
+- `src/ui/MealSection.tsx` currently renders contextual menu directly inside the card: migrate to anchored FloatingModal, measured against viewport and able to flip upward. Keep triggering ellipsis in the Total/top-right header, not beside Entries.
+- `app/today.tsx` currently uses OverlaySheet for confirmations, `src/ui/GoalWeekSheet.tsx` for Food Log detail, `src/ui/MealCopySheet.tsx` for Copy, `src/ui/Shell.tsx` for notification: migrate the relevant short interactions to FloatingModal and remove X.
+- `src/ui/CameraCapture.tsx` retains dedicated camera ownership. Routes such as `app/manual.tsx`, `app/food-log.tsx`, `app/metric.tsx` require an actual call-site audit before changing their presentation.
+- `src/ui/GlassSurface.tsx` and `src/ui/tokens.ts` own material tokens/reflected rims. Do not fork material recipes in each popup.
+
+**No code has been modified by this decision record.** Historical docs claiming old geometry, translucent Check or a close X on floating confirmations are superseded, not deleted.
+
+## Further approved UI corrections to carry with the next implementation
+
+1. **Header blur** must taper out **just above selected weekly date highlighter**, with a clean modest gap, but still leave sufficient blurred area behind the compact date label. Do not arbitrarily force a hard opaque boundary.
+2. **Compact date label** appears immediately at **100% opacity** once the correct scroll/obscuration threshold is crossed; no opacity tween. Preserve the selected ISO date and weekly navigation data refresh.
+3. **Confirmation controls** as above: remove X, equal neutral selected-material fill, dark Cancel and red Delete/Delete All texts.
+4. **More Actions** anchored, auto-flipping, properly spaced/typed frosted glass, future-ready action sections with currently working Copy/Delete All only.
+5. **Insights metric detail**: period/date navigation must be **outside and immediately below the chart card**, matching Food Log detailed view. Weekly/Monthly/Yearly segmented pill uses **the same canonical material family** as bottom navigation: shell variant aligned, selected capsule neutral silver-gray, sharp text/icon; different dimensions acceptable.
+6. **Floating glass rim** on compact confirmation, contextual popovers, Food Log detail and other floating modals, plus a **solid-fill reflective rim** on selected date and FixedModal green Check: glossy light-catching edge **without visible continuous outline, heavy shadow or glow**.
+
+The previous separate bottom blur-fade **has already been removed in source**; do not reintroduce. The graduated TOP blur remains but needs the positional correction above. Maintain 285ms bottom active navigation glide and other accepted behavior.
+
+## Accessible interaction contract
+
+- Use semantic dialog roles, modal accessibility/focus containment for appropriate platform, focus restore to trigger, escape/back or system-dismiss actions when available, large enough targets and swipe alternatives for users unable to drag.
+- Gesture priority: content scrolling and nested chart controls take precedence over dismiss; thresholded intentional vertical gesture in header/safe region or outer surface; avoid interfering with horizontal day/week swipes.
+- Overlay stacking: exactly topmost modal accepts outside tap/drag/escape; no background click-through; handle a FloatingModal opened above FixedModal without dismissing both. Confirmation action triggers exactly once; duplicate presses guarded.
+- Respect Reduce Motion/Transparency, contrast and larger text while preserving essential actions. On a cramped viewport prioritize content usability over arbitrary fixed dimensions.
+- Desktop anchor and keyboard behavior require parity; iOS native Liquid Glass and motion require actual iOS 26+ device/simulator validation; web iPhone Safari is browser fallback, not native iOS.
+
+## Acceptance and evidence
+
+Functional tests: centered float keeps margins; dynamic sizing; trigger-anchored placement and flip both sides; safe-area collision; outside/Cancel/drag dismissal (never action commit); keyboard/back/focus; confirmation labels and identical neutral materials; FixedModal 90% full-width bottom attachment, uninterrupted bottom, X and solid green white Check; dirty-state protection; camera full-screen; preserved logging, chart/period placement and diary state. Verify zero touched-scope console/a11y noise.
+
+Report source, web/mobile viewport, real iOS native, Android, deployment and **USER VISUAL REVIEW** separately as PASS/FAIL/NOT TESTED/BLOCKED. `Vercel READY` is not native/iPhone visual approval.
+
+**Implementation and release are a separate NEXT TICKET.** This governance update does not claim modal migration, visual polish or runtime tests have already been done.

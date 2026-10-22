@@ -12,6 +12,10 @@ skills:
 ---
 # 04-cross-platform — fitmacros cross-platform
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` before modal work. Implement TWO_MODAL_TYPES_PLUS_CAMERA iOS-native presentation first, then iPhone Safari/PWA/Android fallbacks with identical behavior. Floating anchored popover must flip within keyboard/safe-area viewport; Fixed bottom-attached sustained editor; camera dedicated. Preserve data, route and safe-area parity. Current delivery updates documents/skills, NOT running UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains binding.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. iOS native GlassView and native motion define source experience; iPhone Safari is WEB. Implement accessible mobile web/PWA/Android fallbacks without forking navigation data/logic; separate runtime evidence. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.

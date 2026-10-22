@@ -1,5 +1,7 @@
 # fitmacros Lab — strict development workflows
 
+**22 OCT MODAL PRESENTATION — `TWO_MODAL_TYPES_PLUS_CAMERA`:** Read [Modal Contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [Implementation Plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). FloatingModal/FixedModal + FullscreenCamera exception are design requirements, **NOT** additional delivery workflows or branches. Workflow A direct `main` remains binding. This ticket updates documentation and skills ONLY; no modal code changed.
+
 **Binding design precedence — `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT` (22 October 2026):** Before UI changes read [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md). Design genuine supported iOS glass and native motion FIRST; build web/PWA/Android fallbacks AFTER. This is a platform design sequence, **not** a switch from WORKFLOW_A_STRICT_DIRECT_MAIN or a demand for signed-native testing in a ChatGPT GitHub-only workflow. The separate bottom blur-fade is rejected and must be removed during the next *authorized UI code* iteration; the gradual top fade stays but needs calibrated blur. This documentation-only change does not modify app code.
 Updated 21 October 2026.
 

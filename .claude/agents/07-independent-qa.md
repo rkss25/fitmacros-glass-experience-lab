@@ -11,6 +11,10 @@ skills:
 ---
 # 07-independent-qa — fitmacros independent-qa
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` before modal work. Independently verify TWO_MODAL_TYPES_PLUS_CAMERA classification, gestures, anchor collision/flip, center margins, no X on Floating, 90% full-width Fixed with protected drafts and solid green-white Check, fullscreen camera, date/blur/Insights regressions. Native iOS and user signoff separate; no self-approved results. Current delivery updates documents/skills, NOT running UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains binding.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Track actual native iOS glass/interactive motion apart from iPhone Safari, Android and PWA. Verify no independent bottom blur, proper progressive top concealment, sharp selection text, restrained silver-gray highlighter and stable data/glide; native remains NOT TESTED without runtime. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.

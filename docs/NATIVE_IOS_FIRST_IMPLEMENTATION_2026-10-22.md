@@ -1,5 +1,7 @@
 # 22 October 2026 — Native-iOS-first material and motion corrective implementation
 
+**HISTORICAL SOURCE CHECKPOINT — `TWO_MODAL_TYPES_PLUS_CAMERA` decision is LATER:** The code state documented below predates the user's new [two-type modal contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md). It is not evidence that the new modal taxonomy is already implemented. [Next migration plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md); docs-only update.
+
 **Authority:** [NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) (binding).  
 **Workflow:** WORKFLOW_A_STRICT_DIRECT_MAIN; only `rkss25/fitmacros-glass-experience-lab` `main`; `fitmacros-prod` remains read-only.  
 **Stage:** SOURCE IMPLEMENTATION CANDIDATE, not user-accepted visual design or native device verification.

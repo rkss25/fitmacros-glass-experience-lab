@@ -4,6 +4,10 @@ description: "Use when implementing camera, barcode decoding, HealthKit/Health C
 ---
 # native-integrations
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Native iOS modal motion and Liquid Glass require actual supported runtime proof, not a web build. Only one separate dedicated FullscreenCamera for photo/barcode/media, no camera inside Floating/Fixed geometry. Preserve native permissions, safe-area, VoiceOver, reduced motion and unverified status. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current task is docs/skills only, not migrated UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for any UI/material/motion changes. Native Liquid Glass and interaction/motion require supported API/runtime validation; guard GlassView/GlassContainer, Reduce Motion/Transparency and real device evidence. Remove bottom blur-fade and strengthen calibrated gradual top blur during the next authorized UI correction. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains the development/release workflow; native PASS needs real runtime evidence.

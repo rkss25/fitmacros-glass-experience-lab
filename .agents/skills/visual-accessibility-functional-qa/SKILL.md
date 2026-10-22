@@ -4,6 +4,10 @@ description: "Use after UI work or before release, independently from the maker.
 ---
 # visual-accessibility-functional-qa
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Assert just two modal types plus camera; Floating no X/center margins or anchor auto-flip/outside-button-drag close; Fixed full-width 90% bottom edge, X + solid green white Check, dirty-state protection; popup rim without shadow/outline, safe dismissal, focus restore and no gesture/scroll conflicts. Test date blur/date label/confirmation/Insights and preserve functionality; native/user evidence separate. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current task is docs/skills only, not migrated UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Verify actual native Apple glass/motion separately from web/PWA, no bottom fade, calibrated top fade, preserved nav glide, clear silver-gray tab selected state and no icon glow. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.

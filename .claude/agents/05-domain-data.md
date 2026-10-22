@@ -10,6 +10,10 @@ skills:
 ---
 # 05-domain-data — fitmacros domain-data
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and the [modal implementation plan](../../docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md) when modal interactions affect this scope. The TWO_MODAL_TYPES_PLUS_CAMERA presentation migration must not fork or alter diary, target, nutrients, date, Copy/Delete, persisted widgets or source-of-truth calculations. Shared user actions work with Floating/Fixed and camera paths. Workflow A stays active, and documentation-only updates never prove UI migration.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Do not fork nutrition, targets or selected-date logic for native/fallback presentation. Platform glass and motion must use the same domain contracts. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.

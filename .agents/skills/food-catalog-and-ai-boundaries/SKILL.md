@@ -4,6 +4,10 @@ description: "Use when editing USDA local data, online index, barcode or provide
 ---
 # food-catalog-and-ai-boundaries
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Serving/portion completion and AI-assisted food finalization use sustained FixedModal; small selection/confirmation uses Floating; capture is separate FullscreenCamera. No new AI/provider functionality or nutritional data recomputation. Source: `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current delivery updates instructions only; `WORKFLOW_A_STRICT_DIRECT_MAIN` unchanged.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Keep USDA food catalog data and 37-nutrient snapshots identical across native iOS and all fallbacks. Do not invent live AI/provider integration. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.

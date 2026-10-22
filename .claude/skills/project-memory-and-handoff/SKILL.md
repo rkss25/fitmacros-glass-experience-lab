@@ -4,6 +4,10 @@ description: "Use after every delivery or handoff; use at task start for orienta
 ---
 # project-memory-and-handoff
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Record approved two-type modal classification + FullscreenCamera exception as LOCKED; existing OverlaySheet/WidgetManager/LoggingModal/context menu migration as NOT IMPLEMENTED; six accepted visual follow-ups remain pending. Update Decisions, Current State, Handoff and exact commit/deployment separately; ensure next session reads both canonical modal spec and implementation plan. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` when relevant. Documentation change only, not source implementation; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Record user-approved native-first iOS/motion with faithful web/Android fallbacks, rejected excessive outlines/shadows/bottom blur, and explicitly PENDING implementation/device acceptance. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.

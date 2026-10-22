@@ -1,5 +1,7 @@
 # fitmacros Lab — signed iOS preview installation
 
+**22 OCT — `TWO_MODAL_TYPES_PLUS_CAMERA` NATIVE QA:** [Modal Contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [Implementation Plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). In an authorized real native iOS test, verify interactive frosted FloatingModal motion, anchored flip/outside/down-drag dismissal, bottom-attached FixedModal ~90% full-width X and solid green white Check/dirty handling, and true FullscreenCamera. Verify VoiceOver, Reduce Motion/Transparency, safe areas and keyboard. Web/Vercel never proves native glass. No native build or Workflow B authorization in this docs-only revision.
+
 **NATIVE GATE & MOTION CONTRACT (22 Oct 2026):** [Native iOS First Material/Motion](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) is authoritative. This build guide describes one way to obtain evidence and is not authorization to switch Workflow A to B. Signed iOS install/simulator must actually demonstrate genuine system liquid glass, interactive button response, possible native material transitions/grouping, reduced transparency/motion settings and no additional custom shadows. An iPhone Safari page or green Vercel build cannot verify any of these. Bottom separate blur-fade removal and top-fade recalibration remain PENDING app corrections.
 
 This is a separate **Lab app**, bundle ID `app.fitmacros.lab`. It must never replace or deploy the production `fitmacros-prod` app.

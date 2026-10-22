@@ -4,6 +4,10 @@ description: "Use when building sign-in, verified email, profile setup or target
 ---
 # auth-and-onboarding-flows
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: If onboarding/profile flows invoke short confirmations, use FloatingModal no X; sustained configuration uses FixedModal, protecting unsaved input. Camera profile capture is FullscreenCamera. Do not add provider or authentication methods. Source: `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current delivery updates instructions only; `WORKFLOW_A_STRICT_DIRECT_MAIN` unchanged.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. For auth/onboarding controls specify true native iOS interaction/motion first and parity on web/PWA/Android without changing validation or providers. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.

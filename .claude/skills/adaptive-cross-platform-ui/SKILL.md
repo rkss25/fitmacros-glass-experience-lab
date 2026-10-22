@@ -4,6 +4,10 @@ description: "Use for any destination on desktop, mobile browser, PWA, iOS or An
 ---
 # adaptive-cross-platform-ui
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Real iOS native material/motion first, then accurate Safari/PWA/Android fallback. Floating centered/anchored auto-flips safely around keyboard/safe area, no X; Fixed is full-width bottom-attached ~90% viewport with X and solid green/white Check; FullscreenCamera remains immersive. Avoid hidden actions and clipped overlays. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current task is docs/skills only, not migrated UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` stays in effect.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for any UI/material/motion changes. Native iOS material and animation are the reference; Safari iPhone is web; Android/PWA are parity fallbacks, not competing designs. Remove bottom blur-fade and strengthen calibrated gradual top blur during the next authorized UI correction. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains the development/release workflow; native PASS needs real runtime evidence.

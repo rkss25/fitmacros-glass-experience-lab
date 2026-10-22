@@ -12,6 +12,10 @@ skills:
 ---
 # 01-orchestrator — fitmacros orchestrator
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` before modal UI tasks. Route the next UI ticket under TWO_MODAL_TYPES_PLUS_CAMERA: one FloatingModal (centered or smart anchored, brief, no X), one FixedModal (~90% edge-to-edge bottom-attached, X + solid green white Check), and FullscreenCamera exception. Delegate source ownership, gestures, materials and scoped validation without creating extra modal families or changing Workflow A. The current documentation-only delivery is NOT implementation or native-device verification; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains mandatory.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. Ensure each visual task starts with a native-iOS interaction and motion specification, then web/PWA/Android parity; route genuine GlassView/GlassContainer work, not fake shadows. One Workflow A main commit; no forced switch to B. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.

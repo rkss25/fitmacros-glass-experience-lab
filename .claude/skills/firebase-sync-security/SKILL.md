@@ -4,6 +4,10 @@ description: "Use for Firebase auth/rules, cloud personal histories, account syn
 ---
 # firebase-sync-security
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA** is presentation only. Modal dismissal, draft save/check and Delete confirmations must preserve real data boundaries; this user decision does not authorize Firebase, production writes, auth or billing changes. Source: `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. Current delivery updates instructions only; `WORKFLOW_A_STRICT_DIRECT_MAIN` unchanged.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Platform-native glass and motion are presentation concerns; this does not authorize production backend/auth/billing mutations. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.

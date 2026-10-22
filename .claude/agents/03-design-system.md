@@ -11,6 +11,10 @@ skills:
 ---
 # 03-design-system — fitmacros design-system
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` before modal UI tasks. Implement TWO_MODAL_TYPES_PLUS_CAMERA as two presentation primitives and one dedicated camera exception, sharing one gesture/overlay/focus foundation and GlassSurface materials. Define directional glossy rims for frosted popups and solid accent controls; no extra glow/shadows/rings. Avoid independent OverlaySheet variants. The current documentation-only delivery is NOT implementation or native-device verification; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains mandatory.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. Own single supported native iOS material and motion primitives first. Fallback web/PWA/Android is carefully matched, without glow, thick borders, multiple rings or excessive shadows; normal cards remain solid. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.

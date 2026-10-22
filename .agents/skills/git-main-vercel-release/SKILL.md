@@ -4,6 +4,10 @@ description: "Mandatory strict direct-main Lab workflow; one ChatGPT working-cop
 ---
 # git-main-vercel-release
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA** is the binding UI scope and next ticket, but native-first design does not alter Workflow A. Documentation-only updates should verify agent/skill mirrors and source policy; one guarded direct-main commit, no unrelated UI changes, and no claim of visual/native verification. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` for scoped UI tasks. **WORKFLOW_A_STRICT_DIRECT_MAIN** active, current change docs-only.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Native-first UI direction never silently changes Workflow A; docs-only updates require contract/adapter checks and ONE guarded main commit, not a native build. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.

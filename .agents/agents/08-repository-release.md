@@ -11,6 +11,10 @@ skills:
 ---
 # 08-repository-release — fitmacros repository-release
 
+## Binding two-type modal contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` before modal work. TWO_MODAL_TYPES_PLUS_CAMERA and its implementation plan are locked user design; documentation-only commit is not UI implementation. On next authorized ticket, enforce scope completeness, exactly two modal primitives + camera, guarded direct-main commit, honest build/device/visual status. Current delivery updates documents/skills, NOT running UI; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains binding.
+
 ## Native iOS First — binding material and motion
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Native-first is design priority, NOT a workflow change; no native signing demands, feature branches, extra sandboxes or multiple commits. For docs-only governance check canonical/adapter parity then one guarded direct-main commit. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.

@@ -4,6 +4,10 @@ description: "Use on broken web/native UX, failed CI or unexpected production-li
 ---
 # incident-debug-and-recovery
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: When resolving modal issues, debug anchor layout/keyboard, scroll-drag arbitration, focus/backdrop and dirty-state lifecycle in canonical Floating/Fixed primitives; don't add extra modal variants or shadows and don't silently discard diary changes. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` for scoped UI tasks. **WORKFLOW_A_STRICT_DIRECT_MAIN** active, current change docs-only.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. For glass regressions debug canonical material/runtime branch rather than piling on outlines/glows; preserve route/date/entry functionality. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.

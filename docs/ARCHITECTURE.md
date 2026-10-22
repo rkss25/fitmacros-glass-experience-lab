@@ -1,5 +1,7 @@
 # Architecture — Phase 0 decision and untested gates
 
+**CURRENT MODAL ARCHITECTURE — `TWO_MODAL_TYPES_PLUS_CAMERA` (22 OCT 2026):** [Modal Contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) / [Implementation Plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). Exactly two public presentation primitives, `FloatingModal` (centered or anchored positioning) and `FixedModal` (90% bottom-attached full-width), plus dedicated `FullscreenCamera`. One shared overlay/gesture/stack/focus layer is allowed. `GlassSurface` owns materials; no duplicate presentation families. Legacy `OverlaySheet` flags must be migrated in next UI ticket, not treated as approved long-term API. **No source changes in this documentation update.**
+
 **CURRENT ARCHITECTURAL DESIGN POLICY — `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT` (22 Oct 2026):** [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) supersedes historical web-first presentation assumptions below. Single Expo/React Native/TypeScript app, shared behavior, **genuine native iOS Liquid Glass and system motion first**, then responsive web/PWA/Android material and motion fallbacks; desktop layout remains adaptive. Canonical material owner: `src/ui/GlassSurface.tsx`; navigation/motion: `src/ui/Shell.tsx`; top gradual blur: `src/ui/HeaderChrome.tsx`. Remove bottom blur overlay next authorized UI implementation. Current source/native experience is NOT visually accepted or device verified. WORKFLOW_A_STRICT_DIRECT_MAIN stays unchanged.
 
 ## Chosen direction

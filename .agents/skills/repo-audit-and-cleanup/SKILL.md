@@ -4,6 +4,10 @@ description: "Use before repo restructuring, instruction cleanup, dependency rem
 ---
 # repo-audit-and-cleanup
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA** means exactly two public modal primitives and one camera exception in the next implementation. Find legacy OverlaySheet presentation flags and independent LoggingModal/manager/menu hosts, retire duplicate geometry after migrating callers, preserve working state and history. Documentation changes alone do not count as migration. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` for scoped UI tasks. **WORKFLOW_A_STRICT_DIRECT_MAIN** active, current change docs-only.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. Preserve one shared platform material owner, canonical source docs, 8 agents/17 skills and exact generated adapters; historical bottom blur reports are superseded. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.

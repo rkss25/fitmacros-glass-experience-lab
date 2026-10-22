@@ -4,6 +4,10 @@ description: "Use ONLY when the user explicitly requests original fitmacros icon
 ---
 # icon-system-design
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Modal floating icon controls remain sharp; native Liquid Glass must not blur icons. FixedModal Save is solid green with white Check, subtle reflected rim; FloatingModals have no close X. Preserve existing icon assets and original brand identity. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md`. This docs-only change is not a native/UI test; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. Native glass effects go around controls, not onto their sharp brand icons; never add label/icon glow or regenerate approved art without authorization. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.

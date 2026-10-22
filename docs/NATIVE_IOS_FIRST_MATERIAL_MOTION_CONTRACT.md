@@ -1,5 +1,7 @@
 # fitmacros — Native iOS First: Material and Motion Contract
 
+**22 OCT — `TWO_MODAL_TYPES_PLUS_CAMERA` SUPERSEDES OLD MODAL TAXONOMY:** [Modal Presentation Contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [Modal Implementation Plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md) define FloatingModal short-task real native frosted glass (center or anchored adaptive), FixedModal ~90% bottom-attached long-task configuration, and dedicated FullscreenCamera exception. Subtle reflective rim also belongs on solid selected date / green white Check controls. No thick perimeter borders, ring stacking or shadows. **Source modal migration pending; this document update does not claim runtime approval.**
+
 **IMPLEMENTATION UPDATE (22 October 2026):** [Native iOS First source corrective](NATIVE_IOS_FIRST_IMPLEMENTATION_2026-10-22.md) supersedes the historical 'implementation pending' status below. Source now includes eligible native `GlassView`/`GlassContainer`, restrained fallbacks, **bottom blur overlay removal** and graduated top blur. This does **not** mark native iOS/Android/PWA or iPhone visual acceptance passed.
 
 **Authority:** User-approved 22 October 2026.  

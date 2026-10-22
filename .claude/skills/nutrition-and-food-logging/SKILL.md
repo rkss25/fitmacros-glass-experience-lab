@@ -4,6 +4,10 @@ description: "Use for manual search/add/edit/delete log, barcode and explicit AI
 ---
 # nutrition-and-food-logging
 
+## Binding modal presentation contract
+
+**TWO_MODAL_TYPES_PLUS_CAMERA**: Food Log detail, individual-delete and meal Delete All confirmation, Copy and More Actions are Floating; More Actions contextual/anchored and viewport-aware. Plus logging, manual and AI-assisted portion/serving finalization are Fixed; actual capture is dedicated FullscreenCamera. Preserve selected ISO date, nutrient snapshots, entry CRUD, target history and meaningful saves; no destructive dismissal. Read `docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md` and `docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md` when relevant. Documentation change only, not source implementation; `WORKFLOW_A_STRICT_DIRECT_MAIN` remains active.
+
 ## Native iOS First — binding
 
 **NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Preserve selected date, food entries, nutritional calculations, chart axes, Copy/Delete All. Glass belongs to control/popup layers, not ordinary food cards. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.

@@ -1,4 +1,6 @@
 # fitmacros Lab — complete approved Food Logs and Insights UX contract
+
+**LATER PRESENTATION OVERRIDE — `TWO_MODAL_TYPES_PLUS_CAMERA` (22 Oct):** This screen's data/workflow requirements remain authoritative, but modal geometry/close conventions now follow the later [two-type modal contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [implementation plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). A floating detail is no-X; Widget Manager and longer food logging are Fixed, camera is fullscreen. No source migration performed in this documentation update.
 Date: 20 October 2026. Authoritative user-approved experience scope; design is NOT yet visually accepted.
 
 ## What is approved

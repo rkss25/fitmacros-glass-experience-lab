@@ -72,5 +72,42 @@ for(const file of readdirSync('.agents/agents').filter(f=>f.endsWith('.md')).map
  }
 }
 
+// User-approved two public modal presentations plus one dedicated camera exception.
+// Governance is canonical; this does NOT pretend modal code migration has happened.
+const modalPolicy='TWO_MODAL_TYPES_PLUS_CAMERA';
+const modalDocs=[
+ 'docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md',
+ 'docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md',
+ 'docs/DEVELOPMENT_WORKFLOWS.md',
+ 'docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md',
+ 'docs/ARCHITECTURE.md','docs/DECISIONS.md',
+ 'docs/CURRENT_STATE.md','docs/HANDOFF.md','docs/QUALITY_GATES.md',
+ 'docs/PRODUCT_CONTRACT.md','docs/IOS_PREVIEW_BUILD.md',
+ 'AGENTS.md','README.md',
+ '.agents/skills/liquid-glass/SKILL.md'
+];
+for(const file of modalDocs){
+ if(!existsSync(file)){console.error('FAIL modal policy missing: '+file);failed=true;continue;}
+ if(!readFileSync(file,'utf8').includes(modalPolicy)){
+  console.error('FAIL modal decision drift in '+file);failed=true;
+ }
+}
+if(existsSync(modalDocs[0])){
+ const contract=readFileSync(modalDocs[0],'utf8');
+ for(const required of ['FloatingModal','FixedModal','FullscreenCamera','90%','no X',
+  'anchored','outside','Delete All','dirty','glossy reflective rim']){
+  if(!contract.toLowerCase().includes(required.toLowerCase())){
+   console.error('FAIL modal contract missing '+required);failed=true;
+  }
+ }
+}
+for(const file of readdirSync('.agents/agents').filter(f=>f.endsWith('.md')).map(f=>'.agents/agents/'+f)
+ .concat(readdirSync('.agents/skills',{withFileTypes:true}).filter(d=>d.isDirectory())
+  .map(d=>'.agents/skills/'+d.name+'/SKILL.md'))){
+ if(!readFileSync(file,'utf8').includes(modalPolicy)){
+  console.error('FAIL agent/skill modal decision drift: '+file);failed=true;
+ }
+}
+
 if(failed)process.exit(1);
 console.log('PASS WORKFLOW_A_STRICT_DIRECT_MAIN across canonical docs, release skill, role and generated adapters');
