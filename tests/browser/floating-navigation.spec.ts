@@ -51,8 +51,8 @@ test('mobile bottom navigation floats over scrolling content with a fading blur,
  expect(reading!.scrollPadding).toBeGreaterThan(100);
  expect(reading!.blurFilter).toContain('blur(');
  expect(reading!.mask).toContain('linear-gradient');
- expect(reading!.indicatorColor).toMatch(/178,\s*192,\s*206,\s*0\.4/);
- expect(reading!.indicatorBorderWidth).toBe('0px');
+ expect(reading!.indicatorColor).toMatch(/248,\s*255,\s*251,\s*0\.79/);
+ expect(reading!.indicatorBorderWidth).toBe('1px');
  expect(Math.abs(reading!.blurTop-reading!.navTop)).toBeLessThanOrEqual(11);
 });
 

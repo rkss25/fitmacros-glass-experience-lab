@@ -1,11 +1,12 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
-import {Animated,Platform,Pressable,Text,View} from 'react-native';
+import {Animated,Pressable,Text,View} from 'react-native';
 import {ArrowLeft,ChevronDown,ChevronUp} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,widgetLabel} from '../src/domain/logic';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
+import {GlassSurface,GlassControl} from '../src/ui/GlassSurface';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
 import {colors,metricColor,spacing} from '../src/ui/tokens';
@@ -112,25 +113,26 @@ export default function MetricDetail(){
   [state.entries,intervals]);
  return <Shell active="/metric">
   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md,marginBottom:spacing.base}}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Back to previous screen" onPress={()=>router.back()}
-    style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,alignItems:'center',justifyContent:'center'}}>
+   <GlassControl label="Back to previous screen" onPress={()=>router.back()}
+    style={{width:44,height:44}}>
     <ArrowLeft size={22} color={colors.ink}/>
-   </Pressable>
+   </GlassControl>
    <Text style={{fontSize:23,fontWeight:'600',color:colors.ink,flex:1}}>{longName}</Text>
   </View>
-  <View onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
-   style={{height:49,borderRadius:25,backgroundColor:'rgba(255,255,255,.78)',
-    padding:4,marginBottom:spacing.base,overflow:'hidden',flexDirection:'row',
-    ...(Platform.OS==='web'?{backdropFilter:'blur(18px)',WebkitBackdropFilter:'blur(18px)'}:{})}}>
+  <GlassSurface radius={25} onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
+   style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
+    overflow:'hidden',flexDirection:'row'}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
-    height:41,width:segmentWidth,borderRadius:22,backgroundColor:'rgba(63,117,101,.14)',
-    transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}/>}
+    height:41,width:segmentWidth,borderRadius:22,
+    transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}>
+    <GlassSurface radius={22} variant="selection" style={{flex:1,borderRadius:22}}/>
+   </Animated.View>}
    {horizons.map(name=><Pressable key={name} accessibilityRole="button" accessibilityLabel={name+' view'}
     accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
     style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
     <Text style={{fontSize:13,fontWeight:period===name?'600':'500',color:colors.ink}}>{name}</Text>
    </Pressable>)}
-  </View>
+  </GlassSurface>
   <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center'}}>
     <MetricGlyph metric={metricKey} size={35} badge/>

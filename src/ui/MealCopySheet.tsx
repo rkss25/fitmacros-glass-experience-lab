@@ -8,6 +8,7 @@ import {periodRangeLabel} from './periodNavigation';
 import {OverlaySheet} from './NutritionFacts';
 import {PeriodNavPill} from './PeriodNavPill';
 import {colors} from './tokens';
+import {GlassControl} from './GlassSurface';
 
 export function MealCopySheet({meal,day,count,onClose,onCopy}:{
  meal:Meal;day:string;count:number;onClose:()=>void;onCopy:(days:string[])=>void;
@@ -40,14 +41,12 @@ export function MealCopySheet({meal,day,count,onClose,onCopy}:{
    <PeriodNavPill label={periodRangeLabel(anchor,'Weekly')} onPrevious={()=>move(-1)}
     onNext={()=>move(1)} previousLabel="Previous copy week" nextLabel="Next copy week"/>
    <Text style={{fontSize:12,color:colors.muted}}>{selected.length} {selected.length===1?'date':'dates'} selected</Text>
-   <Pressable accessibilityRole="button" accessibilityLabel="Copy selected meal entries"
-    disabled={!selected.length} onPress={()=>onCopy(selected)}
-    style={{minHeight:47,borderRadius:17,backgroundColor:colors.accent,opacity:selected.length?1:.42,
-     alignItems:'center',justifyContent:'center'}}>
-    <Text style={{color:'#FFFFFF',fontSize:15,fontWeight:'600'}}>
+   <GlassControl label="Copy selected meal entries" disabled={!selected.length}
+    onPress={()=>onCopy(selected)} variant="accent" style={{height:47,opacity:selected.length?1:.45}}>
+    <Text style={{color:colors.accent,fontSize:15,fontWeight:'700'}}>
      Copy to {selected.length} {selected.length===1?'day':'days'}
     </Text>
-   </Pressable>
+   </GlassControl>
   </View>
  </OverlaySheet>;
 }

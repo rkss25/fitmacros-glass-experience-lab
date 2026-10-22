@@ -43,3 +43,60 @@ test('meal Copy offers multi-date selection and preserves the originals',async({
  await expect(page.getByText(/copied to 2 days/)).toBeVisible();
  await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
 });
+
+
+test('meal more action is inside Total header and Entries divider has equal uninterrupted halves',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const summary=page.getByTestId('meal-summary-Breakfast');
+ const more=page.getByTestId('meal-ellipsis-Breakfast');
+ await expect(summary.locator('[data-testid="meal-ellipsis-Breakfast"]')).toBeVisible();
+ const divider=page.getByTestId('entries-divider-Breakfast');
+ await expect(divider.getByRole('button')).toHaveCount(0);
+ const halves=divider.locator('> div');
+ await expect(halves).toHaveCount(2);
+ const sizes=await halves.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
+ expect(Math.abs(sizes[0]!-sizes[1]!)).toBeLessThanOrEqual(2);
+ const position=await page.evaluate(()=>{
+  const btn=document.querySelector('[data-testid="meal-ellipsis-Breakfast"]')!;
+  const total=document.querySelector('[data-testid="meal-summary-Breakfast"]')!;
+  const line=document.querySelector('[data-testid="entries-divider-Breakfast"]')!;
+  return {button:btn.getBoundingClientRect(),summary:total.getBoundingClientRect(),divider:line.getBoundingClientRect()};
+ });
+ expect(position.button.top).toBeLessThan(position.divider.top);
+ expect(position.button.right).toBeLessThanOrEqual(position.summary.right+4);
+ await more.click();
+ await expect(page.getByTestId('meal-actions-Breakfast')).toBeVisible();
+});
+
+test('mobile navigation and period pills use distinct bright floating glass surfaces',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Floating bottom navigation exists on mobile only');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const nav=page.getByTestId('floating-bottom-nav');
+ const capsule=nav.locator('xpath=..');
+ const surface=await capsule.evaluate(el=>({background:getComputedStyle(el).backgroundColor,
+  border:getComputedStyle(el).borderWidth,filter:getComputedStyle(el).backdropFilter}));
+ expect(surface.background).toContain('255');
+ expect(surface.border).toBe('1px');
+ expect(surface.filter).toContain('blur(');
+ const highlighter=page.getByTestId('bottom-indicator-glass');
+ await expect(highlighter).toHaveCSS('border-width','1px');
+ await page.getByTestId('metric-daily-calories').click();
+ const period=page.getByTestId('week-navigation-pill').locator('xpath=..');
+ await expect(period).toHaveCSS('border-width','1px');
+ await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+});
+
+
+test('active nav label and icon have no glow or text-shadow',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile floating navigation');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const logs=page.getByTestId('floating-bottom-nav').getByRole('button',{name:'Food Log'});
+ const shadow=await logs.evaluate(el=>{
+  const label=el.querySelector('[dir="auto"]')??el.querySelector('span');
+  const svg=el.querySelector('svg');
+  return {label:label?getComputedStyle(label).textShadow:'none',
+   icon:svg?getComputedStyle(svg).filter:'none'};
+ });
+ expect(shadow.label).toBe('none');
+ expect(shadow.icon).toBe('none');
+});

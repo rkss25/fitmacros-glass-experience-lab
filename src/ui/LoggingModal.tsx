@@ -13,6 +13,7 @@ import {CameraCapture} from './CameraCapture';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {isDesktopExperience} from './platformLayout';
 import {ModalHeaderBlur} from './HeaderChrome';
+import {GlassControl} from './GlassSurface';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -29,8 +30,9 @@ export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 function GlassButton({label,children,onPress}:{label:string;children:React.ReactNode;onPress:()=>void}){
- return <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress}
-  style={{width:44,height:44,borderRadius:22,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}>{children}</Pressable>;
+ return <GlassControl label={label} onPress={onPress} style={{width:44,height:44}}>
+  {children}
+ </GlassControl>;
 }
 export function LoggingProvider({children}:{children:React.ReactNode}){
  const router=useRouter(),{state,addEntry}=useDemo(),{width,height}=useWindowDimensions();

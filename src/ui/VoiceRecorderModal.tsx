@@ -2,6 +2,7 @@ import React,{useMemo,useState} from 'react';
 import {Animated,Modal,PanResponder,Pressable,Text,View} from 'react-native';
 import {Mic,RefreshCw,X} from 'lucide-react-native';
 import {colors,spacing,radii} from './tokens';
+import {GlassControl} from './GlassSurface';
 type Props={visible:boolean;listening:boolean;transcript:string;error:string;
  onRestart:()=>void;onClose:()=>void;onUse:()=>void};
 export function VoiceRecorderModal({visible,listening,transcript,error,onRestart,onClose,onUse}:Props){
@@ -19,15 +20,13 @@ export function VoiceRecorderModal({visible,listening,transcript,error,onRestart
   <View style={{flex:1,justifyContent:'center',alignItems:'center',padding:22,backgroundColor:'rgba(15,23,19,.36)'}}>
    <Animated.View {...swipe.panHandlers} style={{width:'100%',maxWidth:420,borderRadius:radii.sheet,padding:spacing.lg,gap:spacing.base,backgroundColor:colors.canvas,transform:[{translateY:drag}]}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Pressable accessibilityRole="button" accessibilityLabel="Restart voice recording" onPress={onRestart}
-      style={{width:44,height:44,borderRadius:22,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center'}}>
+     <GlassControl label="Restart voice recording" onPress={onRestart} style={{width:44,height:44}}>
       <RefreshCw size={20} color={colors.ink}/>
-     </Pressable>
+     </GlassControl>
      <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Voice Log</Text>
-     <Pressable accessibilityRole="button" accessibilityLabel="Close voice recording" onPress={onClose}
-      style={{width:44,height:44,borderRadius:22,backgroundColor:'#FFFFFF',justifyContent:'center',alignItems:'center'}}>
+     <GlassControl label="Close voice recording" onPress={onClose} style={{width:44,height:44}}>
       <X size={20} color={colors.ink}/>
-     </Pressable>
+     </GlassControl>
     </View>
     <View style={{alignItems:'center',gap:11,paddingVertical:12}}>
      <View style={{width:74,height:74,borderRadius:37,backgroundColor:colors.accent,

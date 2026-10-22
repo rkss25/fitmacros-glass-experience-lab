@@ -8,6 +8,7 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/
 import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
+import {GlassControl} from '../src/ui/GlassSurface';
 import {colors,macroColors,spacing} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
@@ -70,10 +71,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  }
  return <Shell active="/food-log">
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:spacing.base}}>
-   <Pressable accessibilityRole="button" accessibilityLabel="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
-    style={{width:46,height:46,borderRadius:23,backgroundColor:'#FFFFFF',alignItems:'center',justifyContent:'center'}}>
+   <GlassControl label="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
+    style={{width:46,height:46}}>
     <X size={23} strokeWidth={2.5} color={colors.ink}/>
-   </Pressable>
+   </GlassControl>
    <Text style={{fontSize:21,fontWeight:'700',color:colors.ink}}>Add Food</Text>
    <Pressable accessibilityRole="button" accessibilityLabel="Create manual food" onPress={()=>router.push('/manual')}
     style={{minHeight:44,minWidth:46,justifyContent:'center',alignItems:'center'}}>
@@ -159,10 +160,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
         <Text style={{fontSize:21,color:colors.ink,fontWeight:'700'}}>{selected?.name}</Text>
         <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
        </View>
-       <Pressable accessibilityRole="button" accessibilityLabel="Close food editor" onPress={close}
-        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
-        <X color={colors.muted} size={22}/>
-       </Pressable>
+       <GlassControl label="Close food editor" onPress={close} style={{width:44,height:44}}>
+        <X color={colors.ink} size={22}/>
+       </GlassControl>
       </View>
       <Field label="Serving size (grams)" value={grams} onChangeText={setGrams}
        keyboardType="decimal-pad" testID="serving-grams"/>

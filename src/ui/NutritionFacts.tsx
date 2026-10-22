@@ -3,6 +3,7 @@ import {Animated,Modal,PanResponder,Platform,Pressable,ScrollView,Text,View,useW
 import {Check,X} from 'lucide-react-native';
 import {isDesktopExperience} from './platformLayout';
 import {ModalHeaderBlur} from './HeaderChrome';
+import {GlassControl} from './GlassSurface';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,spacing,radii} from './tokens';
@@ -126,19 +127,17 @@ export function OverlaySheet({visible,onClose,title,children,onConfirm,presentat
      minHeight:confirmation?56:compact?60:70,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
      paddingHorizontal:spacing.screen,paddingTop:spacing.sm,paddingBottom:spacing.xs}}>
      {!confirmation&&<ModalHeaderBlur height={compact?66:82}/>}
-     {onConfirm?<Pressable accessibilityRole="button" accessibilityLabel="Cancel changes"
-      onPress={onClose} style={{width:44,height:44,borderRadius:22,backgroundColor:colors.paper,
-       justifyContent:'center',alignItems:'center'}}>
+     {onConfirm?<GlassControl label="Cancel changes" onPress={onClose}
+      style={{width:44,height:44}}>
       <X size={21} color={colors.ink}/>
-     </Pressable>:<View style={{width:44,height:44}}/>}
+     </GlassControl>:<View style={{width:44,height:44}}/>}
      <Text numberOfLines={1} style={{fontSize:confirmation?18:compact?18:19,fontWeight:'600',color:colors.ink,
       textAlign:'center',flex:1}}>{title}</Text>
-     <Pressable accessibilityRole="button" accessibilityLabel={onConfirm?'Save changes':'Close modal'}
-      onPress={onConfirm??onClose}
-      style={{height:44,width:44,backgroundColor:onConfirm?colors.accent:colors.paper,
-       borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-      {onConfirm?<Check color="#FFFFFF" size={23}/>:<X color={colors.ink} size={21}/>}
-     </Pressable>
+     <GlassControl label={onConfirm?'Save changes':'Close modal'}
+      onPress={onConfirm??onClose} variant={onConfirm?'accent':'floating'}
+      style={{height:44,width:44}}>
+      {onConfirm?<Check color={colors.accent} size={23}/>:<X color={colors.ink} size={21}/>}
+     </GlassControl>
     </View>
     {compact||confirmation?<View testID={compact?'compact-detail-content':'compact-confirmation-content'}
      style={{paddingHorizontal:spacing.screen,paddingTop:compact?62:59,paddingBottom:compact?8:12}}>

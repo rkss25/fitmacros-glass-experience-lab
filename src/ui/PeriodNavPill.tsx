@@ -1,14 +1,14 @@
 import React from 'react';
 import {Pressable,Text,View} from 'react-native';
 import {ChevronLeft,ChevronRight} from 'lucide-react-native';
-import {GlassSurface} from './Shell';
+import {GlassSurface} from './GlassSurface';
 import {colors} from './tokens';
 
-/** Neutral translucent period control for diary and Insights detail charts. */
+/** Shared interactive Liquid Glass period navigation, native on supported iOS. */
 export function PeriodNavPill({label,onPrevious,onNext,nextDisabled=false,testID='period-navigation-pill',previousLabel='Previous period',nextLabel='Next period'}:{
  label:string;onPrevious:()=>void;onNext:()=>void;nextDisabled?:boolean;testID?:string;previousLabel?:string;nextLabel?:string;
 }){
- return <GlassSurface style={{height:44,borderRadius:27,overflow:'hidden'}}>
+ return <GlassSurface radius={27} variant="floating" style={{height:44,borderRadius:27,overflow:'hidden'}}>
   <View testID={testID} style={{height:44,flexDirection:'row',alignItems:'center'}}>
    <Pressable accessibilityRole="button" accessibilityLabel={previousLabel}
     onPress={onPrevious} style={{width:48,height:44,justifyContent:'center',alignItems:'center'}}>

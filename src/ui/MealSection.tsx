@@ -5,6 +5,7 @@ import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
 import {colors,flatCardSurface,spacing} from './tokens';
+import {GlassSurface} from './GlassSurface';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
@@ -22,45 +23,44 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    </Pressable>
   </View>
   <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
-   <View testID={'meal-summary-'+meal} style={{gap:spacing.xs}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
+   <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
+    <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
+     {foods.length>0&&<Pressable testID={'meal-ellipsis-'+meal} accessibilityRole="button"
+      accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
+      onPress={()=>setMenuOpen(v=>!v)} style={{position:'absolute',right:0,top:-9,width:44,height:44,
+       alignItems:'center',justifyContent:'center'}}>
+      <Ellipsis size={21} color={colors.ink}/>
+     </Pressable>}
+    </View>
     <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
     <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
      <NutrientStrip nutrients={totals??{}}/>
     </View>
+    {menuOpen&&<GlassSurface radius={16} testID={'meal-actions-'+meal} variant="floating"
+     style={{position:'absolute',right:0,top:32,width:188,borderRadius:16,padding:5,zIndex:40}}>
+     <Pressable accessibilityRole="button" accessibilityLabel={'Copy '+meal+' entries'}
+      onPress={()=>{setMenuOpen(false);onCopy();}}
+      style={{minHeight:43,flexDirection:'row',alignItems:'center',gap:10,paddingHorizontal:10}}>
+      <Copy size={17} color={colors.ink}/>
+      <View><Text style={{fontSize:14,color:colors.ink}}>Copy</Text>
+       <Text style={{fontSize:10,color:colors.muted}}>Choose dates</Text></View>
+     </Pressable>
+     <View style={{height:1,backgroundColor:colors.line,marginHorizontal:7}}/>
+     <Pressable accessibilityRole="button" accessibilityLabel={'Delete all '+meal+' entries'}
+      onPress={()=>{setMenuOpen(false);onDeleteAll();}}
+      style={{minHeight:43,flexDirection:'row',alignItems:'center',gap:10,paddingHorizontal:10}}>
+      <Trash2 size={17} color={colors.danger}/>
+      <Text style={{fontSize:14,color:colors.danger}}>Delete All</Text>
+     </Pressable>
+    </GlassSurface>}
    </View>
    {!collapsed&&foods.length>0&&<View style={{gap:spacing.xs}}>
-    <View style={{position:'relative',zIndex:11}}>
-     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-      <View style={{width:44}}/>
-      <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
-      <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
-      <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
-      <Pressable testID={'meal-ellipsis-'+meal} accessibilityRole="button"
-       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
-       onPress={()=>setMenuOpen(v=>!v)} style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-       <Ellipsis size={21} color={colors.ink}/>
-      </Pressable>
-     </View>
-     {menuOpen&&<View testID={'meal-actions-'+meal} style={{position:'absolute',right:0,top:44,width:188,
-      borderRadius:16,backgroundColor:'#FFFFFF',padding:5,zIndex:20,elevation:12,
-      borderWidth:1,borderColor:colors.line,
-      shadowColor:'#26352B',shadowOpacity:.12,shadowRadius:12,shadowOffset:{width:0,height:4}}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Copy '+meal+' entries'}
-       onPress={()=>{setMenuOpen(false);onCopy();}} style={{minHeight:43,flexDirection:'row',
-        alignItems:'center',gap:10,paddingHorizontal:10}}>
-       <Copy size={17} color={colors.ink}/>
-       <View><Text style={{fontSize:14,color:colors.ink}}>Copy</Text>
-        <Text style={{fontSize:10,color:colors.muted}}>Choose dates</Text></View>
-      </Pressable>
-      <View style={{height:1,backgroundColor:colors.line,marginHorizontal:7}}/>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Delete all '+meal+' entries'}
-       onPress={()=>{setMenuOpen(false);onDeleteAll();}} style={{minHeight:43,flexDirection:'row',
-        alignItems:'center',gap:10,paddingHorizontal:10}}>
-       <Trash2 size={17} color={colors.danger}/>
-       <Text style={{fontSize:14,color:colors.danger}}>Delete All</Text>
-      </Pressable>
-     </View>}
+    <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
+     gap:spacing.md,minHeight:22}}>
+     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
+     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
+     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}

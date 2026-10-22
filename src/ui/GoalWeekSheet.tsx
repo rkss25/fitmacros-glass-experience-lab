@@ -5,7 +5,7 @@ import {dateKey,widgetLabel} from '../domain/logic';
 import type {Meal,NutrientKey} from '../domain/types';
 import {OverlaySheet} from './NutritionFacts';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
-import {colors,mealColors,metricColor,radii} from './tokens';
+import {colors,mealColors,metricColor,radii,flatCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
 import {TrendChart} from './TrendChart';
 import {PeriodNavPill} from './PeriodNavPill';
@@ -60,8 +60,8 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
     {MEALS.map((meal,i)=>{
      const amount=active.parts[i]??0;
      const share=total>0?Math.round(amount/total*100):0;
-     return <View key={meal} style={{width:'49%',minHeight:57,backgroundColor:colors.paper,
-      borderRadius:14,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
+     return <View key={meal} style={{...flatCardSurface,width:'49%',minHeight:57,
+      borderRadius:radii.card,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
        <View style={{width:10,height:10,borderRadius:6,backgroundColor:mealPalette[i]}}/>
        <Text style={{fontSize:12,color:colors.ink}}>{meal}</Text>
@@ -75,7 +75,7 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      </View>;
     })}
    </View>
-   <View testID="week-chart-card" style={{backgroundColor:colors.paper,borderRadius:radii.card,padding:11,gap:5}}>
+   <View testID="week-chart-card" style={{...flatCardSurface,borderRadius:radii.card,padding:11,gap:5}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
      <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)} by Meal</Text>
      {goal!=null&&<Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>

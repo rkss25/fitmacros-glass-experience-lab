@@ -7,11 +7,11 @@ type Edge='top'|'bottom';
 // masked filters create a continuous reduction in blur strength, not merely
 // fading one uniformly blurred image. Both edges use these exact same bands.
 const bands=[
- {name:'soft',radius:10,stops:'black 0%,rgba(0,0,0,.98) 38%,rgba(0,0,0,.76) 66%,rgba(0,0,0,.36) 86%,transparent 100%'},
- {name:'medium',radius:17,stops:'black 0%,rgba(0,0,0,.97) 24%,rgba(0,0,0,.83) 50%,rgba(0,0,0,.48) 70%,rgba(0,0,0,.10) 88%,transparent 100%'},
- {name:'strong',radius:29,stops:'black 0%,rgba(0,0,0,.95) 15%,rgba(0,0,0,.82) 30%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.24) 70%,transparent 88%'}
+ {name:'soft',radius:10,stops:'black 0%,rgba(0,0,0,.99) 44%,rgba(0,0,0,.82) 69%,rgba(0,0,0,.40) 89%,transparent 100%'},
+ {name:'medium',radius:17,stops:'black 0%,rgba(0,0,0,.99) 32%,rgba(0,0,0,.9) 54%,rgba(0,0,0,.57) 75%,rgba(0,0,0,.13) 91%,transparent 100%'},
+ {name:'strong',radius:29,stops:'black 0%,rgba(0,0,0,.98) 24%,rgba(0,0,0,.88) 39%,rgba(0,0,0,.69) 59%,rgba(0,0,0,.28) 77%,transparent 96%'}
 ] as const;
-const tintStops='black 0%,rgba(0,0,0,.95) 20%,rgba(0,0,0,.75) 43%,rgba(0,0,0,.35) 68%,transparent 100%';
+const tintStops='black 0%,rgba(0,0,0,.98) 24%,rgba(0,0,0,.81) 48%,rgba(0,0,0,.40) 73%,transparent 100%';
 const edgeMask=(edge:Edge,stops:string)=>'linear-gradient(to '+(edge==='top'?'bottom':'top')+','+stops+')';
 
 /** Content-agnostic edge diffusion for scrolling text, cards, date pills and charts. */
@@ -31,7 +31,7 @@ export function EdgeBlur({edge,height}:{edge:Edge;height:number}){
     } as unknown as ViewStyle}/>)}
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:'rgba(238,240,241,.20)',
+    backgroundColor:'rgba(238,240,241,.25)',
     maskImage:edgeMask(edge,tintStops),WebkitMaskImage:edgeMask(edge,tintStops)
    } as unknown as ViewStyle}/>
   </>:

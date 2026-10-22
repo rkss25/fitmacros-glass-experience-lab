@@ -1,15 +1,17 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Animated,Easing,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {Animated,Easing,Modal,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2,X} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
+import {GlassSurface,GlassControl} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {EdgeBlur} from './HeaderChrome';
+export {GlassSurface} from './GlassSurface';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
@@ -17,15 +19,6 @@ const nav=[
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
-const glass:ViewStyle={backgroundColor:Platform.OS==='web'?'rgba(250,252,250,.62)':'rgba(250,252,250,.70)',
- borderWidth:0,
- ...(Platform.OS==='web'?({backdropFilter:'blur(20px) saturate(120%)',
- WebkitBackdropFilter:'blur(20px) saturate(120%)',
- boxShadow:'0 2px 12px rgba(36,51,43,.07)'} as unknown as ViewStyle):{})};
-export function GlassSurface({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- // The rejected metallic iOS surface must not reappear on device.
- return <View style={[glass,style]}>{children}</View>;
-}
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
@@ -75,15 +68,12 @@ function NavBar({active}:{active:string}){
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
-   <GlassSurface style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
+   <GlassSurface radius={35} style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
-     <View testID="bottom-indicator-glass" style={{flex:1,borderRadius:29,overflow:'hidden',
-      borderWidth:1,
-      backgroundColor:'rgba(63,117,101,.13)',
-      borderColor:'rgba(63,117,101,.18)',
-      ...(Platform.OS==='web'?{boxShadow:'0 1px 4px rgba(36,51,43,.07)'}:{})}}/>
+     <GlassSurface radius={29} testID="bottom-indicator-glass" variant="selection"
+      style={{flex:1,borderRadius:29,overflow:'hidden'}}/>
     </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
@@ -163,7 +153,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   <Animated.View testID="header-action-pill" style={{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'hidden',
    transform:[{scale}]}}>
-   <GlassSurface style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
+   <GlassSurface radius={30} style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
     borderRadius:30,overflow:'hidden'}}>
     <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>
      <Pressable accessibilityRole="button" accessibilityLabel="Share" disabled={short}
@@ -188,12 +178,10 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>
        {notice==='notifications'?'Notifications':'Share fitmacros'}
       </Text>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close dialog"
-       onPress={()=>setNotice(null)}
-       style={{width:44,height:44,borderRadius:22,backgroundColor:'#F3F5F3',
-        alignItems:'center',justifyContent:'center'}}>
+      <GlassControl label="Close dialog" onPress={()=>setNotice(null)}
+       style={{width:44,height:44}}>
        <X size={20} color={colors.ink}/>
-      </Pressable>
+      </GlassControl>
      </View>
      <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
       {notice==='notifications'?'No notifications for this demo account yet.':
