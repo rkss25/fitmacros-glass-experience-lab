@@ -1,10 +1,11 @@
 import {test as base,expect,type Page} from '@playwright/test';
 
-// Fixed QA clock and explicit timezone avoid date-dependent demo history drift.
-// This is Playwright-only: real native/app users still use the actual date.
+// Pin the calendar day while allowing Date.now()/animation frames to advance normally.
+// setFixedTime freezes Date.now() and can deadlock React Native Animated completion.
+// This fixture never changes the clock in the real native or user app.
 export const test=base.extend({
  page:async({page},use)=>{
-  await page.clock.setFixedTime(new Date('2026-10-22T12:00:00.000Z'));
+  await page.clock.install({time:new Date('2026-10-22T12:00:00.000Z')});
   await use(page);
  }
 });

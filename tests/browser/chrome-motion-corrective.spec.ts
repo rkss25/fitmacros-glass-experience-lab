@@ -40,7 +40,9 @@ test('calibrated top-only blur fades below header and separate bottom blur is ab
  expect(data.layers.map(x=>x.filter)).toEqual(['blur(12px)','blur(23px)','blur(38px)']);
  // Computed CSS may omit the default 'to bottom' direction while retaining the gradient.
  expect(data.layers.every(x=>x.mask.startsWith('linear-gradient(')&&x.mask.includes('rgba('))).toBe(true);
- expect(data.tint).toContain('to bottom');
+ expect(data.tint).toMatch(/^linear-gradient\(/);
+ expect(data.tint).toContain('100%');
+ expect(data.tint).toContain('rgba(0, 0, 0, 0)');
  expect(data.rootColor).toBe('rgba(0, 0, 0, 0)');
  await expect(page.getByTestId('bottom-navigation-blur')).toHaveCount(0);
  const pages=page.getByTestId('weekly-date-page');
