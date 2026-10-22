@@ -30,6 +30,13 @@ function aggregate(foods:LogEntry[]):Nutrients{
  }
  return output;
 }
+// Keep ID generation inside an explicit event-driven domain helper, never React render.
+function copyEntriesForDate(foods:LogEntry[],newDay:string,addEntry:(entry:LogEntry)=>void){
+ const stamp=Date.now();
+ foods.forEach((entry,i)=>addEntry({...entry,
+  id:'copied-'+stamp+'-'+i+'-'+Math.random().toString(36).slice(2),
+  date:newDay,createdAt:stamp+i}));
+}
 export default function Today(){
  const {day}=useLocalSearchParams<{day?:string}>();
  const key=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();
@@ -55,9 +62,8 @@ function Diary({initialDay}:{initialDay:string}){
  const widgetWidth=(goalsWidth-spacing.widgetGap)/2;
  const add=(meal:Meal)=>logging.open({day:selected,meal});
  const copyMeal=(foods:LogEntry[])=>{
-  const tomorrow=shiftDate(selected,1),stamp=Date.now();
-  foods.forEach((entry,i)=>addEntry({...entry,id:'copied-'+stamp+'-'+i+'-'+Math.random().toString(36).slice(2),
-   date:tomorrow,createdAt:stamp+i}));
+  const tomorrow=shiftDate(selected,1);
+  copyEntriesForDate(foods,tomorrow,addEntry);
   setCopyFeedback(foods.length+' '+(foods.length===1?'food':'foods')+' copied to '+formatLogDate(tomorrow));
  };
  const edit=(entry:LogEntry)=>{setFood(null);router.push({pathname:'/food-log',params:{entryId:entry.id,day:selected}});};

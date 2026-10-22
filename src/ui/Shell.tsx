@@ -82,8 +82,8 @@ function NavBar({active}:{active:string}){
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
      <View testID="bottom-indicator-glass" style={{flex:1,borderRadius:29,overflow:'hidden',
-      borderWidth:0,
-      backgroundColor:'rgba(63,117,101,.13)',borderWidth:1,
+      borderWidth:1,
+      backgroundColor:'rgba(63,117,101,.13)',
       borderColor:'rgba(63,117,101,.18)',
       ...(Platform.OS==='web'?{boxShadow:'0 1px 4px rgba(36,51,43,.07)'}:{})}}/>
     </Animated.View>
