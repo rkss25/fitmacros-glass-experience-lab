@@ -8,8 +8,13 @@ skills:
   - adaptive-cross-platform-ui
   - auth-and-onboarding-flows
   - nutrition-and-food-logging
+  - liquid-glass
 ---
 # 02-experience — fitmacros experience
+
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. Specify real native iOS material, interaction, compact popup and motion first, then appropriate fallbacks. No decorative glass on ordinary cards; selected tab silver-gray with crisp green icons/text. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.
 
 ## Activation
 Review product experience, Apple HIG, login/onboarding/food logging flows, concise copy and information architecture before UI implementation. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.

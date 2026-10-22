@@ -1,10 +1,12 @@
 # fitmacros — Glass Experience Lab
 
+**CURRENT VISUAL POLICY (22 Oct 2026):** [Native iOS First — Material and Motion](docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) (`NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`). Design genuine native iOS Liquid Glass and motion first; web/PWA/Android are matched fallbacks. Next authorized UI correction removes bottom blur-fade, calibrates gradual top blur, removes glows/shadows/stacked outlines, retains calm solid cards and subtle silver-gray active nav. Current source is NOT visually accepted. **WORKFLOW_A_STRICT_DIRECT_MAIN remains active.**
+
 **Current goal:** Build an excellent, fully interactive fitmacros app with realistic **locally persistent sample data**. The application must have working navigation, real onboarding/validation, food search, serving selection, food diary CRUD, and add/reorder/remove/configure Insights widgets. This is **not** a mockup gallery or a live Firebase app. UX quality and device-adaptive behavior are mandatory release gates.
 
 Read [AGENTS.md](AGENTS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), [rejected historical attempts](docs/REJECTED_LEGACY_ATTEMPTS.md) and [USDA bundled-catalog provenance](docs/USDA_LAB_CATALOG.md), [session learnings](docs/SESSION_LEARNINGS_2026-10-20.md).
 
-**Current status:** 12,682 genuine bundled USDA records and functional first-pass UI are deployed; user visual acceptance is **PENDING**. Next revision: Food Log diary first, one screen at a time. Reference exact implementation SHA `8cd4ec6`, but read latest main. Native runtime NOT TESTED.
+**Current status:** Functional Lab including 12,682 authentic bundled USDA foods; the recent `3015ed7` material candidate was REJECTED visually and the proposed correction is NOT IMPLEMENTED by this documentation change. Fetch fresh GitHub main; don't reuse old baseline SHAs. Native Liquid Glass/motion, Android native and installed PWA remain NOT TESTED.
 
 ## Local app setup (Node 22.13+ required)
 

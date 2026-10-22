@@ -1,5 +1,7 @@
 # Architecture — Phase 0 decision and untested gates
 
+**CURRENT ARCHITECTURAL DESIGN POLICY — `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT` (22 Oct 2026):** [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) supersedes historical web-first presentation assumptions below. Single Expo/React Native/TypeScript app, shared behavior, **genuine native iOS Liquid Glass and system motion first**, then responsive web/PWA/Android material and motion fallbacks; desktop layout remains adaptive. Canonical material owner: `src/ui/GlassSurface.tsx`; navigation/motion: `src/ui/Shell.tsx`; top gradual blur: `src/ui/HeaderChrome.tsx`. Remove bottom blur overlay next authorized UI implementation. Current source/native experience is NOT visually accepted or device verified. WORKFLOW_A_STRICT_DIRECT_MAIN stays unchanged.
+
 ## Chosen direction
 Feature-first modular monolith: Expo SDK / React Native / Expo Router / TypeScript strict, Expo web static export to verified Vercel Git project, with native dev builds when needed. Routes in `app/` compose `src/features/`; `src/ui/` owns tokens and accessible primitives; `src/domain/` pure target/nutrient policies; `src/data/` typed repository adapters and curated catalog; `src/platform/` native/web I/O boundaries; `src/testing/` fixtures.
 

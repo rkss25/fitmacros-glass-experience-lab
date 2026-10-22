@@ -4,6 +4,10 @@ description: "Use after UI work or before release, independently from the maker.
 ---
 # visual-accessibility-functional-qa
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Verify actual native Apple glass/motion separately from web/PWA, no bottom fade, calibrated top fade, preserved nav glide, clear silver-gray tab selected state and no icon glow. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.
+
 ## Trigger
 Use after UI work or before release, independently from the maker.
 

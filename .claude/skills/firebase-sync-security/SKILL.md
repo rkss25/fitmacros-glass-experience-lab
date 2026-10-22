@@ -4,6 +4,10 @@ description: "Use for Firebase auth/rules, cloud personal histories, account syn
 ---
 # firebase-sync-security
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Platform-native glass and motion are presentation concerns; this does not authorize production backend/auth/billing mutations. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.
+
 ## Trigger
 Use for Firebase auth/rules, cloud personal histories, account sync and offline integrity.
 

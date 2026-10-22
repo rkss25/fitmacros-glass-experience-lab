@@ -4,6 +4,10 @@ description: "Use for app scaffold, feature boundaries, typed data models or ref
 ---
 # architecture-and-typescript
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Share one app/domain contract with runtime-specific iOS-native material and platform fallback renderers; no separate app variants or duplicated state. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.
+
 ## Trigger
 Use for app scaffold, feature boundaries, typed data models or refactor review.
 

@@ -1,5 +1,7 @@
 # Durable decisions — 20 October 2026
 
+**LATEST BINDING USER DECISION (22 October 2026) — `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`:** [Native iOS First: Material and Motion](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md). Apple-native Liquid Glass and its interaction/motion are the design source of truth; web/PWA/Android get faithful fallback renderers. Use glass selectively for functional floating controls and frosted compact popups, with calm solid cards, virtually no shadow, no concentric outlines or glowy selected labels. Remove the distinct bottom blur-fade next UI correction; retain/recalibrate gradual top fade. Neutral silver-gray moving nav selection with crisp green text/icon. **WORKFLOW_A_STRICT_DIRECT_MAIN stays active, Workflow B opt-in only. No running UI has been changed or user-accepted by this documentation decision.** Older contradictory material and bottom-fade decisions below are historical, superseded.
+
 ## Current objective supersession
 **User approved 20 October 2026:** Lab development is **UI/UX-first implementation of a genuinely functional cross-platform application using local sample data**, not mockup screens and not yet a production-integrated service. This redirects priority, **not** the engineering architecture, eight agents, 17 skills or seven canonical product specifications. The prior Phase 0 foundation is retained.
 

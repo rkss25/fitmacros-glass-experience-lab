@@ -1,6 +1,6 @@
 # Product contracts — single index
 
-The following seven Lab documents remain canonical for *product behavior*. Their old "documentation-only / implementation not authorized" prefaces accurately described 19 October; Phase 0 foundation is now explicitly authorized, and functional implementation requires a separate milestone ticket. No product contract is silently replaced by that authorization.
+The following seven Lab documents remain canonical for *product behavior*. Separately, [**Native iOS First — Material and Motion**](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) (`NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`) is now the binding visual/material engineering contract without adding an eighth product-behavior spec. Their old "documentation-only / implementation not authorized" prefaces accurately described 19 October; Phase 0 foundation is now explicitly authorized, and functional implementation requires a separate milestone ticket. No product contract is silently replaced by that authorization.
 
 1. [Production logic reuse / new UX boundary](PRODUCTION_LOGIC_REUSE_AND_NEW_UX_POLICY.md)
 2. [Onboarding and goal management](ONBOARDING_AND_GOAL_MANAGEMENT_SPEC.md)

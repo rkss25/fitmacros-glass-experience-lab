@@ -11,6 +11,10 @@ skills:
 ---
 # 08-repository-release — fitmacros repository-release
 
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Native-first is design priority, NOT a workflow change; no native signing demands, feature branches, extra sandboxes or multiple commits. For docs-only governance check canonical/adapter parity then one guarded direct-main commit. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.
+
 ## Activation
 Enforce WORKFLOW_A_STRICT_DIRECT_MAIN. Publish one guarded non-force commit to Lab main after focused source checks. Never create a feature branch, detached rehearsal commit, PR, preview deployment, sandbox, Codex handoff or extra pipeline without explicit user authorization. This role is for authorized Lab work only; not production releases.
 

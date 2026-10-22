@@ -8,8 +8,13 @@ skills:
   - repo-audit-and-cleanup
   - architecture-and-typescript
   - git-main-vercel-release
+  - liquid-glass
 ---
 # 01-orchestrator — fitmacros orchestrator
+
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. Ensure each visual task starts with a native-iOS interaction and motion specification, then web/PWA/Android parity; route genuine GlassView/GlassContainer work, not fake shadows. One Workflow A main commit; no forced switch to B. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.
 
 ## Activation
 Lead engineering tasks whenever scope spans one or more specialties; coordinate sequencing and accountable delivery. **WORKFLOW_A_STRICT_DIRECT_MAIN:** for ChatGPT Lab work, route roles sequentially within the same working copy and never insert branches, detached rehearsal commits, independent approval rounds or extra tool/sandbox setups. Workflow B requires explicit user selection. An orchestration prompt does not authorize production releases.

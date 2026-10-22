@@ -1,32 +1,34 @@
 ---
 name: liquid-glass
-description: "Use ONLY for explicit native system-material/motion decisions where supported, not default look."
+description: "Mandatory native-iOS-first Liquid Glass, fluid motion and appropriate browser/PWA/Android fallback skill for fitmacros interactive controls."
 ---
 # liquid-glass
 
 ## Trigger
-Use ONLY for explicit native system-material/motion decisions where supported, not default look.
+**Mandatory** whenever implementing, reviewing, or planning fitmacros UI material, motion, navigation glass, compact popups, interactive floating icon controls, or their fallbacks. The user's chosen Liquid Glass aesthetic is a locked direction; do not argue it away.
 
 ## Prerequisites
-Consult latest Apple HIG material guidance and platform support; ensure legibility.
+Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` (**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**), current `docs/DEVELOPMENT_WORKFLOWS.md` (**WORKFLOW_A_STRICT_DIRECT_MAIN**), current `AGENTS.md`, Expo SDK version, Apple HIG Materials and Expo SDK-matched GlassEffect API. Inspect existing source owners before adding primitives. No unsupported iOS runtime claims.
 
 ## Procedure
-1. Determine if the control/navigation material genuinely benefits from native glass and platform supports it.
-2. Apply supported system material rather than hand-built over-blur; use quiet opaque equivalents on other platforms.
-3. Check contrast, reduced transparency/motion, scrolling and clear content hierarchy.
-4. Document platform variant without changing core task flow.
+1. **Specify genuine iOS first:** identify native interactive GlassView/system control/popup behavior, Apple motion, press response, potential GlassContainer grouping/morphing, status changes, shape, tint and accessibility. GlassView does not automatically supply the app's gliding selected tab or modal transition.
+2. **Implement supported native iOS** via runtime support guards. Current SDK 57 uses `expo-glass-effect` on supported iOS 26+; use `GlassView`, `isInteractive`, `GlassContainer` and documented `glassEffectStyle` animations when appropriate, not imaginary automatic morphing. Avoid animating glass/ancestor opacity to 0 (documented native rendering issue).
+3. **Design fallbacks after native:** iPhone Safari and installed PWA use web renderer (not Apple's UIKit glass), with web backdrop filtering and subtle directional glints, virtually no decorative shadows, no uniform visible perimeters or nested rings. Android uses safe platform-compatible equivalent. Desktop keeps distinct adaptive layout. Respect Reduce Motion, Reduce Transparency, contrast, VoiceOver/TalkBack and keyboard/focus.
+4. **Apply precise roles:** circular X/back/check and top action group expressive genuine glass; compact confirmation and anchored menu frosted glass *containers* with calm semantic actions; bottom nav restrained glass; active tab soft silver-gray fill and SHARP accent-green icon/label; date pill mostly solid accent with selective shiny edge; period navigation calm translucent; charts, goal cards, food cards and mini cards solid ordinary surfaces.
+5. **Honor blur/nav decisions:** REMOVE separate bottom blur-fade at next authorized UI implementation; KEEP and balance strong gradual top blur without hard opaque cutoff or readable overlap; preserve selected-date authority and existing animated bottom highlight glide.
+6. **Verify honestly:** iOS native device/simulator material/motion and accessibility need real runtime evidence; Vercel/browser checks cannot be relabeled native PASS. Preserve user visual approval as separate gate. Workflow A remains one guarded direct-main Lab commit; Workflow B/native signing only if user explicitly selects it.
 
 ## Output
-Optional material spec, accessibility review and fallback behavior.
+One canonical material/motion component ownership map, platform adaptations, reduced-effect behavior, affected source/test changes when authorized, and separate source/web/native/user evidence. For docs-only tasks, record pending code corrections, not fictitious UI implementation.
 
 ## Acceptance
-Content remains legible and platform affordances native-appropriate.
+Native-first visual/interaction spec implemented on supported runtime when access exists; faithful fallback quality; clear crisp foreground; no shadow glow/extra concentric rings; no bottom blur overlay; calibrated progressive top fade; preserved navigation and date behavior. Never claim native motion tested without device evidence.
 
 ## Recovery
-Replace intrusive effect with plain accessible surface; retain navigation actions.
+Inspect actual native platform and screenshot/gesture evidence; correct the smallest shared material primitive, not add more borders/shadows. Guard unsupported iOS APIs and fall back gracefully; keep domain/actions and original animations.
 
 ## Anti-pattern
-No shiny glass on every card, blurred data grids or CSS claimed as Apple-native.
+No web-first fake glass treated as source of truth, no applying glass to every ordinary card, no opaque default web substitute for user-required glass fallback, no stacking custom rims over Apple native glass, no glowy nav text/icons, no decorative heavy shadow, no unsupported claims about Expo motion or automatic glass popups, no Work/branch/preview/sandbox drift.
 
 ## Example
-Use a supported native navigation material on iOS and a neutral solid surface on web.
+For bottom navigation: support native iOS system glass with interactive material where valid; preserve animated indicator glide; selected state uses subtle silver-gray background with crisp green label/icon. Browser/PWA/Android mimic calmly. Remove the independent bottom fade; keep the stronger gradual top fade. Label signed-iOS tests NOT TESTED until actually executed.

@@ -11,6 +11,10 @@ skills:
 ---
 # 06-backend-security — fitmacros backend-security
 
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Native iOS presentation priorities do not authorize Firebase/live provider/billing changes. Keep state and credentials isolated. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.
+
 ## Activation
 Audit and implement scoped Firebase rules, sync/catalog and third-party adapters only with separate security authorization. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.
 

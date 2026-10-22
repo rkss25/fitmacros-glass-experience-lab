@@ -4,6 +4,10 @@ description: "Use for screen flows, labels, hierarchy, navigation, content densi
 ---
 # apple-hig-ux
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for any UI/material/motion changes. Define native iOS touch behavior/material/motion first, then faithful platform fallbacks; content remains calm and accessible. Remove bottom blur-fade and strengthen calibrated gradual top blur during the next authorized UI correction. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains the development/release workflow; native PASS needs real runtime evidence.
+
 ## Trigger
 Use for screen flows, labels, hierarchy, navigation, content density and interaction states.
 

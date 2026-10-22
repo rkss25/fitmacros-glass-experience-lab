@@ -1,5 +1,5 @@
 // Lightweight, network-free workflow-drift gate. No Git, npm install, browser or sandbox required.
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 
 const assertions=[
  ['docs/DEVELOPMENT_WORKFLOWS.md',[
@@ -33,5 +33,44 @@ for(const [canonical,adapter] of [
   console.error('FAIL generated agent adapter drift: '+adapter);failed=true;
  }
 }
+// Native iOS first is a user-locked visual design policy, not a different release workflow.
+// Fail closed if the canonical material/motion authority or any generated role/skill adapter drifts.
+const nativePolicy='NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT';
+const nativeDocs=[
+ 'docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md',
+ 'docs/DEVELOPMENT_WORKFLOWS.md','docs/ARCHITECTURE.md','docs/DECISIONS.md',
+ 'docs/HANDOFF.md','docs/CURRENT_STATE.md','docs/QUALITY_GATES.md',
+ 'docs/PRODUCT_CONTRACT.md','docs/IOS_PREVIEW_BUILD.md',
+ 'AGENTS.md','README.md',
+ '.agents/skills/liquid-glass/SKILL.md',
+];
+for(const file of nativeDocs){
+ if(!existsSync(file)){console.error('FAIL native-first authority missing: '+file);failed=true;continue;}
+ if(!readFileSync(file,'utf8').includes(nativePolicy)){
+  console.error('FAIL native-first policy drift in '+file);failed=true;
+ }
+}
+const materialContract=existsSync(nativeDocs[0])?readFileSync(nativeDocs[0],'utf8'):'';
+for(const term of [
+ 'WORKFLOW_A_STRICT_DIRECT_MAIN','GlassContainer','Reduce Motion','Reduce Transparency',
+ 'REMOVE the separate bottom blur-fade','gradual progressive top blur',
+ 'silver-gray','no shadow','USER VISUAL REVIEW PENDING'
+]){
+ if(!materialContract.toLowerCase().includes(term.toLowerCase())){
+  console.error('FAIL native-first decision missing: '+term);failed=true;
+ }
+}
+for(const file of readdirSync('.agents/agents').filter(f=>f.endsWith('.md')).map(f=>'.agents/agents/'+f)
+ .concat(readdirSync('.agents/skills',{withFileTypes:true}).filter(d=>d.isDirectory())
+  .map(d=>'.agents/skills/'+d.name+'/SKILL.md'))){
+ if(!readFileSync(file,'utf8').includes(nativePolicy)){
+  console.error('FAIL role/skill native-first drift: '+file);failed=true;
+ }
+ const mirror=file.replace('.agents/','.claude/');
+ if(!existsSync(mirror)||readFileSync(file,'utf8')!==readFileSync(mirror,'utf8')){
+  console.error('FAIL native-first adapter mismatch: '+mirror);failed=true;
+ }
+}
+
 if(failed)process.exit(1);
 console.log('PASS WORKFLOW_A_STRICT_DIRECT_MAIN across canonical docs, release skill, role and generated adapters');

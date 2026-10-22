@@ -4,6 +4,10 @@ description: "Mandatory strict direct-main Lab workflow; one ChatGPT working-cop
 ---
 # git-main-vercel-release
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Native-first UI direction never silently changes Workflow A; docs-only updates require contract/adapter checks and ONE guarded main commit, not a native build. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.
+
 ## Trigger
 Use on every authorized Lab change, deployment verification, workflow correction or rollback. **WORKFLOW_A_STRICT_DIRECT_MAIN** supersedes generic branch, worktree, pull-request, candidate-commit and preview deployment practices.
 

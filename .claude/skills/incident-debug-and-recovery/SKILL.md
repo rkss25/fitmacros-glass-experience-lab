@@ -4,6 +4,10 @@ description: "Use on broken web/native UX, failed CI or unexpected production-li
 ---
 # incident-debug-and-recovery
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. For glass regressions debug canonical material/runtime branch rather than piling on outlines/glows; preserve route/date/entry functionality. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.
+
 ## Trigger
 Use on broken web/native UX, failed CI or unexpected production-like incident.
 

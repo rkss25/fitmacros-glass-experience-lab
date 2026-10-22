@@ -4,6 +4,10 @@ description: "Use when building sign-in, verified email, profile setup or target
 ---
 # auth-and-onboarding-flows
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. For auth/onboarding controls specify true native iOS interaction/motion first and parity on web/PWA/Android without changing validation or providers. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.
+
 ## Trigger
 Use when building sign-in, verified email, profile setup or target editing.
 

@@ -7,14 +7,19 @@ skills:
   - design-system-and-visual-craft
   - apple-hig-ux
   - visual-accessibility-functional-qa
+  - liquid-glass
 ---
 # 03-design-system — fitmacros design-system
+
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. Own single supported native iOS material and motion primitives first. Fallback web/PWA/Android is carefully matched, without glow, thick borders, multiple rings or excessive shadows; normal cards remain solid. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.
 
 ## Activation
 Implement UI tokens, accessible primitives, visual hierarchy and motion when a scoped component change is authorized. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.
 
 ## Scope and tools
-Tools: Read, Grep, Glob, Edit, Write, Bash. Write only shared UI tokens/primitives and related tests in isolated worktree; production reference and main read-only except release owner. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
+Tools: Read, Grep, Glob, Edit, Write, Bash. Write only shared UI tokens/primitives and related tests in the one current Workflow A main working copy; production reference and main read-only except release owner. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
 
 ## Inputs and outputs
 Input: flow spec, use cases, typography/accessibility constraints. Output: token/component changes, meaningful variants, reduced-motion semantics, snapshots/test results.

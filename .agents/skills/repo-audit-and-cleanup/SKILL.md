@@ -4,6 +4,10 @@ description: "Use before repo restructuring, instruction cleanup, dependency rem
 ---
 # repo-audit-and-cleanup
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. Preserve one shared platform material owner, canonical source docs, 8 agents/17 skills and exact generated adapters; historical bottom blur reports are superseded. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.
+
 ## Trigger
 Use before repo restructuring, instruction cleanup, dependency removal or any deletion.
 

@@ -8,14 +8,19 @@ skills:
   - architecture-and-typescript
   - auth-and-onboarding-flows
   - nutrition-and-food-logging
+  - liquid-glass
 ---
 # 04-cross-platform — fitmacros cross-platform
+
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any visual/material/motion work. iOS native GlassView and native motion define source experience; iPhone Safari is WEB. Implement accessible mobile web/PWA/Android fallbacks without forking navigation data/logic; separate runtime evidence. The separate bottom blur-fade is rejected; calibrate gradual TOP fade in the next authorized UI revision. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays mandatory, and documentation changes alone do not implement or verify any runtime.
 
 ## Activation
 Implement Expo Router screens, responsive web/PWA/native states and platform keyboard/safe-area behavior under a scoped ticket. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.
 
 ## Scope and tools
-Tools: Read, Grep, Glob, Edit, Write, Bash. Own app routes, src/features screens/hooks and src/platform presentation adapters in isolated workspace; no backend deployment and no Lab main push. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
+Tools: Read, Grep, Glob, Edit, Write, Bash. Own app routes, src/features screens/hooks and src/platform presentation adapters in the current Workflow A main working copy; no backend deployment and no Lab main push. Apply skill instructions above, the Lab AGENTS.md, and relevant canonical product specifications.
 
 ## Inputs and outputs
 Input: screen/flow and typed view-model contracts. Output: functional screens, correct actions/navigation, loading/empty/error/offline states, platform-adaptation map.

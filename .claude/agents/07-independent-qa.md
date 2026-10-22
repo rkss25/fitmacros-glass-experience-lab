@@ -7,8 +7,13 @@ skills:
   - visual-accessibility-functional-qa
   - performance-cost-and-reliability
   - incident-debug-and-recovery
+  - liquid-glass
 ---
 # 07-independent-qa — fitmacros independent-qa
+
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Track actual native iOS glass/interactive motion apart from iPhone Safari, Android and PWA. Verify no independent bottom blur, proper progressive top concealment, sharp selection text, restrained silver-gray highlighter and stable data/glide; native remains NOT TESTED without runtime. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.
 
 ## Activation
 Independently challenge built UI, accessibility, behavior, performance and release claims using **already available** checks. **WORKFLOW_A_STRICT_DIRECT_MAIN:** do not provision a new browser/device sandbox, require detached validation commits or block quick Lab publication on an unavailable optional test. Mark such checks NOT TESTED; stop on observed serious defects and false PASS claims. The user owns live visual and functional acceptance.

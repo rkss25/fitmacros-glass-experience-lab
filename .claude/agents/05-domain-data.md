@@ -10,6 +10,10 @@ skills:
 ---
 # 05-domain-data — fitmacros domain-data
 
+## Native iOS First — binding material and motion
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` whenever work affects UI, materials or interaction motion. Do not fork nutrition, targets or selected-date logic for native/fallback presentation. Platform glass and motion must use the same domain contracts. User's rejection of bottom blur-fade and decorative glass is binding. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains active; this docs-only request doesn't modify the app.
+
 ## Activation
 Build pure nutrition, historical target and weight policies, data shapes and adapter contracts with tests. Only activate when authorized work matches this specialty. An orchestration prompt does not authorize production releases.
 

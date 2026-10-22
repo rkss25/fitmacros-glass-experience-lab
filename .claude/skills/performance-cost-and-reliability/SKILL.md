@@ -4,6 +4,10 @@ description: "Use for slow startup, web bundle, Firestore query costs, catalog s
 ---
 # performance-cost-and-reliability
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. Evaluate native iOS Liquid Glass/interactive motion and web/Android fallbacks by real performance evidence; avoid costly excessive blur, shadows, decorations. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.
+
 ## Trigger
 Use for slow startup, web bundle, Firestore query costs, catalog sizes and error handling.
 

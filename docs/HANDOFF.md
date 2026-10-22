@@ -1,4 +1,6 @@
 # fitmacros Glass Experience Lab — concise continuation handoff
+
+**CURRENT NEXT-TICKET AUTHORITY (22 Oct 2026): `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`** — read [Native iOS First](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md), [Decisions](DECISIONS.md), [Current state](CURRENT_STATE.md) and [Workflow A](DEVELOPMENT_WORKFLOWS.md) before UI implementation. User agreed **native iOS genuine Liquid Glass AND its native interactive motion first; then proper web/PWA/Android fallbacks**. Glass limited to floating icon/actions, restrained navigation and frosted compact popups; solid cards. Reject heavy shadows, rings, glow; use soft silver/gray nav highlighter with crisp green active label/icon. **Remove separate bottom blur-fade; keep and strengthen gradual top blur.** This handoff amendment is documentation only: running UI unchanged and not accepted. Preserve functioning Food Log/Insights state, animations and data. Workflow A remains one guarded commit directly to main; native device build/evidence separately NOT TESTED unless actually run.
 Updated 20 October 2026. Source of truth: current GitHub main at rkss25/fitmacros-glass-experience-lab, always fetch fresh SHA. Live Lab: https://fitmacros-glass-experience-lab.vercel.app
 
 ## User directive

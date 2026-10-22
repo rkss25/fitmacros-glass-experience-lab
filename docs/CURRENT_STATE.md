@@ -1,4 +1,6 @@
 # CURRENT STATE — fitmacros Glass Experience Lab
+
+**22 OCT 2026 — DOCUMENTATION-ONLY DESIGN LOCK: `NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`.** [Canonical native-iOS-first material/motion decision](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md). Live prior glass candidate `3015ed7` was rejected for heavy shadow, concentric outlines, glowy tab selection and separate bottom blur-fade. **No UI source correction has been made in this docs ticket.** Next UI iteration removes bottom blur overlay, balances progressive top blur, uses Apple genuine native interactive glass/motion first, builds faithful web/PWA/Android fallbacks, calm solid cards, frosted compact popups and neutral silver-gray active tab with crisp green icon/label. Native iOS/PWA/Android runtime remain NOT TESTED; USER VISUAL REVIEW PENDING. Historical entries below are evidence, not current permission to revive rejected styling.
 Updated 21 October 2026. **Fetch live GitHub main SHA before every implementation.** No hard-coded old checkpoint is authoritative.
 
 **Active approved deliverable:** Entire Food Logs + linked Insights experience in APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md. The icon/navigation-only commit 51be87f6 was an incomplete intermediate implementation; it did NOT satisfy the approved full scope.

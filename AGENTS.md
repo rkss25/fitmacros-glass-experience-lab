@@ -1,5 +1,7 @@
 # fitmacros Lab — engineering entry contract
 
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT — BINDING 22 OCT 2026:** Read [Native iOS First: Material and Motion](docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) before EVERY UI/material/motion task. Genuine native iOS Liquid Glass and native interaction/motion is the reference, then faithful web/PWA/Android fallbacks. Use glass selectively for floating controls and frosted compact menus; keep cards solid; virtually no drop shadows, concentric borders or glow. The bottom blur-fade is REJECTED and must be removed in the next authorized UI code revision; keep properly balanced gradual TOP blur. Bottom active item is subtle silver-gray, sharp green icon/label. **This is a documentation-only governance update: it does not modify app UI or approve native/iPhone testing. WORKFLOW_A_STRICT_DIRECT_MAIN remains mandatory; Workflow B/native builds require explicit user selection.**
+
 **Active milestone:** Deliver the COMPLETE approved Food Logs and linked Insights redesign in docs/APPROVED_FOOD_LOG_INSIGHTS_SCOPE.md as one coherent update. Icons-only is incomplete. User explicitly owns actual device/visual/functionality acceptance; executor owns clean implementation, repo hygiene, approved full scope, exact Lab deployment. Workflow A ChatGPT Direct GitHub active; B Codex local available for native/debug only. Fitmacros-prod READ-ONLY. Preserve 8 agents / 17 skills and 7 original product specifications.
 
 ## Immediate development priorities
@@ -33,7 +35,7 @@ Canonical eight role contracts: `.agents/agents/*.md`. Canonical workflows: `.ag
 - Design/implementation: `apple-hig-ux`, `design-system-and-visual-craft`, `adaptive-cross-platform-ui`; for identity `auth-and-onboarding-flows`, for food `nutrition-and-food-logging`.
 - Backend/catalog: `firebase-sync-security`, `food-catalog-and-ai-boundaries`, `native-integrations` (production integration deferred).
 - Review and release: `visual-accessibility-functional-qa`, `performance-cost-and-reliability`, `git-main-vercel-release`; failures `incident-debug-and-recovery`.
-- Only explicit artwork tasks: `icon-system-design`; optional native material questions: `liquid-glass`.
+- Only explicit artwork tasks: `icon-system-design`; **mandatory for any material/motion decisions:** `liquid-glass`.
 
 ## Non-negotiable product boundaries
 Expo Router + React Native TypeScript app is **implemented and browser tested**, while native iOS/Android runtime is NOT TESTED. Keep routes thin; pure domain contracts, ports/adapters and cross-platform task parity. Never reuse production UI. Design ordinary details autonomously; seek approval only for changed locked behavior, paid obligations, irreversible data/security operations or documented conflicts.

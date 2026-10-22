@@ -4,6 +4,10 @@ description: "Use after every delivery or handoff; use at task start for orienta
 ---
 # project-memory-and-handoff
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion task. Record user-approved native-first iOS/motion with faithful web/Android fallbacks, rejected excessive outlines/shadows/bottom blur, and explicitly PENDING implementation/device acceptance. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays active; this documentation change does not modify or verify native running UI.
+
 ## Trigger
 Use after every delivery or handoff; use at task start for orientation.
 

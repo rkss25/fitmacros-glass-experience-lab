@@ -4,6 +4,10 @@ description: "Use when editing USDA local data, online index, barcode or provide
 ---
 # food-catalog-and-ai-boundaries
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Keep USDA food catalog data and 37-nutrient snapshots identical across native iOS and all fallbacks. Do not invent live AI/provider integration. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.
+
 ## Trigger
 Use when editing USDA local data, online index, barcode or provider AI invocation.
 

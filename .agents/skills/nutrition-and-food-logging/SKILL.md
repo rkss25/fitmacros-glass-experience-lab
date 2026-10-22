@@ -4,6 +4,10 @@ description: "Use for manual search/add/edit/delete log, barcode and explicit AI
 ---
 # nutrition-and-food-logging
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for UI/material/motion changes. Preserve selected date, food entries, nutritional calculations, chart axes, Copy/Delete All. Glass belongs to control/popup layers, not ordinary food cards. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains mandatory and native device verification remains an independent gate.
+
 ## Trigger
 Use for manual search/add/edit/delete log, barcode and explicit AI-assisted capture flows.
 

@@ -4,6 +4,10 @@ description: "Use for any destination on desktop, mobile browser, PWA, iOS or An
 ---
 # adaptive-cross-platform-ui
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for any UI/material/motion changes. Native iOS material and animation are the reference; Safari iPhone is web; Android/PWA are parity fallbacks, not competing designs. Remove bottom blur-fade and strengthen calibrated gradual top blur during the next authorized UI correction. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains the development/release workflow; native PASS needs real runtime evidence.
+
 ## Trigger
 Use for any destination on desktop, mobile browser, PWA, iOS or Android.
 

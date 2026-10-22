@@ -1,5 +1,7 @@
 # fitmacros Lab — signed iOS preview installation
 
+**NATIVE GATE & MOTION CONTRACT (22 Oct 2026):** [Native iOS First Material/Motion](NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) is authoritative. This build guide describes one way to obtain evidence and is not authorization to switch Workflow A to B. Signed iOS install/simulator must actually demonstrate genuine system liquid glass, interactive button response, possible native material transitions/grouping, reduced transparency/motion settings and no additional custom shadows. An iPhone Safari page or green Vercel build cannot verify any of these. Bottom separate blur-fade removal and top-fade recalibration remain PENDING app corrections.
+
 This is a separate **Lab app**, bundle ID `app.fitmacros.lab`. It must never replace or deploy the production `fitmacros-prod` app.
 
 ## Included native build configuration
@@ -32,7 +34,7 @@ npx eas-cli@latest build --platform ios --profile preview
 1. `eas init` may add the generated `extra.eas.projectId` to `app.json`; this must be kept for future builds and committed only to the Lab repository. Never guess the project ID.
 2. `eas device:create` registers the **actual iPhone** before signing. The Apple Developer account must authorize the ad hoc provisioning profile. An iPhone that is not included in the profile will not install the `.ipa`.
 3. After the successful EAS build, open the actual EAS-provided internal-distribution install URL on that registered iPhone. Do not use the Vercel URL to install a native binary.
-4. First-run QA: modal animations, native Liquid Glass and fallback, camera and image picker permissions, weekly swipe and diary totals, delete confirmation, both detailed stacked charts and period pill, navigation highlighter, safe areas, status bar, font scaling, orientation and background/foreground behavior.
+4. First-run QA: **actual iOS 26+ GlassView and supported GlassContainer merging/interaction**, press and native material motion, modal animations/system popups as available, Reduce Motion/Reduce Transparency/Increase Contrast, camera and picker permissions, weekly swipe and diary totals, delete confirmation, charts and period control, bottom-nav glide **without separate bottom blur overlay**, gradual strong top fade, safe areas, status bar, dynamic font scaling, VoiceOver, orientation and background/foreground behavior.
 5. Run actual simulator/parser/native/runtime testing and store evidence before describing **iOS verified**. An EAS build marked successful still requires iPhone QA.
 
 ## Known gates

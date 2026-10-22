@@ -4,6 +4,10 @@ description: "Use when implementing camera, barcode decoding, HealthKit/Health C
 ---
 # native-integrations
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Consult `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` for any UI/material/motion changes. Native Liquid Glass and interaction/motion require supported API/runtime validation; guard GlassView/GlassContainer, Reduce Motion/Transparency and real device evidence. Remove bottom blur-fade and strengthen calibrated gradual top blur during the next authorized UI correction. **WORKFLOW_A_STRICT_DIRECT_MAIN** remains the development/release workflow; native PASS needs real runtime evidence.
+
 ## Trigger
 Use when implementing camera, barcode decoding, HealthKit/Health Connect, IAP or native permissions.
 

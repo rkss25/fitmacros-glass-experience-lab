@@ -4,6 +4,10 @@ description: "Use ONLY when the user explicitly requests original fitmacros icon
 ---
 # icon-system-design
 
+## Native iOS First — binding
+
+**NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT**: Read `docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md` before any UI/material/motion changes. Native glass effects go around controls, not onto their sharp brand icons; never add label/icon glow or regenerate approved art without authorization. **WORKFLOW_A_STRICT_DIRECT_MAIN** stays the active delivery policy and all untested native behavior remains NOT TESTED.
+
 ## Trigger
 Use ONLY when the user explicitly requests original fitmacros icons.
 
