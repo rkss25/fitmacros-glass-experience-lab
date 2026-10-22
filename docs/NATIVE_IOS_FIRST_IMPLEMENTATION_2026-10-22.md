@@ -26,3 +26,6 @@ Updated browser regression assertions for **no separate bottom blur**, neutral b
 Run available source/TS/lint/build/CI and report actual results. **Vercel READY is not user visual acceptance.** Actual native iOS 26+ glass merging/interactive motion, iOS Reduce Motion/Transparency, Android device, PWA and real iPhone Safari screenshot parity remain NOT TESTED unless directly observed. This candidate should be judged visually by the user after the automatic Lab deployment.
 
 No Firebase, billing, live providers or production repository changes are in this iteration.
+
+## First build corrective
+Initial source delivery `050d690` compiled far enough for Vercel's TypeScript gate but failed at ESLint's zero-warning gate. GitHub Actions confirmed two unused declarations after the material change: `GlassControl` imported but not referenced by `app/today.tsx`, and `logging` destructured but unused in `Shell` after removal of bottom fade. The corrective follow-up removes **only these two declarations**. Neither design nor functionality was changed by that clean-up. Subsequent web/CI/native status must be verified separately.

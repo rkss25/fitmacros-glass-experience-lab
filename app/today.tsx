@@ -8,7 +8,6 @@ import {dateKey,sumNutrient,targetsForDay} from '../src/domain/logic';
 import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../src/domain/types';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {MealSection} from '../src/ui/MealSection';
-import {GlassControl} from '../src/ui/GlassSurface';
 import {MealCopySheet} from '../src/ui/MealCopySheet';
 import {copyMealEntriesForDays,mealEntryIds} from '../src/domain/mealBulk';
 import {DayCarousel} from '../src/ui/DayCarousel';

@@ -266,7 +266,7 @@ function DesktopSidebar({active}:{active:string}){
 export function Shell({active,children,stickyHeader}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode)}){
  const {width}=useWindowDimensions(),insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
- const wide=isDesktopExperience(Platform.OS,width),logging=useLogging();
+ const wide=isDesktopExperience(Platform.OS,width);
  const [scrollY,setScrollY]=useState(0);
  const contentTop=stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
  // Top blur extends beyond the title/action pill, then falls off continuously.
