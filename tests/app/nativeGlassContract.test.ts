@@ -44,7 +44,8 @@ test('meal menu is anchored and delete confirmations only occur on explicit butt
  assert.match(meal,/placement="anchored" anchorRef=\{trigger\}/);
  assert.match(meal,/label:'Copy'/);
  assert.match(meal,/label:'Delete All'/);
- assert.match(today,/backgroundColor:'#E9EAEC'/);
+ assert.match(today,/<GlassSurface variant="selection" radius=\{22\}/);
+ assert.doesNotMatch(today,/backgroundColor:'#E9EAEC'/);
  assert.doesNotMatch(today,/backgroundColor:'#F7E5E6'/);
  assert.match(today,/\{pendingDeleteMeal\?'Delete All':'Delete'\}/);
  assert.match(today,/deleteEntries\(mealEntryIds/);

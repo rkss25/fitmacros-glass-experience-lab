@@ -111,7 +111,43 @@ test('compact delete confirmation uses frosted popup, solid semantic actions, no
  await expect(glass).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  await expect(glass).toHaveCSS('backdrop-filter',/blur/);
  const cancel=page.getByRole('button',{name:'Cancel deletion'});
- await expect(cancel).toHaveCSS('background-color','rgb(233, 234, 236)');
+ const sameMaterial=await Promise.all([cancel,page.getByRole('button',{name:'Confirm delete'})].map(el=>el.locator(':scope > *').first().evaluate(node=>getComputedStyle(node).backgroundColor)));
+ expect(sameMaterial[0]).toBe(sameMaterial[1]);
+ expect(sameMaterial[0]).toBe('rgba(157, 162, 171, 0.19)');
  await cancel.click();
  await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
+});
+
+test('floating confirmations never dim the underlying page',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ await page.getByRole('button',{name:'Delete all Breakfast entries'}).click();
+ await expect(page.getByTestId('meal-delete-floating')).toBeVisible();
+ const outside=page.getByTestId('floating-outside-dismiss').last();
+ await expect(outside).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await page.getByRole('button',{name:'Cancel deletion'}).click();
+ await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
+});
+test('anchored More Actions clears floating navigation and viewport edges',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Bottom nav geometry is mobile');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const screen=page.getByTestId('screen-scroll');
+ await screen.evaluate(node=>{node.scrollTop=node.scrollHeight;node.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ const popup=page.getByTestId('meal-actions-Breakfast');
+ await expect(popup).toBeVisible();
+ const m=await popup.boundingBox(),nav=await page.getByTestId('floating-bottom-nav').boundingBox();
+ expect(m&&nav).toBeTruthy();
+ expect(m!.y+m!.height).toBeLessThan(nav!.y-4);
+ expect(m!.x).toBeGreaterThanOrEqual(8);
+ expect(m!.x+m!.width).toBeLessThanOrEqual(page.viewportSize()!.width-8);
+});
+test('fixed backdrop is already dim when only the sheet is entering',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Nutrient Totals'}).click();
+ const backdrop=page.getByTestId('fixed-modal-backdrop');
+ await expect(backdrop).toHaveCSS('background-color','rgba(18, 25, 21, 0.28)');
+ await expect(page.getByTestId('nutrient-totals-fixed-modal')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Share Nutrient Totals'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Save changes'})).toHaveCount(0);
 });

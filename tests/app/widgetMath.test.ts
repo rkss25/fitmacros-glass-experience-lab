@@ -39,3 +39,15 @@ test('macro stackbar uses 4/4/9 kcal per gram and reports incomplete source data
  assert.ok(Math.abs(data.percent.reduce((a,b)=>a+b,0)-100)<.0001);
  assert.equal(data.incomplete,true);
 });
+
+test('top-five contributor presentation has exactly five ranked foods plus true Others',()=>{
+ const entries=Array.from({length:9},(_,i)=>entry('rank-'+i,'Food '+i,9-i,0,0));
+ const rows=foodContributors(entries,'protein',5);
+ assert.equal(rows.top.length,5);
+ assert.equal(rows.others?.amount,4+3+2+1);
+ assert.equal(rows.all.length,9);
+ assert.deepEqual(rows.top.map(x=>x.amount),[9,8,7,6,5]);
+ const formatted=[...rows.top,rows.others!].map(row=>row.percent.toFixed(1));
+ assert.equal(formatted.length,6);
+ assert.ok(Math.abs(formatted.reduce((total,v)=>total+Number(v),0)-100)<=.3);
+});

@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {Pressable,Text,View} from 'react-native';
-import {ChevronDown,ChevronUp,LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
+import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
+import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
@@ -39,7 +40,7 @@ function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;
   accessibilityState={{expanded}} onPress={onToggle}
   style={({pressed})=>[{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},pressFeedback(pressed,'row')]}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
-  {expanded?<ChevronUp color={colors.muted} size={20}/>:<ChevronDown color={colors.muted} size={20}/>}
+  <DisclosureChevron expanded={expanded}/>
  </Pressable>;
 }
 function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
@@ -74,8 +75,9 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
    <View>
     <SectionHeader label="Active Metrics" expanded={!!expanded['Active Metrics']}
      onToggle={()=>toggle('Active Metrics')}/>
-    <View style={{...flatCardSurface,overflow:'hidden',paddingHorizontal:expanded['Active Metrics']?spacing.md:0}}>
-     {expanded['Active Metrics']?active.map((metric,index)=>{
+    <View style={{...flatCardSurface,overflow:'hidden'}}>
+     <CollapsibleContent expanded={!!expanded['Active Metrics']}>
+     <View style={{paddingHorizontal:spacing.md}}>{active.map((metric,index)=>{
       const fixed=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
       return <View key={metric} style={{minHeight:62,flexDirection:'row',alignItems:'center',gap:spacing.xs,
        borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
@@ -98,15 +100,17 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
          style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),last&&{opacity:.28}]}><MoveDown size={19} color={colors.ink}/></Pressable>
        </>}
       </View>;
-     }):<Summary metrics={active} active/>}
+     })}</View></CollapsibleContent>
+     <CollapsibleContent expanded={!expanded['Active Metrics']}><Summary metrics={active} active/></CollapsibleContent>
     </View>
    </View>
    {groups.map(group=>{
     const open=expanded[group.title]===true;
     return <View key={group.title}>
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
-     <View style={{...flatCardSurface,overflow:'hidden',paddingHorizontal:open?spacing.md:0}}>
-      {open?group.metrics.map((metric,index)=><Pressable key={metric}
+     <View style={{...flatCardSurface,overflow:'hidden'}}>
+      <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
+      {group.metrics.map((metric,index)=><Pressable key={metric}
        accessibilityRole="button" accessibilityLabel={'Add '+widgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
@@ -114,7 +118,9 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{widgetLabel(metric)}</Text>
-      </Pressable>):<Summary metrics={group.metrics}/>}
+      </Pressable>)}
+      </View></CollapsibleContent>
+      <CollapsibleContent expanded={!open}><Summary metrics={group.metrics}/></CollapsibleContent>
      </View>
     </View>;
    })}

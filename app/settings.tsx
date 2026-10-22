@@ -2,13 +2,14 @@ import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
-import {Button,Heading,Panel} from '../src/ui/kit';
+import {Button,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
+import {PageHeader} from '../src/ui/PageHeader';
 import {colors,spacing} from '../src/ui/tokens';
 export default function Settings(){
  const {state,reset,startOnboarding}=useDemo();const [confirm,setConfirm]=useState(false);const router=useRouter();
- return <Shell active="/settings">
-  <Heading eyebrow="" title="Settings" subtitle="Profile and local demo data."/>
+ return <Shell active="/settings" stickyHeader={progress=><PageHeader title="Settings" progress={progress}
+  onBack={()=>router.back()}/>}>
   <Panel style={{gap:spacing.lg}}>
    <View style={{gap:5}}><Text style={{fontSize:12,color:colors.muted}}>DEMO ACCOUNT</Text>
     <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>{state.profile.email}</Text>

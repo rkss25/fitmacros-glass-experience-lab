@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {Pressable,Text,View} from 'react-native';
-import {ChevronDown,ChevronUp,Copy,Ellipsis,Trash2} from 'lucide-react-native';
+import {Copy,Ellipsis,Trash2} from 'lucide-react-native';
+import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
@@ -20,11 +21,11 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  return <View style={{gap:spacing.xs,zIndex:menuOpen?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
-   <Pressable accessibilityRole="button" accessibilityLabel={(collapsed?'Expand ':'Collapse ')+meal}
+   {foods.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(old=>!old)}
     style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
-    {collapsed?<ChevronDown size={22} color={colors.ink}/>:<ChevronUp size={22} color={colors.ink}/>}
-   </Pressable>
+    <DisclosureChevron expanded={!collapsed} size={22}/>
+   </Pressable>}
   </View>
   <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
    <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
@@ -48,7 +49,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     </View>
 
    </View>
-   {!collapsed&&foods.length>0&&<View style={{gap:spacing.xs}}>
+   {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:spacing.xs}}>
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
      gap:spacing.md,minHeight:22}}>
      <View testID={'entries-divider-left-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
@@ -71,10 +72,10 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
       </Pressable>
      </View>
     </View>)}
-   </View>}
+   </View></CollapsibleContent>}
   </View>
   <FloatingModal visible={menuOpen} placement="anchored" anchorRef={trigger} anchorRect={menuAnchor}
-   onClose={()=>setMenuOpen(false)} testID={'meal-actions-'+meal}>
+   onClose={()=>setMenuOpen(false)} estimatedHeight={132} testID={'meal-actions-'+meal}>
    <View style={{gap:1}}>
     {([
      {label:'Copy',hint:'Choose dates',Icon:Copy,color:colors.ink,

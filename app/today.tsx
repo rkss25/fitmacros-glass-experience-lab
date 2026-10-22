@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {useLocalSearchParams,useRouter} from 'expo-router';
+import {useLocalSearchParams} from 'expo-router';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {FileText} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
@@ -11,15 +11,15 @@ import {MealSection} from '../src/ui/MealSection';
 import {MealCopySheet} from '../src/ui/MealCopySheet';
 import {copyMealEntriesForDays,mealEntryIds} from '../src/domain/mealBulk';
 import {DayCarousel} from '../src/ui/DayCarousel';
-import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {MetricTile} from '../src/ui/MetricTile';
 import {displayNumber} from '../src/ui/metricMath';
-import {NutritionFacts,NutrientTotalsSheet} from '../src/ui/NutritionFacts';
+import {NutrientTotalsSheet} from '../src/ui/NutritionFacts';
+import {FoodDetailsSheet} from '../src/ui/FoodDetailsSheet';
+import {GlassSurface} from '../src/ui/GlassSurface';
 import {FloatingModal} from '../src/ui/ModalPresentation';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
 import {useLogging} from '../src/ui/LoggingModal';
-import {foodCatalog} from '../src/data/catalog';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {formatLogDate} from '../src/ui/periodNavigation';
@@ -40,7 +40,7 @@ export default function Today(){
  return <Diary key={key} initialDay={key}/>;
 }
 function Diary({initialDay}:{initialDay:string}){
- const router=useRouter(),{state,deleteEntry,addEntries,deleteEntries}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
+ const {state,deleteEntry,addEntries,deleteEntries,updateEntry}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
@@ -70,7 +70,6 @@ function Diary({initialDay}:{initialDay:string}){
   }
   setCopyMealChoice(null);
  };
- const edit=(entry:LogEntry)=>{setFood(null);router.push({pathname:'/food-log',params:{entryId:entry.id,day:selected}});};
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbs '+displayNumber(totals.carbohydrates)+' g · Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Food Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
@@ -122,26 +121,11 @@ function Diary({initialDay}:{initialDay:string}){
    count={mealEntries(copyMealChoice).length} onClose={()=>setCopyMealChoice(null)}
    onCopy={days=>performCopy(copyMealChoice,days)}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
-  <FloatingModal visible={food!==null} onClose={()=>setFood(null)} title={food?.foodName??'Food details'} scrollContent>
-   {food&&<View style={{gap:14,paddingBottom:20}}>
-    <Text style={{fontSize:13,color:colors.muted}}>{displayNumber(food.grams)} g · {food.meal} · {food.date}</Text>
-    <NutrientStrip nutrients={food.nutrients} compact={false}/>
-    <View style={{flexDirection:'row',gap:10}}>
-     <Pressable accessibilityRole="button" accessibilityLabel="Edit serving" onPress={()=>edit(food)}
-      style={{flex:1,minHeight:48,backgroundColor:colors.accent,borderRadius:24,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Edit serving</Text>
-     </Pressable>
-     <Pressable accessibilityRole="button" accessibilityLabel="Delete food" onPress={()=>{setPendingDelete(food);setFood(null);}}
-      style={{minHeight:48,paddingHorizontal:22,borderRadius:24,backgroundColor:'#FFEAEA',alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
-     </Pressable>
-    </View>
-    <NutritionFacts nutrients={food.nutrients} source={foodCatalog.find(f=>f.id===food.foodId)?.source??'Saved food snapshot'}/>
-   </View>}
-  </FloatingModal>
+  <FoodDetailsSheet entry={food} onClose={()=>setFood(null)}
+   onSave={updated=>{updateEntry(updated);setFood(null);}}/>
   <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
    onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} maxWidth={390} testID="meal-delete-floating">
+   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} maxWidth={390} titleAlign="left" testID="meal-delete-floating">
    <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>
     {pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
@@ -149,17 +133,19 @@ function Diary({initialDay}:{initialDay:string}){
    <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
     <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion"
      onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
-      justifyContent:'center',alignItems:'center'}}>
-     <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
+     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
+     <GlassSurface variant="selection" radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
+     </GlassSurface>
     </Pressable>
     <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete"
      onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
-      justifyContent:'center',alignItems:'center'}}>
-     <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
+     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
+     <GlassSurface variant="selection" radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+      <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
+     </GlassSurface>
     </Pressable>
    </View>
   </FloatingModal>

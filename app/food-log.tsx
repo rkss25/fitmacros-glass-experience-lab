@@ -1,6 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
-import {ActivityIndicator,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Pressable,Text,TextInput,View} from 'react-native';
 import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
@@ -8,7 +8,8 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/
 import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
-import {GlassControl} from '../src/ui/GlassSurface';
+import {GlassSurface} from '../src/ui/GlassSurface';
+import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
@@ -48,6 +49,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
  const [showFacts,setShowFacts]=useState(false),[confirmDelete,setConfirmDelete]=useState(false);
  const [formError,setFormError]=useState('');
+ const dirtySelection=Boolean(selected&&(grams!==(editing?String(editing.grams):'100')||
+  meal!==(editing?.meal??mealParam??'Breakfast')));
  const results=useMemo(()=>{
   if(mode==='barcode')return barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((f):f is Food=>Boolean(f)):[];
   const batch=searchFoods(foodCatalog,query,Math.max(80,limit));
@@ -70,18 +73,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    done();
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
  }
- return <Shell active="/food-log">
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:spacing.base}}>
-   <GlassControl label="Back to Food Log" onPress={()=>router.replace({pathname:'/today',params:{day:today}})}
-    style={{width:46,height:46}}>
-    <X size={23} strokeWidth={2.5} color={colors.ink}/>
-   </GlassControl>
-   <Text style={{fontSize:21,fontWeight:'700',color:colors.ink}}>Add Food</Text>
-   <Pressable accessibilityRole="button" accessibilityLabel="Create manual food" onPress={()=>router.push('/manual')}
-    style={{minHeight:44,minWidth:46,justifyContent:'center',alignItems:'center'}}>
-    <Text style={{color:colors.accent,fontSize:13,fontWeight:'700'}}>Manual</Text>
-   </Pressable>
-  </View>
+ return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Add Food" progress={progress}
+  onBack={()=>router.replace({pathname:'/today',params:{day:today}})}
+  action={{label:'Manual',onPress:()=>router.push('/manual')}}/>}>
   <View style={{flexDirection:'row',gap:spacing.sm,marginBottom:spacing.base}}>
    <Chip label="Food search" selected={mode==='search'} onPress={()=>setMode('search')}/>
    <Chip label="Barcode" selected={mode==='barcode'} onPress={()=>{setMode('barcode');setBarcodeAsked(false);}}/>
@@ -149,9 +143,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
-   onClose={close} onConfirm={save} dirty={Boolean(selected)} scrollContent={false}
+   onClose={close} onConfirm={save} dirty={dirtySelection}
    testID="food-serving-fixed-modal">
-     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{gap:16}}>
+     <View style={{gap:16}}>
       <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
       <Field label="Serving size (grams)" value={grams} onChangeText={setGrams}
        keyboardType="decimal-pad" testID="serving-grams"/>
@@ -184,24 +178,26 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <Button title={editing?'Save changes':'Add to diary'} onPress={save} testID="save-food"/>
       {editing&&<Button title="Delete this entry" kind="danger"
        onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}
-     </ScrollView>
+     </View>
   </FixedModal>
-  <FloatingModal visible={confirmDelete} title="Delete this food entry?"
+  <FloatingModal visible={confirmDelete} title="Delete this food entry?" titleAlign="left"
    onClose={()=>setConfirmDelete(false)} maxWidth={390}>
    <Text style={{fontSize:14,color:colors.muted,marginBottom:15}}>
     This entry will be removed from your diary.
    </Text>
    <View style={{flexDirection:'row',gap:9}}>
     <Pressable accessibilityRole="button" onPress={()=>setConfirmDelete(false)}
-     style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
-      alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
+     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
+     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+      <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
+     </GlassSurface>
     </Pressable>
     <Pressable accessibilityRole="button" testID="confirm-delete" onPress={()=>{
      if(editing){deleteEntry(editing.id);done();}
-    }} style={{flex:1,minHeight:44,borderRadius:22,backgroundColor:'#E9EAEC',
-     alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
+    }} style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
+     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+      <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
+     </GlassSurface>
     </Pressable>
    </View>
   </FloatingModal>

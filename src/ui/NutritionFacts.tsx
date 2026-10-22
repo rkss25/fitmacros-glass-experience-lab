@@ -1,13 +1,15 @@
 import React,{useState} from 'react';
-import {Pressable,Text,View} from 'react-native';
-import {FloatingModal} from './ModalPresentation';
+import {Platform,Pressable,Share,Text,View} from 'react-native';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors} from './tokens';
+import {FixedModal} from './ModalPresentation';
+import {SelectDropdown} from './FormDropdowns';
+import {DisclosureChevron,CollapsibleContent} from './Disclosure';
+import {colors,flatCardSurface,spacing} from './tokens';
 
 const groups:[string,number,number][]=[
- ['Core nutrition',0,4],['Carbohydrate details',4,9],['Fat details',9,14],
- ['Other',14,17],['Vitamins',17,28],['Minerals',28,37]
+ ['Core Nutrition',0,4],['Carbohydrates',4,9],['Fats',9,14],
+ ['Other Nutrients',14,17],['Vitamins',17,28],['Minerals',28,37]
 ];
 const names:Partial<Record<NutrientKey,string>>={
  calories:'Calories',total_fat:'Total fat',total_sugars:'Total sugars',added_sugars:'Added sugars',
@@ -35,57 +37,123 @@ function calorieContribution(key:NutrientKey,quantity:number):number|null{
  return null;
 }
 export type PercentMode='dv'|'consumed'|'goal';
-export function NutritionFacts({nutrients,source,percentMode,calorieGoal}:{
- nutrients:Nutrients;source:string;percentMode?:PercentMode;calorieGoal?:number|null;
-}){
- const calories=nutrients.calories;
- const explanation=percentMode==='dv'?'Daily Values use standard adult reference amounts, not your personal goals.':
-  percentMode==='consumed'?'Only nutrients with a meaningful calorie conversion show an energy percentage.':
-  percentMode==='goal'?'Energy percentage uses your selected day’s calorie goal.':
-  '';
- function percent(key:NutrientKey,value:number|null){
-  if(!percentMode||value==null)return null;
-  if(percentMode==='dv'){
-   const ref=dailyValues[key];return ref?100*value/ref:null;
-  }
-  const contribution=calorieContribution(key,value);
-  const denominator=percentMode==='consumed'?calories:calorieGoal;
-  return contribution!==null&&denominator!=null&&denominator>0?contribution/denominator*100:null;
+const MODE_OPTIONS:{value:PercentMode;label:string}[]=[
+ {value:'dv',label:'% Daily Value'},{value:'consumed',label:'% Calories Consumed'},
+ {value:'goal',label:'% Calorie Goal'}
+];
+function nutrientPercent(key:NutrientKey,value:number|null,mode:PercentMode|undefined,
+ calories:number|null,calorieGoal:number|null|undefined):number|null{
+ if(!mode||value===null)return null;
+ if(mode==='dv'){
+  const ref=dailyValues[key];
+  return ref?100*value/ref:null;
  }
- return <View style={{gap:15,marginTop:4}}>
-  <Text style={{fontSize:12,lineHeight:19,color:colors.muted}}>
-   All 37 nutrients · — means unavailable or inapplicable, never an assumed zero. Source: {source}
-  </Text>
-  {explanation?<Text style={{fontSize:12,lineHeight:19,color:colors.muted}}>{explanation}</Text>:null}
-  {groups.map(([title,first,last])=><View key={title} style={{gap:3}}>
-   <Text style={{fontSize:15,fontWeight:'800',color:colors.ink,marginBottom:5}}>{title}</Text>
-   {nutrientKeys.slice(first,last).map(key=><View key={key} style={{
-    minHeight:38,paddingVertical:7,flexDirection:'row',alignItems:'center',
-    justifyContent:'space-between',gap:12,borderBottomWidth:1,borderBottomColor:colors.line}}>
-    <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
-    <Text style={{fontSize:13,fontWeight:'700',color:colors.ink,fontVariant:['tabular-nums']}}>
-     {nutrients[key]===null?'—':displayNumber(nutrients[key])+' '+metricUnit(key)}
-    </Text>
-    {percentMode&&<Text style={{fontSize:12,fontWeight:'700',textAlign:'right',width:56,color:colors.accent}}>
-     {percent(key,nutrients[key])===null?'—':displayNumber(percent(key,nutrients[key]))+'%'}
-    </Text>}
-   </View>)}
-  </View>)}
+ const contribution=calorieContribution(key,value);
+ const denominator=mode==='consumed'?calories:calorieGoal;
+ return contribution!==null&&denominator!=null&&denominator>0?contribution/denominator*100:null;
+}
+const explanation=(mode?:PercentMode)=>mode==='dv'?
+ 'Daily Values use standard adult reference amounts, not your personal goals.':
+ mode==='consumed'?'Only nutrients with a meaningful calorie conversion show an energy percentage.':
+ mode==='goal'?'Energy percentage uses the selected day’s calorie goal.':'';
+const NOTE='fitmacros tracks 37 nutrients. Some values may be unavailable depending on the data source. A dash (—) means a value wasn’t reported or doesn’t apply; it doesn’t mean zero.';
+
+export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
+ nutrients:Nutrients;percentMode?:PercentMode;calorieGoal?:number|null;
+}){
+ const [expanded,setExpanded]=useState<Record<string,boolean>>({'Core Nutrition':true});
+ return <View style={{gap:spacing.sm}}>
+  {groups.map(([title,first,last])=>{
+   const open=!!expanded[title];
+   return <View key={title} style={{gap:spacing.xs}}>
+    <Pressable testID={'nutrient-section-'+title.replace(/\s/g,'-')} accessibilityRole="button"
+     accessibilityLabel={(open?'Collapse ':'Expand ')+title}
+     accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!old[title]}))}
+     style={{minHeight:44,flexDirection:'row',justifyContent:'space-between',
+      alignItems:'center',paddingHorizontal:3}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
+     <DisclosureChevron expanded={open}/>
+    </Pressable>
+    <View style={{...flatCardSurface,overflow:'hidden'}}>
+     <CollapsibleContent expanded={open}>
+      <View style={{paddingHorizontal:spacing.md,paddingVertical:spacing.xs}}>
+       {nutrientKeys.slice(first,last).map((key,i)=>{
+        const amount=nutrients[key];
+        const percent=nutrientPercent(key,amount,percentMode,nutrients.calories,calorieGoal);
+        return <View key={key} style={{minHeight:41,paddingVertical:8,flexDirection:'row',
+         alignItems:'center',gap:8,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
+         <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
+         <Text style={{fontSize:13,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+          {amount===null?'—':displayNumber(amount)+' '+metricUnit(key)}
+         </Text>
+         {percentMode&&<Text style={{fontSize:12,color:colors.accent,
+          textAlign:'right',minWidth:54,fontVariant:['tabular-nums']}}>
+          {percent===null?'—':displayNumber(percent)+'%'}
+         </Text>}
+        </View>;
+       })}
+      </View>
+     </CollapsibleContent>
+    </View>
+   </View>;
+  })}
  </View>;
 }
-export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,incomplete}:{visible:boolean;onClose:()=>void;nutrients:Nutrients;day:string;calorieGoal:number;incomplete:boolean}){
+export function NutritionFacts({nutrients,source,percentMode,calorieGoal,showExplanation=true}:{
+ nutrients:Nutrients;source:string;percentMode?:PercentMode;calorieGoal?:number|null;
+ showExplanation?:boolean;
+}){
+ return <View style={{gap:spacing.md}}>
+  <NutrientCategoryCards nutrients={nutrients} percentMode={percentMode} calorieGoal={calorieGoal}/>
+  {showExplanation&&<Text style={{fontSize:12,color:colors.muted,lineHeight:19,marginBottom:4}}>
+   {NOTE} {explanation(percentMode)} Source: {source}.
+  </Text>}
+ </View>;
+}
+export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,incomplete}:{
+ visible:boolean;onClose:()=>void;nutrients:Nutrients;day:string;calorieGoal:number;incomplete:boolean;
+}){
  const [mode,setMode]=useState<PercentMode>('dv');
- return <FloatingModal visible={visible} onClose={onClose} title="Nutrient Totals" scrollContent>
-  <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>{day}{incomplete?' · Some logged foods have unreported nutrients':''}</Text>
-  <View style={{flexDirection:'row',gap:5,marginBottom:15}}>
-   {([['dv','% Daily Value'],['consumed','% Calories Consumed'],['goal','% Calorie Goal']] as const).map(([key,label])=>
-    <Pressable key={key} accessibilityRole="button" accessibilityState={{selected:mode===key}}
-     onPress={()=>setMode(key)}
-     style={{flex:1,paddingHorizontal:5,alignItems:'center',justifyContent:'center',
-      minHeight:46,borderRadius:16,backgroundColor:mode===key?'#E3F5E9':'#FFFFFF'}}>
-     <Text style={{fontSize:11,fontWeight:'600',textAlign:'center',color:mode===key?colors.accent:colors.muted}}>{label}</Text>
-    </Pressable>)}
+ const source='Selected day’s logged food snapshots';
+ const share=async()=>{
+  const label=new Date(day+'T12:00:00Z').toLocaleDateString(undefined,{
+   weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const lines=['fitmacros Nutrient Totals — '+label,
+   'Calories: '+displayNumber(nutrients.calories)+' kcal',
+   ...nutrientKeys.filter(key=>key!=='calories').map(key=>nutrientLabel(key)+': '+
+    (nutrients[key]===null?'—':displayNumber(nutrients[key])+' '+metricUnit(key))),
+   NOTE,source];
+  const message=lines.join('\n');
+  try{
+   if(Platform.OS!=='web'){await Share.share({message});return;}
+   if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros Nutrient Totals',text:message});return;}
+   if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(message);return;}
+   // Graceful browser fallback for browsers without Web Share or clipboard.
+   if(typeof window!=='undefined'&&typeof window.prompt==='function')window.prompt('Copy Nutrient Totals',message);
+  }catch{
+   if(Platform.OS==='web'&&typeof window!=='undefined'&&typeof window.prompt==='function')
+    window.prompt('Copy Nutrient Totals',message);
+  }
+ };
+ return <FixedModal visible={visible} title="Nutrient Totals" onClose={onClose}
+  rightAction="share" onShare={()=>{void share();}} testID="nutrient-totals-fixed-modal">
+  <View style={{gap:spacing.base,paddingTop:spacing.xs}}>
+   <Text style={{fontSize:13,color:colors.muted}}>{new Date(day+'T12:00:00Z')
+    .toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',
+     year:'numeric',timeZone:'UTC'})}</Text>
+   <View style={{...flatCardSurface,padding:spacing.base,flexDirection:'row',
+    alignItems:'center',justifyContent:'space-between'}}>
+    <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>Calories</Text>
+    <Text style={{fontSize:22,fontWeight:'700',color:colors.ink}}>
+     {displayNumber(nutrients.calories)} kcal
+    </Text>
+   </View>
+   <SelectDropdown value={mode} options={MODE_OPTIONS} onChange={setMode}
+    label="Percentage reference" testID="nutrient-percentage-mode"/>
+   <NutrientCategoryCards nutrients={nutrients} percentMode={mode} calorieGoal={calorieGoal}/>
+   <Text style={{fontSize:12,color:colors.muted,lineHeight:19,marginBottom:6}}>
+    {NOTE} {explanation(mode)} Source: {source}.{incomplete?' Some logged foods have unreported nutrients.':''}
+   </Text>
   </View>
-  <NutritionFacts nutrients={nutrients} source="Selected day's logged food snapshots" percentMode={mode} calorieGoal={calorieGoal}/>
- </FloatingModal>;
+ </FixedModal>;
 }

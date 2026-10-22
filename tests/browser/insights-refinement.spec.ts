@@ -81,3 +81,27 @@ test('Insights chart labels use full three-letter weekdays and the shared period
  await pill.getByRole('button',{name:'Previous period'}).click();
  await expect(pill).toContainText('September 2026');
 });
+
+test('Insights hero owns selected bar context and contributors stay top five plus Others',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await page.getByTestId('metric-insights-protein').click();
+ await expect(page.getByTestId('insights-relevant-target')).toBeVisible();
+ const chart=page.getByTestId('fixed-trend-chart').last();
+ await chart.getByRole('button').first().click();
+ await expect(page.getByTestId('insights-selected-value')).toBeVisible();
+ await expect(page.getByTestId('insights-selected-interval')).toBeVisible();
+ await expect(page.getByRole('button',{name:'View all food contributors'})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Show all food contributors'})).toHaveCount(0);
+ await expect(page.getByText('Food Contributors')).toBeVisible();
+});
+test('selected Yearly bar context identifies a month, not a single day',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await page.getByTestId('metric-insights-protein').click();
+ await page.getByRole('button',{name:'Yearly view'}).click();
+ const chart=page.getByTestId('fixed-trend-chart').last();
+ await chart.getByRole('button').first().click();
+ await expect(page.getByTestId('insights-selected-interval')).toContainText(/\d{4}/);
+ await expect(page.getByText('Selected month')).toBeVisible();
+});

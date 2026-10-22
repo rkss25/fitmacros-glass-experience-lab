@@ -34,9 +34,12 @@ test('weekly stacked source chart and 37-nutrient totals modal open from diary',
  await expect(page.getByRole('button',{name:'Previous week'})).toBeVisible();
  await page.getByTestId('floating-outside-dismiss').click({position:{x:8,y:8}});
  await page.getByRole('button',{name:'Nutrient Totals'}).click();
- await expect(page.getByRole('button',{name:'% Daily Value'})).toBeVisible();
- await page.getByRole('button',{name:'% Calorie Goal'}).click();
- await expect(page.getByText('Minerals')).toBeVisible();
+ await expect(page.getByTestId('nutrient-totals-fixed-modal')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Share Nutrient Totals'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Save changes'})).toHaveCount(0);
+ await page.getByTestId('nutrient-percentage-mode').click();
+ await page.getByRole('button',{name:'Choose % Calorie Goal'}).click();
+ await expect(page.getByRole('button',{name:'Expand Minerals'})).toBeVisible();
 });
 
 test('compact date appears only after weekly navigation leaves, and reverses on scroll up',async({page})=>{
@@ -70,12 +73,10 @@ test('Food Logs manager locks Calories first and retains informative collapsed w
  await expect(page.getByTestId('metric-daily-calories')).toBeVisible();
 });
 
-test('meal categories keep expand controls and nutrient totals inside both card states',async({page})=>{
+test('empty meals hide chevrons while keeping totals and Add Food',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await expect(page.getByRole('button',{name:'Collapse Lunch'})).toBeVisible();
- await page.getByRole('button',{name:'Collapse Lunch'}).click();
- await expect(page.getByRole('button',{name:'Expand Lunch'})).toBeVisible();
- await page.getByRole('button',{name:'Expand Lunch'}).click();
+ await expect(page.getByRole('button',{name:'Collapse Lunch'})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Expand Lunch'})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Add food to Lunch'})).toContainText('Add Food');
  const total=page.getByTestId('meal-nutrients-Breakfast');
  await expect(total).toBeVisible();
@@ -136,7 +137,7 @@ test('food deletion confirmation is compact and uses the logged day as Oct 22, 2
  await page.getByRole('button',{name:'Cancel deletion'}).click();
  await expect(page.getByRole('button',{name:'Edit Egg, whole'})).toBeVisible();
 });
-test('weekly Food Logs detail places navigation within its chart card and keeps it visible',async({page},testInfo)=>{
+test('weekly Food Logs detail places navigation outside chart card and keeps it visible',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile sheet viewport');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('metric-daily-calories').click();
@@ -150,4 +151,42 @@ test('weekly Food Logs detail places navigation within its chart card and keeps 
  await expect(pill).not.toContainText(initial);
  await page.getByRole('button',{name:'Next week'}).click();
  await expect(pill).toContainText(initial);
+});
+
+test('Food Details edits a logged snapshot in place with one Check save and date relocation',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const food=page.getByRole('button',{name:/^Edit /}).first();
+ const name=await food.getAttribute('aria-label');
+ await food.click();
+ const sheet=page.getByTestId('food-details-fixed-modal');
+ await expect(sheet).toBeVisible();
+ await expect(sheet.getByText('Food Details')).toBeVisible();
+ await expect(sheet.getByRole('button',{name:'Save changes'})).toBeVisible();
+ await expect(sheet.getByRole('button',{name:'Delete'})).toHaveCount(0);
+ await expect(sheet.getByRole('button',{name:'Edit serving'})).toHaveCount(0);
+ await sheet.getByTestId('food-details-servings').fill('2');
+ await sheet.getByTestId('food-details-grams').fill('63');
+ await sheet.getByTestId('food-details-meal').click();
+ await page.getByRole('button',{name:'Choose Lunch'}).click();
+ await sheet.getByTestId('food-details-date').click();
+ const day=new Date();
+ day.setDate(day.getDate()-1);
+ const previous=day.toISOString().slice(0,10);
+ await page.getByTestId('pick-date-'+previous).click();
+ await sheet.getByRole('button',{name:'Save changes'}).click();
+ await expect(sheet).toHaveCount(0);
+ await page.goto('/today?day='+previous);
+ await expect(page.getByRole('button',{name:name??''}).filter({hasText:'126 g'})).toBeVisible();
+ await expect(page.getByTestId('meal-summary-Lunch')).toContainText('Entry');
+});
+test('Food Details dirty cancellation does not discard until explicitly confirmed',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:/^Edit /}).first().click();
+ const sheet=page.getByTestId('food-details-fixed-modal');
+ await sheet.getByTestId('food-details-servings').fill('1.5');
+ await sheet.getByRole('button',{name:'Cancel changes'}).click();
+ await expect(page.getByText('Discard changes?')).toBeVisible();
+ await page.getByRole('button',{name:'Keep Editing'}).click();
+ await expect(sheet).toBeVisible();
+ await expect(sheet.getByTestId('food-details-servings')).toHaveValue('1.5');
 });

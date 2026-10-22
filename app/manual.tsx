@@ -6,6 +6,7 @@ import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
 import {Button,Chip,Field,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
+import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal} from '../src/ui/ModalPresentation';
 import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -30,7 +31,8 @@ export default function ManualFood(){
   addEntry(makeEntry(food,g,meal,selectedDay,'log-'+Date.now(),Date.now()));
   router.replace({pathname:'/today',params:{day:selectedDay}});
  }
- return <Shell active="/food-log">
+ return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Manual food"
+  progress={progress} onBack={()=>router.back()}/>}>
   <FixedModal visible title="Manual food" onClose={()=>router.back()} onConfirm={save}
    dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
    testID="manual-food-fixed-modal">

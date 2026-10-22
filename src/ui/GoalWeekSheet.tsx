@@ -8,6 +8,7 @@ import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
 import {colors,mealColors,metricColor,radii,flatCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
 import {TrendChart} from './TrendChart';
+import {MetricGlyph} from './MetricGlyph';
 import {PeriodNavPill} from './PeriodNavPill';
 import {periodRangeLabel} from './periodNavigation';
 
@@ -41,8 +42,9 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
  });
  const total=active.total;
  const headline=active.hasEntries&&!active.known?'—':displayNumber(total);
- return <FloatingModal visible onClose={onClose} maxWidth={530} title={widgetLabel(metric)} testID="week-detail-floating">
-  <View style={{gap:8,paddingBottom:0}}>
+ return <FloatingModal visible onClose={onClose} maxWidth={530} title={widgetLabel(metric)} titleIcon={<MetricGlyph metric={metric} size={26} badge/>}
+  testID="week-detail-floating">
+  <View style={{gap:6,paddingBottom:0}}>
    <View testID="week-consumed-goal" style={{gap:3}}>
     <View style={{flexDirection:'row',alignItems:'baseline',gap:8}}>
      <Text style={{fontSize:25,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
@@ -76,17 +78,11 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
     })}
    </View>
    <View testID="week-chart-card" style={{...flatCardSurface,borderRadius:radii.card,padding:11,gap:5}}>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-     <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)} by Meal</Text>
-     {goal!=null&&<Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>
-      {displayNumber(goal)} {unit} goal
-     </Text>}
-    </View>
     <TrendChart points={data.map(item=>({label:new Date(item.date+'T12:00:00Z')
       .toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),value:item.total,
       known:item.known,partial:item.partial}))}
      stacks={data.map(item=>item.parts)} stackColors={mealPalette}
-     color={color} target={goal} period="Weekly" height={150} unit={unit}
+     color={color} target={goal} period="Weekly" height={180} unit={unit}
      selectedIndex={data.findIndex(item=>item.date===selected)}
      onSelect={i=>{if(!data[i]!.future)setSelected(data[i]!.date);}}/>
    </View>

@@ -1,12 +1,12 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Animated,Pressable,Text,View} from 'react-native';
-import {ArrowLeft,ChevronDown,ChevronUp} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,widgetLabel} from '../src/domain/logic';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
-import {GlassSurface,GlassControl} from '../src/ui/GlassSurface';
+import {GlassSurface} from '../src/ui/GlassSurface';
+import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
 import {colors,metricColor,spacing} from '../src/ui/tokens';
@@ -18,9 +18,7 @@ import {chartIntervals,entriesInRange,foodContributors,macroDistribution,macroSt
 const validMetrics:Set<string>=new Set(['weight','entries','streak','combined_macros',...nutrientKeys]);
 const horizons:Period[]=['Weekly','Monthly','Yearly'];
 function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInRange>;metric:NutrientKey}){
- const [all,setAll]=useState(false);
- const rows=foodContributors(entries,metric);
- const shown=all?rows.all:rows.top;
+ const rows=foodContributors(entries,metric,5);
  return <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
   <View style={{gap:3}}>
    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Food Contributors</Text>
@@ -31,35 +29,27 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
    <Text style={{width:74,textAlign:'right',fontSize:11,color:colors.muted}}>Consumed</Text>
    <Text style={{width:49,textAlign:'right',fontSize:11,color:colors.muted}}>Share</Text>
   </View>
-  {shown.map((row,i)=><View key={row.id} style={{flexDirection:'row',gap:spacing.sm,alignItems:'center',
+  {rows.top.map((row,i)=><View key={row.id} style={{flexDirection:'row',gap:spacing.sm,alignItems:'center',
    minHeight:43,borderTopWidth:1,borderTopColor:colors.line}}>
    <Text numberOfLines={2} style={{flex:1,fontSize:13.5,color:colors.ink}}>{i+1}. {row.name}</Text>
    <Text style={{width:74,textAlign:'right',fontSize:12,color:colors.ink,fontVariant:['tabular-nums']}}>
     {displayNumber(row.amount)} {metricUnit(metric)}
    </Text>
    <Text style={{width:49,textAlign:'right',fontSize:12,color:colors.muted,fontVariant:['tabular-nums']}}>
-    {displayNumber(row.percent)}%
+    {row.percent.toFixed(1)}%
    </Text>
   </View>)}
-  {!all&&rows.others&&<Pressable accessibilityRole="button" accessibilityLabel="View all food contributors"
-   onPress={()=>setAll(true)} style={{minHeight:48,flexDirection:'row',alignItems:'center',gap:spacing.sm,
-    borderTopWidth:1,borderTopColor:colors.line}}>
+  {rows.others&&<View testID="contributors-others" style={{minHeight:43,flexDirection:'row',
+   alignItems:'center',gap:spacing.sm,borderTopWidth:1,borderTopColor:colors.line}}>
    <Text style={{flex:1,fontSize:13.5,fontWeight:'600',color:colors.ink}}>Others</Text>
    <Text style={{width:74,textAlign:'right',fontSize:12,color:colors.ink}}>
     {displayNumber(rows.others.amount)} {metricUnit(metric)}
    </Text>
    <Text style={{width:49,textAlign:'right',fontSize:12,color:colors.muted}}>
-    {displayNumber(rows.others.percent)}%
+    {rows.others.percent.toFixed(1)}%
    </Text>
-  </Pressable>}
+  </View>}
   {rows.all.length===0&&<Text style={{fontSize:13,color:colors.muted}}>No reported food contributions in this period.</Text>}
-  {rows.all.length>10&&<Pressable accessibilityRole="button"
-   accessibilityLabel={all?'Show top ten food contributors':'Show all food contributors'}
-   onPress={()=>setAll(v=>!v)} style={{minHeight:44,alignSelf:'flex-end',
-    flexDirection:'row',alignItems:'center',gap:5}}>
-   <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>{all?'Show top 10':'View all contributors'}</Text>
-   {all?<ChevronUp size={16} color={colors.accent}/>:<ChevronDown size={16} color={colors.accent}/>}
-  </Pressable>}
  </View>;
 }
 export default function MetricDetail(){
@@ -95,7 +85,7 @@ export default function MetricDetail(){
  const last=chosen?.end??intervals[intervals.length-1]?.end??anchor;
  const intervalEntries=useMemo(()=>entriesInRange(state.entries,first,last>today?today:last),
   [state.entries,first,last,today]);
- const target=dailyGoal(state.targets,metricKey,viewAnchor);
+ const target=dailyGoal(state.targets,metricKey,chosen?.start??viewAnchor);
  const canTrend=metricKey!=='weight';
  const isNutrient=nutrientKeys.includes(metricKey as NutrientKey);
  const longName=widgetLabel(metricKey);
@@ -111,14 +101,8 @@ export default function MetricDetail(){
  };
  const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
   [state.entries,intervals]);
- return <Shell active="/metric">
-  <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md,marginBottom:spacing.base}}>
-   <GlassControl label="Back to previous screen" onPress={()=>router.back()}
-    style={{width:44,height:44}}>
-    <ArrowLeft size={22} color={colors.ink}/>
-   </GlassControl>
-   <Text style={{fontSize:23,fontWeight:'600',color:colors.ink,flex:1}}>{longName}</Text>
-  </View>
+ return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
+  onBack={()=>router.back()} progress={progress}/>}>
   <GlassSurface radius={25} variant="quiet" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
     overflow:'hidden',flexDirection:'row'}}>
@@ -136,11 +120,29 @@ export default function MetricDetail(){
   <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center'}}>
     <MetricGlyph metric={metricKey} size={35} badge/>
-    <View style={{gap:3}}>
-     <Text style={{fontSize:12,color:colors.muted}}>{metricKey==='streak'?'Current streak':canTrend?'Average per day':'Current profile value'}</Text>
-     <Text style={{fontSize:27,fontWeight:'600',color:colors.ink}}>
-      {displayNumber(metricKey==='streak'?metricDaily(state.entries,'streak',viewAnchor,state.profile.weightKg).value:avg)} <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
+    <View style={{gap:3,flex:1}}>
+     <Text style={{fontSize:12,color:colors.muted}}>
+      {selectedPoint?period==='Yearly'?'Selected month':'Selected day':
+       metricKey==='streak'?'Current streak':canTrend?'Average per day':'Current profile value'}
      </Text>
+     <View style={{flexDirection:'row',alignItems:'baseline',gap:5,flexWrap:'wrap'}}>
+      <Text testID={selectedPoint?'insights-selected-value':'insights-average-value'}
+       style={{fontSize:27,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+       {displayNumber(selectedPoint?(selectedPoint.known?selectedPoint.value:null):
+        metricKey==='streak'?metricDaily(state.entries,'streak',viewAnchor,state.profile.weightKg).value:avg)}
+      </Text>
+      {target!==null&&<Text testID="insights-relevant-target"
+       style={{fontSize:15,color:colors.muted}}> / {displayNumber(target)}</Text>}
+      <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
+     </View>
+     {selectedPoint&&chosen&&<Text testID="insights-selected-interval"
+      style={{fontSize:12,color:colors.muted}}>
+      {period==='Yearly'?new Date(chosen.start+'T12:00:00Z').toLocaleDateString(undefined,{
+       month:'long',year:'numeric',timeZone:'UTC'}):
+       new Date(chosen.start+'T12:00:00Z').toLocaleDateString(undefined,{
+       weekday:'long',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
+      {avg!==null?' · Period average '+displayNumber(avg)+' '+metricUnit(metricKey):''}
+     </Text>}
     </View>
    </View>
 
@@ -152,11 +154,6 @@ export default function MetricDetail(){
      stacks={metricKey==='combined_macros'?macroSeries.map(row=>row.parts):undefined}
      height={228} selectedIndex={selectedIndex??-1}
      onSelect={i=>{setSelectedIndex(i);setExpandedKey(v=>v+1);}} unit={metricUnit(metricKey)}/>
-    <View style={{minHeight:24,flexDirection:'row',justifyContent:'flex-end',alignItems:'center'}}>
-     {selectedPoint&&<Text testID="insights-selected-value" style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
-      {selectedPoint.known?displayNumber(selectedPoint.value)+' '+metricUnit(metricKey):'—'}
-     </Text>}
-    </View>
 
    </View>:<View style={{height:270,justifyContent:'center'}}>
     <Text style={{fontSize:13,color:colors.muted}}>No historical measurements</Text>
