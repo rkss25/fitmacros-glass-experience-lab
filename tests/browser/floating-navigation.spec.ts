@@ -1,14 +1,15 @@
-import {test,expect} from '@playwright/test';
-test('four-tab capsule and separate Plus open/close shared modal',async({page})=>{
+import {test,expect} from './support/fixtures';
+test('four-tab capsule and separate Plus open/close shared modal',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Only mobile has a capsule; desktop has a sidebar test');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
- await page.getByRole('button',{name:'Insights'}).click();
- await expect(page.getByRole('button',{name:'Insights'})).toHaveAttribute('aria-current','page');
- await page.getByRole('button',{name:'Library'}).click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Insights',exact:true})).toHaveAttribute('aria-current','page');
+ await page.getByRole('button',{name:'Library',exact:true}).click();
  await expect(page.getByRole('textbox',{name:'Search library'})).toBeVisible();
- await page.getByRole('button',{name:'Simulator'}).click();
+ await page.getByRole('button',{name:'Simulator',exact:true}).click();
  await expect(page.getByText('Simulator is coming to the Lab')).toBeVisible();
- await page.getByRole('button',{name:'Food Log'}).click();
+ await page.getByRole('button',{name:'Food Log',exact:true}).click();
  await page.getByTestId('today-log-food').click();
  await expect(page.getByRole('button',{name:'Cancel changes'})).toBeVisible();
  await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
@@ -52,7 +53,7 @@ test('Food Logs widgets stay flat and date selection remains solid green',async(
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const widget=page.getByTestId('metric-daily-calories');
  await expect(widget).toHaveCSS('background-color','rgb(255, 255, 255)');
- await expect(widget).toHaveCSS('box-shadow','none');
+ await expect(widget).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const fill=page.getByTestId('date-selection-fill').nth(1);
  await expect(fill).toHaveCSS('background-color','rgb(22, 163, 74)');
  await expect(fill).toHaveCSS('border-width','0px');
@@ -66,4 +67,16 @@ test('top actions stay grouped in one shared animated pill',async({page},testInf
  await expect(pill.getByRole('button',{name:'Share'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Settings'})).toBeVisible();
+});
+
+test('desktop sidebar navigates and opens real logging',async({page},info)=>{
+ test.skip(info.project.name!=='desktop','Desktop navigation');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await expect(page.getByTestId('metric-insights-calories')).toBeVisible();
+ await page.getByRole('button',{name:'Library',exact:true}).click();
+ await expect(page.getByRole('textbox',{name:'Search library'})).toBeVisible();
+ await page.getByRole('button',{name:'Food Logs',exact:true}).click();
+ await page.getByRole('button',{name:'Log food',exact:true}).click();
+ await expect(page.getByTestId('logging-fixed-modal')).toBeVisible();
 });

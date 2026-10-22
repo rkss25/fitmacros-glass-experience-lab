@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './support/fixtures';
 
 test('the top-action glass pill keeps one DOM instance across all four screens',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile navigation controls');
@@ -38,7 +38,8 @@ test('calibrated top-only blur fades below header and separate bottom blur is ab
  expect(data.fadeEnd).toBeLessThan(data.selectedStart-5);
  expect(data.selectedStart-data.fadeEnd).toBeLessThan(35);
  expect(data.layers.map(x=>x.filter)).toEqual(['blur(12px)','blur(23px)','blur(38px)']);
- expect(data.layers.every(x=>x.mask.includes('to bottom'))).toBe(true);
+ // Computed CSS may omit the default 'to bottom' direction while retaining the gradient.
+ expect(data.layers.every(x=>x.mask.startsWith('linear-gradient(')&&x.mask.includes('rgba('))).toBe(true);
  expect(data.tint).toContain('to bottom');
  expect(data.rootColor).toBe('rgba(0, 0, 0, 0)');
  await expect(page.getByTestId('bottom-navigation-blur')).toHaveCount(0);

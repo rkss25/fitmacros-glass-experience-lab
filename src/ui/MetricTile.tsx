@@ -21,14 +21,14 @@ export function MetricTile(props:Props){
  return <InsightMetricTile {...props}/>;
 }
 function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
- const {scale,trigger}=usePressPop();
+ const {scale,trigger,release}=usePressPop();
  const color=metricColor(metric),unit=metricUnit(metric);
  const track=nutrientTracks[metric as keyof typeof nutrientTracks]??'#E6ECF8';
  const progress=goal&&goal>0&&value!==null?Math.max(0,Math.min(100,value/goal*100)):0;
  return <Animated.View style={{width:'100%',height:widgetHeight.daily,transform:[{scale}]}}>
   <Pressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
-   onPressIn={trigger} onPress={()=>{if(onPress)setTimeout(onPress,150);}}
+   onPressIn={trigger} onPressOut={release} onPress={onPress}
    style={{...flatCardSurface,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
@@ -57,7 +57,7 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
 }
 function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,onPress,
  macroEntries=[]}:Props){
- const router=useRouter(),{scale,trigger}=usePressPop();
+ const router=useRouter(),{scale,trigger,release}=usePressPop();
  const color=metricColor(metric),unit=metricUnit(metric);
  const combo=metric==='combined_macros';
  const days=weekDates(selectedDay??dateKey());
@@ -68,7 +68,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
  return <Animated.View style={{width:'100%',height,transform:[{scale}]}}>
   <Pressable testID={'metric-insights-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' insights'}
-   onPressIn={trigger} onPress={()=>setTimeout(open,150)}
+   onPressIn={trigger} onPressOut={release} onPress={open}
    style={{...flatCardSurface,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>

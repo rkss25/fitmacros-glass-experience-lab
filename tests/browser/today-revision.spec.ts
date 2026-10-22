@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './support/fixtures';
 test('compact food diary has centered date timeline, editable goals and category cards',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
@@ -104,7 +104,8 @@ test('expanded meal Entries gets a balanced divider and Food Logs actions are 16
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const divider=page.getByTestId('entries-divider-Breakfast');
  await expect(divider).toBeVisible();
- await expect(divider.locator('div')).toHaveCount(2);
+ await expect(page.getByTestId('entries-divider-left-Breakfast')).toBeVisible();
+ await expect(page.getByTestId('entries-divider-right-Breakfast')).toBeVisible();
  await expect(page.getByRole('button',{name:'Edit daily goals'}).getByText('Edit')).toHaveCSS('font-size','16px');
  await expect(page.getByRole('button',{name:'Add food to Breakfast'}).getByText('Add Food')).toHaveCSS('font-size','16px');
  await expect(page.getByRole('button',{name:'Nutrient Totals'}).getByText('Nutrient Totals')).toHaveCSS('font-size','16px');
@@ -125,11 +126,11 @@ test('weekly Food Logs detail keeps a four-part stacked chart, common axis and b
  await expect(pill).not.toContainText(before);
 });
 
-test('food deletion confirmation is compact and uses the logged day as Oct 21, 2026',async({page})=>{
+test('food deletion confirmation is compact and uses the logged day as Oct 22, 2026',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.goto('/today?day=2026-10-21');
+ await page.goto('/today?day=2026-10-22');
  await page.getByRole('button',{name:'Delete Egg, whole'}).first().click();
- await expect(page.getByText('Egg, whole will be removed from Oct 21, 2026.')).toBeVisible();
+ await expect(page.getByText('Egg, whole will be removed from Oct 22, 2026.')).toBeVisible();
  await expect(page.getByRole('button',{name:'Cancel deletion'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Confirm delete'})).toBeVisible();
  await page.getByRole('button',{name:'Cancel deletion'}).click();

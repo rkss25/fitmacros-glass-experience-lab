@@ -49,3 +49,11 @@ npx eas-cli@latest build --platform ios --profile preview
 - User approval: **PENDING**.
 
 Official reference: https://docs.expo.dev/build/internal-distribution/
+
+## Android standalone native installation candidate — 22 October 2026
+
+The EAS `preview` profile requests `buildType: apk` on Android. The `Lab standalone Android APK` GitHub Action compiles a standalone Android release APK from its precise main commit with Expo prebuild and Gradle, then checks the APK signature before uploading it to that run's artifacts. This is for private Lab evaluation ONLY, not store signing or production release. **Only a SUCCESS action with an actual downloadable artifact is an APK delivery.**
+
+On Android: download and extract the matching-commit `fitmacros-lab-android-apk` Actions artifact; open its APK using Files, allow the file manager to install apps if requested, then install and run fitmacros Lab. Alternatively use `adb install -r path/to/app.apk` on a developer-authorized Android device.
+
+For signed iOS internal distribution: ensure Expo EAS project linkage using your authenticated account (`npx eas-cli@latest login`; `npx eas-cli@latest init`), register the actual iPhone (`npx eas-cli@latest device:create`), and build (`npx eas-cli@latest build --platform ios --profile preview`). This requires valid Apple Developer credentials/provisioning. Use only the actual EAS-provided install URL after a successful signed build. Do not assume EAS initiation or signing has occurred. Check native iOS glass and Android fallback only on installed devices; browser builds cannot validate them.

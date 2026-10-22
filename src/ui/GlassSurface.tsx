@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {AccessibilityInfo,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {radii} from './tokens';
+import {pressFeedback} from './interactionMotion';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -71,8 +72,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   accessibilityState={{disabled}} disabled={disabled} onPress={onPress}
   style={({pressed})=>[
    {minWidth:44,minHeight:44,borderRadius:radii.button},style,
-   Platform.OS==='ios'?null:{transform:[{scale:pressed?.985:1}]},
-   Platform.OS==='web'?({transition:'transform 150ms ease-out'} as unknown as ViewStyle):null
+   Platform.OS==='ios'?null:pressFeedback(pressed,'icon')
   ]}>
   <GlassSurface variant={variant} interactive={!disabled}
    style={{flex:1,borderRadius:radii.button,alignItems:'center',justifyContent:'center'}}>

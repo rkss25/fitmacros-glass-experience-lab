@@ -41,3 +41,6 @@ Do not approve actual device/visual quality from source review alone, invent a s
 
 ## Example
 Mobile keyboard opens on food search without covering results or bottom actions.
+
+## 22 October 2026 — Deterministic CI and native acceptance
+Every browser failure must be classified against the current *approved* product contract: real app defect, obsolete assumption, fixture, or environment. Pin the browser fixture's date, timezone, locale, and isolate storage per context. A desktop-sidebar test must not expect the mobile bottom capsule, and tests must exercise the real current UI rather than skipping flows. Use exact role names, scoped test IDs, and assert visible material properties instead of serialization spelling. Run full browser suite after focused repair; preserve meaningful coverage and report real totals. No native device PASS from GitHub, Expo export, EAS build, or simulator assumptions. See `docs/INTERACTION_TEST_NATIVE_INSTALL_MILESTONE_2026-10-22.md`.

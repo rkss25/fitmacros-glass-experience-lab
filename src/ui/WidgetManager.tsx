@@ -6,6 +6,7 @@ import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {widgetLabel} from '../domain/logic';
 import {colors,spacing,flatCardSurface} from './tokens';
+import {pressFeedback} from './interactionMotion';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
 
@@ -36,7 +37,7 @@ function metricCategory(metric:WidgetMetric):string{
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
-  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+  style={({pressed})=>[{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},pressFeedback(pressed,'row')]}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
   {expanded?<ChevronUp color={colors.muted} size={20}/>:<ChevronDown color={colors.muted} size={20}/>}
  </Pressable>;
@@ -82,7 +83,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
         <LockKeyhole size={17} color={colors.muted}/>
        </View>:<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+widgetLabel(metric)}
         onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
-        style={[actionHit,{width:28}]}><Minus size={18} color={colors.danger}/></Pressable>}
+        style={({pressed})=>[actionHit,{width:28},pressFeedback(pressed,'icon')]}><Minus size={18} color={colors.danger}/></Pressable>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
         <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)}</Text>
@@ -91,10 +92,10 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        {!fixed&&<>
         <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' up'}
          accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
-         style={[actionHit,{opacity:first?.28:1}]}><MoveUp size={19} color={colors.ink}/></Pressable>
+         style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),first&&{opacity:.28}]}><MoveUp size={19} color={colors.ink}/></Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' down'}
          accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
-         style={[actionHit,{opacity:last?.28:1}]}><MoveDown size={19} color={colors.ink}/></Pressable>
+         style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),last&&{opacity:.28}]}><MoveDown size={19} color={colors.ink}/></Pressable>
        </>}
       </View>;
      }):<Summary metrics={active} active/>}
@@ -109,8 +110,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        accessibilityRole="button" accessibilityLabel={'Add '+widgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
-       style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,
-        borderTopWidth:index?1:0,borderTopColor:colors.line}}>
+       style={({pressed})=>[{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line},pressFeedback(pressed,'row')]}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{widgetLabel(metric)}</Text>

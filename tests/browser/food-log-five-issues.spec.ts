@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './support/fixtures';
 
 test('weekly Food Logs detail is compact without an inner scroller and period pill sits outside chart card',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
@@ -52,7 +52,7 @@ test('meal more action is inside Total header and Entries divider has equal unin
  await expect(summary.locator('[data-testid="meal-ellipsis-Breakfast"]')).toBeVisible();
  const divider=page.getByTestId('entries-divider-Breakfast');
  await expect(divider.getByRole('button')).toHaveCount(0);
- const halves=divider.locator('> div');
+ const halves=page.locator('[data-testid="entries-divider-left-Breakfast"], [data-testid="entries-divider-right-Breakfast"]');
  await expect(halves).toHaveCount(2);
  const sizes=await halves.evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().width));
  expect(Math.abs(sizes[0]!-sizes[1]!)).toBeLessThanOrEqual(2);
@@ -108,7 +108,7 @@ test('compact delete confirmation uses frosted popup, solid semantic actions, no
  await page.getByRole('button',{name:'Delete all Breakfast entries'}).click();
  const glass=page.getByTestId('meal-delete-floating-glass');
  await expect(glass).toHaveCSS('border-width','0px');
- await expect(glass).toHaveCSS('box-shadow','none');
+ await expect(glass).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  await expect(glass).toHaveCSS('backdrop-filter',/blur/);
  const cancel=page.getByRole('button',{name:'Cancel deletion'});
  await expect(cancel).toHaveCSS('background-color','rgb(233, 234, 236)');

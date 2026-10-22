@@ -2,6 +2,7 @@ import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,PanResponder,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {colors,spacing} from './tokens';
 import {ReflectiveRim} from './GlassSurface';
+import {pressFeedback} from './interactionMotion';
 import {weekDates,weekdayIndex} from './weekCalendar';
 import {swipeWeekDecision} from './weekSwipe';
 
@@ -84,7 +85,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       accessibilityLabel={'View '+date.toDateString()}
       accessibilityState={{selected:active}} aria-current={active?'date':undefined}
       onPress={()=>{if(!moving)onSelect(day);}}
-      style={{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3}}>
+      style={({pressed})=>[{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3},pressFeedback(pressed,'selection')]}>
       <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
        color:highlighted?'#FFFFFF':isToday?colors.accent:colors.muted}}>
        {date.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}

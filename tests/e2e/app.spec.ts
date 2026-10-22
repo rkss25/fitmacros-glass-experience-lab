@@ -1,15 +1,15 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,navigate,openLogger} from '../browser/support/fixtures';
 test('Lab diary, library, Insights and logging modal are navigable',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Continue as Demo User'}).click();
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
- await page.getByTestId('today-log-food').click();
+ await openLogger(page);
  await expect(page.getByRole('button',{name:'Manual Log'})).toBeVisible();
  await page.getByRole('button',{name:'Cancel changes'}).click();
- await page.getByRole('button',{name:'Insights'}).click();
- await page.getByRole('button',{name:'Edit insights widgets'}).click();
+ await navigate(page,'Insights');
+ await page.getByTestId('insights-section-edit').click();
  await expect(page.getByTestId('fixed-modal-confirm')).toBeVisible();
  await page.getByTestId('fixed-modal-confirm').click();
- await page.getByRole('button',{name:'Library'}).click();
+ await navigate(page,'Library');
  await page.getByRole('textbox',{name:'Search library'}).fill('chicken');
  await expect(page.getByText(/Chicken/i).first()).toBeVisible();
 });
@@ -25,7 +25,7 @@ test('onboarding remains functional and persistent',async({page})=>{
 });
 test('verified barcode manual lookup uses offline catalog without fake scans',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Continue as Demo User'}).click();
- await page.getByTestId('today-log-food').click();
+ await openLogger(page);
  await page.getByRole('button',{name:'Scan food or barcode'}).click();
  await page.getByRole('button',{name:'Barcode scan'}).click();
  await page.getByRole('textbox',{name:'Barcode number'}).fill('016000275263');

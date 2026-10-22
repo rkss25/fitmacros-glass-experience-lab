@@ -10,6 +10,7 @@ import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
+import {pressFeedback} from './interactionMotion';
 import {EdgeBlur} from './HeaderChrome';
 import {FloatingModal} from './ModalPresentation';
 import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
@@ -61,7 +62,7 @@ function NavBar({active}:{active:string}){
  const move=useCallback((slot:number)=>fallback.setValue(slot),[fallback]);
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const [measured,setMeasured]=useState(0);
- const {scale:plusScale,trigger:animatePlus}=usePressPop();
+ const {scale:plusScale,trigger:animatePlus,release:releasePlus}=usePressPop();
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
@@ -82,7 +83,7 @@ function NavBar({active}:{active:string}){
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
       onPress={()=>{motionMove(index);router.replace(item.route);}}
-      style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
+      style={({pressed})=>[{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1},pressFeedback(pressed,'selection')]}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
       <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
        color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
@@ -91,7 +92,7 @@ function NavBar({active}:{active:string}){
     </View>
    </GlassSurface>
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
-    onPress={()=>setTimeout(()=>logging.open(),140)} onPressIn={animatePlus}
+    onPress={()=>logging.open()} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
     <Animated.View style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center',
      backgroundColor:colors.accent,transform:[{scale:plusScale}]}}>
@@ -159,7 +160,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
    onPressIn={nativeActionGlass?undefined:trigger} onPress={()=>handle(action)}
-   style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
+   style={({pressed})=>[nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle,nativeActionGlass?null:pressFeedback(pressed,'icon')]}>
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,

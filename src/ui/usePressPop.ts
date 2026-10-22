@@ -1,16 +1,22 @@
-import {useState} from 'react';
-import {Animated} from 'react-native';
-
-// Finish the entire feedback cycle even when the finger releases immediately.
+import {useEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated} from 'react-native';
 export function usePressPop(){
- const [scale]=useState(()=>new Animated.Value(1));
+ const [scale]=useState(()=>new Animated.Value(1)),reduced=useRef(false);
+ useEffect(()=>{
+  let active=true;
+  AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)reduced.current=value;}).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',value=>{reduced.current=value;});
+  return ()=>{active=false;sub.remove();scale.stopAnimation();};
+ },[scale]);
  const trigger=()=>{
   scale.stopAnimation();
-  scale.setValue(1);
-  Animated.sequence([
-   Animated.spring(scale,{toValue:1.035,useNativeDriver:true,friction:6,tension:220}),
-   Animated.spring(scale,{toValue:1,useNativeDriver:true,friction:9,tension:140})
-  ]).start();
+  if(reduced.current){scale.setValue(1);return;}
+  Animated.spring(scale,{toValue:.978,friction:11,tension:230,useNativeDriver:true}).start();
  };
- return {scale,trigger};
+ const release=()=>{
+  scale.stopAnimation();
+  if(reduced.current){scale.setValue(1);return;}
+  Animated.spring(scale,{toValue:1,friction:10,tension:180,useNativeDriver:true}).start();
+ };
+ return {scale,trigger,release};
 }

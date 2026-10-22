@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,navigate} from './support/fixtures';
 
 // Use a real mobile touch stream, not a click on the pre-painted neighboring pill.
 async function swipeCalendar(page:import('@playwright/test').Page,direction:'previous'|'next'){
@@ -55,7 +55,7 @@ test('bottom navigation highlight keeps its DOM instance and translates after na
 });
 test('monthly and yearly Y ticks adapt and X labels stay readable and sparse',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Insights',exact:true}).click();
+ await navigate(page,'Insights');
  await page.getByTestId('metric-insights-calories').filter({visible:true}).last().click();
  const chart=page.getByTestId('fixed-trend-chart').filter({visible:true}).last();
  for(const [period,min,max] of [['Monthly',6,8],['Yearly',5,7]] as const){

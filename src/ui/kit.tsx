@@ -1,6 +1,7 @@
 import React from 'react';
 import {Pressable,StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
 import {colors,spacing,flatCardSurface} from './tokens';
+import {pressFeedback} from './interactionMotion';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
  return <View style={{gap:spacing.xs,marginBottom:spacing.lg}}>
   {eyebrow?<Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>:null}
@@ -10,7 +11,7 @@ export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;s
 }
 export function Button({title,onPress,kind='primary',disabled=false,testID}:{title:string;onPress:()=>void;kind?:'primary'|'secondary'|'quiet'|'danger';disabled?:boolean;testID?:string}){
  return <Pressable accessibilityRole="button" accessibilityLabel={title} testID={testID} disabled={disabled}
-  onPress={onPress} style={({pressed})=>[styles.button,kind==='primary'?styles.primary:kind==='secondary'?styles.secondary:kind==='danger'?styles.danger:styles.quiet,disabled&&{opacity:.45},pressed&&{opacity:.72}]}>
+  onPress={onPress} style={({pressed})=>[styles.button,kind==='primary'?styles.primary:kind==='secondary'?styles.secondary:kind==='danger'?styles.danger:styles.quiet,pressFeedback(pressed,'control'),disabled&&{opacity:.45}]}>
   <Text style={[styles.buttonText,(kind==='secondary'||kind==='quiet')&&{color:colors.ink},kind==='danger'&&{color:colors.danger}]}>{title}</Text>
  </Pressable>;
 }
@@ -23,7 +24,7 @@ export function Field({label,...props}:TextInputProps&{label:string}){
 }
 export function Chip({label,selected,onPress}:{label:string;selected:boolean;onPress:()=>void}){
  return <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{selected}}
-  style={({pressed})=>[styles.chip,selected&&styles.chipActive,pressed&&{opacity:.7}]}>
+  style={({pressed})=>[styles.chip,selected&&styles.chipActive,pressFeedback(pressed,'selection')]}>
   <Text style={[styles.chipText,selected&&{color:colors.forestDeep,fontWeight:'700'}]}>{label}</Text></Pressable>;
 }
 export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyle}){

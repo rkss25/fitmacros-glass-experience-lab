@@ -38,3 +38,6 @@ No production entitlements, unsupported Expo Go assumptions or premature store r
 
 ## Example
 Android deny Health Connect still permits manual food logging and Burn estimate display.
+
+## 22 October 2026 — Lab internal-installation acceptance
+Maintain `app.fitmacros.lab` separate from production on both platforms. EAS `preview` iOS requires authenticated project linkage, real Apple Developer signing and registered actual iPhone. Android `preview` requests directly installable APK, and the Lab GitHub Actions Android build must verify actual APK signing and expose an artifact before declaring it available. A successful cloud build alone is not device PASS. Collect cold-start/persistence, camera permission, photo picker, barcode, background/resume, accessibility, Liquid Glass (iOS) and Android fallback evidence per installed device. Never invent an IPA/APK, EAS project ID, build URL or device QA result.

@@ -11,12 +11,13 @@ import {metricDaily} from '../src/ui/metricMath';
 import {weekDates} from '../src/ui/weekCalendar';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
+import {pressFeedback} from '../src/ui/interactionMotion';
 function InsightsEdit({onPress}:{onPress:()=>void}){
  const scroll=useShellScrollProgress()*170;
  const hidden=Math.max(0,Math.min(1,(scroll-38)/56));
  return <Pressable testID="insights-section-edit" accessibilityRole="button"
   accessibilityLabel="Edit insights widgets" disabled={hidden>=.95} onPress={onPress}
-  style={{minHeight:44,justifyContent:'center',paddingHorizontal:7,opacity:1-hidden}}>
+  style={({pressed})=>[{minHeight:44,justifyContent:'center',paddingHorizontal:7},pressFeedback(pressed,'control'),{opacity:1-hidden}]}>
   <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Edit</Text>
  </Pressable>;
 }

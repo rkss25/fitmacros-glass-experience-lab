@@ -23,6 +23,7 @@ import {foodCatalog} from '../src/data/catalog';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {formatLogDate} from '../src/ui/periodNavigation';
+import {pressFeedback} from '../src/ui/interactionMotion';
 
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 function aggregate(foods:LogEntry[]):Nutrients{
@@ -80,7 +81,7 @@ function Diary({initialDay}:{initialDay:string}){
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:6}}>
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
     <Pressable accessibilityRole="button" accessibilityLabel="Edit daily goals" onPress={()=>setManage(true)}
-     style={{minHeight:44,paddingHorizontal:7,justifyContent:'center'}}>
+     style={({pressed})=>[{minHeight:44,paddingHorizontal:7,justifyContent:'center'},pressFeedback(pressed,'control')]}>
      <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
     </Pressable>
    </View>
@@ -97,7 +98,7 @@ function Diary({initialDay}:{initialDay:string}){
     })}
    </View>
    <Pressable testID="nutrient-totals-button" accessibilityRole="button" accessibilityLabel="Nutrient Totals"
-    onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',alignItems:'center',gap:6,marginTop:4}}>
+    onPress={()=>setTotalsOpen(true)} style={({pressed})=>[{minHeight:44,alignSelf:'flex-end',flexDirection:'row',alignItems:'center',gap:6,marginTop:4},pressFeedback(pressed,'control')]}>
     <FileText size={17} color={colors.accent}/>
     <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
    </Pressable>

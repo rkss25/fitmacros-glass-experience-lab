@@ -1,15 +1,15 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './support/fixtures';
 
 test('all primary Insight detail views have semantic filled icon badges and stable chart geometry',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Insights'}).click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
  const combo=page.getByTestId('metric-insights-combined_macros');
  await expect(combo).toBeVisible();
  await expect(combo.getByTestId('fixed-trend-chart')).toBeVisible();
  await expect(combo.getByTestId('fixed-trend-chart').getByRole('button')).toHaveCount(7);
  await page.getByTestId('metric-insights-streak').click();
  await expect(page.getByTestId('metric-badge-streak')).toBeVisible();
- const chart=page.getByTestId('fixed-trend-chart');
+ const chart=page.getByTestId('fixed-trend-chart').filter({visible:true}).last();
  const first=await chart.boundingBox();
  await page.getByRole('button',{name:'Monthly view'}).click();
  const monthly=await chart.boundingBox();
@@ -20,7 +20,7 @@ test('all primary Insight detail views have semantic filled icon badges and stab
 });
 test('Widget Manager only offers available categories and uses arrow controls, never draggable grips',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Insights'}).click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
  await page.getByRole('button',{name:'Edit insights widgets'}).click();
  await expect(page.getByTestId('metric-badge-streak')).toBeVisible();
  await expect(page.getByTestId('metric-badge-calories')).toBeVisible();

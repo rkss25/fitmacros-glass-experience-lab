@@ -9,6 +9,7 @@ import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {colors} from './tokens';
+import {pressFeedback} from './interactionMotion';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
@@ -107,13 +108,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Meal category</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
        {meals.map(m=><Pressable key={m} accessibilityRole="button" accessibilityLabel={'Choose '+m} onPress={()=>setMeal(m)}
-        style={{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24,backgroundColor:meal===m?'#DFF5E6':'#FFFFFF'}}>
+        style={({pressed})=>[{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24,backgroundColor:meal===m?'#DFF5E6':'#FFFFFF'},pressFeedback(pressed,'selection')]}>
         <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:13}}>{m}</Text>
        </Pressable>)}
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
       <Pressable testID="logging-confirm-save" accessibilityRole="button" accessibilityLabel="Confirm food log" onPress={save}
-       style={{backgroundColor:colors.accent,borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'}}>
+       style={({pressed})=>[{backgroundColor:colors.accent,borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
        <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Confirm & Save</Text>
       </Pressable>
      </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
@@ -121,8 +122,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
         {suggestions.slice(0,6).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Suggest '+food.name}
-         onPress={()=>{setQuery(food.name);setScreen('search');}} style={{width:'31%',flexDirection:'row',gap:4,backgroundColor:'#FFFFFF',borderRadius:23,minHeight:45,
-          paddingHorizontal:7,alignItems:'center',justifyContent:'center'}}>
+         onPress={()=>{setQuery(food.name);setScreen('search');}} style={({pressed})=>[{width:'31%',flexDirection:'row',gap:4,backgroundColor:'#FFFFFF',borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
          <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:12,color:colors.ink}}>{food.name}</Text>
         </Pressable>)}
        </View>
@@ -136,14 +136,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       <View style={{flexDirection:'row',gap:7}}>
        {(['fitmacros','mine'] as LibraryTab[]).map(t=><Pressable key={t} accessibilityRole="button"
         accessibilityLabel={t==='mine'?'My Library':'fitmacros Library'} onPress={()=>setTab(t)}
-        style={{minHeight:42,paddingHorizontal:15,borderRadius:23,backgroundColor:tab===t?'#E3F7E8':'#FFFFFF',justifyContent:'center'}}>
+        style={({pressed})=>[{minHeight:42,paddingHorizontal:15,borderRadius:23,backgroundColor:tab===t?'#E3F7E8':'#FFFFFF',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
        </Pressable>)}
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
-        onPress={()=>select(food)} style={{padding:12,minHeight:60,backgroundColor:'#FFFFFF',
-         marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
+        onPress={()=>select(food)} style={({pressed})=>[{padding:12,minHeight:60,backgroundColor:'#FFFFFF',marginBottom:6,borderRadius:17,justifyContent:'center',gap:4},pressFeedback(pressed,'row')]}>
         <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
         <NutrientStrip nutrients={food.per100}/>
        </Pressable>)}

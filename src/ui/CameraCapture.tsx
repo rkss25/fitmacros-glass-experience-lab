@@ -4,6 +4,7 @@ import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
 import {colors} from './tokens';
+import {pressFeedback} from './interactionMotion';
 
 type Mode='photo'|'barcode';
 type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void};
@@ -39,7 +40,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
       Allow camera access to take food photos and scan barcodes.
      </Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Allow camera" onPress={()=>void requestPermission()}
-      style={{minHeight:44,backgroundColor:colors.accent,paddingHorizontal:21,borderRadius:22,justifyContent:'center'}}>
+      style={({pressed})=>[{minHeight:44,backgroundColor:colors.accent,paddingHorizontal:21,borderRadius:22,justifyContent:'center'},pressFeedback(pressed,'control')]}>
       <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Allow Camera</Text>
      </Pressable>
     </View>:<CameraView ref={camera} style={{flex:1}} facing={facing} enableTorch={torch}
@@ -53,24 +54,24 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
   </View>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:9}}>
    {mode==='photo'?<Pressable accessibilityRole="button" accessibilityLabel="Choose gallery photo" onPress={()=>void gallery()}
-    style={{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'}}>
+    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
     <ImagePlus size={22} color={colors.ink}/>
    </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Toggle barcode flash" onPress={()=>setTorch(v=>!v)}
-    style={{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'}}>
+    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
     <Flashlight size={22} color={torch?colors.accent:colors.ink}/>
    </Pressable>}
    {mode==='photo'?<Pressable accessibilityRole="button" accessibilityLabel={image?'Retake photo':'Capture photo'}
     onPress={()=>{if(image){setImage(null);setReady(false);}else void take();}}
-    style={{width:64,height:64,backgroundColor:colors.accent,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
+    style={({pressed})=>[{width:64,height:64,backgroundColor:colors.accent,borderRadius:32,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
     {image?<RefreshCw size={26} color="#FFFFFF"/>:<Camera size={29} color="#FFFFFF"/>}
    </Pressable>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
    <Pressable accessibilityRole="button" accessibilityLabel="Flip camera" onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}
-    style={{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'}}>
+    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
     <RefreshCw size={21} color={colors.ink}/>
    </Pressable>
   </View>
   {mode==='barcode'&&scanned&&<Pressable accessibilityRole="button" onPress={()=>setScanned(false)}
-   style={{minHeight:44,alignItems:'center',justifyContent:'center'}}>
+   style={({pressed})=>[{minHeight:44,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
    <Text style={{color:colors.accent,fontWeight:'600'}}>Scan another barcode</Text>
   </Pressable>}
  </View>;

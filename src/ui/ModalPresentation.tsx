@@ -5,6 +5,7 @@ import {Check,X} from 'lucide-react-native';
 import {GlassControl,GlassSurface,ReflectiveRim} from './GlassSurface';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,spacing} from './tokens';
+import {motion,pressFeedback} from './interactionMotion';
 
 function useReducedMotion(){
  const [reduced,setReduced]=useState(false);
@@ -41,6 +42,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16)),[dim]=useState(()=>new Animated.Value(0));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
+ const closing=useRef(false);
  useEffect(()=>{
   if(!visible)return;
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
@@ -55,6 +57,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
+  closing.current=false;
   entrance.setValue(reduceMotion?0:open?8:16);drag.setValue(0);dim.setValue(0);
   Animated.parallel([
    Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:10,tension:105}),
@@ -70,18 +73,27 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   window.addEventListener('resize',update);window.addEventListener('scroll',update,true);
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
  },[visible,open,anchorRef,width,height,keyboardHeight]);
+ const requestClose=useCallback(()=>{
+  if(closing.current)return;
+  closing.current=true;
+  if(reduceMotion){onClose();return;}
+  Animated.parallel([
+   Animated.timing(dim,{toValue:0,duration:motion.floatingExit,useNativeDriver:true}),
+   Animated.timing(entrance,{toValue:open?8:14,duration:motion.floatingExit,useNativeDriver:true})
+  ]).start(({finished})=>{if(finished)onClose();else closing.current=false;});
+ },[reduceMotion,onClose,dim,entrance,open]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
-   if(g.dy>120||(g.dy>38&&g.vy>1.15)){onClose();drag.setValue(0);}
+   if(g.dy>120||(g.dy>38&&g.vy>1.15)){requestClose();drag.setValue(0);}
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   },
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,onClose,scrollAtTop]);
+ }),[drag,requestClose,scrollAtTop]);
  const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
  const maxHeight=Math.max(180,usableHeight-24);
- const currentAnchor=anchor??anchorRect;
+ const currentAnchor=anchorRect??anchor;
  const placementInfo=currentAnchor&&open?positionAnchoredMenu(currentAnchor,{
   width,height,top:insets.top,bottom:insets.bottom+keyboardHeight
  },{width:contentWidth,height:Math.min(maxHeight,contentHeight)}):null;
@@ -89,14 +101,14 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- return <Modal visible={visible} transparent animationType="none" onRequestClose={onClose}
+ return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   <View style={{flex:1,alignItems:'center',justifyContent:'center',
    paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
    <Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
     backgroundColor:'rgba(17,25,21,.32)',opacity:dim}}/>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
-    accessibilityLabel="Dismiss dialog" onPress={onClose}
+    accessibilityLabel="Dismiss dialog" onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
@@ -162,9 +174,9 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
        fontSize:19,fontWeight:'600',color:colors.ink}}>{title}</Text>
       <Pressable testID="fixed-modal-confirm" accessibilityRole="button"
        accessibilityLabel="Save changes" accessibilityState={{disabled:!onConfirm||confirmDisabled}}
-       disabled={!onConfirm||confirmDisabled} onPress={onConfirm} style={{
+       disabled={!onConfirm||confirmDisabled} onPress={onConfirm} style={({pressed})=>[{
         width:44,height:44,backgroundColor:colors.accent,borderRadius:22,
-        opacity:(!onConfirm||confirmDisabled)?0.45:1,alignItems:'center',justifyContent:'center'}}>
+        alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'icon'),(!onConfirm||confirmDisabled)&&{opacity:.45}]}>
        <ReflectiveRim radius={22}/>
        <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
       </Pressable>

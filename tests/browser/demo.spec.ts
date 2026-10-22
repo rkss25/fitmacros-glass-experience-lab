@@ -1,7 +1,7 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,navigate,openLogger} from './support/fixtures';
 test('shared quick search stores verified library food and persists edits',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByTestId('today-log-food').click();
+ await openLogger(page);
  await page.getByRole('textbox',{name:'Search or Ask food'}).fill('almonds');
  await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
  await page.getByRole('textbox',{name:/Serving size for Almonds/}).fill('30');
@@ -13,13 +13,13 @@ test('shared quick search stores verified library food and persists edits',async
  await expect(page.getByText('Core nutrition')).toBeVisible();
  await page.getByRole('button',{name:'Edit serving'}).click();
  await page.getByRole('textbox',{name:'Serving size (grams)'}).fill('45');
- await page.getByRole('button',{name:'Save changes'}).click();
+ await page.getByTestId('save-food').click();
  await page.reload();
  await expect(page.getByRole('button',{name:'Edit Almonds'})).toContainText('45 g');
 });
 test('custom food is saved in My Library and can be logged again',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByTestId('today-log-food').click();
+ await openLogger(page);
  await page.getByRole('button',{name:'Manual Log'}).click();
  await page.getByRole('textbox',{name:'Food name'}).fill('QA custom bowl');
  await page.getByRole('textbox',{name:'Serving (grams)'}).fill('100');
@@ -29,23 +29,23 @@ test('custom food is saved in My Library and can be logged again',async({page})=
  await page.getByRole('textbox',{name:'Fat (g)'}).fill('6');
  await page.getByTestId('save-manual-food').click();
  await expect(page.getByRole('button',{name:'Edit QA custom bowl'})).toBeVisible();
- await page.getByTestId('today-log-food').click();
+ await openLogger(page);
  await page.getByRole('textbox',{name:'Search or Ask food'}).fill('QA custom');
  await page.getByRole('button',{name:'My Library'}).click();
  await expect(page.getByRole('button',{name:/Choose QA custom bowl/})).toBeVisible();
 });
 test('Insights manager adds and removes widgets with persistence',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Insights'}).click();
- await page.getByRole('button',{name:'Edit widgets'}).click();
+ await navigate(page,'Insights');
+ await page.getByTestId('insights-section-edit').click();
  await page.getByRole('button',{name:'Expand Carbs'}).click();
  await page.getByRole('button',{name:'Add Fiber'}).click();
- await page.getByRole('button',{name:'Save changes'}).click();
+ await page.getByTestId('fixed-modal-confirm').click();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
  await page.reload();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
- await page.getByRole('button',{name:'Edit widgets'}).click();
+ await page.getByTestId('insights-section-edit').click();
  await page.getByRole('button',{name:'Remove Fiber'}).click();
- await page.getByRole('button',{name:'Save changes'}).click();
+ await page.getByTestId('fixed-modal-confirm').click();
  await expect(page.getByTestId('metric-insights-fiber')).toHaveCount(0);
 });

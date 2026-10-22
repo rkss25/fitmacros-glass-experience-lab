@@ -7,6 +7,7 @@ import {displayNumber} from './metricMath';
 import {colors,flatCardSurface,spacing} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
+import {pressFeedback} from './interactionMotion';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
@@ -21,7 +22,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
    <Pressable accessibilityRole="button" accessibilityLabel={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(old=>!old)}
-    style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}>
+    style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
     {collapsed?<ChevronDown size={22} color={colors.ink}/>:<ChevronUp size={22} color={colors.ink}/>}
    </Pressable>
   </View>
@@ -37,8 +38,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
        }else{
         setMenuAnchor({x:event.nativeEvent.pageX-22,y:event.nativeEvent.pageY-22,width:44,height:44});
         setMenuOpen(true);
-       }}} style={{position:'absolute',right:0,top:-9,width:44,height:44,
-       alignItems:'center',justifyContent:'center'}}>
+       }}} style={({pressed})=>[{position:'absolute',right:0,top:-9,width:44,height:44,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'icon')]}>
       <Ellipsis size={21} color={colors.ink}/>
      </Pressable>}
     </View>
@@ -51,22 +51,22 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    {!collapsed&&foods.length>0&&<View style={{gap:spacing.xs}}>
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
      gap:spacing.md,minHeight:22}}>
-     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
+     <View testID={'entries-divider-left-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
      <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
-     <View style={{flex:1,height:1,backgroundColor:colors.line}}/>
+     <View testID={'entries-divider-right-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
      <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
       <Pressable accessibilityRole="button" accessibilityLabel={'Edit '+entry.foodName}
-       onPress={()=>onDetails(entry)} style={{flex:1,minWidth:0,gap:spacing.xs,
-        paddingVertical:spacing.xs,minHeight:51,justifyContent:'center'}}>
+       onPress={()=>onDetails(entry)} style={({pressed})=>[{flex:1,minWidth:0,gap:spacing.xs,
+        paddingVertical:spacing.xs,minHeight:51,justifyContent:'center'},pressFeedback(pressed,'row')]}>
        <Text numberOfLines={2} style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
        <Text style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
        <NutrientStrip nutrients={entry.nutrients}/>
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={'Delete '+entry.foodName}
-       onPress={()=>onDelete(entry)} style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}>
+       onPress={()=>onDelete(entry)} style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
        <Trash2 size={18} strokeWidth={1.9} color={colors.muted}/>
       </Pressable>
      </View>
@@ -84,8 +84,8 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     ]).map((item,i)=><React.Fragment key={item.label}>
      {i>0&&<View style={{height:1,backgroundColor:'rgba(95,101,106,.13)',marginHorizontal:10,marginVertical:3}}/>}
      <Pressable accessibilityRole="button" accessibilityLabel={(item.label==='Delete All'?'Delete all':item.label)+' '+meal+' entries'}
-      onPress={item.action} style={{minHeight:52,flexDirection:'row',alignItems:'center',
-       gap:12,paddingHorizontal:12,paddingVertical:5}}>
+      onPress={item.action} style={({pressed})=>[{minHeight:52,flexDirection:'row',alignItems:'center',
+       gap:12,paddingHorizontal:12,paddingVertical:5},pressFeedback(pressed,'row')]}>
       <item.Icon size={18} strokeWidth={1.9} color={item.color}/>
       <View style={{flex:1,gap:2}}>
        <Text style={{fontSize:14.5,fontWeight:'500',color:item.color}}>{item.label}</Text>
@@ -96,8 +96,8 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    </View>
   </FloatingModal>
   <Pressable accessibilityRole="button" accessibilityLabel={'Add food to '+meal}
-   onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
-    paddingHorizontal:spacing.sm}}>
+   onPress={onAdd} style={({pressed})=>[{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
+    paddingHorizontal:spacing.sm},pressFeedback(pressed,'control')]}>
    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
   </Pressable>
  </View>;

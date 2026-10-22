@@ -7,6 +7,7 @@ import {dateKey,estimateTargets,validateProfile} from '../src/domain/logic';
 import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
 import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
+import {pressFeedback} from '../src/ui/interactionMotion';
 export default function Onboarding(){
  const {state,finishOnboarding,enterDemo}=useDemo();
  const [profile,setProfile]=useState<Profile>({...state.profile});
@@ -21,7 +22,7 @@ export default function Onboarding(){
     paddingHorizontal:spacing.screen,paddingTop:spacing.xl,paddingBottom:65}}>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:spacing.xl}}>
     <Logo/><Pressable onPress={()=>{enterDemo();router.replace('/today')}} accessibilityRole="button"
-     style={{padding:10}}><Text style={{color:colors.muted,fontWeight:'600'}}>Skip to demo</Text></Pressable>
+     style={({pressed})=>[{padding:10},pressFeedback(pressed,'control')]}><Text style={{color:colors.muted,fontWeight:'600'}}>Skip to demo</Text></Pressable>
    </View>
    <Heading eyebrow="" title="Make it yours."
     subtitle="Set your starting goals. You can adjust these anytime."/>
