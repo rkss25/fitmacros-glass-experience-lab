@@ -1,3 +1,6 @@
+## Corrective CI follow-up — 22 October 2026
+The first direct-main source delivery (`25705443d4d6f8772635b7cf59070160e9d22f4d`) was **Vercel ERROR** and its GitHub validation failed lint (two `react-hooks/set-state-in-effect` errors plus three lint warnings). The corrective revision removes the synchronous anchor/discard effect setters, stabilizes the gesture dismiss callback, captures the trigger node safely for focus restoration and removes the unused logging import. The first CI verified agents/workflow, five foundational tests and USDA data; it did not reach typecheck, app tests, export or browser suites. Those must be checked after this correction; never treat the original failure as a PASS.
+
 # fitmacros — Canonical Modal Source Implementation
 Date: 22 October 2026
 Execution: WORKFLOW_A_STRICT_DIRECT_MAIN

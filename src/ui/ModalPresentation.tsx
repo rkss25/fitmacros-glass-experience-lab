@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
+import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,X} from 'lucide-react-native';
@@ -38,16 +38,16 @@ type FloatingProps={
 export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
- useEffect(()=>{if(!visible)setAnchor(null);},[visible]);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16)),[dim]=useState(()=>new Animated.Value(0));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  useEffect(()=>{
   if(!visible)return;
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
+  const trigger=anchorRef?.current;
   return ()=>{
    if(Platform.OS==='web')focusBefore.current?.focus?.();
-   else if(anchorRef?.current){const node=findNodeHandle(anchorRef.current);
+   else if(trigger){const node=findNodeHandle(trigger);
     if(node)AccessibilityInfo.setAccessibilityFocus(node);}
   };
  },[visible,anchorRef]);
@@ -130,8 +130,8 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
   return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
  },[visible]);
- useEffect(()=>{if(!visible){setDiscard(false);drag.setValue(0);}},[visible,drag]);
- const dismiss=()=>{if(dirty){setDiscard(true);}else onClose();};
+ useEffect(()=>{if(!visible)drag.setValue(0);},[visible,drag]);
+ const dismiss=useCallback(()=>{if(dirty){setDiscard(true);}else onClose();},[dirty,onClose]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
@@ -140,7 +140,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
    Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   },
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,scrollAtTop,dirty,onClose]);
+ }),[drag,scrollAtTop,dismiss]);
  const usable=Math.max(320,height-keyboardHeight);
  return <>
   <Modal visible={visible} transparent animationType={reduceMotion?'none':'slide'}

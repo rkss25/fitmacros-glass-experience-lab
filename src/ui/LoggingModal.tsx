@@ -8,7 +8,7 @@ import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../doma
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {colors,spacing} from './tokens';
+import {colors} from './tokens';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
