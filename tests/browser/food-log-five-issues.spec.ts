@@ -109,7 +109,7 @@ test('compact delete confirmation uses frosted popup, solid semantic actions, no
  const glass=page.getByTestId('meal-delete-floating-glass');
  await expect(glass).toHaveCSS('border-width','0px');
  await expect(glass).toHaveCSS('box-shadow',/2[.]5px/);
- await expect(glass.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(6);
+ await expect(glass.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(8);
  await expect(glass).toHaveCSS('backdrop-filter',/blur/);
  const cancel=page.getByRole('button',{name:'Cancel deletion'});
  const sameMaterial=await Promise.all([cancel,page.getByRole('button',{name:'Confirm delete'})].map(el=>el.locator(':scope > *').first().evaluate(node=>getComputedStyle(node).backgroundColor)));

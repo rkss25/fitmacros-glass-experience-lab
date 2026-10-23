@@ -5,7 +5,7 @@ import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowD
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,glassHaloStyle} from './GlassSurface';
+import {GlassSurface,SlidingSelectionFill,glassHaloStyle} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -24,7 +24,7 @@ const nav=[
  {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
 ];
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;shareText?:string};
-type NavMotion={position:Animated.Value;move:(slot:number)=>void;
+type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
  getHeader:(route:string)=>HeaderConfig|undefined};
 const ShellScrollContext=createContext(0);
@@ -32,6 +32,7 @@ export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
 export function NavMotionProvider({children}:{children:React.ReactNode}){
  const [position]=useState(()=>new Animated.Value(0));
+ const [moving,setMoving]=useState(false);
  const lastNavTarget=useRef(0);
  const handlers=useRef(new Map<string,HeaderConfig>());
  const registerHeader=useCallback((route:string,config:HeaderConfig)=>{
@@ -42,10 +43,12 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const move=useCallback((slot:number)=>{
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
+  setMoving(true);
   Animated.timing(position,{toValue:slot,duration:285,
-   easing:Easing.inOut(Easing.cubic),useNativeDriver:true}).start();
+   easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
+   .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
- return <NavContext.Provider value={{position,move,registerHeader,getHeader}}>
+ return <NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
   <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/><PersistentBottomNav/></View>
  </NavContext.Provider>;
 }
@@ -62,6 +65,7 @@ function NavBar({active}:{active:string}){
  const motion=useContext(NavContext),[fallback]=useState(()=>new Animated.Value(0));
  const move=useCallback((slot:number)=>fallback.setValue(slot),[fallback]);
  const position=motion?.position??fallback,motionMove=motion?.move??move;
+ const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
  const {scale:plusScale,trigger:animatePlus,release:releasePlus}=usePressPop();
  const selected=nav.findIndex(n=>n.route===active);
@@ -72,12 +76,14 @@ function NavBar({active}:{active:string}){
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
-   <GlassSurface radius={35} interactive style={{flex:1,height:65,borderRadius:35,overflow:'hidden'}}>
-    <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)} style={{flex:1}}>
+   <GlassSurface radius={35} variant="navigation" interactive
+    style={{flex:1,height:65,borderRadius:35}}>
+    <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
+     style={{flex:1,borderRadius:35,overflow:'hidden'}}>
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
-     <GlassSurface radius={29} testID="bottom-indicator-glass" variant="selection"
-      style={{flex:1,borderRadius:29,overflow:'hidden'}}/>
+     <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
+      style={{flex:1,borderRadius:29}}/>
     </Animated.View>
     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
@@ -95,9 +101,11 @@ function NavBar({active}:{active:string}){
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
     onPress={()=>logging.open()} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
-    <Animated.View style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center',
-     backgroundColor:colors.accent,transform:[{scale:plusScale}]}}>
-     <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
+    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
+     <GlassSurface variant="solidAccent" radius={32} interactive
+      style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
+      <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
+     </GlassSurface>
     </Animated.View>
    </Pressable>
   </View>
@@ -177,12 +185,13 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       {renderButton(button)}
      </GlassView>)}
     </GlassContainer>:
-    <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
-     <GlassSurface radius={30} interactive style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
-      borderRadius:30,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
-     </GlassSurface>
-    </View>}
+    <GlassSurface radius={30} interactive halo={false} style={{width:'100%',height:52,borderRadius:30}}>
+     <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
+      <View style={{flexDirection:'row',gap:2,padding:4,height:52,width:PILL_WIDTH}}>
+       {buttons.map(renderButton)}
+      </View>
+     </View>
+    </GlassSurface>}
   </Animated.View>
   <FloatingModal visible={notice!==null} onClose={()=>setNotice(null)}
    title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>

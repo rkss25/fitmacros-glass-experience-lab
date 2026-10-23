@@ -75,7 +75,7 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
      <View testID="date-selection-fill" style={{flex:1,
       backgroundColor:colors.accent,borderRadius:20}}>
-      <ReflectiveRim radius={20}/>
+      <ReflectiveRim radius={20} tone="accent"/>
      </View>
     </Animated.View>
     {week.map((day,i)=>{

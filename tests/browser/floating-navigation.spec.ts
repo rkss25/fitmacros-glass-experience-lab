@@ -86,11 +86,12 @@ test('shared hairline rims and centered halo reach bottom nav, selection and act
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const capsule=page.getByTestId('floating-bottom-nav').locator('xpath=..');
  await expect(capsule).toHaveCSS('box-shadow',/2[.]5px/);
- await expect(capsule.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(6);
+ await expect(capsule.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(8);
  const selected=page.getByTestId('bottom-indicator-glass');
- await expect(selected.getByTestId('glass-specular-rim').locator('path')).toHaveCount(6);
+ await expect(selected.getByTestId('glass-specular-rim')).toHaveCount(0);
+ await expect(selected).toHaveCSS('box-shadow','none');
  const header=page.getByTestId('header-action-pill');
  await expect(header).toHaveCSS('box-shadow',/2[.]5px/);
- await expect(header.getByTestId('glass-specular-rim').locator('path')).toHaveCount(6);
+ await expect(header.getByTestId('glass-specular-rim').locator('path')).toHaveCount(8);
  await expect(page.getByTestId('metric-daily-calories').getByTestId('glass-specular-rim')).toHaveCount(0);
 });

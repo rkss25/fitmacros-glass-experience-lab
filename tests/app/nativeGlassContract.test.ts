@@ -25,7 +25,8 @@ test('exactly two shared modal presentations plus fullscreen camera',()=>{
  assert.match(modal,/dirty\?\:boolean/);
  assert.match(modal,/Discard changes\?/);
  assert.match(modal,/variant="popup"/);
- assert.match(modal,/backgroundColor:colors\.accent/);
+ assert.match(modal,/variant="solidAccent"/);
+ assert.match(modal,/<FlatSelectionFill radius=/);
  assert.match(modal,/<Check size=\{23\}.*color="#FFFFFF"/);
 });
 test('frosted surfaces have a centered micro-halo and six localized specular paths',()=>{
@@ -46,12 +47,33 @@ test('frosted surfaces have a centered micro-halo and six localized specular pat
  assert.match(shell,/<EdgeBlur edge="top"/);
  assert.match(shell,/const fadeBottom=contentTop-10/);
 });
+test('flat selectors and native-only moving system glass share one authority',()=>{
+ const glass=source('src/ui/GlassSurface.tsx');
+ const shell=source('src/ui/Shell.tsx');
+ const detail=source('app/metric.tsx');
+ const diary=source('src/ui/DayCarousel.tsx');
+ assert.match(glass,/export function FlatSelectionFill/);
+ assert.match(glass,/export function SlidingSelectionFill/);
+ assert.match(glass,/canNativeGlass&&!reduced&&moving/);
+ assert.match(glass,/shadowOpacity:0,elevation:0/);
+ assert.match(glass,/navigation:/);
+ assert.match(glass,/solidAccent:/);
+ assert.match(glass,/tabHighlight:/);
+ assert.match(shell,/<SlidingSelectionFill radius=/);
+ assert.match(shell,/duration:285/);
+ assert.match(detail,/<GlassSurface radius=/);
+ assert.match(detail,/variant="tabHighlight"/);
+ assert.match(detail,/testID="metric-period-tabs"/);
+ assert.match(source('src/ui/PeriodNavPill.tsx'),/flatCardSurface/);
+ assert.doesNotMatch(source('src/ui/PeriodNavPill.tsx'),/GlassSurface/);
+ assert.match(diary,/tone="accent"/);
+});
 test('meal menu is anchored and delete confirmations only occur on explicit buttons',()=>{
  const meal=source('src/ui/MealSection.tsx'),today=source('app/today.tsx');
  assert.match(meal,/placement="anchored" anchorRef=\{trigger\}/);
  assert.match(meal,/label:'Copy'/);
  assert.match(meal,/label:'Delete All'/);
- assert.match(today,/<GlassSurface variant="selection" radius=\{22\}/);
+ assert.match(today,/<FlatSelectionFill radius=/);
  assert.doesNotMatch(today,/backgroundColor:'#E9EAEC'/);
  assert.doesNotMatch(today,/backgroundColor:'#F7E5E6'/);
  assert.match(today,/\{pendingDeleteMeal\?'Delete All':'Delete'\}/);

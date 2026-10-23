@@ -4,10 +4,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share2,X} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
-import {GlassControl,GlassSurface} from './GlassSurface';
+import {FlatSelectionFill,GlassControl,GlassSurface} from './GlassSurface';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,spacing} from './tokens';
-import {motion,pressFeedback} from './interactionMotion';
+import {motion} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
 
 function useReducedMotion(){
@@ -111,7 +111,8 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
     style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
-     overflow:'hidden',maxHeight:placementInfo?.height??maxHeight,padding:open?6:spacing.base}}>
+     maxHeight:placementInfo?.height??maxHeight}}>
+     <View style={{borderRadius:23,overflow:'hidden',padding:open?6:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
@@ -119,6 +120,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       style={{flexShrink:1}} onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)}
       scrollEventThrottle={16}>{children}</ScrollView>:children}
+     </View>
     </GlassSurface>
    </Animated.View>
   </View>
@@ -217,15 +219,10 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
        </GlassControl>
        <Animated.Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?<Pressable testID="fixed-modal-confirm" accessibilityRole="button"
-        accessibilityLabel="Save changes" accessibilityState={{disabled:confirmDisabled}}
-        disabled={confirmDisabled} onPress={onConfirm} style={({pressed})=>[{
-         width:44,height:44,backgroundColor:colors.accent,borderRadius:22,
-         alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'icon'),
-         confirmDisabled&&{opacity:.45}]}>
-
+       {action==='check'&&onConfirm?<GlassControl testID="fixed-modal-confirm" label="Save changes"
+        variant="solidAccent" onPress={onConfirm} disabled={confirmDisabled} style={{width:44,height:44}}>
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-       </Pressable>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
+       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
         style={{width:44,height:44}}><Share2 size={21} color={colors.ink}/></GlassControl>:
         <View style={{width:44,height:44}}/>}
       </View>
@@ -241,15 +238,15 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
    <View style={{flexDirection:'row',gap:10}}>
     <Pressable accessibilityRole="button" onPress={()=>setDiscard(false)}
      style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
       <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
     <Pressable accessibilityRole="button" onPress={()=>{setDiscard(false);onClose();}}
      style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
       <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
    </View>
   </FloatingModal>

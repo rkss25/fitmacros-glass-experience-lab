@@ -15,7 +15,7 @@ import {MetricTile} from '../src/ui/MetricTile';
 import {displayNumber} from '../src/ui/metricMath';
 import {NutrientTotalsSheet} from '../src/ui/NutritionFacts';
 import {FoodDetailsSheet} from '../src/ui/FoodDetailsSheet';
-import {GlassSurface} from '../src/ui/GlassSurface';
+import {FlatSelectionFill} from '../src/ui/GlassSurface';
 import {FloatingModal} from '../src/ui/ModalPresentation';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
@@ -134,18 +134,18 @@ function Diary({initialDay}:{initialDay:string}){
     <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion"
      onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
      style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
       <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
     <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete"
      onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
      style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
       <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
    </View>
   </FloatingModal>

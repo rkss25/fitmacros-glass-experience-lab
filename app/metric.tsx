@@ -103,20 +103,21 @@ export default function MetricDetail(){
   [state.entries,intervals]);
  return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
   onBack={()=>router.back()} progress={progress}/>}>
-  <GlassSurface radius={25} variant="quiet" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
+  <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
-    overflow:'hidden',flexDirection:'row'}}>
+    backgroundColor:cardFill,flexDirection:'row'}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
     height:41,width:segmentWidth,borderRadius:22,
     transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}>
-    <GlassSurface radius={22} variant="selection" style={{flex:1,borderRadius:22}}/>
+    <GlassSurface radius={22} variant="tabHighlight" testID="period-active-selection"
+     style={{flex:1,borderRadius:22}}/>
    </Animated.View>}
    {horizons.map(name=><Pressable key={name} accessibilityRole="button" accessibilityLabel={name+' view'}
     accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
     style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
     <Text style={{fontSize:13,fontWeight:period===name?'600':'500',color:colors.ink}}>{name}</Text>
    </Pressable>)}
-  </GlassSurface>
+  </View>
   <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center'}}>
     <MetricGlyph metric={metricKey} size={35} badge/>
