@@ -17,7 +17,9 @@ export function makeNutrients(food: Food, grams: number): Nutrients {
 export function makeEntry(food: Food, grams: number, meal: Meal, day: string, id: string, createdAt: number): LogEntry {
   if (!Number.isFinite(grams) || grams <= 0 || grams > 5000) throw new Error('Serving must be between 1 and 5000 g');
   return {id,foodId:food.id,foodName:food.name,date:day,meal,grams,nutrients:makeNutrients(food,grams),createdAt,
-    servingGrams:resolveServingGrams(food.servingGrams)};
+    servingGrams:resolveServingGrams(food.quantityGrams??food.servingGrams),
+    quantityGrams:food.quantityGrams,measureUnit:food.measureUnit??'g',
+    gramsPerMl:food.gramsPerMl};
 }
 export function normalizeBarcode(value: string): string {
   return value.replace(/\D/g,'').replace(/^0(?=\d{12}$)/,'');
@@ -30,11 +32,18 @@ export function findByBarcode(catalog: Food[], barcode: string): Food | undefine
 export function searchFoods(catalog: Food[], term: string, limit=80): Food[] {
   const q=term.trim().toLowerCase();
   const max=Math.max(1,Math.min(500,Math.floor(limit)||80));
-  if(!q)return catalog.slice(0,Math.min(max,24));
-  return catalog.filter(f=>(f.name+' '+f.subtitle).toLowerCase().includes(q)).sort((a,b)=>{
-    // Keep user-curated verified branded entries prominent and prefer prefix matches.
-    const rank=(f:Food)=>(f.barcode?-4:0)+(f.name.toLowerCase()===q?-3:0)+
-      (f.name.toLowerCase().startsWith(q)?-2:0);
+  if(!q)return [...catalog.filter(f=>f.curated&&f.preparation==='raw'),
+   ...catalog.filter(f=>!f.curated||f.preparation!=='raw')].slice(0,Math.min(max,24));
+  const matchingTerms=q.length>=4&&q.endsWith('s')&&!q.endsWith('ss')?[q,q.slice(0,-1)]:[q];
+  return catalog.filter(f=>matchingTerms.some(term=>(f.name+' '+f.subtitle).toLowerCase().includes(term))).sort((a,b)=>{
+      // Raw fitmacros-curated ingredients take priority for broad searches; direct-name and
+    // prefix matches follow. Nutritional source rank never overrides the curated identity.
+    const rank=(f:Food)=>{
+      const name=f.name.toLowerCase();
+      return (f.curated?-100:0)+(f.preparation==='raw'?-15:0)+
+        (matchingTerms.some(term=>name===term)?-25:0)+
+        (matchingTerms.some(term=>name.startsWith(term))?-12:0)+(f.barcode?-2:0);
+    };
     return rank(a)-rank(b)||a.name.length-b.name.length||a.name.localeCompare(b.name);
   }).slice(0,max);
 }

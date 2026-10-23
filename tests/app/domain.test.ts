@@ -26,6 +26,8 @@ test('zero, missing and partial sums remain distinct',()=>{
 });
 test('local search, safe serving and barcode use verified catalog',()=>{
  assert.equal(searchFoods(foodCatalog,'cheerios')[0]!.name,'Cheerios Original');
+ assert.equal(searchFoods(foodCatalog,'egg')[0]!.id,'fitmacros-egg-raw');
+ assert.equal(searchFoods(foodCatalog,'egg')[0]!.preparation,'raw');
  assert.equal(findByBarcode(foodCatalog,'016000275263')?.id,'usda-cheerios-2738636');
  assert.equal(findByBarcode(foodCatalog,'0016000275263')?.id,'usda-cheerios-2738636');
  assert.equal(findByBarcode(foodCatalog,'999999999999'),undefined);

@@ -5,6 +5,7 @@ import {useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../domain/logic';
+import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
@@ -55,11 +56,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
   setMessage('');setBarcode('');setVoiceOpen(false);setOpen(true);
  };
- const select=(food:Food,amount=100)=>{setItems([{food,grams:amount,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
+ const select=(food:Food)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
+  if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
+  setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
  const interpret=()=>{
   if(!query.trim())return;
   const result=libraryInterpret(query,allFoods);
-  if(result.status==='matched'){setItems(result.items);setGrams(result.items.map(v=>String(v.grams)));setScreen('review');setMessage('Matched using your food libraries. Review portions before saving.');}
+  if(result.status==='matched'){setItems(result.items);setGrams(result.items.map(v=>numberText(gramsToMeasured(v.grams,
+   foodMeasureUnit(v.food),v.food.gramsPerMl))));setScreen('review');setMessage('Matched using your food libraries. Review portions before saving.');}
   else if(result.status==='ambiguous'){setScreen('search');setMessage('Several foods may match. Choose the most accurate entry from the library.');}
   else{setScreen('search');setMessage('A reliable library match was not found. AI nutrition estimation is not connected in this Lab; refine the search or use Manual Log.');}
  };
@@ -81,8 +85,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const save=()=>{
   if(!items.length)return;
-  const amounts=grams.map(Number);
-  if(amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){setMessage('Serving must be between 1 and 5000 g.');return;}
+  const amounts=grams.map((value,i)=>measuredToGrams(Number(value),foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
+  if(amounts.some((v,i)=>grams[i]?.trim()===''||!Number.isFinite(v)||v<=0||v>5000)){
+   setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
+  }
   items.forEach((part,i)=>addEntry(makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i)));
   hide();router.replace({pathname:'/today',params:{day}});
  };
@@ -98,12 +104,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
        <Text style={{fontSize:11,color:colors.muted}}>Source: {part.food.source}</Text>
        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
-        <Text style={{fontSize:13,color:colors.muted}}>Serving (g)</Text>
-        <TextInput accessibilityLabel={'Serving size for '+part.food.name} keyboardType="decimal-pad"
-         value={grams[i]??'100'} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
+        <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
+        <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
+         value={grams[i]??String(defaultLogAmount(part.food))} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
          style={{backgroundColor:'#F3F5F3',flex:1,minHeight:45,borderRadius:16,textAlign:'center',fontSize:17,color:colors.ink}}/>
        </View>
-       <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,Number(grams[i]??100)||0))}/>
+       <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,measuredToGrams(
+        Number(grams[i]??defaultLogAmount(part.food)),foodMeasureUnit(part.food),part.food.gramsPerMl)||0))}/>
       </View>)}
       <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Meal category</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
@@ -144,7 +151,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
         onPress={()=>select(food)} style={({pressed})=>[{padding:12,minHeight:60,backgroundColor:cardFill,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4},pressFeedback(pressed,'row')]}>
         <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
-        <NutrientStrip nutrients={food.per100}/>
+        {food.curated&&<Text style={{fontSize:11,color:colors.muted}}>
+         Raw · Default {defaultLogAmount(food)} {foodMeasureUnit(food)}
+        </Text>}
+        <NutrientStrip nutrients={makeNutrients(food,measuredToGrams(
+         defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
        </Pressable>)}
        {tab==='mine'&&!results.length&&<Text style={{color:colors.muted,padding:15}}>Your saved custom foods will appear here. Use Manual Log to create one.</Text>}
       </ScrollView>
@@ -186,7 +197,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{
     closeVoice();const transcript=voiceText.trim();setQuery(transcript);const resolution=libraryInterpret(transcript,allFoods);
-    if(resolution.status==='matched'){setItems(resolution.items);setGrams(resolution.items.map(v=>String(v.grams)));setScreen('review');}
+    if(resolution.status==='matched'){setItems(resolution.items);setGrams(resolution.items.map(v=>numberText(gramsToMeasured(v.grams,
+     foodMeasureUnit(v.food),v.food.gramsPerMl))));setScreen('review');}
     else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':'No reliable library match. Refine the search or add manually.');}
    }}/>
  </Context.Provider>;

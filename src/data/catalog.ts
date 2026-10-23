@@ -58,6 +58,11 @@ const bundledFoods=(packedRows as PackedRow[]).map(([fdcId,name,kind,amounts]):F
   sourceUrl:'https://fdc.nal.usda.gov/food-details/'+fdcId+'/nutrients',barcode:null,per100};
 });
 export const bundledFoodCount=bundledFoods.length;
-export const foodCatalog:Food[]=[...seedCatalog,...bundledFoods];
+// Initial curated raw-ingredient pilot: same verified USDA nutrients, fitmacros-owned 50 g default.
+// This is ONE canonical curated item, not a fabricated alternate nutrient profile.
+const curatedRawEgg:Food={...seedCatalog[1]!,id:'fitmacros-egg-raw',name:'Egg',
+ subtitle:'Whole · Raw · default 50 g',curated:true,preparation:'raw',
+ defaultLogAmount:50,measureUnit:'g',quantityGrams:50};
+export const foodCatalog:Food[]=[...seedCatalog,curatedRawEgg,...bundledFoods];
 export const CATALOG_VERSION='usda-lab-2026-10-20-02-37-nutrients';
 export const catalogNote='Authentic USDA FoodData Central ingredient and prepared-food records stored on-device. Each record supports 37 nutrient fields; a dash is unreported, never zero. USDA survey dishes are nutrient records, not editable recipes.';

@@ -12,8 +12,11 @@ const QUERIES=[
  ['apple','yogurt','almond','orange'],
 ];
 export function generateDemoHistory(today:string,catalog:Food[]):LogEntry[]{
- const pools=QUERIES.map(queries=>queries.flatMap(q=>searchFoods(catalog,q,5)));
- const available=catalog.slice(0,20);
+ // Preserve deterministic historical fixtures when new curated foods are introduced.
+ // Curated raw rank applies to live search and logging, not retroactive demo history.
+ const historicalCatalog=catalog.filter(food=>!food.curated);
+ const pools=QUERIES.map(queries=>queries.flatMap(q=>searchFoods(historicalCatalog,q,5)));
+ const available=historicalCatalog.slice(0,20);
  const entries:LogEntry[]=[];
  for(let daysBack=364;daysBack>=1;daysBack--){
   const day=moveDate(today,-daysBack);

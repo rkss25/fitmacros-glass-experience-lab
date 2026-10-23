@@ -4,7 +4,7 @@ test('shared quick search stores verified library food and persists edits',async
  await openLogger(page);
  await page.getByRole('textbox',{name:'Search or Ask food'}).fill('almonds');
  await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
- await page.getByRole('textbox',{name:/Serving size for Almonds/}).fill('30');
+ await page.getByRole('textbox',{name:'Weight (g) for Almonds'}).fill('30');
  await page.getByRole('button',{name:'Choose Lunch'}).click();
  await page.getByRole('button',{name:'Confirm food log'}).click();
  const food=page.getByRole('button',{name:'Edit Almonds'});
@@ -12,7 +12,6 @@ test('shared quick search stores verified library food and persists edits',async
  await food.click();
  await expect(page.getByTestId('food-details-fixed-modal')).toBeVisible();
  await expect(page.getByRole('button',{name:'Collapse Core Nutrition'})).toBeVisible();
- await page.getByTestId('food-details-mode-weight').click();
  await page.getByTestId('food-details-amount').fill('45');
  await page.getByTestId('food-details-fixed-modal').getByRole('button',{name:'Save changes'}).click();
  await page.reload();

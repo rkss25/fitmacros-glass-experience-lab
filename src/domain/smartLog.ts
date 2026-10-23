@@ -1,23 +1,24 @@
 import type {Food} from './types';
 import {searchFoods} from './logic';
+import {defaultLogAmount,foodMeasureUnit,measuredToGrams} from './servingAmount';
 
 export type ResolvedFood={food:Food;grams:number;source:'library';phrase:string};
 const numbers:Record<string,number>={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,half:.5};
-const gramsPerUnit:Record<string,number>={egg:50,eggs:50,banana:118,bananas:118,apple:182,apples:182,
+const gramsPerUnit:Record<string,number>={banana:118,bananas:118,apple:182,apples:182,
  slice:30,slices:30,cup:240,cups:240,glass:240,glasses:240};
 const stop=new Set(['of','a','an','some','please','i','ate','had','and','with','the','for','my','meal','today']);
 export function parseQuantity(text:string){
  const normalized=text.trim().toLowerCase();
  const g=normalized.match(/^(\d+(?:\.\d+)?)\s*(g|gram|grams|kg)\b/);
- if(g)return {query:normalized.slice(g[0].length).trim(),grams:Number(g[1])*(g[2]==='kg'?1000:1),explicit:true};
+ if(g)return {query:normalized.slice(g[0].length).trim(),grams:Number(g[1])*(g[2]==='kg'?1000:1),explicit:true,count:undefined};
  const count=normalized.match(/^(\d+(?:\.\d+)?|a|an|one|two|three|four|five|six|half)\s+(.+)$/);
  if(count){
   const quantity=count[1]??'';
   const n=numbers[quantity]??Number(quantity);
   const query=(count[2]??'').trim(),unit=query.split(/\s+/)[0]??'';
-  return {query,grams:n*(gramsPerUnit[unit]??100),explicit:unit in gramsPerUnit};
+  return {query,grams:n*(gramsPerUnit[unit]??100),explicit:unit in gramsPerUnit,count:n};
  }
- return {query:normalized,grams:100,explicit:false};
+ return {query:normalized,grams:100,explicit:false,count:undefined};
 }
 export function libraryInterpret(description:string,foods:Food[]):{
  status:'matched'|'ambiguous'|'complex'|'empty';items:ResolvedFood[];alternatives:Food[];
@@ -41,7 +42,12 @@ export function libraryInterpret(description:string,foods:Food[]):{
   const specificity=words.length>0&&words.every(w=>matches[0]!.name.toLowerCase().includes(w));
   if(!exact&&!specificity){ambiguous=[...ambiguous,...matches.slice(0,6)];continue;}
   const food=exact??matches[0]!;
-  items.push({food,grams:parsed.grams,source:'library',phrase:part});
+  // Curated portion/count metadata, when present, overrides generic parser guesses.
+  const grams=parsed.count!==undefined&&food.quantityGrams?
+   parsed.count*food.quantityGrams:parsed.explicit?parsed.grams:
+   measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl);
+  if(!Number.isFinite(grams)||grams<=0)return {status:'complex',items:[],alternatives:[]};
+  items.push({food,grams,source:'library',phrase:part});
  }
  if(ambiguous.length||!items.length)return {status:'ambiguous',items:[],alternatives:ambiguous.length?ambiguous:searchFoods(foods,input,8)};
  return {status:'matched',items,alternatives:[]};

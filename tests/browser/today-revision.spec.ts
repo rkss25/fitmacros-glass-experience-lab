@@ -164,12 +164,9 @@ test('Food Details edits a logged snapshot in place with one Check save and date
  await expect(sheet.getByRole('button',{name:'Save changes'})).toBeVisible();
  await expect(sheet.getByRole('button',{name:'Delete'})).toHaveCount(0);
  await expect(sheet.getByRole('button',{name:'Edit serving'})).toHaveCount(0);
- await expect(sheet.getByTestId('food-details-mode-quantity')).toHaveAttribute('aria-selected','true');
- await sheet.getByTestId('food-details-mode-weight').click();
+ await expect(sheet.getByTestId('food-details-mode-quantity')).toHaveCount(0);
+ await expect(sheet.getByTestId('food-details-amount')).toHaveValue('118');
  await sheet.getByTestId('food-details-amount').fill('126');
- await sheet.getByTestId('food-details-mode-quantity').click();
- await expect(sheet.getByTestId('food-details-amount')).toHaveValue('1.26');
- await expect(sheet.getByTestId('food-details-equivalent')).toHaveText('126 g');
  await sheet.getByTestId('food-details-meal').click();
  await page.getByRole('button',{name:'Choose Lunch'}).click();
  await sheet.getByTestId('food-details-date').click();
