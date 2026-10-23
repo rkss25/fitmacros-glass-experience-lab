@@ -80,3 +80,17 @@ test('desktop sidebar navigates and opens real logging',async({page},info)=>{
  await page.getByRole('button',{name:'Log food',exact:true}).click();
  await expect(page.getByTestId('logging-fixed-modal')).toBeVisible();
 });
+
+test('shared hairline rims and centered halo reach bottom nav, selection and action pill',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile chrome geometry');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const capsule=page.getByTestId('floating-bottom-nav').locator('xpath=..');
+ await expect(capsule).toHaveCSS('box-shadow',/2[.]5px/);
+ await expect(capsule.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(6);
+ const selected=page.getByTestId('bottom-indicator-glass');
+ await expect(selected.getByTestId('glass-specular-rim').locator('path')).toHaveCount(6);
+ const header=page.getByTestId('header-action-pill');
+ await expect(header).toHaveCSS('box-shadow',/2[.]5px/);
+ await expect(header.getByTestId('glass-specular-rim').locator('path')).toHaveCount(6);
+ await expect(page.getByTestId('metric-daily-calories').getByTestId('glass-specular-rim')).toHaveCount(0);
+});

@@ -28,13 +28,20 @@ test('exactly two shared modal presentations plus fullscreen camera',()=>{
  assert.match(modal,/backgroundColor:colors\.accent/);
  assert.match(modal,/<Check size=\{23\}.*color="#FFFFFF"/);
 });
-test('frosted surfaces retain no heavy border, glow or shadows',()=>{
+test('frosted surfaces have a centered micro-halo and six localized specular paths',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(glass,/borderWidth:0/);
- assert.match(glass,/shadowOpacity:0,elevation:0/);
- assert.doesNotMatch(glass,/boxShadow:|innerRim:|borderColor:/);
- assert.match(glass,/ReflectiveRim/);
+ assert.match(glass,/webGlassHalo/);
+ assert.match(glass,/0 0 2\.5px/);
+ assert.match(glass,/shadowOffset:\{width:0,height:0\}/);
+ assert.match(glass,/glassRimPaths/);
+ assert.match(glass,/paths\.topLeft/);
+ assert.match(glass,/paths\.bottomRight/);
+ assert.doesNotMatch(glass,/innerRim:|borderColor:/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)/);
+ assert.match(glass,/!reduced&&<ReflectiveRim/);
+ assert.doesNotMatch(source('src/ui/ModalPresentation.tsx'),/0 7px 20px/);
  assert.doesNotMatch(shell,/textShadow|text-shadow|<EdgeBlur edge="bottom"/);
  assert.match(shell,/<EdgeBlur edge="top"/);
  assert.match(shell,/const fadeBottom=contentTop-10/);

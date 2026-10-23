@@ -5,7 +5,7 @@ import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowD
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface} from './GlassSurface';
+import {GlassSurface,glassHaloStyle} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -166,9 +166,10 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" style={{position:'absolute',top:Math.max(insets.top,8)+5,
-   right,width:pillWidth,height:52,borderRadius:30,overflow:'hidden',
-   transform:Platform.OS==='ios'?undefined:[{scale}]}}>
+  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
+   right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
+   transform:Platform.OS==='ios'?undefined:[{scale}]},
+   !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
      {buttons.map(button=><GlassView key={button.action} glassEffectStyle="regular" isInteractive
@@ -176,10 +177,12 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       {renderButton(button)}
      </GlassView>)}
     </GlassContainer>:
-    <GlassSurface radius={30} interactive style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
-     borderRadius:30,overflow:'hidden'}}>
-     <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
-    </GlassSurface>}
+    <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
+     <GlassSurface radius={30} interactive style={{position:'absolute',right:0,top:0,width:PILL_WIDTH,height:52,
+      borderRadius:30,overflow:'hidden'}}>
+      <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
+     </GlassSurface>
+    </View>
   </Animated.View>
   <FloatingModal visible={notice!==null} onClose={()=>setNotice(null)}
    title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>

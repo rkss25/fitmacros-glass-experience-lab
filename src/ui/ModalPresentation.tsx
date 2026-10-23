@@ -4,7 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share2,X} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
-import {GlassControl,GlassSurface,ReflectiveRim} from './GlassSurface';
+import {GlassControl,GlassSurface} from './GlassSurface';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,spacing} from './tokens';
 import {motion,pressFeedback} from './interactionMotion';
@@ -109,9 +109,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
-    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]},
-     Platform.OS==='web'?({boxShadow:'0 7px 20px rgba(31,39,43,.075), 0 1px 3px rgba(31,39,43,.045)'} as unknown as ViewStyle):
-      {shadowColor:'#192025',shadowOpacity:.065,shadowOffset:{width:0,height:4},shadowRadius:12,elevation:2}]}>
+    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
      overflow:'hidden',maxHeight:placementInfo?.height??maxHeight,padding:open?6:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
@@ -225,7 +223,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
          width:44,height:44,backgroundColor:colors.accent,borderRadius:22,
          alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'icon'),
          confirmDisabled&&{opacity:.45}]}>
-        <ReflectiveRim radius={22}/>
+
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
        </Pressable>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
         style={{width:44,height:44}}><Share2 size={21} color={colors.ink}/></GlassControl>:

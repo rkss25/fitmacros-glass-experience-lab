@@ -1,7 +1,9 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useId,useState} from 'react';
 import {AccessibilityInfo,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
 import {radii} from './tokens';
+import {glassRimPaths} from './glassRimGeometry';
 import {pressFeedback} from './interactionMotion';
 
 /**
@@ -32,20 +34,56 @@ function useReduceTransparency(){
  },[]);
  return reduced;
 }
-/** Localized glass specular catches: sharp upper arc and short side glints, never a full painted ring. */
-export function ReflectiveRim({radius=22}:{radius?:number}){
- return <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,
-  height:Math.min(radius+9,41)}} testID="glass-specular-rim">
-  <View style={{position:'absolute',top:1,left:1,right:1,height:Math.min(radius+5,36),
-   borderTopWidth:1,borderTopColor:'rgba(255,255,255,.95)',
-   borderTopLeftRadius:radius,borderTopRightRadius:radius}}/>
-  <View style={{position:'absolute',top:Math.min(13,radius*.48),left:.6,width:1,
-   height:Math.min(13,radius*.47),backgroundColor:'rgba(255,255,255,.47)',borderRadius:1}}/>
-  <View style={{position:'absolute',top:Math.min(13,radius*.48),right:.6,width:1,
-   height:Math.min(10,radius*.39),backgroundColor:'rgba(255,255,255,.31)',borderRadius:1}}/>
+/** A symmetrical, low-energy penumbra around the whole silhouette, never a bottom drop shadow. */
+export const webGlassHalo='0 0 2.5px rgba(31,43,53,.15), 0 0 7px rgba(31,43,53,.04)';
+export function glassHaloStyle():ViewStyle{
+ return Platform.OS==='web'?({boxShadow:webGlassHalo} as unknown as ViewStyle):
+  {shadowColor:'#1F2B35',shadowOpacity:.085,shadowOffset:{width:0,height:0},shadowRadius:3,elevation:1};
+}
+
+/**
+ * Hairline speculars run across both horizontal rims, then lose intensity halfway
+ * along each rounded corner. Six short SVG paths, not a full outlined border.
+ * Real iOS Liquid Glass draws its own native optics and never mounts this overlay.
+ */
+export function ReflectiveRim({radius=22,strength=1}:{radius?:number;strength?:number}){
+ const [size,setSize]=useState({width:0,height:0});
+ const unique=useId().replace(/[^a-zA-Z0-9_-]/g,'');
+ const topId='glass-rim-top-'+unique,bottomId='glass-rim-bottom-'+unique;
+ const paths=glassRimPaths(size.width,size.height,radius);
+ return <View pointerEvents="none" testID="glass-specular-rim"
+  accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+  onLayout={e=>{
+   const {width,height}=e.nativeEvent.layout;
+   setSize(old=>old.width===width&&old.height===height?old:{width,height});
+  }}
+  style={{position:'absolute',left:0,right:0,top:0,bottom:0}}>
+  {paths&&<Svg width={size.width} height={size.height}
+   accessible={false} style={{position:'absolute',top:0,left:0}}>
+   <Defs>
+    <LinearGradient id={topId} x1="0%" y1="0%" x2="0%" y2="100%">
+     <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={.93*strength}/>
+     <Stop offset="38%" stopColor="#FFFFFF" stopOpacity={.26*strength}/>
+     <Stop offset="58%" stopColor="#FFFFFF" stopOpacity={0}/>
+     <Stop offset="100%" stopColor="#FFFFFF" stopOpacity={0}/>
+    </LinearGradient>
+    <LinearGradient id={bottomId} x1="0%" y1="0%" x2="0%" y2="100%">
+     <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={0}/>
+     <Stop offset="42%" stopColor="#FFFFFF" stopOpacity={0}/>
+     <Stop offset="63%" stopColor="#FFFFFF" stopOpacity={.24*strength}/>
+     <Stop offset="100%" stopColor="#FFFFFF" stopOpacity={.77*strength}/>
+    </LinearGradient>
+   </Defs>
+   <Path d={paths.top} fill="none" stroke="#FFFFFF" strokeOpacity={.93*strength} strokeWidth={.8}/>
+   <Path d={paths.topLeft} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
+   <Path d={paths.topRight} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
+   <Path d={paths.bottom} fill="none" stroke="#FFFFFF" strokeOpacity={.77*strength} strokeWidth={.7}/>
+   <Path d={paths.bottomLeft} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
+   <Path d={paths.bottomRight} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
+  </Svg>}
  </View>;
 }
-/** No shadows, continuous outlined rims, inner rings, or tinted/blurred icon layers. */
+/** One shared glass-material authority for floating chrome, dialogs and selections. */
 export function GlassSurface({variant='floating',radius=radii.button,interactive=false,style,children,...props}:ViewProps&{
  variant?:GlassVariant;radius?:number;interactive?:boolean;children?:React.ReactNode;
 }){
@@ -58,15 +96,20 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  }
  const fallback:ViewStyle={
   backgroundColor:reduced?tone.solid:tone.fill,
-  borderWidth:0,borderRadius:radius,shadowOpacity:0,elevation:0,
+  borderWidth:0,borderRadius:radius,
+  ...(reduced?{}:glassHaloStyle()),
   ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
    backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
    WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(104%)',
   } as unknown as ViewStyle):{}),
  };
+ // Keep even the selection material optically related to the navigation shell,
+ // but less intense than translucent popup material.
+ const rimStrength=variant==='selection'?0.70:
+  variant==='accent'||variant==='destructive'?0.82:1;
  return <View {...props} style={[fallback,style]}>
-  {variant!=='selection'&&<ReflectiveRim radius={radius}/>}
   {children}
+  {!reduced&&<ReflectiveRim radius={radius} strength={rimStrength}/>}
  </View>;
 }
 
