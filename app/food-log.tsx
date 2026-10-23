@@ -22,6 +22,11 @@ const macros:[NutrientKey,string][]=[
  ['calories',macroColors.calories],['carbohydrates',macroColors.carbohydrates],
  ['total_fat',macroColors.total_fat],['protein',macroColors.protein]];
 const label=(v:number|null|undefined)=>v==null?'—':String(Math.round(v));
+// Called from the Save event only. Never obtain timestamps or randomness during render.
+function newLogStamp(){
+ const createdAt=Date.now();
+ return {id:'log-'+createdAt+'-'+Math.random().toString(36).slice(2),createdAt};
+}
 export default function FoodLogRoute(){
  const {entryId,foodId,day,meal}=useLocalSearchParams<{entryId?:string;foodId?:string;day?:string;meal?:Meal}>();
  const {hydrated}=useDemo();
@@ -76,9 +81,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   const n=enteredGrams;
   if(!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
   try{
+   const stamp=newLogStamp();
    const entry=makeEntry(selected,n,meal,editing?.date??today,
-    editing?.id??'log-'+Date.now()+'-'+Math.random().toString(36).slice(2),
-    editing?.createdAt??Date.now());
+    editing?.id??stamp.id,editing?.createdAt??stamp.createdAt);
    if(editing)updateEntry(entry);else addEntry(entry);
    done();
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
