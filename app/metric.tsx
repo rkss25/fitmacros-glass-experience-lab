@@ -5,11 +5,11 @@ import {useDemo} from '../src/data/demo';
 import {dateKey,widgetLabel} from '../src/domain/logic';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
-import {GlassSurface} from '../src/ui/GlassSurface';
+import {SlidingSelectionFill} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
-import {cardFill,colors,metricColor,spacing} from '../src/ui/tokens';
+import {cardFill,flatTrackFill,colors,metricColor,spacing} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
 import {PeriodNavPill} from '../src/ui/PeriodNavPill';
 import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
@@ -62,9 +62,10 @@ export default function MetricDetail(){
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
  const [pillWidth,setPillWidth]=useState(0);
  const [slide]=useState(()=>new Animated.Value(0));
+ const [indicatorMoving,setIndicatorMoving]=useState(false);
  const [expandedKey,setExpandedKey]=useState(0);
  useEffect(()=>{Animated.spring(slide,{toValue:horizons.indexOf(period),useNativeDriver:true,
-  friction:10,tension:95}).start();},[period,slide]);
+  friction:10,tension:95}).start(({finished})=>{if(finished)setIndicatorMoving(false);});},[period,slide]);
  const intervals=useMemo(()=>chartIntervals(viewAnchor,period),[viewAnchor,period]);
  const points=useMemo(()=>intervals.map(interval=>{
   const end=interval.end>today?today:interval.end;
@@ -105,15 +106,15 @@ export default function MetricDetail(){
   onBack={()=>router.back()} progress={progress}/>}>
   <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
-    backgroundColor:cardFill,flexDirection:'row'}}>
+    backgroundColor:flatTrackFill,flexDirection:'row'}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
     height:41,width:segmentWidth,borderRadius:22,
     transform:[{translateX:slide.interpolate({inputRange:[0,2],outputRange:[0,segmentWidth*2]})}]}}>
-    <GlassSurface radius={22} variant="tabHighlight" testID="period-active-selection"
+    <SlidingSelectionFill radius={22} moving={indicatorMoving} testID="period-active-selection"
      style={{flex:1,borderRadius:22}}/>
    </Animated.View>}
    {horizons.map(name=><Pressable key={name} accessibilityRole="button" accessibilityLabel={name+' view'}
-    accessibilityState={{selected:period===name}} onPress={()=>{setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
+    accessibilityState={{selected:period===name}} onPress={()=>{if(period!==name)setIndicatorMoving(true);setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);setExpandedKey(v=>v+1)}}
     style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
     <Text style={{fontSize:13,fontWeight:period===name?'600':'500',color:colors.ink}}>{name}</Text>
    </Pressable>)}

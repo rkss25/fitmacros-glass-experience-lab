@@ -65,14 +65,14 @@ test('detail charts render a baseline, with bars anchored to it and dates below 
  const chart=page.getByTestId('fixed-trend-chart').filter({visible:true}).last();
  const track=page.getByTestId('metric-period-tabs');
  await expect(track).toHaveCSS('background-color','rgb(246, 247, 248)');
- await expect(track.getByTestId('glass-specular-rim')).toHaveCount(1);
+ await expect(track.getByTestId('glass-specular-rim')).toHaveCount(0);
  const selection=page.getByTestId('period-active-selection');
- await expect(selection.getByTestId('glass-specular-rim').locator('path')).toHaveCount(8);
- await expect(selection).toHaveCSS('backdrop-filter',/blur\(14px\)/);
+ await expect(selection.getByTestId('glass-specular-rim')).toHaveCount(0);
+ await expect(selection).toHaveCSS('backdrop-filter','none');
  const datePeriod=page.getByTestId('insights-period-navigation-pill');
  await expect(datePeriod).toHaveCSS('background-color','rgb(246, 247, 248)');
  await expect(datePeriod.getByTestId('glass-specular-rim')).toHaveCount(0);
- await expect(datePeriod).toHaveCSS('box-shadow','none');
+ await expect(datePeriod).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const baseline=chart.getByTestId('chart-x-axis-baseline');
  const labels=chart.getByTestId('chart-x-labels');
  for(const mode of ['Weekly','Monthly','Yearly']){

@@ -9,10 +9,10 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
-import {GlassSurface} from '../src/ui/GlassSurface';
+import {FlatSelectionFill} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,cardFill} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 
@@ -174,7 +174,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
       </View>
-      <View style={{backgroundColor:'#F5F7F5',borderRadius:17,padding:16,gap:11}}>
+      <View style={{backgroundColor:cardFill,borderRadius:17,padding:16,gap:11}}>
        <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
         {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>
@@ -209,16 +209,16 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    <View style={{flexDirection:'row',gap:9}}>
     <Pressable accessibilityRole="button" onPress={()=>setConfirmDelete(false)}
      style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
       <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
     <Pressable accessibilityRole="button" testID="confirm-delete" onPress={()=>{
      if(editing){deleteEntry(editing.id);done();}
     }} style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <GlassSurface variant="selection" radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
+     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
       <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
-     </GlassSurface>
+     </FlatSelectionFill>
     </Pressable>
    </View>
   </FloatingModal>

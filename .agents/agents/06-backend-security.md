@@ -9,6 +9,10 @@ skills:
   - native-integrations
   - performance-cost-and-reliability
 ---
+
+## CURRENT AUTHORITATIVE MATERIAL + MOTION DECISION (23 OCT 2026)
+MANDATORY BEFORE UI work: `docs/LOCKED_GLASS_MATERIAL_AND_MOTION_2026-10-23.md`. Explicit latest user-approved: matte card #FBFCFD on #EEF0F1 canvas, independent flat tracks; PRESERVE visually successful solid green accent rim; sharp real specular translucent fallback (NOT dull gray borders or stacked white/dark strokes); actual native iOS Liquid Glass; flat-at-rest bottom-nav AND metric period highlighters, moving native glass only on supported iOS and always flat on web/PWA/Android; fluid gently elastic motion without ANY global press-shrink or squishy content cards. Numerical visual/physics tuning requires QA, and user acceptance remains separate. Earlier contradictory 23 Oct `LATEST` or `PENDING` material instructions are historical only. This USER'S NEXT TICKET authorizes the named correction in Lab, not unrelated changes. Follow ONE guarded direct-main Workflow A commit and NEVER write fitmacros-prod.
+
 # 06-backend-security — fitmacros backend-security
 
 ## Binding two-type modal contract

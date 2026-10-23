@@ -5,7 +5,10 @@ export const radii={button:22,card:22,sheet:30} as const;
 export const widgetHeight={daily:112,insights:174,combined:180} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
-export const cardFill='#F6F7F8';
+export const cardFill='#FBFCFD';
+// Flat navigation tracks and date-range controls are NOT ordinary content cards.
+export const flatTrackFill='#F6F7F8';
+export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',

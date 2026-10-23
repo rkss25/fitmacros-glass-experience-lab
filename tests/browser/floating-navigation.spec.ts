@@ -52,7 +52,7 @@ test('Food Logs widgets stay flat and date selection remains solid green',async(
  test.skip(testInfo.project.name!=='mobile','Mobile diary layout');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const widget=page.getByTestId('metric-daily-calories');
- await expect(widget).toHaveCSS('background-color','rgb(246, 247, 248)');
+ await expect(widget).toHaveCSS('background-color','rgb(251, 252, 253)');
  await expect(widget).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const fill=page.getByTestId('date-selection-fill').nth(1);
  await expect(fill).toHaveCSS('background-color','rgb(22, 163, 74)');
@@ -86,12 +86,12 @@ test('shared hairline rims and centered halo reach bottom nav, selection and act
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const capsule=page.getByTestId('floating-bottom-nav').locator('xpath=..');
  await expect(capsule).toHaveCSS('box-shadow',/2[.]5px/);
- await expect(capsule.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(8);
+ await expect(capsule.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(6);
  const selected=page.getByTestId('bottom-indicator-glass');
  await expect(selected.getByTestId('glass-specular-rim')).toHaveCount(0);
- await expect(selected).toHaveCSS('box-shadow','none');
+ await expect(selected).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const header=page.getByTestId('header-action-pill');
  await expect(header).toHaveCSS('box-shadow',/2[.]5px/);
- await expect(header.getByTestId('glass-specular-rim').locator('path')).toHaveCount(8);
+ await expect(header.getByTestId('glass-specular-rim').locator('path')).toHaveCount(6);
  await expect(page.getByTestId('metric-daily-calories').getByTestId('glass-specular-rim')).toHaveCount(0);
 });

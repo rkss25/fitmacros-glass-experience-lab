@@ -67,7 +67,7 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {scale:plusScale,trigger:animatePlus,release:releasePlus}=usePressPop();
+ const {lift:plusLift,trigger:animatePlus,release:releasePlus}=usePressPop();
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
@@ -101,7 +101,7 @@ function NavBar({active}:{active:string}){
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
     onPress={()=>logging.open()} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
-    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
+    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{translateY:plusLift}]}}>
      <GlassSurface variant="solidAccent" radius={32} interactive
       style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
       <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
@@ -132,7 +132,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,trigger}=usePressPop();
+ const {lift,trigger,release}=usePressPop();
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
  useEffect(()=>{
   if(!actions.length)return;
@@ -168,7 +168,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  ];
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
-   onPressIn={nativeActionGlass?undefined:trigger} onPress={()=>handle(action)}
+   onPressIn={nativeActionGlass?undefined:trigger} onPressOut={nativeActionGlass?undefined:release} onPress={()=>handle(action)}
    style={({pressed})=>[nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle,nativeActionGlass?null:pressFeedback(pressed,'icon')]}>
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
@@ -176,7 +176,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
-   transform:Platform.OS==='ios'?undefined:[{scale}]},
+   transform:Platform.OS==='ios'?undefined:[{translateY:lift}]},
    !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>

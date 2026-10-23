@@ -1,10 +1,11 @@
 import React,{useEffect,useId,useState} from 'react';
-import {AccessibilityInfo,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
 import {colors,radii} from './tokens';
 import {glassRimPaths} from './glassRimGeometry';
 import {pressFeedback} from './interactionMotion';
+import {usePressPop} from './usePressPop';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -53,6 +54,7 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
  const [size,setSize]=useState({width:0,height:0});
  const unique=useId().replace(/[^a-zA-Z0-9_-]/g,'');
  const topId='glass-rim-top-'+unique,bottomId='glass-rim-bottom-'+unique;
+ const topEdgeId='glass-neutral-top-'+unique,bottomEdgeId='glass-neutral-bottom-'+unique;
  const paths=glassRimPaths(size.width,size.height,radius);
  const highlight=tone==='accent'?'#C8F8D7':'#FFFFFF';
  const contrast=tone==='accent'?'#086D30':'#4D5B67';
@@ -78,13 +80,27 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
      <Stop offset="63%" stopColor={highlight} stopOpacity={.24*strength}/>
      <Stop offset="100%" stopColor={highlight} stopOpacity={.84*strength}/>
     </LinearGradient>
+    <LinearGradient id={topEdgeId} x1="0%" y1="0%" x2="100%" y2="0%">
+     <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={.12*strength}/>
+     <Stop offset="22%" stopColor="#FFFFFF" stopOpacity={.87*strength}/>
+     <Stop offset="48%" stopColor="#FFFFFF" stopOpacity={.98*strength}/>
+     <Stop offset="79%" stopColor="#ECF8FF" stopOpacity={.72*strength}/>
+     <Stop offset="100%" stopColor="#FFFFFF" stopOpacity={.1*strength}/>
+    </LinearGradient>
+    <LinearGradient id={bottomEdgeId} x1="0%" y1="0%" x2="100%" y2="0%">
+     <Stop offset="0%" stopColor="#FFFFFF" stopOpacity={.07*strength}/>
+     <Stop offset="24%" stopColor="#FFFFFF" stopOpacity={.48*strength}/>
+     <Stop offset="50%" stopColor="#FFFFFF" stopOpacity={.8*strength}/>
+     <Stop offset="78%" stopColor="#EEF8FF" stopOpacity={.44*strength}/>
+     <Stop offset="100%" stopColor="#FFFFFF" stopOpacity={.06*strength}/>
+    </LinearGradient>
    </Defs>
-   <Path d={paths.top} fill="none" stroke={contrast} strokeOpacity={.14*strength} strokeWidth={1.4}/>
-   <Path d={paths.top} fill="none" stroke={highlight} strokeOpacity={.98*strength} strokeWidth={.8}/>
+   {tone==='accent'&&<Path d={paths.top} fill="none" stroke={contrast} strokeOpacity={.14*strength} strokeWidth={1.4}/>}
+   <Path d={paths.top} fill="none" stroke={tone==='accent'?highlight:'url(#'+topEdgeId+')'} strokeOpacity={tone==='accent'?.98*strength:1} strokeWidth={tone==='accent'?.8:1}/>
    <Path d={paths.topLeft} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
    <Path d={paths.topRight} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
-   <Path d={paths.bottom} fill="none" stroke={contrast} strokeOpacity={.12*strength} strokeWidth={1.3}/>
-   <Path d={paths.bottom} fill="none" stroke={highlight} strokeOpacity={.84*strength} strokeWidth={.7}/>
+   {tone==='accent'&&<Path d={paths.bottom} fill="none" stroke={contrast} strokeOpacity={.12*strength} strokeWidth={1.3}/>}
+   <Path d={paths.bottom} fill="none" stroke={tone==='accent'?highlight:'url(#'+bottomEdgeId+')'} strokeOpacity={tone==='accent'?.84*strength:1} strokeWidth={tone==='accent'?.7:.9}/>
    <Path d={paths.bottomLeft} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
    <Path d={paths.bottomRight} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
   </Svg>}
@@ -140,15 +156,19 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;
 }){
+ const {lift,trigger,release}=usePressPop();
+ const material=<GlassSurface variant={variant} interactive={!disabled}
+  style={{flex:1,borderRadius:radii.button,alignItems:'center',justifyContent:'center'}}>{children}</GlassSurface>;
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
   accessibilityState={{disabled}} disabled={disabled} onPress={onPress}
+  onPressIn={trigger} onPressOut={release}
   style={({pressed})=>[
    {minWidth:44,minHeight:44,borderRadius:radii.button},style,
    Platform.OS==='ios'?null:pressFeedback(pressed,'icon')
   ]}>
-  <GlassSurface variant={variant} interactive={!disabled}
-   style={{flex:1,borderRadius:radii.button,alignItems:'center',justifyContent:'center'}}>
-   {children}
-  </GlassSurface>
+  {canNativeGlass?material:
+   <Animated.View style={{flex:1,minWidth:44,minHeight:44,transform:[{translateY:lift}]}}>
+    {material}
+   </Animated.View>}
  </Pressable>;
 }
