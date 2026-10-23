@@ -2,7 +2,6 @@ import React,{useRef,useState} from 'react';
 import {Pressable,Text,View} from 'react-native';
 import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {FloatingModal} from './ModalPresentation';
-import {GlassSurface} from './GlassSurface';
 import {colors,flatCardSurface,spacing} from './tokens';
 import type {Rect} from './modalGeometry';
 
