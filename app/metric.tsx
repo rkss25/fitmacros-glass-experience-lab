@@ -103,7 +103,7 @@ export default function MetricDetail(){
  const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
   [state.entries,intervals]);
  return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
-  onBack={()=>router.back()} progress={progress}/>}>
+  onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
   <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
     backgroundColor:flatTrackFill,flexDirection:'row'}}>

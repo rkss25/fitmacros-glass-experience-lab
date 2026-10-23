@@ -1,9 +1,9 @@
 import {test,expect} from './support/fixtures';
 
-test('weekly Food Logs detail is compact without an inner scroller and period pill sits outside chart card',async({page})=>{
+test('weekly Food Logs detail is fixed and period pill stays outside its chart card',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('metric-daily-calories').click();
- const modal=page.getByTestId('week-detail-floating');
+ const modal=page.getByTestId('week-detail-fixed-modal');
  await expect(modal).toBeVisible();
  await expect(modal.getByTestId('week-navigation-pill')).toBeVisible();
  const card=modal.getByTestId('week-chart-card');
@@ -68,7 +68,7 @@ test('meal more action is inside Total header and Entries divider has equal unin
  await expect(page.getByTestId('meal-actions-Breakfast')).toBeVisible();
 });
 
-test('mobile navigation and period pills use distinct bright floating glass surfaces',async({page},info)=>{
+test('mobile glass nav and matte period pill keep distinct materials',async({page},info)=>{
  test.skip(info.project.name!=='mobile','Floating bottom navigation exists on mobile only');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const nav=page.getByTestId('floating-bottom-nav');
@@ -84,6 +84,7 @@ test('mobile navigation and period pills use distinct bright floating glass surf
  await page.getByTestId('metric-daily-calories').click();
  const period=page.getByTestId('week-navigation-pill').locator('xpath=..');
  await expect(period).toHaveCSS('border-width','0px');
+ await expect(period).toHaveCSS('background-color','rgb(251, 252, 253)');
  await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(251, 252, 253)');
 });
 

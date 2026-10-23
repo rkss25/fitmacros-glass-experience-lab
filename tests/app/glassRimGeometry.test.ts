@@ -57,5 +57,5 @@ test('neutral reflective glass uses single bright optical rims while the approve
  assert.match(motionSrc,/opacity:pressed\?/);
  const cards=readFileSync('src/ui/tokens.ts','utf8');
  assert.match(cards,/cardFill='#FBFCFD'/);
- assert.match(cards,/flatTrackFill='#F6F7F8'/);
+ assert.match(cards,/flatTrackFill=cardFill/);
 });

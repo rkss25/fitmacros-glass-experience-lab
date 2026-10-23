@@ -25,7 +25,7 @@ test('ordinary cards remain quieter than the web Liquid Glass material',()=>{
  const tokens=readFileSync('src/ui/tokens.ts','utf8');
  const glass=readFileSync('src/ui/GlassSurface.tsx','utf8');
  const chrome=readFileSync('src/ui/HeaderChrome.tsx','utf8');
- assert.match(tokens,/cardFill='#F6F7F8'/);
+ assert.match(tokens,/cardFill='#FBFCFD'/);
  assert.match(glass,/floating:\{fill:'rgba\(255,255,255,\.83\)'/);
  assert.match(chrome,/blur\(21px\)/);
  assert.doesNotMatch(chrome,/blur\(38px\)|blur\(23px\)/);

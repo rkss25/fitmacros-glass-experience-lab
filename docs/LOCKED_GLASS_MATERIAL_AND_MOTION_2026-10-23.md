@@ -1,3 +1,7 @@
+# ACTIVE 23 OCT 2026 — VIDEO-VERIFIED MOTION & FIXED FOOD LOG GOAL DETAIL UPDATE
+
+**Read `VIDEO_GROUNDED_GLASS_MOTION_AND_GOAL_DETAIL_2026-10-23.md` FIRST** for the current explicitly approved follow-up correction. It amends (not replaces) `docs/LOCKED_GLASS_MATERIAL_AND_MOTION_2026-10-23.md`. Floating fallback GLASS controls **GROW and SHINE** around their center, spring elastically to rest, and **never translate vertically** as fake feedback; native eligible iOS uses its own system effect. A held Back can expand to a true destination-preview pill; matte #FBFCFD cards and meal rows DIM on press; meal long-press spotlights its snapshot and actual actions; anchored menus spring and settle. Bottom nav has protected 285ms glide and subtle highlight stretch; web/PWA/Android highlight remains FLAT throughout while native eligible iOS turns temporarily into genuine clear glass only during motion. **Both metric-period tab track and date-range navigation use ordinary matte #FBFCFD CARD fill**, not historic #F6F7F8. Food Logs GOAL DETAIL `GoalWeekSheet` MUST use existing FixedModal (read-only Close, no big floating overlay or nav overlap). Existing solid GREEN reflective rim source/appearance untouched. **Native iOS validation explicitly deferred by user** pending corrections; source/CI/Vercel/user visual gates remain separate. Previous contradictory "LATEST"/"no scaling"/"docs only" wording is historical; explicit present user ticket authorized this bounded Lab implementation. **Workflow A direct guarded main ONLY**, no fitmacros-prod writes.
+
 # fitmacros Glass Lab — Locked Material and Motion Recovery Contract
 
 **Locked on:** 23 October 2026 by explicit user direction. **Implementation:** expressly authorized in the user's subsequent Superpowers corrective ticket; delivery is NOT acceptance until the user reviews the deployed result.
@@ -30,7 +34,7 @@
 
 ## Locked motion philosophy
 
-Native-iOS-first material **AND** natural, spring-like interaction language. Other platforms should mimic the **visual and kinetic quality** of iOS Liquid Glass: fluid, responsive, gently bouncy, coherent and precisely controlled. This is a quality target, not an invented exact physics specification.
+Native-iOS-first material **AND** user-approved glass growth-and-shine around center with natural spring-like interaction language. Other platforms should mimic the **visual and kinetic quality** of iOS Liquid Glass: fluid, responsive, gently bouncy, coherent and precisely controlled. This is a quality target, not an invented exact physics specification.
 
 - Native iOS: use real supported system-native glass and native interaction; don't add a second custom spring over system feedback. GlassView itself does not animate app navigation position, date logic or modal transitions.
 - Fallback: implement restrained **purposeful** elastic settling for moving functional glass, menu/modal entrances and appropriate floating button feedback. Preserve original functional transitions and usability.

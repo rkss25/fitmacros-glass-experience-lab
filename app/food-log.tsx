@@ -89,7 +89,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
  }
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Add Food" progress={progress}
-  onBack={()=>router.replace({pathname:'/today',params:{day:today}})}
+  backPreviewLabel="Food Logs" onBack={()=>router.replace({pathname:'/today',params:{day:today}})}
   action={{label:'Manual',onPress:()=>router.push('/manual')}}/>}>
   <View style={{flexDirection:'row',gap:spacing.sm,marginBottom:spacing.base}}>
    <Chip label="Food search" selected={mode==='search'} onPress={()=>setMode('search')}/>

@@ -3,7 +3,7 @@ import {Text,View} from 'react-native';
 import {useDemo} from '../data/demo';
 import {dateKey,widgetLabel} from '../domain/logic';
 import type {Meal,NutrientKey} from '../domain/types';
-import {FloatingModal} from './ModalPresentation';
+import {FixedModal} from './ModalPresentation';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
 import {colors,mealColors,metricColor,radii,flatCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
@@ -42,15 +42,18 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
  });
  const total=active.total;
  const headline=active.hasEntries&&!active.known?'—':displayNumber(total);
- return <FloatingModal visible onClose={onClose} maxWidth={530} title={widgetLabel(metric)} titleIcon={<MetricGlyph metric={metric} size={26} badge/>}
-  testID="week-detail-floating">
+ return <FixedModal visible onClose={onClose} title={widgetLabel(metric)} rightAction="none" dismissLabel="Close"
+  testID="week-detail-fixed-modal">
   <View style={{gap:6,paddingBottom:0}}>
    <View testID="week-consumed-goal" style={{gap:3}}>
-    <View style={{flexDirection:'row',alignItems:'baseline',gap:8}}>
+    <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+     <MetricGlyph metric={metric} size={26} badge/>
+     <View style={{flexDirection:'row',alignItems:'baseline',gap:8,flex:1}}>
      <Text style={{fontSize:25,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
      <Text style={{fontSize:14,color:colors.muted}}>
       {goal==null?' '+unit:' / '+displayNumber(goal)+' '+unit}
      </Text>
+    </View>
     </View>
     <Text style={{fontSize:13,color:colors.muted}}>
      {new Date(selected+'T12:00:00Z').toLocaleDateString('en-US',{
@@ -93,5 +96,5 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
     Partial nutrition: some foods have unreported values.
    </Text>}
   </View>
- </FloatingModal>;
+ </FixedModal>;
 }

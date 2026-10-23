@@ -61,8 +61,8 @@ test('flat selectors and native-only moving system glass share one authority',()
  assert.match(glass,/tabHighlight:/);
  assert.match(shell,/<SlidingSelectionFill radius=/);
  assert.match(shell,/duration:285/);
- assert.match(detail,/<GlassSurface radius=/);
- assert.match(detail,/variant="tabHighlight"/);
+ assert.match(detail,/<SlidingSelectionFill radius=/);
+ assert.match(detail,/moving=\{indicatorMoving\}/);
  assert.match(detail,/testID="metric-period-tabs"/);
  assert.match(source('src/ui/PeriodNavPill.tsx'),/flatCardSurface/);
  assert.doesNotMatch(source('src/ui/PeriodNavPill.tsx'),/GlassSurface/);

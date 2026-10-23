@@ -67,12 +67,15 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {lift:plusLift,trigger:animatePlus,release:releasePlus}=usePressPop();
+ const {scale:plusScale,trigger:animatePlus,release:releasePlus}=usePressPop();
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
+ // The selected material stays flat off-iOS; only its silhouette stretches as it glides.
+ const stretch=position.interpolate({inputRange:[0,.5,1,1.5,2,2.5,3],
+  outputRange:[1,1.09,1,1.09,1,1.09,1],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
@@ -81,7 +84,7 @@ function NavBar({active}:{active:string}){
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:'hidden'}}>
     <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
-     height:57,borderRadius:29,transform:[{translateX}]}}>
+     height:57,borderRadius:29,transform:[{translateX},{scaleX:stretch}]}}>
      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
       style={{flex:1,borderRadius:29}}/>
     </Animated.View>
@@ -101,7 +104,7 @@ function NavBar({active}:{active:string}){
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
     onPress={()=>logging.open()} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
-    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{translateY:plusLift}]}}>
+    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
      <GlassSurface variant="solidAccent" radius={32} interactive
       style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
       <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
@@ -132,7 +135,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {lift,trigger,release}=usePressPop();
+ const {scale,shine,trigger,release}=usePressPop();
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
  useEffect(()=>{
   if(!actions.length)return;
@@ -176,7 +179,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
-   transform:Platform.OS==='ios'?undefined:[{translateY:lift}]},
+   transform:Platform.OS==='ios'?undefined:[{scale}]},
    !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
@@ -185,7 +188,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       {renderButton(button)}
      </GlassView>)}
     </GlassContainer>:
-    <GlassSurface radius={30} interactive halo={false} style={{width:'100%',height:52,borderRadius:30}}>
+    <GlassSurface radius={30} interactive halo={false} shine={shine} style={{width:'100%',height:52,borderRadius:30}}>
      <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
       <View style={{flexDirection:'row',gap:2,padding:4,height:52,width:PILL_WIDTH}}>
        {buttons.map(renderButton)}

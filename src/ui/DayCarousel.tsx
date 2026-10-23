@@ -26,9 +26,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  },[index,highlight]);
  const responder=useMemo(()=>PanResponder.create({
   onStartShouldSetPanResponder:()=>false,
-  onMoveShouldSetPanResponderCapture:(_,g)=>!moving&&Math.abs(g.dx)>12&&
+  onMoveShouldSetPanResponderCapture:(_,g)=>Math.abs(g.dx)>12&&
    Math.abs(g.dx)>Math.abs(g.dy)*1.4,
-  onPanResponderGrant:()=>{offset.stopAnimation();},
+  onPanResponderGrant:()=>{offset.stopAnimation();
+   if(moving){offset.setValue(-viewport);setFlight(null);setMoving(false);}
+  },
   onPanResponderMove:(_,g)=>offset.setValue(
    Math.max(-2*viewport,Math.min(0,-viewport+g.dx))),
   onPanResponderTerminationRequest:()=>false,
@@ -46,9 +48,8 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
    onSelect(decision.selected);
    Animated.timing(offset,{toValue:-viewport*(decision.delta+1),
     duration:190,easing:Easing.out(Easing.cubic),useNativeDriver:true})
-    .start(()=>{
-     setMoving(false);
-     setFlight(null);
+    .start(({finished})=>{
+     if(finished){setMoving(false);setFlight(null);}
     });
   },
   onPanResponderTerminate:()=>{

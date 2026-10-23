@@ -1,19 +1,28 @@
 import {useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform} from 'react-native';
-/** Small positional elasticity for fallback GLASS controls only; never shrink scale. */
+import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+
+/** Optical bloom on fallback glass: grows about its CENTER and catches light.
+ * Native iOS Liquid Glass provides its own interaction and is never over-animated. */
 export function usePressPop(){
- const [lift]=useState(()=>new Animated.Value(0)),reduced=useRef(false);
+ const [scale]=useState(()=>new Animated.Value(1));
+ const [shine]=useState(()=>new Animated.Value(0));
+ const reduced=useRef(false);
  useEffect(()=>{
   let active=true;
   AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)reduced.current=value;}).catch(()=>{});
   const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',value=>{reduced.current=value;});
-  return ()=>{active=false;sub.remove();lift.stopAnimation();};
- },[lift]);
- const animate=(toValue:number)=>{
-  lift.stopAnimation();
-  // Supported iOS glass owns its native tactile response; do not animate over it.
-  if(Platform.OS==='ios'||reduced.current){lift.setValue(0);return;}
-  Animated.spring(lift,{toValue,useNativeDriver:true,friction:toValue===0?9:14,tension:toValue===0?175:230}).start();
+  return ()=>{active=false;sub.remove();scale.stopAnimation();shine.stopAnimation();};
+ },[scale,shine]);
+ const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
+ const animate=(pressed:boolean)=>{
+  scale.stopAnimation();shine.stopAnimation();
+  if(nativeGlass||reduced.current){scale.setValue(1);shine.setValue(0);return;}
+  Animated.parallel([
+   Animated.spring(scale,{toValue:pressed?1.13:1,friction:pressed?13:8,
+    tension:pressed?260:180,useNativeDriver:true}),
+   Animated.timing(shine,{toValue:pressed?.85:0,duration:pressed?95:170,useNativeDriver:true})
+  ]).start();
  };
- return {lift,trigger:()=>animate(-1.4),release:()=>animate(0)};
+ return {scale,shine,trigger:()=>animate(true),release:()=>animate(false)};
 }

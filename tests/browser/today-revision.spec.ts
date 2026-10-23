@@ -31,8 +31,9 @@ test('meal-specific Plus opens focused logging and preserves confirmation meal c
 test('weekly stacked source chart and 37-nutrient totals modal open from diary',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('metric-daily-calories').click();
+ await expect(page.getByTestId('week-detail-fixed-modal')).toBeVisible();
  await expect(page.getByRole('button',{name:'Previous week'})).toBeVisible();
- await page.getByTestId('floating-outside-dismiss').click({position:{x:8,y:8}});
+ await page.getByTestId('week-detail-fixed-modal').getByRole('button',{name:'Close'}).click();
  await page.getByRole('button',{name:'Nutrient Totals'}).click();
  await expect(page.getByTestId('nutrient-totals-fixed-modal')).toBeVisible();
  await expect(page.getByRole('button',{name:'Share Nutrient Totals'})).toBeVisible();
@@ -190,4 +191,41 @@ test('Food Details dirty cancellation does not discard until explicitly confirme
  await page.getByRole('button',{name:'Keep Editing'}).click();
  await expect(sheet).toBeVisible();
  await expect(sheet.getByTestId('food-details-amount')).toHaveValue('1.5');
+});
+
+test('matte goals dim on contact and restore their porcelain surface on release',async({page},info)=>{
+ test.skip(info.project.name!=='desktop','Mouse press and surface feedback');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const tile=page.getByTestId('metric-daily-calories');
+ const rect=await tile.boundingBox();expect(rect).toBeTruthy();
+ await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
+ await page.mouse.down();
+ await expect(tile).toHaveCSS('background-color','rgb(224, 226, 229)');
+ await page.mouse.up();
+ await expect(tile).toHaveCSS('background-color','rgb(251, 252, 253)');
+});
+test('long-pressing a food entry spotlights its snapshot and keeps existing edit and delete actions',async({page},info)=>{
+ test.skip(info.project.name!=='desktop','Mouse-hold contract');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const entry=page.getByRole('button',{name:'Edit Banana'});
+ const box=await entry.boundingBox();expect(box).toBeTruthy();
+ await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);
+ await page.mouse.down();await page.waitForTimeout(480);await page.mouse.up();
+ const popup=page.getByTestId('meal-entry-actions-Breakfast');
+ await expect(popup).toBeVisible();
+ await expect(popup.getByTestId('focused-food-entry')).toContainText('Banana');
+ await expect(popup.getByRole('button',{name:'Edit selected food entry'})).toBeVisible();
+ await expect(popup.getByRole('button',{name:'Delete selected food entry'})).toBeVisible();
+});
+test('metric Back hold reveals a destination pill from its originating Insights route',async({page},info)=>{
+ test.skip(info.project.name!=='desktop','Mouse-hold contract');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Insights',exact:true}).click();
+ await page.getByTestId('metric-insights-calories').click();
+ const back=page.getByRole('button',{name:'Back to previous screen'});
+ const b=await back.boundingBox();expect(b).toBeTruthy();
+ await page.mouse.move(b!.x+b!.width/2,b!.y+b!.height/2);
+ await page.mouse.down();await page.waitForTimeout(540);
+ await expect(back.getByText('Insights')).toBeVisible();
+ await page.mouse.up();
 });

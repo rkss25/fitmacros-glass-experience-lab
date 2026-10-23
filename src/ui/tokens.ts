@@ -7,10 +7,13 @@ export const widgetHeight={daily:112,insights:174,combined:180} as const;
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
 export const cardFill='#FBFCFD';
 // Flat navigation tracks and date-range controls are NOT ordinary content cards.
-export const flatTrackFill='#F6F7F8';
+export const flatTrackFill=cardFill;
+// Only intentional press feedback darkens matte content, never an idle card.
+
 export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
+ cardPressed:'#E0E2E5',
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
  line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',

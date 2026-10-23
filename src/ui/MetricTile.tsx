@@ -4,7 +4,7 @@ import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
 import {dateKey,widgetLabel} from '../domain/logic';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
+import {cardFill,colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
 import {macroStacksForIntervals} from './widgetMath';
 import {weekDates} from './weekCalendar';
 import {TrendChart} from './TrendChart';
@@ -27,8 +27,8 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
   <Pressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
    onPress={onPress}
-   style={{...flatCardSurface,flex:1,
-    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
+   style={({pressed})=>({...flatCardSurface,backgroundColor:pressed?colors.cardPressed:cardFill,flex:1,
+    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'})}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={17}/>
     <Text numberOfLines={1} style={{fontSize:14,fontWeight:'600',color:colors.ink,flex:1}}>
@@ -67,8 +67,8 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
   <Pressable testID={'metric-insights-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' insights'}
    onPress={open}
-   style={{...flatCardSurface,flex:1,
-    paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
+   style={({pressed})=>({...flatCardSurface,backgroundColor:pressed?colors.cardPressed:cardFill,flex:1,
+    paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'})}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={18}/>
     <Text numberOfLines={1} style={{fontSize:15,fontWeight:'600',color:colors.ink,flex:1}}>

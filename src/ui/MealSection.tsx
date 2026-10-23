@@ -17,6 +17,8 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  const [collapsed,setCollapsed]=useState(false);
  const [menuOpen,setMenuOpen]=useState(false);
  const [menuAnchor,setMenuAnchor]=useState<Rect|null>(null);
+ const [entryMenu,setEntryMenu]=useState<LogEntry|null>(null);
+ const [entryAnchor,setEntryAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
  return <View style={{gap:spacing.xs,zIndex:menuOpen?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -59,9 +61,17 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
      <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Edit '+entry.foodName}
+      <Pressable testID={'meal-entry-'+entry.id} accessibilityRole="button"
+       accessibilityLabel={'Edit '+entry.foodName}
+       accessibilityHint="Hold for more food actions"
+       onLongPress={event=>{
+        setEntryAnchor({x:event.nativeEvent.pageX-24,y:event.nativeEvent.pageY-20,width:48,height:42});
+        setEntryMenu(entry);
+       }} delayLongPress={400}
        onPress={()=>onDetails(entry)} style={({pressed})=>[{flex:1,minWidth:0,gap:spacing.xs,
-        paddingVertical:spacing.xs,minHeight:51,justifyContent:'center'},pressFeedback(pressed,'row')]}>
+        padding:spacing.xs,marginHorizontal:-spacing.xs,borderRadius:15,
+        backgroundColor:pressed||entryMenu?.id===entry.id?colors.cardPressed:'transparent',
+        minHeight:51,justifyContent:'center'},pressFeedback(pressed,'row')]}>
        <Text numberOfLines={2} style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
        <Text style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
        <NutrientStrip nutrients={entry.nutrients}/>
@@ -74,6 +84,30 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     </View>)}
    </View></CollapsibleContent>}
   </View>
+  <FloatingModal visible={entryMenu!==null} placement="anchored" anchorRect={entryAnchor}
+   spotlight onClose={()=>setEntryMenu(null)} estimatedHeight={260}
+   testID={'meal-entry-actions-'+meal}>
+   {entryMenu&&<View style={{gap:6}}>
+    <View testID="focused-food-entry" style={{backgroundColor:colors.paper,
+     borderRadius:17,padding:10,gap:5}}>
+     <Text numberOfLines={2} style={{fontSize:14,fontWeight:'600',color:colors.ink}}>{entryMenu.foodName}</Text>
+     <Text style={{fontSize:12,color:colors.muted}}>{displayNumber(entryMenu.grams)} g</Text>
+     <NutrientStrip nutrients={entryMenu.nutrients} compact/>
+    </View>
+    <Pressable accessibilityRole="button" accessibilityLabel="Edit selected food entry"
+     onPress={()=>{const chosen=entryMenu;setEntryMenu(null);if(chosen)onDetails(chosen);}}
+     style={({pressed})=>[{minHeight:48,justifyContent:'center',paddingHorizontal:10,
+      borderRadius:12,backgroundColor:pressed?colors.cardPressed:'transparent'},pressFeedback(pressed,'row')]}>
+     <Text style={{fontSize:14,color:colors.ink}}>Edit</Text>
+    </Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Delete selected food entry"
+     onPress={()=>{const chosen=entryMenu;setEntryMenu(null);if(chosen)onDelete(chosen);}}
+     style={({pressed})=>[{minHeight:48,justifyContent:'center',paddingHorizontal:10,
+      borderRadius:12,backgroundColor:pressed?colors.cardPressed:'transparent'},pressFeedback(pressed,'row')]}>
+     <Text style={{fontSize:14,color:colors.danger}}>Delete</Text>
+    </Pressable>
+   </View>}
+  </FloatingModal>
   <FloatingModal visible={menuOpen} placement="anchored" anchorRef={trigger} anchorRect={menuAnchor}
    onClose={()=>setMenuOpen(false)} estimatedHeight={132} testID={'meal-actions-'+meal}>
    <View style={{gap:1}}>

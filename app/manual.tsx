@@ -32,7 +32,7 @@ export default function ManualFood(){
   router.replace({pathname:'/today',params:{day:selectedDay}});
  }
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Manual food"
-  progress={progress} onBack={()=>router.back()}/>}>
+  progress={progress} backPreviewLabel="Add Food" onBack={()=>router.back()}/>}>
   <FixedModal visible title="Manual food" onClose={()=>router.back()} onConfirm={save}
    dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
    testID="manual-food-fixed-modal">

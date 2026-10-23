@@ -6,14 +6,14 @@ import {colors,spacing} from './tokens';
 import {pressFeedback} from './interactionMotion';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
-export function PageHeader({title,onBack,progress=0,action}:{
- title:string;onBack:()=>void;progress?:number;
+export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
+ title:string;onBack:()=>void;progress?:number;backPreviewLabel?:string;
  action?:{label:string;onPress:()=>void};
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
   style={{height:62,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-  <GlassControl label="Back to previous screen" onPress={onBack} style={{width:44,height:44}}>
+  <GlassControl label="Back to previous screen" holdLabel={backPreviewLabel} onPress={onBack} style={{width:44,height:44}}>
    <ArrowLeft size={22} color={colors.ink}/>
   </GlassControl>
   <View pointerEvents="none" style={{position:'absolute',left:57,right:57,

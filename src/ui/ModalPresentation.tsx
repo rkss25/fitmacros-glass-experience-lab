@@ -38,11 +38,13 @@ type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
+ spotlight?:boolean;
 };
-export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon}:FloatingProps){
+export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
+ const [appearScale]=useState(()=>new Animated.Value(1));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const [closing,setClosing]=useState(false);
@@ -60,9 +62,13 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
-  entrance.setValue(reduceMotion?0:open?8:16);drag.setValue(0);
-  Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:10,tension:105}).start();
- },[visible,open,reduceMotion,entrance,drag]);
+  entrance.setValue(reduceMotion?0:open?16:12);drag.setValue(0);
+  appearScale.setValue(reduceMotion?1:open?.91:.97);
+  Animated.parallel([
+   Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:open?8:10,tension:open?170:120}),
+   Animated.spring(appearScale,{toValue:1,useNativeDriver:true,friction:open?9:11,tension:open?200:125})
+  ]).start();
+ },[visible,open,reduceMotion,entrance,drag,appearScale]);
  useEffect(()=>{
   if(!visible||!open||!anchorRef?.current)return;
   const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>setAnchor({x,y,width:w,height:h}));
@@ -76,9 +82,11 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   if(closing)return;
   setClosing(true);
   if(reduceMotion){setClosing(false);onClose();return;}
-  Animated.timing(entrance,{toValue:open?8:14,duration:motion.floatingExit,useNativeDriver:true})
-   .start(({finished})=>{setClosing(false);if(finished)onClose();});
- },[closing,reduceMotion,onClose,entrance,open]);
+  Animated.parallel([
+   Animated.timing(entrance,{toValue:open?10:14,duration:motion.floatingExit,useNativeDriver:true}),
+   Animated.timing(appearScale,{toValue:open?.96:.98,duration:motion.floatingExit,useNativeDriver:true})
+  ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
+ },[closing,reduceMotion,onClose,entrance,open,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
@@ -106,10 +114,11 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
    paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
-    style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
+    style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+     backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
-    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]}]}>
+    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
      maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:23,overflow:'hidden',padding:open?6:spacing.base}}>
@@ -129,11 +138,11 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
- rightAction?:'check'|'share'|'none';onShare?:()=>void;
+ rightAction?:'check'|'share'|'none';onShare?:()=>void;dismissLabel?:string;
 };
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare}:FixedProps){
+ confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes'}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
@@ -214,7 +223,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
       <ModalHeaderBlur height={FIXED_MODAL_HEADER_HEIGHT} strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...pan.panHandlers} style={{minHeight:68,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
-       <GlassControl label="Cancel changes" onPress={dismiss} style={{width:44,height:44}}>
+       <GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
        <Animated.Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
