@@ -70,9 +70,12 @@ test('flat selectors and native-only moving system glass share one authority',()
 });
 test('meal menu is anchored and delete confirmations only occur on explicit buttons',()=>{
  const meal=source('src/ui/MealSection.tsx'),today=source('app/today.tsx');
- assert.match(meal,/placement="anchored" anchorRef=\{trigger\}/);
- assert.match(meal,/label:'Copy'/);
- assert.match(meal,/label:'Delete All'/);
+ assert.match(meal,/placement="anchored"/);
+ assert.match(meal,/anchorRect=\{entryMenu\?entryAnchor:menuAnchor\}/);
+ assert.match(meal,/'Copy All':'Copy'/);
+ assert.match(meal,/'Move All':'Move'/);
+ assert.match(meal,/'Delete All':'Delete'/);
+ assert.match(meal,/onDeleteAll/);
  assert.match(today,/<FlatSelectionFill radius=/);
  assert.doesNotMatch(today,/backgroundColor:'#E9EAEC'/);
  assert.doesNotMatch(today,/backgroundColor:'#F7E5E6'/);
