@@ -2,12 +2,12 @@ import React from 'react';
 import {Text,View} from 'react-native';
 import {FileSliders} from 'lucide-react-native';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
-import {colors,spacing} from '../src/ui/tokens';
+import {cardFill,colors,spacing} from '../src/ui/tokens';
 
 export default function Simulator(){
  return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader route="/simulator" title="Simulator"
    progress={progress} actions={['settings']}/>}>
-  <View style={{borderRadius:26,backgroundColor:'#FFFFFF',padding:spacing.xl,alignItems:'center',gap:spacing.md,marginTop:spacing.md}}>
+  <View style={{borderRadius:26,backgroundColor:cardFill,padding:spacing.xl,alignItems:'center',gap:spacing.md,marginTop:spacing.md}}>
    <View style={{width:64,height:64,borderRadius:32,backgroundColor:'#FFE8DC',
     alignItems:'center',justifyContent:'center'}}><FileSliders size={31} strokeWidth={2.3} color={colors.accent}/></View>
    <Text style={{fontSize:19,fontWeight:'700',color:colors.ink,textAlign:'center'}}>Simulator is coming to the Lab</Text>

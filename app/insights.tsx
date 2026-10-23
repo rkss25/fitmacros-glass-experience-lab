@@ -9,7 +9,7 @@ import {WidgetManager} from '../src/ui/WidgetManager';
 import {MetricTile} from '../src/ui/MetricTile';
 import {metricDaily} from '../src/ui/metricMath';
 import {weekDates} from '../src/ui/weekCalendar';
-import {colors,spacing} from '../src/ui/tokens';
+import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {pressFeedback} from '../src/ui/interactionMotion';
 function InsightsEdit({onPress}:{onPress:()=>void}){
@@ -51,7 +51,7 @@ export default function Insights(){
    })}
   </View>
   {!state.widgets.length&&<Pressable testID="insight-add" accessibilityRole="button" accessibilityLabel="Add widget"
-   onPress={()=>setEditing(true)} style={{backgroundColor:'#FFFFFF',borderRadius:23,padding:22,alignItems:'center',gap:10}}>
+   onPress={()=>setEditing(true)} style={{...flatCardSurface,borderRadius:23,padding:22,alignItems:'center',gap:10}}>
    <Plus size={24} color={colors.accent}/>
    <Text style={{fontSize:15,color:colors.ink}}>Add your first Insight</Text>
   </Pressable>}

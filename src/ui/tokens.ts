@@ -4,7 +4,9 @@ export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:
 export const radii={button:22,card:22,sheet:30} as const;
 export const widgetHeight={daily:112,insights:174,combined:180} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
-export const flatCardSurface:ViewStyle={backgroundColor:'#FFFFFF',borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
+// Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
+export const cardFill='#F6F7F8';
+export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
  line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',

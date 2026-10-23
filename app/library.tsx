@@ -6,7 +6,7 @@ import {foodCatalog,bundledFoodCount,catalogNote} from '../src/data/catalog';
 import {searchFoods} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
-import {colors,spacing} from '../src/ui/tokens';
+import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
  const router=useRouter();
@@ -37,7 +37,7 @@ export default function Library(){
      fontWeight:category===item?'700':'500'}}>{item}</Text>
    </Pressable>)}
   </View>
-  <View style={{backgroundColor:'#FFFFFF',borderRadius:20,paddingHorizontal:16}}>
+  <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:16}}>
    {result.slice(0,limit).map((food,i)=><Pressable key={food.id} accessibilityRole="button"
     accessibilityLabel={'View '+food.name} onPress={()=>router.push({pathname:'/food-log',params:{foodId:food.id}})}
     style={({pressed})=>({minHeight:78,paddingVertical:13,flexDirection:'row',alignItems:'center',

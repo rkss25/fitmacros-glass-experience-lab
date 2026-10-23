@@ -11,7 +11,7 @@ import {Shell} from '../src/ui/Shell';
 import {GlassSurface} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 
@@ -115,7 +115,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    </Text>
    {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
   </View>
-  <View style={{backgroundColor:'#FFFFFF',borderRadius:20,paddingHorizontal:15}}>
+  <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:15}}>
    {shown.map((food,index)=><Pressable key={food.id} testID={'food-'+food.id}
     accessibilityRole="button" accessibilityLabel={'Select '+food.name} onPress={()=>choose(food)}
     style={({pressed})=>({minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,

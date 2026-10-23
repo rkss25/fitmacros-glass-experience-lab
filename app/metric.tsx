@@ -9,7 +9,7 @@ import {GlassSurface} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
-import {colors,metricColor,spacing} from '../src/ui/tokens';
+import {cardFill,colors,metricColor,spacing} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
 import {PeriodNavPill} from '../src/ui/PeriodNavPill';
 import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
@@ -19,7 +19,7 @@ const validMetrics:Set<string>=new Set(['weight','entries','streak','combined_ma
 const horizons:Period[]=['Weekly','Monthly','Yearly'];
 function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInRange>;metric:NutrientKey}){
  const rows=foodContributors(entries,metric,5);
- return <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
+ return <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
   <View style={{gap:3}}>
    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Food Contributors</Text>
 
@@ -117,7 +117,7 @@ export default function MetricDetail(){
     <Text style={{fontSize:13,fontWeight:period===name?'600':'500',color:colors.ink}}>{name}</Text>
    </Pressable>)}
   </GlassSurface>
-  <View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
+  <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center'}}>
     <MetricGlyph metric={metricKey} size={35} badge/>
     <View style={{gap:3,flex:1}}>
@@ -164,14 +164,14 @@ export default function MetricDetail(){
    onNext={()=>navigatePeriod(1)} nextDisabled={!canNext}/></View>}
   <View key={expandedKey} style={{marginTop:spacing.base}}>
    {isNutrient?<ContributorsCard entries={intervalEntries} metric={metricKey as NutrientKey}/>:
-    metricKey==='combined_macros'?<View style={{backgroundColor:colors.paper,borderRadius:24,
+    metricKey==='combined_macros'?<View style={{backgroundColor:cardFill,borderRadius:24,
      padding:spacing.base,gap:spacing.md}}>
      <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Macro distribution</Text>
      {(['Protein','Carbs','Fats'] as const).map((label,i)=><View key={label} style={{flexDirection:'row',justifyContent:'space-between'}}>
       <Text style={{color:colors.muted}}>{label}</Text>
       <Text style={{color:colors.ink,fontWeight:'600'}}>{displayNumber(combo.percent[i])}%</Text>
      </View>)}
-    </View>:<View style={{backgroundColor:colors.paper,borderRadius:24,padding:spacing.base,gap:spacing.sm}}>
+    </View>:<View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.sm}}>
      <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>
       {metricKey==='streak'?'Logging streak':'Metric details'}
      </Text>

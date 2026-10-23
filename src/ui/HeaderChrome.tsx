@@ -2,58 +2,56 @@ import React from 'react';
 import {Platform,View,type ViewStyle} from 'react-native';
 import Svg,{Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {FIXED_MODAL_HEADER_HEIGHT} from './headerMaterialMath';
 
 type Edge='top';
-// Progressive top-only diffusion; *no* independent bottom navigation blur.
-// Mobile Safari uses graduated masked backdrop filters, not an opaque header.
-// Native iOS uses supported system material with a graduated canvas veil;
-// Android's translucent gradient is a legible, graceful fallback.
-const bands=[
- {name:'soft',radius:12,stops:'black 0%,rgba(0,0,0,.99) 42%,rgba(0,0,0,.86) 68%,rgba(0,0,0,.38) 90%,transparent 100%'},
- {name:'medium',radius:23,stops:'black 0%,rgba(0,0,0,.99) 34%,rgba(0,0,0,.88) 57%,rgba(0,0,0,.51) 79%,transparent 100%'},
- {name:'strong',radius:38,stops:'black 0%,rgba(0,0,0,.98) 30%,rgba(0,0,0,.90) 52%,rgba(0,0,0,.60) 72%,rgba(0,0,0,.17) 91%,transparent 100%'}
-] as const;
-const tintStops='black 0%,rgba(0,0,0,.98) 25%,rgba(0,0,0,.76) 56%,rgba(0,0,0,.3) 82%,transparent 100%';
-const mask=(stops:string)=>'linear-gradient(to bottom,'+stops+')';
+// One gentle, scroll-triggered optical layer replaces three permanently stacked heavy blurs.
+// Mask opacity eases away before the content area; it is never a painted opaque header.
+const opticalMask='linear-gradient(to bottom,rgba(0,0,0,.86) 0%,rgba(0,0,0,.8) 28%,rgba(0,0,0,.45) 64%,transparent 100%)';
+const tintMask='linear-gradient(to bottom,rgba(0,0,0,.72) 0%,rgba(0,0,0,.42) 48%,transparent 100%)';
 
-export function EdgeBlur({edge,height}:{edge:Edge;height:number}){
+export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;strength?:number}){
+ const amount=Math.max(0,Math.min(1,strength));
+ if(amount<=.001)return null;
  const web=Platform.OS==='web';
  return <View testID={edge+'-navigation-blur'} pointerEvents="none" style={{
-  position:'absolute',left:0,right:0,top:0,height,overflow:'hidden',backgroundColor:'transparent'
+  position:'absolute',left:0,right:0,top:0,height,overflow:'hidden',
+  backgroundColor:'transparent',opacity:web?amount:1
  }}>
   {web?<>
-   {bands.map(band=><View key={band.name} testID={edge+'-blur-'+band.name}
-    pointerEvents="none" style={{
-     position:'absolute',top:0,bottom:0,left:0,right:0,
-     backgroundColor:'rgba(238,240,241,.012)',
-     backdropFilter:'blur('+band.radius+'px)',WebkitBackdropFilter:'blur('+band.radius+'px)',
-     maskImage:mask(band.stops),WebkitMaskImage:mask(band.stops)
-    } as unknown as ViewStyle}/>)}
+   <View testID={edge+'-blur-optical'} pointerEvents="none" style={{
+    position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:'transparent',
+    backdropFilter:'blur(11px)',WebkitBackdropFilter:'blur(11px)',
+    maskImage:opticalMask,WebkitMaskImage:opticalMask
+   } as unknown as ViewStyle}/>
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:'rgba(238,240,241,.15)',
-    maskImage:mask(tintStops),WebkitMaskImage:mask(tintStops)
+    backgroundColor:'rgba(238,240,241,.055)',
+    maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
-   {Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
-    <GlassView glassEffectStyle="regular" tintColor="#EEF0F1"
-     style={{position:'absolute',top:0,left:0,right:0,height:'78%'}}/>}
+   {Platform.OS==='ios'&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
+    <GlassView glassEffectStyle="regular" tintColor="#F6F7F8"
+     style={{position:'absolute',top:0,left:0,right:0,height:'76%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
-     <LinearGradient id="header-gradual-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <Stop offset="0%" stopColor="#EEF0F1" stopOpacity={.94}/>
-      <Stop offset="42%" stopColor="#EEF0F1" stopOpacity={.73}/>
-      <Stop offset="74%" stopColor="#EEF0F1" stopOpacity={.31}/>
+     <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <Stop offset="0%" stopColor="#EEF0F1" stopOpacity={.19*amount}/>
+      <Stop offset="43%" stopColor="#EEF0F1" stopOpacity={.10*amount}/>
+      <Stop offset="78%" stopColor="#EEF0F1" stopOpacity={.025*amount}/>
       <Stop offset="100%" stopColor="#EEF0F1" stopOpacity={0}/>
      </LinearGradient>
     </Defs>
-    <Rect width="100%" height="100%" fill="url(#header-gradual-conceal)"/>
+    <Rect width="100%" height="100%" fill="url(#header-subtle-conceal)"/>
    </Svg>
   </>}
  </View>;
 }
-export function ModalHeaderBlur({height=82}:{height?:number}){
+/** The fixed-sheet optical boundary ends at the 68px header/button row, not below it. */
+export function ModalHeaderBlur({height=FIXED_MODAL_HEADER_HEIGHT,strength=0}:{
+ height?:number;strength?:number;
+}){
  return <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,height,zIndex:0}}>
-  <EdgeBlur edge="top" height={height}/>
+  <EdgeBlur edge="top" height={height} strength={strength}/>
  </View>;
 }

@@ -13,10 +13,10 @@ import {pressFeedback} from './interactionMotion';
  */
 export type GlassVariant='floating'|'quiet'|'selection'|'popup'|'accent'|'destructive';
 const surface={
- floating:{fill:'rgba(255,255,255,.78)',solid:'#FFFFFF',tint:'#FFFFFF',blur:21},
- quiet:{fill:'rgba(250,251,252,.76)',solid:'#FAFBFC',tint:'#FFFFFF',blur:14},
+ floating:{fill:'rgba(255,255,255,.83)',solid:'#FFFFFF',tint:'#FFFFFF',blur:19},
+ quiet:{fill:'rgba(252,253,254,.78)',solid:'#FCFDFE',tint:'#FFFFFF',blur:13},
  selection:{fill:'rgba(157,162,171,.19)',solid:'#E3E5E7',tint:'#D1D4D8',blur:0},
- popup:{fill:'rgba(250,251,252,.85)',solid:'#FAFBFC',tint:'#FFFFFF',blur:26},
+ popup:{fill:'rgba(251,252,253,.73)',solid:'#FBFCFD',tint:'#FFFFFF',blur:18},
  accent:{fill:'rgba(229,247,235,.91)',solid:'#E5F7EB',tint:'#E5F7EB',blur:8},
  destructive:{fill:'rgba(253,237,238,.95)',solid:'#FDEDEE',tint:'#FDEDEE',blur:8},
 } as const;
@@ -53,7 +53,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
   backgroundColor:reduced?tone.solid:tone.fill,
   borderWidth:0,borderRadius:radius,shadowOpacity:0,elevation:0,
   ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
-   backdropFilter:'blur('+tone.blur+'px) saturate(118%)',
+   backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
    WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(118%)',
   } as unknown as ViewStyle):{}),
  };

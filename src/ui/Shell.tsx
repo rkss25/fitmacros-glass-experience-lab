@@ -12,6 +12,7 @@ import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {pressFeedback} from './interactionMotion';
 import {EdgeBlur} from './HeaderChrome';
+import {scrollBlurStrength} from './headerMaterialMath';
 import {FloatingModal} from './ModalPresentation';
 import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
@@ -261,6 +262,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  // Top blur extends beyond the title/action pill, then falls off continuously.
  // Geometry: progressive concealment ends just before the date strip starts.
  const fadeBottom=contentTop-10;
+ // No blur at rest. Gradually diffuse only when scrolling content reaches the header.
+ const blurStrength=scrollBlurStrength(scrollY,Math.max(12,contentTop-68),60);
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}
@@ -279,7 +282,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:3,paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
-   <EdgeBlur edge="top" height={fadeBottom}/>
+   <EdgeBlur edge="top" height={fadeBottom} strength={blurStrength}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
    </View>

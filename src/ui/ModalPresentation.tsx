@@ -3,6 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share2,X} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
+import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
 import {GlassControl,GlassSurface,ReflectiveRim} from './GlassSurface';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,spacing} from './tokens';
@@ -135,11 +136,12 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
  const [lastVisible,setLastVisible]=useState(visible);
+ const [blurOffset,setBlurOffset]=useState(0);
  // React-recommended guarded prop/state synchronization during render:
  // mount immediately on reopen; leave mounted while the exit animation completes.
  if(lastVisible!==visible){
   setLastVisible(visible);
-  if(visible){setMounted(true);setDiscard(false);}
+  if(visible){setMounted(true);setDiscard(false);setBlurOffset(0);}
  }
  const wasOpen=useRef(false);
  const [drag]=useState(()=>new Animated.Value(0)),[sheetY]=useState(()=>new Animated.Value(height));
@@ -151,6 +153,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
   if(visible){
    if(!wasOpen.current){
     wasOpen.current=true;
+    scrollY.setValue(0);
     sheetY.setValue(reduceMotion?0:sheetHeight);
     Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:280,
      easing:Easing.out(Easing.cubic),useNativeDriver:true}).start();
@@ -160,7 +163,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
    Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:230,useNativeDriver:true})
     .start(({finished})=>{if(finished)setMounted(false);});
   }
- },[visible,mounted,sheetY,sheetHeight,reduceMotion]);
+ },[visible,mounted,sheetY,sheetHeight,reduceMotion,scrollY]);
  useEffect(()=>{
   if(!visible)drag.setValue(0);
  },[visible,drag]);
@@ -199,13 +202,14 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
       onScroll={e=>{
        const y=e.nativeEvent.contentOffset.y;
        scrollY.setValue(y);
+       setBlurOffset(y);
        setScrollAtTop(y<=1);
       }}
       contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg,
        paddingTop:78}}>{children}</ScrollView>:
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:78}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={114}/>
+      <ModalHeaderBlur height={FIXED_MODAL_HEADER_HEIGHT} strength={scrollBlurStrength(blurOffset,8,48)}/>
       <View {...pan.panHandlers} style={{minHeight:68,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
        <GlassControl label="Cancel changes" onPress={dismiss} style={{width:44,height:44}}>

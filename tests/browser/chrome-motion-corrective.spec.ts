@@ -19,44 +19,45 @@ test('the top-action glass pill keeps one DOM instance across all four screens',
  await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Food Log',exact:true}).click();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
 });
-test('calibrated top-only blur fades below header and separate bottom blur is absent',async({page},info)=>{
+test('top diffusion is absent at rest, gradually appears under scroll, and stays subtle',async({page},info)=>{
  test.skip(info.project.name!=='mobile','Mobile chrome');
  await page.goto('/');await page.getByTestId('demo-enter').click();
- const data=await page.evaluate(()=>{
-  const top=document.querySelector('[data-testid="top-navigation-blur"]') as HTMLElement;
-  const selected=document.querySelector('[data-testid="date-selection-fill"]') as HTMLElement;
-  const layers=['soft','medium','strong'].map(name=>{
-   const el=top.querySelector('[data-testid="top-blur-'+name+'"]') as HTMLElement;
-   return {filter:getComputedStyle(el).backdropFilter,mask:getComputedStyle(el).maskImage};
-  });
-  const tint=top.querySelector('[data-testid="top-blur-tint"]') as HTMLElement;
-  return {fadeEnd:top.getBoundingClientRect().bottom,
-   selectedStart:selected.getBoundingClientRect().top,layers,
-   tint:getComputedStyle(tint).maskImage,
-   rootColor:getComputedStyle(top).backgroundColor};
- });
- expect(data.fadeEnd).toBeLessThan(data.selectedStart-5);
- expect(data.selectedStart-data.fadeEnd).toBeLessThan(35);
- expect(data.layers.map(x=>x.filter)).toEqual(['blur(12px)','blur(23px)','blur(38px)']);
- // Computed CSS may omit the default 'to bottom' direction while retaining the gradient.
- expect(data.layers.every(x=>x.mask.startsWith('linear-gradient(')&&x.mask.includes('rgba('))).toBe(true);
- expect(data.tint).toMatch(/^linear-gradient\(/);
- expect(data.tint).toContain('100%');
- expect(data.tint).toContain('rgba(0, 0, 0, 0)');
- expect(data.rootColor).toBe('rgba(0, 0, 0, 0)');
+ const blur=page.getByTestId('top-navigation-blur');
+ const scroller=page.getByTestId('screen-scroll');
+ await expect(blur).toHaveCount(0);
  await expect(page.getByTestId('bottom-navigation-blur')).toHaveCount(0);
  const pages=page.getByTestId('weekly-date-page');
  await expect(pages).toHaveCount(3);
  for(const panel of await pages.all())expect(await panel.evaluate(el=>getComputedStyle(el).overflow)).toBe('hidden');
- const scroller=page.getByTestId('screen-scroll');
- await scroller.evaluate(el=>{el.scrollTop=94;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ const move=async(y:number)=>scroller.evaluate((el,y)=>{
+  el.scrollTop=y;el.dispatchEvent(new Event('scroll',{bubbles:true}));
+ },y);
+ await move(68);
+ await expect(blur).toBeVisible();
+ const early=await blur.evaluate(el=>parseFloat(getComputedStyle(el).opacity));
+ expect(early).toBeGreaterThan(0);
+ expect(early).toBeLessThan(1);
+ const optical=blur.getByTestId('top-blur-optical');
+ await expect(optical).toHaveCSS('backdrop-filter','blur(11px)');
+ const style=await optical.evaluate(el=>({mask:getComputedStyle(el).maskImage,
+  background:getComputedStyle(el).backgroundColor}));
+ expect(style.mask).toContain('linear-gradient(');
+ expect(style.mask).toContain('rgba(');
+ expect(style.background).toBe('rgba(0, 0, 0, 0)');
+ await expect(blur.getByTestId('top-blur-strong')).toHaveCount(0);
+ await expect(blur.getByTestId('top-blur-medium')).toHaveCount(0);
+ const tint=blur.getByTestId('top-blur-tint');
+ await expect(tint).toHaveCSS('background-color','rgba(238, 240, 241, 0.055)');
+ await move(94);
+ const late=await blur.evaluate(el=>parseFloat(getComputedStyle(el).opacity));
+ expect(late).toBeGreaterThan(early);
  await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
- await scroller.evaluate(el=>{el.scrollTop=180;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await move(180);
  await expect(page.getByTestId('compact-header-date')).toBeVisible();
- await scroller.evaluate(el=>{el.scrollTop=0;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
+ await move(0);
+ await expect(blur).toHaveCount(0);
  await expect(page.getByTestId('compact-header-date')).toHaveCount(0);
 });
-
 test('detail charts render a baseline, with bars anchored to it and dates below it',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByRole('button',{name:'Insights',exact:true}).click();
