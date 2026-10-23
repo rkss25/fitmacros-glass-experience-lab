@@ -10,7 +10,6 @@ import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
-import {pressFeedback} from './interactionMotion';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength} from './headerMaterialMath';
 import {FloatingModal} from './ModalPresentation';
