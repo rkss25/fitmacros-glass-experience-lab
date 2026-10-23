@@ -2,6 +2,12 @@
 name: adaptive-cross-platform-ui
 description: "Use for any destination on desktop, mobile browser, PWA, iOS or Android."
 ---
+
+## NEW 23 OCT 2026 — BINDING APPROVAL-ONLY RECOVERY GATE
+Read docs/VISUAL_RECOVERY_APPROVAL_AND_NEXT_SESSION_2026-10-23.md FIRST; it SUPERSEDES older conflicting "latest" material text. The current authorization covers documentation and mirrored skills ONLY. Complaint/screenshot/discussion/handoff is NOT approval to change UI or source. Discuss design first, then require explicit, newly granted named-scope implementation approval before code. User REJECTED generic button SHRINK, dull card fill, thick stacked translucent glass rims and always-glass period highlighter. APPROVED/PROTECT solid-green accent rim; flat date range and metric period TRACK; bottom-nav AND metric highlighters flat at rest everywhere, web/PWA/Android flat during slides, genuine eligible native iOS Liquid Glass only in motion. Card HEX, corrected neutral rim technique, web motion parameters remain PENDING. Baseline app SHA e67880ca9afa0ebef2bc29ad816552ed949f4f81, browser 80 pass/4 fail/17 skip; Vercel READY not visually approved, native visual QA NOT TESTED. Workflow A guarded direct main on approved scope only; never fitmacros-prod. .agents/.claude mirrors byte identical.
+
+SPECIALIST: Desktop web has dedicated layout; protect it. Native eligible iOS only gets clear GlassView during selector slide; web/PWA/Android selectors stay flat. Preserve date, charts, normal content and native evidence status.
+
 # adaptive-cross-platform-ui
 
 ## Binding modal presentation contract

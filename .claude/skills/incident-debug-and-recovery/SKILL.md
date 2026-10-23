@@ -2,6 +2,12 @@
 name: incident-debug-and-recovery
 description: "Use on broken web/native UX, failed CI or unexpected production-like incident."
 ---
+
+## MANDATORY 2026-10-23 APPROVAL GATE — LATEST USER OVERRIDE
+Read docs/VISUAL_RECOVERY_APPROVAL_AND_NEXT_SESSION_2026-10-23.md before any older guidance. User requests DOCS/SKILLS/HANDOFF ONLY at present. No UI edits, tests, deployments, rollbacks, motion changes or implementation unless user later gives EXPLICIT named-scope approval following design discussion. REJECTED: cheap shrink press, stacked ugly neutral-glass rims, gray-on-gray dull content cards, permanent glass metric tab. LOCKED: solid-green accent rim visually approved; flat metric track/date-range; bottom and metric indicators flat at rest on ALL platforms, only moving TRUE native Liquid Glass on supported native iOS, web/PWA/Android always flat. Native Apple press bouncy; web/Android spring values NOT YET APPROVED. Exact card HEX and transparent rim not chosen. Protected: desktop responsive UI, date/nutrients/USDA, 285ms nav glide, fitmacros-prod. Baseline e67880ca9afa0ebef2bc29ad816552ed949f4f81: Vercel READY but user rejects visuals, browser QA 80 PASS 4 FAIL 17 SKIP, actual native UI NOT TESTED. .agents/.claude mirrors EXACT; Workflow A one guarded main commit after authorization.
+
+SPECIALIST: Compare live visual against last user-approved baseline, isolate cause, avoid stacked fixes. A transparent zero-shadow CSS serialization may require assertion change only AFTER verifying no real shadow. Weekly swipe and desktop Widget Manager are not automatically test-only defects.
+
 # incident-debug-and-recovery
 
 ## Binding modal presentation contract
