@@ -47,10 +47,10 @@ test('all fallback glass shares six hairlines and a centered halo; genuine iOS g
 
 test('neutral reflective glass uses single bright optical rims while the approved accent path stays protected',()=>{
  const src=readFileSync('src/ui/GlassSurface.tsx','utf8');
- assert.match(src,/const topEdgeId='glass-neutral-top-'/);
+ assert.doesNotMatch(src,/glass-neutral-top|glass-neutral-bottom|#647682|#758591/);
  assert.match(src,/tone==='accent'&&<Path d=\{paths\.top\}/);
  assert.match(src,/tone==='accent'&&<Path d=\{paths\.bottom\}/);
- assert.match(src,/stroke=\{tone==='accent'\?highlight:'url\(#'\+topEdgeId\+'\)'\}/);
+ assert.match(src,/stroke=\{highlight\}/);
  assert.match(src,/variant==='solidAccent'\?'accent':'neutral'/);
  const motionSrc=readFileSync('src/ui/interactionMotion.ts','utf8');
  assert.doesNotMatch(motionSrc,/transform:\[\{scale:/);

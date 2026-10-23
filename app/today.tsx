@@ -9,7 +9,8 @@ import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} fr
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {MealSection} from '../src/ui/MealSection';
 import {MealCopySheet} from '../src/ui/MealCopySheet';
-import {copyMealEntriesForDays,mealEntryIds} from '../src/domain/mealBulk';
+import {MealMoveSheet} from '../src/ui/MealMoveSheet';
+import {copyMealEntriesForDays,mealEntryIds,moveMealEntries} from '../src/domain/mealBulk';
 import {DayCarousel} from '../src/ui/DayCarousel';
 import {MetricTile} from '../src/ui/MetricTile';
 import {displayNumber} from '../src/ui/metricMath';
@@ -44,7 +45,8 @@ function Diary({initialDay}:{initialDay:string}){
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
- const [copyMealChoice,setCopyMealChoice]=useState<Meal|null>(null);
+ const [copyMealChoice,setCopyMealChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
+ const [moveChoice,setMoveChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
@@ -60,15 +62,26 @@ function Diary({initialDay}:{initialDay:string}){
  const widgetWidth=(goalsWidth-spacing.widgetGap)/2;
  const add=(meal:Meal)=>logging.open({day:selected,meal});
  const mealEntries=(meal:Meal)=>entries.filter(e=>e.meal===meal);
- const performCopy=(meal:Meal,days:string[])=>{
-  const copies=copyMealEntriesForDays(mealEntries(meal),days,selected);
+ const chosenEntries=(choice:{meal:Meal;entryId?:string})=>
+  mealEntries(choice.meal).filter(entry=>!choice.entryId||entry.id===choice.entryId);
+ const performCopy=(choice:{meal:Meal;entryId?:string},days:string[])=>{
+  const selectedFoods=chosenEntries(choice);
+  const copies=copyMealEntriesForDays(selectedFoods,days,selected);
   if(copies.length){
    addEntries(copies);
    const destinations=new Set(copies.map(entry=>entry.date)).size;
-   setCopyFeedback(mealEntries(meal).length+' '+(mealEntries(meal).length===1?'entry':'entries')+
+   setCopyFeedback(selectedFoods.length+' '+(selectedFoods.length===1?'entry':'entries')+
     ' copied to '+destinations+' '+(destinations===1?'day':'days'));
   }
   setCopyMealChoice(null);
+ };
+ const performMove=(choice:{meal:Meal;entryId?:string},date:string,meal:Meal)=>{
+  if(date===selected&&meal===choice.meal)return;
+  const source=moveMealEntries(chosenEntries(choice),date,meal);
+  for(const entry of source)updateEntry(entry);
+  setCopyFeedback(source.length+' '+(source.length===1?'entry':'entries')+
+   ' moved to '+meal+' on '+formatLogDate(date));
+  setMoveChoice(null);
  };
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbs '+displayNumber(totals.carbohydrates)+' g · Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Food Logs"
@@ -107,7 +120,10 @@ function Diary({initialDay}:{initialDay:string}){
     const foods=entries.filter(e=>e.meal===meal).sort((a,b)=>a.createdAt-b.createdAt);
     return <MealSection key={meal} meal={meal} foods={foods} totals={foods.length?aggregate(foods):null}
      onAdd={()=>add(meal)} onDetails={setFood} onDelete={setPendingDelete}
-     onCopy={()=>setCopyMealChoice(meal)} onDeleteAll={()=>setPendingDeleteMeal(meal)}/>;
+     onCopy={()=>setCopyMealChoice({meal})} onMove={()=>setMoveChoice({meal})}
+     onCopyEntry={entry=>setCopyMealChoice({meal,entryId:entry.id})}
+     onMoveEntry={entry=>setMoveChoice({meal,entryId:entry.id})}
+     onDeleteAll={()=>setPendingDeleteMeal(meal)}/>;
    })}
   </View>
   </View>
@@ -117,9 +133,12 @@ function Diary({initialDay}:{initialDay:string}){
    <Text accessibilityRole="alert" style={{color:colors.forestDeep,fontSize:13}}>{copyFeedback} · Dismiss</Text>
   </Pressable>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
-  {copyMealChoice!==null&&<MealCopySheet key={copyMealChoice+'-'+selected} meal={copyMealChoice} day={selected}
-   count={mealEntries(copyMealChoice).length} onClose={()=>setCopyMealChoice(null)}
-   onCopy={days=>performCopy(copyMealChoice,days)}/>}
+  {copyMealChoice!==null&&<MealCopySheet key={copyMealChoice.meal+'-'+(copyMealChoice.entryId??'all')+'-'+selected}
+   meal={copyMealChoice.meal} day={selected} count={chosenEntries(copyMealChoice).length}
+   onClose={()=>setCopyMealChoice(null)} onCopy={days=>performCopy(copyMealChoice,days)}/>}
+  {moveChoice!==null&&<MealMoveSheet key={moveChoice.meal+'-'+(moveChoice.entryId??'all')+'-'+selected}
+   sourceMeal={moveChoice.meal} sourceDay={selected} count={chosenEntries(moveChoice).length}
+   onClose={()=>setMoveChoice(null)} onMove={(date,meal)=>performMove(moveChoice,date,meal)}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
   <FoodDetailsSheet entry={food} onClose={()=>setFood(null)}
    onSave={updated=>{updateEntry(updated);setFood(null);}}/>

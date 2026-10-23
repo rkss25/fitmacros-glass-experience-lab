@@ -61,6 +61,9 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      {goal!=null?' · Consumed / Goal':''}
     </Text>
    </View>
+   <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
+    label={periodRangeLabel(selected,'Weekly')}
+    onPrevious={()=>navigate(-1)} onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
    <View testID="week-meal-legend" style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:6}}>
     {MEALS.map((meal,i)=>{
      const amount=active.parts[i]??0;
@@ -89,9 +92,6 @@ function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:Nutrient
      selectedIndex={data.findIndex(item=>item.date===selected)}
      onSelect={i=>{if(!data[i]!.future)setSelected(data[i]!.date);}}/>
    </View>
-   <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
-    label={periodRangeLabel(selected,'Weekly')}
-    onPrevious={()=>navigate(-1)} onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
    {active.partial&&<Text style={{fontSize:12,color:colors.muted}}>
     Partial nutrition: some foods have unreported values.
    </Text>}

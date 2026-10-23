@@ -1,6 +1,6 @@
-import React,{useRef,useState} from 'react';
-import {Pressable,Text,View} from 'react-native';
-import {Copy,Ellipsis,Trash2} from 'lucide-react-native';
+import React,{useEffect,useRef,useState} from 'react';
+import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
+import {Copy,Ellipsis,ArrowRightLeft,Trash2} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
@@ -9,22 +9,89 @@ import {colors,flatCardSurface,spacing} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 import {pressFeedback} from './interactionMotion';
+import {useMattePress} from './useMattePress';
+import {usePressPop} from './usePressPop';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
- onCopy:()=>void;onDeleteAll:()=>void};
-export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onDeleteAll}:Props){
+ onCopy:()=>void;onMove:()=>void;onDeleteAll:()=>void;
+ onCopyEntry:(entry:LogEntry)=>void;onMoveEntry:(entry:LogEntry)=>void;};
+const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
+const noSelection=Platform.OS==='web'?({userSelect:'none',WebkitUserSelect:'none'} as unknown as ViewStyle):{};
+
+function FoodEntryRow({entry,onDetails,onHold,focused}:{
+ entry:LogEntry;onDetails:()=>void;onHold:(x:number,y:number)=>void;focused:boolean;
+}){
+ const {color,trigger,release,runAction}=useMattePress();
+ const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const didHold=useRef(false);
+ useEffect(()=>()=>{if(holdTimer.current)clearTimeout(holdTimer.current);},[]);
+ return <AnimatedPressable testID={'meal-entry-'+entry.id} accessibilityRole="button"
+  accessibilityLabel={'Edit '+entry.foodName} accessibilityHint="Hold for food actions"
+  onPressIn={e=>{
+   trigger();didHold.current=false;
+   const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
+   if(holdTimer.current)clearTimeout(holdTimer.current);
+   holdTimer.current=setTimeout(()=>{didHold.current=true;onHold(x,y);},400);
+  }}
+  onPressOut={()=>{if(holdTimer.current)clearTimeout(holdTimer.current);release();}}
+  onPress={()=>{if(!didHold.current)runAction(onDetails);}}
+  style={{width:'100%',minHeight:76,borderRadius:16,
+   paddingHorizontal:12,paddingVertical:11,gap:5,justifyContent:'center',
+   backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
+  <Text selectable={false} numberOfLines={2}
+   style={{fontSize:15,fontWeight:'500',color:colors.ink,...noSelection}}>{entry.foodName}</Text>
+  <Text selectable={false} style={{fontSize:12,color:colors.muted,...noSelection}}>{displayNumber(entry.grams)} g</Text>
+  <NutrientStrip nutrients={entry.nutrients}/>
+ </AnimatedPressable>;
+}
+function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
+ label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;
+}){
+ const {scale,shine,trigger,release,runAction}=usePressPop();
+ const small=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.035],extrapolate:'clamp'});
+ return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
+  onPressIn={trigger} onPressOut={release} onPress={()=>runAction(onPress)}
+  style={{minHeight:50}}>
+  <Animated.View style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
+   flexDirection:'row',alignItems:'center',gap:11,transform:[{scale:small}]}}>
+   <Animated.View pointerEvents="none" style={{position:'absolute',top:2,bottom:2,left:3,right:3,
+    borderRadius:12,backgroundColor:'rgba(255,255,255,.42)',opacity:shine}}/>
+   <Icon size={18} strokeWidth={1.9} color={color}/>
+   <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
+  </Animated.View>
+ </Pressable>;
+}
+export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry}:Props){
  const [collapsed,setCollapsed]=useState(false);
  const [menuOpen,setMenuOpen]=useState(false);
  const [menuAnchor,setMenuAnchor]=useState<Rect|null>(null);
  const [entryMenu,setEntryMenu]=useState<LogEntry|null>(null);
  const [entryAnchor,setEntryAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
- return <View style={{gap:spacing.xs,zIndex:menuOpen?10:0}}>
+ const {scale:moreScale,shine:moreShine,trigger:moreDown,release:moreUp,runAction:moreAction}=usePressPop();
+ const smallMore=moreScale.interpolate({inputRange:[1,1.13],outputRange:[1,1.07],extrapolate:'clamp'});
+ const closeMenus=()=>{setMenuOpen(false);setEntryMenu(null);};
+ const openBulk=(x:number,y:number)=>{
+  if(menuOpen){setMenuOpen(false);return;}
+  if(trigger.current&&typeof trigger.current.measureInWindow==='function'){
+   trigger.current.measureInWindow((px,py,width,height)=>{setMenuAnchor({x:px,y:py,width,height});setMenuOpen(true);});
+  }else{setMenuAnchor({x:x-22,y:y-22,width:44,height:44});setMenuOpen(true);}
+ };
+ const bulk=entryMenu===null;
+ const menuItems=[
+  {label:bulk?'Copy All':'Copy',accessibilityLabel:bulk?'Copy '+meal+' entries':'Copy selected food entry',
+   Icon:Copy,color:colors.ink,action:()=>{const chosen=entryMenu;closeMenus();if(chosen)onCopyEntry(chosen);else onCopy();}},
+  {label:bulk?'Move All':'Move',accessibilityLabel:bulk?'Move all '+meal+' entries':'Move selected food entry',
+   Icon:ArrowRightLeft,color:colors.ink,action:()=>{const chosen=entryMenu;closeMenus();if(chosen)onMoveEntry(chosen);else onMove();}},
+  {label:bulk?'Delete All':'Delete',accessibilityLabel:bulk?'Delete all '+meal+' entries':'Delete selected food entry',
+   Icon:Trash2,color:colors.danger,action:()=>{const chosen=entryMenu;closeMenus();if(chosen)onDelete(chosen);else onDeleteAll();}}
+ ];
+ return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
    {foods.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={(collapsed?'Expand ':'Collapse ')+meal}
-    accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(old=>!old)}
+    accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
     style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
     <DisclosureChevron expanded={!collapsed} size={22}/>
    </Pressable>}
@@ -35,21 +102,23 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
      {foods.length>0&&<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
-      onPress={event=>{if(menuOpen){setMenuOpen(false);return;}
-       if(trigger.current&&typeof trigger.current.measureInWindow==='function'){
-        trigger.current.measureInWindow((x,y,width,height)=>{setMenuAnchor({x,y,width,height});setMenuOpen(true);});
-       }else{
-        setMenuAnchor({x:event.nativeEvent.pageX-22,y:event.nativeEvent.pageY-22,width:44,height:44});
-        setMenuOpen(true);
-       }}} style={({pressed})=>[{position:'absolute',right:0,top:-9,width:44,height:44,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'icon')]}>
-      <Ellipsis size={21} color={colors.ink}/>
+      onPressIn={moreDown} onPressOut={moreUp}
+      onPress={e=>{const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
+       moreAction(()=>openBulk(x,y));}}
+      style={{position:'absolute',right:0,top:-9,width:44,height:44,
+       alignItems:'center',justifyContent:'center'}}>
+      <Animated.View style={{width:44,height:44,alignItems:'center',justifyContent:'center',
+       transform:[{scale:smallMore}]}}>
+       <Animated.View pointerEvents="none" style={{position:'absolute',width:38,height:38,
+        borderRadius:19,backgroundColor:'rgba(221,227,233,.65)',opacity:moreShine}}/>
+       <Ellipsis size={21} color={colors.ink}/>
+      </Animated.View>
      </Pressable>}
     </View>
     <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
     <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
      <NutrientStrip nutrients={totals??{}}/>
     </View>
-
    </View>
    {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:spacing.xs}}>
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
@@ -60,74 +129,17 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
-     <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-      <Pressable testID={'meal-entry-'+entry.id} accessibilityRole="button"
-       accessibilityLabel={'Edit '+entry.foodName}
-       accessibilityHint="Hold for more food actions"
-       onLongPress={event=>{
-        setEntryAnchor({x:event.nativeEvent.pageX-24,y:event.nativeEvent.pageY-20,width:48,height:42});
-        setEntryMenu(entry);
-       }} delayLongPress={400}
-       onPress={()=>onDetails(entry)} style={({pressed})=>[{flex:1,minWidth:0,gap:spacing.xs,
-        padding:spacing.xs,marginHorizontal:-spacing.xs,borderRadius:15,
-        backgroundColor:pressed||entryMenu?.id===entry.id?colors.cardPressed:'transparent',
-        minHeight:51,justifyContent:'center'},pressFeedback(pressed,'row')]}>
-       <Text numberOfLines={2} style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
-       <Text style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
-       <NutrientStrip nutrients={entry.nutrients}/>
-      </Pressable>
-      <Pressable accessibilityRole="button" accessibilityLabel={'Delete '+entry.foodName}
-       onPress={()=>onDelete(entry)} style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
-       <Trash2 size={18} strokeWidth={1.9} color={colors.muted}/>
-      </Pressable>
-     </View>
+     <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
+      onHold={(x,y)=>{setMenuOpen(false);
+       setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>
     </View>)}
    </View></CollapsibleContent>}
   </View>
-  <FloatingModal visible={entryMenu!==null} placement="anchored" anchorRect={entryAnchor}
-   spotlight onClose={()=>setEntryMenu(null)} estimatedHeight={260}
-   testID={'meal-entry-actions-'+meal}>
-   {entryMenu&&<View style={{gap:6}}>
-    <View testID="focused-food-entry" style={{backgroundColor:colors.paper,
-     borderRadius:17,padding:10,gap:5}}>
-     <Text numberOfLines={2} style={{fontSize:14,fontWeight:'600',color:colors.ink}}>{entryMenu.foodName}</Text>
-     <Text style={{fontSize:12,color:colors.muted}}>{displayNumber(entryMenu.grams)} g</Text>
-     <NutrientStrip nutrients={entryMenu.nutrients} compact/>
-    </View>
-    <Pressable accessibilityRole="button" accessibilityLabel="Edit selected food entry"
-     onPress={()=>{const chosen=entryMenu;setEntryMenu(null);if(chosen)onDetails(chosen);}}
-     style={({pressed})=>[{minHeight:48,justifyContent:'center',paddingHorizontal:10,
-      borderRadius:12,backgroundColor:pressed?colors.cardPressed:'transparent'},pressFeedback(pressed,'row')]}>
-     <Text style={{fontSize:14,color:colors.ink}}>Edit</Text>
-    </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Delete selected food entry"
-     onPress={()=>{const chosen=entryMenu;setEntryMenu(null);if(chosen)onDelete(chosen);}}
-     style={({pressed})=>[{minHeight:48,justifyContent:'center',paddingHorizontal:10,
-      borderRadius:12,backgroundColor:pressed?colors.cardPressed:'transparent'},pressFeedback(pressed,'row')]}>
-     <Text style={{fontSize:14,color:colors.danger}}>Delete</Text>
-    </Pressable>
-   </View>}
-  </FloatingModal>
-  <FloatingModal visible={menuOpen} placement="anchored" anchorRef={trigger} anchorRect={menuAnchor}
-   onClose={()=>setMenuOpen(false)} estimatedHeight={132} testID={'meal-actions-'+meal}>
-   <View style={{gap:1}}>
-    {([
-     {label:'Copy',hint:'Choose dates',Icon:Copy,color:colors.ink,
-      action:()=>{setMenuOpen(false);onCopy();}},
-     {label:'Delete All',hint:'',Icon:Trash2,color:colors.danger,
-      action:()=>{setMenuOpen(false);onDeleteAll();}}
-    ]).map((item,i)=><React.Fragment key={item.label}>
-     {i>0&&<View style={{height:1,backgroundColor:'rgba(95,101,106,.13)',marginHorizontal:10,marginVertical:3}}/>}
-     <Pressable accessibilityRole="button" accessibilityLabel={(item.label==='Delete All'?'Delete all':item.label)+' '+meal+' entries'}
-      onPress={item.action} style={({pressed})=>[{minHeight:52,flexDirection:'row',alignItems:'center',
-       gap:12,paddingHorizontal:12,paddingVertical:5},pressFeedback(pressed,'row')]}>
-      <item.Icon size={18} strokeWidth={1.9} color={item.color}/>
-      <View style={{flex:1,gap:2}}>
-       <Text style={{fontSize:14.5,fontWeight:'500',color:item.color}}>{item.label}</Text>
-       {item.hint?<Text style={{fontSize:11,color:colors.muted}}>{item.hint}</Text>:null}
-      </View>
-     </Pressable>
-    </React.Fragment>)}
+  <FloatingModal visible={menuOpen||entryMenu!==null} placement="anchored"
+   anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
+   estimatedHeight={178} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
+   <View style={{gap:2,padding:2}}>
+    {menuItems.map(item=><MenuAction key={item.label} {...item} onPress={item.action}/>)}
    </View>
   </FloatingModal>
   <Pressable accessibilityRole="button" accessibilityLabel={'Add food to '+meal}

@@ -19,6 +19,9 @@ test('meal ellipsis offers copy and confirmed Delete All, with compact dialog',a
  await page.getByTestId('meal-ellipsis-Breakfast').click();
  await expect(page.getByRole('button',{name:'Copy Breakfast entries'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Delete all Breakfast entries'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Move all Breakfast entries'})).toBeVisible();
+ await expect(page.getByTestId('meal-actions-Breakfast').getByText('Copy All')).toBeVisible();
+ await expect(page.getByTestId('meal-actions-Breakfast').getByText('Move All')).toBeVisible();
  await page.getByRole('button',{name:'Delete all Breakfast entries'}).click();
  await expect(page.getByTestId('meal-delete-floating')).toBeVisible();
  await page.getByRole('button',{name:'Cancel deletion'}).click();
@@ -82,7 +85,7 @@ test('mobile glass nav and matte period pill keep distinct materials',async({pag
  await expect(highlighter).toHaveCSS('border-width','0px');
  await expect(highlighter).toHaveCSS('background-color','rgba(157, 162, 171, 0.19)');
  await page.getByTestId('metric-daily-calories').click();
- const period=page.getByTestId('week-navigation-pill').locator('xpath=..');
+ const period=page.getByTestId('week-navigation-pill');
  await expect(period).toHaveCSS('border-width','0px');
  await expect(period).toHaveCSS('background-color','rgb(251, 252, 253)');
  await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(251, 252, 253)');
@@ -152,4 +155,17 @@ test('fixed backdrop is already dim when only the sheet is entering',async({page
  await expect(page.getByTestId('nutrient-totals-fixed-modal')).toBeVisible();
  await expect(page.getByRole('button',{name:'Share Nutrient Totals'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Save changes'})).toHaveCount(0);
+});
+
+test('Move All lets an existing meal snapshot change category without recomputing nutrients',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ await page.getByRole('button',{name:'Move all Breakfast entries'}).click();
+ const move=page.getByTestId('meal-move-dialog');
+ await expect(move).toBeVisible();
+ await move.getByRole('button',{name:'Move to Lunch'}).click();
+ await move.getByRole('button',{name:'Confirm move'}).click();
+ await expect(page.getByTestId('meal-summary-Breakfast')).toContainText('0 Entries');
+ await expect(page.getByTestId('meal-summary-Lunch')).toContainText('Entries');
+ await expect(page.getByRole('button',{name:'Edit Banana'})).toBeVisible();
 });

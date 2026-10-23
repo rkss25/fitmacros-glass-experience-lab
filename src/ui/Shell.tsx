@@ -67,18 +67,25 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {scale:plusScale,trigger:animatePlus,release:releasePlus}=usePressPop();
+ const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop();
+ const {scale:navPress,trigger:navDown,release:navUp,runAction:navAct}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  // The selected material stays flat off-iOS; only its silhouette stretches as it glides.
+ const navGrowthX=navPress.interpolate({inputRange:[1,1.13],
+  outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
+ const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
+  outputRange:[1,1.018],extrapolate:'clamp'});
  const stretch=position.interpolate({inputRange:[0,.5,1,1.5,2,2.5,3],
   outputRange:[1,1.09,1,1.09,1,1.09,1],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
+   <Animated.View testID="bottom-nav-grown-surface"
+    style={{flex:1,height:65,transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
    <GlassSurface radius={35} variant="navigation" interactive
     style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
@@ -92,8 +99,9 @@ function NavBar({active}:{active:string}){
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
-      onPress={()=>{motionMove(index);router.replace(item.route);}}
-      style={({pressed})=>[{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1},pressFeedback(pressed,'selection')]}>
+      onPressIn={navDown} onPressOut={navUp}
+      onPress={()=>navAct(()=>{motionMove(index);router.replace(item.route);})}
+      style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
       <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
        color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
@@ -101,8 +109,9 @@ function NavBar({active}:{active:string}){
     </View>
     </View>
    </GlassSurface>
+   </Animated.View>
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
-    onPress={()=>logging.open()} onPressIn={animatePlus} onPressOut={releasePlus}
+    onPress={()=>runPlusAction(()=>logging.open())} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
     <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
      <GlassSurface variant="solidAccent" radius={32} interactive
@@ -135,7 +144,9 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,shine,trigger,release}=usePressPop();
+ const {scale,shine,trigger,release,runAction:runHeaderAction}=usePressPop({nativeGrowth:true});
+ const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
+ const headerScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.08],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
  useEffect(()=>{
   if(!actions.length)return;
@@ -171,15 +182,19 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  ];
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
-   onPressIn={nativeActionGlass?undefined:trigger} onPressOut={nativeActionGlass?undefined:release} onPress={()=>handle(action)}
-   style={({pressed})=>[nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle,nativeActionGlass?null:pressFeedback(pressed,'icon')]}>
+   onPressIn={()=>{setActiveHeaderAction(action);trigger();}}
+   onPressOut={release} onPress={()=>runHeaderAction(()=>handle(action))}
+   style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
+   {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
+    style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
+     backgroundColor:'rgba(255,255,255,.52)',opacity:shine}}/>}
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
-   transform:Platform.OS==='ios'?undefined:[{scale}]},
+   transform:[{scale:headerScale}]},
    !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
@@ -188,7 +203,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       {renderButton(button)}
      </GlassView>)}
     </GlassContainer>:
-    <GlassSurface radius={30} interactive halo={false} shine={shine} style={{width:'100%',height:52,borderRadius:30}}>
+    <GlassSurface radius={30} interactive halo={false} style={{width:'100%',height:52,borderRadius:30}}>
      <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
       <View style={{flexDirection:'row',gap:2,padding:4,height:52,width:PILL_WIDTH}}>
        {buttons.map(renderButton)}

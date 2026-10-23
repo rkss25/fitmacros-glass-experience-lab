@@ -26,3 +26,10 @@ export function copyMealEntriesForDays(foods:LogEntry[],destinationDays:string[]
  return copyMealEntries(foods,destinationDays,sourceDay,
   now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
 }
+
+/** Move original logged snapshots, retaining stable IDs and every reported/null nutrient. */
+export function moveMealEntries(entries:LogEntry[],destinationDay:string,destinationMeal:Meal):LogEntry[]{
+ if(!isISODate(destinationDay))return [];
+ return entries.map(entry=>({...entry,date:destinationDay,meal:destinationMeal,
+  nutrients:{...entry.nutrients}}));
+}

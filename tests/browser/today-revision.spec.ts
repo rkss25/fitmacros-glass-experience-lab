@@ -131,7 +131,11 @@ test('weekly Food Logs detail keeps a four-part stacked chart, common axis and b
 test('food deletion confirmation is compact and uses the logged day as Oct 22, 2026',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.goto('/today?day=2026-10-22');
- await page.getByRole('button',{name:'Delete Egg, whole'}).first().click();
+ const row=page.getByRole('button',{name:'Edit Egg, whole'}).first();
+ const rect=await row.boundingBox();expect(rect).toBeTruthy();
+ await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
+ await page.mouse.down();await page.waitForTimeout(490);await page.mouse.up();
+ await page.getByRole('button',{name:'Delete selected food entry'}).click();
  await expect(page.getByText('Egg, whole will be removed from Oct 22, 2026.')).toBeVisible();
  await expect(page.getByRole('button',{name:'Cancel deletion'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Confirm delete'})).toBeVisible();
@@ -204,17 +208,18 @@ test('matte goals dim on contact and restore their porcelain surface on release'
  await page.mouse.up();
  await expect(tile).toHaveCSS('background-color','rgb(251, 252, 253)');
 });
-test('long-pressing a food entry spotlights its snapshot and keeps existing edit and delete actions',async({page},info)=>{
+test('long-pressing a food entry opens the same compact menu with Copy Move Delete',async({page},info)=>{
  test.skip(info.project.name!=='desktop','Mouse-hold contract');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const entry=page.getByRole('button',{name:'Edit Banana'});
  const box=await entry.boundingBox();expect(box).toBeTruthy();
  await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);
- await page.mouse.down();await page.waitForTimeout(480);await page.mouse.up();
+ await page.mouse.down();await page.waitForTimeout(490);await page.mouse.up();
  const popup=page.getByTestId('meal-entry-actions-Breakfast');
  await expect(popup).toBeVisible();
- await expect(popup.getByTestId('focused-food-entry')).toContainText('Banana');
- await expect(popup.getByRole('button',{name:'Edit selected food entry'})).toBeVisible();
+ await expect(popup.getByTestId('focused-food-entry')).toHaveCount(0);
+ await expect(popup.getByRole('button',{name:'Copy selected food entry'})).toBeVisible();
+ await expect(popup.getByRole('button',{name:'Move selected food entry'})).toBeVisible();
  await expect(popup.getByRole('button',{name:'Delete selected food entry'})).toBeVisible();
 });
 test('metric Back hold reveals a destination pill from its originating Insights route',async({page},info)=>{
@@ -228,4 +233,20 @@ test('metric Back hold reveals a destination pill from its originating Insights 
  await page.mouse.down();await page.waitForTimeout(540);
  await expect(back.getByText('Insights')).toBeVisible();
  await page.mouse.up();
+});
+
+test('individual food Move retains a logged snapshot and transfers its meal',async({page},info)=>{
+ test.skip(info.project.name!=='desktop','Mouse-hold destination workflow');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const row=page.getByRole('button',{name:'Edit Banana'});
+ const box=await row.boundingBox();expect(box).toBeTruthy();
+ await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);
+ await page.mouse.down();await page.waitForTimeout(490);await page.mouse.up();
+ await page.getByRole('button',{name:'Move selected food entry'}).click();
+ const modal=page.getByTestId('meal-move-dialog');
+ await expect(modal).toBeVisible();
+ await modal.getByRole('button',{name:'Move to Dinner'}).click();
+ await modal.getByRole('button',{name:'Confirm move'}).click();
+ await expect(page.getByTestId('meal-summary-Dinner')).toContainText('1 Entry');
+ await expect(page.getByRole('button',{name:'Edit Banana'})).toBeVisible();
 });

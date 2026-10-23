@@ -1,15 +1,36 @@
-import React from 'react';
-import {Pressable,Text,View,type DimensionValue} from 'react-native';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
 import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
 import {dateKey,widgetLabel} from '../domain/logic';
 import {displayNumber,metricUnit} from './metricMath';
-import {cardFill,colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
+import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
+import {useMattePress} from './useMattePress';
 import {macroStacksForIntervals} from './widgetMath';
 import {weekDates} from './weekCalendar';
 import {TrendChart} from './TrendChart';
 import {MetricGlyph} from './MetricGlyph';
 
+const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
+/** Date values enter gently while always reflecting the selected diary date. */
+function useDateEntrance(selectedDay?:string){
+ const [progress]=useState(()=>new Animated.Value(1)),previous=useRef(selectedDay);
+ const [reduced,setReduced]=useState(false);
+ useEffect(()=>{
+  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
+  return ()=>sub.remove();
+ },[]);
+ useLayoutEffect(()=>{
+  if(previous.current===selectedDay)return;
+  previous.current=selectedDay;
+  progress.stopAnimation();
+  if(reduced){progress.setValue(1);return;}
+  progress.setValue(0);
+  Animated.spring(progress,{toValue:1,friction:11,tension:120,useNativeDriver:true}).start();
+ },[selectedDay,progress,reduced]);
+ return {opacity:progress,transform:[{translateX:progress.interpolate({inputRange:[0,1],outputRange:[10,0]})}]};
+}
 type Props={metric:WidgetMetric;value:number|null;goal?:number|null;mode:'daily'|'insights';
  history?:{value:number;known:boolean}[];partial?:boolean;selectedDay?:string;
  onPress?:()=>void;macroEntries?:LogEntry[]};
@@ -19,16 +40,19 @@ export function MetricTile(props:Props){
  if(props.mode==='daily')return <DailyGoalTile {...props}/>;
  return <InsightMetricTile {...props}/>;
 }
-function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
+function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay}:Props){
+ const {color:pressedFill,trigger,release,runAction}=useMattePress();
+ const dateEntrance=useDateEntrance(selectedDay);
  const color=metricColor(metric),unit=metricUnit(metric);
  const track=nutrientTracks[metric as keyof typeof nutrientTracks]??'#E6ECF8';
  const progress=goal&&goal>0&&value!==null?Math.max(0,Math.min(100,value/goal*100)):0;
  return <View style={{width:'100%',height:widgetHeight.daily}}>
-  <Pressable testID={'metric-daily-'+metric} accessibilityRole="button"
+  <AnimatedPressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
-   onPress={onPress}
-   style={({pressed})=>({...flatCardSurface,backgroundColor:pressed?colors.cardPressed:cardFill,flex:1,
-    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'})}>
+   onPressIn={trigger} onPressOut={release} onPress={()=>{if(onPress)runAction(onPress);}}
+   style={{...flatCardSurface,backgroundColor:pressedFill,flex:1,
+    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
+   <Animated.View style={{flex:1,justifyContent:'space-between',...dateEntrance}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={17}/>
     <Text numberOfLines={1} style={{fontSize:14,fontWeight:'600',color:colors.ink,flex:1}}>
@@ -50,12 +74,14 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress}:Props){
      displayNumber(Math.abs(goal-value))+' '+unit+(value>goal?' over':' remaining'):
      partial?'Partial nutrient data':'No daily target'}
    </Text>
-  </Pressable>
+   </Animated.View>
+  </AnimatedPressable>
  </View>;
 }
 function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,onPress,
  macroEntries=[]}:Props){
  const router=useRouter();
+ const {color:pressedFill,trigger,release,runAction}=useMattePress();
  const color=metricColor(metric),unit=metricUnit(metric);
  const combo=metric==='combined_macros';
  const days=weekDates(selectedDay??dateKey());
@@ -64,11 +90,11 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
  const height=combo?widgetHeight.combined:widgetHeight.insights;
  const open=onPress??(()=>router.push({pathname:'/metric',params:{metric,day:selectedDay}}));
  return <View style={{width:'100%',height}}>
-  <Pressable testID={'metric-insights-'+metric} accessibilityRole="button"
+  <AnimatedPressable testID={'metric-insights-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' insights'}
-   onPress={open}
-   style={({pressed})=>({...flatCardSurface,backgroundColor:pressed?colors.cardPressed:cardFill,flex:1,
-    paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'})}>
+   onPressIn={trigger} onPressOut={release} onPress={()=>runAction(open)}
+   style={{...flatCardSurface,backgroundColor:pressedFill,flex:1,
+    paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={18}/>
     <Text numberOfLines={1} style={{fontSize:15,fontWeight:'600',color:colors.ink,flex:1}}>
@@ -115,6 +141,6 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
     </View>
     {partial&&<Text numberOfLines={1} style={{fontSize:10,color:colors.muted}}>Reported data only</Text>}
    </>}
-  </Pressable>
+  </AnimatedPressable>
  </View>;
 }

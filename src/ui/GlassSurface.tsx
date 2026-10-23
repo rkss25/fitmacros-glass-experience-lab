@@ -53,7 +53,6 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
  const [size,setSize]=useState({width:0,height:0});
  const unique=useId().replace(/[^a-zA-Z0-9_-]/g,'');
  const topId='glass-rim-top-'+unique,bottomId='glass-rim-bottom-'+unique;
- const topEdgeId='glass-neutral-top-'+unique,bottomEdgeId='glass-neutral-bottom-'+unique;
  const paths=glassRimPaths(size.width,size.height,radius);
  const highlight=tone==='accent'?'#C8F8D7':'#FFFFFF';
  const contrast=tone==='accent'?'#086D30':'#4D5B67';
@@ -69,38 +68,23 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
    <Defs>
     <LinearGradient id={topId} x1="0%" y1="0%" x2="0%" y2="100%">
      <Stop offset="0%" stopColor={highlight} stopOpacity={.98*strength}/>
-     <Stop offset="38%" stopColor={tone==='accent'?highlight:'#758591'} stopOpacity={(tone==='accent'?.28:.65)*strength}/>
-     <Stop offset="58%" stopColor={tone==='accent'?highlight:'#FFFFFF'} stopOpacity={(tone==='accent'?0:.22)*strength}/>
+     <Stop offset="38%" stopColor={highlight} stopOpacity={.28*strength}/>
+     <Stop offset="58%" stopColor={highlight} stopOpacity={0}/>
      <Stop offset="100%" stopColor={highlight} stopOpacity={0}/>
     </LinearGradient>
     <LinearGradient id={bottomId} x1="0%" y1="0%" x2="0%" y2="100%">
      <Stop offset="0%" stopColor={highlight} stopOpacity={0}/>
-     <Stop offset="42%" stopColor={tone==='accent'?highlight:'#758591'} stopOpacity={(tone==='accent'?0:.20)*strength}/>
-     <Stop offset="63%" stopColor={tone==='accent'?highlight:'#627789'} stopOpacity={(tone==='accent'?.24:.52)*strength}/>
+     <Stop offset="42%" stopColor={highlight} stopOpacity={0}/>
+     <Stop offset="63%" stopColor={highlight} stopOpacity={.24*strength}/>
      <Stop offset="100%" stopColor={highlight} stopOpacity={.84*strength}/>
-    </LinearGradient>
-    <LinearGradient id={topEdgeId} x1="0%" y1="0%" x2="100%" y2="0%">
-     <Stop offset="0%" stopColor="#647682" stopOpacity={.58*strength}/>
-     <Stop offset="17%" stopColor="#C8D8E2" stopOpacity={.87*strength}/>
-     <Stop offset="34%" stopColor="#FFFFFF" stopOpacity={strength}/>
-     <Stop offset="57%" stopColor="#FFFFFF" stopOpacity={.99*strength}/>
-     <Stop offset="81%" stopColor="#C3D8E5" stopOpacity={.88*strength}/>
-     <Stop offset="100%" stopColor="#607787" stopOpacity={.58*strength}/>
-    </LinearGradient>
-    <LinearGradient id={bottomEdgeId} x1="0%" y1="0%" x2="100%" y2="0%">
-     <Stop offset="0%" stopColor="#657986" stopOpacity={.45*strength}/>
-     <Stop offset="25%" stopColor="#CADCE7" stopOpacity={.74*strength}/>
-     <Stop offset="50%" stopColor="#FFFFFF" stopOpacity={.96*strength}/>
-     <Stop offset="78%" stopColor="#C1D7E4" stopOpacity={.73*strength}/>
-     <Stop offset="100%" stopColor="#6D7F8E" stopOpacity={.47*strength}/>
     </LinearGradient>
    </Defs>
    {tone==='accent'&&<Path d={paths.top} fill="none" stroke={contrast} strokeOpacity={.14*strength} strokeWidth={1.4}/>}
-   <Path d={paths.top} fill="none" stroke={tone==='accent'?highlight:'url(#'+topEdgeId+')'} strokeOpacity={tone==='accent'?.98*strength:1} strokeWidth={tone==='accent'?.8:1}/>
+   <Path d={paths.top} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.98*strength:1} strokeWidth={.8}/>
    <Path d={paths.topLeft} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
    <Path d={paths.topRight} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
    {tone==='accent'&&<Path d={paths.bottom} fill="none" stroke={contrast} strokeOpacity={.12*strength} strokeWidth={1.3}/>}
-   <Path d={paths.bottom} fill="none" stroke={tone==='accent'?highlight:'url(#'+bottomEdgeId+')'} strokeOpacity={tone==='accent'?.84*strength:1} strokeWidth={tone==='accent'?.7:.9}/>
+   <Path d={paths.bottom} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.84*strength:1} strokeWidth={.7}/>
    <Path d={paths.bottomLeft} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
    <Path d={paths.bottomRight} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
   </Svg>}
@@ -131,11 +115,11 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  const rimStrength=variant==='selection'||variant==='tabHighlight'?0.78:
   variant==='accent'||variant==='destructive'?0.82:1;
  return <View {...props} style={[fallback,style]}>
-  {children}
   {shine&&variant!=='solidAccent'&&!reduced&&<Animated.View pointerEvents="none" style={{
    position:'absolute',top:1,bottom:1,left:1,right:1,borderRadius:Math.max(0,radius-1),
    opacity:shine,backgroundColor:'rgba(255,255,255,.20)'
   }}/>}
+  {children}
   {!reduced&&<ReflectiveRim radius={radius} strength={rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
  </View>;
 }
@@ -160,7 +144,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;
 }){
- const {scale,shine,trigger,release}=usePressPop();
+ const {scale,shine,trigger,release,runAction}=usePressPop();
  const [held,setHeld]=useState(false);
  const [expansion]=useState(()=>new Animated.Value(0));
  const grow=(expanded:boolean)=>{
@@ -180,7 +164,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
   accessibilityHint={holdLabel?'Hold to preview: '+holdLabel:undefined}
   accessibilityState={{disabled}} disabled={disabled}
-  onPress={onPress} onLongPress={holdLabel?()=>grow(true):undefined}
+  onPress={()=>runAction(onPress)} onLongPress={holdLabel?()=>grow(true):undefined}
   delayLongPress={450}
   onPressIn={trigger} onPressOut={()=>{release();if(held)grow(false);}}
   style={[{minWidth:44,minHeight:44,borderRadius:radii.button,overflow:'visible',zIndex:held?20:0},style]}>

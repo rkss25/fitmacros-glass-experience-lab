@@ -32,8 +32,8 @@ test('the food log goal detail is a real fixed modal and not a floating overlay'
 test('matte widgets and meal entries dim on contact and meal rows expose long press',()=>{
  const tile=src('src/ui/MetricTile.tsx');
  const section=src('src/ui/MealSection.tsx');
- assert.match(tile,/pressed\?colors\.cardPressed:cardFill/);
- assert.match(section,/onLongPress=/);
+ assert.match(tile,/useMattePress/);
+ assert.match(section,/holdTimer|onPressIn=/);
  assert.match(section,/colors\.cardPressed/);
 });
 test('anchored floating menus spring in place with a brief scale bloom',()=>{

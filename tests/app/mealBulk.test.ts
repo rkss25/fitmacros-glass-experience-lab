@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {LogEntry} from '../../src/domain/types';
-import {copyMealEntries,mealEntryIds} from '../../src/domain/mealBulk';
+import {copyMealEntries,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
 
 const breakfast={
  id:'source-breakfast',foodId:'food',foodName:'Oatmeal',date:'2026-10-22',
@@ -31,4 +31,19 @@ test('Delete All targets only the requested date and meal',()=>{
  const otherDay={...breakfast,id:'other',date:'2026-10-21'};
  assert.deepEqual(mealEntryIds([breakfast,lunch,otherDay],'2026-10-22','Breakfast'),[breakfast.id]);
  assert.deepEqual(mealEntryIds([breakfast,lunch,otherDay],'2026-10-21','Breakfast'),['other']);
+});
+
+test('Move preserves original IDs, snapshot values and null semantics without mutating sources',()=>{
+ const original=[breakfast,{...lunch,nutrients:{calories:null,protein:15}} as LogEntry];
+ const moved=moveMealEntries(original,'2026-10-25','Dinner');
+ assert.equal(moved.length,2);
+ assert.deepEqual(moved.map(x=>x.id),original.map(x=>x.id));
+ assert.deepEqual(moved.map(x=>x.meal),['Dinner','Dinner']);
+ assert.ok(moved.every(x=>x.date==='2026-10-25'));
+ assert.equal(moved[1]!.nutrients.calories,null);
+ assert.deepEqual(moved[0]!.nutrients,breakfast.nutrients);
+ assert.notEqual(moved[0]!.nutrients,breakfast.nutrients);
+ assert.equal(original[0]!.date,'2026-10-22');
+ assert.equal(original[0]!.meal,'Breakfast');
+ assert.deepEqual(moveMealEntries([breakfast],'2026-02-30','Dinner'),[]);
 });
