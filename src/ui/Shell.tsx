@@ -182,7 +182,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
       borderRadius:30,overflow:'hidden'}}>
       <View style={{flexDirection:'row',gap:2,padding:4,height:52}}>{buttons.map(renderButton)}</View>
      </GlassSurface>
-    </View>
+    </View>}
   </Animated.View>
   <FloatingModal visible={notice!==null} onClose={()=>setNotice(null)}
    title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>
