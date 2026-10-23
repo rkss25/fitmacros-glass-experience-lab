@@ -7,8 +7,9 @@ import type {Rect} from './modalGeometry';
 
 type Option<T extends string>={value:T;label:string};
 /** One anchored field-menu implementation, reusing canonical FloatingModal. */
-export function SelectDropdown<T extends string>({label,value,options,onChange,testID}:{
+export function SelectDropdown<T extends string>({label,value,options,onChange,testID,compact=false}:{
  label:string;value:T;options:readonly Option<T>[];onChange:(next:T)=>void;testID?:string;
+ compact?:boolean;
 }){
  const [open,setOpen]=useState(false),[anchor,setAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
@@ -18,15 +19,18 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   });
   else setOpen(true);
  };
- return <View style={{gap:spacing.sm}}>
-  <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>{label}</Text>
+ return <View style={{gap:compact?0:spacing.sm}}>
+  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>{label}</Text>}
   <Pressable ref={trigger} testID={testID} accessibilityRole="button"
    accessibilityLabel={label+': '+(options.find(x=>x.value===value)?.label??value)}
    accessibilityState={{expanded:open}} onPress={show}
-   style={{...flatCardSurface,minHeight:49,paddingHorizontal:14,
+   style={{...flatCardSurface,minHeight:compact?52:49,paddingHorizontal:compact?0:14,
     flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-   <Text style={{fontSize:15,color:colors.ink}}>{options.find(x=>x.value===value)?.label??value}</Text>
-   <ChevronDown size={18} color={colors.muted}/>
+   {compact&&<Text style={{fontSize:14,fontWeight:'500',color:colors.ink}}>{label}</Text>}
+   <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+    <Text style={{fontSize:14,color:colors.muted}}>{options.find(x=>x.value===value)?.label??value}</Text>
+    <ChevronDown size={18} color={colors.muted}/>
+   </View>
   </Pressable>
   <FloatingModal visible={open} onClose={()=>setOpen(false)} placement="anchored"
    anchorRef={trigger} anchorRect={anchor} estimatedHeight={options.length*49+12}
@@ -54,18 +58,20 @@ function shiftMonth(month:string,delta:number){
  const d=new Date(month+'-01T12:00:00Z');
  return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+delta,1,12))).slice(0,7);
 }
-export function DatePickerField({value,onChange}:{value:string;onChange:(date:string)=>void}){
+export function DatePickerField({value,onChange,compact=false}:{value:string;onChange:(date:string)=>void;compact?:boolean}){
  const [open,setOpen]=useState(false),[month,setMonth]=useState(value.slice(0,7));
  const dates=monthCells(month);
- return <View style={{gap:spacing.sm}}>
-  <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Date</Text>
+ return <View style={{gap:compact?0:spacing.sm}}>
+  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Date</Text>}
   <Pressable testID="food-details-date" accessibilityRole="button"
    accessibilityLabel={'Choose date, currently '+value}
    onPress={()=>{setMonth(value.slice(0,7));setOpen(true);}}
-   style={{...flatCardSurface,minHeight:49,flexDirection:'row',
-    alignItems:'center',gap:10,paddingHorizontal:14}}>
-   <CalendarDays size={18} color={colors.muted}/>
-   <Text style={{fontSize:15,color:colors.ink,flex:1}}>{new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
+   style={{...flatCardSurface,minHeight:compact?52:49,flexDirection:'row',
+    alignItems:'center',gap:10,paddingHorizontal:compact?0:14}}>
+   {compact?<Text style={{fontSize:14,fontWeight:'500',color:colors.ink,flex:1}}>Date</Text>:
+    <CalendarDays size={18} color={colors.muted}/>}
+   <Text style={{fontSize:14,color:compact?colors.muted:colors.ink,
+    flex:compact?undefined:1}}>{new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
     month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</Text>
    <ChevronDown size={18} color={colors.muted}/>
   </Pressable>

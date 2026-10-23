@@ -35,13 +35,14 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
  const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
- const savedSnapshot:Food|null=initialEntry&&!initialFood?{
+ const savedSnapshot:Food|null=initialEntry?{
   id:initialEntry.foodId,name:initialEntry.foodName,subtitle:'Logged snapshot',source:'Saved food snapshot',
+  servingGrams:initialEntry.servingGrams,
   sourceUrl:'',barcode:null,
   per100:Object.fromEntries(Object.entries(initialEntry.nutrients).map(([key,amount])=>[
    key,amount===null?null:amount*100/initialEntry.grams])) as Food['per100']
  }:null;
- const [selected,setSelected]=useState<Food|null>(initialFood??savedSnapshot),[editing,setEditing]=useState<LogEntry|null>(initialEntry);
+ const [selected,setSelected]=useState<Food|null>(savedSnapshot??initialFood),[editing,setEditing]=useState<LogEntry|null>(initialEntry);
  const [mode,setMode]=useState<'search'|'barcode'>('search');
  const [query,setQuery]=useState(''),[barcode,setBarcode]=useState('');
  const [barcodeAsked,setBarcodeAsked]=useState(false),[filter,setFilter]=useState<Filter>('All');

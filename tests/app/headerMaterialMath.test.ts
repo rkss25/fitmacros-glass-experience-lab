@@ -17,7 +17,7 @@ test('fixed sheet diffusion ends at its 68px controls, not a large painted band'
  assert.equal(FIXED_MODAL_HEADER_HEIGHT,68);
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
  assert.match(modal,/ModalHeaderBlur height=\{FIXED_MODAL_HEADER_HEIGHT\}/);
- assert.match(modal,/strength=\{scrollBlurStrength\(blurOffset,8,48\)\}/);
+ assert.match(modal,/strength=\{scrollBlurStrength\(blurOffset,0,24\)\}/);
  assert.doesNotMatch(modal,/ModalHeaderBlur height=\{114\}/);
 });
 
@@ -27,6 +27,6 @@ test('ordinary cards remain quieter than the web Liquid Glass material',()=>{
  const chrome=readFileSync('src/ui/HeaderChrome.tsx','utf8');
  assert.match(tokens,/cardFill='#F6F7F8'/);
  assert.match(glass,/floating:\{fill:'rgba\(255,255,255,\.83\)'/);
- assert.match(chrome,/blur\(11px\)/);
+ assert.match(chrome,/blur\(21px\)/);
  assert.doesNotMatch(chrome,/blur\(38px\)|blur\(23px\)/);
 });

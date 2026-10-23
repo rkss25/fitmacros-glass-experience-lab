@@ -32,13 +32,13 @@ test('top diffusion is absent at rest, gradually appears under scroll, and stays
  const move=async(y:number)=>scroller.evaluate((el,y)=>{
   el.scrollTop=y;el.dispatchEvent(new Event('scroll',{bubbles:true}));
  },y);
- await move(68);
+ await move(10);
  await expect(blur).toBeVisible();
  const early=await blur.evaluate(el=>parseFloat(getComputedStyle(el).opacity));
  expect(early).toBeGreaterThan(0);
  expect(early).toBeLessThan(1);
  const optical=blur.getByTestId('top-blur-optical');
- await expect(optical).toHaveCSS('backdrop-filter','blur(11px)');
+ await expect(optical).toHaveCSS('backdrop-filter',/blur\(21px\)/);
  const style=await optical.evaluate(el=>({mask:getComputedStyle(el).maskImage,
   background:getComputedStyle(el).backgroundColor}));
  expect(style.mask).toContain('linear-gradient(');
@@ -47,7 +47,7 @@ test('top diffusion is absent at rest, gradually appears under scroll, and stays
  await expect(blur.getByTestId('top-blur-strong')).toHaveCount(0);
  await expect(blur.getByTestId('top-blur-medium')).toHaveCount(0);
  const tint=blur.getByTestId('top-blur-tint');
- await expect(tint).toHaveCSS('background-color','rgba(238, 240, 241, 0.055)');
+ await expect(tint).toHaveCSS('background-color','rgba(238, 240, 241, 0.94)');
  await move(94);
  const late=await blur.evaluate(el=>parseFloat(getComputedStyle(el).opacity));
  expect(late).toBeGreaterThan(early);

@@ -155,7 +155,7 @@ test('weekly Food Logs detail places navigation outside chart card and keeps it 
 
 test('Food Details edits a logged snapshot in place with one Check save and date relocation',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- const food=page.getByRole('button',{name:/^Edit /}).first();
+ const food=page.getByRole('button',{name:'Edit Banana'});
  const name=await food.getAttribute('aria-label');
  await food.click();
  const sheet=page.getByTestId('food-details-fixed-modal');
@@ -164,8 +164,12 @@ test('Food Details edits a logged snapshot in place with one Check save and date
  await expect(sheet.getByRole('button',{name:'Save changes'})).toBeVisible();
  await expect(sheet.getByRole('button',{name:'Delete'})).toHaveCount(0);
  await expect(sheet.getByRole('button',{name:'Edit serving'})).toHaveCount(0);
- await sheet.getByTestId('food-details-servings').fill('2');
- await sheet.getByTestId('food-details-grams').fill('63');
+ await expect(sheet.getByTestId('food-details-mode-quantity')).toHaveAttribute('aria-selected','true');
+ await sheet.getByTestId('food-details-mode-weight').click();
+ await sheet.getByTestId('food-details-amount').fill('126');
+ await sheet.getByTestId('food-details-mode-quantity').click();
+ await expect(sheet.getByTestId('food-details-amount')).toHaveValue('1.26');
+ await expect(sheet.getByTestId('food-details-equivalent')).toHaveText('126 g');
  await sheet.getByTestId('food-details-meal').click();
  await page.getByRole('button',{name:'Choose Lunch'}).click();
  await sheet.getByTestId('food-details-date').click();
@@ -181,12 +185,12 @@ test('Food Details edits a logged snapshot in place with one Check save and date
 });
 test('Food Details dirty cancellation does not discard until explicitly confirmed',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:/^Edit /}).first().click();
+ await page.getByRole('button',{name:'Edit Banana'}).click();
  const sheet=page.getByTestId('food-details-fixed-modal');
- await sheet.getByTestId('food-details-servings').fill('1.5');
+ await sheet.getByTestId('food-details-amount').fill('1.5');
  await sheet.getByRole('button',{name:'Cancel changes'}).click();
  await expect(page.getByText('Discard changes?')).toBeVisible();
  await page.getByRole('button',{name:'Keep Editing'}).click();
  await expect(sheet).toBeVisible();
- await expect(sheet.getByTestId('food-details-servings')).toHaveValue('1.5');
+ await expect(sheet.getByTestId('food-details-amount')).toHaveValue('1.5');
 });

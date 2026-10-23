@@ -12,7 +12,8 @@ test('shared quick search stores verified library food and persists edits',async
  await food.click();
  await expect(page.getByTestId('food-details-fixed-modal')).toBeVisible();
  await expect(page.getByRole('button',{name:'Collapse Core Nutrition'})).toBeVisible();
- await page.getByTestId('food-details-grams').fill('45');
+ await page.getByTestId('food-details-mode-weight').click();
+ await page.getByTestId('food-details-amount').fill('45');
  await page.getByTestId('food-details-fixed-modal').getByRole('button',{name:'Save changes'}).click();
  await page.reload();
  await expect(page.getByRole('button',{name:'Edit Almonds'})).toContainText('45 g');

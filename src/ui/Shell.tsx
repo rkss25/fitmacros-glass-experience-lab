@@ -263,7 +263,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  // Geometry: progressive concealment ends just before the date strip starts.
  const fadeBottom=contentTop-10;
  // No blur at rest. Gradually diffuse only when scrolling content reaches the header.
- const blurStrength=scrollBlurStrength(scrollY,Math.max(12,contentTop-68),60);
+ const blurStrength=scrollBlurStrength(scrollY,0,28);
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}

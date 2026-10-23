@@ -1,7 +1,8 @@
 import React,{useMemo,useState} from 'react';
-import {Text,View} from 'react-native';
+import {Pressable,Text,View} from 'react-native';
 import {foodCatalog} from '../data/catalog';
 import {makeEntry,makeNutrients} from '../domain/logic';
+import {amountTextForGrams,entryServingGrams,gramsFromAmount,type AmountMode} from '../domain/servingAmount';
 import {nutrientKeys,type Food,type LogEntry,type Meal} from '../domain/types';
 import {Field} from './kit';
 import {FixedModal} from './ModalPresentation';
@@ -14,22 +15,24 @@ const MEALS:{value:Meal;label:string}[]=[
  {value:'Breakfast',label:'Breakfast'},{value:'Lunch',label:'Lunch'},
  {value:'Dinner',label:'Dinner'},{value:'Snack',label:'Snack'}
 ];
-const note='fitmacros tracks 37 nutrients. Some values may be unavailable depending on the data source. A dash (—) means a value wasn’t reported or doesn’t apply; it doesn’t mean zero.';
 
-/** Edits existing logged snapshots; custom-food creation remains a separate workflow. */
+/** The log entry is authoritative for grams, source nutrients and historical serving basis. */
 export function FoodDetailsSheet({entry,onClose,onSave}:{entry:LogEntry|null;
  onClose:()=>void;onSave:(updated:LogEntry)=>void}){
  const [snapshot,setSnapshot]=useState<LogEntry|null>(entry);
- const [servings,setServings]=useState('1'),[weight,setWeight]=useState(entry?String(entry.grams):'100');
+ const [mode,setMode]=useState<AmountMode>('quantity');
+ const [exactGrams,setExactGrams]=useState(entry?.grams??100);
+ const [amount,setAmount]=useState(entry?amountTextForGrams('quantity',entry.grams,entryServingGrams(entry)):'1');
  const [meal,setMeal]=useState<Meal>(entry?.meal??'Breakfast');
  const [date,setDate]=useState(entry?.date??''),[error,setError]=useState('');
- // A closed sheet keeps the modal mounted for its exit animation.
- // Synchronize drafts when the selected logged entry changes, never on every render.
- const [draftEntryId,setDraftEntryId]=useState(entry?.id);
- if(entry?.id!==draftEntryId){
-  setDraftEntryId(entry?.id);
+ const identity=entry?[entry.id,entry.grams,entry.date,entry.meal,entry.servingGrams??''].join('|'):null;
+ const [draftIdentity,setDraftIdentity]=useState(identity);
+ // Keep the exit animation mounted while resetting draft fields for a different entry.
+ if(identity!==draftIdentity){
+  setDraftIdentity(identity);
   if(entry){
-   setSnapshot(entry);setServings('1');setWeight(String(entry.grams));
+   setSnapshot(entry);setMode('quantity');setExactGrams(entry.grams);
+   setAmount(amountTextForGrams('quantity',entry.grams,entryServingGrams(entry)));
    setMeal(entry.meal);setDate(entry.date);setError('');
   }
  }
@@ -37,22 +40,31 @@ export function FoodDetailsSheet({entry,onClose,onSave}:{entry:LogEntry|null;
   if(!snapshot)return 'Saved food snapshot';
   return foodCatalog.find(item=>item.id===snapshot.foodId)?.source??'Saved food snapshot';
  },[snapshot]);
+ const basis=snapshot?entryServingGrams(snapshot):100;
  const food=useMemo<Food|null>(()=>{
   if(!snapshot)return null;
-  // Scale from the entry snapshot, not from today's possibly changed catalog.
+  // Never reprice nutritional values from a newer catalog or fabricate unknowns.
   const per100=Object.fromEntries(nutrientKeys.map(key=>[key,
    snapshot.nutrients[key]===null?null:snapshot.nutrients[key]!*100/snapshot.grams])) as Food['per100'];
   return {id:snapshot.foodId,name:snapshot.foodName,subtitle:'Logged snapshot',source,
-   sourceUrl:'',barcode:null,per100};
+   sourceUrl:'',barcode:null,per100,servingGrams:entryServingGrams(snapshot)};
  },[snapshot,source]);
- const total=Number(servings)*Number(weight);
- const valid=Number.isFinite(Number(servings))&&Number(servings)>0&&
-  Number.isFinite(Number(weight))&&Number(weight)>0&&Number.isFinite(total)&&total>0&&total<=5000;
+ const numeric=Number(amount);
+ // Exact grams remain canonical across mode toggles, even for repeating decimal serving ratios.
+ const total=exactGrams;
+ const valid=amount.trim()!==''&&Number.isFinite(numeric)&&numeric>0&&
+  Number.isFinite(total)&&total>0&&total<=5000;
  const nutrients=food&&valid?makeNutrients(food,total):snapshot?.nutrients;
- const dirty=Boolean(snapshot&&(String(total)!==String(snapshot.grams)||meal!==snapshot.meal||date!==snapshot.date));
+ const dirty=Boolean(snapshot&&(Math.abs(total-snapshot.grams)>.000001||meal!==snapshot.meal||date!==snapshot.date));
+ function changeMode(next:AmountMode){
+  if(next===mode)return;
+  // Express the exact same food weight in the newly selected representation.
+  setAmount(valid?amountTextForGrams(next,total,basis):'');
+  setMode(next);setError('');
+ }
  function save(){
   if(!snapshot||!food)return;
-  if(!valid){setError('Enter a valid amount between 1 and 5000 g.');return;}
+  if(!valid){setError('Enter a valid amount between 0 and 5000 g.');return;}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date+'T12:00:00Z'))||
    new Date(date+'T12:00:00Z').toISOString().slice(0,10)!==date){
    setError('Choose a valid date.');return;
@@ -62,35 +74,65 @@ export function FoodDetailsSheet({entry,onClose,onSave}:{entry:LogEntry|null;
  }
  return <FixedModal visible={entry!==null} title="Food Details" onClose={onClose}
   onConfirm={save} dirty={dirty} testID="food-details-fixed-modal">
-  {snapshot&&<View style={{gap:spacing.base,paddingTop:spacing.xs}}>
-   <Text style={{fontSize:20,fontWeight:'600',color:colors.ink}}>{snapshot.foodName}</Text>
+  {snapshot&&<View style={{gap:spacing.md}}>
+   <View style={{...flatCardSurface,padding:spacing.base,gap:7}}>
+    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{snapshot.foodName}</Text>
+    <Text style={{fontSize:12,color:colors.muted}}>
+     {source} · Saved serving basis: {displayNumber(basis)} g
+    </Text>
+    <View style={{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:10}}>
+     <Text style={{fontSize:12,color:colors.muted}}>For this amount</Text>
+     <Text testID="food-details-calories" style={{fontSize:16,fontWeight:'700',color:colors.ink}}>
+      {valid?displayNumber(nutrients?.calories):'—'} kcal
+     </Text>
+    </View>
+   </View>
    <View style={{...flatCardSurface,padding:spacing.base,gap:spacing.md}}>
-    <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Serving</Text>
+    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Amount</Text>
+     <Text testID="food-details-serving-basis" style={{fontSize:12,color:colors.muted}}>
+      1 serving = {displayNumber(basis)} g
+     </Text>
+    </View>
     <View style={{flexDirection:'row',gap:spacing.sm}}>
+     {(['quantity','weight'] as AmountMode[]).map(next=><Pressable key={next}
+      testID={'food-details-mode-'+next} accessibilityRole="button"
+      accessibilityLabel={next==='quantity'?'Quantity':'Weight (g)'}
+      accessibilityState={{selected:mode===next}} onPress={()=>changeMode(next)}
+      style={{flex:1,minHeight:42,borderRadius:21,alignItems:'center',justifyContent:'center',
+       backgroundColor:mode===next?'rgba(157,162,171,.24)':'rgba(221,224,227,.45)'}}>
+      <Text style={{fontSize:13,fontWeight:mode===next?'700':'500',color:colors.ink}}>
+       {next==='quantity'?'Quantity':'Weight (g)'}
+      </Text>
+     </Pressable>)}
+    </View>
+    <View style={{flexDirection:'row',alignItems:'flex-end',gap:spacing.md}}>
      <View style={{flex:1}}>
-      <Field label="Servings" testID="food-details-servings" value={servings}
-       onChangeText={setServings} keyboardType="decimal-pad"/>
+      <Field label={mode==='quantity'?'Quantity':'Weight (g)'} testID="food-details-amount"
+       value={amount} onChangeText={value=>{setAmount(value);
+        setExactGrams(gramsFromAmount(mode,Number(value),basis));setError('');}}
+       keyboardType="decimal-pad"/>
      </View>
-     <View style={{flex:1}}>
-      <Field label="Amount per serving (g)" testID="food-details-grams" value={weight}
-       onChangeText={setWeight} keyboardType="decimal-pad"/>
+     <View style={{minWidth:95,paddingBottom:11,alignItems:'flex-end',gap:4}}>
+      <Text style={{fontSize:11,color:colors.muted}}>Equivalent</Text>
+      <Text testID="food-details-equivalent" style={{fontSize:14,fontWeight:'600',color:colors.ink}}>
+       {valid?mode==='quantity'?displayNumber(total)+' g':
+        amountTextForGrams('quantity',total,basis)+' servings':'—'}
+      </Text>
      </View>
     </View>
-    <Text style={{fontSize:12,color:colors.muted}}>Total {valid?displayNumber(total):'—'} g · g is the documented weight unit for this food.</Text>
-    <SelectDropdown label="Meal" testID="food-details-meal" value={meal} options={MEALS}
-     onChange={setMeal}/>
-    <DatePickerField value={date} onChange={setDate}/>
    </View>
-   <View style={{...flatCardSurface,padding:spacing.base,flexDirection:'row',
-    justifyContent:'space-between',alignItems:'center'}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Calories</Text>
-    <Text style={{fontSize:19,fontWeight:'700',color:colors.ink}}>
-     {valid?displayNumber(nutrients?.calories):'—'} kcal
-    </Text>
+   <View style={{...flatCardSurface,paddingHorizontal:spacing.base,paddingVertical:4}}>
+    <SelectDropdown compact label="Meal" testID="food-details-meal" value={meal}
+     options={MEALS} onChange={setMeal}/>
+    <View style={{height:1,backgroundColor:colors.line,marginHorizontal:1}}/>
+    <DatePickerField compact value={date} onChange={setDate}/>
    </View>
-   {nutrients&&<NutritionFacts nutrients={nutrients} source={source} showExplanation={false}/>}
    {error&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>}
-   <Text style={{color:colors.muted,fontSize:12,lineHeight:19,marginBottom:6}}>{note} Source: {source}.</Text>
+   {nutrients&&<NutritionFacts nutrients={nutrients} source={source} showExplanation={false}/>}
+   <Text style={{color:colors.muted,fontSize:11,lineHeight:16,marginBottom:4}}>
+    Missing nutrients stay unreported, not zero. The food's original logged nutrient snapshot is preserved.
+   </Text>
   </View>}
  </FixedModal>;
 }

@@ -109,7 +109,9 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     style={{position:'absolute',top:0,bottom:0,left:0,right:0}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
-    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]}]}>
+    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)}]},
+     Platform.OS==='web'?({boxShadow:'0 7px 20px rgba(31,39,43,.075), 0 1px 3px rgba(31,39,43,.045)'} as unknown as ViewStyle):
+      {shadowColor:'#192025',shadowOpacity:.065,shadowOffset:{width:0,height:4},shadowRadius:12,elevation:2}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
      overflow:'hidden',maxHeight:placementInfo?.height??maxHeight,padding:open?6:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
@@ -209,7 +211,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
        paddingTop:78}}>{children}</ScrollView>:
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:78}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={FIXED_MODAL_HEADER_HEIGHT} strength={scrollBlurStrength(blurOffset,8,48)}/>
+      <ModalHeaderBlur height={FIXED_MODAL_HEADER_HEIGHT} strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...pan.panHandlers} style={{minHeight:68,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
        <GlassControl label="Cancel changes" onPress={dismiss} style={{width:44,height:44}}>

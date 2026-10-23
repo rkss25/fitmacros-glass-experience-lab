@@ -32,11 +32,18 @@ function useReduceTransparency(){
  },[]);
  return reduced;
 }
-/** A single upper curved catchlight works on solid accent as well as fallback glass. */
+/** Localized glass specular catches: sharp upper arc and short side glints, never a full painted ring. */
 export function ReflectiveRim({radius=22}:{radius?:number}){
- return <View pointerEvents="none" style={{position:'absolute',left:1,right:1,top:1,
-  height:Math.min(radius+3,35),borderTopWidth:.85,borderTopColor:'rgba(255,255,255,.63)',
-  borderTopLeftRadius:radius,borderTopRightRadius:radius}}/>;
+ return <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,
+  height:Math.min(radius+9,41)}} testID="glass-specular-rim">
+  <View style={{position:'absolute',top:1,left:1,right:1,height:Math.min(radius+5,36),
+   borderTopWidth:1,borderTopColor:'rgba(255,255,255,.95)',
+   borderTopLeftRadius:radius,borderTopRightRadius:radius}}/>
+  <View style={{position:'absolute',top:Math.min(13,radius*.48),left:.6,width:1,
+   height:Math.min(13,radius*.47),backgroundColor:'rgba(255,255,255,.47)',borderRadius:1}}/>
+  <View style={{position:'absolute',top:Math.min(13,radius*.48),right:.6,width:1,
+   height:Math.min(10,radius*.39),backgroundColor:'rgba(255,255,255,.31)',borderRadius:1}}/>
+ </View>;
 }
 /** No shadows, continuous outlined rims, inner rings, or tinted/blurred icon layers. */
 export function GlassSurface({variant='floating',radius=radii.button,interactive=false,style,children,...props}:ViewProps&{
@@ -54,7 +61,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
   borderWidth:0,borderRadius:radius,shadowOpacity:0,elevation:0,
   ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
    backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
-   WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(118%)',
+   WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(104%)',
   } as unknown as ViewStyle):{}),
  };
  return <View {...props} style={[fallback,style]}>

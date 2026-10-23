@@ -84,7 +84,7 @@ test('mobile navigation and period pills use distinct bright floating glass surf
  await page.getByTestId('metric-daily-calories').click();
  const period=page.getByTestId('week-navigation-pill').locator('xpath=..');
  await expect(period).toHaveCSS('border-width','0px');
- await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(page.getByTestId('week-meal-legend').locator('> *').first()).toHaveCSS('background-color','rgb(246, 247, 248)');
 });
 
 

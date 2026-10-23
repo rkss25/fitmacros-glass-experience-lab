@@ -1,3 +1,4 @@
+import { resolveServingGrams } from './servingAmount';
 import { nutrientKeys, type Activity, type Food, type LogEntry, type Meal, type Nutrients, type Profile, type Targets, type WidgetMetric } from './types';
 
 export function dateKey(date: Date = new Date()): string {
@@ -15,7 +16,8 @@ export function makeNutrients(food: Food, grams: number): Nutrients {
 }
 export function makeEntry(food: Food, grams: number, meal: Meal, day: string, id: string, createdAt: number): LogEntry {
   if (!Number.isFinite(grams) || grams <= 0 || grams > 5000) throw new Error('Serving must be between 1 and 5000 g');
-  return {id,foodId:food.id,foodName:food.name,date:day,meal,grams,nutrients:makeNutrients(food,grams),createdAt};
+  return {id,foodId:food.id,foodName:food.name,date:day,meal,grams,nutrients:makeNutrients(food,grams),createdAt,
+    servingGrams:resolveServingGrams(food.servingGrams)};
 }
 export function normalizeBarcode(value: string): string {
   return value.replace(/\D/g,'').replace(/^0(?=\d{12}$)/,'');

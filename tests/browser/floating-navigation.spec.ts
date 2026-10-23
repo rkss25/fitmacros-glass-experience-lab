@@ -52,7 +52,7 @@ test('Food Logs widgets stay flat and date selection remains solid green',async(
  test.skip(testInfo.project.name!=='mobile','Mobile diary layout');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const widget=page.getByTestId('metric-daily-calories');
- await expect(widget).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(widget).toHaveCSS('background-color','rgb(246, 247, 248)');
  await expect(widget).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const fill=page.getByTestId('date-selection-fill').nth(1);
  await expect(fill).toHaveCSS('background-color','rgb(22, 163, 74)');

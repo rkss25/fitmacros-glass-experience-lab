@@ -11,9 +11,13 @@ export type Nutrients = Record<NutrientKey, number | null>;
 export type Food = {
   id: string; name: string; subtitle: string; source: string; sourceUrl: string;
   barcode: string | null; per100: Partial<Record<NutrientKey, number | null>>;
+  /** Source-provided grams per serving, when documented; otherwise use the explicit 100 g basis. */
+  servingGrams?: number;
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
-export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number; };
+export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number;
+  /** Immutable gram basis for re-editing this entry, independent of future catalog changes. */
+  servingGrams?: number; };
 export type Goal = 'lose'|'maintain'|'gain';
 export type Activity = 'sedentary'|'light'|'moderate'|'very';
 export type Profile = {
