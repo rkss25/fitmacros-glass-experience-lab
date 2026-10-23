@@ -42,6 +42,8 @@ test('meal entries use contained smooth feedback and shared scoped actions, no t
  assert.match(section,/Copy/);assert.match(section,/Move/);assert.match(section,/Delete/);
  assert.doesNotMatch(section,/focused-food-entry|spotlight/);
  assert.match(section,/userSelect:'none'/);
+ assert.match(section,/<Text selectable=\{false\}/);
+ assert.doesNotMatch(section,/<Text[^>]*style=\{\{[^}]*\.\.\.noSelection/);
 });
 test('goal value changes have distinct date transition, not immediate visual replacement',()=>{
  assert.match(src('src/ui/MetricTile.tsx'),/Animated\.View/);

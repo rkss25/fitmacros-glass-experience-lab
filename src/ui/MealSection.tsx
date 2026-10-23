@@ -40,8 +40,8 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
    paddingHorizontal:12,paddingVertical:11,gap:5,justifyContent:'center',
    backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
   <Text selectable={false} numberOfLines={2}
-   style={{fontSize:15,fontWeight:'500',color:colors.ink,...noSelection}}>{entry.foodName}</Text>
-  <Text selectable={false} style={{fontSize:12,color:colors.muted,...noSelection}}>{displayNumber(entry.grams)} g</Text>
+   style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
+  <Text selectable={false} style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
   <NutrientStrip nutrients={entry.nutrients}/>
  </AnimatedPressable>;
 }
