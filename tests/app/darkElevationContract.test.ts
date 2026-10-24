@@ -2,46 +2,80 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {applyAppearancePalette,colors,nutrientColors,macroColors,nutrientTracks,
- cardFill,fixedModalElevation} from '../../src/ui/tokens';
+ cardFill,flatCardSurface,fixedModalFill,fixedModalCardFill,fixedModalCardSurface,
+ fixedModalElevation} from '../../src/ui/tokens';
 
-test('bright Dark semantic palette stays centralized and Light colors restore exactly',()=>{
+test('previous sharp nutrient colors and selected-date green return exactly',()=>{
  const original={
   colors:{...colors},nutrients:{...nutrientColors},macros:{...macroColors},
   tracks:{...nutrientTracks},cardFill,
  };
- applyAppearancePalette(true);
- assert.equal(colors.canvas,'#101012');
- assert.equal(colors.accent,'#32D76F');
- assert.equal(colors.rose,nutrientColors.calories);
- assert.equal(colors.orange,nutrientColors.protein);
- assert.equal(colors.olive,nutrientColors.carbohydrates);
- assert.equal(colors.violet,nutrientColors.water);
- assert.equal(nutrientColors.total_fat,'#FFD347');
- assert.deepEqual(macroColors,nutrientColors);
- assert.equal(cardFill,'#202023');
- assert.equal(fixedModalElevation.darkBackdrop,'rgba(0,0,0,0.57)');
- applyAppearancePalette(false);
- assert.deepEqual(colors,original.colors);
- assert.deepEqual(nutrientColors,original.nutrients);
- assert.deepEqual(macroColors,original.macros);
- assert.deepEqual(nutrientTracks,original.tracks);
- assert.equal(cardFill,original.cardFill);
+ try{
+  applyAppearancePalette(true);
+  assert.equal(colors.canvas,'#101012');
+  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.forest,'#23B85B');
+  assert.equal(colors.rose,'#FB3C43');
+  assert.equal(colors.orange,'#FF8725');
+  assert.equal(colors.olive,'#1BC65D');
+  assert.equal(colors.violet,'#12BFF0');
+  assert.deepEqual(nutrientColors,original.nutrients);
+  assert.deepEqual(macroColors,original.macros);
+  assert.equal(cardFill,'#202023');
+  assert.equal(flatCardSurface.backgroundColor,'#202023');
+  applyAppearancePalette(false);
+  assert.deepEqual(colors,original.colors);
+  assert.deepEqual(nutrientColors,original.nutrients);
+  assert.deepEqual(macroColors,original.macros);
+  assert.deepEqual(nutrientTracks,original.tracks);
+  assert.equal(cardFill,original.cardFill);
+  applyAppearancePalette(true);
+  assert.equal(colors.accent,'#16A34A');
+  assert.deepEqual(nutrientColors,original.nutrients);
+ }finally{
+  applyAppearancePalette(false);
+ }
 });
 
-test('shared FixedModal elevation and dismissal completion include all close paths',()=>{
+test('semantic FixedModal sheet and inner card roles preserve contrast in Dark and Light',()=>{
+ try{
+  applyAppearancePalette(true);
+  assert.equal(fixedModalFill,'#1C1C1E');
+  assert.equal(fixedModalCardFill,'#2C2C2F');
+  assert.equal(fixedModalCardSurface.backgroundColor,'#2C2C2F');
+  assert.notEqual(fixedModalFill,cardFill);
+  assert.notEqual(fixedModalCardFill,cardFill);
+  assert.equal(fixedModalElevation.darkBackdrop,'rgba(0,0,0,0.57)');
+  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
+  assert.match(modal,/backgroundColor:fixedModalFill/);
+  assert.doesNotMatch(modal,/fixed-modal-dark-elevation/);
+  assert.doesNotMatch(modal,/darkIllumination/);
+  assert.match(modal,/fixedModalElevation\.darkTopRim/);
+  assert.match(modal,/fixedModalElevation\.darkBackdrop/);
+  const sheetContent=[
+   'MoreSheet.tsx','GoalWeekSheet.tsx','MealDestinationSheet.tsx',
+   'FoodDetailsSheet.tsx','WidgetManager.tsx','NutritionFacts.tsx'
+  ];
+  for(const file of sheetContent){
+   assert.match(readFileSync('src/ui/'+file,'utf8'),/fixedModalCardSurface/,file);
+  }
+ }finally{
+  applyAppearancePalette(false);
+  assert.equal(fixedModalFill,colors.canvas);
+  assert.equal(fixedModalCardFill,cardFill);
+  assert.equal(fixedModalCardSurface.backgroundColor,flatCardSurface.backgroundColor);
+ }
+});
+
+test('all FixedModal dismissal methods keep the existing shared completion recovery',()=>{
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
  const more=readFileSync('src/ui/MoreSheet.tsx','utf8');
  const shell=readFileSync('src/ui/Shell.tsx','utf8');
- assert.match(modal,/fixed-modal-dark-elevation/);
- assert.match(modal,/fixedModalElevation\.darkIllumination/);
- assert.match(modal,/fixedModalElevation\.darkTopRim/);
- assert.match(modal,/fixedModalElevation\.darkBackdrop/);
  assert.match(modal,/onDismissComplete\?\.\(\)/);
  assert.match(modal,/onPress=\{dismiss\}/);
  assert.match(modal,/onRequestClose=\{dismiss\}/);
  assert.match(modal,/if\(g\.dy>145/);
  assert.match(more,/onDismissComplete=\{onDismissComplete\}/);
- assert.match(shell,/registerDismissRecovery/);
  assert.match(shell,/onDismissComplete=\{\(\)=>headerRecovery\.current\(\)\}/);
  assert.match(shell,/onDismissComplete=\{\(\)=>\{cancel\(\);setActiveHeaderAction\(null\);\}\}/);
 });

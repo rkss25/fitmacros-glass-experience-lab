@@ -6,7 +6,7 @@ import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
 import {FlatSelectionFill,GlassControl,GlassSurface} from './GlassSurface';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
-import {colors,fixedModalElevation,spacing} from './tokens';
+import {colors,fixedModalElevation,fixedModalFill,spacing} from './tokens';
 import {useAppearance} from './appearance';
 import {motion} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
@@ -222,17 +222,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
     <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
      borderTopLeftRadius:28,borderTopRightRadius:28,
-     backgroundColor:colors.canvas,
+     backgroundColor:fixedModalFill,
      shadowColor:'#000000',shadowOffset:{width:0,height:-5},
      shadowOpacity:isDark?fixedModalElevation.darkShadowOpacity:0,
      shadowRadius:isDark?fixedModalElevation.darkShadowRadius:0,
      elevation:isDark?10:0,
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
-     <View style={{flex:1,backgroundColor:colors.canvas,borderTopLeftRadius:28,
+     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:28,
       borderTopRightRadius:28,overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
-      {isDark&&<View testID="fixed-modal-dark-elevation" pointerEvents="none" style={{
-       position:'absolute',top:0,right:0,bottom:0,left:0,
-       backgroundColor:fixedModalElevation.darkIllumination}}/>}
       {isDark&&<View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,
        height:1,backgroundColor:fixedModalElevation.darkTopRim}}/>}
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}

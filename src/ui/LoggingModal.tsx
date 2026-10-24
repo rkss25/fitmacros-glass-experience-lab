@@ -9,7 +9,7 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {cardFill,colors} from './tokens';
+import {fixedModalCardFill,colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -100,7 +100,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    scrollContent={false} testID="logging-fixed-modal">
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
-      {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:cardFill,borderRadius:20,padding:14,gap:9}}>
+      {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:20,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
        <Text style={{fontSize:11,color:colors.muted}}>Source: {part.food.source}</Text>
        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
@@ -149,7 +149,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
-        onPress={()=>select(food)} style={({pressed})=>[{padding:12,minHeight:60,backgroundColor:cardFill,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4},pressFeedback(pressed,'row')]}>
+        onPress={()=>select(food)} style={({pressed})=>[{padding:12,minHeight:60,backgroundColor:fixedModalCardFill,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4},pressFeedback(pressed,'row')]}>
         <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
         {food.curated&&<Text style={{fontSize:11,color:colors.muted}}>
          Raw · Default {defaultLogAmount(food)} {foodMeasureUnit(food)}

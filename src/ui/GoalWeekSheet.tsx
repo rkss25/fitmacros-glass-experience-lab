@@ -6,7 +6,7 @@ import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import type {Meal,NutrientKey} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
-import {colors,mealColors,metricColor,radii,flatCardSurface} from './tokens';
+import {colors,mealColors,metricColor,radii,fixedModalCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
 import {TrendChart} from './TrendChart';
 import {MetricGlyph} from './MetricGlyph';
@@ -69,7 +69,7 @@ function GoalWeekContents({onClose,metric,day}:{
   rightAction="none" dismissLabel="Close" scrollContent={false}
   testID="week-detail-fixed-modal">
   <View style={{flex:1,gap:10}}>
-   <View testID="week-consumed-goal" style={{...flatCardSurface,borderRadius:radii.card,
+   <View testID="week-consumed-goal" style={{...fixedModalCardSurface,borderRadius:radii.card,
     minHeight:105,paddingHorizontal:10,paddingVertical:12,gap:5,alignItems:'center',justifyContent:'center'}}>
     <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:8}}>
      <MetricGlyph metric={metric} size={26} badge/>
@@ -92,7 +92,7 @@ function GoalWeekContents({onClose,metric,day}:{
      const part=active.parts[i]!;
      const share=active.known&&!active.partial&&active.total>0?
       Math.round(part.value/active.total*100):null;
-     return <View key={meal} style={{...flatCardSurface,width:'49%',minHeight:62,
+     return <View key={meal} style={{...fixedModalCardSurface,width:'49%',minHeight:62,
       borderRadius:radii.card,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
        <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealPalette[i]}}/>
@@ -108,7 +108,7 @@ function GoalWeekContents({onClose,metric,day}:{
      </View>;
     })}
    </View>
-   <View testID="week-chart-card" style={{...flatCardSurface,borderRadius:radii.card,
+   <View testID="week-chart-card" style={{...fixedModalCardSurface,borderRadius:radii.card,
     padding:9,flex:1,minHeight:chartHeight+18,justifyContent:'center'}}>
     <TrendChart points={data.map(item=>({label:new Date(item.date+'T12:00:00Z')
       .toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),value:item.total,

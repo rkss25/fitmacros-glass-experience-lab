@@ -3,7 +3,7 @@ import {Platform,View,type ViewStyle} from 'react-native';
 import Svg,{Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {FIXED_MODAL_HEADER_HEIGHT} from './headerMaterialMath';
-import {colors} from './tokens';
+import {colors,fixedModalFill} from './tokens';
 import {useAppearance} from './appearance';
 
 type Edge='top';
@@ -12,7 +12,7 @@ type Edge='top';
 const opticalMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 48%,rgba(0,0,0,.76) 69%,transparent 100%)';
 const tintMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 41%,rgba(0,0,0,.90) 63%,rgba(0,0,0,.46) 81%,transparent 100%)';
 
-export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;strength?:number}){
+export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;height:number;strength?:number;fixedSheet?:boolean}){
  const {isDark}=useAppearance();
  const amount=Math.max(0,Math.min(1,strength));
  if(amount<=.001)return null;
@@ -29,20 +29,20 @@ export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;stren
    } as unknown as ViewStyle}/>
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:isDark?'rgba(16,16,18,.94)':'rgba(238,240,241,.94)',
+    backgroundColor:isDark&&fixedSheet?'rgba(28,28,30,.94)':isDark?'rgba(16,16,18,.94)':'rgba(238,240,241,.94)',
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
    {Platform.OS==='ios'&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
-    <GlassView glassEffectStyle="regular" tintColor={colors.canvas}
+    <GlassView glassEffectStyle="regular" tintColor={fixedSheet?fixedModalFill:colors.canvas}
      style={{position:'absolute',top:0,left:0,right:0,height:'76%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
      <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <Stop offset="0%" stopColor="#EEF0F1" stopOpacity={.96*amount}/>
-      <Stop offset="48%" stopColor="#EEF0F1" stopOpacity={.92*amount}/>
-      <Stop offset="75%" stopColor="#EEF0F1" stopOpacity={.34*amount}/>
-      <Stop offset="100%" stopColor="#EEF0F1" stopOpacity={0}/>
+      <Stop offset="0%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.96*amount}/>
+      <Stop offset="48%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.92*amount}/>
+      <Stop offset="75%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.34*amount}/>
+      <Stop offset="100%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={0}/>
      </LinearGradient>
     </Defs>
     <Rect width="100%" height="100%" fill="url(#header-subtle-conceal)"/>
@@ -55,6 +55,6 @@ export function ModalHeaderBlur({height=FIXED_MODAL_HEADER_HEIGHT,strength=0}:{
  height?:number;strength?:number;
 }){
  return <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,height,zIndex:0}}>
-  <EdgeBlur edge="top" height={height} strength={strength}/>
+  <EdgeBlur edge="top" height={height} strength={strength} fixedSheet/>
  </View>;
 }

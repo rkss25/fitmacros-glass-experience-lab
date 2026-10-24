@@ -2,7 +2,7 @@ import React from 'react';
 import {Pressable,Text,View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical,ChevronRight} from 'lucide-react-native';
 import {FixedModal} from './ModalPresentation';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings';
 type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
@@ -20,7 +20,7 @@ const resources:MoreRow[]=[
 export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visible:boolean;onClose:()=>void;onDismissComplete?:()=>void;onNavigate:(route:MoreDestination)=>void}){
  const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
   <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
-  <View style={{...flatCardSurface,borderRadius:22,overflow:'hidden'}}>
+  <View style={{...fixedModalCardSurface,borderRadius:22,overflow:'hidden'}}>
    {rows.map(({title:label,subtitle,route,Icon},i)=><Pressable key={route}
     accessibilityRole="button" accessibilityLabel={'Open '+label}
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}

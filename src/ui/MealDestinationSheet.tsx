@@ -4,7 +4,7 @@ import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
-import {colors,flatCardSurface,flatSelectionColor,spacing} from './tokens';
+import {colors,fixedModalCardSurface,flatSelectionColor,spacing} from './tokens';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
@@ -63,7 +63,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    scrollContent={height<680} compactHeight={sheetHeight}
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
-    <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
+    <View style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
      paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
      <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
       <Pressable accessibilityRole="button" accessibilityLabel="Previous destination month"
@@ -109,7 +109,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
       <Pressable testID="destination-meal-picker" accessibilityRole="button"
        accessibilityLabel="Choose destination meals"
        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
-       style={{...flatCardSurface,borderRadius:16,paddingHorizontal:spacing.md,
+       style={{...fixedModalCardSurface,borderRadius:16,paddingHorizontal:spacing.md,
         height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
        <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
         fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>

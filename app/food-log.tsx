@@ -13,7 +13,7 @@ import {Shell} from '../src/ui/Shell';
 import {FlatSelectionFill} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,cardFill} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 
@@ -176,7 +176,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
       </View>
-      <View style={{backgroundColor:cardFill,borderRadius:17,padding:16,gap:11}}>
+      <View style={{backgroundColor:fixedModalCardFill,borderRadius:17,padding:16,gap:11}}>
        <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
         {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>

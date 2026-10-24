@@ -3,7 +3,7 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
-import {colors,spacing} from './tokens';
+import {fixedModalCardFill,colors,spacing} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle} from './GlassSurface';
 import {useDemo} from '../data/demo';
@@ -249,7 +249,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    onDismissComplete={()=>{cancel();setActiveHeaderAction(null);}}
    testID="notifications-fixed-modal">
    {notifications.length?<View style={{gap:10,paddingBottom:20}}>
-    {notifications.map(item=><View key={item.id} style={{backgroundColor:colors.paper,
+    {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,
      borderRadius:18,padding:16,gap:6}}>
      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
      <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>

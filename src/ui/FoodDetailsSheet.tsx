@@ -7,7 +7,7 @@ import {FixedModal} from './ModalPresentation';
 import {SelectDropdown,DatePickerField} from './FormDropdowns';
 import {NutritionFacts} from './NutritionFacts';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing} from './tokens';
 import {NutrientStrip} from './NutrientIcons';
 
 const MEALS:{value:Meal;label:string}[]=[
@@ -68,7 +68,7 @@ function EditFood({original,onClose,onSave}:{
  return <FixedModal visible title="Edit Food" onClose={onClose} onConfirm={save}
   dirty={dirty} confirmDisabled={!valid} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
-   <View style={{...flatCardSurface,padding:spacing.md,gap:8}}>
+   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>
     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>As Logged</Text>
     <Text testID="food-details-original-name" style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
      {original.foodName}
@@ -81,7 +81,7 @@ function EditFood({original,onClose,onSave}:{
      Original nutrient values are preserved from this logged entry.
     </Text>
    </View>
-   <View style={{...flatCardSurface,padding:spacing.md,gap:spacing.sm}}>
+   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Portion &amp; Meal</Text>
     <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md}}>
      <View style={{flex:1,gap:5}}>
@@ -107,7 +107,7 @@ function EditFood({original,onClose,onSave}:{
     <DatePickerField compact value={date} onChange={setDate}/>
    </View>
    {error&&<Text accessibilityRole="alert" style={{fontSize:13,color:colors.danger}}>{error}</Text>}
-   <View style={{...flatCardSurface,padding:spacing.md,gap:spacing.sm}}>
+   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
      Detailed Macro &amp; Micro Nutrients
     </Text>

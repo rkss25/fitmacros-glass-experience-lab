@@ -6,7 +6,7 @@ import {displayNumber,metricUnit} from './metricMath';
 import {FixedModal} from './ModalPresentation';
 import {SelectDropdown} from './FormDropdowns';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing} from './tokens';
 
 const groups:[string,number,number][]=[
  ['Core Nutrition',0,4],['Carbohydrates',4,9],['Fats',9,14],
@@ -61,7 +61,7 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
    const keys=nutrientKeys.slice(first,last);
    const reported=keys.filter(key=>nutrients[key]!=null);
    const preview=reported.map(key=>nutrientLabel(key)).join(', ');
-   return <View key={title} style={{...flatCardSurface,borderRadius:18,overflow:'hidden'}}>
+   return <View key={title} style={{...fixedModalCardSurface,borderRadius:18,overflow:'hidden'}}>
     <Pressable testID={'nutrient-section-'+title.replace(/\s/g,'-')} accessibilityRole="button"
      accessibilityLabel={(open?'Collapse ':'Expand ')+title+', '+reported.length+' reported'}
      accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!open}))}
@@ -143,7 +143,7 @@ export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,i
    <Text style={{fontSize:13,color:colors.muted}}>{new Date(day+'T12:00:00Z')
     .toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',
      year:'numeric',timeZone:'UTC'})}</Text>
-   <View style={{...flatCardSurface,padding:spacing.base,flexDirection:'row',
+   <View style={{...fixedModalCardSurface,padding:spacing.base,flexDirection:'row',
     alignItems:'center',justifyContent:'space-between'}}>
     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>Calories</Text>
     <Text style={{fontSize:22,fontWeight:'700',color:colors.ink}}>

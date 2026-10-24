@@ -58,3 +58,6 @@ All output must distinguish implemented, independently reviewed and NOT TESTED; 
 
 ## 2026-10-24 FixedModal / Dark semantic refinement
 See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active scoped material, dismissal and brighter semantic-color contract. User visual sign-off remains pending; prior dark-surface work is preserved.
+
+## 2026-10-24 — Dark material hierarchy corrective checkpoint
+See docs/DARK_MODAL_SURFACE_ROLLBACK_2026-10-24.md for the latest approved semantic FixedModal/card roles and exact color rollback; this supersedes earlier broad sheet illumination and bright semantic-color suggestions. Preserve dismissal recovery and all approved motion. User visual sign-off remains pending.

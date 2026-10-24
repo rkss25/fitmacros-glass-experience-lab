@@ -6,7 +6,7 @@ import {FixedModal} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
-import {colors,spacing,flatCardSurface} from './tokens';
+import {colors,spacing,fixedModalCardSurface} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
@@ -77,7 +77,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
    <View>
     <SectionHeader label="Active Metrics" expanded={!!expanded['Active Metrics']}
      onToggle={()=>toggle('Active Metrics')}/>
-    <View style={{...flatCardSurface,overflow:'hidden'}}>
+    <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
      <CollapsibleContent expanded={!!expanded['Active Metrics']}>
      <View style={{paddingHorizontal:spacing.md}}>{active.map((metric,index)=>{
       const fixed=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
@@ -110,7 +110,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
     const open=expanded[group.title]===true;
     return <View key={group.title}>
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
-     <View style={{...flatCardSurface,overflow:'hidden'}}>
+     <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
       {group.metrics.map((metric,index)=><Pressable key={metric}
        accessibilityRole="button" accessibilityLabel={'Add '+fullWidgetLabel(metric)}
