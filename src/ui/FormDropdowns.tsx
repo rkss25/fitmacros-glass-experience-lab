@@ -4,6 +4,7 @@ import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-na
 import {FloatingModal} from './ModalPresentation';
 import {colors,flatCardSurface,spacing} from './tokens';
 import type {Rect} from './modalGeometry';
+import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 
 type Option<T extends string>={value:T;label:string};
 /** One anchored field-menu implementation, reusing canonical FloatingModal. */
@@ -46,18 +47,6 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   </FloatingModal>
  </View>;
 }
-const dayOfWeek=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const iso=(date:Date)=>date.toISOString().slice(0,10);
-function monthCells(month:string){
- const first=new Date(month+'-01T12:00:00Z');
- const firstWeekday=(first.getUTCDay()+6)%7;
- const start=Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1-firstWeekday,12);
- return Array.from({length:42},(_,i)=>iso(new Date(start+i*86400000)));
-}
-function shiftMonth(month:string,delta:number){
- const d=new Date(month+'-01T12:00:00Z');
- return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+delta,1,12))).slice(0,7);
-}
 export function DatePickerField({value,onChange,compact=false}:{value:string;onChange:(date:string)=>void;compact?:boolean}){
  const [open,setOpen]=useState(false),[month,setMonth]=useState(value.slice(0,7));
  const dates=monthCells(month);
@@ -90,7 +79,7 @@ export function DatePickerField({value,onChange,compact=false}:{value:string;onC
       <ChevronRight size={22} color={colors.ink}/>
      </Pressable>
     </View>
-    <View style={{flexDirection:'row'}}>{dayOfWeek.map(day=><Text key={day}
+    <View style={{flexDirection:'row'}}>{calendarWeekdays.map(day=><Text key={day}
      style={{flex:1,textAlign:'center',fontSize:11,color:colors.muted}}>{day}</Text>)}</View>
     <View style={{flexDirection:'row',flexWrap:'wrap',rowGap:3}}>
      {dates.map(day=><Pressable key={day} testID={'pick-date-'+day} accessibilityRole="button"

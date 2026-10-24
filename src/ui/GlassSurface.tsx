@@ -76,15 +76,15 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
      <Stop offset="0%" stopColor={highlight} stopOpacity={0}/>
      <Stop offset="42%" stopColor={highlight} stopOpacity={0}/>
      <Stop offset="63%" stopColor={highlight} stopOpacity={.24*strength}/>
-     <Stop offset="100%" stopColor={highlight} stopOpacity={.84*strength}/>
+     <Stop offset="100%" stopColor={highlight} stopOpacity={(tone==='accent'?.84:.98)*strength}/>
     </LinearGradient>
    </Defs>
    {tone==='accent'&&<Path d={paths.top} fill="none" stroke={contrast} strokeOpacity={.14*strength} strokeWidth={1.4}/>}
-   <Path d={paths.top} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.98*strength:1} strokeWidth={.8}/>
+   <Path d={paths.top} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.98*strength:.98*strength} strokeWidth={.8}/>
    <Path d={paths.topLeft} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
    <Path d={paths.topRight} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
    {tone==='accent'&&<Path d={paths.bottom} fill="none" stroke={contrast} strokeOpacity={.12*strength} strokeWidth={1.3}/>}
-   <Path d={paths.bottom} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.84*strength:1} strokeWidth={.7}/>
+   <Path d={paths.bottom} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.84*strength:.98*strength} strokeWidth={.7}/>
    <Path d={paths.bottomLeft} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
    <Path d={paths.bottomRight} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
   </Svg>}

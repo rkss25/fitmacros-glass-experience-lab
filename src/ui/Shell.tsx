@@ -99,7 +99,7 @@ function NavBar({active}:{active:string}){
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
       onPressIn={navDown} onPressOut={navUp}
-      onPress={()=>navAct(()=>{motionMove(index);router.replace(item.route);})}
+      onPress={()=>{motionMove(index);navAct(()=>router.replace(item.route));}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
       <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',

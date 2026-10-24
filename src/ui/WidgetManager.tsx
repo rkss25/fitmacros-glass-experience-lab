@@ -5,11 +5,13 @@ import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
-import {widgetLabel} from '../domain/logic';
+import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,flatCardSurface} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
+const fullWidgetLabel=(metric:WidgetMetric)=>nutrientDisplayLabel(metric,'full');
+
 
 type Kind='goals'|'insights';
 type Section={title:string;metrics:WidgetMetric[]};
@@ -22,7 +24,7 @@ const minerals:WidgetMetric[]=['calcium','iron','magnesium','potassium','sodium'
 const classified=new Set<WidgetMetric>([...core,...carb,...fat,...sugar,...vitamins,...minerals,'streak','calories']);
 const extra=([...nutrientKeys,'weight','entries'] as WidgetMetric[]).filter(m=>!classified.has(m));
 const sections:Section[]=[
- {title:'Core Nutrition',metrics:core},{title:'Carbs',metrics:carb},
+ {title:'Core Nutrition',metrics:core},{title:'Carbohydrates',metrics:carb},
  {title:'Fats',metrics:fat},{title:'Sugar',metrics:sugar},
  {title:'Vitamins',metrics:vitamins},{title:'Minerals',metrics:minerals},
  {title:'Other',metrics:extra}
@@ -44,7 +46,7 @@ function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;
  </Pressable>;
 }
 function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
- const displayed=metrics.slice(0,3).map(widgetLabel).join(' · ')+(metrics.length>3?' · …':'');
+ const displayed=metrics.slice(0,3).map(fullWidgetLabel).join(' · ')+(metrics.length>3?' · …':'');
  return <View testID="widget-group-summary" style={{padding:spacing.base,gap:spacing.xs,minHeight:67}}>
   <Text style={{fontSize:12,color:colors.muted}}>{metrics.length} {active?'widgets':'available'}</Text>
   <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>{displayed}</Text>
@@ -83,19 +85,19 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
        {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
         <LockKeyhole size={17} color={colors.muted}/>
-       </View>:<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+widgetLabel(metric)}
+       </View>:<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+fullWidgetLabel(metric)}
         onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
         style={({pressed})=>[actionHit,{width:28},pressFeedback(pressed,'icon')]}><Minus size={18} color={colors.danger}/></Pressable>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
-        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{widgetLabel(metric)}</Text>
+        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
-        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' up'}
+        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+fullWidgetLabel(metric)+' up'}
          accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
          style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),first&&{opacity:.28}]}><MoveUp size={19} color={colors.ink}/></Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+widgetLabel(metric)+' down'}
+        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+fullWidgetLabel(metric)+' down'}
          accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
          style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),last&&{opacity:.28}]}><MoveDown size={19} color={colors.ink}/></Pressable>
        </>}
@@ -111,13 +113,13 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
      <View style={{...flatCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
       {group.metrics.map((metric,index)=><Pressable key={metric}
-       accessibilityRole="button" accessibilityLabel={'Add '+widgetLabel(metric)}
+       accessibilityRole="button" accessibilityLabel={'Add '+fullWidgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
        style={({pressed})=>[{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line},pressFeedback(pressed,'row')]}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
-       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{widgetLabel(metric)}</Text>
+       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
       </Pressable>)}
       </View></CollapsibleContent>
       <CollapsibleContent expanded={!open}><Summary metrics={group.metrics}/></CollapsibleContent>

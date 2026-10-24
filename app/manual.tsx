@@ -44,7 +44,7 @@ export default function ManualFood(){
    <Field label="Serving (grams)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
    <View style={{flexDirection:'row',gap:spacing.md,flexWrap:'wrap'}}>
     {([['Calories (kcal)',calories,setCalories],['Protein (g)',protein,setProtein],
-       ['Carbs (g)',carbs,setCarbs],['Fat (g)',fat,setFat]] as const).map(([label,value,change])=>
+       ['Carbohydrates (g)',carbs,setCarbs],['Total Fat (g)',fat,setFat]] as const).map(([label,value,change])=>
      <View key={label} style={{flexBasis:'46%',flexGrow:1}}>
       <Field label={label} value={value} onChangeText={change} keyboardType="decimal-pad"/></View>)}
    </View>

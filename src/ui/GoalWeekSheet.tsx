@@ -1,7 +1,8 @@
 import React,{useState} from 'react';
-import {Text,View} from 'react-native';
+import {Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../data/demo';
-import {dateKey,widgetLabel} from '../domain/logic';
+import {dateKey} from '../domain/logic';
+import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import type {Meal,NutrientKey} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
@@ -14,87 +15,111 @@ import {periodRangeLabel} from './periodNavigation';
 
 const MEALS:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const mealPalette=MEALS.map(meal=>mealColors[meal]);
-export function GoalWeekSheet({visible,onClose,metric,day}:{visible:boolean;onClose:()=>void;metric:NutrientKey|null;day:string}){
+export function GoalWeekSheet({visible,onClose,metric,day}:{
+ visible:boolean;onClose:()=>void;metric:NutrientKey|null;day:string;
+}){
  if(!visible||!metric)return null;
  return <GoalWeekContents key={metric+'-'+day} onClose={onClose} metric={metric} day={day}/>;
 }
-function GoalWeekContents({onClose,metric,day}:{onClose:()=>void;metric:NutrientKey;day:string}){
- const {state}=useDemo();
- const [selected,setSelected]=useState(day);
- const today=dateKey(),start=startOfWeek(selected),currentWeek=startOfWeek(today);
+function GoalWeekContents({onClose,metric,day}:{
+ onClose:()=>void;metric:NutrientKey;day:string;
+}){
+ const {state}=useDemo(),{height}=useWindowDimensions();
+ const today=dateKey();
+ const latestReported=(anchor:string)=>{
+  const start=startOfWeek(anchor);
+  const candidates=Array.from({length:7},(_,i)=>shiftDate(start,i))
+   .filter(date=>date<=today&&state.entries.some(e=>e.date===date&&e.nutrients[metric]!=null));
+  return candidates.at(-1)??(anchor<=today?anchor:today);
+ };
+ const [selected,setSelected]=useState(()=>latestReported(day));
+ const start=startOfWeek(selected),currentWeek=startOfWeek(today);
  const weekDays=Array.from({length:7},(_,i)=>shiftDate(start,i));
  const data=weekDays.map(date=>{
   const future=date>today;
   const entries=future?[]:state.entries.filter(e=>e.date===date);
-  const parts=MEALS.map(meal=>entries.filter(e=>e.meal===meal)
-   .reduce((total,entry)=>total+(entry.nutrients[metric]??0),0));
-  return {date,parts,total:parts.reduce((a,b)=>a+b,0),future,
-   known:entries.some(e=>e.nutrients[metric]!==null),
-   partial:entries.some(e=>e.nutrients[metric]===null),
-   hasEntries:entries.length>0};
+  const parts=MEALS.map(meal=>{
+   const mealEntries=entries.filter(e=>e.meal===meal);
+   const valid=mealEntries.filter(e=>e.nutrients[metric]!=null);
+   return {value:valid.reduce((sum,e)=>sum+(e.nutrients[metric]??0),0),
+    reported:valid.length>0,partial:valid.length<mealEntries.length,
+    entries:mealEntries.length};
+  });
+  const known=parts.some(part=>part.reported);
+  return {date,parts,total:parts.reduce((sum,part)=>sum+part.value,0),future,known,
+   partial:parts.some(part=>part.partial),hasEntries:entries.length>0};
  });
- const active=data.find(v=>v.date===selected)??data[0]!;
+ const active=data.find(item=>item.date===selected)??data[0]!;
  const goal=dailyGoal(state.targets,metric,selected);
  const color=metricColor(metric),unit=metricUnit(metric);
- const navigate=(delta:number)=>setSelected(previous=>{
-  const next=shiftDate(previous,delta*7);
-  return next>today?today:next;
- });
- const total=active.total;
- const headline=active.hasEntries&&!active.known?'—':displayNumber(total);
- return <FixedModal visible onClose={onClose} title={widgetLabel(metric)} rightAction="none" dismissLabel="Close"
+ const navigate=(delta:number)=>{
+  const next=shiftDate(selected,delta*7);
+  if(next>today&&delta>0)return;
+  setSelected(latestReported(next));
+ };
+ const headline=active.known?displayNumber(active.total):'—';
+ const status=active.partial?'Partial nutrition: some entries have unreported values':
+  !active.known?'No reported value on this day':
+  goal==null||goal<=0?'No daily goal available':
+  Math.abs(active.total-goal)<.000001?'On target':
+  active.total>goal?'Over by '+displayNumber(active.total-goal)+' '+unit:
+  'Under by '+displayNumber(goal-active.total)+' '+unit;
+ const chartHeight=Math.max(145,Math.min(255,Math.floor(height*.9-475)));
+ return <FixedModal visible onClose={onClose} title={nutrientDisplayLabel(metric,'full')}
+  rightAction="none" dismissLabel="Close" scrollContent={false}
   testID="week-detail-fixed-modal">
-  <View style={{gap:6,paddingBottom:0}}>
-   <View testID="week-consumed-goal" style={{gap:3}}>
-    <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+  <View style={{flex:1,gap:10}}>
+   <View testID="week-consumed-goal" style={{gap:5,alignItems:'center',paddingTop:4}}>
+    <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:8}}>
      <MetricGlyph metric={metric} size={26} badge/>
-     <View style={{flexDirection:'row',alignItems:'baseline',gap:8,flex:1}}>
-     <Text style={{fontSize:25,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
-     <Text style={{fontSize:14,color:colors.muted}}>
-      {goal==null?' '+unit:' / '+displayNumber(goal)+' '+unit}
+     <Text style={{fontSize:26,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
+     <Text style={{fontSize:15,color:colors.muted}}>
+      {goal!=null?' / '+displayNumber(goal):''} {unit}
      </Text>
     </View>
-    </View>
-    <Text style={{fontSize:13,color:colors.muted}}>
+    <Text style={{fontSize:12.5,color:colors.muted}}>
      {new Date(selected+'T12:00:00Z').toLocaleDateString('en-US',{
       weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})}
-     {goal!=null?' · Consumed / Goal':''}
+    </Text>
+    <Text testID="goal-week-status" style={{fontSize:13,fontWeight:'500',color:colors.ink}}>
+     {status}
     </Text>
    </View>
-   <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
-    label={periodRangeLabel(selected,'Weekly')}
-    onPrevious={()=>navigate(-1)} onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
-   <View testID="week-meal-legend" style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'space-between',rowGap:6}}>
+   <View testID="week-meal-legend" style={{flexDirection:'row',flexWrap:'wrap',
+    justifyContent:'space-between',rowGap:7}}>
     {MEALS.map((meal,i)=>{
-     const amount=active.parts[i]??0;
-     const share=total>0?Math.round(amount/total*100):0;
-     return <View key={meal} style={{...flatCardSurface,width:'49%',minHeight:57,
+     const part=active.parts[i]!;
+     const share=active.known&&!active.partial&&active.total>0?
+      Math.round(part.value/active.total*100):null;
+     return <View key={meal} style={{...flatCardSurface,width:'49%',minHeight:62,
       borderRadius:radii.card,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
-      <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
-       <View style={{width:10,height:10,borderRadius:6,backgroundColor:mealPalette[i]}}/>
+      <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
+       <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealPalette[i]}}/>
        <Text style={{fontSize:12,color:colors.ink}}>{meal}</Text>
       </View>
-      <View style={{flexDirection:'row',alignItems:'baseline',justifyContent:'space-between',gap:4}}>
-       <Text numberOfLines={1} style={{flex:1,fontSize:14,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
-        {active.hasEntries&&!active.known?'—':displayNumber(amount)+' '+unit}
+      <View style={{flexDirection:'row',alignItems:'baseline',gap:4}}>
+       <Text numberOfLines={1} style={{flex:1,fontSize:14,fontWeight:'600',color:colors.ink,
+        fontVariant:['tabular-nums']}}>
+        {part.reported?displayNumber(part.value)+' '+unit:part.entries?'—':'0 '+unit}
        </Text>
-       <Text style={{width:36,textAlign:'right',fontSize:11,color:colors.muted}}>{active.hasEntries?share+'%':'—'}</Text>
+       <Text style={{fontSize:11.5,color:colors.muted}}>{share==null?'—':share+'%'}</Text>
       </View>
      </View>;
     })}
    </View>
-   <View testID="week-chart-card" style={{...flatCardSurface,borderRadius:radii.card,padding:11,gap:5}}>
+   <View testID="week-chart-card" style={{...flatCardSurface,borderRadius:radii.card,
+    padding:9,flex:1,minHeight:chartHeight+18,justifyContent:'center'}}>
     <TrendChart points={data.map(item=>({label:new Date(item.date+'T12:00:00Z')
       .toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),value:item.total,
       known:item.known,partial:item.partial}))}
-     stacks={data.map(item=>item.parts)} stackColors={mealPalette}
-     color={color} target={goal} period="Weekly" height={180} unit={unit}
-     selectedIndex={data.findIndex(item=>item.date===selected)}
-     onSelect={i=>{if(!data[i]!.future)setSelected(data[i]!.date);}}/>
+     stacks={data.map(item=>item.parts.map(part=>part.value))} stackColors={mealPalette}
+     color={color} target={goal} period="Weekly" height={chartHeight} unit={unit}
+     selectedIndex={active.known?data.findIndex(item=>item.date===selected):-1}
+     onSelect={i=>{if(data[i]?.known&&!data[i]?.future)setSelected(data[i]!.date);}}/>
    </View>
-   {active.partial&&<Text style={{fontSize:12,color:colors.muted}}>
-    Partial nutrition: some foods have unreported values.
-   </Text>}
+   <PeriodNavPill testID="week-navigation-pill" previousLabel="Previous week" nextLabel="Next week"
+    label={periodRangeLabel(selected,'Weekly')} onPrevious={()=>navigate(-1)}
+    onNext={()=>navigate(1)} nextDisabled={start>=currentWeek}/>
   </View>
  </FixedModal>;
 }

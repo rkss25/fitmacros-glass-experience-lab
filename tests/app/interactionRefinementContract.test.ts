@@ -7,7 +7,8 @@ test('fallback uses one equal-bright specular hairline with corner fades and no 
  const glass=src('src/ui/GlassSurface.tsx');
  assert.doesNotMatch(glass,/glass-neutral-top|glass-neutral-bottom|#647682|#758591|#607787/);
  assert.match(glass,/tone==='accent'\?'#C8F8D7':'#FFFFFF'/);
- assert.match(glass,/strokeOpacity=\{tone==='accent'\?\.98\*strength:1\}/);
+ assert.match(glass,/strokeOpacity=\{tone==='accent'\?\.98\*strength:\.98\*strength\}/);
+ assert.match(glass,/tone==='accent'\?\.84:\.98/);
  assert.match(glass,/strokeWidth=\{\.8\}/);
  assert.match(glass,/strokeWidth=\{\.7\}/);
 });

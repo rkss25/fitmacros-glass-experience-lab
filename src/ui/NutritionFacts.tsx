@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {Platform,Pressable,Share,Text,View} from 'react-native';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
+import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {displayNumber,metricUnit} from './metricMath';
 import {FixedModal} from './ModalPresentation';
 import {SelectDropdown} from './FormDropdowns';
@@ -11,16 +12,7 @@ const groups:[string,number,number][]=[
  ['Core Nutrition',0,4],['Carbohydrates',4,9],['Fats',9,14],
  ['Other Nutrients',14,17],['Vitamins',17,28],['Minerals',28,37]
 ];
-const names:Partial<Record<NutrientKey,string>>={
- calories:'Calories',total_fat:'Total fat',total_sugars:'Total sugars',added_sugars:'Added sugars',
- net_carbs:'Net carbs',sugar_alcohols:'Sugar alcohols',
- vitamin_b1:'Vitamin B1 (Thiamin)',vitamin_b2:'Vitamin B2 (Riboflavin)',
- vitamin_b3:'Vitamin B3 (Niacin)',vitamin_b6:'Vitamin B6',
- vitamin_b9:'Vitamin B9 (Folate)',vitamin_b12:'Vitamin B12'
-};
-export function nutrientLabel(key:NutrientKey){
- return names[key]??key.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
-}
+export const nutrientLabel=(key:NutrientKey)=>nutrientDisplayLabel(key,'full');
 export const dailyValues:Partial<Record<NutrientKey,number>>={
  calories:2000,protein:50,carbohydrates:275,total_fat:78,fiber:28,added_sugars:50,
  saturated_fat:20,cholesterol:300,sodium:2300,potassium:4700,calcium:1300,iron:18,
@@ -61,40 +53,50 @@ const NOTE='fitmacros tracks 37 nutrients. Some values may be unavailable depend
 export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
  nutrients:Nutrients;percentMode?:PercentMode;calorieGoal?:number|null;
 }){
- const [expanded,setExpanded]=useState<Record<string,boolean>>({'Core Nutrition':true});
+ const [expanded,setExpanded]=useState<Record<string,boolean>>(()=>
+  Object.fromEntries(groups.map(([title])=>[title,true])));
  return <View style={{gap:spacing.sm}}>
   {groups.map(([title,first,last])=>{
-   const open=!!expanded[title];
-   return <View key={title} style={{gap:spacing.xs}}>
+   const open=expanded[title]!==false;
+   const keys=nutrientKeys.slice(first,last);
+   const reported=keys.filter(key=>nutrients[key]!=null);
+   const preview=reported.map(key=>nutrientLabel(key)).join(', ');
+   return <View key={title} style={{...flatCardSurface,borderRadius:18,overflow:'hidden'}}>
     <Pressable testID={'nutrient-section-'+title.replace(/\s/g,'-')} accessibilityRole="button"
-     accessibilityLabel={(open?'Collapse ':'Expand ')+title}
-     accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!old[title]}))}
-     style={{minHeight:44,flexDirection:'row',justifyContent:'space-between',
-      alignItems:'center',paddingHorizontal:3}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
+     accessibilityLabel={(open?'Collapse ':'Expand ')+title+', '+reported.length+' reported'}
+     accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!open}))}
+     style={{minHeight:54,flexDirection:'row',justifyContent:'space-between',
+      alignItems:'center',paddingHorizontal:spacing.md,gap:8}}>
+     <View style={{flex:1,gap:3}}>
+      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
+      <Text style={{fontSize:11.5,color:colors.muted}}>{reported.length} of {keys.length} reported</Text>
+     </View>
      <DisclosureChevron expanded={open}/>
     </Pressable>
-    <View style={{...flatCardSurface,overflow:'hidden'}}>
-     <CollapsibleContent expanded={open}>
-      <View style={{paddingHorizontal:spacing.md,paddingVertical:spacing.xs}}>
-       {nutrientKeys.slice(first,last).map((key,i)=>{
-        const amount=nutrients[key];
-        const percent=nutrientPercent(key,amount,percentMode,nutrients.calories,calorieGoal);
-        return <View key={key} style={{minHeight:41,paddingVertical:8,flexDirection:'row',
-         alignItems:'center',gap:8,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
-         <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
-         <Text style={{fontSize:13,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
-          {amount===null?'—':displayNumber(amount)+' '+metricUnit(key)}
-         </Text>
-         {percentMode&&<Text style={{fontSize:12,color:colors.accent,
-          textAlign:'right',minWidth:54,fontVariant:['tabular-nums']}}>
-          {percent===null?'—':displayNumber(percent)+'%'}
-         </Text>}
-        </View>;
-       })}
-      </View>
-     </CollapsibleContent>
-    </View>
+    {!open&&<Text testID={'nutrient-preview-'+title.replace(/\s/g,'-')}
+     numberOfLines={1} ellipsizeMode="tail"
+     style={{paddingHorizontal:spacing.md,paddingBottom:11,color:colors.muted,fontSize:12}}>
+     {preview||'No reported nutrient values'}
+    </Text>}
+    <CollapsibleContent expanded={open}>
+     <View style={{paddingHorizontal:spacing.md,paddingBottom:spacing.xs}}>
+      {keys.map(key=>{
+       const amount=nutrients[key];
+       const percent=nutrientPercent(key,amount,percentMode,nutrients.calories,calorieGoal);
+       return <View key={key} style={{minHeight:41,paddingVertical:8,flexDirection:'row',
+        alignItems:'center',gap:8,borderTopWidth:1,borderTopColor:colors.line}}>
+        <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
+        <Text style={{fontSize:13,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+         {amount===null?'—':displayNumber(amount)+' '+metricUnit(key)}
+        </Text>
+        {percentMode&&<Text style={{fontSize:12,color:colors.accent,
+         textAlign:'right',minWidth:54,fontVariant:['tabular-nums']}}>
+         {percent===null?'—':displayNumber(percent)+'%'}
+        </Text>}
+       </View>;
+      })}
+     </View>
+    </CollapsibleContent>
    </View>;
   })}
  </View>;

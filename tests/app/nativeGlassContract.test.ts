@@ -98,6 +98,7 @@ test('anchored menu flips upwards near bottom and clamps edges',()=>{
 test('metric period picker remains outside the chart surface',()=>{
  const metric=source('app/metric.tsx');
  const chart=metric.indexOf('<TrendChart points='),cardEnd=metric.indexOf('  </View>\n  {canTrend&&<View',chart);
- const nav=metric.indexOf('<PeriodNavPill testID="insights-period-navigation-pill"');
+ const nav=metric.indexOf('<PeriodNavPill',chart);
+ assert.match(metric.slice(nav,nav+130),/testID="insights-period-navigation-pill"/);
  assert.ok(chart>=0&&cardEnd>chart&&nav>cardEnd);
 });

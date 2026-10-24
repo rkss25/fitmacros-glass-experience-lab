@@ -1,4 +1,5 @@
 import { resolveServingGrams } from './servingAmount';
+import {nutrientDisplayLabel} from './nutrientLabels';
 import { nutrientKeys, type Activity, type Food, type LogEntry, type Meal, type Nutrients, type Profile, type Targets, type WidgetMetric } from './types';
 
 export function dateKey(date: Date = new Date()): string {
@@ -101,11 +102,5 @@ export function targetsForDay(targets:Targets[],day:string):Targets {
  return active || targets[0] || {effectiveDate:day,calories:0,protein:0,carbohydrates:0,total_fat:0};
 }
 export function widgetLabel(metric:WidgetMetric):string {
- const labels:Record<string,string>={calories:'Calories',protein:'Protein',
-  carbohydrates:'Carbs',total_fat:'Fat',fiber:'Fiber',weight:'Weight',entries:'Foods logged',
-  streak:'Streak',combined_macros:'Macro Split',net_carbs:'Net carbs',total_sugars:'Total sugars',
-  added_sugars:'Added sugars',sugar_alcohols:'Sugar alcohols',
-  vitamin_b1:'Vitamin B1',vitamin_b2:'Vitamin B2',vitamin_b3:'Vitamin B3',
-  vitamin_b6:'Vitamin B6',vitamin_b9:'Folate',vitamin_b12:'Vitamin B12'};
- return labels[metric]||metric.replaceAll('_',' ').replace(/\b\w/g,char=>char.toUpperCase());
+ return nutrientDisplayLabel(metric,'compact');
 }

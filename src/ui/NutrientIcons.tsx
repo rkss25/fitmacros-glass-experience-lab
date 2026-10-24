@@ -3,10 +3,10 @@ import {Text,View} from 'react-native';
 import {Carrot,Droplet,Droplets,Flame,Ham} from 'lucide-react-native';
 import type {NutrientKey} from '../domain/types';
 import {nutrientColors} from './tokens';
+import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 export const visibleNutrients=['calories','protein','carbohydrates','total_fat','water'] as const;
 export type VisibleNutrient=typeof visibleNutrients[number];
 export const nutrientIconComponents={calories:Flame,protein:Ham,carbohydrates:Carrot,total_fat:Droplet,water:Droplets};
-const names={calories:'Calories',protein:'Protein',carbohydrates:'Carbs',total_fat:'Fats',water:'Water'};
 const format=(amount:number|null|undefined)=>{
  if(amount==null)return '—';
  return new Intl.NumberFormat(undefined,{maximumFractionDigits:Math.abs(amount)<10?1:0}).format(amount);
@@ -21,7 +21,7 @@ export function NutrientIcon({metric,size=21}:{metric:VisibleNutrient;size?:numb
 }
 export function NutrientStrip({nutrients,compact=true}:{nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean}){
  return <View style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',columnGap:compact?8:12,rowGap:6}}>
-  {visibleNutrients.map(metric=><View key={metric} accessibilityLabel={names[metric]+': '+(nutrients[metric]==null?'not reported':format(nutrients[metric])+(metric==='calories'?' kcal':metric==='water'?' mL':' g'))}
+  {visibleNutrients.map(metric=><View key={metric} accessibilityLabel={nutrientDisplayLabel(metric,'full')+': '+(nutrients[metric]==null?'not reported':format(nutrients[metric])+(metric==='calories'?' kcal':metric==='water'?' mL':' g'))}
     style={{flexDirection:'row',alignItems:'center',gap:4}}>
    <NutrientIcon metric={metric} size={compact?19:23}/>
    <Text style={{fontSize:compact?12:13,fontWeight:'500',color:nutrientColors[metric],fontVariant:['tabular-nums']}}>

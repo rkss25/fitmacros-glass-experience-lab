@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {LogEntry} from '../../src/domain/types';
-import {copyMealEntries,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
+import {copyMealEntries,copyMealEntriesCartesian,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
 
 const breakfast={
  id:'source-breakfast',foodId:'food',foodName:'Oatmeal',date:'2026-10-22',
@@ -12,8 +12,8 @@ test('Copy supports multiple dates, leaves sources unchanged and preserves nutri
  const original=[breakfast];
  const copies=copyMealEntries(original,['2026-10-23','2026-10-24','2026-10-23','2026-10-22'],
   '2026-10-22','fixed',1000);
- assert.equal(copies.length,2);
- assert.deepEqual(copies.map(x=>x.date),['2026-10-23','2026-10-24']);
+ assert.equal(copies.length,3);
+ assert.deepEqual(copies.map(x=>x.date),['2026-10-23','2026-10-24','2026-10-22']);
  assert.notEqual(copies[0]?.id,breakfast.id);
  assert.notEqual(copies[0]?.id,copies[1]?.id);
  assert.equal(copies[0]?.grams,150);
@@ -21,11 +21,25 @@ test('Copy supports multiple dates, leaves sources unchanged and preserves nutri
  assert.notEqual(copies[0]?.nutrients,breakfast.nutrients,'snapshot object is isolated');
  assert.equal(original[0]?.date,'2026-10-22');
 });
-test('Copy excludes invalid destination strings, source date and other dates in input',()=>{
+test('Copy excludes invalid destination strings and unrelated source entries',()=>{
  const copied=copyMealEntries([breakfast,{...lunch,date:'2026-10-21'}],
   ['2026-02-30','invalid','2026-10-22','2026-10-23'],'2026-10-22','fixed',10);
- assert.equal(copied.length,1);
+ assert.equal(copied.length,2);
  assert.equal(copied[0]?.meal,'Breakfast');
+});
+test('Copy Cartesian product preserves snapshots and allows intentional original date and meal',()=>{
+ const sources=[breakfast];
+ const copied=copyMealEntriesCartesian(sources,['2026-10-22','2026-10-23'],
+  ['Breakfast','Dinner'],'2026-10-22','cartesian',2000);
+ assert.equal(copied.length,4);
+ assert.deepEqual(copied.map(v=>[v.date,v.meal]),[
+  ['2026-10-22','Breakfast'],['2026-10-22','Dinner'],
+  ['2026-10-23','Breakfast'],['2026-10-23','Dinner']
+ ]);
+ assert.equal(new Set(copied.map(v=>v.id)).size,4);
+ copied.forEach(v=>{assert.deepEqual(v.nutrients,breakfast.nutrients);
+  assert.notEqual(v.nutrients,breakfast.nutrients);});
+ assert.deepEqual(sources,[breakfast]);
 });
 test('Delete All targets only the requested date and meal',()=>{
  const otherDay={...breakfast,id:'other',date:'2026-10-21'};

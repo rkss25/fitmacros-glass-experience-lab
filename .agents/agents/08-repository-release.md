@@ -10,6 +10,8 @@ skills:
   - incident-debug-and-recovery
 ---
 
+> **2026-10-24 ACTIVE LAB CORRECTIONS:** See docs/OCT24_CONTROLLED_CORRECTIONS.md. This later bounded contract supersedes conflicting historical instructions. Implementation candidate requires user visual sign-off; do not infer approval from GitHub or Vercel status.
+
 ## USER-APPROVED FINAL GLASS, MINIMUM TOUCH & MEAL MENUS (23 OCT 2026)
 Binding: `docs/LOCKED_2026-10-23_FINAL_GLASS_MOTION_AND_MEAL_ACTIONS.md` supersedes earlier "latest" conflicts. Neutral web/Android glass rim must copy SUCCESSFUL green accent hairline structure (equal bright edges, halfway-fading corners, subtle halo), NEVER dull gray-gradient border; keep green accent rendering unchanged. Minimum feedback for brief touches before navigation/close. Header WHOLE pill grows with crisp icons; only touched icon's background shines. Bottom WHOLE capsule grows just short of separate +, silver selected pill glides/stretches, flat non-iOS; + grows independently. Cards/rows dim smoothly and values slide/fade on date changes. More trigger and anchored menu spring. Food row HOLD opens shared simple Copy/Move/Delete; meal ellipsis Copy All/Move All/Delete All; no trash, preview spotlight or helper labels. Move preserves existing IDs/null snapshot and supports destination date/meal; Copy retains originals; Delete confirms. Fixed weekly goal modal stays. iOS native test DEFERRED by user; real native glass preserved. Lab-only guarded Workflow A ONE commit, no fitmacros-prod. Historic contradictions below are not applicable.
 

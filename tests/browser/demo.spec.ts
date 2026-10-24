@@ -25,8 +25,8 @@ test('custom food is saved in My Library and can be logged again',async({page})=
  await page.getByRole('textbox',{name:'Serving (grams)'}).fill('100');
  await page.getByRole('textbox',{name:'Calories (kcal)'}).fill('250');
  await page.getByRole('textbox',{name:'Protein (g)'}).fill('20');
- await page.getByRole('textbox',{name:'Carbs (g)'}).fill('30');
- await page.getByRole('textbox',{name:'Fat (g)'}).fill('6');
+ await page.getByRole('textbox',{name:'Carbohydrates (g)'}).fill('30');
+ await page.getByRole('textbox',{name:'Total Fat (g)'}).fill('6');
  await page.getByTestId('save-manual-food').click();
  await expect(page.getByRole('button',{name:'Edit QA custom bowl'})).toBeVisible();
  await openLogger(page);

@@ -78,7 +78,7 @@ export default function Onboarding(){
      </Text>
      {proposal?
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:24}}>
-       {([['Calories',proposal.calories,'kcal'],['Protein',proposal.protein,'g'],['Carbs',proposal.carbohydrates,'g'],['Fat',proposal.total_fat,'g']] as const).map(([label,n,u])=>
+       {([['Calories',proposal.calories,'kcal'],['Protein',proposal.protein,'g'],['Carbohydrates',proposal.carbohydrates,'g'],['Total Fat',proposal.total_fat,'g']] as const).map(([label,n,u])=>
         <View key={label}><Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
          <Text style={{fontSize:21,color:colors.ink,fontWeight:'700'}}>{n}<Text style={{fontSize:12}}> {u}</Text></Text></View>)}
       </View>:<Text style={{color:colors.muted}}>Complete your details to see targets.</Text>}

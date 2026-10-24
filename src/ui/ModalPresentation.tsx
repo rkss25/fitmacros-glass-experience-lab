@@ -138,11 +138,11 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
- rightAction?:'check'|'share'|'none';onShare?:()=>void;dismissLabel?:string;
+ rightAction?:'check'|'share'|'none';onShare?:()=>void;dismissLabel?:string;confirmLabel?:string;
 };
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes'}:FixedProps){
+ confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes',confirmLabel='Save changes'}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
@@ -228,7 +228,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
        </GlassControl>
        <Animated.Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?<GlassControl testID="fixed-modal-confirm" label="Save changes"
+       {action==='check'&&onConfirm?<GlassControl testID="fixed-modal-confirm" label={confirmLabel}
         variant="solidAccent" onPress={onConfirm} disabled={confirmDisabled} style={{width:44,height:44}}>
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
        </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}

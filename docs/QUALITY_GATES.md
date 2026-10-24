@@ -1,3 +1,5 @@
+> **2026-10-24 ACTIVE LAB CORRECTIONS:** See OCT24_CONTROLLED_CORRECTIONS.md. This later bounded contract supersedes conflicting historical instructions. Implementation candidate requires user visual sign-off; do not infer approval from GitHub or Vercel status.
+
 ## CI RECOVERY — 23 OCT 2026 (follow-up, latest)
 On commit `d9f979afde458a13e12663bbb21fec86d03183f2`, Vercel reached READY at `https://fitmacros-glass-experience-5d0rjni2n.vercel.app`. GitHub strict lint and TypeScript succeeded, but app test `tests/app/nativeGlassContract.test.ts` still asserted the old `anchorRef={trigger}` menu plus old action object literals, despite the approved shared menu using anchored `anchorRect={entryMenu?entryAnchor:menuAnchor}` with Copy/Move/Delete versus Copy All/Move All/Delete All. Update only those assertions to reflect actual shared current behavior; keep delete confirmation checks. Browser testing was skipped due the stale assertion, not a runtime failure. Keep native iOS QA deferred and user visual approval pending. Do NOT change Vercel settings or Lab styling for this stale-test fix.
 

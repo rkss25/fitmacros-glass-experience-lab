@@ -1,5 +1,6 @@
 import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {Platform} from 'react-native';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food} from '../domain/types';
 import {foodCatalog} from './catalog';
@@ -32,7 +33,8 @@ type DemoContextValue={
  state:DemoState; hydrated:boolean; storageError:string|null;
  enterDemo:()=>void; startOnboarding:()=>void; finishOnboarding:(profile:Profile)=>void;
  reset:()=>void; updateProfile:(profile:Profile)=>void;
- addEntry:(entry:LogEntry)=>void; addEntries:(entries:LogEntry[])=>void; updateEntry:(entry:LogEntry)=>void;
+ addEntry:(entry:LogEntry)=>void; addEntries:(entries:LogEntry[])=>void;
+ updateEntry:(entry:LogEntry)=>Promise<void>; updateEntries:(entries:LogEntry[])=>Promise<void>;
  deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
@@ -81,8 +83,31 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
   addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
   addEntries:entries=>update(s=>({...s,entries:[...s.entries,...entries]})),
-  updateEntry:entry=>update(s=>({...s,entries:s.entries.some(x=>x.id===entry.id)?
-   s.entries.map(x=>x.id===entry.id?entry:x):[...s.entries,entry]})),
+  updateEntry:entry=>{
+   const next={...state,entries:state.entries.some(x=>x.id===entry.id)?
+    state.entries.map(x=>x.id===entry.id?entry:x):[...state.entries,entry]};
+   setState(next);
+   // The edit modal must acknowledge completion only after durable storage finishes.
+   // Preserve the ordered write chain so hydration/effect writes cannot overtake the edit.
+   // The web adapter writes localStorage synchronously inside setItem. Perform
+   // that write in the event turn so an immediate browser reload sees this edit.
+   const durable=Platform.OS==='web'?AsyncStorage.setItem(KEY,JSON.stringify(next)):
+    saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
+   saveChain.current=durable.then(()=>setStorageError(null))
+    .catch(()=>setStorageError('Could not save demo changes on this device.'));
+   return durable;
+  },
+  updateEntries:entries=>{
+   if(!entries.length)return Promise.resolve();
+   const replacements=new Map(entries.map(entry=>[entry.id,entry]));
+   const next={...state,entries:state.entries.map(item=>replacements.get(item.id)??item)};
+   setState(next);
+   const durable=Platform.OS==='web'?AsyncStorage.setItem(KEY,JSON.stringify(next)):
+    saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
+   saveChain.current=durable.then(()=>setStorageError(null))
+    .catch(()=>setStorageError('Could not save demo changes on this device.'));
+   return durable;
+  },
   deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id),
    deletedDemoEntryIds:id.startsWith('demo-history-')?[...(s.deletedDemoEntryIds??[]),id]:s.deletedDemoEntryIds})),
   deleteEntries:ids=>update(s=>{
