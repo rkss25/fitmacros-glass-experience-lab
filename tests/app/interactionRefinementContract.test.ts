@@ -25,7 +25,9 @@ test('header shines behind only active action while entire pill scales',()=>{
  assert.match(shell,/activeHeaderAction/);
  assert.match(shell,/activeHeaderAction===action/);
  assert.match(shell,/header-action-pill/);
- assert.match(shell,/runHeaderAction/);
+ assert.match(shell,/onPress=\{\(\)=>\{release\(\);handle\(action\);\}\}/);
+ assert.doesNotMatch(shell,/runHeaderAction/);
+ assert.doesNotMatch(shell,/notice==='share'/);
  assert.doesNotMatch(shell,/halo=\{false\} shine=\{shine\}/);
 });
 test('entire bottom navigation grows within its gap, green plus stays independent',()=>{

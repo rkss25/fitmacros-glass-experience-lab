@@ -77,3 +77,6 @@ No web-first fake glass treated as source of truth, no applying glass to every o
 
 ## Example
 For bottom navigation: support native iOS system glass with interactive material where valid; preserve animated indicator glide; selected state uses subtle silver-gray background with crisp green label/icon. Browser/PWA/Android mimic calmly. Remove the independent bottom fade; keep the stronger gradual top fade. Label signed-iOS tests NOT TESTED until actually executed.
+
+## 2026-10-24 Dark and detail visual correction
+See docs/GLASS_VISUAL_CORRECTIVE_2026-10-24.md for the scoped neutral Dark palette, shared header action lifecycle, no Share toast, and refined detail-card hierarchy. This is the active corrective contract pending user visual acceptance.

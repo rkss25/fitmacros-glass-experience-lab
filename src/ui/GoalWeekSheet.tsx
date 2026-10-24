@@ -69,7 +69,8 @@ function GoalWeekContents({onClose,metric,day}:{
   rightAction="none" dismissLabel="Close" scrollContent={false}
   testID="week-detail-fixed-modal">
   <View style={{flex:1,gap:10}}>
-   <View testID="week-consumed-goal" style={{gap:5,alignItems:'center',paddingTop:4}}>
+   <View testID="week-consumed-goal" style={{...flatCardSurface,borderRadius:radii.card,
+    minHeight:105,paddingHorizontal:10,paddingVertical:12,gap:5,alignItems:'center',justifyContent:'center'}}>
     <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:8}}>
      <MetricGlyph metric={metric} size={26} badge/>
      <Text style={{fontSize:26,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>

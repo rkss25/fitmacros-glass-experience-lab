@@ -26,8 +26,8 @@ export function AppearanceProvider({children}:{children:React.ReactNode}){
  useEffect(()=>{
   applyAppearancePalette(isDark);
   if(Platform.OS==='web'&&typeof document!=='undefined'){
-   document.documentElement.style.backgroundColor=isDark?'#121920':'#EEF0F1';
-   document.body.style.backgroundColor=isDark?'#121920':'#EEF0F1';
+   document.documentElement.style.backgroundColor=isDark?'#101012':'#EEF0F1';
+   document.body.style.backgroundColor=isDark?'#101012':'#EEF0F1';
    document.documentElement.style.colorScheme=isDark?'dark':'light';
   }
  },[isDark]);

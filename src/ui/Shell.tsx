@@ -13,7 +13,7 @@ import {usePressPop} from './usePressPop';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength} from './headerMaterialMath';
-import {FloatingModal,FixedModal} from './ModalPresentation';
+import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
@@ -154,14 +154,15 @@ const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiqu
 function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const {openMore}=useMoreNavigation();
+ const {isDark}=useAppearance();
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,shine,trigger,release,cancel:cancelHeaderPress,runAction:runHeaderAction}=usePressPop({nativeGrowth:true});
+ const {scale,shine,trigger,release}=usePressPop({nativeGrowth:true});
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/PILL_WIDTH],extrapolate:'clamp'});
  const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
- const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
+ const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
   {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
   {id:'streak',title:'Keep Your Logging Streak Going',body:'Your next meal log is only a few taps away.',when:'Yesterday'},
@@ -175,19 +176,21 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
-  if(action==='settings'){openMore();cancelHeaderPress();}
+  if(action==='settings')openMore();
   if(action==='close')header?.onClose?.();
-  if(action==='notifications'){setNotice('notifications');cancelHeaderPress();}
+  if(action==='notifications')setNotice('notifications');
   if(action==='share'){
    const message=header?.shareText??'https://fitmacros-glass-experience-lab.vercel.app';
-   cancelHeaderPress();
    const share=async()=>{
     try{
      if(Platform.OS!=='web'){await Share.share({message});return;}
-     if(typeof navigator!=='undefined'&&navigator.share){await navigator.share({title:'fitmacros',text:message});return;}
-     if(typeof navigator!=='undefined'&&navigator.clipboard){await navigator.clipboard.writeText(message);setNotice('share');return;}
-     setNotice('share');
-    }catch{setNotice('share');}
+     if(typeof navigator!=='undefined'&&typeof navigator.share==='function'){
+      await navigator.share({title:'fitmacros',text:message});return;
+     }
+     if(typeof navigator!=='undefined'&&navigator.clipboard?.writeText){
+      await navigator.clipboard.writeText(message);
+     }
+    }catch{/* Share cancellation or clipboard denial does not display a temporary toast. */}
    };
    void share();
   }
@@ -203,7 +206,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
    onPressIn={()=>{setActiveHeaderAction(action);trigger();}}
-   onPressOut={release} onPress={()=>runHeaderAction(()=>handle(action))}
+   onPressOut={release} onPress={()=>{release();handle(action);}}
    style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
@@ -219,7 +222,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
      {buttons.map(button=><GlassView key={button.action} glassEffectStyle="regular" isInteractive
-      colorScheme="light" tintColor="#FFFFFF" style={buttonStyle}>
+      colorScheme={isDark?'dark':'light'} tintColor={isDark?'#262628':'#FFFFFF'} style={buttonStyle}>
       {renderButton(button)}
      </GlassView>)}
     </GlassContainer>:
@@ -233,7 +236,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   </Animated.View>
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
-   onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
+   onClose={()=>{setNotice(null);setActiveHeaderAction(null);}}
    testID="notifications-fixed-modal">
    {notifications.length?<View style={{gap:10,paddingBottom:20}}>
     {notifications.map(item=><View key={item.id} style={{backgroundColor:colors.paper,
@@ -249,12 +252,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
     <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
    </View>}
   </FixedModal>
-  <FloatingModal visible={notice==='share'} onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
-   title="Share fitmacros" maxWidth={420}>
-   <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
-    Shared text copied when available; use your device share options if copying is unavailable.
-   </Text>
-  </FloatingModal>
+
  </View>;
 }
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress,contextAction}:{

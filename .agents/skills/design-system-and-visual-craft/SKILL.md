@@ -58,3 +58,6 @@ FormField shows label, input, error and focus in compact mobile and spacious des
 
 ## 2026-10-24 Settings and Appearance Lab checkpoint
 See docs/SETTINGS_APPEARANCE_AND_MORE_2026-10-24.md for approved functionality, navigation, motion, theme tokens and deferred acceptance. Do not reintroduce dead Settings navigation or a fake dark-only preview.
+
+## 2026-10-24 Dark and detail visual correction
+See docs/GLASS_VISUAL_CORRECTIVE_2026-10-24.md for the scoped neutral Dark palette, shared header action lifecycle, no Share toast, and refined detail-card hierarchy. This is the active corrective contract pending user visual acceptance.

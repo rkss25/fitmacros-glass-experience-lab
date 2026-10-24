@@ -37,11 +37,11 @@ export function metricColor(metric:string):string{
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
 const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)'};
-const DARK={cardPressed:'#394653',canvas:'#121920',paper:'#293540',ink:'#F4F7FB',muted:'#B7C3CF',quiet:'#8F9DAA',line:'#3C4A57',forest:'#39D286',forestDeep:'#97EFBD',forestLight:'#163F30',danger:'#FF8992',accent:'#36C976',glass:'rgba(37,49,61,0.83)'};
+const DARK={cardPressed:'#353538',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',forest:'#23B85B',forestDeep:'#73E09B',forestLight:'#153A25',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
 const lightTracks={...nutrientTracks};
 export function applyAppearancePalette(dark:boolean){
  isDarkPalette=dark;Object.assign(colors,dark?DARK:LIGHT);
- cardFill=dark?'#222C36':'#FBFCFD';flatTrackFill=cardFill;flatSelectionColor=dark?'rgba(163,179,198,.21)':'rgba(157,162,171,.19)';
+ cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;flatSelectionColor=dark?'rgba(175,175,184,.18)':'rgba(157,162,171,.19)';
  flatCardSurface.backgroundColor=cardFill;flatTrackSurface.backgroundColor=cardFill;
- Object.assign(nutrientTracks,dark?{calories:'#523037',protein:'#523F2D',carbohydrates:'#254D3B',total_fat:'#51482B',water:'#284551'}:lightTracks);
+ Object.assign(nutrientTracks,dark?{calories:'#492528',protein:'#482F20',carbohydrates:'#1D3D2C',total_fat:'#3F371D',water:'#1A333C'}:lightTracks);
 }

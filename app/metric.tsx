@@ -179,14 +179,17 @@ export default function MetricDetail(){
      <Text style={{fontSize:12.5,color:colors.muted}}>Selected:</Text>
      <Text testID="insights-selected-date" style={{fontSize:13.5,fontWeight:'500',
       color:colors.ink}}>{selectedLabel}</Text>
-     <Text testID="insights-selected-value" numberOfLines={1} style={{fontSize:16,
-      fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
-      {selectedPoint?.known?displayNumber(selectedPoint.value):'—'}
-      {selectedGoal!=null?' / '+displayNumber(selectedGoal):''}{' '}
-      <Text style={{fontSize:12.5,fontWeight:'400',color:colors.muted}}>
+     <View testID="insights-selected-value" style={{flexDirection:'row',alignItems:'baseline',
+      flexWrap:'wrap',columnGap:5,minHeight:27}}>
+      <Text style={{fontSize:19,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+       {selectedPoint?.known?displayNumber(selectedPoint.value):'—'}
+      </Text>
+      {selectedGoal!=null&&<Text style={{fontSize:14,fontWeight:'400',color:colors.muted,
+       fontVariant:['tabular-nums']}}> / {displayNumber(selectedGoal)}</Text>}
+      <Text style={{fontSize:13,fontWeight:'400',color:colors.muted}}>
        {period==='Yearly'?'avg. '+metricUnit(metricKey)+' daily':metricUnit(metricKey)}
       </Text>
-     </Text>
+     </View>
     </View>
    </View>
    {canTrend?<View style={{gap:spacing.sm}}>

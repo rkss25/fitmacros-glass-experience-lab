@@ -99,7 +99,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  const {isDark}=useAppearance();
  const base=surface[variant];
  const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
-  ...base,fill:variant==='selection'?flatSelectionColor:variant==='tabHighlight'?'rgba(43,55,67,.83)':'rgba(37,49,61,.87)',
+  ...base,fill:variant==='selection'?flatSelectionColor:variant==='tabHighlight'?'rgba(56,56,60,.88)':'rgba(38,38,41,.91)',
   solid:colors.paper,tint:colors.paper,blur:base.blur
  }:base;
  if(canNativeGlass&&!reduced){
@@ -126,7 +126,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
    opacity:shine,backgroundColor:'rgba(255,255,255,.20)'
   }}/>}
   {children}
-  {!reduced&&<ReflectiveRim radius={radius} strength={isDark&&variant!=='solidAccent'?rimStrength*.58:rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
+  {!reduced&&<ReflectiveRim radius={radius} strength={isDark&&variant!=='solidAccent'?rimStrength*.42:rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
  </View>;
 }
 
@@ -143,7 +143,7 @@ export function SlidingSelectionFill({moving,radius=radii.button,style,...props}
  const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced&&moving){
   return <GlassView {...props} glassEffectStyle="clear" colorScheme={isDark?'dark':'light'}
-   tintColor={isDark?'#526170':'#D1D4D8'} isInteractive={false} style={[{borderRadius:radius},style]}/>;
+   tintColor={isDark?'#55555B':'#D1D4D8'} isInteractive={false} style={[{borderRadius:radius},style]}/>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }
