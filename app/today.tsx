@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
@@ -35,6 +36,7 @@ function aggregate(foods:LogEntry[]):Nutrients{
  return output;
 }
 export default function Today(){
+ useAppearance();
  const {day}=useLocalSearchParams<{day?:string}>();
  const key=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();
  return <Diary key={key} initialDay={key}/>;

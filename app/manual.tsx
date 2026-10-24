@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useRouter,useLocalSearchParams} from 'expo-router';
 import {Text,View} from 'react-native';
@@ -11,6 +12,7 @@ import {FixedModal} from '../src/ui/ModalPresentation';
 import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
+ useAppearance();
  const router=useRouter(),{addEntry,saveUserFood}=useDemo();
  const {day,meal:mealParam}=useLocalSearchParams<{day?:string;meal?:Meal}>();
  const selectedDay=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();

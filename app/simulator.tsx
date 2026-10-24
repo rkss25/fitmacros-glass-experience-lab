@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React from 'react';
 import {Text,View} from 'react-native';
 import {FileSliders} from 'lucide-react-native';
@@ -5,6 +6,7 @@ import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {cardFill,colors,spacing} from '../src/ui/tokens';
 
 export default function Simulator(){
+ useAppearance();
  return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader route="/simulator" title="Simulator"
    progress={progress} actions={['settings']}/>}>
   <View style={{borderRadius:26,backgroundColor:cardFill,padding:spacing.xl,alignItems:'center',gap:spacing.md,marginTop:spacing.md}}>

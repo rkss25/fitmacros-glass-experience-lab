@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useEffect,useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Animated,Pressable,Text,View} from 'react-native';
@@ -57,7 +58,7 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
    accessibilityLabel={expanded?'View Less contributors':'View All contributors'}
    onPress={()=>setExpanded(v=>!v)} style={{minHeight:44,alignSelf:'flex-end',
     justifyContent:'center',paddingHorizontal:7}}>
-   <Text style={{fontSize:14,color:colors.accent,fontWeight:'600'}}>
+   <Text style={{fontSize:14,color:colors.accent,fontWeight:'400'}}>
     {expanded?'View Less':'View All'}
    </Text>
   </Pressable>}
@@ -79,6 +80,7 @@ function PeriodTab({name,selected,onPress}:{name:Period;selected:boolean;onPress
  </Pressable>;
 }
 export default function MetricDetail(){
+ useAppearance();
  const router=useRouter(),{state}=useDemo();
  const {metric,day}=useLocalSearchParams<{metric?:WidgetMetric;day?:string}>();
  const metricKey:WidgetMetric=metric&&validMetrics.has(metric)?metric:'calories';
@@ -139,6 +141,7 @@ export default function MetricDetail(){
    weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})):'No reported interval';
  const averageValue=metricKey==='streak'?
   metricDaily(state.entries,'streak',viewAnchor,state.profile.weightKg).value:avg;
+ const selectedGoal=chosen?dailyGoal(state.targets,metricKey,chosen.end>today?today:chosen.end):null;
  return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
   onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
   <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
@@ -156,35 +159,34 @@ export default function MetricDetail(){
      setViewAnchor(anchor);setSelectedIndex(null);}}/>)}
   </View>
   <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
-   <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center',minHeight:128}}>
-    <MetricGlyph metric={metricKey} size={35} badge/>
-    <View style={{gap:4,flex:1}}>
-     <Text style={{fontSize:12,color:colors.muted}}>
-      {metricKey==='streak'?'Current streak':canTrend?'Average per day':'Current profile value'}
+   <View style={{gap:5,minHeight:145}}>
+    <Text style={{fontSize:12,color:colors.muted}}>
+     {metricKey==='streak'?'Current Streak':canTrend?'Average per Day':'Current Profile Value'}
+    </Text>
+    <View style={{flexDirection:'row',alignItems:'center',flexWrap:'wrap',columnGap:8,rowGap:4,minHeight:44}}>
+     <MetricGlyph metric={metricKey} size={35} badge/>
+     <Text testID="insights-average-value" style={{fontSize:27,fontWeight:'600',
+      color:colors.ink,fontVariant:['tabular-nums']}}>{displayNumber(averageValue)}</Text>
+     {target!==null&&<Text testID="insights-relevant-target"
+      style={{fontSize:15,color:colors.muted}}> / {displayNumber(target)} {metricUnit(metricKey)}</Text>}
+     {target===null&&<Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>}
+     {target!==null&&averageValue!==null&&<Text testID="insights-average-difference"
+      style={{fontSize:13,color:colors.muted}}>
+      ({averageValue-target>0?'+':''}{displayNumber(averageValue-target)})
+     </Text>}
+    </View>
+    <View testID="insights-selected-row" style={{paddingLeft:43,minHeight:74,gap:3}}>
+     <Text style={{fontSize:12.5,color:colors.muted}}>Selected:</Text>
+     <Text testID="insights-selected-date" style={{fontSize:13.5,fontWeight:'500',
+      color:colors.ink}}>{selectedLabel}</Text>
+     <Text testID="insights-selected-value" numberOfLines={1} style={{fontSize:16,
+      fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+      {selectedPoint?.known?displayNumber(selectedPoint.value):'—'}
+      {selectedGoal!=null?' / '+displayNumber(selectedGoal):''}{' '}
+      <Text style={{fontSize:12.5,fontWeight:'400',color:colors.muted}}>
+       {period==='Yearly'?'avg. '+metricUnit(metricKey)+' daily':metricUnit(metricKey)}
+      </Text>
      </Text>
-     <View style={{flexDirection:'row',alignItems:'baseline',gap:5}}>
-      <Text testID="insights-average-value" style={{fontSize:27,fontWeight:'600',
-       color:colors.ink,fontVariant:['tabular-nums']}}>
-       {displayNumber(averageValue)}
-      </Text>
-      {target!==null&&<Text testID="insights-relevant-target"
-       style={{fontSize:15,color:colors.muted}}> / {displayNumber(target)}</Text>}
-      <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
-     </View>
-     <View testID="insights-selected-row" style={{height:53,justifyContent:'space-between'}}>
-      <Text numberOfLines={1} style={{fontSize:12.5,color:colors.muted}}>
-       Selected: <Text testID="insights-selected-date" style={{color:colors.ink,
-        fontWeight:'500'}}>{selectedLabel}</Text>
-      </Text>
-      <Text testID="insights-selected-value" numberOfLines={1} style={{fontSize:16,
-       fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
-       {selectedPoint?.known?displayNumber(selectedPoint.value):'—'}{' '}
-       <Text style={{fontSize:12.5,fontWeight:'400',color:colors.muted}}>
-        {period==='Yearly'?(metricKey==='streak'?'avg. days of streak':
-         metricKey==='weight'?'avg. kg':'avg. '+metricUnit(metricKey)+' daily'):metricUnit(metricKey)}
-       </Text>
-      </Text>
-     </View>
     </View>
    </View>
    {canTrend?<View style={{gap:spacing.sm}}>

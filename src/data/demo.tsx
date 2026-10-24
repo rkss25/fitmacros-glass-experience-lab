@@ -2,7 +2,7 @@ import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from '
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Platform} from 'react-native';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
-import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food} from '../domain/types';
+import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food,Targets} from '../domain/types';
 import {foodCatalog} from './catalog';
 import {generateDemoHistory} from './demoHistory';
 import {defaultGoalMetrics,defaultInsightMetrics,normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
@@ -19,7 +19,7 @@ const normalizeInsights=(widgets:InsightWidget[]):InsightWidget[]=>{
 };
 
 export const demoProfile: Profile = {
- email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
+ name:'Demo User',email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
  heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5,weeklyPaceFraction:0
 };
 function initialState():DemoState {
@@ -33,6 +33,7 @@ type DemoContextValue={
  state:DemoState; hydrated:boolean; storageError:string|null;
  enterDemo:()=>void; startOnboarding:()=>void; finishOnboarding:(profile:Profile)=>void;
  reset:()=>void; updateProfile:(profile:Profile)=>void;
+ updateGoals:(profile:Profile,targets:Targets)=>void;
  addEntry:(entry:LogEntry)=>void; addEntries:(entries:LogEntry[])=>void;
  updateEntry:(entry:LogEntry)=>Promise<void>; updateEntries:(entries:LogEntry[])=>Promise<void>;
  deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
@@ -81,6 +82,8 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   reset:()=>setState(initialState()),
   updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
+  updateGoals:(profile,targets)=>update(s=>{const d=dateKey();
+   return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),{...targets,effectiveDate:d}]};}),
   addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
   addEntries:entries=>update(s=>({...s,entries:[...s.entries,...entries]})),
   updateEntry:entry=>{

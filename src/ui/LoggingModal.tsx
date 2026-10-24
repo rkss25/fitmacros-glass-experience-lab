@@ -129,12 +129,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
         {suggestions.slice(0,6).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Suggest '+food.name}
-         onPress={()=>{setQuery(food.name);setScreen('search');}} style={({pressed})=>[{width:'31%',flexDirection:'row',gap:4,backgroundColor:'#FFFFFF',borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
+         onPress={()=>{setQuery(food.name);setScreen('search');}} style={({pressed})=>[{width:'31%',flexDirection:'row',gap:4,backgroundColor:colors.paper,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
          <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:12,color:colors.ink}}>{food.name}</Text>
         </Pressable>)}
        </View>
        <Pressable accessibilityRole="button" accessibilityLabel="Manual Log" onPress={()=>{hide();router.push({pathname:'/manual',params:{day,meal}});}}
-        style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,backgroundColor:'#FFFFFF',paddingHorizontal:15}}>
+        style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,backgroundColor:colors.paper,paddingHorizontal:15}}>
         <Plus size={17} color={colors.accent}/><Text style={{fontSize:14,color:colors.ink}}>Manual</Text>
        </Pressable>
        
@@ -162,7 +162,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </View>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&<View style={{flexDirection:'row',alignItems:'center',gap:8}}>
-      <View style={{flex:1,minHeight:52,borderRadius:26,backgroundColor:'#FFFFFF',
+      <View style={{flex:1,minHeight:52,borderRadius:26,backgroundColor:colors.paper,
         borderWidth:inputFocused?1:0,borderColor:colors.accent,
        flexDirection:'row',alignItems:'center',gap:7,paddingLeft:13,paddingRight:8}}>
        <Search size={19} color={colors.ink}/>

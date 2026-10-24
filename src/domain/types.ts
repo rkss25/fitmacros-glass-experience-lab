@@ -27,6 +27,7 @@ export type LogEntry = { id: string; foodId: string; foodName: string; date: str
 export type Goal = 'lose'|'maintain'|'gain';
 export type Activity = 'sedentary'|'light'|'moderate'|'very';
 export type Profile = {
+  name?: string;
   email: string; verifiedInDemo: true; birthday: string; bmrCalculationSex: 'male'|'female';
   heightCm: number; weightKg: number; activity: Activity; goal: Goal; targetWeightKg: number;
   weeklyPaceFraction: number; // selected percentage of weight per week; 0 for maintenance

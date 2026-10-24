@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Check,Share2,X} from 'lucide-react-native';
+import {Check,Share2,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
 import {FlatSelectionFill,GlassControl,GlassSurface} from './GlassSurface';
@@ -138,13 +138,13 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
- rightAction?:'check'|'share'|'none';onShare?:()=>void;dismissLabel?:string;confirmLabel?:string;
+ rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
  /** Height is deterministic before first frame; only a bounded picker uses it. */
  compactHeight?:number;
 };
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes',confirmLabel='Save changes',compactHeight}:FixedProps){
+ confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',compactHeight}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
@@ -237,6 +237,7 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
        </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
         style={{width:44,height:44}}><Share2 size={21} color={colors.ink}/></GlassControl>:
+        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:44,height:44}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
         <View style={{width:44,height:44}}/>}
       </View>
      </View>

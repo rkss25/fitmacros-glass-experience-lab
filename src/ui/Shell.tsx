@@ -10,9 +10,11 @@ import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
+import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength} from './headerMaterialMath';
-import {FloatingModal} from './ModalPresentation';
+import {FloatingModal,FixedModal} from './ModalPresentation';
+import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
@@ -29,7 +31,16 @@ type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
+type MoreNavigation={openMore:()=>void;returnToMore:()=>void;};
+const MoreNavContext=createContext<MoreNavigation|null>(null);
+export function useMoreNavigation(){const context=useContext(MoreNavContext);if(!context)throw new Error('More navigation not available');return context;}
 export function NavMotionProvider({children}:{children:React.ReactNode}){
+ useAppearance();
+ const router=useRouter();
+ const [moreOpen,setMoreOpen]=useState(false);
+ const openMore=useCallback(()=>setMoreOpen(true),[]);
+ const returnToMore=useCallback(()=>{if(router.canGoBack())router.back();else router.replace('/today');setMoreOpen(true);},[router]);
+ const openDestination=useCallback((route:MoreDestination)=>{setMoreOpen(false);router.push(route);},[router]);
  const [position]=useState(()=>new Animated.Value(0));
  const [moving,setMoving]=useState(false);
  const lastNavTarget=useRef(0);
@@ -47,9 +58,11 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
- return <NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/><PersistentBottomNav/></View>
- </NavContext.Provider>;
+ return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/><PersistentBottomNav/>
+   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onNavigate={openDestination}/>
+  </View>
+ </NavContext.Provider></MoreNavContext.Provider>;
 }
 function PersistentBottomNav(){
  const pathname=usePathname();
@@ -139,14 +152,21 @@ const routeActions:Record<string,HeaderAction[]>={
 const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
- const pathname=usePathname(),router=useRouter(),insets=useSafeAreaInsets();
+ const pathname=usePathname(),insets=useSafeAreaInsets();
+ const {openMore}=useMoreNavigation();
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
  const {scale,shine,trigger,release,cancel:cancelHeaderPress,runAction:runHeaderAction}=usePressPop({nativeGrowth:true});
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
- const headerScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.08],extrapolate:'clamp'});
+ const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/PILL_WIDTH],extrapolate:'clamp'});
+ const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
+ const [notifications,setNotifications]=useState([
+  {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
+  {id:'streak',title:'Keep Your Logging Streak Going',body:'Your next meal log is only a few taps away.',when:'Yesterday'},
+  {id:'welcome',title:'Welcome to fitmacros',body:'Explore your goals, Insights and Food Log.',when:'Earlier'}
+ ]);
  useEffect(()=>{
   if(!actions.length)return;
   Animated.spring(pillWidth,{toValue:actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH,
@@ -155,7 +175,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
-  if(action==='settings')router.push('/settings');
+  if(action==='settings'){openMore();cancelHeaderPress();}
   if(action==='close')header?.onClose?.();
   if(action==='notifications'){setNotice('notifications');cancelHeaderPress();}
   if(action==='share'){
@@ -194,7 +214,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
-   transform:[{scale:headerScale}]},
+   transform:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
     <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
@@ -211,11 +231,28 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
      </View>
     </GlassSurface>}
   </Animated.View>
-  <FloatingModal visible={notice!==null} onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
-   title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>
+  <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
+   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
+   onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
+   testID="notifications-fixed-modal">
+   {notifications.length?<View style={{gap:10,paddingBottom:20}}>
+    {notifications.map(item=><View key={item.id} style={{backgroundColor:colors.paper,
+     borderRadius:18,padding:16,gap:6}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
+     <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>
+     <Text style={{fontSize:11.5,color:colors.quiet}}>{item.when}</Text>
+    </View>)}
+   </View>:<View testID="notifications-empty" style={{alignItems:'center',
+    justifyContent:'center',minHeight:320,gap:10}}>
+    <Bell size={38} color={colors.muted}/>
+    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
+    <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
+   </View>}
+  </FixedModal>
+  <FloatingModal visible={notice==='share'} onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
+   title="Share fitmacros" maxWidth={420}>
    <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
-    {notice==='notifications'?'No notifications for this demo account yet.':
-     'Shared text copied when available; use your device share options if copying is unavailable.'}
+    Shared text copied when available; use your device share options if copying is unavailable.
    </Text>
   </FloatingModal>
  </View>;
@@ -260,14 +297,14 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
 }
 function DesktopSidebar({active}:{active:string}){
  const router=useRouter(),logging=useLogging();
- return <View style={{width:244,backgroundColor:'#FFFFFF',paddingTop:35,paddingHorizontal:18,
+ return <View style={{width:244,backgroundColor:colors.paper,paddingTop:35,paddingHorizontal:18,
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
    {nav.map(item=><Pressable key={item.route} accessibilityRole="button"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
-     backgroundColor:active===item.route?'#E4F5E9':'transparent'}}>
+     backgroundColor:active===item.route?colors.forestLight:'transparent'}}>
     <item.Icon size={20} strokeWidth={2} color={active===item.route?colors.accent:colors.ink}/>
     <Text style={{fontSize:15,fontWeight:active===item.route?'600':'500',
      color:active===item.route?colors.accent:colors.ink}}>{item.route==='/today'?'Food Logs':item.label}</Text>
@@ -304,7 +341,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
-   {storageError&&<View style={{padding:12,backgroundColor:'#FFF0E9',borderRadius:12,marginBottom:12}}>
+   {storageError&&<View style={{padding:12,backgroundColor:colors.forestLight,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>

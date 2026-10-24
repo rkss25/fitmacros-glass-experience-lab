@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {Plus} from 'lucide-react-native';
@@ -22,6 +23,7 @@ function InsightsEdit({onPress}:{onPress:()=>void}){
  </Pressable>;
 }
 export default function Insights(){
+ useAppearance();
  const {state}=useDemo(),{width}=useWindowDimensions(),[editing,setEditing]=useState(false);
  const today=dateKey();
  const wide=isDesktopExperience(Platform.OS,width);

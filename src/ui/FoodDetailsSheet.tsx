@@ -92,7 +92,7 @@ function EditFood({original,onClose,onSave}:{
        accessibilityLabel={unit==='mL'?'Volume (mL)':'Weight (g)'}
        value={amount} onChangeText={v=>{setAmount(v);setError('');}} keyboardType="decimal-pad"
        style={{minHeight:46,paddingHorizontal:13,fontSize:18,color:colors.ink,
-        backgroundColor:'#FFFFFF',borderRadius:13}}/>
+        backgroundColor:colors.paper,borderRadius:13}}/>
      </View>
      <View style={{alignItems:'flex-end',gap:4}}>
       <Text style={{fontSize:12,color:colors.muted}}>Calories</Text>

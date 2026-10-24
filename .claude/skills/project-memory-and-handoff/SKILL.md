@@ -60,3 +60,6 @@ Do not rewrite a narrative about approval as proof of code or real agents.
 
 ## Example
 Vercel GET 403 is BLOCKED, not a deployment success.
+
+## 2026-10-24 Settings and Appearance Lab checkpoint
+See docs/SETTINGS_APPEARANCE_AND_MORE_2026-10-24.md for approved functionality, navigation, motion, theme tokens and deferred acceptance. Do not reintroduce dead Settings navigation or a fake dark-only preview.

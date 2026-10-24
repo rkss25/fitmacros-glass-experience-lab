@@ -4,7 +4,7 @@ import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,flatCardSurface,flatSelectionColor,spacing} from './tokens';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
@@ -52,9 +52,9 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    (copies===1?'entry':'entries'):
   !valid?'Select a different date or meal':
    count+' '+(count===1?'entry':'entries')+' · '+chosenDay+' · '+chosenMeal;
- const selectedTitle=selectedMeals.length===0?'Choose meals':
+ const selectedTitle=selectedMeals.length===0?'Choose Meals':
   selectedMeals.length===1?selectedMeals[0]:
-  selectedMeals.length===mealOptions.length?'All meals':
+  selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
  return <>
   <FixedModal visible title={title} onClose={()=>{setMealPickerOpen(false);onClose();}}
@@ -93,7 +93,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
         accessibilityState={{selected}} onPress={()=>toggleDay(value)}
         style={{width:'14.2857%',height:39,alignItems:'center',justifyContent:'center'}}>
         <View style={{width:35,height:35,alignItems:'center',justifyContent:'center',
-         backgroundColor:selected?colors.cardPressed:'transparent',borderRadius:18}}>
+         backgroundColor:selected?flatSelectionColor:'transparent',borderRadius:18}}>
          <Text style={{fontSize:13.5,fontWeight:selected?'700':'500',
           color:inMonth?colors.ink:colors.quiet}}>{Number(value.slice(8))}</Text>
         </View>
@@ -103,7 +103,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
     </View>
     <View style={{gap:spacing.xs}}>
      <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
-      {copy?'Destination meals':'Destination meal'}
+      {copy?'Destination Meals':'Destination Meal'}
      </Text>
      <View ref={anchorRef} collapsable={false}>
       <Pressable testID="destination-meal-picker" accessibilityRole="button"
@@ -125,7 +125,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    </View>
   </FixedModal>
   <FloatingModal visible={mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
-   placement="anchored" anchorRef={anchorRef} title={copy?'Select meals':'Select a meal'}
+   placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
    estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
    testID="destination-meal-floating-picker">
    <View style={{gap:2}}>
@@ -136,10 +136,10 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
       style={{minHeight:46,borderRadius:12,paddingHorizontal:11,
        flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,
-       backgroundColor:selected?colors.cardPressed:'transparent'}}>
+       backgroundColor:selected?flatSelectionColor:'transparent'}}>
       <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
        color:colors.ink}}>{value}</Text>
-      {selected&&<Check size={18} color={colors.ink}/>}
+      {selected&&<Check size={18} color={colors.accent}/>}
      </Pressable>;
     })}
    </View>

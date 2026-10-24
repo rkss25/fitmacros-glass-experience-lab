@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Pressable,Text,TextInput,View} from 'react-native';
@@ -28,6 +29,7 @@ function newLogStamp(){
  return {id:'log-'+createdAt+'-'+Math.random().toString(36).slice(2),createdAt};
 }
 export default function FoodLogRoute(){
+ useAppearance();
  const {entryId,foodId,day,meal}=useLocalSearchParams<{entryId?:string;foodId?:string;day?:string;meal?:Meal}>();
  const {hydrated}=useDemo();
  if(!hydrated)return <View style={{flex:1,alignItems:'center',justifyContent:'center'}}>

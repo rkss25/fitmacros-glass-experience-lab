@@ -2,7 +2,8 @@ import React,{useEffect,useId,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii} from './tokens';
+import {colors,radii,flatSelectionColor} from './tokens';
+import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
 
@@ -95,10 +96,15 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  variant?:GlassVariant;radius?:number;interactive?:boolean;halo?:boolean;shine?:Animated.Value;children?:React.ReactNode;
 }){
  const reduced=useReduceTransparency();
- const tone=surface[variant];
+ const {isDark}=useAppearance();
+ const base=surface[variant];
+ const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
+  ...base,fill:variant==='selection'?flatSelectionColor:variant==='tabHighlight'?'rgba(43,55,67,.83)':'rgba(37,49,61,.87)',
+  solid:colors.paper,tint:colors.paper,blur:base.blur
+ }:base;
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
-   colorScheme="light" tintColor={tone.tint} isInteractive={interactive}
+   colorScheme={isDark?'dark':'light'} tintColor={tone.tint} isInteractive={interactive}
    style={[{borderRadius:radius},style]}>{children}</GlassView>;
  }
  const fallback:ViewStyle={
@@ -120,22 +126,24 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
    opacity:shine,backgroundColor:'rgba(255,255,255,.20)'
   }}/>}
   {children}
-  {!reduced&&<ReflectiveRim radius={radius} strength={rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
+  {!reduced&&<ReflectiveRim radius={radius} strength={isDark&&variant!=='solidAccent'?rimStrength*.58:rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
  </View>;
 }
 
 
 /** A content-only neutral selection: no nested glass, rim or halo. */
 export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps&{radius?:number}){
- return <View {...props} style={[{backgroundColor:surface.selection.fill,borderRadius:radius,
+ useAppearance();
+ return <View {...props} style={[{backgroundColor:flatSelectionColor,borderRadius:radius,
   borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
 /** Supported native iOS shows true system glass ONLY while sliding; all other states stay flat. */
 export function SlidingSelectionFill({moving,radius=radii.button,style,...props}:ViewProps&{moving:boolean;radius?:number}){
  const reduced=useReduceTransparency();
+ const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced&&moving){
-  return <GlassView {...props} glassEffectStyle="clear" colorScheme="light"
-   tintColor="#D1D4D8" isInteractive={false} style={[{borderRadius:radius},style]}/>;
+  return <GlassView {...props} glassEffectStyle="clear" colorScheme={isDark?'dark':'light'}
+   tintColor={isDark?'#526170':'#D1D4D8'} isInteractive={false} style={[{borderRadius:radius},style]}/>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }

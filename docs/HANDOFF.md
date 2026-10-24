@@ -96,3 +96,6 @@ The previous three-page ScrollView pagination was not sufficient: adjacent weeks
 
 ## October 21 authorized Concept 9 / iPhone preview handoff
 Implementation target: preserve original chart as four-meal stacked bars, apply selected Concept 9 summary layout and shared period pill to Food Logs and Insights, update full weekday x-axis labels, use compact delete modal and "Oct 21, 2026" format, silver navigation glass and restored selected highlight, regular-weight text actions. Native preview build configuration: eas.json preview internal, bundle app.fitmacros.lab. See docs/IOS_PREVIEW_BUILD.md for real signed-ad-hoc install procedure. Device registration, Apple Developer credentials and actual signed EAS build are NOT established through GitHub or Vercel and must not be labeled passed.
+
+## 2026-10-24 Settings and Appearance Lab checkpoint
+See docs/SETTINGS_APPEARANCE_AND_MORE_2026-10-24.md for approved functionality, navigation, motion, theme tokens and deferred acceptance. Do not reintroduce dead Settings navigation or a fake dark-only preview.

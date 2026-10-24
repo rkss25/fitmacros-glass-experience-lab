@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
@@ -9,6 +10,7 @@ import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
 import {pressFeedback} from '../src/ui/interactionMotion';
 export default function Onboarding(){
+ useAppearance();
  const {state,finishOnboarding,enterDemo}=useDemo();
  const [profile,setProfile]=useState<Profile>({...state.profile});
  const [touched,setTouched]=useState(false);const router=useRouter();

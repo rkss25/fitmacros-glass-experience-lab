@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useEffect} from 'react';
 import {useRouter} from 'expo-router';
 import {ActivityIndicator,Text,View,useWindowDimensions} from 'react-native';
@@ -6,6 +7,7 @@ import {Logo} from '../src/ui/Shell';
 import {Button} from '../src/ui/kit';
 import {colors,spacing} from '../src/ui/tokens';
 export default function Welcome(){
+ useAppearance();
  const {hydrated,state,enterDemo,startOnboarding,storageError}=useDemo();
  const router=useRouter(),{width}=useWindowDimensions();
  useEffect(()=>{if(hydrated&&state.mode==='active')router.replace('/today');
@@ -15,7 +17,7 @@ export default function Welcome(){
   <ActivityIndicator color={colors.forest}/></View>;
  return <View style={{flex:1,backgroundColor:colors.canvas,justifyContent:'center',alignItems:'center',paddingHorizontal:spacing.screen}}>
   <View style={{width:'100%',maxWidth:450,padding:width<400?spacing.xl:spacing.xxl,
-   borderRadius:25,backgroundColor:'#FFFFFF',gap:spacing.md}}>
+   borderRadius:25,backgroundColor:colors.paper,gap:spacing.md}}>
    <Logo/>
    <Text style={{fontSize:34,fontWeight:'700',letterSpacing:-1.4,lineHeight:41,
     color:colors.ink,marginTop:spacing.xl,marginBottom:3}}>Food tracking, made simple.</Text>

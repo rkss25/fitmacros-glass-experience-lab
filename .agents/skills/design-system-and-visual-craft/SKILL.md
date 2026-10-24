@@ -55,3 +55,6 @@ No giant UI kit by default, gratuitous gradient, blurred content overlay or imag
 
 ## Example
 FormField shows label, input, error and focus in compact mobile and spacious desktop.
+
+## 2026-10-24 Settings and Appearance Lab checkpoint
+See docs/SETTINGS_APPEARANCE_AND_MORE_2026-10-24.md for approved functionality, navigation, motion, theme tokens and deferred acceptance. Do not reintroduce dead Settings navigation or a fake dark-only preview.

@@ -3,6 +3,8 @@ import {Platform,View,type ViewStyle} from 'react-native';
 import Svg,{Defs,LinearGradient,Rect,Stop} from 'react-native-svg';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {FIXED_MODAL_HEADER_HEIGHT} from './headerMaterialMath';
+import {colors} from './tokens';
+import {useAppearance} from './appearance';
 
 type Edge='top';
 // Scroll-gated concealment: optical diffusion plus a neutral, masked readability veil.
@@ -11,6 +13,7 @@ const opticalMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 48%,rgba(0
 const tintMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 41%,rgba(0,0,0,.90) 63%,rgba(0,0,0,.46) 81%,transparent 100%)';
 
 export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;strength?:number}){
+ const {isDark}=useAppearance();
  const amount=Math.max(0,Math.min(1,strength));
  if(amount<=.001)return null;
  const web=Platform.OS==='web';
@@ -26,12 +29,12 @@ export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;stren
    } as unknown as ViewStyle}/>
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:'rgba(238,240,241,.94)',
+    backgroundColor:isDark?'rgba(18,25,32,.94)':'rgba(238,240,241,.94)',
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
    {Platform.OS==='ios'&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
-    <GlassView glassEffectStyle="regular" tintColor="#EEF0F1"
+    <GlassView glassEffectStyle="regular" tintColor={colors.canvas}
      style={{position:'absolute',top:0,left:0,right:0,height:'76%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>

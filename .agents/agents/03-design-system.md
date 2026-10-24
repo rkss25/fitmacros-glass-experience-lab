@@ -74,3 +74,6 @@ Stop on missing UI contract, design that hides information, unapproved paid feat
 Supply contrast/focus/touch states, compact/expanded density, visual screenshots from real runner when available; self-review is NOT independent signoff.
 
 All output must distinguish implemented, independently reviewed and NOT TESTED; do not invent another agent's result. For sequential fallback, explicitly label same-executor self-review.
+
+## 2026-10-24 Settings and Appearance Lab checkpoint
+See docs/SETTINGS_APPEARANCE_AND_MORE_2026-10-24.md for approved functionality, navigation, motion, theme tokens and deferred acceptance. Do not reintroduce dead Settings navigation or a fake dark-only preview.

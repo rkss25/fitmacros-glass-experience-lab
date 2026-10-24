@@ -1,3 +1,4 @@
+import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Pressable,Text,TextInput,View} from 'react-native';
@@ -9,6 +10,7 @@ import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
+ useAppearance();
  const router=useRouter();
  const [query,setQuery]=useState(''),[category,setCategory]=useState<Category>('All'),[limit,setLimit]=useState(30);
  const result=useMemo(()=>{
