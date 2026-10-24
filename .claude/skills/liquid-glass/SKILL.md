@@ -3,6 +3,8 @@ name: liquid-glass
 description: "Mandatory native-iOS-first Liquid Glass, fluid motion and appropriate browser/PWA/Android fallback skill for fitmacros interactive controls."
 ---
 
+For floating Share/Notifications, recover stale press state on interrupted browser focus/visibility and popup dismissal. Do not change approved pill scale, shine, growth or glow. Bottom-nav route dispatch must not wait for visual press-bloom completion.
+
 > **2026-10-24 ACTIVE LAB CORRECTIONS:** See docs/OCT24_CONTROLLED_CORRECTIONS.md. This later bounded contract supersedes conflicting historical instructions. Implementation candidate requires user visual sign-off; do not infer approval from GitHub or Vercel status.
 
 ## MOST RECENT USER LOCK (23 OCT 2026) — SINGLE AUTHORITY

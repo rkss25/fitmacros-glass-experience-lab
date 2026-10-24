@@ -90,7 +90,7 @@ test('Insights hero owns selected bar context and contributors stay top five plu
  const chart=page.getByTestId('fixed-trend-chart').last();
  await chart.getByRole('button').first().click();
  await expect(page.getByTestId('insights-selected-value')).toBeVisible();
- await expect(page.getByTestId('insights-selected-interval')).toBeVisible();
+ await expect(page.getByTestId('insights-selected-date')).toBeVisible();
  await expect(page.getByRole('button',{name:'View all food contributors'})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Show all food contributors'})).toHaveCount(0);
  await expect(page.getByText('Food Contributors')).toBeVisible();
@@ -102,6 +102,7 @@ test('selected Yearly bar context identifies a month, not a single day',async({p
  await page.getByRole('button',{name:'Yearly view'}).click();
  const chart=page.getByTestId('fixed-trend-chart').last();
  await chart.getByRole('button').first().click();
- await expect(page.getByTestId('insights-selected-interval')).toContainText(/\d{4}/);
- await expect(page.getByText('Selected month')).toBeVisible();
+ await expect(page.getByTestId('insights-selected-date')).toContainText(/\d{4}/);
+ await expect(page.getByTestId('insights-selected-row')).toContainText('Selected:');
+ await expect(page.getByTestId('insights-selected-value')).toContainText('avg.');
 });

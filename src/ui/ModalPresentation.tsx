@@ -139,10 +139,12 @@ type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
  rightAction?:'check'|'share'|'none';onShare?:()=>void;dismissLabel?:string;confirmLabel?:string;
+ /** Height is deterministic before first frame; only a bounded picker uses it. */
+ compactHeight?:number;
 };
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes',confirmLabel='Save changes'}:FixedProps){
+ confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,dismissLabel='Cancel changes',confirmLabel='Save changes',compactHeight}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
@@ -158,7 +160,9 @@ export function FixedModal({visible,title,onClose,onConfirm,children,dirty=false
  const [drag]=useState(()=>new Animated.Value(0)),[sheetY]=useState(()=>new Animated.Value(height));
  const [scrollY]=useState(()=>new Animated.Value(0)),[scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
- const usable=Math.max(320,height-keyboardHeight),sheetHeight=Math.round(usable*.9);
+ const usable=Math.max(320,height-keyboardHeight);
+ const sheetHeight=compactHeight==null?Math.round(usable*.9):
+  Math.min(Math.round(usable*.9),Math.max(300,Math.round(compactHeight)));
  useEffect(()=>{
   if(!mounted)return;
   if(visible){

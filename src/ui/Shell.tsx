@@ -67,7 +67,7 @@ function NavBar({active}:{active:string}){
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
  const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop();
- const {scale:navPress,trigger:navDown,release:navUp,runAction:navAct}=usePressPop({nativeGrowth:true});
+ const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
@@ -99,7 +99,7 @@ function NavBar({active}:{active:string}){
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
       onPressIn={navDown} onPressOut={navUp}
-      onPress={()=>{motionMove(index);navAct(()=>router.replace(item.route));}}
+      onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
       <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
@@ -143,7 +143,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,shine,trigger,release,runAction:runHeaderAction}=usePressPop({nativeGrowth:true});
+ const {scale,shine,trigger,release,cancel:cancelHeaderPress,runAction:runHeaderAction}=usePressPop({nativeGrowth:true});
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const headerScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.08],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|'share'|null>(null);
@@ -157,9 +157,10 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   const header=getHeader(pathname);
   if(action==='settings')router.push('/settings');
   if(action==='close')header?.onClose?.();
-  if(action==='notifications')setNotice('notifications');
+  if(action==='notifications'){setNotice('notifications');cancelHeaderPress();}
   if(action==='share'){
    const message=header?.shareText??'https://fitmacros-glass-experience-lab.vercel.app';
+   cancelHeaderPress();
    const share=async()=>{
     try{
      if(Platform.OS!=='web'){await Share.share({message});return;}
@@ -210,7 +211,7 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
      </View>
     </GlassSurface>}
   </Animated.View>
-  <FloatingModal visible={notice!==null} onClose={()=>setNotice(null)}
+  <FloatingModal visible={notice!==null} onClose={()=>{setNotice(null);cancelHeaderPress();setActiveHeaderAction(null);}}
    title={notice==='notifications'?'Notifications':'Share fitmacros'} maxWidth={420}>
    <Text style={{fontSize:14,lineHeight:21,color:colors.muted}}>
     {notice==='notifications'?'No notifications for this demo account yet.':

@@ -3,6 +3,23 @@ import {moveDate} from './weekCalendar';
 import type {LogEntry,NutrientKey,Targets,WidgetMetric} from '../domain/types';
 
 export const shiftDate=moveDate;
+/** Index immutable diary entries once rather than searching 365 days on every streak render. */
+const streakIndexes=new WeakMap<LogEntry[],Map<string,number>>();
+function streakForDay(entries:LogEntry[],day:string):number{
+ let index=streakIndexes.get(entries);
+ if(!index){
+  index=new Map<string,number>();
+  const recorded=[...new Set(entries.map(item=>item.date))].sort();
+  for(const current of recorded){
+   index.set(current,Math.min(365,1+(index.get(moveDate(current,-1))??0)));
+  }
+  streakIndexes.set(entries,index);
+ }
+ const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ const effective=day===today&&!index.has(day)?moveDate(day,-1):day;
+ return index.get(effective)??0;
+}
+
 export function daysBetween(first:string,second:string):number{
  return Math.round((Date.parse(second+'T00:00:00Z')-Date.parse(first+'T00:00:00Z'))/86400000);
 }
@@ -40,11 +57,7 @@ export function metricDaily(entries:LogEntry[],metric:WidgetMetric,day:string,we
  }
  const found=entries.filter(e=>e.date===day);
  if(metric==='entries')return {value:found.length,known:true,partial:false};
- if(metric==='streak'){
-  const start=day===new Date(new Date().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)&&!found.length?shiftDate(day,-1):day;
-  let n=0;for(let i=0;i<365;i++){if(!entries.some(e=>e.date===shiftDate(start,-i)))break;n++;}
-  return {value:n,known:true,partial:false};
- }
+ if(metric==='streak')return {value:streakForDay(entries,day),known:true,partial:false};
  return dailyAmount(entries,metric,day);
 }
 export function lastDays(today:string,count:number){

@@ -1,113 +1,148 @@
-import React,{useState} from 'react';
-import {Pressable,Text,View} from 'react-native';
-import {ChevronLeft,ChevronRight,Check} from 'lucide-react-native';
+import React,{useRef,useState} from 'react';
+import {Pressable,Text,View,useWindowDimensions} from 'react-native';
+import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
-import {FixedModal} from './ModalPresentation';
+import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 import {colors,flatCardSurface,spacing} from './tokens';
 
-const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
+const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
  mode:'copy'|'move';sourceMeal:Meal;sourceDay:string;count:number;single:boolean;
+ mealOptions?:readonly Meal[];
  onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void;
 };
-/** One destination-only FixedModal for both row and meal-section actions.
- * This component never opens a food editor or recomputes nutrient snapshots. */
-export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,onClose,onCopy,onMove}:Props){
+/** One compact destination sheet for Copy/Move. Meal choices are deliberately data-driven
+ * and live in an anchored FloatingModal rather than permanently allocated meal tiles. */
+export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mealOptions=defaultMeals,
+ onClose,onCopy,onMove}:Props){
  const [month,setMonth]=useState(sourceDay.slice(0,7));
  const [days,setDays]=useState<string[]>(mode==='move'?[sourceDay]:[]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
+ const [mealPickerOpen,setMealPickerOpen]=useState(false);
+ const anchorRef=useRef<View>(null);
+ const {height}=useWindowDimensions();
  const copy=mode==='copy';
- const chosenDay=days[0]??sourceDay;
- const chosenMeal=selectedMeals[0]??sourceMeal;
+ const dates=monthCells(month),weekCount=dates.length/7;
+ const sheetHeight=340+weekCount*39;
+ const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
  const title=(copy?'Copy ':'Move ')+(single?'Food':sourceMeal);
- const dates=monthCells(month);
  const confirm=()=>{
   if(!valid)return;
-  if(copy)onCopy?.([...days].sort(),selectedMeals);
+  setMealPickerOpen(false);
+  if(copy)onCopy?.([...days].sort(),[...selectedMeals]);
   else onMove?.(chosenDay,chosenMeal);
  };
  const toggleDay=(value:string)=>{
-  if(copy)setDays(old=>old.includes(value)?old.filter(d=>d!==value):[...old,value]);
+  if(copy)setDays(previous=>previous.includes(value)?previous.filter(d=>d!==value):[...previous,value]);
   else setDays([value]);
  };
  const toggleMeal=(value:Meal)=>{
-  if(copy)setSelectedMeals(old=>old.includes(value)?old.filter(m=>m!==value):[...old,value]);
-  else setSelectedMeals([value]);
+  if(copy)setSelectedMeals(previous=>previous.includes(value)?
+   previous.filter(m=>m!==value):[...previous,value]);
+  else{setSelectedMeals([value]);setMealPickerOpen(false);}
  };
- return <FixedModal visible onClose={onClose} onConfirm={confirm}
-  confirmDisabled={!valid} title={title} confirmLabel={copy?"Confirm copy":"Confirm move"} dismissLabel="Close destinations"
-  testID="meal-destination-fixed-modal">
-  <View style={{width:'100%',maxWidth:540,alignSelf:'center',gap:spacing.md,paddingBottom:spacing.md}}>
-   <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>
-    {copy?'The original logged entries stay unchanged. Select dates and meals to receive new copies.':
-     'Choose exactly one destination date and meal. Original food IDs and nutrient snapshots remain unchanged.'}
-   </Text>
-   <View style={{...flatCardSurface,borderRadius:20,padding:spacing.sm,gap:spacing.sm}}>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Pressable accessibilityRole="button" accessibilityLabel="Previous destination month"
-      onPress={()=>setMonth(m=>shiftMonth(m,-1))}
-      style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}>
-      <ChevronLeft color={colors.ink} size={22}/>
-     </Pressable>
-     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
-      {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
-       month:'long',year:'numeric',timeZone:'UTC'})}
+ const summary=copy?
+  !days.length?'Choose one or more destination dates':
+  !selectedMeals.length?'Choose a destination meal':
+  days.length+' '+(days.length===1?'date':'dates')+' · '+selectedMeals.length+
+   ' '+(selectedMeals.length===1?'meal':'meals')+' · '+copies+' new '+
+   (copies===1?'entry':'entries'):
+  !valid?'Select a different date or meal':
+   count+' '+(count===1?'entry':'entries')+' · '+chosenDay+' · '+chosenMeal;
+ const selectedTitle=selectedMeals.length===0?'Choose meals':
+  selectedMeals.length===1?selectedMeals[0]:
+  selectedMeals.length===mealOptions.length?'All meals':
+  selectedMeals.join(', ');
+ return <>
+  <FixedModal visible title={title} onClose={()=>{setMealPickerOpen(false);onClose();}}
+   onConfirm={confirm} confirmDisabled={!valid}
+   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
+   scrollContent={height<680} compactHeight={sheetHeight}
+   testID="meal-destination-fixed-modal">
+   <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
+    <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
+     paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
+     <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Previous destination month"
+       onPress={()=>setMonth(v=>shiftMonth(v,-1))}
+       style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
+       <ChevronLeft color={colors.ink} size={22}/>
+      </Pressable>
+      <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
+       {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
+        month:'long',year:'numeric',timeZone:'UTC'})}
+      </Text>
+      <Pressable accessibilityRole="button" accessibilityLabel="Next destination month"
+       onPress={()=>setMonth(v=>shiftMonth(v,1))}
+       style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
+       <ChevronRight color={colors.ink} size={22}/>
+      </Pressable>
+     </View>
+     <View style={{height:22,flexDirection:'row',alignItems:'center'}}>
+      {calendarWeekdays.map(value=><Text key={value} style={{flex:1,textAlign:'center',
+       fontSize:11.5,fontWeight:'500',color:colors.muted}}>{value}</Text>)}
+     </View>
+     <View style={{flexDirection:'row',flexWrap:'wrap'}}>
+      {dates.map(value=>{
+       const selected=days.includes(value),inMonth=value.slice(0,7)===month;
+       return <Pressable key={value} testID={'destination-date-'+value}
+        accessibilityRole="button" accessibilityLabel={(copy?'Copy to ':'Move to ')+value}
+        accessibilityState={{selected}} onPress={()=>toggleDay(value)}
+        style={{width:'14.2857%',height:39,alignItems:'center',justifyContent:'center'}}>
+        <View style={{width:35,height:35,alignItems:'center',justifyContent:'center',
+         backgroundColor:selected?colors.cardPressed:'transparent',borderRadius:18}}>
+         <Text style={{fontSize:13.5,fontWeight:selected?'700':'500',
+          color:inMonth?colors.ink:colors.quiet}}>{Number(value.slice(8))}</Text>
+        </View>
+       </Pressable>;
+      })}
+     </View>
+    </View>
+    <View style={{gap:spacing.xs}}>
+     <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
+      {copy?'Destination meals':'Destination meal'}
      </Text>
-     <Pressable accessibilityRole="button" accessibilityLabel="Next destination month"
-      onPress={()=>setMonth(m=>shiftMonth(m,1))}
-      style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}>
-      <ChevronRight color={colors.ink} size={22}/>
-     </Pressable>
+     <View ref={anchorRef} collapsable={false}>
+      <Pressable testID="destination-meal-picker" accessibilityRole="button"
+       accessibilityLabel="Choose destination meals"
+       accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
+       style={{...flatCardSurface,borderRadius:16,paddingHorizontal:spacing.md,
+        height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+       <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
+        fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
+       {copy&&selectedMeals.length>1&&<Text style={{fontSize:12,color:colors.muted}}>
+        {selectedMeals.length} selected
+       </Text>}
+       <ChevronDown size={19} color={colors.muted}/>
+      </Pressable>
+     </View>
     </View>
-    <View style={{flexDirection:'row'}}>
-     {calendarWeekdays.map(value=><Text key={value} style={{flex:1,textAlign:'center',
-      fontSize:11,color:colors.muted}}>{value}</Text>)}
-    </View>
-    <View style={{flexDirection:'row',flexWrap:'wrap',rowGap:3}}>
-     {dates.map(value=>{
-      const selected=days.includes(value),inMonth=value.slice(0,7)===month;
-      return <Pressable key={value} testID={'destination-date-'+value}
-       accessibilityRole="button" accessibilityLabel={(copy?'Copy to ':'Move to ')+value}
-       accessibilityState={{selected}} onPress={()=>toggleDay(value)}
-       style={{width:'14.2857%',height:41,alignItems:'center',justifyContent:'center',
-        borderRadius:14,backgroundColor:selected?colors.cardPressed:'transparent'}}>
-       <Text style={{fontSize:13,fontWeight:selected?'700':'500',
-        color:selected?colors.ink:inMonth?colors.ink:colors.quiet}}>
-        {Number(value.slice(8))}
-       </Text>
-      </Pressable>;
-     })}
-    </View>
+    <Text testID="destination-count" numberOfLines={2}
+     style={{fontSize:12.5,color:colors.muted,minHeight:18}}>{summary}</Text>
    </View>
-   <View style={{gap:spacing.sm}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
-     {copy?'Destination meals':'Destination meal'}
-    </Text>
-    <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.sm}}>
-     {meals.map(value=>{
-      const selected=selectedMeals.includes(value);
-      return <Pressable key={value} testID={'destination-meal-'+value}
-       accessibilityRole="button" accessibilityLabel={'Choose destination '+value}
-       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
-       style={{minHeight:44,minWidth:'45%',flexGrow:1,borderRadius:14,
-        flexDirection:'row',gap:5,alignItems:'center',justifyContent:'center',
-        backgroundColor:selected?colors.cardPressed:colors.paper}}>
-       {selected&&<Check size={16} color={colors.accent}/>}
-       <Text style={{fontSize:14,fontWeight:selected?'600':'500',color:colors.ink}}>{value}</Text>
-      </Pressable>;
-     })}
-    </View>
+  </FixedModal>
+  <FloatingModal visible={mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
+   placement="anchored" anchorRef={anchorRef} title={copy?'Select meals':'Select a meal'}
+   estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
+   testID="destination-meal-floating-picker">
+   <View style={{gap:2}}>
+    {mealOptions.map(value=>{
+     const selected=selectedMeals.includes(value);
+     return <Pressable key={value} testID={'destination-meal-'+value}
+      accessibilityRole="button" accessibilityLabel={'Choose destination '+value}
+      accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
+      style={{minHeight:46,borderRadius:12,paddingHorizontal:11,
+       flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,
+       backgroundColor:selected?colors.cardPressed:'transparent'}}>
+      <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
+       color:colors.ink}}>{value}</Text>
+      {selected&&<Check size={18} color={colors.ink}/>}
+     </Pressable>;
+    })}
    </View>
-   <Text testID="destination-count" style={{fontSize:13,color:colors.muted}}>
-    {copy?copies+' new '+(copies===1?'entry':'entries')+' · '+days.length+
-     ' '+(days.length===1?'date':'dates')+' × '+selectedMeals.length+
-     ' '+(selectedMeals.length===1?'meal':'meals'):
-     valid?'Moving '+count+' '+(count===1?'entry':'entries')+' to '+chosenMeal+' on '+chosenDay:
-      'Choose a destination different from the original date and meal'}
-   </Text>
-  </View>
- </FixedModal>;
+  </FloatingModal>
+ </>;
 }

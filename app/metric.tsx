@@ -156,7 +156,7 @@ export default function MetricDetail(){
      setViewAnchor(anchor);setSelectedIndex(null);}}/>)}
   </View>
   <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
-   <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center',minHeight:113}}>
+   <View style={{flexDirection:'row',gap:spacing.md,alignItems:'center',minHeight:128}}>
     <MetricGlyph metric={metricKey} size={35} badge/>
     <View style={{gap:4,flex:1}}>
      <Text style={{fontSize:12,color:colors.muted}}>
@@ -171,12 +171,18 @@ export default function MetricDetail(){
        style={{fontSize:15,color:colors.muted}}> / {displayNumber(target)}</Text>}
       <Text style={{fontSize:13,color:colors.muted}}>{metricUnit(metricKey)}</Text>
      </View>
-     <View testID="insights-selected-row" style={{minHeight:36,justifyContent:'center'}}>
-      <Text numberOfLines={2} style={{fontSize:12.5,color:colors.muted}}>
-       {period==='Yearly'?'Selected month':'Selected'}: <Text testID="insights-selected-value"
-        style={{color:colors.ink,fontWeight:'600'}}>
-        {selectedPoint?.known?displayNumber(selectedPoint.value):'—'} {metricUnit(metricKey)}
-       </Text> · {selectedLabel}
+     <View testID="insights-selected-row" style={{height:53,justifyContent:'space-between'}}>
+      <Text numberOfLines={1} style={{fontSize:12.5,color:colors.muted}}>
+       Selected: <Text testID="insights-selected-date" style={{color:colors.ink,
+        fontWeight:'500'}}>{selectedLabel}</Text>
+      </Text>
+      <Text testID="insights-selected-value" numberOfLines={1} style={{fontSize:16,
+       fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+       {selectedPoint?.known?displayNumber(selectedPoint.value):'—'}{' '}
+       <Text style={{fontSize:12.5,fontWeight:'400',color:colors.muted}}>
+        {period==='Yearly'?(metricKey==='streak'?'avg. days of streak':
+         metricKey==='weight'?'avg. kg':'avg. '+metricUnit(metricKey)+' daily'):metricUnit(metricKey)}
+       </Text>
       </Text>
      </View>
     </View>

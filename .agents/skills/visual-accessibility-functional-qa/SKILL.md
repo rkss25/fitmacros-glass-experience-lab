@@ -3,6 +3,8 @@ name: visual-accessibility-functional-qa
 description: "Use after UI work or before release, independently from the maker."
 ---
 
+During motion acceptance compare browser animation frames navigating to Insights vs other tabs and repeat header presses after closing Share/Notifications. Verify Copy/Move 320–430px: no normal phone scrolling, anchored meal picker overlays without closing the parent, selected dates and meals legible, and stable two-row Selected context on Insights.
+
 > **2026-10-24 ACTIVE LAB CORRECTIONS:** See docs/OCT24_CONTROLLED_CORRECTIONS.md. This later bounded contract supersedes conflicting historical instructions. Implementation candidate requires user visual sign-off; do not infer approval from GitHub or Vercel status.
 
 ## MOST RECENT USER LOCK (23 OCT 2026) — SINGLE AUTHORITY

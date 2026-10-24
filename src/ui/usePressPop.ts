@@ -49,6 +49,30 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
   if(delay===0)reset();
   else releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;reset();},delay);
  };
+ const cancel=()=>{
+  if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
+  if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
+  pressedAt.current=0;
+  reset();
+ };
+ // System share sheets and browser popup focus shifts can swallow onPressOut.
+ // Do not leave the shared controller in a stale pressed state on focus loss.
+ useEffect(()=>{
+  if(Platform.OS!=='web'||typeof window==='undefined')return;
+  const recover=()=>{
+   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
+   if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
+   pressedAt.current=0;
+   scale.stopAnimation();shine.stopAnimation();
+   scale.setValue(1);shine.setValue(0);
+  };
+  const onBlur=()=>recover();
+  const onHidden=()=>{if(document.visibilityState==='hidden')recover();};
+  window.addEventListener('blur',onBlur);
+  document.addEventListener('visibilitychange',onHidden);
+  return ()=>{window.removeEventListener('blur',onBlur);
+   document.removeEventListener('visibilitychange',onHidden);};
+ },[scale,shine]);
  const runAction=(action:()=>void)=>{
   if(!pressedAt.current)trigger(); // accessibility activation without touch down
   if(actionTimer.current)clearTimeout(actionTimer.current);
@@ -56,5 +80,5 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
   if(delay===0)action();
   else actionTimer.current=setTimeout(()=>{actionTimer.current=null;action();},delay);
  };
- return {scale,shine,trigger,release,runAction,minimumMs};
+ return {scale,shine,trigger,release,cancel,runAction,minimumMs};
 }

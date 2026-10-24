@@ -3,6 +3,8 @@ name: nutrition-and-food-logging
 description: "Use for manual search/add/edit/delete log, barcode and explicit AI-assisted capture flows."
 ---
 
+Copy/Move: use compact deterministic-height FixedModal for calendar and top X/check; month weeks are 4/5/6 as needed. Meal choices belong to scalable anchored FloatingModal, not large persistent cards. Neutral flat selected surfaces, never translucent green. Copy multi-date × multi-meal, Move one target; unchanged logged nutrients and IDs.
+
 > **2026-10-24 ACTIVE LAB CORRECTIONS:** See docs/OCT24_CONTROLLED_CORRECTIONS.md. This later bounded contract supersedes conflicting historical instructions. Implementation candidate requires user visual sign-off; do not infer approval from GitHub or Vercel status.
 
 ## MOST RECENT USER LOCK (23 OCT 2026) — SINGLE AUTHORITY
