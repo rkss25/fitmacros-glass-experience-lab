@@ -1,48 +1,31 @@
 # fitmacros — Glass Experience Lab
 
-**22 OCT 2026 MODAL DIRECTION — `TWO_MODAL_TYPES_PLUS_CAMERA`:** [Canonical modal contract](docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [next implementation plan](docs/MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). Two modal types only: Floating for short interactions (center except anchored menus, frosted glass/reflected rim, no X, dismiss outside/action/drag) and Fixed for sustained forms (~90%, full width and bottom-attached, X + solid green white Check), plus fullscreen camera exception. **Documentation-only; migration NOT IMPLEMENTED**. iOS-native-first and `WORKFLOW_A_STRICT_DIRECT_MAIN` unchanged.
+This is an interactive cross-platform Lab using realistic **local demo data**, not the production fitmacros application. GitHub `rkss25/fitmacros-glass-experience-lab` `main` is the source of truth.
 
-**CURRENT VISUAL POLICY (22 Oct 2026):** [Native iOS First — Material and Motion](docs/NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT.md) (`NATIVE_IOS_FIRST_MATERIAL_MOTION_CONTRACT`). Design genuine native iOS Liquid Glass and motion first; web/PWA/Android are matched fallbacks. Next authorized UI correction removes bottom blur-fade, calibrates gradual top blur, removes glows/shadows/stacked outlines, retains calm solid cards and subtle silver-gray active nav. Current source is NOT visually accepted. **WORKFLOW_A_STRICT_DIRECT_MAIN remains active.**
+**Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [exclusive Workflow A](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
 
-**Current goal:** Build an excellent, fully interactive fitmacros app with realistic **locally persistent sample data**. The application must have working navigation, real onboarding/validation, food search, serving selection, food diary CRUD, and add/reorder/remove/configure Insights widgets. This is **not** a mockup gallery or a live Firebase app. UX quality and device-adaptive behavior are mandatory release gates.
+**Release method:** `WORKFLOW_A_STRICT_DIRECT_MAIN`. Exactly one guarded non-force direct-`main` commit per authorized delivery, no Vercel Sandbox, feature branches, PRs or production writes. Vercel is only the existing Git-linked post-commit deployment. Browser/native tests and user visual acceptance are separate.
 
-Read [AGENTS.md](AGENTS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), [rejected historical attempts](docs/REJECTED_LEGACY_ATTEMPTS.md) and [USDA bundled-catalog provenance](docs/USDA_LAB_CATALOG.md), [session learnings](docs/SESSION_LEARNINGS_2026-10-20.md).
-
-**Current status:** Functional Lab including 12,682 authentic bundled USDA foods; the recent `3015ed7` material candidate was REJECTED visually and the proposed correction is NOT IMPLEMENTED by this documentation change. Fetch fresh GitHub main; don't reuse old baseline SHAs. Native Liquid Glass/motion, Android native and installed PWA remain NOT TESTED.
-
-## Local app setup (Node 22.13+ required)
+## Local execution when available
 
 ```sh
 npm install
 npm run agents:verify
+npm run workflow:verify
+npm run audit
 npm run validate
-npm run web                     # browser dev session
-npm run build:web               # Expo Router web.output: single → dist/
+npm run web
+npm run build:web
 ```
 
-Web routes: `/` demo welcome, `/onboarding`, `/today`, `/food-log`, `/insights`, `/library`, `/settings`. Direct deep links require host SPA rewrite to `index.html`.
+## Current product capabilities (verify against actual source)
 
-**Demo options:** Continue as Demo User loads preconfigured history and goals. Test Onboarding runs real local validation and computed targets. Changes, logs, widgets and profile values persist locally using AsyncStorage. More → Restart Onboarding / Reset Demo Data. No repeated onboarding on relaunch. The current demo email is an explicitly simulated verification, not Firebase Auth.
+The Lab includes locally persistent demo onboarding and profile, food logging, configurable widgets and linked Insights, plus a bundled USDA catalog with 12,682 records and 37 nutrient slots. Demo experience is not production Firebase Auth. Barcode example support does not imply broad real-scanner or live-provider coverage. Preserve food-log identity and reported-versus-unknown semantics.
 
-**Barcode:** The bundled USDA-linked branded Cheerios example matches `016000275263`. Entering UPC/EAN is functional. Camera decoding, online USDA/OFF fallback and AI are not connected; they must not appear to be live.
+Web routes include `/`, `/onboarding`, `/today`, `/food-log`, `/insights`, `/library`, and `/settings`. Actual platform availability must be tested, not inferred.
 
-## Engineering team
+## Agent ownership
 
-Eight canonical agent contracts: `.agents/agents/`. Seventeen source skills: `.agents/skills/`. Claude adapters are generated mirrors under `.claude/`.
+The 8 canonical agent files and 17 canonical skills live under `.agents/`. `.claude/` contains generated byte-identical mirrors. The orchestrator routes specialization, independent QA evaluates evidence, and release review enforces the one-commit workflow. Run `npm run agents:sync` and `npm run agents:verify` after canonical changes.
 
-```sh
-npm run agents:sync
-npm run agents:verify
-npm run test
-npm run test:app
-npm run typecheck
-npm run lint
-npm run expo:deps:check
-npm run release:preflight
-```
-
-A config file is not proof an agent actually ran. CI validates source structure; runtime UI/device assertions require actual rendered evidence.
-
-## Product and environment constraints
-
-The seven original specs are preserved; date-effective historical targets, unlimited weights (weekly **goal pace**, not weekly logs), 37 nutrients and null-vs-zero semantics apply to implementation. Production logic may be tested for reuse but never import the old UI. Native build/simulator remains NOT TESTED. Lab Vercel deployment was READY at commit `8cd4ec6`, but the separate GitHub deployment-verifier workflow FAILED for missing GitHub Actions configuration. Do not treat that workflow as passed or use `fitmacros-prod` services.
+**Status claims:** GitHub CI, existing Vercel deployment, browser/PWA results, native iOS/Android results and USER VISUAL ACCEPTANCE must be reported individually. Old commit-specific READY or visual rejection notes are not current evidence.
