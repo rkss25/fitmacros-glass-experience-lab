@@ -96,3 +96,6 @@ See `docs/superpowers/plans/2026-10-21-adaptive-axes-date-navigation-corrective.
 - Assert a single controlled gesture completion rather than relying on potentially absent mobile Safari ScrollView momentum callbacks.
 - Validate the header's visual mask strength and smooth fade to the bottom of the persistent action pill; do not use a solid rectangular header panel or prematurely display the compact date.
 - Browser Chromium interaction tests plus actual iPhone Safari inspection are required to call the issue closed. Native iOS/Android checks remain pending until explicitly run.
+
+## 2026-10-24 FixedModal / Dark semantic refinement
+See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active scoped material, dismissal and brighter semantic-color contract. User visual sign-off remains pending; prior dark-surface work is preserved.

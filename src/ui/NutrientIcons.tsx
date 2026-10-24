@@ -2,7 +2,7 @@ import React from 'react';
 import {Text,View} from 'react-native';
 import {Carrot,Droplet,Droplets,Flame,Ham} from 'lucide-react-native';
 import type {NutrientKey} from '../domain/types';
-import {nutrientColors} from './tokens';
+import {nutrientColors,nutrientBadgeIconColor} from './tokens';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 export const visibleNutrients=['calories','protein','carbohydrates','total_fat','water'] as const;
 export type VisibleNutrient=typeof visibleNutrients[number];
@@ -16,7 +16,7 @@ export function NutrientIcon({metric,size=21}:{metric:VisibleNutrient;size?:numb
  return <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
   style={{width:size,height:size,borderRadius:size/2,backgroundColor:nutrientColors[metric],
    alignItems:'center',justifyContent:'center'}}>
-  <Icon size={Math.round(size*.59)} strokeWidth={2.45} color="#FFFFFF"/>
+  <Icon size={Math.round(size*.59)} strokeWidth={2.45} color={nutrientBadgeIconColor(metric)}/>
  </View>;
 }
 export function NutrientStrip({nutrients,compact=true}:{nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean}){

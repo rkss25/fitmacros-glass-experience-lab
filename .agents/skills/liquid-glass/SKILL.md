@@ -80,3 +80,6 @@ For bottom navigation: support native iOS system glass with interactive material
 
 ## 2026-10-24 Dark and detail visual correction
 See docs/GLASS_VISUAL_CORRECTIVE_2026-10-24.md for the scoped neutral Dark palette, shared header action lifecycle, no Share toast, and refined detail-card hierarchy. This is the active corrective contract pending user visual acceptance.
+
+## 2026-10-24 FixedModal / Dark semantic refinement
+See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active scoped material, dismissal and brighter semantic-color contract. User visual sign-off remains pending; prior dark-surface work is preserved.

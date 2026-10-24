@@ -59,3 +59,6 @@ Stop release on observed critical data loss, inaccessible essential task, fake s
 Use new screenshots and actual tests, not maker narrative; even when one person rotates roles, label it sequential review, not independently instantiated agent.
 
 All output must distinguish implemented, independently reviewed and NOT TESTED; do not invent another agent's result. For sequential fallback, explicitly label same-executor self-review.
+
+## 2026-10-24 FixedModal / Dark semantic refinement
+See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active scoped material, dismissal and brighter semantic-color contract. User visual sign-off remains pending; prior dark-surface work is preserved.

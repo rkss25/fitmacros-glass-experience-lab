@@ -101,3 +101,6 @@ The rejected silver glass, oversized Food Logs weekly detail sheet, scrolling sh
 
 ## 22 October — multi-date Copy and atomic meal actions corrective follow-up
 Workflow A reconciles concurrent commits rather than overwriting the current head. The original 5-issue correction copied a meal only to tomorrow; the corrected behavior now allows selecting multiple dates across weeks while leaving source entries intact, preserving nutrient snapshots, and scoping Delete All atomically to the current meal/day. Rejected silver iOS surface is disabled in the shared navigation fallback. Unit/browser regressions and the live-user acceptance remain separate gates; see docs/FIVE_ISSUE_FOOD_LOG_CORRECTIVE_2026-10-22.md.
+
+## 2026-10-24 FixedModal / Dark semantic refinement
+See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active scoped material, dismissal and brighter semantic-color contract. User visual sign-off remains pending; prior dark-surface work is preserved.

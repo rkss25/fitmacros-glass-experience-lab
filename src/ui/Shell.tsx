@@ -38,6 +38,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  useAppearance();
  const router=useRouter();
  const [moreOpen,setMoreOpen]=useState(false);
+ const headerRecovery=useRef<()=>void>(()=>{});
+ const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const openMore=useCallback(()=>setMoreOpen(true),[]);
  const returnToMore=useCallback(()=>{if(router.canGoBack())router.back();else router.replace('/today');setMoreOpen(true);},[router]);
  const openDestination=useCallback((route:MoreDestination)=>{setMoreOpen(false);router.push(route);},[router]);
@@ -59,8 +61,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader}/><PersistentBottomNav/>
-   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onNavigate={openDestination}/>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
+   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={()=>headerRecovery.current()} onNavigate={openDestination}/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
 }
@@ -151,15 +153,22 @@ const routeActions:Record<string,HeaderAction[]>={
 };
 const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderConfig|undefined}){
+function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
+ getHeader:(route:string)=>HeaderConfig|undefined;
+ registerDismissRecovery:(recover:()=>void)=>void;
+}){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const {openMore}=useMoreNavigation();
  const {isDark}=useAppearance();
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,shine,trigger,release}=usePressPop({nativeGrowth:true});
+ const {scale,shine,trigger,release,cancel}=usePressPop({nativeGrowth:true});
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
+ useEffect(()=>{
+  registerDismissRecovery(()=>{cancel();setActiveHeaderAction(null);});
+  return ()=>registerDismissRecovery(()=>{});
+ },[registerDismissRecovery,cancel]);
  const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/PILL_WIDTH],extrapolate:'clamp'});
  const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
@@ -236,7 +245,8 @@ function PersistentHeaderActions({getHeader}:{getHeader:(route:string)=>HeaderCo
   </Animated.View>
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
-   onClose={()=>{setNotice(null);setActiveHeaderAction(null);}}
+   onClose={()=>setNotice(null)}
+   onDismissComplete={()=>{cancel();setActiveHeaderAction(null);}}
    testID="notifications-fixed-modal">
    {notifications.length?<View style={{gap:10,paddingBottom:20}}>
     {notifications.map(item=><View key={item.id} style={{backgroundColor:colors.paper,

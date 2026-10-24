@@ -36,11 +36,31 @@ export function metricColor(metric:string):string{
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)'};
-const DARK={cardPressed:'#353538',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',forest:'#23B85B',forestDeep:'#73E09B',forestLight:'#153A25',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:'#353538',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',forest:'#30D675',forestDeep:'#8FEBAE',forestLight:'#153A25',danger:'#FF7883',accent:'#32D76F',glass:'rgba(35,35,38,0.91)',orange:'#FF963B',rose:'#FF4D5A',olive:'#31D976',violet:'#37CFFF'};
+export function nutrientBadgeIconColor(metric:string):string{
+ return isDarkPalette&&Object.prototype.hasOwnProperty.call(nutrientColors,metric)?'#101012':'#FFFFFF';
+}
 const lightTracks={...nutrientTracks};
+const lightNutrientColors={...nutrientColors};
+const lightMacroColors={...macroColors};
+/** Dark surfaces stay neutral. Data colors increase in chroma and perceived brightness. */
+const DARK_NUTRIENT_COLORS={
+ calories:'#FF4D5A',protein:'#FF963B',carbohydrates:'#31D976',total_fat:'#FFD347',water:'#37CFFF',
+};
+/** Elevation is composited over the existing canvas, not a modal-only palette. */
+export const fixedModalElevation={
+ darkIllumination:'rgba(255,255,255,0.060)',
+ darkTopRim:'rgba(255,255,255,0.075)',
+ darkBackdrop:'rgba(0,0,0,0.57)',
+ lightBackdrop:'rgba(18,25,21,.28)',
+ darkShadowOpacity:0.35,
+ darkShadowRadius:18,
+} as const;
 export function applyAppearancePalette(dark:boolean){
  isDarkPalette=dark;Object.assign(colors,dark?DARK:LIGHT);
+ Object.assign(nutrientColors,dark?DARK_NUTRIENT_COLORS:lightNutrientColors);
+ Object.assign(macroColors,dark?DARK_NUTRIENT_COLORS:lightMacroColors);
  cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;flatSelectionColor=dark?'rgba(175,175,184,.18)':'rgba(157,162,171,.19)';
  flatCardSurface.backgroundColor=cardFill;flatTrackSurface.backgroundColor=cardFill;
  Object.assign(nutrientTracks,dark?{calories:'#492528',protein:'#482F20',carbohydrates:'#1D3D2C',total_fat:'#3F371D',water:'#1A333C'}:lightTracks);

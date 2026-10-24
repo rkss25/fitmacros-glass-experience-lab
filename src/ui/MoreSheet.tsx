@@ -17,7 +17,7 @@ const resources:MoreRow[]=[
  {title:'About fitmacros',subtitle:'Application Information',route:'/about',Icon:Info},
  {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
-export function MoreSheet({visible,onClose,onNavigate}:{visible:boolean;onClose:()=>void;onNavigate:(route:MoreDestination)=>void}){
+export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visible:boolean;onClose:()=>void;onDismissComplete?:()=>void;onNavigate:(route:MoreDestination)=>void}){
  const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
   <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <View style={{...flatCardSurface,borderRadius:22,overflow:'hidden'}}>
@@ -35,7 +35,7 @@ export function MoreSheet({visible,onClose,onNavigate}:{visible:boolean;onClose:
    </Pressable>)}
   </View>
  </View>;
- return <FixedModal visible={visible} title="More" rightAction="none" onClose={onClose} testID="more-fixed-modal">
+ return <FixedModal visible={visible} title="More" rightAction="none" onClose={onClose} onDismissComplete={onDismissComplete} testID="more-fixed-modal">
   <View style={{gap:spacing.lg,paddingBottom:spacing.lg}}>
    {group('Account & Preferences',account)}
    {group('Pages & Resources',resources)}

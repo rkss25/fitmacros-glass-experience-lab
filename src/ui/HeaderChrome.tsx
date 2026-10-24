@@ -29,7 +29,7 @@ export function EdgeBlur({edge,height,strength=1}:{edge:Edge;height:number;stren
    } as unknown as ViewStyle}/>
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:isDark?'rgba(18,25,32,.94)':'rgba(238,240,241,.94)',
+    backgroundColor:isDark?'rgba(16,16,18,.94)':'rgba(238,240,241,.94)',
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
