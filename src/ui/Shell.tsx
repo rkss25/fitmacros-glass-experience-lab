@@ -3,7 +3,7 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing} from './tokens';
+import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle} from './GlassSurface';
 import {useDemo} from '../data/demo';
@@ -200,6 +200,11 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
       await navigator.clipboard.writeText(message);
      }
     }catch{/* Share cancellation or clipboard denial does not display a temporary toast. */}
+    finally{
+     // A system share sheet or clipboard action has no in-app modal dismissal event.
+     // Restore both the animation controller and highlighted-action state on every outcome.
+     cancel();setActiveHeaderAction(null);
+    }
    };
    void share();
   }
@@ -215,11 +220,13 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
    onPressIn={()=>{setActiveHeaderAction(action);trigger();}}
+   // Share launches synchronously in this user gesture for browser share permissions;
+   // the share promise always performs final animation recovery.
    onPressOut={release} onPress={()=>{release();handle(action);}}
    style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
-     backgroundColor:'rgba(255,255,255,.52)',opacity:shine}}/>}
+     backgroundColor:pressOverlayFill,opacity:shine}}/>}
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
@@ -312,7 +319,7 @@ function DesktopSidebar({active}:{active:string}){
    {nav.map(item=><Pressable key={item.route} accessibilityRole="button"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
-     backgroundColor:active===item.route?colors.forestLight:'transparent'}}>
+     backgroundColor:active===item.route?flatSelectionColor:'transparent'}}>
     <item.Icon size={20} strokeWidth={2} color={active===item.route?colors.accent:colors.ink}/>
     <Text style={{fontSize:15,fontWeight:active===item.route?'600':'500',
      color:active===item.route?colors.accent:colors.ink}}>{item.route==='/today'?'Food Logs':item.label}</Text>
@@ -349,7 +356,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
-   {storageError&&<View style={{padding:12,backgroundColor:colors.forestLight,borderRadius:12,marginBottom:12}}>
+   {storageError&&<View style={{padding:12,backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>

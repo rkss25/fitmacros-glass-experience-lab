@@ -1,3 +1,5 @@
+**Historical checkpoint: For current colors, top-rim removal and Share recovery, see GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md. Supersede earlier conflicting recommendations; keep approved dismissal lifecycle.**
+
 # FixedModal Elevation, Dismissal Recovery & Dark Semantic Colors
 **Lab corrective checkpoint — 2026-10-24. User visual acceptance still pending.**
 

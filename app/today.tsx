@@ -131,8 +131,8 @@ function Diary({initialDay}:{initialDay:string}){
   </View>
   {copyFeedback!==''&&<Pressable accessibilityRole="button" accessibilityLabel="Dismiss copy confirmation"
    onPress={()=>setCopyFeedback('')} style={{paddingVertical:10,paddingHorizontal:14,
-    borderRadius:14,backgroundColor:'#E5F1EA',marginVertical:8}}>
-   <Text accessibilityRole="alert" style={{color:colors.forestDeep,fontSize:13}}>{copyFeedback} · Dismiss</Text>
+    borderRadius:14,backgroundColor:colors.paper,marginVertical:8}}>
+   <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
   </Pressable>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   {copyMealChoice!==null&&<MealDestinationSheet

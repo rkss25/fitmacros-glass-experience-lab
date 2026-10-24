@@ -13,7 +13,7 @@ import {Shell} from '../src/ui/Shell';
 import {FlatSelectionFill} from '../src/ui/GlassSurface';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 
@@ -33,7 +33,7 @@ export default function FoodLogRoute(){
  const {entryId,foodId,day,meal}=useLocalSearchParams<{entryId?:string;foodId?:string;day?:string;meal?:Meal}>();
  const {hydrated}=useDemo();
  if(!hydrated)return <View style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-  <ActivityIndicator color={colors.forest}/></View>;
+  <ActivityIndicator color={colors.accent}/></View>;
  return <FoodLogScreen key={[entryId,foodId,day,meal].join(':')}
   entryId={entryId} foodId={foodId} dayParam={day} mealParam={meal}/>;
 }
@@ -98,12 +98,12 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    <Chip label="Barcode" selected={mode==='barcode'} onPress={()=>{setMode('barcode');setBarcodeAsked(false);}}/>
   </View>
   {mode==='search'?<View>
-   <View style={{backgroundColor:'#E9ECEA',borderRadius:15,paddingHorizontal:14,
+   <View style={{backgroundColor:searchFieldFill,borderRadius:15,paddingHorizontal:14,
     minHeight:54,flexDirection:'row',alignItems:'center',gap:10,marginBottom:13}}>
-    <Search size={21} color="#7F8B85"/>
+    <Search size={21} color={colors.muted}/>
     <TextInput accessibilityLabel="Search food" testID="food-search" value={query}
      onChangeText={s=>{setQuery(s);setLimit(30);}} placeholder="Search foods and ingredients"
-     placeholderTextColor="#87918B" autoCapitalize="none" returnKeyType="search"
+     placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
      style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
     {query.length>0&&<Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={()=>setQuery('')}>
       <X color="#7F8B85" size={19}/>
@@ -114,8 +114,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      accessibilityRole="button" accessibilityState={{selected:filter===option}}
      onPress={()=>{setFilter(option);setLimit(30);}}
      style={{minHeight:43,justifyContent:'center',borderBottomWidth:filter===option?2:0,
-      borderBottomColor:colors.forest}}>
-     <Text style={{fontSize:13,color:filter===option?colors.forestDeep:'#87918B',
+      borderBottomColor:colors.accent}}>
+     <Text style={{fontSize:13,color:filter===option?colors.accent:colors.muted,
       fontWeight:filter===option?'700':'500'}}>{option}</Text>
     </Pressable>)}
    </View>
@@ -148,7 +148,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      <NutrientStrip nutrients={makeNutrients(food,measuredToGrams(
       defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))} compact/>
     </View>
-    <Plus size={20} color={colors.forest}/>
+    <Plus size={20} color={colors.accent}/>
    </Pressable>)}
    {!shown.length&&<View style={{minHeight:120,alignItems:'center',justifyContent:'center',gap:10}}>
     {mode==='barcode'?<ScanBarcode size={25} color="#A4ADA6"/>:<Search size={24} color="#A4ADA6"/>}
@@ -160,7 +160,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   </View>
   {results.length>shown.length&&<Pressable accessibilityRole="button" accessibilityLabel="Show more foods"
    onPress={()=>setLimit(v=>v+30)} style={{minHeight:49,alignItems:'center',justifyContent:'center'}}>
-   <Text style={{fontSize:14,fontWeight:'600',color:colors.forest}}>Show more foods</Text>
+   <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
   </Pressable>}
   <Text style={{fontSize:11,color:'#9BA69F',marginTop:18}}>
    USDA FoodData Central · locally bundled · nutrients per 100 g
@@ -192,8 +192,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
        <Pressable accessibilityRole="button" accessibilityLabel="View all 37 nutrients"
         onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
         alignItems:'center',justifyContent:'space-between'}}>
-        <Text style={{fontSize:14,fontWeight:'600',color:colors.forest}}>All 37 nutrients</Text>
-        <ChevronDown size={17} color={colors.forest} style={{transform:[{rotate:showFacts?'180deg':'0deg'}]}}/>
+        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
+        <ChevronDown size={17} color={colors.accent} style={{transform:[{rotate:showFacts?'180deg':'0deg'}]}}/>
        </Pressable>
        {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
       </View>}

@@ -5,7 +5,7 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,flatCardSurface,spacing,pressOverlayFill} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 import {pressFeedback} from './interactionMotion';
@@ -56,7 +56,7 @@ function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
   <Animated.View style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
    flexDirection:'row',alignItems:'center',gap:11,transform:[{scale:small}]}}>
    <Animated.View pointerEvents="none" style={{position:'absolute',top:2,bottom:2,left:3,right:3,
-    borderRadius:12,backgroundColor:'rgba(255,255,255,.42)',opacity:shine}}/>
+    borderRadius:12,backgroundColor:pressOverlayFill,opacity:shine}}/>
    <Icon size={18} strokeWidth={1.9} color={color}/>
    <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
   </Animated.View>
@@ -110,7 +110,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
       <Animated.View style={{width:44,height:44,alignItems:'center',justifyContent:'center',
        transform:[{scale:smallMore}]}}>
        <Animated.View pointerEvents="none" style={{position:'absolute',width:38,height:38,
-        borderRadius:19,backgroundColor:'rgba(221,227,233,.65)',opacity:moreShine}}/>
+        borderRadius:19,backgroundColor:pressOverlayFill,opacity:moreShine}}/>
        <Ellipsis size={21} color={colors.ink}/>
       </Animated.View>
      </Pressable>}

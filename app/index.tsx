@@ -14,7 +14,7 @@ export default function Welcome(){
   if(hydrated&&state.mode==='onboarding')router.replace('/onboarding');
  },[hydrated,state.mode,router]);
  if(!hydrated||state.mode!=='welcome')return <View style={{flex:1,alignItems:'center',justifyContent:'center',backgroundColor:colors.canvas}}>
-  <ActivityIndicator color={colors.forest}/></View>;
+  <ActivityIndicator color={colors.accent}/></View>;
  return <View style={{flex:1,backgroundColor:colors.canvas,justifyContent:'center',alignItems:'center',paddingHorizontal:spacing.screen}}>
   <View style={{width:'100%',maxWidth:450,padding:width<400?spacing.xl:spacing.xxl,
    borderRadius:25,backgroundColor:colors.paper,gap:spacing.md}}>

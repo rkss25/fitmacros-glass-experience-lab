@@ -8,7 +8,12 @@ export const widgetHeight={daily:112,insights:174,combined:180} as const;
 export let cardFill='#FBFCFD';
 // Flat navigation tracks and date-range controls are NOT ordinary content cards.
 export let flatTrackFill=cardFill;
-export let flatSelectionColor='rgba(157,162,171,.19)';
+export let flatSelectionColor='rgba(100,108,117,.24)';
+export let flatSelectionSolid='#CACDD1';
+/** One neutral, flat selection material for bottom nav, period tabs and compact selectors. */
+export let pressOverlayFill='rgba(66,75,86,.15)';
+/** Theme-aware field fill; unlike action green, fields carry no semantic color. */
+export let searchFieldFill='#E9ECEA';
 // Only intentional press feedback darkens matte content, never an idle card.
 
 export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
@@ -20,7 +25,7 @@ export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill
 export const colors={
  cardPressed:'#E0E2E5',
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
- line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',
+ line:'#E8EAED',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
  accent:'#16A34A',glass:'rgba(255,255,255,0.77)',micro:'#5686D6',
 };
@@ -40,15 +45,13 @@ export function metricColor(metric:string):string{
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',forest:'#159A46',forestDeep:'#0B7934',forestLight:'#E7F8EC',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:'#353538',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',forest:'#23B85B',forestDeep:'#73E09B',forestLight:'#153A25',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:'#17171A',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};
-/** Dark surfaces stay neutral. Data colors increase in chroma and perceived brightness. */
 /** Shared elevation roles: charcoal sheet, higher-contrast content card, restrained glass edge. */
 export const fixedModalElevation={
- darkTopRim:'rgba(255,255,255,0.075)',
  darkBackdrop:'rgba(0,0,0,0.57)',
  lightBackdrop:'rgba(18,25,21,.28)',
  darkShadowOpacity:0.35,
@@ -59,7 +62,11 @@ export function applyAppearancePalette(dark:boolean){
  Object.assign(colors,{orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'});
  Object.assign(nutrientColors,lightNutrientColors);
  Object.assign(macroColors,lightMacroColors);
- cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;flatSelectionColor=dark?'rgba(175,175,184,.18)':'rgba(157,162,171,.19)';
+ cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;
+ flatSelectionColor=dark?'rgba(5,5,7,.42)':'rgba(100,108,117,.24)';
+ flatSelectionSolid=dark?'#151518':'#CACDD1';
+ pressOverlayFill=dark?'rgba(255,255,255,.15)':'rgba(66,75,86,.15)';
+ searchFieldFill=dark?'#242427':'#E9ECEA';
  fixedModalFill=dark?'#1C1C1E':colors.canvas;
  fixedModalCardFill=dark?'#2C2C2F':cardFill;
  flatCardSurface.backgroundColor=cardFill;flatTrackSurface.backgroundColor=cardFill;

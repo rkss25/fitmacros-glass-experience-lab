@@ -230,8 +230,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:28,
       borderTopRightRadius:28,overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
-      {isDark&&<View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,
-       height:1,backgroundColor:fixedModalElevation.darkTopRim}}/>}
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={e=>{

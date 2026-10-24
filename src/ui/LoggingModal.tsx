@@ -9,7 +9,7 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {fixedModalCardFill,colors} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,flatSelectionColor} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -107,7 +107,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
         <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
          value={grams[i]??String(defaultLogAmount(part.food))} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
-         style={{backgroundColor:'#F3F5F3',flex:1,minHeight:45,borderRadius:16,textAlign:'center',fontSize:17,color:colors.ink}}/>
+         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:16,textAlign:'center',fontSize:17,color:colors.ink}}/>
        </View>
        <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,measuredToGrams(
         Number(grams[i]??defaultLogAmount(part.food)),foodMeasureUnit(part.food),part.food.gramsPerMl)||0))}/>
@@ -166,13 +166,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         borderWidth:inputFocused?1:0,borderColor:colors.accent,
        flexDirection:'row',alignItems:'center',gap:7,paddingLeft:13,paddingRight:8}}>
        <Search size={19} color={colors.ink}/>
-       <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask" placeholderTextColor="#777F79"
+       <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask" placeholderTextColor={colors.muted}
         value={query} onFocus={()=>setInputFocused(true)} onBlur={()=>setInputFocused(false)}
          onChangeText={text=>{setQuery(text);if(text)setScreen('search');}}
         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
           ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
        {!!query.trim()&&<Pressable accessibilityRole="button" accessibilityLabel="Ask to interpret food" onPress={interpret}
-        style={{backgroundColor:'#E0F5E7',borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
+        style={{backgroundColor:flatSelectionColor,borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </Pressable>}
        <Pressable accessibilityRole="button" accessibilityLabel="Voice Log"

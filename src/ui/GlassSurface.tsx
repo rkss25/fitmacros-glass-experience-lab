@@ -2,7 +2,7 @@ import React,{useEffect,useId,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii,flatSelectionColor} from './tokens';
+import {colors,radii,flatSelectionColor,flatSelectionSolid,pressOverlayFill,isDarkPalette} from './tokens';
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
@@ -39,10 +39,11 @@ function useReduceTransparency(){
  return reduced;
 }
 /** A symmetrical, low-energy penumbra around the whole silhouette, never a bottom drop shadow. */
-export const webGlassHalo='0 0 2.5px rgba(31,43,53,.15), 0 0 7px rgba(31,43,53,.04)';
+export const webGlassHalo='0 0 2.5px rgba(0,0,0,.17), 0 0 7px rgba(0,0,0,.06)';
+export const darkWebGlassHalo='0 0 2.5px rgba(0,0,0,.38), 0 0 8px rgba(0,0,0,.18)';
 export function glassHaloStyle():ViewStyle{
- return Platform.OS==='web'?({boxShadow:webGlassHalo} as unknown as ViewStyle):
-  {shadowColor:'#1F2B35',shadowOpacity:.085,shadowOffset:{width:0,height:0},shadowRadius:3,elevation:1};
+ return Platform.OS==='web'?({boxShadow:isDarkPalette?darkWebGlassHalo:webGlassHalo} as unknown as ViewStyle):
+  {shadowColor:'#000000',shadowOpacity:isDarkPalette?.24:.10,shadowOffset:{width:0,height:0},shadowRadius:isDarkPalette?5:3,elevation:1};
 }
 
 /**
@@ -99,8 +100,9 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  const {isDark}=useAppearance();
  const base=surface[variant];
  const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
-  ...base,fill:variant==='selection'?flatSelectionColor:variant==='tabHighlight'?'rgba(56,56,60,.88)':'rgba(38,38,41,.91)',
-  solid:colors.paper,tint:colors.paper,blur:base.blur
+  ...base,fill:variant==='selection'||variant==='tabHighlight'?flatSelectionColor:'rgba(38,38,41,.91)',
+  solid:variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:colors.paper,
+  tint:colors.paper,blur:base.blur
  }:base;
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
@@ -123,7 +125,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  return <View {...props} style={[fallback,style]}>
   {shine&&variant!=='solidAccent'&&!reduced&&<Animated.View pointerEvents="none" style={{
    position:'absolute',top:1,bottom:1,left:1,right:1,borderRadius:Math.max(0,radius-1),
-   opacity:shine,backgroundColor:'rgba(255,255,255,.20)'
+   opacity:shine,backgroundColor:pressOverlayFill
   }}/>}
   {children}
   {!reduced&&<ReflectiveRim radius={radius} strength={isDark&&variant!=='solidAccent'?rimStrength*.42:rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}

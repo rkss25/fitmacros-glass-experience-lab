@@ -14,7 +14,7 @@ test('previous sharp nutrient colors and selected-date green return exactly',()=
   applyAppearancePalette(true);
   assert.equal(colors.canvas,'#101012');
   assert.equal(colors.accent,'#16A34A');
-  assert.equal(colors.forest,'#23B85B');
+  assert.equal(colors.cardPressed,'#17171A');
   assert.equal(colors.rose,'#FB3C43');
   assert.equal(colors.orange,'#FF8725');
   assert.equal(colors.olive,'#1BC65D');
@@ -50,7 +50,7 @@ test('semantic FixedModal sheet and inner card roles preserve contrast in Dark a
   assert.match(modal,/backgroundColor:fixedModalFill/);
   assert.doesNotMatch(modal,/fixed-modal-dark-elevation/);
   assert.doesNotMatch(modal,/darkIllumination/);
-  assert.match(modal,/fixedModalElevation\.darkTopRim/);
+  assert.doesNotMatch(modal,/darkTopRim/);
   assert.match(modal,/fixedModalElevation\.darkBackdrop/);
   const sheetContent=[
    'MoreSheet.tsx','GoalWeekSheet.tsx','MealDestinationSheet.tsx',

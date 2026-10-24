@@ -61,3 +61,6 @@ See docs/FIXED_MODAL_ELEVATION_AND_DARK_SEMANTICS_2026-10-24.md for the active s
 
 ## 2026-10-24 — Dark material hierarchy corrective checkpoint
 See docs/DARK_MODAL_SURFACE_ROLLBACK_2026-10-24.md for the latest approved semantic FixedModal/card roles and exact color rollback; this supersedes earlier broad sheet illumination and bright semantic-color suggestions. Preserve dismissal recovery and all approved motion. User visual sign-off remains pending.
+
+## 2026-10-24: Canonical interaction/theme consistency
+The current source of truth is docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md. It supersedes conflicting previous guidance: one general accent green, dark neutral navigation selectors, shared pressed feedback, Dark matte-card dimming, no FixedModal top rim, neutral glass halo, direct share with final recovery, theme-aware inputs. Protect navigation motion, Light Mode and app scope. Visual sign-off remains pending.

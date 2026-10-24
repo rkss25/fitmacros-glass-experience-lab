@@ -7,7 +7,7 @@ import {foodCatalog,bundledFoodCount,catalogNote} from '../src/data/catalog';
 import {searchFoods} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
-import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
+import {flatCardSurface,colors,spacing,searchFieldFill} from '../src/ui/tokens';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
  useAppearance();
@@ -20,11 +20,11 @@ export default function Library(){
  return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
    progress={progress} actions={['settings']}/>}>
   <Text style={{fontSize:13,color:'#8E9A91',marginTop:spacing.xs,marginBottom:spacing.base}}>{bundledFoodCount.toLocaleString()} USDA foods on this device</Text>
-  <View style={{backgroundColor:'#E9ECEA',borderRadius:15,paddingHorizontal:14,minHeight:54,
+  <View style={{backgroundColor:searchFieldFill,borderRadius:15,paddingHorizontal:14,minHeight:54,
    flexDirection:'row',alignItems:'center',gap:spacing.sm,marginBottom:spacing.md}}>
-   <Search size={20} color="#8C9890"/>
+   <Search size={20} color={colors.muted}/>
    <TextInput accessibilityLabel="Search library" testID="library-search" placeholder="Search foods and ingredients"
-    placeholderTextColor="#8C9890" value={query} onChangeText={v=>{setQuery(v);setLimit(30);}}
+    placeholderTextColor={colors.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(30);}}
     autoCapitalize="none" style={{flex:1,minHeight:52,fontSize:16,color:colors.ink}}/>
    {query.length>0&&<Pressable accessibilityRole="button" accessibilityLabel="Clear library search"
     onPress={()=>setQuery('')}><X size={19} color="#8C9890"/></Pressable>}
@@ -34,8 +34,8 @@ export default function Library(){
     accessibilityRole="button" accessibilityState={{selected:category===item}}
     onPress={()=>{setCategory(item);setLimit(30);}}
     style={{minHeight:43,justifyContent:'center',borderBottomWidth:item===category?2:0,
-     borderBottomColor:colors.forest}}>
-    <Text style={{fontSize:13,color:category===item?colors.forestDeep:'#89958D',
+     borderBottomColor:colors.accent}}>
+    <Text style={{fontSize:13,color:category===item?colors.accent:colors.muted,
      fontWeight:category===item?'700':'500'}}>{item}</Text>
    </Pressable>)}
   </View>
@@ -55,7 +55,7 @@ export default function Library(){
   </View>
   {result.length>limit&&<Pressable accessibilityRole="button" accessibilityLabel="Show more library foods"
    onPress={()=>setLimit(n=>n+30)} style={{minHeight:50,justifyContent:'center',alignItems:'center'}}>
-   <Text style={{fontSize:14,fontWeight:'600',color:colors.forest}}>Show more</Text>
+   <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more</Text>
   </Pressable>}
   <Text style={{fontSize:11,color:'#98A39C',lineHeight:17,marginTop:19}}>{catalogNote}</Text>
  </Shell>;

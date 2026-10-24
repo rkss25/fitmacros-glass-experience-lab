@@ -1,3 +1,5 @@
+**Historical checkpoint: For current colors, top-rim removal and Share recovery, see GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md. Supersede earlier conflicting recommendations; keep approved dismissal lifecycle.**
+
 # Dark Surface Hierarchy and Color Rollback — 2026-10-24
 
 **Status:** Implemented as a Glass Experience Lab corrective candidate. User visual sign-off is pending.
