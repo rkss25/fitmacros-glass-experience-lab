@@ -42,7 +42,13 @@ rejects('Workflow B upstream skill cannot disappear',dir=>{
  rmSync(path.join(dir,'.agents/skills/github-connected-local-delivery/SKILL.md'));
 },/canonical dependency missing/);
 rejects('Workflow A must remain default',dir=>{
- modify(dir,'AGENTS.md',t=>t.replace('is the default','is one possible option'));
+ modify(dir,'AGENTS.md',t=>{
+  // Remove ALL default-workflow declarations in this document. Editing only the
+  // first occurrence leaves valid A-default statements and must not be rejected.
+  const changed=t.replace(/\bdefault\b/gi,'optional');
+  assert.notEqual(changed,t,'the fixture must change the source');
+  return changed;
+ });
 },/Workflow A default not declared/);
 rejects('Workflow B requires explicit selection',dir=>{
  modify(dir,'docs/DEVELOPMENT_WORKFLOWS.md',t=>t.replace(/explicit/gi,'optional'));
