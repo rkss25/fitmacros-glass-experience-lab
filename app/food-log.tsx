@@ -134,7 +134,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
   </View>
   <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:15}}>
-   {shown.map((food,index)=><MatteAction kind="row" immediate key={food.id} testID={'food-'+food.id}
+   {shown.map((food,index)=><MatteAction kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}
     label={'Select '+food.name} onPress={()=>choose(food)}
     style={{minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
      borderTopColor:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
@@ -211,11 +211,11 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     This entry will be removed from your diary.
    </Text>
    <View style={{flexDirection:'row',gap:9}}>
-    <MatteAction label="Cancel deletion" kind="selection" onPress={()=>setConfirmDelete(false)}
+    <MatteAction label="Cancel deletion" kind="confirmation" feedback="lighten" onPress={()=>setConfirmDelete(false)}
      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
      <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
     </MatteAction>
-    <MatteAction label="Confirm delete" kind="selection" testID="confirm-delete" onPress={()=>{
+    <MatteAction label="Confirm delete" kind="confirmation" feedback="lighten" testID="confirm-delete" onPress={()=>{
      if(editing){deleteEntry(editing.id);done();}
     }} style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
      <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>

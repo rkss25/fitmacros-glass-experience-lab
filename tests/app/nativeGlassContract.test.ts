@@ -26,7 +26,7 @@ test('exactly two shared modal presentations plus fullscreen camera',()=>{
  assert.match(modal,/Discard changes\?/);
  assert.match(modal,/variant="popup"/);
  assert.match(modal,/variant="solidAccent"/);
- assert.match(modal,/<MatteAction label="Keep editing" kind="selection"/);
+ assert.match(modal,/<MatteAction label="Keep editing" kind="confirmation" feedback="lighten"/);
  assert.match(modal,/<Check size=\{23\}.*color="#FFFFFF"/);
 });
 test('frosted surfaces have a centered micro-halo and six localized specular paths',()=>{
@@ -76,7 +76,7 @@ test('meal menu is anchored and delete confirmations only occur on explicit butt
  assert.match(meal,/'Move All':'Move'/);
  assert.match(meal,/'Delete All':'Delete'/);
  assert.match(meal,/onDeleteAll/);
- assert.match(today,/<MatteAction label="Cancel deletion" kind="selection"/);
+ assert.match(today,/<MatteAction label="Cancel deletion" kind="confirmation" feedback="lighten"/);
  assert.doesNotMatch(today,/backgroundColor:'#E9EAEC'/);
  assert.doesNotMatch(today,/backgroundColor:'#F7E5E6'/);
  assert.match(today,/\{pendingDeleteMeal\?'Delete All':'Delete'\}/);

@@ -1,17 +1,15 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
 import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
-import {Plus} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {normalizeInsightMetrics} from '../src/ui/widgetPresets';
 import {dateKey} from '../src/domain/logic';
 import {Shell,ScreenHeader,useShellScrollProgress} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
-import {MatteAction} from '../src/ui/MatteAction';
 import {MetricTile} from '../src/ui/MetricTile';
 import {metricDaily} from '../src/ui/metricMath';
 import {weekDates} from '../src/ui/weekCalendar';
-import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {pressFeedback} from '../src/ui/interactionMotion';
 function InsightsEdit({onPress}:{onPress:()=>void}){
@@ -53,11 +51,6 @@ export default function Insights(){
     </View>;
    })}
   </View>
-  {!state.widgets.length&&<MatteAction testID="insight-add" kind="card" immediate label="Add widget"
-   onPress={()=>setEditing(true)} style={{...flatCardSurface,borderRadius:23,padding:22,alignItems:'center',gap:10}}>
-   <Plus size={24} color={colors.accent}/>
-   <Text style={{fontSize:15,color:colors.ink}}>Add your first Insight</Text>
-  </MatteAction>}
   <WidgetManager kind="insights" visible={editing} onClose={()=>setEditing(false)}/>
  </Shell>;
 }

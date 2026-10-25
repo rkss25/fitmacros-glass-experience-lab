@@ -162,24 +162,29 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   Animated.spring(expansion,{toValue:expanded?1:0,friction:expanded?12:10,
    tension:expanded?175:200,useNativeDriver:false}).start();
  };
- const material=<GlassSurface variant={variant} interactive={!disabled} shine={shine}
-  style={{flex:1,borderRadius:radii.button,alignItems:'center',justifyContent:'center'}}>
+ const controlWidth=style?.width??44;
+ const controlRadius=typeof style?.borderRadius==='number'?style.borderRadius:
+  typeof controlWidth==='number'&&typeof style?.height==='number'&&controlWidth===style.height?controlWidth/2:radii.button;
+ const wide=controlWidth==='100%';
+ const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
+ const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
+  style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
     {children}
     {holdLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
      {holdLabel}</Text>}
    </View>
   </GlassSurface>;
- const previewWidth=holdLabel?expansion.interpolate({inputRange:[0,1],outputRange:[44,Math.min(190,72+holdLabel.length*7)]}):44;
+ const previewWidth=holdLabel?expansion.interpolate({inputRange:[0,1],outputRange:[44,Math.min(190,72+holdLabel.length*7)]}):controlWidth;
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
   accessibilityHint={holdLabel?'Hold to preview: '+holdLabel:undefined}
   accessibilityState={{disabled}} disabled={disabled}
   onPress={()=>runAction(onPress)} onLongPress={holdLabel?()=>grow(true):undefined}
   delayLongPress={450}
   onPressIn={trigger} onPressOut={()=>{release();if(held)grow(false);}}
-  style={[{minWidth:44,minHeight:44,borderRadius:radii.button,overflow:'visible',zIndex:held?20:0},style]}>
+  style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
   {canNativeGlass?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44}}>{material}</Animated.View>:
-   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale}]}}>{material}</Animated.View>}
+   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
  </Pressable>;
 }

@@ -270,11 +270,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     Your unsaved changes will be lost.
    </Text>
    <View style={{flexDirection:'row',gap:10}}>
-    <MatteAction label="Keep editing" kind="selection" onPress={()=>setDiscard(false)}
+    <MatteAction label="Keep editing" kind="confirmation" feedback="lighten" onPress={()=>setDiscard(false)}
      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
      <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
     </MatteAction>
-    <MatteAction label="Discard changes" kind="selection" onPress={()=>{setDiscard(false);onClose();}}
+    <MatteAction label="Discard changes" kind="confirmation" feedback="lighten" onPress={()=>{setDiscard(false);onClose();}}
      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
      <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
     </MatteAction>

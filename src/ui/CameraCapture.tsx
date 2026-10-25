@@ -5,6 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
 import {colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
+import {GlassControl} from './GlassSurface';
 
 type Mode='photo'|'barcode';
 type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void};
@@ -53,22 +54,22 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     </CameraView>}
   </View>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:9}}>
-   {mode==='photo'?<Pressable accessibilityRole="button" accessibilityLabel="Choose gallery photo" onPress={()=>void gallery()}
-    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
+   {mode==='photo'?<GlassControl label="Choose gallery photo" onPress={()=>void gallery()}
+    style={{width:48,height:48,borderRadius:24}}>
     <ImagePlus size={22} color={colors.ink}/>
-   </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Toggle barcode flash" onPress={()=>setTorch(v=>!v)}
-    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
+   </GlassControl>:<GlassControl label="Toggle barcode flash" onPress={()=>setTorch(v=>!v)}
+    style={{width:48,height:48,borderRadius:24}}>
     <Flashlight size={22} color={torch?colors.accent:colors.ink}/>
-   </Pressable>}
-   {mode==='photo'?<Pressable accessibilityRole="button" accessibilityLabel={image?'Retake photo':'Capture photo'}
+   </GlassControl>}
+   {mode==='photo'?<GlassControl variant="solidAccent" label={image?'Retake photo':'Capture photo'}
     onPress={()=>{if(image){setImage(null);setReady(false);}else void take();}}
-    style={({pressed})=>[{width:64,height:64,backgroundColor:colors.accent,borderRadius:32,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
+    style={{width:64,height:64,borderRadius:32}}>
     {image?<RefreshCw size={26} color="#FFFFFF"/>:<Camera size={29} color="#FFFFFF"/>}
-   </Pressable>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
-   <Pressable accessibilityRole="button" accessibilityLabel="Flip camera" onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}
-    style={({pressed})=>[{width:48,height:48,backgroundColor:'#FFFFFF',borderRadius:24,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
+   </GlassControl>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
+   <GlassControl label="Flip camera" onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}
+    style={{width:48,height:48,borderRadius:24}}>
     <RefreshCw size={21} color={colors.ink}/>
-   </Pressable>
+   </GlassControl>
   </View>
   {mode==='barcode'&&scanned&&<Pressable accessibilityRole="button" onPress={()=>setScanned(false)}
    style={({pressed})=>[{minHeight:44,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>

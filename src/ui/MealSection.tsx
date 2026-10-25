@@ -5,7 +5,7 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing,pressOverlayFill} from './tokens';
+import {colors,flatCardSurface,spacing} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 
@@ -49,7 +49,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
 function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
  label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;
 }){
- return <MatteAction label={accessibilityLabel} kind="row" onPress={onPress}
+ return <MatteAction label={accessibilityLabel} kind="row" surface="floating" feedback="darken" onPress={onPress}
   style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
    flexDirection:'row',alignItems:'center',gap:11}}>
   <Icon size={18} strokeWidth={1.9} color={color}/>
@@ -63,7 +63,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  const [entryMenu,setEntryMenu]=useState<LogEntry|null>(null);
  const [entryAnchor,setEntryAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
- const {scale:moreScale,shine:moreShine,trigger:moreDown,release:moreUp,runAction:moreAction}=usePressPop();
+ const {scale:moreScale,trigger:moreDown,release:moreUp,runAction:moreAction}=usePressPop({nativeGrowth:true});
  const smallMore=moreScale.interpolate({inputRange:[1,1.13],outputRange:[1,1.07],extrapolate:'clamp'});
  const closeMenus=()=>{setMenuOpen(false);setEntryMenu(null);};
  const openBulk=(x:number,y:number)=>{
@@ -103,8 +103,6 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
        alignItems:'center',justifyContent:'center'}}>
       <Animated.View style={{width:44,height:44,alignItems:'center',justifyContent:'center',
        transform:[{scale:smallMore}]}}>
-       <Animated.View pointerEvents="none" style={{position:'absolute',width:38,height:38,
-        borderRadius:19,backgroundColor:pressOverlayFill,opacity:moreShine}}/>
        <Ellipsis size={21} color={colors.ink}/>
       </Animated.View>
      </Pressable>}

@@ -52,11 +52,11 @@ test('Share completes with restored header action after browser system-sharing p
  await expect(page.getByTestId('more-fixed-modal')).toBeHidden();
 });
 
-test('Food Log ellipsis pressed overlay is no brighter than other glass actions',async({page})=>{
+test('Food Log flat ellipsis has no independent glass overlay',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const more=page.getByTestId('meal-ellipsis-Breakfast');
  await expect(more).toBeVisible();
  const overlay=await more.evaluate(el=>[...el.querySelectorAll('*')].find(e=>
   getComputedStyle(e).backgroundColor==='rgba(66, 75, 86, 0.15)')!==undefined);
- expect(overlay).toBe(true);
+ expect(overlay).toBe(false);
 });

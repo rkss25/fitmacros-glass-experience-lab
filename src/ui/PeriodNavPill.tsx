@@ -2,15 +2,15 @@ import React from 'react';
 import {Text,View} from 'react-native';
 import {ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {flatCardSurface,colors} from './tokens';
-import {MatteAction} from './MatteAction';
+import {FlatIconAction} from './FlatIconAction';
 
 function PeriodArrow({label,disabled=false,onPress,direction}:{label:string;disabled?:boolean;onPress:()=>void;direction:'left'|'right'}){
- return <MatteAction label={label} onPress={onPress} disabled={disabled} kind="row"
+ return <FlatIconAction label={label} onPress={onPress} disabled={disabled}
   style={{width:48,height:44,justifyContent:'center',alignItems:'center',borderRadius:22}}>
   {direction==='left'?<ChevronLeft size={22} color={colors.ink}/>:<ChevronRight size={22} color={colors.ink}/>}
- </MatteAction>;
+ </FlatIconAction>;
 }
-/** Matte date navigation: same content-card fill; arrows use surface-fill feedback, never glass bloom. */
+/** Matte date navigation: stable card material, arrows grow without any pressed fill. */
 export function PeriodNavPill({label,onPrevious,onNext,nextDisabled=false,testID='period-navigation-pill',previousLabel='Previous period',nextLabel='Next period'}:{
  label:string;onPrevious:()=>void;onNext:()=>void;nextDisabled?:boolean;testID?:string;previousLabel?:string;nextLabel?:string;
 }){

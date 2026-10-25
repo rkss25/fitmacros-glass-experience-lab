@@ -159,12 +159,12 @@ function Diary({initialDay}:{initialDay:string}){
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
    </Text>
    <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
-    <MatteAction label="Cancel deletion" kind="selection"
+    <MatteAction label="Cancel deletion" kind="confirmation" feedback="lighten"
      onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
     </MatteAction>
-    <MatteAction label="Confirm delete" kind="selection"
+    <MatteAction label="Confirm delete" kind="confirmation" feedback="lighten"
      onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}

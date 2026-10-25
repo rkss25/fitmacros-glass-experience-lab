@@ -4,6 +4,7 @@ import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-na
 import {FloatingModal} from './ModalPresentation';
 import {colors,flatCardSurface,spacing} from './tokens';
 import {MatteAction} from './MatteAction';
+import {FlatIconAction} from './FlatIconAction';
 import type {Rect} from './modalGeometry';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 
@@ -39,7 +40,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   <FloatingModal visible={open} onClose={()=>setOpen(false)} placement="anchored"
    anchorRef={trigger} anchorRect={anchor} estimatedHeight={options.length*49+12}
    testID={testID?testID+'-options':undefined}>
-   <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" immediate
+   <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
     onPress={()=>{onChange(option.value);setOpen(false);}}
     style={{minHeight:49,borderRadius:12,paddingHorizontal:12,justifyContent:'center'}}>
@@ -68,17 +69,17 @@ export function DatePickerField({value,onChange,compact=false}:{value:string;onC
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={360}>
    <View style={{gap:12}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <MatteAction kind="row" surface="floating" immediate label="Previous month" onPress={()=>setMonth(m=>shiftMonth(m,-1))}
+     <FlatIconAction label="Previous month" onPress={()=>setMonth(m=>shiftMonth(m,-1))}
       style={{minWidth:44,minHeight:44,justifyContent:'center',alignItems:'center'}}>
       <ChevronLeft size={22} color={colors.ink}/>
-     </MatteAction>
+     </FlatIconAction>
      <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
       {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'UTC'})}
      </Text>
-     <MatteAction kind="row" surface="floating" immediate label="Next month" onPress={()=>setMonth(m=>shiftMonth(m,1))}
+     <FlatIconAction label="Next month" onPress={()=>setMonth(m=>shiftMonth(m,1))}
       style={{minWidth:44,minHeight:44,justifyContent:'center',alignItems:'center'}}>
       <ChevronRight size={22} color={colors.ink}/>
-     </MatteAction>
+     </FlatIconAction>
     </View>
     <View style={{flexDirection:'row'}}>{calendarWeekdays.map(day=><Text key={day}
      style={{flex:1,textAlign:'center',fontSize:11,color:colors.muted}}>{day}</Text>)}</View>

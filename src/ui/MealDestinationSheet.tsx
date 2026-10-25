@@ -6,6 +6,7 @@ import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 import {colors,fixedModalCardSurface,spacing} from './tokens';
 import {MatteAction} from './MatteAction';
+import {FlatIconAction} from './FlatIconAction';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
@@ -67,20 +68,20 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
     <View style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
      paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
      <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-      <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label="Previous destination month"
+      <FlatIconAction label="Previous destination month"
        onPress={()=>setMonth(v=>shiftMonth(v,-1))}
        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
        <ChevronLeft color={colors.ink} size={22}/>
-      </MatteAction>
+      </FlatIconAction>
       <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
        {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
         month:'long',year:'numeric',timeZone:'UTC'})}
       </Text>
-      <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label="Next destination month"
+      <FlatIconAction label="Next destination month"
        onPress={()=>setMonth(v=>shiftMonth(v,1))}
        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
        <ChevronRight color={colors.ink} size={22}/>
-      </MatteAction>
+      </FlatIconAction>
      </View>
      <View style={{height:22,flexDirection:'row',alignItems:'center'}}>
       {calendarWeekdays.map(value=><Text key={value} style={{flex:1,textAlign:'center',
@@ -131,7 +132,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    <View style={{gap:2}}>
     {mealOptions.map(value=>{
      const selected=selectedMeals.includes(value);
-     return <MatteAction kind="selection" surface="floating" immediate key={value} testID={'destination-meal-'+value}
+     return <MatteAction kind="selection" surface="floating" feedback="darken" key={value} testID={'destination-meal-'+value}
       accessibilityRole="button" label={'Choose destination '+value}
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
       style={{minHeight:46,borderRadius:12,paddingHorizontal:11,

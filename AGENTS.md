@@ -22,7 +22,8 @@
 The 20 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agent skills. The retired competing release skill stays removed; the original upstream A and B delivery skills share the two existing Lab-specific prerequisites. The 8 roles remain under `.agents/agents`. There is NO `.claude` mirror or sync command. Run `npm run agents:verify` when executable.
 
 ## Active topic references (only when relevant)
-- [Current interaction and theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md)
+- [Current approved opt-in interaction reset](docs/APPROVED_INTERACTION_RESET_2026-10-26.md)
+- [Interaction and theme background/historical RH-A](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md)
 - [24 October bounded correction scope](docs/OCT24_CONTROLLED_CORRECTIONS.md)
 - [Compatible approved glass and meal behaviors](docs/LOCKED_2026-10-23_FINAL_GLASS_MOTION_AND_MEAL_ACTIONS.md)
 - [Modal presentation taxonomy](docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md)

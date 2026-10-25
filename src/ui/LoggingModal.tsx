@@ -153,7 +153,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </MatteAction>)}
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-       {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" immediate
+       {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" feedback="darken"
         label={'Choose '+food.name} onPress={()=>select(food)}
         style={{padding:12,minHeight:60,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
         <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
@@ -177,15 +177,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          onChangeText={text=>{setQuery(text);if(text)setScreen('search');}}
         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
           ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
-       {!!query.trim()&&<MatteAction kind="selection" immediate label="Ask to interpret food" onPress={interpret}
+       {!!query.trim()&&<MatteAction kind="neutral" immediate label="Ask to interpret food" onPress={interpret}
         style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </MatteAction>}
-       <MatteAction kind="row" immediate label="Voice Log"
-        onPress={()=>{setVoiceOpen(true);startVoice();}}
-        style={{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+       <GlassButton label="Voice Log" onPress={()=>{setVoiceOpen(true);startVoice();}}>
         <Mic size={21} color={colors.ink}/>
-       </MatteAction>
+       </GlassButton>
       </View>
       <GlassButton label="Scan food or barcode" onPress={()=>setScreen('photo')}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
      </View>}

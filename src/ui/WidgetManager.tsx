@@ -1,5 +1,5 @@
-import React,{useState} from 'react';
-import {Text,View} from 'react-native';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated,Text,View,type ViewStyle} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
@@ -8,6 +8,7 @@ import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
+import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
 const fullWidgetLabel=(metric:WidgetMetric)=>nutrientDisplayLabel(metric,'full');
@@ -52,11 +53,47 @@ function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}
   <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>{displayed}</Text>
  </View>;
 }
+/** Reorder motion is a FLIP transform: existing rows trade places without a layout jump.
+ * Only the widget whose arrow was tapped gets a temporary material highlight. */
+function ReorderRow({metric,index,reordering,moving,children,style}:{
+ metric:WidgetMetric;index:number;reordering:boolean;moving:boolean;
+ children:React.ReactNode;style:ViewStyle;
+}){
+ const [translate]=useState(()=>new Animated.Value(0));
+ const [highlight]=useState(()=>new Animated.Value(0));
+ const previous=useRef(index);
+ const [reduced,setReduced]=useState(false);
+ useEffect(()=>{
+  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
+  return ()=>sub.remove();
+ },[]);
+ useLayoutEffect(()=>{
+  const from=previous.current;previous.current=index;
+  if(from===index||!reordering||reduced){
+   translate.stopAnimation();translate.setValue(0);
+   highlight.stopAnimation();highlight.setValue(0);
+   return;
+  }
+  translate.stopAnimation(value=>{
+   translate.setValue(value+(from-index)*62);
+   Animated.timing(translate,{toValue:0,duration:270,useNativeDriver:true}).start();
+  });
+  highlight.stopAnimation();
+  highlight.setValue(moving?1:0);
+  if(moving)Animated.timing(highlight,{toValue:0,duration:290,useNativeDriver:false}).start();
+ },[index,reordering,moving,reduced,translate,highlight]);
+ const fill=highlight.interpolate({inputRange:[0,1],outputRange:['transparent',colors.modalCardPressed]});
+ return <Animated.View style={[style,{backgroundColor:fill,
+  transform:[{translateY:translate}],zIndex:moving?2:1}]}>{children}</Animated.View>;
+}
+
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
  return visible?<ManagerContents kind={kind} onClose={onClose}/>:null;
 }
 function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
  const {state,setGoalsWidgets,setInsightsWidgets}=useDemo();
+ const [movingMetric,setMovingMetric]=useState<WidgetMetric|null>(null);
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
  const [expanded,setExpanded]=useState<Record<string,boolean>>({'Active Metrics':true});
@@ -81,27 +118,28 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
      <CollapsibleContent expanded={!!expanded['Active Metrics']}>
      <View style={{paddingHorizontal:spacing.md}}>{active.map((metric,index)=>{
       const fixed=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
-      return <View key={metric} style={{minHeight:62,flexDirection:'row',alignItems:'center',gap:spacing.xs,
+      return <ReorderRow key={metric} metric={metric} index={index} reordering={movingMetric!==null}
+       moving={movingMetric===metric} style={{minHeight:62,flexDirection:'row',alignItems:'center',gap:spacing.xs,
        borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
        {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
         <LockKeyhole size={17} color={colors.muted}/>
-       </View>:<MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Remove '+fullWidgetLabel(metric)}
-        onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
-        style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></MatteAction>}
+       </View>:<FlatIconAction label={'Remove '+fullWidgetLabel(metric)}
+        onPress={()=>{setMovingMetric(null);setActive(old=>old.filter(m=>m!==metric));}}
+        style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
         <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
-        <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' up'}
-         accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
-         style={{...actionHit,borderRadius:10}}><MoveUp size={19} color={colors.ink}/></MatteAction>
-        <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' down'}
-         accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
-         style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></MatteAction>
+        <FlatIconAction label={'Move '+fullWidgetLabel(metric)+' up'}
+         accessibilityState={{disabled:first}} disabled={first} onPress={()=>{setMovingMetric(metric);setActive(old=>moveMetric(old,metric,-1,kind));}}
+         style={{...actionHit,borderRadius:10}}><MoveUp size={19} color={colors.ink}/></FlatIconAction>
+        <FlatIconAction label={'Move '+fullWidgetLabel(metric)+' down'}
+         accessibilityState={{disabled:last}} disabled={last} onPress={()=>{setMovingMetric(metric);setActive(old=>moveMetric(old,metric,1,kind));}}
+         style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></FlatIconAction>
        </>}
-      </View>;
+      </ReorderRow>;
      })}</View></CollapsibleContent>
      <CollapsibleContent expanded={!expanded['Active Metrics']}><Summary metrics={active} active/></CollapsibleContent>
     </View>
@@ -114,8 +152,8 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
       {group.metrics.map((metric,index)=><MatteAction kind="row" surface="modal-card" immediate key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
-       onPress={()=>setActive(old=>kind==='goals'?
-        normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
+       onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
+        normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}
        style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>

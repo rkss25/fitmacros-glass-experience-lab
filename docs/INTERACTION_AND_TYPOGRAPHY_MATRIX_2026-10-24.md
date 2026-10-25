@@ -145,3 +145,7 @@ Prior table's OPEN labels describe the first batch's inventory; this follow-up m
 | Sliding navigation | Original neutral flat rest, iOS glass while moving only | Same | Bottom nav, period tab; intentionally excluded |
 
 Any screen not reviewed here remains subject to a later control-by-control evidence gate. Camera-specific controls, real glass and scroll-fade interactions were deliberately not converted to ordinary matte. Remaining RH-B/C/D work needs separate approval; no claim of complete project health or visual signoff.
+
+## 2026-10-26 new binding role matrix
+
+The A/B/C role taxonomy above is HISTORICAL where it implies every matte action has pressed feedback. The active role map is `docs/APPROVED_INTERACTION_RESET_2026-10-26.md`: default NONE; opt-in darken for widgets, logged rows, action menus, search results and dropdown options; opt-in LIGHTEN on neutral confirmations. Selection filters/chips, text actions, disclosure headers, input fields, dropdown triggers, modal/background surfaces and date/period/chart indicators do not gain pressed fills. Flat icons use motion only, glass icons use illumination, bottom navigation remains untouched. Widget Manager moving row alone gets a transient highlight during reorder. Tests/docs must enforce positive AND negative consumer scopes.

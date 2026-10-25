@@ -41,7 +41,7 @@ export default function Library(){
    </MatteAction>)}
   </View>
   <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:16}}>
-   {result.slice(0,limit).map((food,i)=><MatteAction kind="row" immediate key={food.id}
+   {result.slice(0,limit).map((food,i)=><MatteAction kind="row" feedback="darken" key={food.id}
     label={'View '+food.name} onPress={()=>router.push({pathname:'/food-log',params:{foodId:food.id}})}
     style={{minHeight:78,paddingVertical:13,flexDirection:'row',alignItems:'center',
      gap:spacing.sm,borderTopWidth:i===0?0:1,borderTopColor:'#F0F2F0'}}>

@@ -124,7 +124,7 @@ test('compact delete confirmation uses frosted popup, solid semantic actions, no
  expect(rect).not.toBeNull();
  await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
  await page.mouse.down();
- await expect(cancel).toHaveCSS('background-color','rgba(100, 108, 117, 0.36)');
+ await expect(cancel).toHaveCSS('background-color','rgba(232, 236, 239, 0.88)');
  await page.mouse.up();
  await expect(page.getByTestId('meal-delete-floating')).not.toBeVisible();
  await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');

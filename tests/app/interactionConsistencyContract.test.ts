@@ -62,12 +62,13 @@ test('dark selector is a shared neutral material darker than the navigation trac
  }finally{applyAppearancePalette(false);}
 });
 
-test('pressed glass actions use one low-energy overlay and matte cards darken',()=>{
+test('glass shine stays separate; widgets and food entries darken',()=>{
  const header=source('src/ui/Shell.tsx'),glass=source('src/ui/GlassSurface.tsx'),
   meal=source('src/ui/MealSection.tsx');
- for(const [name,text] of [['header',header],['glass',glass],['meal',meal]] as const){
+ for(const [name,text] of [['header',header],['glass',glass]] as const){
   assert.match(text,/backgroundColor:pressOverlayFill/,name);
  }
+ assert.doesNotMatch(meal,/backgroundColor:pressOverlayFill/);
  assert.doesNotMatch(meal,/rgba\(221,227,233/);
  assert.doesNotMatch(meal,/rgba\(255,255,255,\.42/);
  assert.doesNotMatch(header,/rgba\(255,255,255,\.52/);
