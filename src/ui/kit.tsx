@@ -1,7 +1,7 @@
 import React from 'react';
-import {Pressable,StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
+import {StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
 import {colors,spacing,flatCardSurface,flatSelectionColor} from './tokens';
-import {pressFeedback} from './interactionMotion';
+import {MatteAction} from './MatteAction';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
  return <View style={{gap:spacing.xs,marginBottom:spacing.lg}}>
   {eyebrow?<Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>:null}
@@ -10,10 +10,15 @@ export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;s
  </View>;
 }
 export function Button({title,onPress,kind='primary',disabled=false,testID}:{title:string;onPress:()=>void;kind?:'primary'|'secondary'|'quiet'|'danger';disabled?:boolean;testID?:string}){
- return <Pressable accessibilityRole="button" accessibilityLabel={title} testID={testID} disabled={disabled}
-  onPress={onPress} style={({pressed})=>[styles.button,kind==='primary'?{backgroundColor:colors.accent}:kind==='secondary'?{backgroundColor:flatSelectionColor}:kind==='danger'?styles.danger:styles.quiet,pressFeedback(pressed,'control'),disabled&&{opacity:.45}]}>
-  <Text style={[styles.buttonText,(kind==='secondary'||kind==='quiet')&&{color:colors.ink},kind==='danger'&&{color:colors.danger}]}>{title}</Text>
- </Pressable>;
+ const rest=kind==='primary'?colors.accent:kind==='secondary'?flatSelectionColor:
+  kind==='danger'?'#F9ECEB':'transparent';
+ const pressed=kind==='primary'?colors.accentPressed:kind==='secondary'?colors.selectionPressed:
+  kind==='danger'?colors.dangerPressed:colors.cardPressed;
+ return <MatteAction label={title} testID={testID} onPress={onPress} immediate disabled={disabled}
+  restFill={rest} pressedFill={pressed} style={styles.button}>
+  <Text style={[styles.buttonText,(kind==='secondary'||kind==='quiet')&&{color:colors.ink},
+   kind==='danger'&&{color:colors.danger}]}>{title}</Text>
+ </MatteAction>;
 }
 export function Field({label,...props}:TextInputProps&{label:string}){
  return <View style={{gap:spacing.sm}}>
@@ -23,9 +28,12 @@ export function Field({label,...props}:TextInputProps&{label:string}){
  </View>;
 }
 export function Chip({label,selected,onPress}:{label:string;selected:boolean;onPress:()=>void}){
- return <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{selected}}
-  style={({pressed})=>[styles.chip,{backgroundColor:colors.paper,borderColor:colors.line},selected&&{backgroundColor:flatSelectionColor,borderColor:colors.line},pressFeedback(pressed,'selection')]}>
-  <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent,fontWeight:'700'}]}>{label}</Text></Pressable>;
+ return <MatteAction label={label} onPress={onPress} immediate kind="selection"
+  restFill={selected?flatSelectionColor:colors.paper}
+  pressedFill={selected?colors.selectionPressed:colors.cardPressed}
+  accessibilityState={{selected}} style={{...styles.chip,borderColor:colors.line}}>
+  <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent,fontWeight:'700'}]}>{label}</Text>
+ </MatteAction>;
 }
 export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  return <View style={[styles.panel,{backgroundColor:colors.paper},style]}>{children}</View>;

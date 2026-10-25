@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {Pressable,Text,View,type DimensionValue} from 'react-native';
 import {displayNumber} from './metricMath';
-import {colors,metricColor} from './tokens';
+import {colors,flatSelectionColor,metricColor} from './tokens';
 import {chartAxis,visibleXAxisTicks,type PeriodAxis} from './chartAxis';
 
 export type ChartPoint={label:string;value:number;known:boolean;partial?:boolean};
@@ -55,7 +55,7 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
       accessibilityLabel={point.label+': '+(point.known?displayNumber(point.value)+' '+unit:'no reported data')}
       accessibilityState={{selected}} disabled={!onSelect} onPress={()=>onSelect?.(i)}
       style={{flex:1,height:plotHeight-1,justifyContent:'flex-end',alignItems:'center',
-       borderRadius:5,backgroundColor:selected?'rgba(65,76,92,.07)':'transparent'}}>
+       borderRadius:5,backgroundColor:selected?flatSelectionColor:'transparent'}}>
       {point.known?<View testID={'chart-bar-'+i} style={{height:barHeight,width:'80%',maxWidth:compact?34:31,
        minWidth:3,borderTopLeftRadius:4,borderTopRightRadius:4,overflow:'hidden',
        justifyContent:'flex-end',backgroundColor:stacks?'transparent':color,

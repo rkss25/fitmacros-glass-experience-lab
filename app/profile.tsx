@@ -1,11 +1,12 @@
 import React,{useState} from 'react';
-import {Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,targetsForDay,validateProfile} from '../src/domain/logic';
 import type {Activity,Profile as ProfileData} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 import {colors} from '../src/ui/tokens';
+import {MatteAction} from '../src/ui/MatteAction';
 
 const activities:Activity[]=['sedentary','light','moderate','very'];
 function Info({label,value}:{label:string;value:string}){
@@ -33,10 +34,12 @@ export default function Profile(){
   try{updateProfile(next);setPersonal(false);setBody(false);setError('');setSaved(true);}
   catch(e){setError(e instanceof Error?e.message:'Could not save your profile.');}
  };
- const action=(open:boolean,toggle:()=>void)=>(
-  <Pressable accessibilityRole="button" onPress={toggle} style={{padding:8}}>
+ const action=(section:string,open:boolean,toggle:()=>void)=>(
+  <MatteAction kind="row" immediate label={(open?'Done editing ':'Edit ')+section}
+   onPress={toggle} style={{minWidth:44,minHeight:44,borderRadius:12,
+    paddingHorizontal:8,alignItems:'center',justifyContent:'center'}}>
    <Text style={{color:colors.accent,fontSize:14,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
-  </Pressable>);
+  </MatteAction>);
  return <SettingsPage route="/profile" title="Profile">
   <SettingsCard title="Overview">
    <Info label="Current Weight" value={live.weightKg+' kg'}/>
@@ -45,7 +48,7 @@ export default function Profile(){
   <SettingsCard>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
     <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Personal Information</Text>
-    {action(personal,()=>setPersonal(v=>!v))}
+    {action('Personal Information',personal,()=>setPersonal(v=>!v))}
    </View>
    {personal?<>
     <Field label="Name" value={draft.name??''} onChangeText={v=>update('name',v)}/>
@@ -67,7 +70,7 @@ export default function Profile(){
   <SettingsCard>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
     <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Body Details</Text>
-    {action(body,()=>setBody(v=>!v))}
+    {action('Body Details',body,()=>setBody(v=>!v))}
    </View>
    {body?<>
     <Field label="Current Weight (kg)" value={weight} onChangeText={v=>{setWeight(v);setSaved(false);}}

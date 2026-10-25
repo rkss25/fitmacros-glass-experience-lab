@@ -1,5 +1,5 @@
 # Glass Lab — Interaction and Typography Coverage Matrix
-**Date:** 2026-10-25 • **Baseline:** `22754f3b7d3adabf23c8198e4cc86c246df005ef` • **Status:** IN PROGRESS.
+**Date:** 2026-10-25 • **Original baseline:** `22754f3b7d3adabf23c8198e4cc86c246df005ef` • **Follow-up source base:** `f1a6772971adc0978ea77b2da11375a9231acdc8` • **Status:** IN PROGRESS (no runtime proof).
 This is a **source-derived file-level responsibility matrix, not an assertion that every individual control was behaviorally tested.** 17 app routes + 44 existing UI modules (61 total), plus the new shared `MatteAction` owner described below. Each row was catalogued from the pinned source. Exact per-control runtime verification remains a separate closure task.
 
 **Legend:** A = genuine glass action; B = transient matte action; C = persistent neutral matte selection (plus separate temporary press); D = flat-at-rest sliding navigation; E = chart selection; F = Food Logs green calendar selection; N = no direct gesture/structural. Mixed-role files identify several kinds. Native iOS glass only on actually supported moving navigation/true glass controls. Web/PWA/Android flat navigation at rest and in motion. Selected != pressed != disabled.
@@ -112,3 +112,20 @@ This is a **source-derived file-level responsibility matrix, not an assertion th
 A later batch must expand each mixed-role row into individual JSX controls with: **file:line, visible label, onPress/onLongPress source, delegation proof, disabled/selected/cancel paths, material ancestry, typography role, semantic owner, keyboard/screen-reader effect, platform branch and observed pass/fail evidence.** A source inventory does **not** prove actual touch contrast, stable first frame, focus return, reduced-motion correctness or no duplication in nested render branches.
 
 Do not claim RH-0 complete from this matrix alone. Re-examine new direct Pressables and classify their semantic roles before changing them. Do not add Actions or hosted test workflows. See `REPOSITORY_HEALTH_AUDIT_2026-10-24.md` for stable findings, risks and scope.
+
+## Second batch — newly source-corrected responsibility map
+
+| Owner | Migrated role | Preserve | Outstanding evidence |
+|---|---|---|---|
+| `Disclosure.CollapsibleContent` | First-frame initially open natural height; explicit toggle drives animation | Measured content updates snap without entrance reflow; Reduce Motion | Intermediate-frame screenshot/real device, toggle interruption, extremely small viewports |
+| `MatteAction` + `useMattePress` | Configurable exact resting fill, theme-aware pressed fill; `immediate` preserves action timing | Source has one touch owner; only genuine glass uses pop/glow | Touch hold, disabled, rapid repeat, theme switch while pressed |
+| `kit.Button/Chip` | Primary, secondary, quiet, danger and selected/unselected feedback | Existing resting colors and label typography | Web/PWA/native per-state appearance and destructive contrast |
+| `FormDropdowns` | Field trigger, options, date picker arrows/cells | Existing anchoring, selected date green, calendar and locale math | Popup focus/return, keyboard, anchor bounds |
+| `MealDestinationSheet` | Picker trigger, calendar arrows, date touch area, meal rows | Selected date/meal neutral fills, Copy/Move Cartesian semantics and IDs | 320px text fit, repeat selection, confirm disabled |
+| `WidgetManager` | Group headings, add/remove, reorder arrows | Initial Active Metrics expanded and locked arrows disabled | First-frame modal capture, reorder and expand/collapse QA |
+| `app/appearance` | Checked radio plus independent press | Current palette and local persistence | Dark/light/PWA switching |
+| `app/profile` | Named inline Edit/Done controls | Profile draft/save/validation unchanged | Screen-reader labels and edit focus |
+| `TrendChart` | Selected column uses neutral `flatSelectionColor` | No changes to axis/values/scaling or chart geometry | Selected/unknown/zero bars on phones in both themes |
+| `scripts/audit-repository.mjs` | TypeScript AST file:line control classification/flags plus known guards | Existing tracked Git-path inventory and workflows | Run `npm run audit`, review output and remaining unclassified controls |
+
+Prior table's OPEN labels describe the first batch's inventory; this follow-up map supersedes those **source dispositions only**. It does not mark visual or accessibility controls verified. Later work must still provide per-control handlers, classification, disabled/selected/pressed states, owner proof and executed tests. 

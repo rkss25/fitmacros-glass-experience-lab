@@ -1,9 +1,10 @@
 import React from 'react';
-import {Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {Check,Moon,Monitor,Sun} from 'lucide-react-native';
 import {useAppearance,type AppearanceMode} from '../src/ui/appearance';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
-import {colors,flatSelectionColor,spacing} from '../src/ui/tokens';
+import {colors,flatSelectionColor,pressOverlayFill,spacing} from '../src/ui/tokens';
+import {MatteAction} from '../src/ui/MatteAction';
 
 const choices:{mode:AppearanceMode;title:string;subtitle:string;Icon:typeof Moon}[]=[
  {mode:'light',title:'Light',subtitle:'The Original Porcelain & Glass Experience',Icon:Sun},
@@ -17,18 +18,20 @@ export default function Appearance(){
    <HelperText>Select a theme to apply it immediately throughout the Lab.</HelperText>
    {choices.map(({mode:value,title,subtitle,Icon})=>{
     const selected=mode===value;
-    return <Pressable key={value} testID={'theme-option-'+value}
+    return <MatteAction kind="selection" immediate key={value} testID={'theme-option-'+value}
      accessibilityRole="radio" accessibilityState={{checked:selected}}
-     accessibilityLabel={title+' Theme'} onPress={()=>setMode(value)}
+     label={title+' Theme'} onPress={()=>setMode(value)}
+     restFill={selected?flatSelectionColor:'transparent'}
+     pressedFill={selected?colors.selectionPressed:pressOverlayFill}
      style={{flexDirection:'row',alignItems:'center',minHeight:75,gap:12,
-      borderRadius:16,paddingHorizontal:13,backgroundColor:selected?flatSelectionColor:'transparent'}}>
+      borderRadius:16,paddingHorizontal:13}}>
      <Icon size={23} color={colors.ink}/>
      <View style={{flex:1,gap:5}}>
       <Text style={{fontSize:16,fontWeight:selected?'600':'500',color:colors.ink}}>{title}</Text>
       <Text style={{fontSize:12.5,color:colors.muted}}>{subtitle}</Text>
      </View>
      {selected&&<Check size={20} color={colors.accent}/>}
-    </Pressable>;
+    </MatteAction>;
    })}
   </SettingsCard>
   <SettingsCard title="Current Experience">

@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,View,type ViewStyle} from 'react-native';
 import {ChevronDown} from 'lucide-react-native';
 import {colors} from './tokens';
@@ -33,30 +33,32 @@ export function CollapsibleContent({expanded,children,style,testID}:{
 }){
  const reduce=useMotionPreference();
  const [natural,setNatural]=useState(0);
- const [measured,setMeasured]=useState(false);
  const [height]=useState(()=>new Animated.Value(0));
- const priorExpanded=useRef(expanded);
- useEffect(()=>{
-  if(!measured)return;
-  if(priorExpanded.current===expanded){
-   // Content remeasurement isn't a user-triggered expansion.
-   height.stopAnimation();
-   height.setValue(expanded?natural:0);
+ const lastExpanded=useRef(expanded);
+ const everToggled=useRef(false);
+ // Initial open sections remain naturally laid out until an explicit toggle.
+ // Never switch from undefined natural height to an uninitialized animated zero.
+ useLayoutEffect(()=>{
+  if(lastExpanded.current!==expanded){
+   lastExpanded.current=expanded;
+   everToggled.current=true;
+   if(natural>0){
+    height.stopAnimation();
+    Animated.timing(height,{toValue:expanded?natural:0,
+     duration:reduce?0:DURATION,useNativeDriver:false}).start();
+   }
    return;
   }
-  priorExpanded.current=expanded;
-  Animated.timing(height,{toValue:expanded?natural:0,
-   duration:reduce?0:DURATION,useNativeDriver:false}).start();
- },[expanded,natural,measured,reduce,height]);
+  height.stopAnimation();
+  height.setValue(expanded?natural:0);
+ },[expanded,natural,reduce,height]);
+ const animationOwnsHeight=(everToggled.current||lastExpanded.current!==expanded)&&natural>0;
  return <Animated.View testID={testID} pointerEvents={expanded?'auto':'none'}
   accessibilityElementsHidden={!expanded} importantForAccessibility={expanded?'auto':'no-hide-descendants'}
-  style={[{height:measured?height:expanded?undefined:0,overflow:'hidden'},style]}>
+  style={[{height:animationOwnsHeight?height:expanded?undefined:0,overflow:'hidden'},style]}>
   <View onLayout={event=>{
    const next=event.nativeEvent.layout.height;
-   if(!measured){
-    height.setValue(expanded?next:0);
-    setMeasured(true);
-   }
+   if(!everToggled.current)height.setValue(expanded?next:0);
    setNatural(previous=>Math.abs(previous-next)>.5?next:previous);
   }}>{children}</View>
  </Animated.View>;

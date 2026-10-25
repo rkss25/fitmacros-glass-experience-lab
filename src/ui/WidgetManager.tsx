@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
@@ -7,7 +7,7 @@ import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardSurface} from './tokens';
-import {pressFeedback} from './interactionMotion';
+import {MatteAction} from './MatteAction';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
 const fullWidgetLabel=(metric:WidgetMetric)=>nutrientDisplayLabel(metric,'full');
@@ -38,12 +38,12 @@ function metricCategory(metric:WidgetMetric):string{
  return group?.title??'Other';
 }
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
- return <Pressable accessibilityRole="button" accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
+ return <MatteAction kind="row" immediate accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
-  style={({pressed})=>[{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},pressFeedback(pressed,'row')]}>
+  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:12}}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
   <DisclosureChevron expanded={expanded}/>
- </Pressable>;
+ </MatteAction>;
 }
 function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
  const displayed=metrics.slice(0,3).map(fullWidgetLabel).join(' · ')+(metrics.length>3?' · …':'');
@@ -85,21 +85,21 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
        {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
         <LockKeyhole size={17} color={colors.muted}/>
-       </View>:<Pressable accessibilityRole="button" accessibilityLabel={'Remove '+fullWidgetLabel(metric)}
+       </View>:<MatteAction kind="row" immediate accessibilityRole="button" label={'Remove '+fullWidgetLabel(metric)}
         onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
-        style={({pressed})=>[actionHit,{width:28},pressFeedback(pressed,'icon')]}><Minus size={18} color={colors.danger}/></Pressable>}
+        style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></MatteAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
         <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
-        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+fullWidgetLabel(metric)+' up'}
+        <MatteAction kind="row" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' up'}
          accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
-         style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),first&&{opacity:.28}]}><MoveUp size={19} color={colors.ink}/></Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={'Move '+fullWidgetLabel(metric)+' down'}
+         style={{...actionHit,borderRadius:10}}><MoveUp size={19} color={colors.ink}/></MatteAction>
+        <MatteAction kind="row" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' down'}
          accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
-         style={({pressed})=>[actionHit,pressFeedback(pressed,'icon'),last&&{opacity:.28}]}><MoveDown size={19} color={colors.ink}/></Pressable>
+         style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></MatteAction>
        </>}
       </View>;
      })}</View></CollapsibleContent>
@@ -112,15 +112,15 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><Pressable key={metric}
-       accessibilityRole="button" accessibilityLabel={'Add '+fullWidgetLabel(metric)}
+      {group.metrics.map((metric,index)=><MatteAction kind="row" immediate key={metric}
+       accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}
-       style={({pressed})=>[{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line},pressFeedback(pressed,'row')]}>
+       style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
-      </Pressable>)}
+      </MatteAction>)}
       </View></CollapsibleContent>
       <CollapsibleContent expanded={!open}><Summary metrics={group.metrics}/></CollapsibleContent>
      </View>
