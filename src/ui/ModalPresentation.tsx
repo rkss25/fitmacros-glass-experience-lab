@@ -4,7 +4,8 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share2,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
-import {FlatSelectionFill,GlassControl,GlassSurface} from './GlassSurface';
+import {GlassControl,GlassSurface} from './GlassSurface';
+import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing} from './tokens';
 import {useAppearance} from './appearance';
@@ -269,18 +270,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     Your unsaved changes will be lost.
    </Text>
    <View style={{flexDirection:'row',gap:10}}>
-    <Pressable accessibilityRole="button" onPress={()=>setDiscard(false)}
-     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
-     </FlatSelectionFill>
-    </Pressable>
-    <Pressable accessibilityRole="button" onPress={()=>{setDiscard(false);onClose();}}
-     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
-     </FlatSelectionFill>
-    </Pressable>
+    <MatteAction label="Keep editing" kind="selection" onPress={()=>setDiscard(false)}
+     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
+    </MatteAction>
+    <MatteAction label="Discard changes" kind="selection" onPress={()=>{setDiscard(false);onClose();}}
+     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
+    </MatteAction>
    </View>
   </FloatingModal>
  </>;

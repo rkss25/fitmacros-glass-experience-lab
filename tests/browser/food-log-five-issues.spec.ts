@@ -116,10 +116,16 @@ test('compact delete confirmation uses frosted popup, solid semantic actions, no
  await expect(glass.locator(':scope > [data-testid="glass-specular-rim"] path')).toHaveCount(6);
  await expect(glass).toHaveCSS('backdrop-filter',/blur/);
  const cancel=page.getByRole('button',{name:'Cancel deletion'});
- const sameMaterial=await Promise.all([cancel,page.getByRole('button',{name:'Confirm delete'})].map(el=>el.locator(':scope > *').first().evaluate(node=>getComputedStyle(node).backgroundColor)));
+ const sameMaterial=await Promise.all([cancel,page.getByRole('button',{name:'Confirm delete'})].map(el=>el.evaluate(node=>getComputedStyle(node).backgroundColor)));
  expect(sameMaterial[0]).toBe(sameMaterial[1]);
- expect(sameMaterial[0]).toBe('rgba(157, 162, 171, 0.19)');
- await cancel.click();
+ expect(sameMaterial[0]).toBe('rgba(100, 108, 117, 0.24)');
+ const rect=await cancel.boundingBox();
+ expect(rect).not.toBeNull();
+ await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
+ await page.mouse.down();
+ await expect(cancel).toHaveCSS('background-color','rgba(100, 108, 117, 0.36)');
+ await page.mouse.up();
+ await expect(page.getByTestId('meal-delete-floating')).not.toBeVisible();
  await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
 });
 

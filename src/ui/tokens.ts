@@ -23,7 +23,7 @@ export let fixedModalFill='#EEF0F1';
 export let fixedModalCardFill=cardFill;
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
- cardPressed:'#E0E2E5',
+ cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
  line:'#E8EAED',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
@@ -45,8 +45,8 @@ export function metricColor(metric:string):string{
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:'#17171A',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:'#17171A',selectionPressed:'rgba(5,5,7,.62)',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};

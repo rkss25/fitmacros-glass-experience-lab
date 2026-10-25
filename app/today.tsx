@@ -16,7 +16,7 @@ import {MetricTile} from '../src/ui/MetricTile';
 import {displayNumber} from '../src/ui/metricMath';
 import {NutrientTotalsSheet} from '../src/ui/NutritionFacts';
 import {FoodDetailsSheet} from '../src/ui/FoodDetailsSheet';
-import {FlatSelectionFill} from '../src/ui/GlassSurface';
+import {MatteAction} from '../src/ui/MatteAction';
 import {FloatingModal} from '../src/ui/ModalPresentation';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
@@ -158,22 +158,18 @@ function Diary({initialDay}:{initialDay:string}){
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
    </Text>
    <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
-    <Pressable accessibilityRole="button" accessibilityLabel="Cancel deletion"
+    <MatteAction label="Cancel deletion" kind="selection"
      onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
-     </FlatSelectionFill>
-    </Pressable>
-    <Pressable accessibilityRole="button" accessibilityLabel="Confirm delete"
+     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
+    </MatteAction>
+    <MatteAction label="Confirm delete" kind="selection"
      onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
       else if(pendingDelete)deleteEntry(pendingDelete.id);
       setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-      <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
-     </FlatSelectionFill>
-    </Pressable>
+     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
+    </MatteAction>
    </View>
   </FloatingModal>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}

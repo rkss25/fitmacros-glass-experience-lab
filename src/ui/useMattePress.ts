@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing} from 'react-native';
 import {cardFill,colors} from './tokens';
 
 /** Flat content response: gentle visible dimming, never glass growth or blur. */
-export function useMattePress(minimumMs=150){
+export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed){
  const [tone]=useState(()=>new Animated.Value(0));
  const pressedAt=useRef(0);
  const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -41,6 +41,6 @@ export function useMattePress(minimumMs=150){
   if(delay)actionTimer.current=setTimeout(()=>{actionTimer.current=null;callback();},delay);
   else callback();
  };
- const color=tone.interpolate({inputRange:[0,1],outputRange:[cardFill,colors.cardPressed]});
+ const color=tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});
  return {color,trigger,release,runAction};
 }

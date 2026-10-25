@@ -10,7 +10,7 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
-import {FlatSelectionFill} from '../src/ui/GlassSurface';
+import {MatteAction} from '../src/ui/MatteAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill} from '../src/ui/tokens';
@@ -209,19 +209,15 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     This entry will be removed from your diary.
    </Text>
    <View style={{flexDirection:'row',gap:9}}>
-    <Pressable accessibilityRole="button" onPress={()=>setConfirmDelete(false)}
-     style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
-     </FlatSelectionFill>
-    </Pressable>
-    <Pressable accessibilityRole="button" testID="confirm-delete" onPress={()=>{
+    <MatteAction label="Cancel deletion" kind="selection" onPress={()=>setConfirmDelete(false)}
+     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
+    </MatteAction>
+    <MatteAction label="Confirm delete" kind="selection" testID="confirm-delete" onPress={()=>{
      if(editing){deleteEntry(editing.id);done();}
-    }} style={{flex:1,minHeight:44,borderRadius:22,overflow:'hidden'}}>
-     <FlatSelectionFill radius={22} style={{flex:1,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
-     </FlatSelectionFill>
-    </Pressable>
+    }} style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
+    </MatteAction>
    </View>
   </FloatingModal>
  </Shell>;

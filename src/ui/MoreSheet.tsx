@@ -1,7 +1,8 @@
 import React from 'react';
-import {Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical,ChevronRight} from 'lucide-react-native';
 import {FixedModal} from './ModalPresentation';
+import {MatteAction} from './MatteAction';
 import {colors,fixedModalCardSurface,spacing} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings';
@@ -21,8 +22,7 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
  const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
   <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <View style={{...fixedModalCardSurface,borderRadius:22,overflow:'hidden'}}>
-   {rows.map(({title:label,subtitle,route,Icon},i)=><Pressable key={route}
-    accessibilityRole="button" accessibilityLabel={'Open '+label}
+   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row"
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
     style={{minHeight:66,paddingHorizontal:16,paddingVertical:11,flexDirection:'row',
      alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
@@ -32,7 +32,7 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
      <Text style={{fontSize:12.5,color:colors.muted}}>{subtitle}</Text>
     </View>
     <ChevronRight size={18} color={colors.quiet}/>
-   </Pressable>)}
+   </MatteAction>)}
   </View>
  </View>;
  return <FixedModal visible={visible} title="More" rightAction="none" onClose={onClose} onDismissComplete={onDismissComplete} testID="more-fixed-modal">

@@ -10,6 +10,7 @@ import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 import {pressFeedback} from './interactionMotion';
 import {useMattePress} from './useMattePress';
+import {MatteAction} from './MatteAction';
 import {usePressPop} from './usePressPop';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
@@ -48,19 +49,12 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
 function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
  label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;
 }){
- const {scale,shine,trigger,release,runAction}=usePressPop();
- const small=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.035],extrapolate:'clamp'});
- return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel}
-  onPressIn={trigger} onPressOut={release} onPress={()=>runAction(onPress)}
-  style={{minHeight:50}}>
-  <Animated.View style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
-   flexDirection:'row',alignItems:'center',gap:11,transform:[{scale:small}]}}>
-   <Animated.View pointerEvents="none" style={{position:'absolute',top:2,bottom:2,left:3,right:3,
-    borderRadius:12,backgroundColor:pressOverlayFill,opacity:shine}}/>
-   <Icon size={18} strokeWidth={1.9} color={color}/>
-   <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
-  </Animated.View>
- </Pressable>;
+ return <MatteAction label={accessibilityLabel} kind="row" onPress={onPress}
+  style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
+   flexDirection:'row',alignItems:'center',gap:11}}>
+  <Icon size={18} strokeWidth={1.9} color={color}/>
+  <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
+ </MatteAction>;
 }
 export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry}:Props){
  const [collapsed,setCollapsed]=useState(false);
