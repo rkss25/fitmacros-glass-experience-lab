@@ -18,7 +18,7 @@ Governing instructions: [Active Engineering Constitution](ACTIVE_ENGINEERING_CON
 - The existing Git-linked Vercel deployment is independent of GitHub Actions, has separate usage allowances, and remains in place.
 
 ## Additional checks when changing application code
-`npm run typecheck`, `npm run lint`, `npm run test:app`, `npm run data:verify`, `npm run build:web`; scoped rendered desktop and mobile web/PWA tests, accessibility/keyboard and negative interactions. Native iOS/Android behavior requires real device/simulator evidence. Never certify user visuals from source, CI or deployment checks.
+For default Workflow A, review affected source/consumers and perform only proportionate checks available **without costly hosted infrastructure**. The following remain useful **optional executable checks**, not an automatic per-commit requirement: `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm run data:verify`, `npm run build:web`, and focused browser/interaction tests. Run a check when the selected execution environment supports it and the scope justifies it; otherwise record NOT TESTED. Explicitly selected Workflow B supports appropriate local browser, simulator and native/device validation when authorized. Native iOS/Android behavior requires real device/simulator evidence. Never certify user visuals from source, CI or deployment checks.
 
 ## Architectural review requirements
 Classify shared responsibility, inspect consumers, identify duplicate or faux-shared implementations, centralize tokens/material/typography where justified, test press and selection lifecycle and intentional exceptions, identify dead code only with deletion proof, and preserve Brain/domain, catalog, snapshots and protected production interfaces.

@@ -92,9 +92,12 @@ for(const p of active){
  // The checks below are intentionally about real workflow semantics, not a label.
  const lines=txt.split('\n');
  lines.forEach((line,i)=>{
-  const t=line.replace(/`/g,'');
-  const denied=/\b(?:never|not|no|cannot|do not|don't|without|prohibited|forbidden|avoid|instead of|isn't|not required|NOT TESTED|retired|obsolete|remove)\b/i.test(t);
-  if(denied)return;
+  // Treat denials only as applying to their own clause, not to the entire line.
+  // This preserves real prohibitions yet detects 'Never X; require unsafe Y'.
+  const clauses=line.replace(/`/g,'').split(/;\s*|[.!?]\s+(?=[A-Z])|,\s*(?=(?:but|however|yet|require|must|use|allow|perform|create|launch|mark|report|treat|switch)\b)|\s+(?:but|however|yet)\s+|\s+and\s+(?=(?:require|must|use|allow|perform|create|launch|mark|report|treat|switch)\b)/i);
+  for(const t of clauses){
+   const denied=/\b(?:never|not|no|cannot|do not|don't|without|prohibited|forbidden|avoid|instead of|isn't|not required|NOT TESTED|retired|obsolete|remove)\b/i.test(t);
+   if(denied)continue;
   const localClone=/(?:workflow a|chatgpt direct github).{0,130}(?:require|must|mandatory|only).{0,100}(?:git clone|shell.clone|local checkout|laptop|user.s mac)|(?:require|mandatory|must|always).{0,100}(?:git clone|shell.clone|local checkout|laptop).{0,100}(?:workflow a|chatgpt direct github)/i;
   const autoB=/(?:workflow b).{0,90}(?:auto|fallback|default|when workflow a fails)|(?:workflow a).{0,110}(?:fallback|switch).{0,100}(?:workflow b)/i;
   const dangerous=/(?:(?<!non-)force.push|(?<!non-)force update|force.with.lease|rewrite published history|unguarded main|file.by.file main).{0,110}(?:allow|required|must|use|perform)|(?:allow|required|must|use|perform).{0,110}(?:(?<!non-)force.push|(?<!non-)force update|rewrite published history|unguarded main|file.by.file main)/i;
@@ -109,6 +112,7 @@ for(const p of active){
   if(fakePublished.test(t))fail(p,'line '+(i+1)+' treats candidate as published');
   if(badSandbox.test(t))fail(p,'line '+(i+1)+' authorizes Vercel Sandbox/alternate environment');
   if(repeatedMain.test(t))fail(p,'line '+(i+1)+' authorizes incremental main edits');
+  }
  });
 }
 // Lock default selection and explicit opt-in in central routing documents.

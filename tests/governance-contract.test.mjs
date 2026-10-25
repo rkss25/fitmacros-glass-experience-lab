@@ -66,6 +66,25 @@ rejects('GitHub Actions workflows cannot return',dir=>{
  mkdirSync(folder,{recursive:true});
  writeFileSync(path.join(folder,'expensive.yml'),'name: expensive\\non: push\\njobs: {}\\n');
 },/GitHub Actions are deliberately disabled/);
+// Regression: a prohibition in one clause must not hide a later unsafe command.
+rejects('same-line negation cannot hide mandatory Workflow A clone',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nNever use branches; Require git clone before Workflow A.\n');
+},/requires a clone\/laptop for Workflow A/);
+rejects('same-line negation cannot hide automatic Workflow B fallback',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nDo not force push; Workflow B automatically starts when Workflow A fails.\n');
+},/makes Workflow B an automatic fallback/);
+rejects('same-line negation cannot hide force push',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nNever create branches; Use force-push to update main.\n');
+},/permits unguarded\/force release/);
+rejects('same-line negation cannot hide Vercel Sandbox',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nNo feature branches; Use Vercel Sandbox for development.\n');
+},/authorizes Vercel Sandbox/);
+rejects('same-line negation cannot hide false executed-test PASS',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nNever claim fake device QA; Mark unrun tests as passed.\n');
+},/conflates source checks with executed tests/);
+rejects('same-line comma negation cannot hide unguarded main edits',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nNever force-push, use update_file repeatedly on main.\n');
+},/authorizes incremental main edits/);
 rejects('Claude mirror may not return',dir=>mkdirSync(path.join(dir,'.claude/agents'),{recursive:true}),/obsolete mirror/);
 rejects('competing release skill may not return',dir=>mkdirSync(path.join(dir,'.agents/skills/git-main-vercel-release'),{recursive:true}),/competing release/);
 rejects('Workflow A does not require a shell clone',dir=>{

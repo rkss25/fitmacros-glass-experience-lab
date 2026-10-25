@@ -14,9 +14,9 @@ This is a separate **Lab app**, bundle ID `app.fitmacros.lab`. It must never rep
 - Web CSS progressive blur is distinct from native iOS glass. Safari tests **do not** validate iOS rendering.
 - App uses a Lab-only bundle identifier, demo data and no production Firebase/backend changes.
 
-## Device setup & build — authenticated workflow on Mac
+## Device setup & build — only under explicitly authorized Workflow B
 
-The GitHub-only Workflow A executor cannot access the user's Apple Developer signing credentials or run Expo EAS in the user's authenticated session. **No signed .ipa or install URL is produced by committing these files.**
+Workflow A remains the normal ChatGPT Direct GitHub development method. Workflow B is selected **only by the user's explicit instruction** to use a real local GitHub-connected checkout; it is never activated automatically. GitHub commits do **not** initiate native builds. The following steps are an optional, user-authorized native-build procedure, not routine Workflow A validation. Do not execute `eas login`, `eas init`, `eas device:create`, or any EAS cloud build command without separate explicit build authorization and suitable credentials. **No signed `.ipa` or install URL is produced by committing these files.**
 
 In a checkout of `rkss25/fitmacros-glass-experience-lab` on `main`:
 
@@ -41,7 +41,7 @@ npx eas-cli@latest build --platform ios --profile preview
 
 ## Known gates
 
-- App source, web build and rendered Chromium tests: independently tracked by GitHub Actions.
+- App source checks and executable web/browser validation: report only tests actually performed in the selected workflow. GitHub Actions are intentionally removed; there is no current hosted browser/source validation or auto-generated evidence.
 - EAS project initialization: **NOT VERIFIED** until logged in and linked.
 - Apple Developer provisioning and iPhone UDID: **NOT VERIFIED**.
 - Signed .ipa and installation URL: **NOT CREATED** in this GitHub-only environment.
@@ -50,10 +50,14 @@ npx eas-cli@latest build --platform ios --profile preview
 
 Official reference: https://docs.expo.dev/build/internal-distribution/
 
-## Android standalone native installation candidate — 22 October 2026
+## Android standalone native installation — explicit local/native validation only
 
-The EAS `preview` profile requests `buildType: apk` on Android. The `Lab standalone Android APK` GitHub Action compiles a standalone Android release APK from its precise main commit with Expo prebuild and Gradle, then checks the APK signature before uploading it to that run's artifacts. This is for private Lab evaluation ONLY, not store signing or production release. **Only a SUCCESS action with an actual downloadable artifact is an APK delivery.**
+The previous `Lab standalone Android APK` GitHub Actions workflow and its `fitmacros-lab-android-apk` downloadable artifacts are **RETIRED and unavailable**. No GitHub commit automatically generates an APK or native test evidence.
 
-On Android: download and extract the matching-commit `fitmacros-lab-android-apk` Actions artifact; open its APK using Files, allow the file manager to install apps if requested, then install and run fitmacros Lab. Alternatively use `adb install -r path/to/app.apk` on a developer-authorized Android device.
+When the user explicitly selects Workflow B **and** authorizes a native build, use the real local GitHub-connected checkout and a suitable Android SDK/Gradle toolchain or a separately authorized manual EAS build. The existing `eas.json` `preview` profile specifies `distribution: internal` and `android.buildType: apk`; it is configuration, **not authorization** to initiate EAS or incur cloud-build usage. To build locally, use the applicable Expo native-generation/build process in that authenticated and configured environment, and inspect/signature-check the actual resulting APK before offering it for installation.
 
-For signed iOS internal distribution: ensure Expo EAS project linkage using your authenticated account (`npx eas-cli@latest login`; `npx eas-cli@latest init`), register the actual iPhone (`npx eas-cli@latest device:create`), and build (`npx eas-cli@latest build --platform ios --profile preview`). This requires valid Apple Developer credentials/provisioning. Use only the actual EAS-provided install URL after a successful signed build. Do not assume EAS initiation or signing has occurred. Check native iOS glass and Android fallback only on installed devices; browser builds cannot validate them.
+On Android, install only an actual verified APK from the authorized build through the device Files installer, or use `adb install -r path/to/app.apk` on a developer-authorized device. Never direct anyone to fetch a new artifact from the retired GitHub Actions workflow.
+
+For signed iOS internal distribution, the existing EAS preview profile, `app.fitmacros.lab` bundle identifier, Apple Developer registration, provisioning requirements and steps above remain applicable **only after separate user authorization**. Preserve Expo project linkage and valid signing credentials, but do not run `eas init`, register devices or request an EAS build automatically.
+
+A successful local Gradle or EAS compilation is **BUILD evidence only**, not installed-device, iOS Liquid Glass, Android fallback, simulator, or user visual approval. Record physical-device/runtime verification separately.

@@ -13,9 +13,9 @@ test('agent and skill system passes structural checks',()=>{
  const out=spawnSync(process.execPath,['scripts/verify-agent-system.mjs'],{encoding:'utf8'});
  assert.equal(out.status,0,out.stderr+'\n'+out.stdout);
 });
-test('generated adapters match canonical source',()=>{
- const out=spawnSync(process.execPath,['scripts/sync-agent-adapters.mjs','--check'],{encoding:'utf8'});
- assert.equal(out.status,0,out.stderr);
+test('canonical workflow contract passes without retired Claude adapter generation',()=>{
+ const out=spawnSync(process.execPath,['scripts/verify-workflow-contract.mjs'],{encoding:'utf8'});
+ assert.equal(out.status,0,out.stderr+'\n'+out.stdout);
 });
 test('deployment validator fails closed for an app with missing Vercel credentials',()=>{
  const out=spawnSync(process.execPath,['scripts/verify-deployment.mjs'],{
