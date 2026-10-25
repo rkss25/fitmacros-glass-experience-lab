@@ -2,8 +2,8 @@ import React from 'react';
 import {Animated,Pressable,type ViewStyle} from 'react-native';
 import {useAppearance} from './appearance';
 import {mattePaint,type MatteKind,type MatteSurface} from './tokens';
-export type {MatteKind,MatteSurface} from './tokens';
 import {useMattePress} from './useMattePress';
+export type {MatteKind,MatteSurface} from './tokens';
 
 /** One matte feedback owner: retain the exact parent material at rest, and darken
  * that material on touch. Persistent selection and touch live on ONE fill plane.
