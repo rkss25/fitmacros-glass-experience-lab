@@ -9,7 +9,9 @@ test('first-frame expanded disclosures retain natural height until a genuine use
  const d=src('src/ui/Disclosure.tsx');
  assert.match(d,/useLayoutEffect/);
  assert.match(d,/lastExpanded\.current!==expanded/);
- assert.match(d,/everToggled\.current=true/);
+ assert.match(d,/setHistory\(\{expanded,hasToggled:true\}\)/);
+ assert.match(d,/const animationOwnsHeight=history\.hasToggled&&natural>0/);
+ assert.doesNotMatch(d,/everToggled\.current|lastExpanded\.current!==expanded\)\s*&&natural>0/);
  assert.match(d,/animationOwnsHeight\?height:expanded\?undefined:0/);
  assert.doesNotMatch(d,/setMeasured\(true\)/);
 });
