@@ -61,6 +61,11 @@ rejects('universal A-only wording is rejected',dir=>{
 rejects('third competing workflow is rejected',dir=>{
  modify(dir,'AGENTS.md',t=>t+'\nWorkflow C allows a custom release path.\n');
 },/third competing workflow authority/);
+rejects('GitHub Actions workflows cannot return',dir=>{
+ const folder=path.join(dir,'.github/workflows');
+ mkdirSync(folder,{recursive:true});
+ writeFileSync(path.join(folder,'expensive.yml'),'name: expensive\\non: push\\njobs: {}\\n');
+},/GitHub Actions are deliberately disabled/);
 rejects('Claude mirror may not return',dir=>mkdirSync(path.join(dir,'.claude/agents'),{recursive:true}),/obsolete mirror/);
 rejects('competing release skill may not return',dir=>mkdirSync(path.join(dir,'.agents/skills/git-main-vercel-release'),{recursive:true}),/competing release/);
 rejects('Workflow A does not require a shell clone',dir=>{

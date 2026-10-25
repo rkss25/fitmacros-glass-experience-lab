@@ -10,7 +10,12 @@ Governing instructions: [Active Engineering Constitution](ACTIVE_ENGINEERING_CON
 - Use available executable governance checks (`npm run workflow:verify`, `npm run agents:verify`, `npm test`, `npm run audit`), and classify any unavailable runner as NOT TESTED. Verify exact upstream Git blob hashes for Workflow A (`e263f21eb5a1d83814d8f521f7df4a473f70558b`) and Workflow B (`fbb513f43b0c3e73fa2c28b9d0978a5efcb4c9b2`); a connector source check is not an executed npm test.
 - Confirm ACTIVE documents contain no competing scope/workflow instructions. Archived dated notes have no executable authority.
 - Review changed path list, additions/deletions and exact candidate tree; recheck concurrent GitHub `main`.
-- One authorized commit: A uses its guarded non-force `main` ref fast-forward; B uses its safe normal non-force Git push. Then verify exact GitHub SHA, Actions and the existing Git-linked Vercel deployment.
+- One authorized commit: A uses its guarded non-force `main` ref fast-forward; B uses its safe normal non-force Git push. Then verify exact GitHub SHA and the existing Git-linked Vercel deployment. Report GitHub Actions DISABLED rather than falsely claiming CI PASS.
+
+## Free-tier guard
+- There must be NO `.github/workflows/` directory or tracked GitHub Actions YAML. Do not restore automatic validation, browser QA, Android APK builds, artifact uploads or chained deployment checks. This rule protects the limited private-repository GitHub Actions minutes and is enforced by the existing governance validator and negative test.
+- Keep local npm test/build commands as useful tools; running them from an authorized local Workflow B checkout does not consume GitHub Actions minutes. The absence of hosted CI does not certify the application; explicitly mark unavailable executable/runtime/device evidence NOT TESTED.
+- The existing Git-linked Vercel deployment is independent of GitHub Actions, has separate usage allowances, and remains in place.
 
 ## Additional checks when changing application code
 `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm run data:verify`, `npm run build:web`; scoped rendered desktop and mobile web/PWA tests, accessibility/keyboard and negative interactions. Native iOS/Android behavior requires real device/simulator evidence. Never certify user visuals from source, CI or deployment checks.

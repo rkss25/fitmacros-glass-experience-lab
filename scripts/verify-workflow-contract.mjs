@@ -19,6 +19,8 @@ const roles=exists('.agents/agents')?readdirSync('.agents/agents').filter(x=>x.e
 const skills=exists('.agents/skills')?readdirSync('.agents/skills',{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort():[];
 if(roles.length!==8)fail('.agents/agents','expected 8 canonical roles; got '+roles.length);
 if(skills.length!==20)fail('.agents/skills','expected 20 canonical skills; got '+skills.length);
+// Zero-cost hosted CI policy: no GitHub Actions workflow definitions are allowed.
+if(exists('.github/workflows'))fail('.github/workflows','GitHub Actions are deliberately disabled for free-tier cost control; do not add hosted workflow files');
 for(const p of ['.claude','scripts/sync-agent-adapters.mjs','.agents/skills/git-main-vercel-release']){
  if(exists(p))fail(p,'obsolete mirror/generator or competing release owner');
 }

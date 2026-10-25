@@ -28,3 +28,16 @@ Deletion proof: old paths exist in baseline tree; no code imports reference them
 | Two prerequisite Lab skills + `docs/dev-rule/engineering-constitution.md` | ADD | Minimal path compatibility required by exact upstream skill; no production Preview rules |
 | Role routing, active governance docs, checks/tests | UPDATE | Read canonical skill and fail on genuine workflow drift |
 | Application and `fitmacros-prod` | KEEP / READ ONLY | No approved application or production changes |
+
+## 25 October 2026 — GitHub Actions free-tier cost protection
+
+| Retired path | Action | Reason and consumer impact |
+| --- | --- | --- |
+| `.github/workflows/validate.yml` | DELETE | Push-triggered npm install, full validation, Chromium/Playwright and uploaded artifacts consume included Actions minutes |
+| `.github/workflows/native-android-apk.yml` | DELETE | Every main push initiated a costly Android APK build and artifact upload |
+| `.github/workflows/browser-qa.yml` | DELETE | Chained browser QA duplicated web tests and used another GitHub-hosted runner |
+| `.github/workflows/verify-deploy.yml` | DELETE | Chained hosted deployment check; existing Git-linked Vercel deployment can be verified directly |
+| `scripts/verify-workflow-contract.mjs` / `tests/governance-contract.test.mjs` | UPDATE | Negative guard prevents reintroduction of `.github/workflows/` |
+| Both exact-copied upstream workflow skills, application source, local test/build scripts, Vercel project | KEEP | Workflow A/B remain authoritative; local validation remains available; existing Vercel deployment is independent of Actions |
+
+Deletion of repository workflow definitions does NOT erase historical GitHub Actions run records, saved artifacts, already consumed minutes or separate Vercel usage. Neither Vercel plan spending nor GitHub artifact deletion is claimed from this code change.

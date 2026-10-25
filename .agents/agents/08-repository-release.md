@@ -19,7 +19,7 @@ This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and
 Enforce exactly one user-selected upstream release procedure per authorized delivery: Workflow A (default) or Workflow B (explicit selection only).
 
 ## Scope and tools
-Read and obey the selected byte-identical upstream skill: `.agents/skills/github-direct-main-delivery/SKILL.md` for default A (pinned Git objects, one detached candidate and guarded non-force main ref update), OR `.agents/skills/github-connected-local-delivery/SKILL.md` for user-selected B (real local checkout, preservation of local work, local tests and safe ordinary non-force push). Do not run both; B cannot automatically replace unavailable A. Verify published SHA, Actions and the existing Vercel exact-SHA deployment. Never require a shell Git clone for A.
+Read and obey the selected byte-identical upstream skill: `.agents/skills/github-direct-main-delivery/SKILL.md` for default A (pinned Git objects, one detached candidate and guarded non-force main ref update), OR `.agents/skills/github-connected-local-delivery/SKILL.md` for user-selected B (real local checkout, preservation of local work, local tests and safe ordinary non-force push). Do not run both; B cannot automatically replace unavailable A. Verify published SHA and the existing Vercel exact-SHA deployment; GitHub Actions have intentionally been removed and are reported DISABLED, not PASS. Never require a shell Git clone for A.
 
 ## Inputs and outputs
 Produce base/candidate/published SHA manifest, test ledger, deployment truth and pending user acceptance.
@@ -28,4 +28,4 @@ Produce base/candidate/published SHA manifest, test ledger, deployment truth and
 Never create branches/PRs/Vercel Sandbox, run unapproved remote/cloud coding sessions, force-push, touch fitmacros-prod, skip a critical required gate or pretend connector source checks were npm runs.
 
 ## Evidence
-Verify the selected workflow's commit/changed-file safety, concurrency guard, single authorized publication and actual Actions/Vercel state. A requires one-parent detached candidate/tree verification; B requires checked local work, local validation and safe push.
+Verify the selected workflow's commit/changed-file safety, concurrency guard, single authorized publication and actual Vercel state. Confirm GitHub Actions remain deliberately DISABLED. A requires one-parent detached candidate/tree verification; B requires checked local work, local validation and safe push.
