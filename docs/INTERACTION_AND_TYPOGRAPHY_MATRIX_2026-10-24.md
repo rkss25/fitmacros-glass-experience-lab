@@ -129,3 +129,19 @@ Do not claim RH-0 complete from this matrix alone. Re-examine new direct Pressab
 | `scripts/audit-repository.mjs` | TypeScript AST file:line control classification/flags plus known guards | Existing tracked Git-path inventory and workflows | Run `npm run audit`, review output and remaining unclassified controls |
 
 Prior table's OPEN labels describe the first batch's inventory; this follow-up map supersedes those **source dispositions only**. It does not mark visual or accessibility controls verified. Later work must still provide per-control handlers, classification, disabled/selected/pressed states, owner proof and executed tests. 
+
+## RH-A semantic owner update, 25 October 2026 — pending executed QA and user approval
+
+| Material role | Canonical rest → pressed light | Canonical rest → pressed dark | Example consumers |
+|---|---|---|---|
+| Content-card whole area | `#FBFCFD → #E0E2E5` | `#202023 → #17171A` | Widgets, food entry rows, card actions |
+| Row on content card | Transparent → `#E0E2E5` | Transparent → `#17171A` | Library/Food Log results, ordinary list actions |
+| Fixed-modal card row | Transparent → `#E0E2E5` | Transparent → `#242427` | More Sheet, Widget Manager, calendar chevrons |
+| Fixed-modal sheet row | Transparent → `#E0E2E5` | Transparent → `#151518` | Widget Manager section headers |
+| Floating menu row | Transparent → `#E0E2E5` | Transparent → `#17171A` | Anchored Copy/Move/Delete, dropdown options |
+| Selection | Neutral `flatSelectionColor` rest, one deeper press | Neutral `flatSelectionColor` rest, one deeper press | Copy/Move, Appearance, meal picker, Chips |
+| Copy/Move date cell | One 35px circle (not whole cell), original neutral rest | One 35px circle, no rectangular parent fill | Only date selection and touch share single indicator |
+| Genuine glass | Original press shine/rim (unchanged) | Original press shine/rim (unchanged) | X/Back/header/ellipsis; never ordinary matte |
+| Sliding navigation | Original neutral flat rest, iOS glass while moving only | Same | Bottom nav, period tab; intentionally excluded |
+
+Any screen not reviewed here remains subject to a later control-by-control evidence gate. Camera-specific controls, real glass and scroll-fade interactions were deliberately not converted to ordinary matte. Remaining RH-B/C/D work needs separate approval; no claim of complete project health or visual signoff.

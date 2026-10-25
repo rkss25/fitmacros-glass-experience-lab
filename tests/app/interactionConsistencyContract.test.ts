@@ -109,5 +109,5 @@ test('FixedModal is flat while content cards and field surfaces remain theme awa
   assert.doesNotMatch(source(f),/backgroundColor:'#E9ECEA'/,f);
  }
  assert.match(source('src/ui/LoggingModal.tsx'),/backgroundColor:searchFieldFill/);
- assert.match(source('app/today.tsx'),/backgroundColor:colors\.paper/);
+ assert.match(source('app/today.tsx'),/kind="chip" immediate accessibilityState=\{\{selected:false\}\}/);
 });

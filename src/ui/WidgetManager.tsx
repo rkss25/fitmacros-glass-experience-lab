@@ -38,7 +38,7 @@ function metricCategory(metric:WidgetMetric):string{
  return group?.title??'Other';
 }
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
- return <MatteAction kind="row" immediate accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
+ return <MatteAction kind="row" surface="modal-sheet" immediate accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
   style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:12}}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
@@ -85,7 +85,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        borderTopWidth:index>0?1:0,borderTopColor:colors.line}}>
        {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
         <LockKeyhole size={17} color={colors.muted}/>
-       </View>:<MatteAction kind="row" immediate accessibilityRole="button" label={'Remove '+fullWidgetLabel(metric)}
+       </View>:<MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Remove '+fullWidgetLabel(metric)}
         onPress={()=>setActive(old=>old.filter(m=>m!==metric))}
         style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></MatteAction>}
        <MetricGlyph metric={metric} badge size={32}/>
@@ -94,10 +94,10 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
-        <MatteAction kind="row" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' up'}
+        <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' up'}
          accessibilityState={{disabled:first}} disabled={first} onPress={()=>setActive(old=>moveMetric(old,metric,-1,kind))}
          style={{...actionHit,borderRadius:10}}><MoveUp size={19} color={colors.ink}/></MatteAction>
-        <MatteAction kind="row" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' down'}
+        <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label={'Move '+fullWidgetLabel(metric)+' down'}
          accessibilityState={{disabled:last}} disabled={last} onPress={()=>setActive(old=>moveMetric(old,metric,1,kind))}
          style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></MatteAction>
        </>}
@@ -112,7 +112,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><MatteAction kind="row" immediate key={metric}
+      {group.metrics.map((metric,index)=><MatteAction kind="row" surface="modal-card" immediate key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]))}

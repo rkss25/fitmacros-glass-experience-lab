@@ -23,7 +23,7 @@ export let fixedModalFill='#EEF0F1';
 export let fixedModalCardFill=cardFill;
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
- cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',
+ cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',sheetPressed:'#E0E2E5',floatingPressed:'#E0E2E5',
  accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
  line:'#E8EAED',
@@ -44,10 +44,34 @@ export function metricColor(metric:string):string{
  return macroColors[metric as keyof typeof macroColors]??(metric==='streak'?'#C69B32':colors.micro);
 }
 
+export type MatteSurface='content'|'modal-card'|'modal-sheet'|'floating';
+export type MatteKind='selection'|'row'|'card'|'chip'|'accent'|'danger';
+/** Pure semantic matte material function, used by every ordinary matte action.
+ * The same visual plane holds selected + pressed states; glass is excluded. */
+export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
+ selected=true,selectionTone:'neutral'|'accent'='neutral'):{
+ rest:string;pressed:string;
+}{
+ const base=surface==='modal-card'?fixedModalCardFill:
+  surface==='modal-sheet'?fixedModalFill:cardFill;
+ const down=surface==='modal-card'?colors.modalCardPressed:
+  surface==='modal-sheet'?colors.sheetPressed:
+  surface==='floating'?colors.floatingPressed:colors.cardPressed;
+ if(kind==='selection')return {rest:selected?
+  selectionTone==='accent'?colors.accent:flatSelectionColor:'transparent',
+  pressed:selected?(selectionTone==='accent'?colors.accentPressed:colors.selectionPressed):down};
+ if(kind==='chip')return {rest:selected?flatSelectionColor:colors.paper,
+  pressed:selected?colors.selectionPressed:colors.cardPressed};
+ if(kind==='card')return {rest:base,pressed:down};
+ if(kind==='accent')return {rest:colors.accent,pressed:colors.accentPressed};
+ if(kind==='danger')return {rest:'#F9ECEB',pressed:colors.dangerPressed};
+ return {rest:'transparent',pressed:down};
+}
+
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:'#17171A',selectionPressed:'rgba(5,5,7,.62)',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#242427',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',sheetPressed:'#E0E2E5',floatingPressed:'#E0E2E5',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:'#17171A',selectionPressed:'rgba(5,5,7,.62)',sheetPressed:'#151518',floatingPressed:'#17171A',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#242427',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};

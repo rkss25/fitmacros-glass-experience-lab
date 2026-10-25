@@ -18,7 +18,11 @@ Scope is fitmacros-glass-experience-lab main only; previous verified SHA e8e0ffc
 - DayCarousel selected date uses canonical #16A34A action green, not neutral navigation selection. Date-range navigation is a control track, not the same as a segmented tab selector.
 
 ## Press feedback and Share lifecycle
-- pressOverlayFill Light rgba(66,75,86,.15), Dark rgba(255,255,255,.15), reused by GlassSurface fallback, header action shine and MealSection ellipsis/menu actions. No one-off bright pressed overlay.
+- `pressOverlayFill` Light rgba(66,75,86,.15), Dark rgba(255,255,255,.15) is **GLASS-only shine**: GlassSurface fallback, header action and meal ellipsis. Never use this translucent brightening as ordinary matte-menu feedback.
+- **Approved RH-A clarification, 2026-10-25:** Ordinary matte content, menu rows, widget rows, selection options and controls must darken their **own resting parent material** on touch, not brighten in Dark. Their semantic owner is `mattePaint(kind,surface,selected,selectionTone)` in `src/ui/tokens.ts`, rendered/animated by `MatteAction`/`useMattePress`. Resting colors and glass palette never change.
+- Dark material examples: content `#202023 → #17171A`, fixed-modal card `#2C2C2F → #242427`, fixed-modal sheet `#1C1C1E → #151518`, floating menu `#17171A` pressed. Light content/card `#FBFCFD → #E0E2E5`. Never inject a per-consumer bright overlay on top of the selected fill.
+- Copy/Move date cells retain their full-width hit area, but their persistent neutral selected fill **and** transient press fill use the same centered 35px circle; there must be no outer rectangular touch highlight. The separate food-date picker continues to use the authorized green selected day.
+
 - Ordinary matte cards use useMattePress and darken on touch; Dark cardPressed is #17171A. Resting content fills unchanged.
 - Glass halo shadows are neutral, not blue-gray; preserve restrained reflective rims on actual glass controls only.
 - Header Share starts synchronously within the real user click to preserve browser transient activation. Its async routine always performs cancel() and resets activeHeaderAction in finally, including canceled share, clipboard fallback, unsupported sharing and errors. Do not invent a Share toast.
@@ -28,3 +32,11 @@ Scope is fitmacros-glass-experience-lab main only; previous verified SHA e8e0ffc
 Do not redesign screens, modify Copy/Move behavior, alter nutrition calculations, add features or modify production. Update tests and synchronized agent documents. Validate TypeScript, lint, app tests, USDA, web export, and focused browser interactions. Native iOS and user aesthetic sign-off remain deferred.
 
 Historical documents on prior dark brightening or FixedModal top rim are superseded by this contract where they disagree.
+
+## RH-A correction scope and evidence — 25 October 2026
+
+The latest explicit user approval authorizes only RH-A matte interaction architecture, selected/pressed ownership, Copy/Move double highlight and equivalent controls, plus proportionate tests/docs. RH-B typography/accessibility, RH-C duplicate food editors/storage/history Move and RH-D cleanup/release closure remain **discussion-pending** and are NOT silently authorized here.
+
+Actual consumer roles: `MetricTile`/`FoodEntryRow` remain existing direct `useMattePress` content-card consumers with identical `mattePaint('card','content')` tones. Floating meal menus use `MatteAction surface="floating"`; More and widget rows in fixed-modal cards use `surface="modal-card"`; manager headers use `surface="modal-sheet"`; ordinary UI/list rows use `surface="content"`; dropdown menu choices use `surface="floating"`. `kind="selection"` understands checked/selected accessibility state. `indicatorSize={35}` puts exactly one press/selection fill inside Copy/Move calendar hits. `kind="chip"` preserves the original unselected `colors.paper` surface and uses neutral selected fill.
+
+Intentional exceptions not changed by RH-A: real Liquid Glass controls, the header pill and ellipsis glass shine, nav/period sliding indicator, Food Logs green date carousel, camera/shutter-specific controls, scroll-mediated Insights Edit opacity, chart rendering, form/data semantics, and still-pending PageHeader action classification. This is not approval of their runtime quality. No arbitrary per-consumer `restFill`/`pressedFill` overrides should return.

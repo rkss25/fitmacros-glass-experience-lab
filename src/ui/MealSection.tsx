@@ -8,7 +8,7 @@ import {displayNumber} from './metricMath';
 import {colors,flatCardSurface,spacing,pressOverlayFill} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
-import {pressFeedback} from './interactionMotion';
+
 import {useMattePress} from './useMattePress';
 import {MatteAction} from './MatteAction';
 import {usePressPop} from './usePressPop';
@@ -84,11 +84,11 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
-   {foods.length>0&&<Pressable accessibilityRole="button" accessibilityLabel={(collapsed?'Expand ':'Collapse ')+meal}
+   {foods.length>0&&<MatteAction kind="row" immediate label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
-    style={({pressed})=>[{width:44,height:44,justifyContent:'center',alignItems:'center'},pressFeedback(pressed,'icon')]}>
+    style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
     <DisclosureChevron expanded={!collapsed} size={22}/>
-   </Pressable>}
+   </MatteAction>}
   </View>
   <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
    <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
@@ -136,10 +136,10 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     {menuItems.map(item=><MenuAction key={item.label} {...item} onPress={item.action}/>)}
    </View>
   </FloatingModal>
-  <Pressable accessibilityRole="button" accessibilityLabel={'Add food to '+meal}
-   onPress={onAdd} style={({pressed})=>[{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
-    paddingHorizontal:spacing.sm},pressFeedback(pressed,'control')]}>
+  <MatteAction kind="row" immediate label={'Add food to '+meal}
+   onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
+    paddingHorizontal:spacing.sm,borderRadius:12}}>
    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
-  </Pressable>
+  </MatteAction>
  </View>;
 }

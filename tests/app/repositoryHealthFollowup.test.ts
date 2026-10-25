@@ -17,14 +17,14 @@ test('first-frame expanded disclosures retain natural height until a genuine use
 });
 test('shared matte actions support both immediate taps and appearance-aware material feedback',()=>{
  const m=src('src/ui/MatteAction.tsx');
- assert.match(m,/restFill\?\?rest,pressedFill\?\?pressed/);
+ assert.match(m,/mattePaint\(kind,surface,isSelected,selectionTone\)/);
  assert.match(m,/immediate\?onPress\(\):runAction\(onPress\)/);
  assert.match(m,/accessibilityState=\{\{\.\.\.accessibilityState,disabled\}\}/);
  const kit=src('src/ui/kit.tsx');
  assert.match(kit,/export function Button/);
  assert.match(kit,/export function Chip/);
- assert.match(kit,/kind==='primary'\?colors\.accentPressed/);
- assert.match(kit,/selected\?colors\.selectionPressed:colors\.cardPressed/);
+ assert.match(kit,/kind==='primary'\?'accent'/);
+ assert.match(kit,/kind="chip"/);
  assert.doesNotMatch(kit,/pressFeedback\(|<Pressable/);
 });
 test('migrated matte surfaces use the same owner and keep their selected-versus-pressed roles',()=>{
@@ -37,9 +37,9 @@ test('migrated matte surfaces use the same owner and keep their selected-versus-
   assert.match(s,/<MatteAction/,name);
   assert.doesNotMatch(s,/<Pressable|pressFeedback\(/,name);
  }
- assert.match(form,/restFill=\{day===value\?colors\.accent:'transparent'\}/,
+ assert.match(form,/selectionTone="accent"/,
   'existing date-picker active green remains intentional');
- assert.match(move,/backgroundColor:selected\?flatSelectionColor:'transparent'/,
+ assert.match(move,/kind="selection" surface="modal-card" indicatorSize=\{35\}/,
   'date indicator remains persistently neutral');
  assert.match(move,/copies=count\*days\.length\*selectedMeals\.length/);
  assert.match(move,/valid=count>0/);

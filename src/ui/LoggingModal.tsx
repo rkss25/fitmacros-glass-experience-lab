@@ -1,5 +1,5 @@
 import React,{createContext,useCallback,useContext,useMemo,useState} from 'react';
-import {Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
@@ -9,8 +9,8 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
-import {fixedModalCardFill,colors,searchFieldFill,flatSelectionColor} from './tokens';
-import {pressFeedback} from './interactionMotion';
+import {fixedModalCardFill,colors,searchFieldFill} from './tokens';
+import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
@@ -114,49 +114,55 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>)}
       <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Meal category</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
-       {meals.map(m=><Pressable key={m} accessibilityRole="button" accessibilityLabel={'Choose '+m} onPress={()=>setMeal(m)}
-        style={({pressed})=>[{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24,backgroundColor:meal===m?'#DFF5E6':'#FFFFFF'},pressFeedback(pressed,'selection')]}>
+       {meals.map(m=><MatteAction key={m} kind="chip" immediate label={'Choose '+m}
+        accessibilityState={{selected:meal===m}} onPress={()=>setMeal(m)}
+        style={{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24}}>
         <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:13}}>{m}</Text>
-       </Pressable>)}
+       </MatteAction>)}
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
-      <Pressable testID="logging-confirm-save" accessibilityRole="button" accessibilityLabel="Confirm food log" onPress={save}
-       style={({pressed})=>[{backgroundColor:colors.accent,borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
+      <MatteAction testID="logging-confirm-save" kind="accent" immediate label="Confirm food log" onPress={save}
+       style={{borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'}}>
        <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Confirm & Save</Text>
-      </Pressable>
+      </MatteAction>
      </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
       <View style={{gap:13}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-        {suggestions.slice(0,6).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Suggest '+food.name}
-         onPress={()=>{setQuery(food.name);setScreen('search');}} style={({pressed})=>[{width:'31%',flexDirection:'row',gap:4,backgroundColor:colors.paper,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
+        {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
+         accessibilityState={{selected:false}} label={'Suggest '+food.name}
+         onPress={()=>{setQuery(food.name);setScreen('search');}}
+         style={{width:'31%',flexDirection:'row',gap:4,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'}}>
          <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:12,color:colors.ink}}>{food.name}</Text>
-        </Pressable>)}
+        </MatteAction>)}
        </View>
-       <Pressable accessibilityRole="button" accessibilityLabel="Manual Log" onPress={()=>{hide();router.push({pathname:'/manual',params:{day,meal}});}}
-        style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,backgroundColor:colors.paper,paddingHorizontal:15}}>
+       <MatteAction kind="chip" immediate accessibilityState={{selected:false}}
+        label="Manual Log" onPress={()=>{hide();router.push({pathname:'/manual',params:{day,meal}});}}
+        style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,paddingHorizontal:15}}>
         <Plus size={17} color={colors.accent}/><Text style={{fontSize:14,color:colors.ink}}>Manual</Text>
-       </Pressable>
+       </MatteAction>
        
       </View>
      </View>:<View style={{flex:1,gap:10}}>
       <View style={{flexDirection:'row',gap:7}}>
-       {(['fitmacros','mine'] as LibraryTab[]).map(t=><Pressable key={t} accessibilityRole="button"
-        accessibilityLabel={t==='mine'?'My Library':'fitmacros Library'} onPress={()=>setTab(t)}
-        style={({pressed})=>[{minHeight:42,paddingHorizontal:15,borderRadius:23,backgroundColor:tab===t?'#E3F7E8':'#FFFFFF',justifyContent:'center'},pressFeedback(pressed,'selection')]}>
+       {(['fitmacros','mine'] as LibraryTab[]).map(t=><MatteAction key={t} kind="chip" immediate
+        label={t==='mine'?'My Library':'fitmacros Library'}
+        accessibilityState={{selected:tab===t}} onPress={()=>setTab(t)}
+        style={{minHeight:42,paddingHorizontal:15,borderRadius:23,justifyContent:'center'}}>
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
-       </Pressable>)}
+       </MatteAction>)}
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-       {results.slice(0,24).map(food=><Pressable key={food.id} accessibilityRole="button" accessibilityLabel={'Choose '+food.name}
-        onPress={()=>select(food)} style={({pressed})=>[{padding:12,minHeight:60,backgroundColor:fixedModalCardFill,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4},pressFeedback(pressed,'row')]}>
+       {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" immediate
+        label={'Choose '+food.name} onPress={()=>select(food)}
+        style={{padding:12,minHeight:60,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
         <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
         {food.curated&&<Text style={{fontSize:11,color:colors.muted}}>
          Raw · Default {defaultLogAmount(food)} {foodMeasureUnit(food)}
         </Text>}
         <NutrientStrip nutrients={makeNutrients(food,measuredToGrams(
          defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
-       </Pressable>)}
+       </MatteAction>)}
        {tab==='mine'&&!results.length&&<Text style={{color:colors.muted,padding:15}}>Your saved custom foods will appear here. Use Manual Log to create one.</Text>}
       </ScrollView>
      </View>}
@@ -171,14 +177,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          onChangeText={text=>{setQuery(text);if(text)setScreen('search');}}
         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
           ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
-       {!!query.trim()&&<Pressable accessibilityRole="button" accessibilityLabel="Ask to interpret food" onPress={interpret}
-        style={{backgroundColor:flatSelectionColor,borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
+       {!!query.trim()&&<MatteAction kind="selection" immediate label="Ask to interpret food" onPress={interpret}
+        style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
-       </Pressable>}
-       <Pressable accessibilityRole="button" accessibilityLabel="Voice Log"
-        onPress={()=>{setVoiceOpen(true);startVoice();}} style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+       </MatteAction>}
+       <MatteAction kind="row" immediate label="Voice Log"
+        onPress={()=>{setVoiceOpen(true);startVoice();}}
+        style={{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
         <Mic size={21} color={colors.ink}/>
-       </Pressable>
+       </MatteAction>
       </View>
       <GlassButton label="Scan food or barcode" onPress={()=>setScreen('photo')}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
      </View>}

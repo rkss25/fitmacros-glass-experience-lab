@@ -36,14 +36,15 @@ test('meal Copy offers multi-date selection and preserves the originals',async({
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('meal-ellipsis-Breakfast').click();
  await page.getByRole('button',{name:'Copy Breakfast entries'}).click();
- await expect(page.getByText(/originals stay unchanged/)).toBeVisible();
- await page.getByRole('button',{name:'Previous copy week'}).click();
- const choices=page.getByRole('button',{name:/^Copy to \d{4}-\d{2}-\d{2}$/});
+ const sheet=page.getByTestId('meal-destination-fixed-modal');
+  await expect(sheet).toBeVisible();
+ await sheet.getByRole('button',{name:'Previous destination month'}).click();
+ const choices=sheet.getByRole('button',{name:/^Copy to \d{4}-\d{2}-\d{2}$/});
  await choices.nth(0).click();
  await choices.nth(1).click();
- await expect(page.getByText('2 dates selected')).toBeVisible();
- await page.getByRole('button',{name:'Copy selected meal entries'}).click();
- await expect(page.getByText(/copied to 2 days/)).toBeVisible();
+ await expect(sheet.getByTestId('destination-count')).toContainText('2 dates');
+ await sheet.getByRole('button',{name:'Confirm copy'}).click();
+ await expect(page.getByText(/copied to 2 dates/)).toBeVisible();
  await expect(page.getByTestId('meal-summary-Breakfast')).not.toContainText('0 Entries');
 });
 
@@ -83,7 +84,7 @@ test('mobile glass nav and matte period pill keep distinct materials',async({pag
  expect(surface.filter).toContain('blur(');
  const highlighter=page.getByTestId('bottom-indicator-glass');
  await expect(highlighter).toHaveCSS('border-width','0px');
- await expect(highlighter).toHaveCSS('background-color','rgba(157, 162, 171, 0.19)');
+ await expect(highlighter).toHaveCSS('background-color','rgba(100, 108, 117, 0.24)');
  await page.getByTestId('metric-daily-calories').click();
  const period=page.getByTestId('week-navigation-pill');
  await expect(period).toHaveCSS('border-width','0px');

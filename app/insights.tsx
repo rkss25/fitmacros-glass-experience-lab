@@ -7,6 +7,7 @@ import {normalizeInsightMetrics} from '../src/ui/widgetPresets';
 import {dateKey} from '../src/domain/logic';
 import {Shell,ScreenHeader,useShellScrollProgress} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
+import {MatteAction} from '../src/ui/MatteAction';
 import {MetricTile} from '../src/ui/MetricTile';
 import {metricDaily} from '../src/ui/metricMath';
 import {weekDates} from '../src/ui/weekCalendar';
@@ -52,11 +53,11 @@ export default function Insights(){
     </View>;
    })}
   </View>
-  {!state.widgets.length&&<Pressable testID="insight-add" accessibilityRole="button" accessibilityLabel="Add widget"
+  {!state.widgets.length&&<MatteAction testID="insight-add" kind="card" immediate label="Add widget"
    onPress={()=>setEditing(true)} style={{...flatCardSurface,borderRadius:23,padding:22,alignItems:'center',gap:10}}>
    <Plus size={24} color={colors.accent}/>
    <Text style={{fontSize:15,color:colors.ink}}>Add your first Insight</Text>
-  </Pressable>}
+  </MatteAction>}
   <WidgetManager kind="insights" visible={editing} onClose={()=>setEditing(false)}/>
  </Shell>;
 }

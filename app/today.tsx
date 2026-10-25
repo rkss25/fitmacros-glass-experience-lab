@@ -1,7 +1,7 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
-import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
+import {Platform,Text,View,useWindowDimensions} from 'react-native';
 import {FileText} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {normalizeGoalMetrics} from '../src/ui/widgetPresets';
@@ -24,7 +24,7 @@ import {useLogging} from '../src/ui/LoggingModal';
 import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {formatLogDate} from '../src/ui/periodNavigation';
-import {pressFeedback} from '../src/ui/interactionMotion';
+
 
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 function aggregate(foods:LogEntry[]):Nutrients{
@@ -94,10 +94,10 @@ function Diary({initialDay}:{initialDay:string}){
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:6}}>
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
-    <Pressable accessibilityRole="button" accessibilityLabel="Edit daily goals" onPress={()=>setManage(true)}
-     style={({pressed})=>[{minHeight:44,paddingHorizontal:7,justifyContent:'center'},pressFeedback(pressed,'control')]}>
+    <MatteAction kind="row" immediate label="Edit daily goals" onPress={()=>setManage(true)}
+     style={{minHeight:44,paddingHorizontal:7,borderRadius:12,justifyContent:'center'}}>
      <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
-    </Pressable>
+    </MatteAction>
    </View>
    <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
     {widgets.map(metric=>{
@@ -111,11 +111,12 @@ function Diary({initialDay}:{initialDay:string}){
      </View>;
     })}
    </View>
-   <Pressable testID="nutrient-totals-button" accessibilityRole="button" accessibilityLabel="Nutrient Totals"
-    onPress={()=>setTotalsOpen(true)} style={({pressed})=>[{minHeight:44,alignSelf:'flex-end',flexDirection:'row',alignItems:'center',gap:6,marginTop:4},pressFeedback(pressed,'control')]}>
+   <MatteAction testID="nutrient-totals-button" kind="row" immediate label="Nutrient Totals"
+    onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',
+     alignItems:'center',gap:6,marginTop:4,borderRadius:12}}>
     <FileText size={17} color={colors.accent}/>
     <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
-   </Pressable>
+   </MatteAction>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
    {meals.map(meal=>{
@@ -129,11 +130,11 @@ function Diary({initialDay}:{initialDay:string}){
    })}
   </View>
   </View>
-  {copyFeedback!==''&&<Pressable accessibilityRole="button" accessibilityLabel="Dismiss copy confirmation"
-   onPress={()=>setCopyFeedback('')} style={{paddingVertical:10,paddingHorizontal:14,
-    borderRadius:14,backgroundColor:colors.paper,marginVertical:8}}>
+  {copyFeedback!==''&&<MatteAction kind="chip" immediate accessibilityState={{selected:false}}
+   label="Dismiss copy confirmation" onPress={()=>setCopyFeedback('')}
+   style={{paddingVertical:10,paddingHorizontal:14,borderRadius:14,marginVertical:8}}>
    <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
-  </Pressable>}
+  </MatteAction>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   {copyMealChoice!==null&&<MealDestinationSheet
    key={'copy-'+copyMealChoice.meal+'-'+(copyMealChoice.entryId??'all')+'-'+selected}

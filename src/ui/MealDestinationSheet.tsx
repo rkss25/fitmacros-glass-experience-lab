@@ -4,7 +4,7 @@ import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
-import {colors,fixedModalCardSurface,fixedModalCardFill,flatSelectionColor,pressOverlayFill,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing} from './tokens';
 import {MatteAction} from './MatteAction';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -67,7 +67,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
     <View style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
      paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
      <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-      <MatteAction kind="row" immediate accessibilityRole="button" label="Previous destination month"
+      <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label="Previous destination month"
        onPress={()=>setMonth(v=>shiftMonth(v,-1))}
        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
        <ChevronLeft color={colors.ink} size={22}/>
@@ -76,7 +76,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
        {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
         month:'long',year:'numeric',timeZone:'UTC'})}
       </Text>
-      <MatteAction kind="row" immediate accessibilityRole="button" label="Next destination month"
+      <MatteAction kind="row" surface="modal-card" immediate accessibilityRole="button" label="Next destination month"
        onPress={()=>setMonth(v=>shiftMonth(v,1))}
        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
        <ChevronRight color={colors.ink} size={22}/>
@@ -89,12 +89,11 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
      <View style={{flexDirection:'row',flexWrap:'wrap'}}>
       {dates.map(value=>{
        const selected=days.includes(value),inMonth=value.slice(0,7)===month;
-       return <MatteAction kind="row" immediate key={value} testID={'destination-date-'+value}
+       return <MatteAction kind="selection" surface="modal-card" indicatorSize={35} immediate key={value} testID={'destination-date-'+value}
         accessibilityRole="button" label={(copy?'Copy to ':'Move to ')+value}
         accessibilityState={{selected}} onPress={()=>toggleDay(value)}
         style={{width:'14.2857%',height:39,alignItems:'center',justifyContent:'center'}}>
-        <View style={{width:35,height:35,alignItems:'center',justifyContent:'center',
-         backgroundColor:selected?flatSelectionColor:'transparent',borderRadius:18}}>
+        <View style={{width:35,height:35,alignItems:'center',justifyContent:'center'}}>
          <Text style={{fontSize:13.5,fontWeight:selected?'700':'500',
           color:inMonth?colors.ink:colors.quiet}}>{Number(value.slice(8))}</Text>
         </View>
@@ -107,7 +106,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
       {copy?'Destination Meals':'Destination Meal'}
      </Text>
      <View ref={anchorRef} collapsable={false}>
-      <MatteAction kind="row" immediate restFill={fixedModalCardFill} pressedFill={colors.modalCardPressed} testID="destination-meal-picker" accessibilityRole="button"
+      <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
        label="Choose destination meals"
        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
        style={{...fixedModalCardSurface,borderRadius:16,paddingHorizontal:spacing.md,
@@ -132,9 +131,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    <View style={{gap:2}}>
     {mealOptions.map(value=>{
      const selected=selectedMeals.includes(value);
-     return <MatteAction kind="selection" immediate key={value} testID={'destination-meal-'+value}
-      restFill={selected?flatSelectionColor:'transparent'}
-      pressedFill={selected?colors.selectionPressed:pressOverlayFill}
+     return <MatteAction kind="selection" surface="floating" immediate key={value} testID={'destination-meal-'+value}
       accessibilityRole="button" label={'Choose destination '+value}
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
       style={{minHeight:46,borderRadius:12,paddingHorizontal:11,

@@ -1,10 +1,11 @@
 import React,{useState} from 'react';
-import {Platform,Pressable,Share,Text,View} from 'react-native';
+import {Platform,Share,Text,View} from 'react-native';
 import {nutrientKeys,type NutrientKey,type Nutrients} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {displayNumber,metricUnit} from './metricMath';
 import {FixedModal} from './ModalPresentation';
 import {SelectDropdown} from './FormDropdowns';
+import {MatteAction} from './MatteAction';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import {colors,fixedModalCardSurface,spacing} from './tokens';
 
@@ -62,8 +63,8 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
    const reported=keys.filter(key=>nutrients[key]!=null);
    const preview=reported.map(key=>nutrientLabel(key)).join(', ');
    return <View key={title} style={{...fixedModalCardSurface,borderRadius:18,overflow:'hidden'}}>
-    <Pressable testID={'nutrient-section-'+title.replace(/\s/g,'-')} accessibilityRole="button"
-     accessibilityLabel={(open?'Collapse ':'Expand ')+title+', '+reported.length+' reported'}
+    <MatteAction kind="row" surface="modal-card" immediate testID={'nutrient-section-'+title.replace(/\s/g,'-')}
+     label={(open?'Collapse ':'Expand ')+title+', '+reported.length+' reported'}
      accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!open}))}
      style={{minHeight:54,flexDirection:'row',justifyContent:'space-between',
       alignItems:'center',paddingHorizontal:spacing.md,gap:8}}>
@@ -72,7 +73,7 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
       <Text style={{fontSize:11.5,color:colors.muted}}>{reported.length} of {keys.length} reported</Text>
      </View>
      <DisclosureChevron expanded={open}/>
-    </Pressable>
+    </MatteAction>
     {!open&&<Text testID={'nutrient-preview-'+title.replace(/\s/g,'-')}
      numberOfLines={1} ellipsizeMode="tail"
      style={{paddingHorizontal:spacing.md,paddingBottom:11,color:colors.muted,fontSize:12}}>

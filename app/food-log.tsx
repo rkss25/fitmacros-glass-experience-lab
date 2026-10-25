@@ -1,7 +1,7 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
-import {ActivityIndicator,Pressable,Text,TextInput,View} from 'react-native';
+import {ActivityIndicator,Text,TextInput,View} from 'react-native';
 import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
@@ -105,19 +105,20 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      onChangeText={s=>{setQuery(s);setLimit(30);}} placeholder="Search foods and ingredients"
      placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
      style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
-    {query.length>0&&<Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={()=>setQuery('')}>
+    {query.length>0&&<MatteAction kind="row" immediate label="Clear search" onPress={()=>setQuery('')}
+     style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}>
       <X color="#7F8B85" size={19}/>
-    </Pressable>}
+    </MatteAction>}
    </View>
    <View style={{flexDirection:'row',alignItems:'center',gap:18,marginBottom:15}}>
-    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><Pressable key={option}
-     accessibilityRole="button" accessibilityState={{selected:filter===option}}
+    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} kind="row" immediate
+     label={'Filter '+option} accessibilityState={{selected:filter===option}}
      onPress={()=>{setFilter(option);setLimit(30);}}
      style={{minHeight:43,justifyContent:'center',borderBottomWidth:filter===option?2:0,
       borderBottomColor:colors.accent}}>
      <Text style={{fontSize:13,color:filter===option?colors.accent:colors.muted,
       fontWeight:filter===option?'700':'500'}}>{option}</Text>
-    </Pressable>)}
+    </MatteAction>)}
    </View>
   </View>:<View style={{gap:10,marginBottom:18}}>
    <Field label="Enter UPC / EAN" testID="barcode-input" value={barcode}
@@ -133,10 +134,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
   </View>
   <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:15}}>
-   {shown.map((food,index)=><Pressable key={food.id} testID={'food-'+food.id}
-    accessibilityRole="button" accessibilityLabel={'Select '+food.name} onPress={()=>choose(food)}
-    style={({pressed})=>({minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
-     borderTopColor:'#EFF2EF',opacity:pressed?.6:1,flexDirection:'row',alignItems:'center',gap:12})}>
+   {shown.map((food,index)=><MatteAction kind="row" immediate key={food.id} testID={'food-'+food.id}
+    label={'Select '+food.name} onPress={()=>choose(food)}
+    style={{minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
+     borderTopColor:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
     <View style={{flex:1,gap:5}}>
      <Text numberOfLines={2} style={{fontSize:15,color:'#25332B',fontWeight:'600'}}>{food.name}</Text>
      <Text numberOfLines={1} style={{fontSize:12,color:'#89968E'}}>
@@ -149,7 +150,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))} compact/>
     </View>
     <Plus size={20} color={colors.accent}/>
-   </Pressable>)}
+   </MatteAction>)}
    {!shown.length&&<View style={{minHeight:120,alignItems:'center',justifyContent:'center',gap:10}}>
     {mode==='barcode'?<ScanBarcode size={25} color="#A4ADA6"/>:<Search size={24} color="#A4ADA6"/>}
     <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>No matching food</Text>
@@ -158,10 +159,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     </Text>
    </View>}
   </View>
-  {results.length>shown.length&&<Pressable accessibilityRole="button" accessibilityLabel="Show more foods"
+  {results.length>shown.length&&<MatteAction kind="row" immediate label="Show more foods"
    onPress={()=>setLimit(v=>v+30)} style={{minHeight:49,alignItems:'center',justifyContent:'center'}}>
    <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
-  </Pressable>}
+  </MatteAction>}
   <Text style={{fontSize:11,color:'#9BA69F',marginTop:18}}>
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
@@ -189,12 +190,13 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
        </View>
       </View>
       {selected&&enteredGrams>0&&Number.isFinite(enteredGrams)&&<View style={{gap:10}}>
-       <Pressable accessibilityRole="button" accessibilityLabel="View all 37 nutrients"
+       <MatteAction kind="row" immediate label="View all 37 nutrients"
+        accessibilityState={{expanded:showFacts}}
         onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
         alignItems:'center',justifyContent:'space-between'}}>
         <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
         <ChevronDown size={17} color={colors.accent} style={{transform:[{rotate:showFacts?'180deg':'0deg'}]}}/>
-       </Pressable>
+       </MatteAction>
        {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
       </View>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}

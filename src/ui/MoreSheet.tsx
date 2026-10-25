@@ -22,7 +22,7 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
  const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
   <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <View style={{...fixedModalCardSurface,borderRadius:22,overflow:'hidden'}}>
-   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row"
+   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" surface="modal-card"
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
     style={{minHeight:66,paddingHorizontal:16,paddingVertical:11,flexDirection:'row',
      alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
