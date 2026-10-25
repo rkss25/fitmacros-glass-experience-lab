@@ -15,7 +15,6 @@
     "lint": "eslint app src --max-warnings 0",
     "test:app": "tsx --test tests/app/*.test.ts",
     "expo:deps:check": "expo install --check",
-    "agents:sync": "node scripts/sync-agent-adapters.mjs",
     "agents:verify": "node scripts/verify-agent-system.mjs && node scripts/verify-workflow-contract.mjs",
     "audit": "node scripts/audit-repository.mjs",
     "test": "node --test tests/*.test.mjs",

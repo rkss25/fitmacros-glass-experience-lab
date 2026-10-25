@@ -16,3 +16,15 @@ Baseline: Lab `17940615e2425f2c60b471639e983308f608667b`; original Git commit re
 | Production repository | READ ONLY | No modifications, data, provider credentials or deployment access used |
 
 Deletion proof: old paths exist in baseline tree; no code imports reference them because Lab has no app code. New entrypoints route only replacement skills. Inspect before/after with `git diff --name-status 17940615e2425f2c60b471639e983308f608667b..HEAD` and `npm run agents:verify`. Recover any deleted original from baseline commit.
+
+## 25 October 2026 — approved ChatGPT Direct GitHub governance recovery
+
+| Source | Action | Evidence / reason |
+| --- | --- | --- |
+| `.claude/agents/**` (8 files), `.claude/skills/**` (17 files) | DELETE | Exact generated duplicates of `.agents/`; user uses ChatGPT/Codex and expressly retired mirroring |
+| `scripts/sync-agent-adapters.mjs` and `agents:sync` package entry | DELETE | Only generated retired Claude mirrors; all callers/tests updated |
+| `.agents/skills/git-main-vercel-release/SKILL.md` | DELETE | Competing workflow authority; replaced by exact authoritative prod `github-direct-main-delivery` |
+| `.agents/skills/github-direct-main-delivery/SKILL.md` | ADD UNMODIFIED | Copied source Git blob `e263f21eb5a1d83814d8f521f7df4a473f70558b` |
+| Two prerequisite Lab skills + `docs/dev-rule/engineering-constitution.md` | ADD | Minimal path compatibility required by exact upstream skill; no production Preview rules |
+| Role routing, active governance docs, checks/tests | UPDATE | Read canonical skill and fail on genuine workflow drift |
+| Application and `fitmacros-prod` | KEEP / READ ONLY | No approved application or production changes |

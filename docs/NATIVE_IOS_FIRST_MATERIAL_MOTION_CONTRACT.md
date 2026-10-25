@@ -22,7 +22,7 @@ For each new or corrected interface:
 3. Develop deliberate **mobile web, Safari, installed PWA and Android fallbacks** that reproduce the same *quality and behavior*, not a pile of CSS borders and shadows. Desktop remains a deliberately adaptive, spacious layout.
 4. Validate real platform behavior when tooling/device access exists and report untested surfaces as NOT TESTED. Web does not prove iOS-native motion.
 
-**Native-first is design/implementation order, NOT a workflow switch.** Workflow A remains active by default: one coherent working copy, proportionate checks, **one guarded direct-main commit**, connected Vercel, user review. Workflow B (local native/Apple/EAS/Codex) is **only with explicit user selection**. Do not require device signing, a new machine or another workflow for Lab docs and source work.
+**Native-first is design/implementation order, NOT a workflow switch.** Workflow A is the unchanged `github-direct-main-delivery` ChatGPT Direct GitHub transaction: pin main, validate the candidate Git objects, and publish ONE guarded non-force update, then verify the existing Git-linked Vercel deployment and user review. A shell clone is not required. Workflow B (local native/Apple/EAS/Codex) is **only with explicit user selection**. Do not require device signing, a new machine or another workflow for Lab docs and source work.
 
 One Expo/React Native/TypeScript application shares domain logic, task flows and navigation intent across platforms; presentation and motion implementations may differ.
 

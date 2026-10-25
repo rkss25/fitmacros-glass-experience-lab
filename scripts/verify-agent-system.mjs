@@ -1,10 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 const must = (ok, why) => { if (!ok) throw new Error(why); };
 const read = (p) => readFileSync(p, 'utf8');
 const roles = ['01-orchestrator','02-experience','03-design-system','04-cross-platform','05-domain-data','06-backend-security','07-independent-qa','08-repository-release'];
-const skills = ['repo-audit-and-cleanup','project-memory-and-handoff','architecture-and-typescript','apple-hig-ux','design-system-and-visual-craft','adaptive-cross-platform-ui','auth-and-onboarding-flows','nutrition-and-food-logging','firebase-sync-security','food-catalog-and-ai-boundaries','native-integrations','visual-accessibility-functional-qa','performance-cost-and-reliability','git-main-vercel-release','incident-debug-and-recovery','icon-system-design','liquid-glass'];
+const skills = ['repo-audit-and-cleanup','project-memory-and-handoff','architecture-and-typescript','apple-hig-ux','design-system-and-visual-craft','adaptive-cross-platform-ui','auth-and-onboarding-flows','nutrition-and-food-logging','firebase-sync-security','food-catalog-and-ai-boundaries','native-integrations','visual-accessibility-functional-qa','performance-cost-and-reliability','github-direct-main-delivery','fitmacros-development-alignment','fitmacros-incremental-delivery','incident-debug-and-recovery','icon-system-design','liquid-glass'];
 export function frontmatter(s) {
   const match = /^---\n([\s\S]*?)\n---\n/.exec(s);
   if (!match) throw new Error('Missing YAML frontmatter');
@@ -14,7 +13,7 @@ export function frontmatter(s) {
 }
 function main() {
   must(readdirSync('.agents/agents').filter(x=>x.endsWith('.md')).length===8,'Exactly eight canonical role files required');
-  must(readdirSync('.agents/skills',{withFileTypes:true}).filter(x=>x.isDirectory()).length===17,'Exactly seventeen skill directories required');
+  must(readdirSync('.agents/skills',{withFileTypes:true}).filter(x=>x.isDirectory()).length===19,'Exactly nineteen canonical skill directories required');
   for (const role of roles) {
     const src='.agents/agents/'+role+'.md';
     must(existsSync(src), 'Missing '+src);
@@ -40,7 +39,14 @@ function main() {
     }
   }
   for (const p of ['AGENTS.md','README.md']) must(!/design discussion repository|no app implementation has been approved|design and discussion only/i.test(read(p)),'Stale design-only prohibition in '+p);
-  execFileSync(process.execPath,['scripts/sync-agent-adapters.mjs','--check'],{stdio:'inherit'});
-  console.log('PASS 8 agents, 17 skills, routing, links, generated adapters');
+  must(!existsSync('.claude'),'Unwanted Claude mirror reintroduced');
+  must(!existsSync('scripts/sync-agent-adapters.mjs'),'Obsolete Claude sync generator reintroduced');
+  must(!existsSync('.agents/skills/git-main-vercel-release'),'Competing release skill reintroduced');
+  must(!('agents:sync' in JSON.parse(read('package.json')).scripts),'Obsolete agents:sync npm command reintroduced');
+  for(const file of ['docs/dev-rule/engineering-constitution.md',
+    '.agents/skills/fitmacros-development-alignment/SKILL.md',
+    '.agents/skills/fitmacros-incremental-delivery/SKILL.md',
+    '.agents/skills/github-direct-main-delivery/SKILL.md']) must(existsSync(file),'Missing exact upstream skill prerequisite: '+file);
+  console.log('PASS 8 agents, 19 canonical skills, links, upstream dependency paths, no Claude mirrors or competing release skill');
 }
 if(process.argv[1] && path.resolve(process.argv[1])===path.resolve('scripts/verify-agent-system.mjs')) { try{ main(); }catch(e){ console.error('FAIL '+e.message);process.exit(1); } }

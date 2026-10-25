@@ -2,7 +2,7 @@
 2026-10-24 corrective release. Visual sign-off pending.
 
 ## Authority
-Scope is fitmacros-glass-experience-lab main only; previous verified SHA e8e0ffc91368de284223054ed796b983aaf8ba17. Workflow A: validated working copy, one guarded non-force commit on main after exact tree verification. Do not touch fitmacros-prod, Firebase, billing, domain logic, routes or unrelated UI.
+Scope is fitmacros-glass-experience-lab main only; previous verified SHA e8e0ffc91368de284223054ed796b983aaf8ba17. Workflow A: use the unchanged canonical `.agents/skills/github-direct-main-delivery/SKILL.md` (pinned source → complete Git blobs/tree → detached candidate → comparison → ONE guarded non-force main ref update). No shell clone requirement. Do not touch fitmacros-prod, Firebase, billing, domain logic, routes or unrelated UI.
 
 ## Canonical colors and surfaces
 - colors.accent = #16A34A is the ONLY general action green in both themes. Remove forest, forestDeep and forestLight and never reintroduce them for buttons, chips, tabs, links, loaders or filters.

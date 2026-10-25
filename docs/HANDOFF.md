@@ -2,8 +2,8 @@
 
 Authority: [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md); user instruction and live GitHub `main` override old snapshots. This file is a continuation index, NOT an implementation order.
 
-## Current authorized governance objective (24 October 2026)
-Consolidate conflicting agent/document governance, enforce the user's sole `WORKFLOW_A_STRICT_DIRECT_MAIN`, preserve the 8 canonical agents and 17 canonical skills with exact `.claude` mirrors, and add executable negative conflict checks. Do not opportunistically modify app UI, nutrition rules or production.
+## Current authorized governance objective (25 October 2026)
+Restore the proven **ChatGPT Direct GitHub Workflow A** by copying the original `rkss25/fitmacros-prod/.agents/skills/github-direct-main-delivery/SKILL.md` byte-for-byte into Glass Lab, retaining its blob SHA `e263f21eb5a1d83814d8f521f7df4a473f70558b`. Keep 8 agents and 19 useful focused skills (including two minimal upstream-prerequisite skills), retire the old competing release skill, remove all 25 Claude mirrors and their generator, and strengthen negative drift checks. No app/product/native implementation is authorized. Workflow B remains separately user-invoked.
 
 ## Session startup
 1. Verify live `main` SHA/tree and current source. No assumed checkpoint.

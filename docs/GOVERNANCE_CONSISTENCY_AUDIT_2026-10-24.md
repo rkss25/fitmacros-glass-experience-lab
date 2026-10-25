@@ -18,3 +18,11 @@ Governance/documentation/agent orchestration and static policy validator only. N
 - Current workflow says ONE guarded, non-force direct-main commit; no Vercel Sandbox or branch/PR.
 - Negative semantic checks catch reintroduced active-workflow drift, duplicate agent source and contradictory top-of-file instruction banners.
 - Ordinary app tests, browser QA, native and user visual acceptance are distinct and not inferred from governance checks.
+
+## 25 October 2026 — canonical workflow recovery
+
+Explicit user instruction: Workflow A is **ChatGPT Direct GitHub**. Copy the upstream prod `github-direct-main-delivery/SKILL.md` unchanged, not a locally rewritten variant or a mandatory `git clone` procedure. Source verified from `fitmacros-prod` main `86d83e80d25dc0d50a86540606d21b313c5ad6b9`; upstream Git blob SHA `e263f21eb5a1d83814d8f521f7df4a473f70558b`, to be enforced by the Lab validator.
+
+Remove all 25 duplicate `.claude` files, retired release skill `git-main-vercel-release`, and obsolete `scripts/sync-agent-adapters.mjs`. Preserve 8 specialist roles and 16 unrelated original skills; add the copied authoritative Workflow A skill and two small Lab-specific prerequisite skills at the exact paths required by the upstream skill. Supply the required `docs/dev-rule/engineering-constitution.md` pointer to the existing Lab constitution. No production Modernization Preview architecture is imported.
+
+Workflow A source-level validation may be performed through GitHub connector Git objects; do not call it executable local testing. Native/mac Workflow B is user-invoked only. No application source files should change.

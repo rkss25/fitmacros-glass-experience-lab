@@ -5,7 +5,7 @@ description: "Use for any destination on desktop, mobile browser, PWA, iOS or An
 
 # Canonical adaptive-cross-platform-ui skill
 
-**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks and status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. `.claude` is a generated exact mirror.
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks and status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
 Use for any destination on desktop, mobile browser, PWA, iOS or Android.

@@ -5,7 +5,7 @@ description: "Use after UI work or before release, independently from the maker.
 
 # Canonical visual-accessibility-functional-qa skill
 
-**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. `.claude` is a generated exact mirror.
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
 Use after UI work or before release, independently from the maker.

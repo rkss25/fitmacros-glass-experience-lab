@@ -6,8 +6,8 @@ Governing instructions: [Active Engineering Constitution](ACTIVE_ENGINEERING_CON
 
 ## Before every governance release
 - Pin GitHub `main` SHA and exact base tree; ensure scope is Lab only.
-- Inspect all 8 canonical agents, all 17 skills and generated `.claude` mirrors.
-- Run `npm run workflow:verify` and `npm run agents:verify` (and `npm run audit` for repo cleanup) when runnable. A connector-based source assertion is recorded as SOURCE CHECK, not as an executed npm command.
+- Inspect the 8 canonical roles and 19 skills under `.agents/`, including the one exact-copy upstream `github-direct-main-delivery` skill and its three resolved prerequisite paths. Confirm `.claude/` and the obsolete sync generator are absent.
+- Use available executable governance checks (`npm run workflow:verify`, `npm run agents:verify`, `npm test`, `npm run audit`), and classify any unavailable runner as NOT TESTED. Verify the upstream skill's exact blob SHA `e263f21eb5a1d83814d8f521f7df4a473f70558b`; a connector source check is not an executed npm test.
 - Confirm ACTIVE documents contain no competing scope/workflow instructions. Archived dated notes have no executable authority.
 - Review changed path list, additions/deletions and exact candidate tree; recheck concurrent GitHub `main`.
 - One guarded non-force `main` commit, then verify exact GitHub SHA, GitHub Actions and the existing Git-linked Vercel deployment.

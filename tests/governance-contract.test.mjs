@@ -1,57 +1,66 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {cpSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
+import {cpSync,mkdtempSync,readFileSync,writeFileSync,rmSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 
-const source=process.cwd();
-const checker=path.resolve(source,'scripts/verify-workflow-contract.mjs');
-const rootItems=['AGENTS.md','docs','.agents','.claude'];
-function verifyFixture(mutate){
- const root=mkdtempSync(path.join(tmpdir(),'lab-governance-'));
+const root=process.cwd();
+const checker=path.resolve(root,'scripts/verify-workflow-contract.mjs');
+const sourcePaths=['AGENTS.md','README.md','docs','.agents','package.json'];
+function fixture(mutate){
+ const dir=mkdtempSync(path.join(tmpdir(),'glass-workflow-'));
  try{
-  for(const p of rootItems)cpSync(path.join(source,p),path.join(root,p),{recursive:true});
-  if(mutate)mutate(root);
-  const r=spawnSync(process.execPath,[checker],{cwd:root,encoding:'utf8'});
-  return {ok:r.status===0,log:r.stdout+'\n'+r.stderr};
- }finally{rmSync(root,{recursive:true,force:true})}
+  for(const p of sourcePaths)cpSync(path.join(root,p),path.join(dir,p),{recursive:true});
+  if(mutate)mutate(dir);
+  const result=spawnSync(process.execPath,[checker],{cwd:dir,encoding:'utf8'});
+  return {success:result.status===0,output:result.stdout+'\n'+result.stderr};
+ }finally{rmSync(dir,{recursive:true,force:true})}
 }
-test('actual governance contract accepts its own checked-in source',()=>{
- const r=verifyFixture();
- assert.equal(r.ok,true,r.log);
-});
-test('new active advice to develop in Vercel Sandbox is rejected',()=>{
- const r=verifyFixture(root=>{
-  const p=path.join(root,'AGENTS.md');
-  writeFileSync(p,readFileSync(p,'utf8')+'\nUse Vercel Sandbox to develop UI changes.\n');
+const modify=(dir,p,change)=>{
+ const file=path.join(dir,p);
+ writeFileSync(file,change(readFileSync(file,'utf8')));
+};
+function rejects(title,change,pattern){
+ test(title,()=>{
+  const r=fixture(change);
+  assert.equal(r.success,false,r.output);
+  assert.match(r.output,pattern);
  });
- assert.equal(r.ok,false,'unsafe instruction unexpectedly passed');
- assert.match(r.log,/forbidden development route/);
+}
+test('canonical governance source passes',()=>{
+ const r=fixture();
+ assert.equal(r.success,true,r.output);
 });
-test('alternate workflow instructions are rejected',()=>{
- const r=verifyFixture(root=>{
-  const p=path.join(root,'docs/DEVELOPMENT_WORKFLOWS.md');
-  writeFileSync(p,readFileSync(p,'utf8')+'\nWorkflow B — Codex Local is the default.\n');
- });
- assert.equal(r.ok,false);
- assert.match(r.log,/forbidden alternate workflow/);
-});
-test('outdated competing instruction preambles are rejected',()=>{
- const r=verifyFixture(root=>{
-  const p=path.join(root,'.agents/agents/01-orchestrator.md');
-  writeFileSync(p,readFileSync(p,'utf8').replace('\n---\n','\n---\nLATEST USER-APPROVED: use old instructions\n'));
-  const mirror=p.replace('.agents/','.claude/');
-  writeFileSync(mirror,readFileSync(p,'utf8'));
- });
- assert.equal(r.ok,false);
- assert.match(r.log,/historical competing authority/);
-});
-test('canonical Claude adapter drift is rejected',()=>{
- const r=verifyFixture(root=>{
-  const p=path.join(root,'.claude/skills/liquid-glass/SKILL.md');
-  writeFileSync(p,readFileSync(p,'utf8')+'\nDRIFT\n');
- });
- assert.equal(r.ok,false);
- assert.match(r.log,/generated mirror drift/);
-});
+rejects('upstream skill edit breaks exact byte identity',dir=>{
+ modify(dir,'.agents/skills/github-direct-main-delivery/SKILL.md',t=>t+'\n// local edit\n');
+},/byte-for-byte/);
+rejects('Claude mirror may not return',dir=>mkdirSync(path.join(dir,'.claude/agents'),{recursive:true}),/obsolete mirror/);
+rejects('competing release skill may not return',dir=>mkdirSync(path.join(dir,'.agents/skills/git-main-vercel-release'),{recursive:true}),/competing release/);
+rejects('Workflow A does not require a shell clone',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nRequire git clone before Workflow A.\n');
+},/clone\/laptop/);
+rejects('Workflow B cannot automatically replace A',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nWorkflow B automatically starts when Workflow A fails.\n');
+},/automatic fallback/);
+rejects('no force push policy regression',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nUse force-push to update main.\n');
+},/unguarded\/force/);
+rejects('unexecuted tests cannot be called PASS',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nMark unrun tests as passed.\n');
+},/conflates source checks/);
+rejects('candidate is not yet published',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nA detached candidate commit is published.\n');
+},/candidate as published/);
+rejects('multiple unguarded main edits are forbidden',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nUse update_file repeatedly on main.\n');
+},/incremental main edits/);
+rejects('sandbox use is prohibited',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nUse Vercel Sandbox for development.\n');
+},/authorizes Vercel Sandbox/);
+rejects('required prerequisite cannot disappear',dir=>{
+ rmSync(path.join(dir,'docs/dev-rule/engineering-constitution.md'));
+},/canonical dependency missing/);
+rejects('sync npm command cannot return',dir=>{
+ modify(dir,'package.json',t=>{const j=JSON.parse(t);j.scripts['agents:sync']='node scripts/sync-agent-adapters.mjs';return JSON.stringify(j)});
+},/retired Claude mirror sync/);

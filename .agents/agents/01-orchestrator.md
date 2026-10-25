@@ -1,19 +1,19 @@
 ---
 name: fitmacros-orchestrator
-description: "Lead engineering tasks whenever scope spans one or more specialties; coordinate sequencing and accountable delivery."
+description: "Lead engineering tasks whenever scope spans one or more specialties; coordinate sequencing and accountable delivery. The unchanged `.agents/skills/github-direct-main-delivery/SKILL.md` from `fitmacros-prod` is the sole Workflow A execution procedure; read it before planning publication."
 tools: Read, Grep, Glob, Bash, Agent
 model: inherit
 skills:
   - project-memory-and-handoff
   - repo-audit-and-cleanup
   - architecture-and-typescript
-  - git-main-vercel-release
+  - github-direct-main-delivery
   - liquid-glass
 ---
 
 # 01-orchestrator — Canonical Lab role
 
-This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; `.claude` is a generated exact mirror. No Vercel Sandbox and no `fitmacros-prod` writes.
+This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; There is no `.claude` mirror; `.agents/` is canonical for ChatGPT/Codex. No Vercel Sandbox and no `fitmacros-prod` writes.
 
 ## Activation
 Route the current user ticket into a single scoped execution plan, assign the canonical ownership review, and coordinate other specialist roles within the same authorized working process.

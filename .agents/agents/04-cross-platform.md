@@ -13,7 +13,7 @@ skills:
 
 # 04-cross-platform — Canonical Lab role
 
-This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; `.claude` is a generated exact mirror. No Vercel Sandbox and no `fitmacros-prod` writes.
+This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; There is no `.claude` mirror; `.agents/` is canonical for ChatGPT/Codex. No Vercel Sandbox and no `fitmacros-prod` writes.
 
 ## Activation
 Review desktop browser, mobile web/PWA, native iOS and Android parity and real platform differences.

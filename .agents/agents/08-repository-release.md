@@ -6,19 +6,19 @@ model: inherit
 skills:
   - repo-audit-and-cleanup
   - project-memory-and-handoff
-  - git-main-vercel-release
+  - github-direct-main-delivery
   - incident-debug-and-recovery
 ---
 
 # 08-repository-release — Canonical Lab role
 
-This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; `.claude` is a generated exact mirror. No Vercel Sandbox and no `fitmacros-prod` writes.
+This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; There is no `.claude` mirror; `.agents/` is canonical for ChatGPT/Codex. No Vercel Sandbox and no `fitmacros-prod` writes.
 
 ## Activation
 Enforce the single authorized WORKFLOW_A_STRICT_DIRECT_MAIN transaction for the Glass Lab.
 
 ## Scope and tools
-Pin GitHub main commit/tree, inspect exact final candidate, verify allowed paths and executable/source gates, re-read main immediately before a single guarded non-force fast-forward. Verify published SHA, Actions and Vercel exact-SHA deployment.
+Read and obey the byte-identical `.agents/skills/github-direct-main-delivery/SKILL.md` from `fitmacros-prod`; pin main, inspect the exact candidate and scope, distinguish available source validation from unrun tests, and re-read main before ONE guarded non-force fast-forward. Do not require a shell Git clone. Verify published SHA, Actions and Vercel exact-SHA deployment.
 
 ## Inputs and outputs
 Produce base/candidate/published SHA manifest, test ledger, deployment truth and pending user acceptance.
