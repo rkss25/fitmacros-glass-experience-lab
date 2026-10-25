@@ -1,16 +1,16 @@
 # Glass Lab — Quality Gates
 
-Mandatory delivery mode: `WORKFLOW_A_STRICT_DIRECT_MAIN`.
+Default delivery mode: Workflow A (ChatGPT Direct GitHub). Workflow B (Local GitHub-Connected Repo) is available only when explicitly selected by the user. Exactly one canonical workflow per implementation; no automatic fallback.
 
 Governing instructions: [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md). This is a **gate registry**, not a new UI specification or authorization.
 
 ## Before every governance release
 - Pin GitHub `main` SHA and exact base tree; ensure scope is Lab only.
-- Inspect the 8 canonical roles and 19 skills under `.agents/`, including the one exact-copy upstream `github-direct-main-delivery` skill and its three resolved prerequisite paths. Confirm `.claude/` and the obsolete sync generator are absent.
-- Use available executable governance checks (`npm run workflow:verify`, `npm run agents:verify`, `npm test`, `npm run audit`), and classify any unavailable runner as NOT TESTED. Verify the upstream skill's exact blob SHA `e263f21eb5a1d83814d8f521f7df4a473f70558b`; a connector source check is not an executed npm test.
+- Inspect the 8 canonical roles and 20 skills under `.agents/`, including BOTH exact-copied upstream workflow skills and their shared three resolved prerequisite paths. Confirm `.claude/` and the obsolete sync generator are absent.
+- Use available executable governance checks (`npm run workflow:verify`, `npm run agents:verify`, `npm test`, `npm run audit`), and classify any unavailable runner as NOT TESTED. Verify exact upstream Git blob hashes for Workflow A (`e263f21eb5a1d83814d8f521f7df4a473f70558b`) and Workflow B (`fbb513f43b0c3e73fa2c28b9d0978a5efcb4c9b2`); a connector source check is not an executed npm test.
 - Confirm ACTIVE documents contain no competing scope/workflow instructions. Archived dated notes have no executable authority.
 - Review changed path list, additions/deletions and exact candidate tree; recheck concurrent GitHub `main`.
-- One guarded non-force `main` commit, then verify exact GitHub SHA, GitHub Actions and the existing Git-linked Vercel deployment.
+- One authorized commit: A uses its guarded non-force `main` ref fast-forward; B uses its safe normal non-force Git push. Then verify exact GitHub SHA, Actions and the existing Git-linked Vercel deployment.
 
 ## Additional checks when changing application code
 `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm run data:verify`, `npm run build:web`; scoped rendered desktop and mobile web/PWA tests, accessibility/keyboard and negative interactions. Native iOS/Android behavior requires real device/simulator evidence. Never certify user visuals from source, CI or deployment checks.

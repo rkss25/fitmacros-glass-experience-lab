@@ -11,7 +11,7 @@ skills:
 
 # 05-domain-data — Canonical Lab role
 
-This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. `WORKFLOW_A_STRICT_DIRECT_MAIN` is mandatory. Dated historical status notes are not active authority; There is no `.claude` mirror; `.agents/` is canonical for ChatGPT/Codex. No Vercel Sandbox and no `fitmacros-prod` writes.
+This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and the current user ticket. Workflow A is the default; Workflow B requires explicit user selection. Follow only the selected canonical workflow skill; never automatically substitute B for A. Dated historical status notes are not active authority; There is no `.claude` mirror; `.agents/` is canonical for ChatGPT/Codex. No Vercel Sandbox and no `fitmacros-prod` writes.
 
 ## Activation
 Protect nutrition, food-log identity, units, reported/unknown nutrient semantics and historical goal state.

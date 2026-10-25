@@ -35,6 +35,26 @@ test('canonical governance source passes',()=>{
 rejects('upstream skill edit breaks exact byte identity',dir=>{
  modify(dir,'.agents/skills/github-direct-main-delivery/SKILL.md',t=>t+'\n// local edit\n');
 },/byte-for-byte/);
+rejects('Workflow B upstream skill edit breaks exact byte identity',dir=>{
+ modify(dir,'.agents/skills/github-connected-local-delivery/SKILL.md',t=>t+'\n// local edit\n');
+},/byte-for-byte/);
+rejects('Workflow B upstream skill cannot disappear',dir=>{
+ rmSync(path.join(dir,'.agents/skills/github-connected-local-delivery/SKILL.md'));
+},/canonical dependency missing/);
+rejects('Workflow A must remain default',dir=>{
+ modify(dir,'AGENTS.md',t=>t.replace('is the default','is one possible option'));
+},/Workflow A default not declared/);
+rejects('Workflow B requires explicit selection',dir=>{
+ modify(dir,'docs/DEVELOPMENT_WORKFLOWS.md',t=>t.replace(/explicit/gi,'optional'));
+},/Workflow B explicit user selection not declared/);
+rejects('universal A-only wording is rejected',dir=>{
+ modify(dir,'.agents/skills/liquid-glass/SKILL.md',t=>t.replace(
+  'Workflow A (`github-direct-main-delivery`) is the default',
+  'WORKFLOW_A_STRICT_DIRECT_MAIN is the sole Lab workflow'));
+},/universal A-only authority/);
+rejects('third competing workflow is rejected',dir=>{
+ modify(dir,'AGENTS.md',t=>t+'\nWorkflow C allows a custom release path.\n');
+},/third competing workflow authority/);
 rejects('Claude mirror may not return',dir=>mkdirSync(path.join(dir,'.claude/agents'),{recursive:true}),/obsolete mirror/);
 rejects('competing release skill may not return',dir=>mkdirSync(path.join(dir,'.agents/skills/git-main-vercel-release'),{recursive:true}),/competing release/);
 rejects('Workflow A does not require a shell clone',dir=>{

@@ -1,6 +1,6 @@
 ---
 name: fitmacros-incremental-delivery
-description: Lab prerequisite for safe scoped implementation; publication is exclusively governed by the unchanged canonical GitHub Direct delivery skill.
+description: Shared Lab prerequisite for safe scoped implementation under exactly one user-selected upstream delivery skill (A default; B explicit opt-in).
 ---
 
 # Glass Lab incremental delivery
@@ -9,27 +9,27 @@ description: Lab prerequisite for safe scoped implementation; publication is exc
 For explicitly authorized implementation after the development-alignment prerequisite.
 
 ## Prerequisites
-Read `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/dev-rule/engineering-constitution.md`, `../fitmacros-development-alignment/SKILL.md` and the unchanged `../github-direct-main-delivery/SKILL.md`.
+Read `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/dev-rule/engineering-constitution.md`, `../fitmacros-development-alignment/SKILL.md` and the selected unchanged canonical skill: `../github-direct-main-delivery/SKILL.md` by default (A) or `../github-connected-local-delivery/SKILL.md` only when explicitly requested (B).
 
 ## Procedure
-1. Fetch complete relevant files at one pinned current GitHub `main` SHA.
+1. Reconcile complete relevant source under the selected skill: pin current GitHub `main` for A, or inspect the user's real local checkout plus live `origin/main` for explicitly selected B.
 2. Make only approved changes; preserve existing shared owner, consumers and unrelated Lab application behavior.
 3. Review exact file list and negative assertions for unwanted design, source, generated artifacts and schema drift.
 4. Run executable tests if a suitable execution environment exists. Do not report unrun local npm tests as PASS.
-5. Follow ONLY the canonical skill for complete blobs, candidate tree, detached candidate, comparison, concurrency guard, ONE non-force update and verification.
+5. Follow ONLY the selected upstream canonical skill: A uses complete Git blobs/tree, detached candidate, concurrency check and ONE guarded non-force ref update; explicitly selected B preserves local changes, validates locally and uses one safe ordinary non-force Git push. Never activate both or switch automatically.
 6. Report GitHub CI, existing Vercel deployment, native QA and user approval separately.
 
 ## Output
 Proposed changes, owners, actual validation evidence and publication record.
 
 ## Acceptance
-Bounded, verified single direct-to-main commit without PR/branch or product regressions.
+Bounded, verified single safe commit to `main` through exactly the authorized workflow, without PR/branch, force push or product regressions.
 
 ## Recovery
 On a moved HEAD or known mandatory failure, halt publication; preserve newer valid source and revalidate.
 
 ## Anti-pattern
-Do not define an alternative GitHub release method, demand a git clone, activate Workflow B, or substitute sandbox development.
+Do not define a third GitHub release method, demand a git clone for A, automatically activate Workflow B, or substitute sandbox development. B needs explicit user selection.
 
 ## Example
-A governance-only correction updates agent routing and validators without touching app code and delivers one guarded GitHub Direct commit.
+A governance-only correction updates agent routing and validators without touching app code and delivers via default A's guarded Git-object transaction, unless the user explicitly selected B's safe local-Git delivery.

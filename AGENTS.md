@@ -1,13 +1,13 @@
 # fitmacros Glass Experience Lab — Agent Entry Point
 
-**Workflow A execution authority:** [the unchanged `github-direct-main-delivery` skill](.agents/skills/github-direct-main-delivery/SKILL.md), copied byte-for-byte from `rkss25/fitmacros-prod`. [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md) governs Lab-specific boundaries; the user's current explicit scope comes first. `WORKFLOW_A_STRICT_DIRECT_MAIN` is an alias for **ChatGPT Direct GitHub**, not a separate procedure. Do not follow older "LATEST"/"ACTIVE" banners or conflicting task instructions in dated documents.
+**Canonical workflows:** [Workflow A — ChatGPT Direct GitHub](.agents/skills/github-direct-main-delivery/SKILL.md) is the default; [Workflow B — Local GitHub-Connected Repo](.agents/skills/github-connected-local-delivery/SKILL.md) is used only when the user explicitly selects it. Both skills are byte-for-byte copies from `rkss25/fitmacros-prod`. [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md) governs Lab-specific boundaries; the user's current explicit scope comes first. `WORKFLOW_A_STRICT_DIRECT_MAIN` is a legacy alias for the default Workflow A, not a third workflow. Never automatically switch to Workflow B when A has a tooling problem. Do not follow older "LATEST"/"ACTIVE" banners or conflicting task instructions in dated documents.
 
 ## Mandatory startup
-1. Pin the live GitHub `rkss25/fitmacros-glass-experience-lab` `main` commit and tree; inspect actual source at that exact revision.
+1. Identify the user-selected workflow (A by default; B only by explicit selection). For A, pin live GitHub `main` commit and tree; for B, inspect the user's real local checkout, branch, status and live `origin/main`. Inspect actual source at the verified revision.
 2. Read [the constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [workflow](docs/DEVELOPMENT_WORKFLOWS.md), and current user ticket. Read only topic-specific locked contracts applicable to the ticket.
-3. Route through `.agents/agents/01-orchestrator.md`; activate focused canonical skills. For any Workflow A publication, read `.agents/skills/github-direct-main-delivery/SKILL.md` and its three prerequisites. Identify shared owner, affected consumers, permitted files and protected boundaries before modification.
-4. Keep `fitmacros-prod` read-only. Do not create Vercel Sandbox, branch, PR, alternate environment or multiple updates to `main`. A detached candidate commit (not a published commit) IS required by canonical Workflow A.
-5. Implement the authorized scope with complete files at pinned SHA; run available proportionate validation, report unrun tests honestly, check the exact candidate tree/commit and perform ONE guarded non-force update to `main` using the canonical skill. CI/deploy/user review are separate.
+3. Route through `.agents/agents/01-orchestrator.md`; activate focused canonical skills. Read exactly the selected workflow skill (`github-direct-main-delivery` for A or `github-connected-local-delivery` for B) and its shared three prerequisites. Identify shared owner, affected consumers, permitted files and protected boundaries before modification.
+4. Keep `fitmacros-prod` read-only. Do not create Vercel Sandbox, branch, PR, unapproved cloud development environment or multiple updates to `main`. An explicitly user-selected Workflow B local checkout is not an unapproved environment. A detached candidate commit (not a published commit) is required only by canonical Workflow A; Workflow B uses its own non-force local Git push.
+5. Implement only the authorized scope using the selected canonical workflow: A builds full pinned-SHA blobs, candidate tree and detached commit before one guarded non-force main update; B preserves local work, runs applicable local tests and uses one safe non-force push. Never run both workflows for one delivery. Report unrun tests and separate CI/deploy/user review honestly. CI/deploy/user review are separate.
 
 ## Canonical role routing
 - `01-orchestrator`: scope, precedence and sequencing
@@ -19,7 +19,7 @@
 - `07-independent-qa`: negative cases, honest validation and regressions
 - `08-repository-release`: exact tree, guarded `main` publication and deployment truth
 
-The 19 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agent skills. The previous competing release skill is retired, replaced by the exact upstream `github-direct-main-delivery` skill and its two minimal Lab prerequisites. The 8 roles remain under `.agents/agents`. There is NO `.claude` mirror or sync command. Run `npm run agents:verify` when executable.
+The 20 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agent skills. The retired competing release skill stays removed; the original upstream A and B delivery skills share the two existing Lab-specific prerequisites. The 8 roles remain under `.agents/agents`. There is NO `.claude` mirror or sync command. Run `npm run agents:verify` when executable.
 
 ## Active topic references (only when relevant)
 - [Current interaction and theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md)
@@ -31,4 +31,4 @@ The 19 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agen
 The existing dated documents, session learnings, rejected attempts, prior statuses and handoffs remain historical evidence. They cannot independently authorize implementation, override the constitution or claim user visual acceptance.
 
 ## Release rule
-One pinned source, one scope, Git blobs and candidate tree, one detached candidate commit, compare and validate, concurrency recheck, then ONE guarded non-force fast-forward of `main`; verify GitHub Actions and Vercel at the exact published SHA. Unexecuted tests are NOT TESTED. Never replace the user visual decision with build success.
+Use only the user-selected canonical procedure: default A builds one pinned Git-object candidate and performs ONE guarded non-force main fast-forward; explicitly selected B validates in the real local checkout and uses a safe non-force push. Verify source, concurrency, actual CI and existing Vercel status separately. Unexecuted tests are NOT TESTED. Never replace the user visual decision with build success.

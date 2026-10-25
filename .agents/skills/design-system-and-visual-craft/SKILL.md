@@ -5,7 +5,7 @@ description: "Use when adding tokens, components, typography, icons, motion or r
 
 # Canonical design-system-and-visual-craft skill
 
-**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks and status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks and status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
 Use when adding tokens, components, typography, icons, motion or reviewing consistency.

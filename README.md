@@ -2,9 +2,9 @@
 
 This is an interactive cross-platform Lab using realistic **local demo data**, not the production fitmacros application. GitHub `rkss25/fitmacros-glass-experience-lab` `main` is the source of truth.
 
-**Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [exclusive Workflow A](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
+**Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [two selectable workflows (A default)](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
 
-**Release method:** [canonical ChatGPT Direct GitHub Workflow A](.agents/skills/github-direct-main-delivery/SKILL.md), copied unchanged from fitmacros-prod. Pin live `main`, construct complete Git blobs/tree, create one detached candidate commit, review/concurrency check, then ONE guarded non-force direct-main update. No required shell clone, Vercel Sandbox, feature branch, PR or production write. Vercel is only the existing Git-linked post-commit deployment. Browser/native tests and user visual acceptance are separate.
+**Release methods:** [Workflow A — ChatGPT Direct GitHub](.agents/skills/github-direct-main-delivery/SKILL.md) is the default and uses complete pinned Git objects followed by ONE guarded non-force main update; [Workflow B — Local GitHub-Connected Repo](.agents/skills/github-connected-local-delivery/SKILL.md) is used only on explicit user selection and uses the user's real local checkout, local validation and safe non-force push. Both exact-copied original skills govern their own execution. Never use B as automatic A fallback. No required shell clone for A, Vercel Sandbox, feature branch, PR or production write. Vercel is only the existing Git-linked post-commit deployment. Browser/native tests and user visual acceptance are separate.
 
 ## Local execution when available
 
@@ -26,6 +26,6 @@ Web routes include `/`, `/onboarding`, `/today`, `/food-log`, `/insights`, `/lib
 
 ## Agent ownership
 
-The 8 canonical agent files and 19 canonical skills live under `.agents/`. `.claude/` mirrors have been retired. The orchestrator routes specialization, independent QA evaluates evidence, and release review enforces the one-commit workflow. Run `npm run agents:verify` and `npm run workflow:verify` when Node execution is available.
+The 8 canonical agent files and 20 canonical skills live under `.agents/`. `.claude/` mirrors have been retired. The orchestrator routes specialization, independent QA evaluates evidence, and release review enforces the selected canonical one-commit workflow. Run `npm run agents:verify` and `npm run workflow:verify` when Node execution is available.
 
 **Status claims:** GitHub CI, existing Vercel deployment, browser/PWA results, native iOS/Android results and USER VISUAL ACCEPTANCE must be reported individually. Old commit-specific READY or visual rejection notes are not current evidence.

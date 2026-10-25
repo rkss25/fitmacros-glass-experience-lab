@@ -5,13 +5,13 @@ description: "Use after UI work or before release, independently from the maker.
 
 # Canonical visual-accessibility-functional-qa skill
 
-**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. `WORKFLOW_A_STRICT_DIRECT_MAIN` is the sole Lab workflow. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
 Use after UI work or before release, independently from the maker.
 
 ## Prerequisites
-Get the current working-copy source and approved scope; use Playwright, real browser or devices only **if already available**. Follow **WORKFLOW_A_STRICT_DIRECT_MAIN**: do not install/provision additional browser sandboxes or require a second branch/commit as an optional QA prerequisite.
+Get the current working-copy source and approved scope; use Playwright, real browser or devices only **if already available**. Follow the user-selected canonical Workflow A (default) or Workflow B (explicit selection) without changing it for QA. Do not install/provision additional browser sandboxes or require a second branch/commit as an optional QA prerequisite.
 
 ## Lab two-stage acceptance (20 October 2026)
 Before the single direct-main Lab commit, review changed code and use existing desktop/mobile screenshot, functionality, focus, keyboard and console checks where available. Fix **known** serious defects. When runtime tools are unavailable, mark them **NOT TESTED**; do not create branches, detached rehearsal commits or extra browser/sandbox environments. After Vercel, let the user promptly evaluate the actual Lab. Only explicit user feedback can mark **VISUAL ACCEPTED**. Do not confuse BUILDING or READY with user acceptance.
@@ -32,7 +32,7 @@ Every critical task functions and no introduced touched-scope visual/accessibili
 Create concise repro and minimal regression spec; re-run same evidence after correction.
 
 ## Anti-pattern
-Do not approve actual device/visual quality from source review alone, invent a second agent's signature or delay Workflow A for an unavailable optional runtime.
+Do not approve actual device/visual quality from source review alone, invent a second agent's signature or delay the selected workflow for an unavailable optional runtime.
 
 ## Example
 Mobile keyboard opens on food search without covering results or bottom actions.

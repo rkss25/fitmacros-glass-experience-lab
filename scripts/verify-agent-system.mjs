@@ -3,7 +3,7 @@ import path from 'node:path';
 const must = (ok, why) => { if (!ok) throw new Error(why); };
 const read = (p) => readFileSync(p, 'utf8');
 const roles = ['01-orchestrator','02-experience','03-design-system','04-cross-platform','05-domain-data','06-backend-security','07-independent-qa','08-repository-release'];
-const skills = ['repo-audit-and-cleanup','project-memory-and-handoff','architecture-and-typescript','apple-hig-ux','design-system-and-visual-craft','adaptive-cross-platform-ui','auth-and-onboarding-flows','nutrition-and-food-logging','firebase-sync-security','food-catalog-and-ai-boundaries','native-integrations','visual-accessibility-functional-qa','performance-cost-and-reliability','github-direct-main-delivery','fitmacros-development-alignment','fitmacros-incremental-delivery','incident-debug-and-recovery','icon-system-design','liquid-glass'];
+const skills = ['repo-audit-and-cleanup','project-memory-and-handoff','architecture-and-typescript','apple-hig-ux','design-system-and-visual-craft','adaptive-cross-platform-ui','auth-and-onboarding-flows','nutrition-and-food-logging','firebase-sync-security','food-catalog-and-ai-boundaries','native-integrations','visual-accessibility-functional-qa','performance-cost-and-reliability','github-direct-main-delivery','github-connected-local-delivery','fitmacros-development-alignment','fitmacros-incremental-delivery','incident-debug-and-recovery','icon-system-design','liquid-glass'];
 export function frontmatter(s) {
   const match = /^---\n([\s\S]*?)\n---\n/.exec(s);
   if (!match) throw new Error('Missing YAML frontmatter');
@@ -13,7 +13,7 @@ export function frontmatter(s) {
 }
 function main() {
   must(readdirSync('.agents/agents').filter(x=>x.endsWith('.md')).length===8,'Exactly eight canonical role files required');
-  must(readdirSync('.agents/skills',{withFileTypes:true}).filter(x=>x.isDirectory()).length===19,'Exactly nineteen canonical skill directories required');
+  must(readdirSync('.agents/skills',{withFileTypes:true}).filter(x=>x.isDirectory()).length===20,'Exactly twenty canonical skill directories required');
   for (const role of roles) {
     const src='.agents/agents/'+role+'.md';
     must(existsSync(src), 'Missing '+src);
@@ -27,7 +27,11 @@ function main() {
     must(existsSync(file),'Missing '+file);
     const s=read(file),fm=frontmatter(s);
     must(fm.name===skill,'Skill name mismatch '+skill);
-    for(const section of ['## Trigger','## Prerequisites','## Procedure','## Output','## Acceptance','## Recovery','## Anti-pattern','## Example']) must(s.includes(section),skill+' lacks '+section);
+    // The two unmodified production skills have native upstream section shapes.
+    // verify-workflow-contract.mjs independently enforces their exact Git blob hashes.
+    if(!['github-direct-main-delivery','github-connected-local-delivery'].includes(skill)){
+      for(const section of ['## Trigger','## Prerequisites','## Procedure','## Output','## Acceptance','## Recovery','## Anti-pattern','## Example']) must(s.includes(section),skill+' lacks '+section);
+    }
   }
   for(const file of ['AGENTS.md','README.md','docs/PRODUCT_CONTRACT.md','docs/HANDOFF.md','docs/ARCHITECTURE.md','docs/DECISIONS.md','docs/QUALITY_GATES.md','docs/CURRENT_STATE.md']) must(existsSync(file),'Missing '+file);
   for(const p of ['AGENTS.md','README.md','docs/PRODUCT_CONTRACT.md']) {
@@ -46,7 +50,8 @@ function main() {
   for(const file of ['docs/dev-rule/engineering-constitution.md',
     '.agents/skills/fitmacros-development-alignment/SKILL.md',
     '.agents/skills/fitmacros-incremental-delivery/SKILL.md',
-    '.agents/skills/github-direct-main-delivery/SKILL.md']) must(existsSync(file),'Missing exact upstream skill prerequisite: '+file);
-  console.log('PASS 8 agents, 19 canonical skills, links, upstream dependency paths, no Claude mirrors or competing release skill');
+    '.agents/skills/github-direct-main-delivery/SKILL.md',
+    '.agents/skills/github-connected-local-delivery/SKILL.md']) must(existsSync(file),'Missing exact upstream skill prerequisite: '+file);
+  console.log('PASS 8 agents, 20 canonical skills, both upstream skill paths, links, prerequisites and no Claude mirrors or competing release skill');
 }
 if(process.argv[1] && path.resolve(process.argv[1])===path.resolve('scripts/verify-agent-system.mjs')) { try{ main(); }catch(e){ console.error('FAIL '+e.message);process.exit(1); } }
