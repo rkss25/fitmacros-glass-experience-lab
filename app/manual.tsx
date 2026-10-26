@@ -5,7 +5,7 @@ import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
-import {Button,Chip,Field,FormGroupLabel,Panel} from '../src/ui/kit';
+import {Button,ChoiceOptions,Field,FormGroupLabel,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal} from '../src/ui/ModalPresentation';
@@ -52,9 +52,8 @@ export default function ManualFood(){
    </View>
    <Text style={{fontSize:12,color:colors.muted}}>Other nutrients remain unknown (not zero) unless verified.</Text>
    <FormGroupLabel>Meal</FormGroupLabel>
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-    {meals.map(m=><Chip key={m} selected={meal===m} label={m} onPress={()=>setMeal(m)}/>)}
-   </View>
+   <ChoiceOptions options={meals.map(m=>({value:m,label:m}))}
+    selected={meal} onChange={setMeal}/>
    {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
    <Button title="Save manual food" testID="save-manual-food" onPress={save}/>
   </Panel>

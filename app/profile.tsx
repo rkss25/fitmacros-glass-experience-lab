@@ -2,13 +2,13 @@ import React,{useState} from 'react';
 import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,targetsForDay,validateProfile} from '../src/domain/logic';
-import type {Activity,Profile as ProfileData} from '../src/domain/types';
-import {Button,Chip,Field,FormGroupLabel} from '../src/ui/kit';
+import type {Profile as ProfileData} from '../src/domain/types';
+import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
+import {bmrSexChoices,settingsActivityChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 import {colors} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
 
-const activities:Activity[]=['sedentary','light','moderate','very'];
 function Info({label,value}:{label:string;value:string}){
  return <View style={{minHeight:47,justifyContent:'center',gap:4}}>
   <Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
@@ -55,10 +55,8 @@ export default function Profile(){
     <Field label="Date of Birth (YYYY-MM-DD)" value={draft.birthday}
      onChangeText={v=>update('birthday',v)} autoCapitalize="none"/>
     <FormGroupLabel>BMR Calculation Sex</FormGroupLabel>
-    <View style={{flexDirection:'row',gap:8}}>
-     {(['female','male'] as const).map(v=><Chip key={v} label={v==='female'?'Female':'Male'}
-      selected={draft.bmrCalculationSex===v} onPress={()=>update('bmrCalculationSex',v)}/>)}
-    </View>
+    <ChoiceOptions options={bmrSexChoices} selected={draft.bmrCalculationSex} wrap={false}
+     onChange={v=>update('bmrCalculationSex',v)}/>
    </>:<>
     <Info label="Name" value={live.name||'Demo User'}/>
     <Info label="Date of Birth" value={live.birthday}/>
@@ -78,10 +76,8 @@ export default function Profile(){
     <Field label="Height (cm)" value={height} onChangeText={v=>{setHeight(v);setSaved(false);}}
      keyboardType="decimal-pad"/>
     <FormGroupLabel>Activity Level</FormGroupLabel>
-    <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-     {activities.map(a=><Chip key={a} label={a==='very'?'Very Active':a[0]!.toUpperCase()+a.slice(1)}
-      selected={draft.activity===a} onPress={()=>update('activity',a)}/>)}
-    </View>
+    <ChoiceOptions options={settingsActivityChoices} selected={draft.activity}
+     onChange={a=>update('activity',a)}/>
    </>:<>
     <Info label="Current Weight" value={live.weightKg+' kg'}/>
     <Info label="Height" value={live.heightCm+' cm'}/>

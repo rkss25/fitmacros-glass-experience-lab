@@ -40,6 +40,20 @@ export function Chip({label,selected,onPress}:{label:string;selected:boolean;onP
   <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent,fontWeight:'700'}]}>{label}</Text>
  </MatteAction>;
 }
+/**
+ * Single-select chip row for the Lab's form pages.
+ * Keep selection and press behavior inside the existing Chip/MatteAction owner.
+ * Text, order, selection state and onChange remain screen-controlled.
+ */
+export type ChoiceOption<T extends string|number>={value:T;label:string};
+export function ChoiceOptions<T extends string|number>({options,selected,onChange,wrap=true}:{
+ options:readonly ChoiceOption<T>[];selected:T;onChange:(value:T)=>void;wrap?:boolean;
+}){
+ return <View style={{flexDirection:'row',flexWrap:wrap?'wrap':undefined,gap:8}}>
+  {options.map(option=><Chip key={String(option.value)} label={option.label}
+   selected={selected===option.value} onPress={()=>onChange(option.value)}/>)}
+ </View>;
+}
 export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  useAppearance();
  return <View style={[styles.panel,{backgroundColor:colors.paper},style]}>{children}</View>;

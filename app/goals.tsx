@@ -1,9 +1,9 @@
 import React,{useState} from 'react';
-import {View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,estimateTargets,targetsForDay,validateProfile} from '../src/domain/logic';
-import type {Activity,Goal,Profile,Targets} from '../src/domain/types';
-import {Button,Chip,Field,FormGroupLabel} from '../src/ui/kit';
+import type {Goal,Profile,Targets} from '../src/domain/types';
+import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
+import {settingsActivityChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 
 const goals:{value:Goal;label:string}[]=[
@@ -58,10 +58,7 @@ export default function Goals(){
  return <SettingsPage route="/goals" title="Goals">
   <SettingsCard title="Goal & Timeframe">
    <FormGroupLabel>Primary Goal</FormGroupLabel>
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-    {goals.map(g=><Chip key={g.value} label={g.label} selected={profile.goal===g.value}
-     onPress={()=>changeGoal(g.value)}/>)}
-   </View>
+   <ChoiceOptions options={goals} selected={profile.goal} onChange={changeGoal}/>
    {profile.goal!=='maintain'&&<>
     <Field label="Target Weight (kg)" keyboardType="decimal-pad" value={weight}
      onChangeText={v=>{setWeight(v);setSaved(false);}}/>
@@ -71,12 +68,8 @@ export default function Goals(){
    <HelperText>Saving updates the current active targets without rewriting earlier Food Logs.</HelperText>
   </SettingsCard>
   <SettingsCard title="Activity Level">
-   <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-    {(['sedentary','light','moderate','very'] as Activity[]).map(a=><Chip key={a}
-     label={a==='very'?'Very Active':a[0]!.toUpperCase()+a.slice(1)}
-     selected={profile.activity===a}
-     onPress={()=>{setProfile(p=>({...p,activity:a}));setSaved(false);}}/>)}
-   </View>
+   <ChoiceOptions options={settingsActivityChoices} selected={profile.activity}
+    onChange={a=>{setProfile(p=>({...p,activity:a}));setSaved(false);}}/>
   </SettingsCard>
   <SettingsCard title="Nutrition Targets">
    <HelperText>Targets apply from the save date. Choose recommended values or enter your own.</HelperText>
