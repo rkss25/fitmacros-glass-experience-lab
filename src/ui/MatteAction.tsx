@@ -27,7 +27,9 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  useAppearance();
  const isSelected=accessibilityState?.selected??accessibilityState?.checked??false;
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
- const {color,trigger,release,runAction}=useMattePress(150,rest,pressed);
+ const settleBeforeAction=feedback==='darken'&&(kind==='selection'||
+  (kind==='row'&&(surface==='floating'||surface==='modal-card')));
+ const {color,trigger,release,runAction}=useMattePress(150,rest,pressed,settleBeforeAction);
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
   disabled={disabled} onPressIn={feedback==='none'?undefined:trigger}

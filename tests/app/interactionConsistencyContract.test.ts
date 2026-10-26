@@ -74,8 +74,10 @@ test('glass shine stays separate; widgets and food entries darken',()=>{
  assert.doesNotMatch(header,/rgba\(255,255,255,\.52/);
  assert.doesNotMatch(glass,/#1F2B35|rgba\(31,43,53/);
  try{
+  applyAppearancePalette(false);
+  assert.equal(pressOverlayFill,'rgba(255,255,255,.42)');
   applyAppearancePalette(true);
-  assert.equal(pressOverlayFill,'rgba(255,255,255,.15)');
+  assert.equal(pressOverlayFill,'rgba(255,255,255,.18)');
   assert.equal(colors.cardPressed,'#17171A');
   assert.ok(brightness(colors.cardPressed)<brightness(cardFill));
  }finally{applyAppearancePalette(false);}

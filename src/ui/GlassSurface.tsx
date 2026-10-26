@@ -123,7 +123,8 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  const rimStrength=variant==='selection'||variant==='tabHighlight'?0.78:
   variant==='accent'||variant==='destructive'?0.82:1;
  return <View {...props} style={[fallback,style]}>
-  {shine&&variant!=='solidAccent'&&!reduced&&<Animated.View pointerEvents="none" style={{
+  {/* Luminous response shares this existing glass material; never an opaque matte press plane. */}
+  {shine&&!reduced&&<Animated.View pointerEvents="none" style={{
    position:'absolute',top:1,bottom:1,left:1,right:1,borderRadius:Math.max(0,radius-1),
    opacity:shine,backgroundColor:pressOverlayFill
   }}/>}
@@ -154,7 +155,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;
 }){
- const {scale,shine,trigger,release,runAction}=usePressPop();
+ const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true});
  const [held,setHeld]=useState(false);
  const [expansion]=useState(()=>new Animated.Value(0));
  const grow=(expanded:boolean)=>{

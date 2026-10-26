@@ -5,13 +5,14 @@ import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effec
 /** Shared glass-only touch response: preserve an observable bloom on a quick tap.
  * Use runAction for navigation, dismissal and menu opening so the feedback is not
  * unmounted before users can see it. No vertical displacement or global shrink. */
-export function usePressPop({minimumMs=155,nativeGrowth=false}:{
- minimumMs?:number;nativeGrowth?:boolean;
+export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false}:{
+ minimumMs?:number;nativeGrowth?:boolean;queueActions?:boolean;
 }={}){
  const [scale]=useState(()=>new Animated.Value(1));
  const [shine]=useState(()=>new Animated.Value(0));
  const pressedAt=useRef(0),releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const actionTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const queuedTimers=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const reduced=useRef(false);
  const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
  useEffect(()=>{
@@ -22,6 +23,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
    alive=false;sub.remove();
    if(releaseTimer.current)clearTimeout(releaseTimer.current);
    if(actionTimer.current)clearTimeout(actionTimer.current);
+   for(const timer of queuedTimers.current)clearTimeout(timer);
+   queuedTimers.current.clear();
    scale.stopAnimation();shine.stopAnimation();
   };
  },[scale,shine]);
@@ -52,6 +55,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
  const cancel=()=>{
   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
   if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
+  for(const timer of queuedTimers.current)clearTimeout(timer);
+  queuedTimers.current.clear();
   pressedAt.current=0;
   reset();
  };
@@ -62,6 +67,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
   const recover=()=>{
    if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
    if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
+   for(const timer of queuedTimers.current)clearTimeout(timer);
+   queuedTimers.current.clear();
    pressedAt.current=0;
    scale.stopAnimation();shine.stopAnimation();
    scale.setValue(1);shine.setValue(0);
@@ -75,10 +82,13 @@ export function usePressPop({minimumMs=155,nativeGrowth=false}:{
  },[scale,shine]);
  const runAction=(action:()=>void)=>{
   if(!pressedAt.current)trigger(); // accessibility activation without touch down
-  if(actionTimer.current)clearTimeout(actionTimer.current);
+  if(!queueActions&&actionTimer.current)clearTimeout(actionTimer.current);
   const delay=remaining();
   if(delay===0)action();
-  else actionTimer.current=setTimeout(()=>{actionTimer.current=null;action();},delay);
+  else if(queueActions){
+   const timer=setTimeout(()=>{queuedTimers.current.delete(timer);action();},delay);
+   queuedTimers.current.add(timer);
+  }else actionTimer.current=setTimeout(()=>{actionTimer.current=null;action();},delay);
  };
  return {scale,shine,trigger,release,cancel,runAction,minimumMs};
 }

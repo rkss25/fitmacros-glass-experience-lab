@@ -3,11 +3,11 @@ import {AccessibilityInfo,Animated,Easing} from 'react-native';
 import {cardFill,colors} from './tokens';
 
 /** Flat content response: gentle visible dimming, never glass growth or blur. */
-export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed){
+export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed,settleBeforeAction=false){
  const [tone]=useState(()=>new Animated.Value(0));
  const pressedAt=useRef(0);
  const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const actionTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const actionTimers=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const reduced=useRef(false);
  useEffect(()=>{
   let active=true;
@@ -15,7 +15,8 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
   const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduced.current=v;});
   return ()=>{active=false;sub.remove();
    if(releaseTimer.current)clearTimeout(releaseTimer.current);
-   if(actionTimer.current)clearTimeout(actionTimer.current);
+   for(const timer of actionTimers.current)clearTimeout(timer);
+   actionTimers.current.clear();
    tone.stopAnimation();
   };
  },[tone]);
@@ -36,10 +37,12 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  };
  const runAction=(callback:()=>void)=>{
   if(!pressedAt.current)trigger();
-  if(actionTimer.current)clearTimeout(actionTimer.current);
-  const delay=remaining();
-  if(delay)actionTimer.current=setTimeout(()=>{actionTimer.current=null;callback();},delay);
-  else callback();
+  // Selection changes happen only AFTER the active surface fades back to rest.
+  // Every rapid tap is dispatched; later taps never cancel earlier callbacks.
+  const delay=remaining()+(settleBeforeAction&&!reduced.current?190:0);
+  if(!delay){callback();return;}
+  const timer=setTimeout(()=>{actionTimers.current.delete(timer);callback();},delay);
+  actionTimers.current.add(timer);
  };
  const color=tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});
  return {color,trigger,release,runAction};

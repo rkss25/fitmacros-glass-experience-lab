@@ -36,3 +36,6 @@ Never imitate Apple system glass with fake overdraw on native. Never apply glass
 
 ## Example
 A neutral-filled Delete confirmation button lightens its existing shape and keeps red text; menu rows darken individually; X/Back/header actions use glass feedback; flat arrows grow without a filled background; bottom navigation stays protected.
+
+## Approved pressed-light and glyph correction, 26 October
+Do not infer glass optics from neutral matte colors. The shared `pressOverlayFill` used by fallback GlassSurface and localized header-action shine must be translucent luminous white, never gray/opaque pressed fill. Preserve the resting rim paths and native-iOS real Liquid Glass. Both quiet and solid-accent glass controls must visibly illuminate; flat icons must never use this overlay. `FlatIconAction.useFlatIconMotion` is the canonical standalone glyph-motion owner (centered grow-and-return, visible ~1.18x peak, NO button fill); anchored meal ellipsis shares it. MatteAction selected options delay selection changes until pressed release completes in its ONE surface plane; never stack a second selected/pressed layer. WidgetManager measurement-based rounded FLIP is a specialized exception, NOT a generic list animation. Audit ALL equivalents, verify repeated taps and Reduce Motion; source checks cannot claim browser/native/user visual success.

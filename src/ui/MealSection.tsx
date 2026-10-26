@@ -11,7 +11,7 @@ import type {Rect} from './modalGeometry';
 
 import {useMattePress} from './useMattePress';
 import {MatteAction} from './MatteAction';
-import {usePressPop} from './usePressPop';
+import {useFlatIconMotion} from './FlatIconAction';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
@@ -63,8 +63,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  const [entryMenu,setEntryMenu]=useState<LogEntry|null>(null);
  const [entryAnchor,setEntryAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
- const {scale:moreScale,trigger:moreDown,release:moreUp,runAction:moreAction}=usePressPop({nativeGrowth:true});
- const smallMore=moreScale.interpolate({inputRange:[1,1.13],outputRange:[1,1.07],extrapolate:'clamp'});
+ const {glyphScale:smallMore,trigger:moreDown,release:moreUp,runAction:moreAction}=useFlatIconMotion();
  const closeMenus=()=>{setMenuOpen(false);setEntryMenu(null);};
  const openBulk=(x:number,y:number)=>{
   if(menuOpen){setMenuOpen(false);return;}

@@ -11,7 +11,8 @@ export let flatTrackFill=cardFill;
 export let flatSelectionColor='rgba(100,108,117,.24)';
 export let flatSelectionSolid='#CACDD1';
 /** One neutral, flat selection material for bottom nav, period tabs and compact selectors. */
-export let pressOverlayFill='rgba(66,75,86,.15)';
+/** Glass-only pressed illumination: translucent light, not neutral matte shading. */
+export let pressOverlayFill='rgba(255,255,255,.42)';
 /** Theme-aware field fill; unlike action green, fields carry no semantic color. */
 export let searchFieldFill='#E9ECEA';
 // Only intentional press feedback darkens matte content, never an idle card.
@@ -96,7 +97,7 @@ export function applyAppearancePalette(dark:boolean){
  cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;
  flatSelectionColor=dark?'rgba(5,5,7,.42)':'rgba(100,108,117,.24)';
  flatSelectionSolid=dark?'#151518':'#CACDD1';
- pressOverlayFill=dark?'rgba(255,255,255,.15)':'rgba(66,75,86,.15)';
+ pressOverlayFill=dark?'rgba(255,255,255,.18)':'rgba(255,255,255,.42)';
  searchFieldFill=dark?'#242427':'#E9ECEA';
  fixedModalFill=dark?'#1C1C1E':colors.canvas;
  fixedModalCardFill=dark?'#2C2C2F':cardFill;

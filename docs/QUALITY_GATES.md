@@ -25,3 +25,6 @@ Classify shared responsibility, inspect consumers, identify duplicate or faux-sh
 
 ## Reporting
 Each gate is PASS / FAIL / SKIPPED / NOT TESTED with evidence, not a blanket "validated". A known material source failure stops publication. Vercel READY and USER VISUAL ACCEPTANCE are independent states. A governance-only release does not itself validate or visually approve any application screen.
+
+## Interaction hardening gate — 26 October
+For the 18-role Approved Interaction Reset, a source match alone cannot close user-visible defects. Correct the shared owner, enumerate every equivalent consumer, check intentional negative cases (text/chips/disclosure/period/date/modal/bottom navigation MUST NOT gain fill), and positive cases (widgets, logged rows, menu and dropdown rows darken; neutral confirmations lighten; active widget reorder highlights ONE rounded surface; glass buttons illuminate; flat glyphs grow). Verify quick tap, repeated tap, first-frame, release, selected/unselected, both themes, Reduce Motion and disabled states. Keep source, executed npm, rendered browser, native iOS/Android, linked Vercel READY and user visual approval evidence separate. If an execution environment is unavailable, mark the corresponding gate NOT TESTED and never retrofit a passing claim.

@@ -17,7 +17,6 @@ import {PeriodNavPill} from '../src/ui/PeriodNavPill';
 import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
 import {chartIntervals,entriesInRange,foodContributors,macroDistribution,
  macroStacksForIntervals,type Period} from '../src/ui/widgetMath';
-import {usePressPop} from '../src/ui/usePressPop';
 
 const validMetrics:Set<string>=new Set(['weight','entries','streak','combined_macros',...nutrientKeys]);
 const horizons:Period[]=['Weekly','Monthly','Yearly'];
@@ -67,16 +66,12 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
   </Text>}
  </View>;
 }
+/** Period tabs keep only their existing persistent selection and glide. */
 function PeriodTab({name,selected,onPress}:{name:Period;selected:boolean;onPress:()=>void}){
- const {scale,trigger,release,runAction}=usePressPop({minimumMs:145,nativeGrowth:true});
- const small=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.045],extrapolate:'clamp'});
  return <Pressable accessibilityRole="button" accessibilityLabel={name+' view'}
-  accessibilityState={{selected}} onPressIn={trigger} onPressOut={release}
-  onPress={()=>runAction(onPress)}
+  accessibilityState={{selected}} onPress={onPress}
   style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
-  <Animated.View style={{transform:[{scale:small}]}}>
-   <Text style={{fontSize:13,fontWeight:selected?'600':'500',color:colors.ink}}>{name}</Text>
-  </Animated.View>
+  <Text style={{fontSize:13,fontWeight:selected?'600':'500',color:colors.ink}}>{name}</Text>
  </Pressable>;
 }
 export default function MetricDetail(){

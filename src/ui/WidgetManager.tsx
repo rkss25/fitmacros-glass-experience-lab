@@ -62,6 +62,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  const [translate]=useState(()=>new Animated.Value(0));
  const [highlight]=useState(()=>new Animated.Value(0));
  const previous=useRef(index);
+ const measuredHeight=useRef(62);
  const [reduced,setReduced]=useState(false);
  useEffect(()=>{
   AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
@@ -76,7 +77,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
    return;
   }
   translate.stopAnimation(value=>{
-   translate.setValue(value+(from-index)*62);
+   translate.setValue(value+(from-index)*measuredHeight.current);
    Animated.timing(translate,{toValue:0,duration:270,useNativeDriver:true}).start();
   });
   highlight.stopAnimation();
@@ -84,7 +85,8 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
   if(moving)Animated.timing(highlight,{toValue:0,duration:290,useNativeDriver:false}).start();
  },[index,reordering,moving,reduced,translate,highlight]);
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:['transparent',colors.modalCardPressed]});
- return <Animated.View style={[style,{backgroundColor:fill,
+ return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
+  style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fill,
   transform:[{translateY:translate}],zIndex:moving?2:1}]}>{children}</Animated.View>;
 }
 

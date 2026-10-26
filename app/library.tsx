@@ -9,6 +9,7 @@ import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {NutrientStrip} from '../src/ui/NutrientIcons';
 import {flatCardSurface,colors,spacing,searchFieldFill} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
+import {FlatIconAction} from '../src/ui/FlatIconAction';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
  useAppearance();
@@ -27,8 +28,8 @@ export default function Library(){
    <TextInput accessibilityLabel="Search library" testID="library-search" placeholder="Search foods and ingredients"
     placeholderTextColor={colors.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(30);}}
     autoCapitalize="none" style={{flex:1,minHeight:52,fontSize:16,color:colors.ink}}/>
-   {query.length>0&&<MatteAction kind="row" immediate label="Clear library search" onPress={()=>setQuery('')}
-    style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}><X size={19} color="#8C9890"/></MatteAction>}
+   {query.length>0&&<FlatIconAction label="Clear library search" onPress={()=>setQuery('')}
+    style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}><X size={19} color="#8C9890"/></FlatIconAction>}
   </View>
   <View style={{flexDirection:'row',gap:18,marginBottom:spacing.base}}>
    {(['All','Ingredients','Prepared dishes'] as Category[]).map(item=><MatteAction key={item} kind="row" immediate

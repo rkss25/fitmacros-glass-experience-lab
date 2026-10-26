@@ -63,10 +63,13 @@ test('only explicitly approved screen consumers opt into fills',()=>{
   'app/appearance.tsx','app/profile.tsx','src/ui/WidgetManager.tsx'])
   assert.doesNotMatch(src(p),/feedback="darken"|feedback="lighten"/,p);
  assert.doesNotMatch(src('src/ui/MealSection.tsx'),/backgroundColor:pressOverlayFill/);
- assert.match(src('src/ui/FlatIconAction.tsx'),/transform:\[\{scale:subtle\}\]/);
+ assert.match(src('src/ui/FlatIconAction.tsx'),/transform:\[\{scale:glyphScale\}\]/);
+ assert.match(src('src/ui/FlatIconAction.tsx'),/1,1\.18/);
  assert.doesNotMatch(src('src/ui/FlatIconAction.tsx'),/backgroundColor:/);
  assert.match(src('src/ui/WidgetManager.tsx'),/Animated.timing\(translate/);
  assert.match(src('src/ui/WidgetManager.tsx'),/highlight\.setValue\(moving\?1:0\)/);
+ assert.match(src('src/ui/WidgetManager.tsx'),/measuredHeight\.current/);
+ assert.doesNotMatch(src('src/ui/WidgetManager.tsx'),/\(from-index\)\*62/);
 });
 test('existing glass/nav and new camera/Voice corrections stay separate',()=>{
  assert.match(src('src/ui/GlassSurface.tsx'),/backgroundColor:pressOverlayFill/);

@@ -11,6 +11,7 @@ import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {MatteAction} from '../src/ui/MatteAction';
+import {FlatIconAction} from '../src/ui/FlatIconAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill} from '../src/ui/tokens';
@@ -105,7 +106,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      onChangeText={s=>{setQuery(s);setLimit(30);}} placeholder="Search foods and ingredients"
      placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
      style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
-    {query.length>0&&<MatteAction kind="row" immediate label="Clear search" onPress={()=>setQuery('')}
+    {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
      style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}>
       <X color="#7F8B85" size={19}/>
     </MatteAction>}

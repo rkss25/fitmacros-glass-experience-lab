@@ -36,3 +36,6 @@ Do not approve actual device/visual quality from source review alone, invent a s
 
 ## Example
 Mobile keyboard opens on food search without covering results or bottom actions.
+
+## Targeted interactive QA hardening — 26 October
+A passing snapshot or a matching source regex cannot verify an optical pressed state. For corrections to MatteAction, useMattePress, FlatIconAction, WidgetManager or GlassSurface, manually sample the pressed frame and release frame in light/dark and mobile/desktop viewports where a real browser is available. Verify selected + unselected dropdown options, action menu duplicate planes, widget move/displaced row/rounded clipping/repeated reorder, >= visible restrained centered flat icon growth without pressed fill, glass illumination including solid-accent Continue, reduced motion, focus/disabled, header-action specialization, modal entrance and untouched bottom nav. Run dedicated Playwright pointer-state specs when executable. Report SOURCE VERIFIED, EXECUTED TEST PASSED, BROWSER VERIFIED, NATIVE VERIFIED, DEPLOYMENT READY and USER VISUAL APPROVED separately. Never mark an unrun suite passed.
