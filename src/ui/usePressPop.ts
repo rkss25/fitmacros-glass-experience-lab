@@ -5,8 +5,8 @@ import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effec
 /** Shared glass-only touch response: preserve an observable bloom on a quick tap.
  * Use runAction for navigation, dismissal and menu opening so the feedback is not
  * unmounted before users can see it. No vertical displacement or global shrink. */
-export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false}:{
- minimumMs?:number;nativeGrowth?:boolean;queueActions?:boolean;
+export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false,onRest}:{
+ minimumMs?:number;nativeGrowth?:boolean;queueActions?:boolean;onRest?:()=>void;
 }={}){
  const [scale]=useState(()=>new Animated.Value(1));
  const [shine]=useState(()=>new Animated.Value(0));
@@ -14,6 +14,9 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
  const actionTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const queuedTimers=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const reduced=useRef(false);
+ // The shared animation controller, not its screen, owns recovery completion.
+ const onRestRef=useRef(onRest);
+ useEffect(()=>{onRestRef.current=onRest;},[onRest]);
  const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
  useEffect(()=>{
   const pendingTimers=queuedTimers.current;
@@ -29,12 +32,15 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
    scale.stopAnimation();shine.stopAnimation();
   };
  },[scale,shine]);
+ const finishRest=()=>{pressedAt.current=0;onRestRef.current?.();};
  const reset=()=>{
-  if(nativeGlass&&!nativeGrowth||reduced.current){scale.setValue(1);shine.setValue(0);return;}
+  if(nativeGlass&&!nativeGrowth||reduced.current){
+   scale.setValue(1);shine.setValue(0);finishRest();return;
+  }
   Animated.parallel([
    Animated.spring(scale,{toValue:1,friction:9,tension:185,useNativeDriver:true}),
    Animated.timing(shine,{toValue:0,duration:150,useNativeDriver:true})
-  ]).start();
+  ]).start(({finished})=>{if(finished)finishRest();});
  };
  const trigger=()=>{
   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
@@ -59,7 +65,10 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
   for(const timer of queuedTimers.current)clearTimeout(timer);
   queuedTimers.current.clear();
   pressedAt.current=0;
-  reset();
+  // A cancelled glass gesture is forcibly restored, never left mid-spring.
+  scale.stopAnimation();shine.stopAnimation();
+  scale.setValue(1);shine.setValue(0);
+  onRestRef.current?.();
  };
  // System share sheets and browser popup focus shifts can swallow onPressOut.
  // Do not leave the shared controller in a stale pressed state on focus loss.
@@ -73,6 +82,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
    pressedAt.current=0;
    scale.stopAnimation();shine.stopAnimation();
    scale.setValue(1);shine.setValue(0);
+   onRestRef.current?.();
   };
   const onBlur=()=>recover();
   const onHidden=()=>{if(document.visibilityState==='hidden')recover();};

@@ -107,3 +107,35 @@ test('recorded Copy Breakfast multi-select shows only a touch shade and stable c
   .toBe('rgba(0, 0, 0, 0)');
  await expect(page.getByTestId('destination-meal-picker')).toContainText('Lunch');
 });
+
+test('More row gets the canonical widget dwell before navigating',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ const more=page.getByTestId('more-fixed-modal'),row=page.getByTestId('more-appearance');
+ await expect(row).toBeVisible();
+ const rect=await row.boundingBox();expect(rect).toBeTruthy();
+ await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
+ await page.mouse.down();await page.mouse.up();
+ // Quick taps still paint while the widget's shared 150ms feedback dwell runs.
+ await page.waitForTimeout(45);
+ await expect(more).toBeVisible();
+ const color=await row.evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(color).not.toBe('rgba(0, 0, 0, 0)');
+ await expect(page.getByRole('heading',{name:'Appearance'})).toBeVisible();
+});
+
+test('header glass returns to rest even before More or Notifications dismisses',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const pill=page.getByTestId('header-action-pill');
+ const rest=async()=>Math.abs((await pill.evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a))-1);
+ await pill.getByRole('button',{name:'Settings',exact:true}).click();
+ await expect(page.getByTestId('more-fixed-modal')).toBeVisible();
+ await expect.poll(()=>pill.getByTestId('header-action-shine-settings').count()).toBe(0);
+ await expect.poll(rest).toBeLessThan(0.02);
+ await page.getByRole('button',{name:'Cancel changes'}).click();
+ await expect(page.getByTestId('more-fixed-modal')).toBeHidden();
+ await pill.getByRole('button',{name:'Notifications',exact:true}).click();
+ await expect(page.getByTestId('notifications-fixed-modal')).toBeVisible();
+ await expect.poll(()=>pill.getByTestId('header-action-shine-notifications').count()).toBe(0);
+ await expect.poll(rest).toBeLessThan(0.02);
+});

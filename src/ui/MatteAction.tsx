@@ -27,16 +27,15 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  useAppearance();
  const isSelected=accessibilityState?.selected??accessibilityState?.checked??false;
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
- // Menu options are touch-driven. Their command/selection must not wait for
- // multiple queued timers or be painted beneath a changing selected state.
- const touchOnly=feedback==='darken'&&(kind==='selection'||
-  (kind==='row'&&(surface==='floating'||surface==='modal-card')));
- const {color,trigger,release,runAction}=useMattePress(touchOnly?0:150,rest,pressed);
+ // All approved matte-feedback consumers use the widget's existing timing
+ // and action lifecycle. Selection is independent through mattePaint, not a
+ // shortcut that disables the minimum visible press feedback.
+ const {color,trigger,release,runAction}=useMattePress(150,rest,pressed);
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
   disabled={disabled} onPressIn={feedback==='none'?undefined:trigger}
   onPressOut={feedback==='none'?undefined:release}
-  onPress={()=>touchOnly||immediate||feedback==='none'?onPress():runAction(onPress)}
+  onPress={()=>immediate||feedback==='none'?onPress():runAction(onPress)}
   style={[style,{backgroundColor:indicatorSize?'transparent':color},disabled&&{opacity:.42}]}>
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,

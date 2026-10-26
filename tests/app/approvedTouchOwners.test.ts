@@ -22,9 +22,9 @@ test('recorded Copy Breakfast dropdown feedback is touch-only and selection inde
  const hook=file('src/ui/useMattePress.ts');
  assert.match(action,/backgroundColor:indicatorSize\?'transparent':color/);
  assert.doesNotMatch(action,/GlassSurface|usePressPop/);
- assert.match(action,/const touchOnly=feedback==='darken'/);
- assert.match(action,/touchOnly\?0:150/);
- assert.match(action,/onPress=\{\(\)=>touchOnly\|\|immediate/);
+ assert.match(action,/useMattePress\(150,rest,pressed\)/);
+ assert.match(action,/onPress=\{\(\)=>immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.doesNotMatch(action,/touchOnly|settleBeforeAction|queueActions/);
  assert.doesNotMatch(action,/settleBeforeAction/);
  assert.doesNotMatch(hook,/settleBeforeAction|remaining\(\)\+.*190/);
  assert.match(hook,/minimumMs===0\?135:190/);

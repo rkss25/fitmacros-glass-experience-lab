@@ -163,12 +163,17 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
- const {scale,shine,trigger,release,cancel}=usePressPop({nativeGrowth:true});
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
+ // Specialized pill geometry stays here; shared glass motion owns its recovery.
+ const {scale,shine,trigger,release,cancel}=usePressPop({
+  nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
+ });
+ const cancelRef=useRef(cancel);
+ useEffect(()=>{cancelRef.current=cancel;},[cancel]);
  useEffect(()=>{
-  registerDismissRecovery(()=>{cancel();setActiveHeaderAction(null);});
+  registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
- },[registerDismissRecovery,cancel]);
+ },[registerDismissRecovery]);
  const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/PILL_WIDTH],extrapolate:'clamp'});
  const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
@@ -200,11 +205,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
       await navigator.clipboard.writeText(message);
      }
     }catch{/* Share cancellation or clipboard denial does not display a temporary toast. */}
-    finally{
-     // A system share sheet or clipboard action has no in-app modal dismissal event.
-     // Restore both the animation controller and highlighted-action state on every outcome.
-     cancel();setActiveHeaderAction(null);
-    }
+    // onPress calls release BEFORE starting Share. Never reset again from an
+    // old async Share completion: it could interrupt a newer header press.
    };
    void share();
   }
@@ -253,7 +255,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
-   onDismissComplete={()=>{cancel();setActiveHeaderAction(null);}}
+   onDismissComplete={cancel}
    testID="notifications-fixed-modal">
    {notifications.length?<View style={{gap:10,paddingBottom:20}}>
     {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,

@@ -18,7 +18,9 @@ test('first-frame expanded disclosures retain natural height until a genuine use
 test('shared matte actions support both immediate taps and appearance-aware material feedback',()=>{
  const m=src('src/ui/MatteAction.tsx');
  assert.match(m,/mattePaint\(kind,surface,isSelected,selectionTone,feedback\)/);
- assert.match(m,/touchOnly\|\|immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.match(m,/immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.match(m,/useMattePress\(150,rest,pressed\)/);
+ assert.doesNotMatch(m,/touchOnly|settleBeforeAction/);
  assert.match(m,/accessibilityState=\{\{\.\.\.accessibilityState,disabled\}\}/);
  const kit=src('src/ui/kit.tsx');
  assert.match(kit,/export function Button/);

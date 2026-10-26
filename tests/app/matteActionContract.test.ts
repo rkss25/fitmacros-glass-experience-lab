@@ -50,8 +50,9 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
  assert.match(c,/mattePaint\(kind,surface,isSelected,selectionTone,feedback\)/);
  assert.match(c,/accessibilityState\?\.checked\?\?false/);
  assert.match(c,/feedback==='none'\?undefined:trigger/);
- assert.match(c,/touchOnly\|\|immediate\|\|feedback==='none'/);
- assert.match(c,/useMattePress\(touchOnly\?0:150,rest,pressed\)/);
+ assert.match(c,/immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.match(c,/useMattePress\(150,rest,pressed\)/);
+ assert.doesNotMatch(c,/touchOnly|settleBeforeAction/);
  assert.match(c,/indicatorSize\?'transparent':color/);
  assert.doesNotMatch(c,/restFill|pressedFill|usePressPop|GlassSurface/);
 });
