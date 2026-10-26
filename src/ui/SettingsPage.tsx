@@ -18,11 +18,13 @@ export function SettingsPage({route,title,children,action}:{
 export function SettingsCard({title,children}:{
  title?:string;children:React.ReactNode;
 }){
+ useAppearance();
  return <View style={{...flatCardSurface,padding:spacing.lg,borderRadius:24,gap:spacing.md}}>
   {title&&<Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>}
   {children}
  </View>;
 }
 export function HelperText({children,error=false}:{children:React.ReactNode;error?:boolean}){
+ useAppearance();
  return <Text style={{fontSize:13,lineHeight:19,color:error?colors.danger:colors.muted}}>{children}</Text>;
 }

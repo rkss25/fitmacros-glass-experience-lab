@@ -5,7 +5,7 @@ import {Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import type {Activity,Goal,Profile} from '../src/domain/types';
 import {dateKey,estimateTargets,validateProfile} from '../src/domain/logic';
-import {Button,Chip,Field,Heading,Panel} from '../src/ui/kit';
+import {Button,Chip,Field,FormGroupLabel,Heading,Panel} from '../src/ui/kit';
 import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
 import {pressFeedback} from '../src/ui/interactionMotion';
@@ -33,7 +33,7 @@ export default function Onboarding(){
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>About you</Text>
      <Field label="Verified demo email" value={profile.email} editable={false}/>
      <Field label="Birthday (YYYY-MM-DD)" value={profile.birthday} placeholder="1994-05-14" onChangeText={v=>update('birthday',v)}/>
-     <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Sex for BMR estimation</Text>
+     <FormGroupLabel>Sex for BMR estimation</FormGroupLabel>
      <View style={{flexDirection:'row',gap:8}}>
       {(['female','male'] as const).map(s=><Chip key={s} label={s==='male'?'Male':'Female'}
        selected={profile.bmrCalculationSex===s} onPress={()=>update('bmrCalculationSex',s)}/>)}
@@ -47,19 +47,19 @@ export default function Onboarding(){
     </Panel>
     <Panel style={{flex:wide?1:undefined,gap:spacing.base}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>Lifestyle & goal</Text>
-     <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Activity level</Text>
+     <FormGroupLabel>Activity level</FormGroupLabel>
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
       {([['sedentary','Mostly seated'],['light','Lightly active'],['moderate','Moderately active'],['very','Very active']] as [Activity,string][]).map(([k,label])=>
        <Chip key={k} label={label} selected={profile.activity===k} onPress={()=>update('activity',k)}/>)}
      </View>
-     <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Your goal</Text>
+     <FormGroupLabel>Your goal</FormGroupLabel>
      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
       {([['lose','Lose'],['maintain','Maintain'],['gain','Gain']] as [Goal,string][]).map(([k,label])=>
        <Chip key={k} label={label} selected={profile.goal===k} onPress={()=>{
         setProfile(p=>({...p,goal:k,weeklyPaceFraction:k==='lose'?.005:k==='gain'?.0025:0,targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>)}
      </View>
      {profile.goal!=='maintain'&&<>
-      <Text style={{fontWeight:'600',fontSize:13,color:colors.ink}}>Weekly weight-goal pace</Text>
+      <FormGroupLabel>Weekly weight-goal pace</FormGroupLabel>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {(profile.goal==='lose'?[.0025,.005,.0075]:[.00125,.0025,.005]).map(rate=>
         <Chip key={rate} label={(rate*100).toFixed(rate===.00125?3:rate===.0075?2:2)+'% per week'}

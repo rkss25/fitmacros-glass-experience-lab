@@ -1,11 +1,10 @@
 import React,{useState} from 'react';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,estimateTargets,targetsForDay,validateProfile} from '../src/domain/logic';
 import type {Activity,Goal,Profile,Targets} from '../src/domain/types';
-import {Button,Chip,Field} from '../src/ui/kit';
+import {Button,Chip,Field,FormGroupLabel} from '../src/ui/kit';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
-import {colors} from '../src/ui/tokens';
 
 const goals:{value:Goal;label:string}[]=[
  {value:'lose',label:'Lose Weight'},{value:'maintain',label:'Maintain Weight'},{value:'gain',label:'Gain Weight'}
@@ -58,7 +57,7 @@ export default function Goals(){
  };
  return <SettingsPage route="/goals" title="Goals">
   <SettingsCard title="Goal & Timeframe">
-   <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Primary Goal</Text>
+   <FormGroupLabel>Primary Goal</FormGroupLabel>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
     {goals.map(g=><Chip key={g.value} label={g.label} selected={profile.goal===g.value}
      onPress={()=>changeGoal(g.value)}/>)}

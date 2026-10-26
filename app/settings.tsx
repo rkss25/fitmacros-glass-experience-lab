@@ -3,14 +3,14 @@ import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
-import {Button,Panel} from '../src/ui/kit';
-import {SettingsPage} from '../src/ui/SettingsPage';
+import {Button} from '../src/ui/kit';
+import {SettingsCard,SettingsPage} from '../src/ui/SettingsPage';
 import {colors,spacing} from '../src/ui/tokens';
 export default function Settings(){
  useAppearance();
  const {state,reset,startOnboarding}=useDemo();const [confirm,setConfirm]=useState(false);const router=useRouter();
  return <SettingsPage route="/settings" title="Demo Tools">
-  <Panel style={{gap:spacing.lg}}>
+  <SettingsCard>
    <View style={{gap:5}}><Text style={{fontSize:12,color:colors.muted}}>DEMO ACCOUNT</Text>
     <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>{state.profile.email}</Text>
     <Text style={{color:colors.muted,fontSize:13}}>Locally saved sample experience · No live sign-in</Text></View>
@@ -24,6 +24,6 @@ export default function Settings(){
      Reset clears your demo food log, widget arrangement and onboarding changes on this device. Tap again to confirm.
     </Text>}
    </View>
-  </Panel>
+  </SettingsCard>
  </SettingsPage>;
 }

@@ -2,7 +2,9 @@ import React from 'react';
 import {StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
 import {colors,spacing,flatCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
+import {useAppearance} from './appearance';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
+ useAppearance();
  return <View style={{gap:spacing.xs,marginBottom:spacing.lg}}>
   {eyebrow?<Text style={styles.eyebrow}>{eyebrow.toUpperCase()}</Text>:null}
   <Text style={[styles.title,{color:colors.ink}]}>{title}</Text>
@@ -10,6 +12,7 @@ export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;s
  </View>;
 }
 export function Button({title,onPress,kind='primary',disabled=false,testID}:{title:string;onPress:()=>void;kind?:'primary'|'secondary'|'quiet'|'danger';disabled?:boolean;testID?:string}){
+ useAppearance();
  return <MatteAction label={title} testID={testID} onPress={onPress} immediate disabled={disabled}
   kind={kind==='primary'?'accent':kind==='secondary'?'neutral':kind==='danger'?'danger':'row'}
   style={styles.button}>
@@ -17,20 +20,28 @@ export function Button({title,onPress,kind='primary',disabled=false,testID}:{tit
    kind==='danger'&&{color:colors.danger}]}>{title}</Text>
  </MatteAction>;
 }
+/** Canonical shared typography for field labels and related selection-group headings. */
+export function FormGroupLabel({children}:{children:React.ReactNode}){
+ useAppearance();
+ return <Text style={[styles.fieldLabel,{color:colors.ink}]}>{children}</Text>;
+}
 export function Field({label,...props}:TextInputProps&{label:string}){
+ useAppearance();
  return <View style={{gap:spacing.sm}}>
-  <Text style={[styles.fieldLabel,{color:colors.ink}]}>{label}</Text>
+  <FormGroupLabel>{label}</FormGroupLabel>
   <TextInput {...props} accessibilityLabel={label} placeholderTextColor={colors.quiet}
    style={[styles.field,{backgroundColor:colors.paper,borderColor:colors.line,color:colors.ink},props.style]} selectionColor={colors.accent}/>
  </View>;
 }
 export function Chip({label,selected,onPress}:{label:string;selected:boolean;onPress:()=>void}){
+ useAppearance();
  return <MatteAction label={label} onPress={onPress} immediate kind="chip"
   accessibilityState={{selected}} style={{...styles.chip,borderColor:colors.line}}>
   <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent,fontWeight:'700'}]}>{label}</Text>
  </MatteAction>;
 }
 export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyle}){
+ useAppearance();
  return <View style={[styles.panel,{backgroundColor:colors.paper},style]}>{children}</View>;
 }
 export const styles=StyleSheet.create({
