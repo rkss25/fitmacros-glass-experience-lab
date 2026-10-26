@@ -116,3 +116,36 @@ Pinned parent: `afc0e8c10dac88e89fe9936b8e4552c36aa2fbcf`; Workflow A. User deci
 **Evidence:** anchored comparison to exact repository checkpoint before Increment 5 for four restored files; candidate source assertions and guarded diff. Live `npm run test:app`, `npm run test:browser`, native iOS/Android screenshots, accessibility audit, and user visual approval are **NOT TESTED** until independently executed. Vercel TypeScript/lint/web export is separate build evidence. No GitHub Actions or extra development environment.
 
 **Next gate:** Run accumulated executable tests and rendered light/dark UI parity in a permitted local Workflow B (only if explicitly selected) or another explicitly authorized test setting. Then reassess Demo Tools/Pages visual migration before further typography/material/button restyling. 10/10 remains an unverified target.
+
+## Audit-led regression campaign — test-source increment (2026-10-26)
+
+Pinned source: `7703c1f76669658dd332d6e7d9a3ae906aadb4dd`. Scope: **testing and evidence only**; no application, material, modal, domain, theme-token, motion, navigation, dependency or production changes. The existing Git-linked Vercel deployment at this commit was independently reported READY, with TypeScript, lint and Expo web export passing. It is **not** evidence of pointer interaction or native visual parity.
+
+**Environment limitation:** the ChatGPT local execution container has Node 22 and Python but no access to the private checked-out repository or outbound DNS for GitHub/Vercel, and there is no authorized hosted browser runner. GitHub connector supports read-only source retrieval and Git-Direct delivery; it cannot run the app or Playwright. The test scripts below were added to the repository for an explicitly local/browser run; they are **NOT EXECUTED** by that addition. Do not create GitHub Actions, Vercel sandbox/extra environment, or pretend static source preflight is browser QA.
+
+**New runnable browser gate:** `tests/browser/repository-regression-gate.spec.ts`, covering:
+- Manual Food's sole header Check, invalid save, Close→Discard confirmation, Keep Editing and final Discard.
+- Quick Log review's sole Check, invalid portion handling and distinct dirty-cancel behavior.
+- Food Search's sole Add to Diary Check, invalid amount blocking and successful correction.
+- Demo Tools' unique two-step destructive reset.
+- Light→Dark→Light theme surfaces across Pages and Demo Tools, rapid preference changes, and 320–430px/desktop overflow regression.
+
+**Local execution commands**, to run *in a real current repository checkout*, without hosted GitHub Actions:
+```sh
+npm ci
+npm run agents:verify
+npm run workflow:verify
+npm run audit
+npm run test:app
+npm run data:verify
+npm run typecheck
+npm run lint
+npm run build:web
+npx playwright test tests/browser/repository-regression-gate.spec.ts --project=desktop
+npx playwright test tests/browser/repository-regression-gate.spec.ts --project=mobile
+npm run test:browser
+```
+
+The Playwright configuration uses a local web server and a mobile Chromium device emulation. This is **not native iOS Safari/WebKit**, and not actual iOS/Android QA. Its HTML report and failure traces/screenshots belong in the locally run test evidence. Record exact GitHub SHA, project names, failed assertions, browser version, console/accessibility warnings and screenshot links before claiming test PASS. Do not grant 10/10 or release acceptance without hands-on behavior and user visual review.
+
+**Next gate:** execute this suite in an authorized reachable local browser environment; classify real failures versus stale/incorrect assertions. Fix confirmed defects in separate scoped guarded increments. Do not resume cosmetic page migration merely because Vercel is READY.
