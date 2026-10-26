@@ -20,6 +20,23 @@ export function Button({title,onPress,kind='primary',disabled=false,testID}:{tit
    kind==='danger'&&{color:colors.danger}]}>{title}</Text>
  </MatteAction>;
 }
+/**
+ * Role-specific text-only actions. These must not acquire a matte pressed
+ * surface; preserve the original inline-edit and quiet-navigation hit areas.
+ * Solid legacy buttons have a separate, deferred design decision.
+ */
+export type TextActionRole='inline-edit'|'quiet-navigation';
+export function TextAction({role,title,label=title,onPress,testID}:{
+ role:TextActionRole;title:string;label?:string;onPress:()=>void;testID?:string;
+}){
+ useAppearance();
+ const inline=role==='inline-edit';
+ return <MatteAction kind="row" immediate label={label} onPress={onPress} testID={testID}
+  style={inline?styles.inlineTextAction:styles.quietTextAction}>
+  <Text style={inline?[styles.inlineTextActionLabel,{color:colors.accent}]:
+   [styles.quietTextActionLabel,{color:colors.muted}]}>{title}</Text>
+ </MatteAction>;
+}
 /** Canonical shared typography for field labels and related selection-group headings. */
 export function FormGroupLabel({children}:{children:React.ReactNode}){
  useAppearance();
@@ -65,6 +82,11 @@ export const styles=StyleSheet.create({
  button:{minHeight:46,paddingHorizontal:spacing.lg,borderRadius:13,alignItems:'center',justifyContent:'center',alignSelf:'stretch'},
  quiet:{backgroundColor:'transparent'},danger:{backgroundColor:'#F9ECEB'},
  buttonText:{fontSize:15,color:'#FFFFFF',fontWeight:'700'},
+ inlineTextAction:{minWidth:44,minHeight:44,borderRadius:12,paddingHorizontal:8,
+  alignItems:'center',justifyContent:'center'},
+ quietTextAction:{padding:10},
+ inlineTextActionLabel:{fontSize:14,fontWeight:'500'},
+ quietTextActionLabel:{fontWeight:'600'},
  field:{minHeight:49,borderWidth:1,borderColor:colors.line,borderRadius:12,
    backgroundColor:colors.paper,fontSize:16,paddingHorizontal:spacing.md,color:colors.ink},
  fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink},

@@ -3,11 +3,10 @@ import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,targetsForDay,validateProfile} from '../src/domain/logic';
 import type {Profile as ProfileData} from '../src/domain/types';
-import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
+import {Button,ChoiceOptions,Field,FormGroupLabel,TextAction} from '../src/ui/kit';
 import {bmrSexChoices,settingsActivityChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 import {colors} from '../src/ui/tokens';
-import {MatteAction} from '../src/ui/MatteAction';
 
 function Info({label,value}:{label:string;value:string}){
  return <View style={{minHeight:47,justifyContent:'center',gap:4}}>
@@ -35,11 +34,8 @@ export default function Profile(){
   catch(e){setError(e instanceof Error?e.message:'Could not save your profile.');}
  };
  const action=(section:string,open:boolean,toggle:()=>void)=>(
-  <MatteAction kind="row" immediate label={(open?'Done editing ':'Edit ')+section}
-   onPress={toggle} style={{minWidth:44,minHeight:44,borderRadius:12,
-    paddingHorizontal:8,alignItems:'center',justifyContent:'center'}}>
-   <Text style={{color:colors.accent,fontSize:14,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
-  </MatteAction>);
+  <TextAction role="inline-edit" title={open?'Done':'Edit'}
+   label={(open?'Done editing ':'Edit ')+section} onPress={toggle}/>);
  return <SettingsPage route="/profile" title="Profile">
   <SettingsCard title="Overview">
    <Info label="Current Weight" value={live.weightKg+' kg'}/>

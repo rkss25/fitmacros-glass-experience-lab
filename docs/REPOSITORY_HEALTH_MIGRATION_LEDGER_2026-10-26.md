@@ -53,3 +53,25 @@ Pinned parent: `02e3aa4f879ba5f059acc75eaf0ab5215c8a0e10`; Workflow A. This ledg
 - **All equivalent consumers migrated:** `app/goals.tsx` (goal, activity), `app/profile.tsx` (BMR sex, activity), `app/manual.tsx` (meal), `app/onboarding.tsx` (BMR sex, activity, goal, pace) — nine former hand-mapped chip rows now share the same composition. Their original option values, order, selection predicates, no-fill chip behavior, original state update callbacks and surrounding form spacing remain unchanged. Existing `FormGroupLabel` remains the owner for heading typography.
 - **Boundaries:** do not touch food listing, Insights, Shell, navigation, Fixed/Floating modal composition or motion, the `Chip` implementation, data/domain model, targets and profile calculations, billing, production, or packages. Legacy solid action buttons remain intentionally unchanged pending purpose-specific design approval.
 - **Evidence gate:** `tests/app/choiceOptionsMigrationContract.test.ts` asserts shared ownership, complete consumer migration, original business callbacks and protected press semantics; `tests/browser/form-choices.spec.ts` exercises real selectable-state changes. Those tests are not considered passed until executed. Typecheck, lint and web export via Vercel are independent gates, and user visual acceptance, native/device and browser pointer verification remain pending. GitHub Actions stay disabled by design.
+
+## Increment 5 — text-only action ownership; legacy solid actions deliberately deferred (2026-10-26)
+
+Baseline `6271bc6a4bb276d7568a7612521d82ae7f16b49c`, Workflow A GitHub Direct. This is evidence, not visual approval.
+
+### Audit first — role classification and decision
+
+| Existing action | Current owner/consumer | Approved behavior and scope decision |
+| --- | --- | --- |
+| Profile Edit/Done (Personal Information, Body Details) | Local `MatteAction` markup in `app/profile.tsx` | Equivalent text-only action; migrate to canonical `kit.TextAction` with `inline-edit` role; keep exact accessible section label, 44px hit area, colors, typography and immediate callback, **no pressed fill** |
+| Onboarding Skip to demo | Local `Pressable` and `pressFeedback` opacity in `app/onboarding.tsx` | Equivalent text-only command; migrate to `kit.TextAction` with `quiet-navigation` role; preserve 10px padding, muted text, immediate enterDemo / route replacement. Remove legacy opacity feedback because the current approved text-only role has no added press effect |
+| Primary form submits (Welcome, Onboarding, Goals, Profile, Manual Food) | Already one shared `kit.Button` via `MatteAction` | **Do not create a duplicate shared button.** No visual replacement for retired generic solid legacy buttons is approved. Keep their existing material, route, payloads and callback semantics until a purpose-specific treatment is approved and browser/native evidence can be collected |
+| Secondary and destructive Demo Tools commands | Already one `kit.Button` shared owner | Keep original two-tap reset warning and state, button kinds and callback timing. A destructive button is **not automatically** the same as the separate approved neutral confirmation-action material; no silent conversion |
+| Glass X/Back/header, floating actions, matte menu rows, flat utility glyphs | Existing specialized owners | Protected; no changes to their focus, optics, scale, fill or release/dismiss sequencing |
+
+### Implementation
+
+`src/ui/kit.tsx` now owns `TextAction` for two explicit roles with exact existing role-specific geometry/typography and delegates hit/accessibility/dispatch to `MatteAction` with **no** explicit feedback. `app/profile.tsx` and `app/onboarding.tsx` migrate the in-scope duplicated text actions. The profile source-ownership test is updated; `tests/app/textActionPurposeContract.test.ts` and `tests/browser/text-action-roles.spec.ts` add dedicated guard coverage. No screen's data model, modal, navigation chrome, logs, insights, user persistence, locked tokens, dependencies or native-specific layout logic changed.
+
+### Evidence and remaining gates
+
+Source match/diff can verify intended owners and preservation, **not** visual parity. Need executed `npm run typecheck`, `npm run lint`, `npm run test:app`, browser rapid taps and no-fill states, 320–430px responsiveness, theme change, Safari/PWA, native devices, and user visual acceptance. Vercel READY is only build/deployment evidence. GitHub Actions remain disabled by design. No unapproved redesign of legacy solid primary/secondary/destructive actions.
