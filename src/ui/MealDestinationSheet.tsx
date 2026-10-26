@@ -12,7 +12,7 @@ const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
  mode:'copy'|'move';sourceMeal:Meal;sourceDay:string;count:number;single:boolean;
  mealOptions?:readonly Meal[];
- onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void;
+ onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void|Promise<void>;
 };
 /** One viewport-fixed destination sheet for Copy/Move. Month length changes
  * calendar content only; meal choices use the existing anchored FloatingModal. */
@@ -22,6 +22,8 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
  const [days,setDays]=useState<string[]>(mode==='move'?[sourceDay]:[]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [mealPickerOpen,setMealPickerOpen]=useState(false);
+ const [saving,setSaving]=useState(false),[error,setError]=useState('');
+ const savePending=useRef(false);
  const anchorRef=useRef<View>(null);
  const copy=mode==='copy';
  const dates=monthCells(month);
@@ -29,17 +31,22 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
  const title=(copy?'Copy ':'Move ')+(single?'Food':sourceMeal);
- const confirm=()=>{
-  if(!valid)return;
+ const confirm=async()=>{
+  if(!valid||savePending.current)return;
   setMealPickerOpen(false);
-  if(copy)onCopy?.([...days].sort(),[...selectedMeals]);
-  else onMove?.(chosenDay,chosenMeal);
+  if(copy){onCopy?.([...days].sort(),[...selectedMeals]);return;}
+  savePending.current=true;setSaving(true);setError('');
+  try{await onMove?.(chosenDay,chosenMeal);}
+  catch{setError('Could not move entries. Try again.');}
+  finally{savePending.current=false;setSaving(false);}
  };
  const toggleDay=(value:string)=>{
+  setError('');
   if(copy)setDays(previous=>previous.includes(value)?previous.filter(d=>d!==value):[...previous,value]);
   else setDays([value]);
  };
  const toggleMeal=(value:Meal)=>{
+  setError('');
   if(copy)setSelectedMeals(previous=>previous.includes(value)?
    previous.filter(m=>m!==value):[...previous,value]);
   else{setSelectedMeals([value]);setMealPickerOpen(false);}
@@ -57,8 +64,8 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
   selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
  return <>
-  <FixedModal visible title={title} onClose={()=>{setMealPickerOpen(false);onClose();}}
-   onConfirm={confirm} confirmDisabled={!valid}
+  <FixedModal visible title={title} onClose={()=>{if(savePending.current)return;setMealPickerOpen(false);onClose();}}
+   onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
@@ -118,7 +125,8 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
       </MatteAction>
      </View>
      <Text testID="destination-count" numberOfLines={2}
-      style={{fontSize:12.5,color:colors.muted,minHeight:18,marginTop:spacing.xs}}>{summary}</Text>
+      style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
+       accessibilityRole={error?'alert':undefined}>{error||summary}</Text>
     </View>
    </View>
   </FixedModal>

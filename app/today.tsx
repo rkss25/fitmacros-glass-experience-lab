@@ -77,10 +77,12 @@ function Diary({initialDay}:{initialDay:string}){
   }
   setCopyMealChoice(null);
  };
- const performMove=(choice:{meal:Meal;entryId?:string},date:string,meal:Meal)=>{
+ const performMove=async(choice:{meal:Meal;entryId?:string},date:string,meal:Meal)=>{
   if(date===selected&&meal===choice.meal)return;
   const source=moveMealEntries(chosenEntries(choice),date,meal);
-  void updateEntries(source);
+  if(!source.length)return;
+  // Keep Move open on a storage failure. The destination sheet owns the retry error.
+  await updateEntries(source);
   setCopyFeedback(source.length+' '+(source.length===1?'entry':'entries')+
    ' moved to '+meal+' on '+formatLogDate(date));
   setMoveChoice(null);

@@ -1,10 +1,10 @@
 import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {Platform} from 'react-native';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food,Targets} from '../domain/types';
 import {foodCatalog} from './catalog';
 import {generateDemoHistory} from './demoHistory';
+import {upsertStoredEntries,visibleDiaryEntries} from './diaryEntries';
 import {defaultGoalMetrics,defaultInsightMetrics,normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
 
 const KEY='fitmacros-lab-demo-v1';
@@ -67,11 +67,21 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
    .then(()=>setStorageError(null)).catch(()=>setStorageError('Could not save demo changes on this device.'));
  },[state,hydrated]);
  const update=(f:(s:DemoState)=>DemoState)=>setState(s=>f(s));
- const combined=useMemo(()=>{
-  const deleted=new Set(state.deletedDemoEntryIds??[]);
-  const overridden=new Set(state.entries.map(e=>e.id));
-  return {...state,entries:[...history.filter(e=>!deleted.has(e.id)&&!overridden.has(e.id)),...state.entries]};
- },[state]);
+ const combined=useMemo(()=>({...state,entries:visibleDiaryEntries(state,history)}),[state]);
+ /** The one durable diary-edit owner: new records, existing records and generated
+  * historical records all upsert by ID. Never acknowledge a failed storage write.
+  * Serializing after prior state saves prevents an older hydration write overtaking it. */
+ const saveEditedEntries=(changes:LogEntry[]):Promise<void>=>{
+  if(!changes.length)return Promise.resolve();
+  const next={...state,entries:upsertStoredEntries(state.entries,changes)};
+  const durable=saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
+  saveChain.current=durable.then(()=>setStorageError(null))
+   .catch(()=>setStorageError('Could not save demo changes on this device.'));
+  return durable.then(()=>{
+   // Preserve any unrelated UI/state changes made while storage was pending.
+   setState(current=>({...current,entries:upsertStoredEntries(current.entries,changes)}));
+  });
+ };
  const value:DemoContextValue={
   state:combined,hydrated,storageError,
   enterDemo:()=>update(s=>({...s,mode:'active'})),
@@ -86,31 +96,8 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),{...targets,effectiveDate:d}]};}),
   addEntry:entry=>update(s=>({...s,entries:[...s.entries,entry]})),
   addEntries:entries=>update(s=>({...s,entries:[...s.entries,...entries]})),
-  updateEntry:entry=>{
-   const next={...state,entries:state.entries.some(x=>x.id===entry.id)?
-    state.entries.map(x=>x.id===entry.id?entry:x):[...state.entries,entry]};
-   setState(next);
-   // The edit modal must acknowledge completion only after durable storage finishes.
-   // Preserve the ordered write chain so hydration/effect writes cannot overtake the edit.
-   // The web adapter writes localStorage synchronously inside setItem. Perform
-   // that write in the event turn so an immediate browser reload sees this edit.
-   const durable=Platform.OS==='web'?AsyncStorage.setItem(KEY,JSON.stringify(next)):
-    saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
-   saveChain.current=durable.then(()=>setStorageError(null))
-    .catch(()=>setStorageError('Could not save demo changes on this device.'));
-   return durable;
-  },
-  updateEntries:entries=>{
-   if(!entries.length)return Promise.resolve();
-   const replacements=new Map(entries.map(entry=>[entry.id,entry]));
-   const next={...state,entries:state.entries.map(item=>replacements.get(item.id)??item)};
-   setState(next);
-   const durable=Platform.OS==='web'?AsyncStorage.setItem(KEY,JSON.stringify(next)):
-    saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
-   saveChain.current=durable.then(()=>setStorageError(null))
-    .catch(()=>setStorageError('Could not save demo changes on this device.'));
-   return durable;
-  },
+  updateEntry:entry=>saveEditedEntries([entry]),
+  updateEntries:entries=>saveEditedEntries(entries),
   deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id),
    deletedDemoEntryIds:id.startsWith('demo-history-')?[...(s.deletedDemoEntryIds??[]),id]:s.deletedDemoEntryIds})),
   deleteEntries:ids=>update(s=>{

@@ -1,5 +1,5 @@
 import {useAppearance} from '../src/ui/appearance';
-import React,{useMemo,useState} from 'react';
+import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Text,TextInput,View} from 'react-native';
 import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
@@ -41,7 +41,7 @@ export default function FoodLogRoute(){
 function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;foodId?:string;dayParam?:string;mealParam?:Meal}){
  const {isDark}=useAppearance();
  const router=useRouter(),pathname=usePathname();
- const {state,addEntry,updateEntry,deleteEntry}=useDemo();
+ const {state,updateEntry,deleteEntry}=useDemo();
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
  const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
@@ -63,6 +63,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
  const [showFacts,setShowFacts]=useState(false),[confirmDelete,setConfirmDelete]=useState(false);
  const [formError,setFormError]=useState('');
+ const [saving,setSaving]=useState(false);
+ const savePending=useRef(false);
  const activeUnit=selected?foodMeasureUnit(selected):'g';
  const enteredGrams=measuredToGrams(Number(grams),activeUnit,selected?.gramsPerMl);
  const baselineAmount=editing?
@@ -80,20 +82,23 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   setShowFacts(false);setConfirmDelete(false);setFormError('');}
  function close(){setSelected(null);setEditing(null);setShowFacts(false);setConfirmDelete(false);setFormError('');}
  function done(){const returnDay=editing?.date??today;close();router.replace({pathname:'/today',params:{day:returnDay}});}
- function save(){
-  if(!selected)return;
+ async function save(){
+  if(!selected||savePending.current)return;
   const n=enteredGrams;
   if(!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
+  savePending.current=true;setSaving(true);setFormError('');
   try{
    const stamp=newLogStamp();
    const entry=makeEntry(selected,n,meal,editing?.date??today,
     editing?.id??stamp.id,editing?.createdAt??stamp.createdAt);
-   if(editing)updateEntry(entry);else addEntry(entry);
+   // updateEntry upserts new and existing IDs; only navigate after durable acknowledgement.
+   await updateEntry(entry);
    done();
-  }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food.');}
+  }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food. Try again.');}
+  finally{savePending.current=false;setSaving(false);}
  }
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Add Food" progress={progress}
-  backPreviewLabel="Food Logs" onBack={()=>router.replace({pathname:'/today',params:{day:today}})}
+  backPreviewLabel="Food Logs" onBack={()=>{if(!savePending.current)router.replace({pathname:'/today',params:{day:today}});}}
   action={{label:'Manual',onPress:()=>router.push('/manual')}}/>}>
   <View style={{flexDirection:'row',gap:spacing.sm,marginBottom:spacing.base}}>
    <Chip label="Food search" selected={mode==='search'} onPress={()=>setMode('search')}/>
@@ -161,7 +166,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
-   onClose={close} onConfirm={save} confirmLabel={editing?'Save changes':'Add to diary'} dirty={dirtySelection}
+   onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
+    confirmDisabled={saving} confirmLabel={editing?'Save changes':'Add to diary'} dirty={dirtySelection}
    testID="food-serving-fixed-modal">
      <View style={{gap:16}}>
       <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>

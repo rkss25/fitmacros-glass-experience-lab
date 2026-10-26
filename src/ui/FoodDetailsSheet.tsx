@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useMemo,useRef,useState} from 'react';
 import {Text,TextInput,View} from 'react-native';
 import {makeNutrients} from '../domain/logic';
 import {entryMeasureUnit,gramsToMeasured,measuredToGrams,numberText,type MeasureUnit} from '../domain/servingAmount';
@@ -41,6 +41,8 @@ function EditFood({original,onClose,onSave}:{
  const [meal,setMeal]=useState<Meal>(original.meal);
  const [date,setDate]=useState(original.date);
  const [error,setError]=useState('');
+ const [saving,setSaving]=useState(false);
+ const savePending=useRef(false);
  const numeric=Number(amount);
  const grams=measuredToGrams(numeric,unit,original.gramsPerMl);
  const valid=amount.trim()!==''&&Number.isFinite(numeric)&&numeric>0&&
@@ -58,15 +60,18 @@ function EditFood({original,onClose,onSave}:{
  }),[original,unit]);
  const nutrients=valid?makeNutrients(food,grams):original.nutrients;
  async function save(){
+  if(savePending.current)return;
   if(!valid){setError('Enter a valid amount up to 5000 g equivalent.');return;}
   if(!validDay(date)){setError('Choose a valid date.');return;}
+  savePending.current=true;setSaving(true);setError('');
   try{await onSave({...original,grams,meal,date,nutrients:{...makeNutrients(food,grams)},
     measureUnit:unit});}
   catch{setError('Could not save this edit. Try again.');}
+  finally{savePending.current=false;setSaving(false);}
  }
  const currentSummary=valid?displayNumber(nutrients.calories):'—';
- return <FixedModal visible title="Edit Food" onClose={onClose} onConfirm={save}
-  dirty={dirty} confirmDisabled={!valid} testID="food-details-fixed-modal">
+ return <FixedModal visible title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
+  dirty={dirty} confirmDisabled={!valid||saving} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
    <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>
     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>As Logged</Text>
