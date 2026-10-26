@@ -22,7 +22,12 @@
           "cameraPermission": "Allow fitmacros to take food photos",
           "microphonePermission": false
         }
-      ]
+      ],
+      [
+        "expo-build-properties",
+        { "ios": { "enableSceneSupport": true } }
+      ],
+      "./plugins/with-ios-build-fixes.cjs"
     ],
     "web": {
       "output": "single",
