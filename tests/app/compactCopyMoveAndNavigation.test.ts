@@ -4,12 +4,21 @@ import type {LogEntry} from '../../src/domain/types';
 import {metricDaily} from '../../src/ui/metricMath';
 import {monthCells} from '../../src/ui/monthCalendarMath';
 
-test('monthly destination calendar renders only required 4, 5 or 6 weeks',()=>{
- assert.equal(monthCells('2021-02').length,28);
- assert.equal(monthCells('2026-10').length,35);
- assert.equal(monthCells('2020-08').length,42);
+test('monthly destination calendar always renders six Mon–Sun rows with real adjacent-month dates',()=>{
+ for(const month of ['2021-02','2026-10','2020-08','2026-11','2026-12']){
+  const dates=monthCells(month);
+  assert.equal(dates.length,42,month);
+  assert.equal(new Date(dates[0]+'T12:00:00Z').getUTCDay(),1,month+' starts on Monday');
+  for(let i=1;i<dates.length;i++){
+   assert.equal(Date.parse(dates[i]+'T12:00:00Z')-Date.parse(dates[i-1]+'T12:00:00Z'),
+    86400000,month+' date sequence');
+  }
+ }
  assert.equal(monthCells('2026-10')[0],'2026-09-28');
- assert.equal(monthCells('2026-10').at(-1),'2026-11-01');
+ assert.equal(monthCells('2026-10').at(-1),'2026-11-08');
+ assert.equal(monthCells('2026-11')[0],'2026-10-26');
+ assert.equal(monthCells('2026-11').at(-1),'2026-12-06');
+ assert.equal(monthCells('2026-12')[0],'2026-11-30');
 });
 
 test('indexed streak preserves daily values and resets at logging gaps',()=>{

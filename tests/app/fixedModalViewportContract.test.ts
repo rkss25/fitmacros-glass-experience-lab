@@ -26,10 +26,10 @@ test('Copy and Move delegate all outer geometry to FixedModal in every month',()
  assert.match(c,/const dates=monthCells\(month\)/);
  assert.match(c,/onPress=\{\(\)=>setMonth\(v=>shiftMonth\(v,1\)\)\}/);
  assert.match(c,/onPress=\{\(\)=>setMonth\(v=>shiftMonth\(v,-1\)\)\}/);
- assert.equal(monthCells('2021-02').length,28);
- assert.equal(monthCells('2026-10').length,35);
- assert.equal(monthCells('2026-11').length,42);
- assert.equal(monthCells('2026-12').length,35);
+ for(const month of ['2021-02','2026-10','2026-11','2026-12']){
+  assert.equal(monthCells(month).length,42,month);
+ }
+ assert.match(c,/testID="destination-calendar-card"/);
 });
 test('Copy/Move destination actions, selection and anchored meal picker are preserved',()=>{
  const s=source('src/ui/MealDestinationSheet.tsx');

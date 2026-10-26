@@ -62,7 +62,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
-    <View style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
+    <View testID="destination-calendar-card" style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
      paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
      <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
       <FlatIconAction label="Previous destination month"

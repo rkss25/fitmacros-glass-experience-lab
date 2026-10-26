@@ -5,9 +5,9 @@ export function monthCells(month:string):string[]{
  const first=new Date(month+'-01T12:00:00Z');
  const firstWeekday=(first.getUTCDay()+6)%7;
  const start=Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1-firstWeekday,12);
- const daysInMonth=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
- const cells=Math.ceil((firstWeekday+daysInMonth)/7)*7;
- return Array.from({length:cells},(_,i)=>iso(new Date(start+i*86400000)));
+ // Always render six complete Mon–Sun rows (42 real dates).
+ // A shorter month extends into adjacent months without moving content below the calendar.
+ return Array.from({length:42},(_,i)=>iso(new Date(start+i*86400000)));
 }
 export function shiftMonth(month:string,delta:number):string{
  const day=new Date(month+'-01T12:00:00Z');
