@@ -64,7 +64,11 @@ function GoalWeekContents({onClose,metric,day}:{
   Math.abs(active.total-goal)<.000001?'On target':
   active.total>goal?'Over by '+displayNumber(active.total-goal)+' '+unit:
   'Under by '+displayNumber(goal-active.total)+' '+unit;
- const chartHeight=Math.max(145,Math.min(255,Math.floor(height*.9-475)));
+ // The card owns available space. Measure it so the plotted content fills its interior,
+ // rather than retaining an unrelated 255px cap inside a flex-expanded card.
+ const minimumChartHeight=Math.max(145,Math.min(255,Math.floor(height*.9-475)));
+ const [chartCardHeight,setChartCardHeight]=useState(0);
+ const chartHeight=chartCardHeight>0?Math.max(145,chartCardHeight-18):minimumChartHeight;
  return <FixedModal visible onClose={onClose} title={nutrientDisplayLabel(metric,'full')}
   rightAction="none" dismissLabel="Close" scrollContent={false}
   testID="week-detail-fixed-modal">
@@ -108,8 +112,11 @@ function GoalWeekContents({onClose,metric,day}:{
      </View>;
     })}
    </View>
-   <View testID="week-chart-card" style={{...fixedModalCardSurface,borderRadius:radii.card,
-    padding:9,flex:1,minHeight:chartHeight+18,justifyContent:'center'}}>
+   <View testID="week-chart-card" onLayout={event=>{
+    const measured=Math.round(event.nativeEvent.layout.height);
+    setChartCardHeight(previous=>previous===measured?previous:measured);
+   }} style={{...fixedModalCardSurface,borderRadius:radii.card,
+    padding:9,flex:1,minHeight:minimumChartHeight+18}}>
     <TrendChart points={data.map(item=>({label:new Date(item.date+'T12:00:00Z')
       .toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),value:item.total,
       known:item.known,partial:item.partial}))}

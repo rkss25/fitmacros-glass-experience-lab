@@ -99,7 +99,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
       })}
      </View>
     </View>
-    <View style={{gap:spacing.xs}}>
+    <View testID="destination-meal-group" style={{gap:spacing.xs}}>
      <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
       {copy?'Destination Meals':'Destination Meal'}
      </Text>
@@ -117,9 +117,9 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
        <ChevronDown size={19} color={colors.muted}/>
       </MatteAction>
      </View>
+     <Text testID="destination-count" numberOfLines={2}
+      style={{fontSize:12.5,color:colors.muted,minHeight:18,marginTop:spacing.xs}}>{summary}</Text>
     </View>
-    <Text testID="destination-count" numberOfLines={2}
-     style={{fontSize:12.5,color:colors.muted,minHeight:18}}>{summary}</Text>
    </View>
   </FixedModal>
   <FloatingModal visible={mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
