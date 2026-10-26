@@ -1,6 +1,6 @@
 import {test,expect} from './support/fixtures';
 
-test('Profile section Edit and Done remain accessible text-only actions',async({page})=>{
+test('Profile Edit/Done preserves its original accessible matte action and section toggle',async({page})=>{
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
  await page.goto('/profile');
@@ -15,12 +15,17 @@ test('Profile section Edit and Done remain accessible text-only actions',async({
  await expect(edit).toBeVisible();
 });
 
-test('Onboarding Skip is a no-fill command that still enters the demo',async({page})=>{
+test('Onboarding Skip retains original opacity feedback and demo-entry behavior',async({page})=>{
  await page.goto('/');
  await page.getByTestId('onboarding-enter').click();
  const skip=page.getByRole('button',{name:'Skip to demo'});
  await expect(skip).toBeVisible();
  await expect(skip).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
- await skip.click();
+ const bounds=await skip.boundingBox();
+ expect(bounds).toBeTruthy();
+ await page.mouse.move(bounds!.x+bounds!.width/2,bounds!.y+bounds!.height/2);
+ await page.mouse.down();
+ await expect.poll(()=>skip.evaluate(el=>Number(getComputedStyle(el).opacity))).toBeLessThan(.99);
+ await page.mouse.up();
  await expect(page).toHaveURL(/\/today(?:\?|$)/);
 });

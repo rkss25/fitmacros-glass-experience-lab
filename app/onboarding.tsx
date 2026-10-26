@@ -1,14 +1,15 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
-import {ScrollView,Text,View,useWindowDimensions} from 'react-native';
+import {Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import type {Activity,Goal,Profile} from '../src/domain/types';
 import {dateKey,estimateTargets,validateProfile} from '../src/domain/logic';
-import {Button,ChoiceOptions,Field,FormGroupLabel,Heading,Panel,TextAction,type ChoiceOption} from '../src/ui/kit';
+import {Button,ChoiceOptions,Field,FormGroupLabel,Heading,Panel,type ChoiceOption} from '../src/ui/kit';
 import {bmrSexChoices} from '../src/ui/choicePresets';
 import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
+import {pressFeedback} from '../src/ui/interactionMotion';
 const onboardingActivityChoices:readonly ChoiceOption<Activity>[]=[
  {value:'sedentary',label:'Mostly seated'},
  {value:'light',label:'Lightly active'},
@@ -34,8 +35,8 @@ export default function Onboarding(){
   <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{alignSelf:'center',width:'100%',maxWidth:800,
     paddingHorizontal:spacing.screen,paddingTop:spacing.xl,paddingBottom:65}}>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:spacing.xl}}>
-    <Logo/><TextAction role="quiet-navigation" title="Skip to demo"
-     onPress={()=>{enterDemo();router.replace('/today')}}/>
+    <Logo/><Pressable onPress={()=>{enterDemo();router.replace('/today')}} accessibilityRole="button"
+     style={({pressed})=>[{padding:10},pressFeedback(pressed,'control')]}><Text style={{color:colors.muted,fontWeight:'600'}}>Skip to demo</Text></Pressable>
    </View>
    <Heading eyebrow="" title="Make it yours."
     subtitle="Set your starting goals. You can adjust these anytime."/>

@@ -36,12 +36,10 @@ test('migrated matte surfaces use the same owner and keep their selected-versus-
  const manager=src('src/ui/WidgetManager.tsx');
  const theme=src('app/appearance.tsx');
  const profile=src('app/profile.tsx');
- for(const [name,s] of [['form',form],['move',move],['manager',manager],['theme',theme]] as const){
+ for(const [name,s] of [['form',form],['move',move],['manager',manager],['theme',theme],['profile',profile]] as const){
   assert.match(s,/<MatteAction/,name);
   assert.doesNotMatch(s,/<Pressable|pressFeedback\(/,name);
  }
- assert.match(profile,/<TextAction role="inline-edit"/);
- assert.doesNotMatch(profile,/<MatteAction|<Pressable|pressFeedback\(/);
  assert.match(form,/selectionTone="accent"/,
   'existing date-picker active green remains intentional');
  assert.match(move,/kind="selection" surface="modal-card" indicatorSize=\{35\}/,
