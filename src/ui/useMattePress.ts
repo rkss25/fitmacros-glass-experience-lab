@@ -10,13 +10,14 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  const actionTimers=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const reduced=useRef(false);
  useEffect(()=>{
+  const pendingTimers=actionTimers.current;
   let active=true;
   AccessibilityInfo.isReduceMotionEnabled().then(v=>{if(active)reduced.current=v;}).catch(()=>{});
   const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduced.current=v;});
   return ()=>{active=false;sub.remove();
    if(releaseTimer.current)clearTimeout(releaseTimer.current);
-   for(const timer of actionTimers.current)clearTimeout(timer);
-   actionTimers.current.clear();
+   for(const timer of pendingTimers)clearTimeout(timer);
+   pendingTimers.clear();
    tone.stopAnimation();
   };
  },[tone]);

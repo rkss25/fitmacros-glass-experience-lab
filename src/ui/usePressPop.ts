@@ -16,6 +16,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
  const reduced=useRef(false);
  const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
  useEffect(()=>{
+  const pendingTimers=queuedTimers.current;
   let alive=true;
   AccessibilityInfo.isReduceMotionEnabled().then(v=>{if(alive)reduced.current=v;}).catch(()=>{});
   const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduced.current=v;});
@@ -23,8 +24,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
    alive=false;sub.remove();
    if(releaseTimer.current)clearTimeout(releaseTimer.current);
    if(actionTimer.current)clearTimeout(actionTimer.current);
-   for(const timer of queuedTimers.current)clearTimeout(timer);
-   queuedTimers.current.clear();
+   for(const timer of pendingTimers)clearTimeout(timer);
+   pendingTimers.clear();
    scale.stopAnimation();shine.stopAnimation();
   };
  },[scale,shine]);
