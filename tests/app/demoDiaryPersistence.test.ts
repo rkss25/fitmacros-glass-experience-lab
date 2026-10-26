@@ -1,14 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type {DemoState,LogEntry} from '../../src/domain/types';
+import {nutrientKeys,type DemoState,type LogEntry} from '../../src/domain/types';
 import {upsertStoredEntries,visibleDiaryEntries} from '../../src/data/diaryEntries';
 import {moveMealEntries} from '../../src/domain/mealBulk';
 
-const historical={
+const allUnknown=Object.fromEntries(nutrientKeys.map(key=>[key,null])) as LogEntry['nutrients'];
+const historical:LogEntry={
  id:'demo-history-12-0',foodId:'raw-egg',foodName:'Egg',date:'2026-10-14',
  meal:'Breakfast',grams:120,createdAt:1200,
- nutrients:{calories:170,protein:14,total_fat:null}
-} as LogEntry;
+ nutrients:{...allUnknown,calories:170,protein:14}
+};
 const stored={...historical,id:'seed-banana',foodName:'Banana',date:'2026-10-26'};
 const history=[historical];
 
@@ -43,9 +44,11 @@ test('a deleted historical entry stays hidden by tombstone after reload',()=>{
  assert.equal(visibleDiaryEntries(JSON.parse(JSON.stringify(state)),history).length,0);
 });
 test('new entries upsert without changing existing stored food snapshots or order',()=>{
- const added={...historical,id:'log-created',nutrients:{calories:90,protein:null}};
+ const added:LogEntry={...historical,id:'log-created',
+  nutrients:{...historical.nutrients,calories:90,protein:null}};
  const entries=upsertStoredEntries([stored],[added]);
  assert.equal(entries.length,2);
+ assert.equal(Object.keys(entries[1]!.nutrients).length,nutrientKeys.length);
  assert.equal(entries[0],stored);
  assert.equal(entries[1]?.id,added.id);
  assert.deepEqual(entries[1]?.nutrients,added.nutrients);
