@@ -161,7 +161,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
-   onClose={close} onConfirm={save} dirty={dirtySelection}
+   onClose={close} onConfirm={save} confirmLabel={editing?'Save changes':'Add to diary'} dirty={dirtySelection}
    testID="food-serving-fixed-modal">
      <View style={{gap:16}}>
       <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
@@ -194,7 +194,6 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
        {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
       </View>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
-      <Button title={editing?'Save changes':'Add to diary'} onPress={save} testID="save-food"/>
       {editing&&<Button title="Delete this entry" kind="danger"
        onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}
      </View>

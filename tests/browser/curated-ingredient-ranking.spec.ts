@@ -12,7 +12,8 @@ test('canonical raw fitmacros Egg leads search and defaults to 50 g measured wei
  await expect(editor).toBeVisible();
  await expect(editor.getByTestId('serving-grams')).toHaveValue('50');
  await expect(editor.getByText('Weight (g)')).toBeVisible();
- await expect(editor.getByRole('button',{name:'Save changes'})).toBeVisible();
+ await expect(editor.getByRole('button',{name:'Add to diary'})).toHaveCount(1);
+  await expect(editor.getByTestId('fixed-modal-confirm')).toBeVisible();
 });
 
 test('food details for existing log remains weight-first and retains editing flow',async({page})=>{

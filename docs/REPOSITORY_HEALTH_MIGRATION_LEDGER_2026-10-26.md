@@ -75,3 +75,26 @@ Baseline `6271bc6a4bb276d7568a7612521d82ae7f16b49c`, Workflow A GitHub Direct. T
 ### Evidence and remaining gates
 
 Source match/diff can verify intended owners and preservation, **not** visual parity. Need executed `npm run typecheck`, `npm run lint`, `npm run test:app`, browser rapid taps and no-fill states, 320–430px responsiveness, theme change, Safari/PWA, native devices, and user visual acceptance. Vercel READY is only build/deployment evidence. GitHub Actions remain disabled by design. No unapproved redesign of legacy solid primary/secondary/destructive actions.
+
+## Increment 6 — remove truly redundant Check/Close actions (26 October 2026)
+
+Pinned parent: `afc0e8c10dac88e89fe9936b8e4552c36aa2fbcf`; Workflow A. User decision: if an old button genuinely duplicates the fixed modal's existing Check or Close, remove the redundant button. **Not** an instruction to discard unique actions, change X into Save, or redesign modal geometry.
+
+### Audit and correction
+
+| Location | Duplicate body action | Canonical existing owner | Implementation |
+| --- | --- | --- | --- |
+| `app/manual.tsx` | `Save manual food` legacy Button, `onPress={save}` | `FixedModal onConfirm={save}` → header Check | Remove second Save and unused import. Give header Check the accessible name `Save manual food`. Form validation, nutrient snapshots, meal and date, dirty-discard confirmation, and save event are unchanged. |
+| `src/ui/LoggingModal.tsx` review | `Confirm & Save` body MatteAction, `onPress={save}` | `FixedModal onConfirm={screen==='review'?save:undefined}` → header Check | Remove body CTA, give header Check accessible name `Confirm food log` in review only. Suggestions and search retain no right Check. Portion errors and entry creation are unchanged. |
+| `app/food-log.tsx` serving editor | `Save changes` or `Add to diary` body Button, `onPress={save}` | `FixedModal onConfirm={save}` → header Check | Remove body button; preserve accessible Check name for edits/new food, validation, and entry identity; retain Find Barcode and separate Delete confirmation. |
+
+### Intentionally retained after duplicate audit
+
+- No body Save action duplicated the header Check in `src/ui/FoodDetailsSheet.tsx`, `src/ui/WidgetManager.tsx` or `src/ui/MealDestinationSheet.tsx`; their header Check remains the sole save/confirm owner.
+- Goals/Profile are stand-alone screens without an equivalent header Check. Their Save actions remain essential. Welcome/Onboarding continue unique navigation/submission flows.
+- Settings' destructive Reset Demo Data is a separate two-step confirmation, not a modal Close. FloatingModal Cancel/Keep Editing/Discard/Delete are explicit choices, not duplicates of a FixedModal X. All preserved.
+- No changes to modal appearance, glass glow/elastic feedback, navigation, Logs/Insights widgets, nutrition domain, data/persistence, dependencies or `fitmacros-prod`.
+
+### Evidence
+
+`tests/app/modalActionDeduplicationContract.test.ts` asserts the three sole Check owners, accessible names, unchanged validation/dirty guards and protected shared modal. `tests/browser/demo.spec.ts` now uses the header Check for both original happy-path logging journeys and asserts one accessible save per surface. Source verification is not executed browser/native evidence. Pending separately: actual app unit tests, Playwright web/iOS/Android, dark/light UI, keyboard handling, invalid-form checks and user visual acceptance. GitHub Actions remain disabled by design.

@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const src=(file:string)=>readFileSync(file,'utf8');
+
+test('Manual Food has one accessible header Check and no duplicate body Save',()=>{
+ const s=src('app/manual.tsx');
+ assert.match(s,/onConfirm=\{save\}/);
+ assert.match(s,/confirmLabel="Save manual food"/);
+ assert.doesNotMatch(s,/save-manual-food|<Button\b/);
+ assert.match(s,/saveUserFood\(food\)/);
+ assert.match(s,/addEntry\(makeEntry\(food,g,meal,selectedDay,/);
+ assert.match(s,/dirty=\{Boolean\(/);
+ assert.match(s,/if\(!name\.trim\(\)\|\|g<=0/);
+ assert.match(s,/<Text accessibilityRole="alert"/);
+});
+test('Review logging shares its one save handler with the header Check',()=>{
+ const s=src('src/ui/LoggingModal.tsx');
+ assert.match(s,/onConfirm=\{screen==='review'\?save:undefined\}/);
+ assert.match(s,/confirmLabel=\{screen==='review'\?'Confirm food log':'Save changes'\}/);
+ assert.doesNotMatch(s,/logging-confirm-save|Confirm & Save/);
+ assert.match(s,/items\.forEach\(\(part,i\)=>addEntry\(makeEntry/);
+ assert.match(s,/setMessage\('Enter a valid weight or volume \(up to 5000 g equivalent\)\.'\);return;/);
+});
+test('Food Search editor preserves add/edit via Check and keeps Delete independent',()=>{
+ const s=src('app/food-log.tsx');
+ assert.match(s,/onClose=\{close\} onConfirm=\{save\} confirmLabel=\{editing\?'Save changes':'Add to diary'\}/);
+ assert.doesNotMatch(s,/testID="save-food"|<Button title=\{editing\?'Save changes':'Add to diary'\}/);
+ assert.match(s,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
+ assert.match(s,/<Button title="Find barcode"/);
+ assert.match(s,/<Button title="Delete this entry" kind="danger"/);
+ const t=src('tests/browser/curated-ingredient-ranking.spec.ts');
+ assert.match(t,/getByRole\('button',\{name:'Add to diary'\}\)\)\.toHaveCount\(1\)/);
+});
+
+test('original FixedModal Check, X and dirty-discard behavior remains authoritative',()=>{
+ const s=src('src/ui/ModalPresentation.tsx');
+ assert.match(s,/const action=rightAction\?\?\(onConfirm\?'check':'none'\)/);
+ assert.match(s,/<GlassControl testID="fixed-modal-confirm" label=\{confirmLabel\}/);
+ assert.match(s,/variant="solidAccent" onPress=\{onConfirm\}/);
+ assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\}/);
+ assert.match(s,/const dismiss=useCallback\(\(\)=>\{if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);\}/);
+});
+test('browser regressions exercise single header Check for both save flows',()=>{
+ const s=src('tests/browser/demo.spec.ts');
+ assert.match(s,/getByTestId\('logging-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
+ assert.match(s,/getByTestId\('manual-food-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
+ assert.doesNotMatch(s,/getByTestId\('save-manual-food'\)|getByTestId\('logging-confirm-save'\)/);
+});

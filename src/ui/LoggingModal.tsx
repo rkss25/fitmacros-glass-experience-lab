@@ -97,6 +97,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'}
    title={screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food'}
    onClose={hide} onConfirm={screen==='review'?save:undefined}
+   confirmLabel={screen==='review'?'Confirm food log':'Save changes'}
    dirty={screen==='review'||query.trim().length>0||screen==='search'}
    scrollContent={false} testID="logging-fixed-modal">
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
@@ -122,11 +123,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </MatteAction>)}
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
-      <MatteAction testID="logging-confirm-save" kind="accent" immediate label="Confirm food log" onPress={save}
-       style={{borderRadius:25,minHeight:51,alignItems:'center',justifyContent:'center'}}>
-       <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Confirm & Save</Text>
-      </MatteAction>
-     </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
+           </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
       <View style={{gap:13}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>

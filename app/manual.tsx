@@ -5,7 +5,7 @@ import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
-import {Button,ChoiceOptions,Field,FormGroupLabel,Panel} from '../src/ui/kit';
+import {ChoiceOptions,Field,FormGroupLabel,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal} from '../src/ui/ModalPresentation';
@@ -36,6 +36,7 @@ export default function ManualFood(){
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Manual food"
   progress={progress} backPreviewLabel="Add Food" onBack={()=>router.back()}/>}>
   <FixedModal visible title="Manual food" onClose={()=>router.back()} onConfirm={save}
+   confirmLabel="Save manual food"
    dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
    testID="manual-food-fixed-modal">
    <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>
@@ -55,7 +56,6 @@ export default function ManualFood(){
    <ChoiceOptions options={meals.map(m=>({value:m,label:m}))}
     selected={meal} onChange={setMeal}/>
    {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
-   <Button title="Save manual food" testID="save-manual-food" onPress={save}/>
   </Panel>
   </FixedModal>
  </Shell>;

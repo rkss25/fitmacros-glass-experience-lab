@@ -6,7 +6,8 @@ test('shared quick search stores verified library food and persists edits',async
  await page.getByRole('button',{name:/^Choose Almonds/}).first().click();
  await page.getByRole('textbox',{name:'Weight (g) for Almonds'}).fill('30');
  await page.getByRole('button',{name:'Choose Lunch'}).click();
- await page.getByRole('button',{name:'Confirm food log'}).click();
+ await expect(page.getByRole('button',{name:'Confirm food log'})).toHaveCount(1);
+ await page.getByTestId('logging-fixed-modal').getByTestId('fixed-modal-confirm').click();
  const food=page.getByRole('button',{name:'Edit Almonds'});
  await expect(food).toBeVisible();
  await food.click();
@@ -27,7 +28,8 @@ test('custom food is saved in My Library and can be logged again',async({page})=
  await page.getByRole('textbox',{name:'Protein (g)'}).fill('20');
  await page.getByRole('textbox',{name:'Carbohydrates (g)'}).fill('30');
  await page.getByRole('textbox',{name:'Total Fat (g)'}).fill('6');
- await page.getByTestId('save-manual-food').click();
+ await expect(page.getByRole('button',{name:'Save manual food'})).toHaveCount(1);
+ await page.getByTestId('manual-food-fixed-modal').getByTestId('fixed-modal-confirm').click();
  await expect(page.getByRole('button',{name:'Edit QA custom bowl'})).toBeVisible();
  await openLogger(page);
  await page.getByRole('textbox',{name:'Search or Ask food'}).fill('QA custom');
