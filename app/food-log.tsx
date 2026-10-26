@@ -16,7 +16,7 @@ import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
-import {NutrientStrip} from '../src/ui/NutrientIcons';
+import {FoodResultContent} from '../src/ui/FoodResultContent';
 
 type Filter='All'|'Ingredients'|'Prepared dishes';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -39,6 +39,7 @@ export default function FoodLogRoute(){
   entryId={entryId} foodId={foodId} dayParam={day} mealParam={meal}/>;
 }
 function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;foodId?:string;dayParam?:string;mealParam?:Meal}){
+ const {isDark}=useAppearance();
  const router=useRouter(),pathname=usePathname();
  const {state,addEntry,updateEntry,deleteEntry}=useDemo();
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
@@ -138,18 +139,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    {shown.map((food,index)=><MatteAction kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}
     label={'Select '+food.name} onPress={()=>choose(food)}
     style={{minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
-     borderTopColor:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
-    <View style={{flex:1,gap:5}}>
-     <Text numberOfLines={2} style={{fontSize:15,color:'#25332B',fontWeight:'600'}}>{food.name}</Text>
-     <Text numberOfLines={1} style={{fontSize:12,color:'#89968E'}}>
-      {food.curated?'fitmacros · ':''}{food.subtitle}
-     </Text>
-     {food.curated&&<Text style={{fontSize:11,color:colors.muted}}>
-      Default {defaultLogAmount(food)} {foodMeasureUnit(food)}
-     </Text>}
-     <NutrientStrip nutrients={makeNutrients(food,measuredToGrams(
-      defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))} compact/>
-    </View>
+     borderTopColor:isDark?colors.line:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
+    <FoodResultContent presentation="choose" food={food}
+     nutrients={makeNutrients(food,measuredToGrams(
+      defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
     <Plus size={20} color={colors.accent}/>
    </MatteAction>)}
    {!shown.length&&<View style={{minHeight:120,alignItems:'center',justifyContent:'center',gap:10}}>

@@ -6,13 +6,13 @@ import {ChevronRight,Search,X} from 'lucide-react-native';
 import {foodCatalog,bundledFoodCount,catalogNote} from '../src/data/catalog';
 import {searchFoods} from '../src/domain/logic';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
-import {NutrientStrip} from '../src/ui/NutrientIcons';
+import {FoodResultContent} from '../src/ui/FoodResultContent';
 import {flatCardSurface,colors,spacing,searchFieldFill} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
 import {FlatIconAction} from '../src/ui/FlatIconAction';
 type Category='All'|'Ingredients'|'Prepared dishes';
 export default function Library(){
- useAppearance();
+ const {isDark}=useAppearance();
  const router=useRouter();
  const [query,setQuery]=useState(''),[category,setCategory]=useState<Category>('All'),[limit,setLimit]=useState(30);
  const result=useMemo(()=>{
@@ -45,12 +45,8 @@ export default function Library(){
    {result.slice(0,limit).map((food,i)=><MatteAction kind="row" feedback="darken" key={food.id}
     label={'View '+food.name} onPress={()=>router.push({pathname:'/food-log',params:{foodId:food.id}})}
     style={{minHeight:78,paddingVertical:13,flexDirection:'row',alignItems:'center',
-     gap:spacing.sm,borderTopWidth:i===0?0:1,borderTopColor:'#F0F2F0'}}>
-    <View style={{flex:1,gap:6}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:'#25332B'}} numberOfLines={2}>{food.name}</Text>
-     <Text numberOfLines={1} style={{fontSize:12,color:'#89958E'}}>{food.subtitle}</Text>
-     <NutrientStrip nutrients={food.per100} compact/>
-    </View>
+     gap:spacing.sm,borderTopWidth:i===0?0:1,borderTopColor:isDark?colors.line:'#F0F2F0'}}>
+    <FoodResultContent presentation="browse" food={food} nutrients={food.per100}/>
     <ChevronRight size={18} color="#ADB8B0"/>
    </MatteAction>)}
    {result.length===0&&<Text style={{paddingVertical:24,fontSize:14,color:colors.muted}}>No matching foods. Try a different name.</Text>}

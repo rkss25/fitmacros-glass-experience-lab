@@ -9,6 +9,7 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
+import {FoodResultContent} from './FoodResultContent';
 import {fixedModalCardFill,colors,searchFieldFill} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
@@ -156,12 +157,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" feedback="darken"
         label={'Choose '+food.name} onPress={()=>select(food)}
         style={{padding:12,minHeight:60,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
-        <Text numberOfLines={1} style={{fontSize:14,color:colors.ink}}>{food.name}</Text>
-        {food.curated&&<Text style={{fontSize:11,color:colors.muted}}>
-         Raw · Default {defaultLogAmount(food)} {foodMeasureUnit(food)}
-        </Text>}
-        <NutrientStrip nutrients={makeNutrients(food,measuredToGrams(
-         defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
+        <FoodResultContent presentation="compact" food={food}
+         nutrients={makeNutrients(food,measuredToGrams(
+          defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
        </MatteAction>)}
        {tab==='mine'&&!results.length&&<Text style={{color:colors.muted,padding:15}}>Your saved custom foods will appear here. Use Manual Log to create one.</Text>}
       </ScrollView>
