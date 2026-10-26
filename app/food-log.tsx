@@ -109,7 +109,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
      style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}>
       <X color="#7F8B85" size={19}/>
-    </MatteAction>}
+    </FlatIconAction>}
    </View>
    <View style={{flexDirection:'row',alignItems:'center',gap:18,marginBottom:15}}>
     {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} kind="row" immediate

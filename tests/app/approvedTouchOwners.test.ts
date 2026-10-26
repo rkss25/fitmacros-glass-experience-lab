@@ -60,7 +60,7 @@ test('flat glyph owner covers utility icons while disclosure and selectors never
  assert.match(meal,/useFlatIconMotion\(\)/);
  assert.doesNotMatch(meal,/usePressPop\(/);
  for(const path of ['app/food-log.tsx','app/library.tsx']){
-  assert.match(file(path),/<FlatIconAction label="Clear /,path);
+  assert.match(file(path),/<FlatIconAction label="Clear [\s\S]*?<\/FlatIconAction>/,path);
  }
  assert.doesNotMatch(file('app/metric.tsx'),/usePressPop|small=scale\.interpolate/);
  assert.doesNotMatch(file('src/ui/Disclosure.tsx'),/FlatIconAction|useFlatIconMotion/);
