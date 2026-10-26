@@ -169,6 +169,6 @@ test('Safari-native tap highlight is suppressed only on opt-in matte feedback co
  await page.getByTestId('meal-ellipsis-Breakfast').click();
  const item=page.getByRole('button',{name:'Copy All'});
  await expect(item).toBeVisible();
- const native=await item.evaluate(el=>getComputedStyle(el).webkitTapHighlightColor);
+ const native=await item.evaluate(el=>getComputedStyle(el).getPropertyValue('-webkit-tap-highlight-color'));
  expect(native).toBe('rgba(0, 0, 0, 0)');
 });
