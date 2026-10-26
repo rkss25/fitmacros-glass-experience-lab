@@ -11,8 +11,8 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  const widgets=source('src/ui/MetricTile.tsx');
  assert.match(hook,/useMattePress\(minimumMs=150,/);
  assert.match(widgets,/useMattePress\(\)/);
- assert.match(action,/useMattePress\(150,rest,pressed\)/);
- assert.match(action,/onPress=\{\(\)=>immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.match(action,/useMattePress\(150,rest,pressed,pressMode,selectedFill\)/);
+ assert.match(action,/onPress=\{\(\)=>immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
  assert.doesNotMatch(action,/touchOnly|settleBeforeAction|minimumMs===0|queueActions/);
  const actionMenu=source('src/ui/MealSection.tsx');
  const more=source('src/ui/MoreSheet.tsx');
@@ -24,8 +24,8 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  }
  assert.match(actionMenu,/surface="floating" feedback="darken" onPress=\{onPress\}/);
  assert.match(more,/kind="row" surface="modal-card" feedback="darken"/);
- assert.match(dropdown,/kind="selection" surface="floating" feedback="darken"/);
- assert.match(destination,/kind="selection" surface="floating" feedback="darken"/);
+ assert.match(dropdown,/kind="selection" surface="floating" feedback="darken" pressMode="tap"/);
+ assert.match(destination,/kind="selection" surface="floating" feedback="darken" pressMode=\{copy\?'selection':'tap'\}/);
 });
 
 test('no explicitly shaded matte control silently bypasses the common dwell',()=>{
@@ -39,6 +39,18 @@ test('no explicitly shaded matte control silently bypasses the common dwell',()=
     assert.doesNotMatch(tag,/\bimmediate\b/,path+': feedback-bearing action must use shared runAction');
   }
  }
+});
+
+test('single-select tap and multi-select toggle use the same selected material without double feedback',()=>{
+ const hook=source('src/ui/useMattePress.ts');
+ const action=source('src/ui/MatteAction.tsx');
+ assert.match(hook,/mode:MattePressMode='tap',selected=false/);
+ assert.match(hook,/selected\?pressedColor:mode==='selection'\?restColor:/);
+ assert.match(action,/onPressIn=\{tap\?trigger:undefined\}/);
+ assert.match(action,/onPressOut=\{tap\?release:undefined\}/);
+ assert.match(action,/selectedFill=feedback!=='none'&&kind==='selection'&&isSelected/);
+ assert.match(action,/WebkitTapHighlightColor:'transparent'/);
+ assert.doesNotMatch(action,/touchOnly|settleBeforeAction/);
 });
 
 test('dropdown selected state never changes its matte press palette mid-release',()=>{

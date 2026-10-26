@@ -27,12 +27,12 @@ test('dropdown darkens a single option plane and selected state survives reopeni
  const selectedRest=await selected.evaluate(e=>getComputedStyle(e).backgroundColor);
  await hold(page,selected);
  const selectedPressed=await selected.evaluate(e=>getComputedStyle(e).backgroundColor);
- expect(selectedPressed).not.toBe(selectedRest);
+ expect(selectedPressed).toBe(selectedRest);
  await page.mouse.up();
  await expect(trigger).toContainText('% Calorie Goal');
  await trigger.click();
  const reopened=page.getByRole('button',{name:'Choose % Calorie Goal'});
- await expect(reopened).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(reopened).toHaveCSS('background-color','rgb(224, 226, 229)');
 });
 test('More action rows darken locally without a nested pressed fill',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
@@ -85,7 +85,7 @@ test('glass illuminates rather than painting gray and standalone icons visibly g
  await page.mouse.up();
 });
 
-test('recorded Copy Breakfast multi-select shows only a touch shade and stable checkmarks',async({page})=>{
+test('recorded Copy Breakfast multi-select holds the same matte shade until deselected',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('meal-ellipsis-Breakfast').click();
  await page.getByRole('button',{name:'Copy All'}).click();
@@ -93,10 +93,10 @@ test('recorded Copy Breakfast multi-select shows only a touch shade and stable c
  const breakfast=page.getByTestId('destination-meal-Breakfast');
  const lunch=page.getByTestId('destination-meal-Lunch');
  await expect(breakfast).toHaveAttribute('aria-selected','true');
- await expect(breakfast).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(breakfast).toHaveCSS('background-color','rgb(224, 226, 229)');
  await hold(page,breakfast);
  const pressed=await breakfast.evaluate(el=>getComputedStyle(el).backgroundColor);
- expect(pressed).not.toBe('rgba(0, 0, 0, 0)');
+ expect(pressed).toBe('rgb(224, 226, 229)');
  await page.mouse.up();
  await expect(breakfast).toHaveAttribute('aria-selected','false');
  await expect.poll(()=>breakfast.evaluate(el=>getComputedStyle(el).backgroundColor))
@@ -104,8 +104,12 @@ test('recorded Copy Breakfast multi-select shows only a touch shade and stable c
  await lunch.click();
  await expect(lunch).toHaveAttribute('aria-selected','true');
  await expect.poll(()=>lunch.evaluate(el=>getComputedStyle(el).backgroundColor))
-  .toBe('rgba(0, 0, 0, 0)');
+  .toBe('rgb(224, 226, 229)');
  await expect(page.getByTestId('destination-meal-picker')).toContainText('Lunch');
+ await lunch.click();
+ await expect(lunch).toHaveAttribute('aria-selected','false');
+ await expect(lunch).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(page.getByTestId('destination-meal-picker')).toContainText('Choose Meals');
 });
 
 test('More row gets the canonical widget dwell before navigating',async({page})=>{
@@ -116,7 +120,7 @@ test('More row gets the canonical widget dwell before navigating',async({page})=
  const rect=await row.boundingBox();expect(rect).toBeTruthy();
  await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
  await page.mouse.down();await page.mouse.up();
- // Quick taps still paint while the widget's shared 150ms feedback dwell runs.
+ // Quick taps retain the same shared 150ms dwell as widgets before dismissal.
  await page.waitForTimeout(45);
  await expect(more).toBeVisible();
  const color=await row.evaluate(el=>getComputedStyle(el).backgroundColor);
@@ -138,4 +142,33 @@ test('header glass returns to rest even before More or Notifications dismisses',
  await expect(page.getByTestId('notifications-fixed-modal')).toBeVisible();
  await expect.poll(()=>pill.getByTestId('header-action-shine-notifications').count()).toBe(0);
  await expect.poll(rest).toBeLessThan(0.02);
+});
+
+test('Move choice uses a single 150ms tap, then closes; Copy selection stays until toggled',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ await page.getByRole('button',{name:'Move All'}).click();
+ await page.getByTestId('destination-meal-picker').click();
+ const picker=page.getByTestId('destination-meal-floating-picker');
+ const dinner=page.getByTestId('destination-meal-Dinner');
+ await expect(dinner).toBeVisible();
+ const box=await dinner.boundingBox();expect(box).toBeTruthy();
+ await page.mouse.move(box!.x+box!.width/2,box!.y+box!.height/2);
+ await page.mouse.down();await page.mouse.up();
+ await page.waitForTimeout(55);
+ await expect(dinner).toBeVisible(); // must not close before perceptible feedback
+ await expect(picker).toBeVisible();
+ const pressedFill=await dinner.evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(pressedFill).not.toBe('rgba(0, 0, 0, 0)');
+ await expect(picker).toBeHidden();
+ await expect(page.getByTestId('destination-meal-picker')).toContainText('Dinner');
+});
+
+test('Safari-native tap highlight is suppressed only on opt-in matte feedback controls',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ const item=page.getByRole('button',{name:'Copy All'});
+ await expect(item).toBeVisible();
+ const native=await item.evaluate(el=>getComputedStyle(el).webkitTapHighlightColor);
+ expect(native).toBe('rgba(0, 0, 0, 0)');
 });

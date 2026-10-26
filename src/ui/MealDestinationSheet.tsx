@@ -132,7 +132,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
    <View style={{gap:2}}>
     {mealOptions.map(value=>{
      const selected=selectedMeals.includes(value);
-     return <MatteAction kind="selection" surface="floating" feedback="darken" key={value} testID={'destination-meal-'+value}
+     return <MatteAction kind="selection" surface="floating" feedback="darken" pressMode={copy?'selection':'tap'} key={value} testID={'destination-meal-'+value}
       accessibilityRole="button" label={'Choose destination '+value}
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
       style={{minHeight:46,borderRadius:12,paddingHorizontal:11,

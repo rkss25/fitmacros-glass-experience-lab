@@ -1,8 +1,8 @@
 import React from 'react';
-import {Animated,Pressable,type ViewStyle} from 'react-native';
+import {Animated,Platform,Pressable,type ViewStyle} from 'react-native';
 import {useAppearance} from './appearance';
 import {mattePaint,type MatteKind,type MatteSurface,type MatteFeedback} from './tokens';
-import {useMattePress} from './useMattePress';
+import {useMattePress,type MattePressMode} from './useMattePress';
 export type {MatteKind,MatteSurface,MatteFeedback} from './tokens';
 
 /** Resting material does not imply pressed fill: feedback is opt-in only.
@@ -12,6 +12,8 @@ type Props={
  kind?:MatteKind;surface?:MatteSurface;
  /** No pressed fill by default. */
  feedback?:MatteFeedback;
+ /** 'tap' delays dismissal for the shared 150ms press; 'selection' persists while selected. */
+ pressMode?:MattePressMode;
  style?:ViewStyle;disabled?:boolean;testID?:string;immediate?:boolean;
  /** A date cell keeps the full hitbox; only one centered circle owns the fill. */
  indicatorSize?:number;
@@ -22,21 +24,24 @@ type Props={
 };
 const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
 export function MatteAction({label,onPress,children,kind='row',surface='content',style,
- disabled=false,testID,immediate=false,indicatorSize,selectionTone='neutral',feedback='none',
+ disabled=false,testID,immediate=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
  accessibilityRole='button',accessibilityState}:Props){
  useAppearance();
  const isSelected=accessibilityState?.selected??accessibilityState?.checked??false;
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
- // All approved matte-feedback consumers use the widget's existing timing
- // and action lifecycle. Selection is independent through mattePaint, not a
- // shortcut that disables the minimum visible press feedback.
- const {color,trigger,release,runAction}=useMattePress(150,rest,pressed);
+ // One shared owner. A selected option paints the SAME material as a tap.
+ // Persistent choices have no release timer; dismissing choices use tap mode.
+ const selectedFill=feedback!=='none'&&kind==='selection'&&isSelected;
+ const {color,trigger,release,runAction}=useMattePress(150,rest,pressed,pressMode,selectedFill);
+ const tap=feedback!=='none'&&pressMode==='tap';
+ const nativeTapStyle=Platform.OS==='web'&&feedback!=='none'?
+  ({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):undefined;
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
-  disabled={disabled} onPressIn={feedback==='none'?undefined:trigger}
-  onPressOut={feedback==='none'?undefined:release}
-  onPress={()=>immediate||feedback==='none'?onPress():runAction(onPress)}
-  style={[style,{backgroundColor:indicatorSize?'transparent':color},disabled&&{opacity:.42}]}>
+  disabled={disabled} onPressIn={tap?trigger:undefined}
+  onPressOut={tap?release:undefined}
+  onPress={()=>immediate||!tap?onPress():runAction(onPress)}
+  style={[style,{backgroundColor:indicatorSize?'transparent':color},nativeTapStyle,disabled&&{opacity:.42}]}>
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,
     marginTop:-indicatorSize/2,marginLeft:-indicatorSize/2,borderRadius:indicatorSize/2,

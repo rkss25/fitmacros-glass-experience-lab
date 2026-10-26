@@ -40,7 +40,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   <FloatingModal visible={open} onClose={()=>setOpen(false)} placement="anchored"
    anchorRef={trigger} anchorRect={anchor} estimatedHeight={options.length*49+12}
    testID={testID?testID+'-options':undefined}>
-   <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken"
+   <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken" pressMode="tap"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
     onPress={()=>{onChange(option.value);setOpen(false);}}
     style={{minHeight:49,borderRadius:12,paddingHorizontal:12,justifyContent:'center'}}>

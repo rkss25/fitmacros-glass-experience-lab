@@ -5,14 +5,14 @@ import {applyAppearancePalette,mattePaint,pressOverlayFill,colors,flatSelectionC
 
 const file=(path:string)=>readFileSync(path,'utf8');
 
-test('recorded Copy Breakfast dropdown feedback is touch-only and selection independent',()=>{
+test('recorded Copy Breakfast selections retain one canonical pressed material until deselected',()=>{
  try{
   for(const dark of [false,true]){
    applyAppearancePalette(dark);
    const unselected=mattePaint('selection','floating',false,'neutral','darken');
    const selected=mattePaint('selection','floating',true,'neutral','darken');
    assert.deepEqual(selected,unselected,'selected and unselected must have identical pressed material');
-   assert.equal(selected.rest,'transparent','NO gray persistent row background when a check indicates selection');
+   assert.equal(selected.rest,'transparent','unselected selection-mode option is not painted');
    assert.equal(selected.pressed,colors.floatingPressed);
    assert.equal(mattePaint('selection','floating',true).rest,flatSelectionColor,
     'unrelated persistent selections keep their existing material');
@@ -22,12 +22,18 @@ test('recorded Copy Breakfast dropdown feedback is touch-only and selection inde
  const hook=file('src/ui/useMattePress.ts');
  assert.match(action,/backgroundColor:indicatorSize\?'transparent':color/);
  assert.doesNotMatch(action,/GlassSurface|usePressPop/);
- assert.match(action,/useMattePress\(150,rest,pressed\)/);
- assert.match(action,/onPress=\{\(\)=>immediate\|\|feedback==='none'\?onPress\(\):runAction\(onPress\)/);
+ assert.match(action,/useMattePress\(150,rest,pressed,pressMode,selectedFill\)/);
+ assert.match(action,/WebkitTapHighlightColor:'transparent'/);
+ assert.match(action,/pressMode='tap'/);
+ assert.match(action,/onPress=\{\(\)=>immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
+ assert.match(action,/onPressIn=\{tap\?trigger:undefined\}/);
  assert.doesNotMatch(action,/touchOnly|settleBeforeAction|queueActions/);
  assert.doesNotMatch(action,/settleBeforeAction/);
  assert.doesNotMatch(hook,/settleBeforeAction|remaining\(\)\+.*190/);
- assert.match(hook,/minimumMs===0\?135:190/);
+ assert.match(hook,/mode:MattePressMode='tap',selected=false/);
+ assert.match(hook,/selected\?pressedColor:mode==='selection'\?restColor:/);
+ assert.match(hook,/minimumMs=150/);
+ assert.doesNotMatch(hook,/minimumMs===0/);
  for(const path of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx']){
   assert.match(file(path),/feedback="darken"/,path);

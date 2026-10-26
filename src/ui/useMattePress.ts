@@ -2,8 +2,13 @@ import {useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Easing} from 'react-native';
 import {cardFill,colors} from './tokens';
 
-/** Flat content response: gentle visible dimming, never glass growth or blur. */
-export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed){
+/** The ONLY matte feedback controller.
+ * Tap: one visible 150ms minimum press, then the action may dismiss the surface.
+ * Selection: the same highlight persists solely while selected; no release animation.
+ * No other timer, highlight overlay, or consumer-specific feedback implementation. */
+export type MattePressMode='tap'|'selection';
+export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed,
+ mode:MattePressMode='tap',selected=false){
  const [tone]=useState(()=>new Animated.Value(0));
  const pressedAt=useRef(0);
  const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -27,24 +32,25 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  };
  const trigger=()=>{
   if(releaseTimer.current)clearTimeout(releaseTimer.current);
-  pressedAt.current=Date.now();fade(1,minimumMs===0?80:105);
+  pressedAt.current=Date.now();fade(1,65);
  };
  const remaining=()=>reduced.current?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
  const release=()=>{
   const delay=remaining();
   if(releaseTimer.current)clearTimeout(releaseTimer.current);
-  if(delay)releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;fade(0,minimumMs===0?135:190);},delay);
+  if(delay)releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;fade(0,190);},delay);
   else fade(0,190);
  };
  const runAction=(callback:()=>void)=>{
   if(!pressedAt.current)trigger();
-  // Non-menu callers retain their brief visible dwell; menu selection commands
-  // are dispatched synchronously by MatteAction rather than through this queue.
   const delay=remaining();
   if(!delay){callback();return;}
   const timer=setTimeout(()=>{actionTimers.current.delete(timer);callback();},delay);
   actionTimers.current.add(timer);
  };
- const color=tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});
+ // Selection never runs press-in/release animation. Its persistent state is
+ // authoritative; an already selected single-choice row uses that same fill.
+ const color=selected?pressedColor:mode==='selection'?restColor:
+  tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});
  return {color,trigger,release,runAction};
 }
