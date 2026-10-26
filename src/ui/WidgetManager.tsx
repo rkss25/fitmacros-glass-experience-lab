@@ -6,7 +6,7 @@ import {FixedModal} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
-import {colors,spacing,fixedModalCardSurface} from './tokens';
+import {colors,spacing,fixedModalCardFill,fixedModalCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
@@ -81,13 +81,19 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
    Animated.timing(translate,{toValue:0,duration:270,useNativeDriver:true}).start();
   });
   highlight.stopAnimation();
-  highlight.setValue(moving?1:0);
-  if(moving)Animated.timing(highlight,{toValue:0,duration:290,useNativeDriver:false}).start();
+  if(moving)Animated.sequence([
+   Animated.timing(highlight,{toValue:1,duration:70,useNativeDriver:false}),
+   Animated.delay(175),
+   Animated.timing(highlight,{toValue:0,duration:140,useNativeDriver:false}),
+  ]).start();
+  else highlight.setValue(0);
  },[index,reordering,moving,reduced,translate,highlight]);
- const fill=highlight.interpolate({inputRange:[0,1],outputRange:['transparent',colors.modalCardPressed]});
+ // Every reordered row is an opaque cutout of the EXISTING card material.
+ // Translucent rows expose overlapping labels during the FLIP crossing.
+ const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
   style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fill,
-  transform:[{translateY:translate}],zIndex:moving?2:1}]}>{children}</Animated.View>;
+  transform:[{translateY:translate}],zIndex:moving?3:1}]}>{children}</Animated.View>;
 }
 
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){

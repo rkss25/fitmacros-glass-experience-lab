@@ -31,7 +31,9 @@ test('approved opt-in darken and lighten colors affect only one fill plane',()=>
    assert.deepEqual(mattePaint('card','content',false,'neutral','darken'),
     {rest:cardFill,pressed:colors.cardPressed});
    assert.deepEqual(mattePaint('selection','floating',true,'neutral','darken'),
-    {rest:flatSelectionColor,pressed:colors.selectionPressed});
+    {rest:'transparent',pressed:colors.floatingPressed});
+   assert.deepEqual(mattePaint('selection','floating',false,'neutral','darken'),
+    {rest:'transparent',pressed:colors.floatingPressed});
    assert.deepEqual(mattePaint('confirmation','floating',false,'neutral','lighten'),
     {rest:flatSelectionColor,pressed:colors.confirmationLightPressed});
    assert.notEqual(colors.confirmationLightPressed,colors.selectionPressed);
@@ -48,7 +50,8 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
  assert.match(c,/mattePaint\(kind,surface,isSelected,selectionTone,feedback\)/);
  assert.match(c,/accessibilityState\?\.checked\?\?false/);
  assert.match(c,/feedback==='none'\?undefined:trigger/);
- assert.match(c,/immediate\|\|feedback==='none'/);
+ assert.match(c,/touchOnly\|\|immediate\|\|feedback==='none'/);
+ assert.match(c,/useMattePress\(touchOnly\?0:150,rest,pressed\)/);
  assert.match(c,/indicatorSize\?'transparent':color/);
  assert.doesNotMatch(c,/restFill|pressedFill|usePressPop|GlassSurface/);
 });
@@ -67,7 +70,8 @@ test('only explicitly approved screen consumers opt into fills',()=>{
  assert.match(src('src/ui/FlatIconAction.tsx'),/1,1\.18/);
  assert.doesNotMatch(src('src/ui/FlatIconAction.tsx'),/backgroundColor:/);
  assert.match(src('src/ui/WidgetManager.tsx'),/Animated.timing\(translate/);
- assert.match(src('src/ui/WidgetManager.tsx'),/highlight\.setValue\(moving\?1:0\)/);
+ assert.match(src('src/ui/WidgetManager.tsx'),/Animated\.sequence\(\[/);
+ assert.match(src('src/ui/WidgetManager.tsx'),/outputRange:\[fixedModalCardFill,colors\.modalCardPressed\]/);
  assert.match(src('src/ui/WidgetManager.tsx'),/measuredHeight\.current/);
  assert.doesNotMatch(src('src/ui/WidgetManager.tsx'),/\(from-index\)\*62/);
 });

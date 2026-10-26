@@ -66,8 +66,10 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
   kind==='danger'?'#F9ECEB':'transparent';
  if(feedback==='none')return {rest,pressed:rest};
  if(feedback==='lighten')return {rest,pressed:kind==='confirmation'?colors.confirmationLightPressed:rest};
- if(kind==='selection')return {rest,pressed:selected?
-  selectionTone==='accent'?colors.accentPressed:colors.selectionPressed:down};
+ // Interactive dropdown options paint ONLY their transient press plane.
+ // Persistent selection is shown by the option's check/typography, not a
+ // competing selected-row background that changes during touch release.
+ if(kind==='selection')return {rest:'transparent',pressed:down};
  if(kind==='confirmation'||kind==='neutral')return {rest,pressed:colors.selectionPressed};
  if(kind==='chip')return {rest,pressed:selected?colors.selectionPressed:colors.cardPressed};
  if(kind==='accent')return {rest,pressed:colors.accentPressed};

@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing} from 'react-native';
 import {cardFill,colors} from './tokens';
 
 /** Flat content response: gentle visible dimming, never glass growth or blur. */
-export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed,settleBeforeAction=false){
+export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colors.cardPressed){
  const [tone]=useState(()=>new Animated.Value(0));
  const pressedAt=useRef(0);
  const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -27,20 +27,20 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  };
  const trigger=()=>{
   if(releaseTimer.current)clearTimeout(releaseTimer.current);
-  pressedAt.current=Date.now();fade(1,105);
+  pressedAt.current=Date.now();fade(1,minimumMs===0?80:105);
  };
  const remaining=()=>reduced.current?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
  const release=()=>{
   const delay=remaining();
   if(releaseTimer.current)clearTimeout(releaseTimer.current);
-  if(delay)releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;fade(0,190);},delay);
+  if(delay)releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;fade(0,minimumMs===0?135:190);},delay);
   else fade(0,190);
  };
  const runAction=(callback:()=>void)=>{
   if(!pressedAt.current)trigger();
-  // Selection changes happen only AFTER the active surface fades back to rest.
-  // Every rapid tap is dispatched; later taps never cancel earlier callbacks.
-  const delay=remaining()+(settleBeforeAction&&!reduced.current?190:0);
+  // Non-menu callers retain their brief visible dwell; menu selection commands
+  // are dispatched synchronously by MatteAction rather than through this queue.
+  const delay=remaining();
   if(!delay){callback();return;}
   const timer=setTimeout(()=>{actionTimers.current.delete(timer);callback();},delay);
   actionTimers.current.add(timer);

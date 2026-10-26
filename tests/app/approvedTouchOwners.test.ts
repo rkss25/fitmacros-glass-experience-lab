@@ -5,28 +5,29 @@ import {applyAppearancePalette,mattePaint,pressOverlayFill,colors,flatSelectionC
 
 const file=(path:string)=>readFileSync(path,'utf8');
 
-test('selected dropdowns use a single stable resting surface in both palettes',()=>{
+test('recorded Copy Breakfast dropdown feedback is touch-only and selection independent',()=>{
  try{
   for(const dark of [false,true]){
    applyAppearancePalette(dark);
    const unselected=mattePaint('selection','floating',false,'neutral','darken');
    const selected=mattePaint('selection','floating',true,'neutral','darken');
-   assert.equal(unselected.rest,'transparent');
-   assert.equal(selected.rest,flatSelectionColor);
-   assert.equal(selected.pressed,colors.selectionPressed);
-   assert.notEqual(selected.pressed,selected.rest);
-   assert.equal(mattePaint('selection','floating',true).pressed,selected.rest);
-   assert.notEqual(unselected.pressed,unselected.rest);
+   assert.deepEqual(selected,unselected,'selected and unselected must have identical pressed material');
+   assert.equal(selected.rest,'transparent','NO gray persistent row background when a check indicates selection');
+   assert.equal(selected.pressed,colors.floatingPressed);
+   assert.equal(mattePaint('selection','floating',true).rest,flatSelectionColor,
+    'unrelated persistent selections keep their existing material');
   }
  }finally{applyAppearancePalette(false);}
  const action=file('src/ui/MatteAction.tsx');
  const hook=file('src/ui/useMattePress.ts');
  assert.match(action,/backgroundColor:indicatorSize\?'transparent':color/);
  assert.doesNotMatch(action,/GlassSurface|usePressPop/);
- assert.match(hook,/remaining\(\)\+\(settleBeforeAction&&!reduced\.current\?190:0\)/);
- assert.match(action,/const settleBeforeAction=feedback==='darken'/);
- assert.match(hook,/actionTimers\.current\.add\(timer\)/);
- assert.doesNotMatch(hook,/if\(actionTimer\.current\)clearTimeout/);
+ assert.match(action,/const touchOnly=feedback==='darken'/);
+ assert.match(action,/touchOnly\?0:150/);
+ assert.match(action,/onPress=\{\(\)=>touchOnly\|\|immediate/);
+ assert.doesNotMatch(action,/settleBeforeAction/);
+ assert.doesNotMatch(hook,/settleBeforeAction|remaining\(\)\+.*190/);
+ assert.match(hook,/minimumMs===0\?135:190/);
  for(const path of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx']){
   assert.match(file(path),/feedback="darken"/,path);
@@ -71,7 +72,9 @@ test('only the measured moving widget row rounds and paints during reorder',()=>
  assert.match(manager,/measuredHeight\.current=e\.nativeEvent\.layout\.height/);
  assert.match(manager,/\(from-index\)\*measuredHeight\.current/);
  assert.match(manager,/borderRadius:12,overflow:'hidden',backgroundColor:fill/);
- assert.match(manager,/highlight\.setValue\(moving\?1:0\)/);
+ assert.match(manager,/outputRange:\[fixedModalCardFill,colors\.modalCardPressed\]/);
+ assert.doesNotMatch(manager,/outputRange:\[['\"]transparent['\"],colors\.modalCardPressed\]/);
+ assert.match(manager,/Animated\.sequence\(\[/);
  assert.doesNotMatch(manager,/\(from-index\)\*62/);
  assert.doesNotMatch(manager,/feedback="darken"|feedback="lighten"/);
  assert.match(file('src/ui/widgetPresets.ts'),/lockedInsightMetrics:WidgetMetric\[\]=\['streak','calories'\]/);

@@ -27,14 +27,16 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  useAppearance();
  const isSelected=accessibilityState?.selected??accessibilityState?.checked??false;
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
- const settleBeforeAction=feedback==='darken'&&(kind==='selection'||
+ // Menu options are touch-driven. Their command/selection must not wait for
+ // multiple queued timers or be painted beneath a changing selected state.
+ const touchOnly=feedback==='darken'&&(kind==='selection'||
   (kind==='row'&&(surface==='floating'||surface==='modal-card')));
- const {color,trigger,release,runAction}=useMattePress(150,rest,pressed,settleBeforeAction);
+ const {color,trigger,release,runAction}=useMattePress(touchOnly?0:150,rest,pressed);
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
   disabled={disabled} onPressIn={feedback==='none'?undefined:trigger}
   onPressOut={feedback==='none'?undefined:release}
-  onPress={()=>immediate||feedback==='none'?onPress():runAction(onPress)}
+  onPress={()=>touchOnly||immediate||feedback==='none'?onPress():runAction(onPress)}
   style={[style,{backgroundColor:indicatorSize?'transparent':color},disabled&&{opacity:.42}]}>
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,

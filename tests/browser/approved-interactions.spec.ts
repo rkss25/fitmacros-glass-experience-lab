@@ -30,6 +30,9 @@ test('dropdown darkens a single option plane and selected state survives reopeni
  expect(selectedPressed).not.toBe(selectedRest);
  await page.mouse.up();
  await expect(trigger).toContainText('% Calorie Goal');
+ await trigger.click();
+ const reopened=page.getByRole('button',{name:'Choose % Calorie Goal'});
+ await expect(reopened).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
 });
 test('More action rows darken locally without a nested pressed fill',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
@@ -51,6 +54,8 @@ test('Widget Manager uses rounded moving-row highlight and rapid icon actions pr
  await expect(down).toBeVisible();
  const row=down.locator('..');
  await expect(row).toHaveCSS('border-radius','12px');
+ // The moving row MUST cover the displaced row's text, not let labels ghost through.
+ await expect(row).toHaveCSS('background-color',/^rgb\(/);
  await down.click();await down.click();
  await expect(page.getByRole('button',{name:'Move Protein up'})).toBeVisible();
  // Multiple clicks must leave a rendered row, not a stranded translated ghost.
@@ -78,4 +83,27 @@ test('glass illuminates rather than painting gray and standalone icons visibly g
  }));
  expect(luminous).toBe(true);
  await page.mouse.up();
+});
+
+test('recorded Copy Breakfast multi-select shows only a touch shade and stable checkmarks',async({page})=>{
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ await page.getByTestId('meal-ellipsis-Breakfast').click();
+ await page.getByRole('button',{name:'Copy All'}).click();
+ await page.getByTestId('destination-meal-picker').click();
+ const breakfast=page.getByTestId('destination-meal-Breakfast');
+ const lunch=page.getByTestId('destination-meal-Lunch');
+ await expect(breakfast).toHaveAttribute('aria-selected','true');
+ await expect(breakfast).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await hold(page,breakfast);
+ const pressed=await breakfast.evaluate(el=>getComputedStyle(el).backgroundColor);
+ expect(pressed).not.toBe('rgba(0, 0, 0, 0)');
+ await page.mouse.up();
+ await expect(breakfast).toHaveAttribute('aria-selected','false');
+ await expect.poll(()=>breakfast.evaluate(el=>getComputedStyle(el).backgroundColor))
+  .toBe('rgba(0, 0, 0, 0)');
+ await lunch.click();
+ await expect(lunch).toHaveAttribute('aria-selected','true');
+ await expect.poll(()=>lunch.evaluate(el=>getComputedStyle(el).backgroundColor))
+  .toBe('rgba(0, 0, 0, 0)');
+ await expect(page.getByTestId('destination-meal-picker')).toContainText('Lunch');
 });
