@@ -191,3 +191,19 @@ Pinned parent: `03495e3490a344fe3b581e868386544f61d903cc` and latest user approv
 - Copy, delete, dashboard widgets, generated history fixtures and all nutrient logic are untouched; no new UI material/animation treatment or generalized button is introduced.
 
 **Evidence ledger:** `tests/app/demoDiaryPersistence.test.ts` checks historical override persistence and reloaded visibility, no source resurrection, deletion tombstones, null nutrients and nonduplication. `tests/app/rh0DurableEditContract.test.ts` statically enforces the actual store and handler ownership and pending guards. `tests/browser/rh0-diary-durability.spec.ts` exercises generated-history Move across reload, storage failures/retries, and food editor refusal to close on rejected writes. **Source checks are not executed application or browser tests.** Run full `npm run test:app`, `npm run typecheck`, `npm run lint`, `npm run build:web`, scoped browser tests and device QA in an authorized environment and record exact revision and failures. Vercel READY is only build/deployment evidence. GitHub Actions remain disabled. Pending: independent cross-platform execution and user acceptance.
+
+## RH0-B — Browser regression-suite reliability (26 October 2026)
+
+**Pinned source:** `4aae15d52006f5afbc1f5c230ee488313d300024`. This bounded test-only increment preserves the RH0-A application correction and all UI/interaction/food-domain files.
+
+**Confirmed failure mode:** The shared Playwright fixture already installs a stable browser time, **2026-10-22 12:00 UTC**. Tests elsewhere independently read the live **Node/CI host** date (`dateKey()` in `rh0-diary-durability.spec.ts` and `new Date()` in `today-revision.spec.ts`), producing expected dates inconsistent with the browser's actual generated history and picker. This explains the apparent hardcoded-date fragility; fixed October/November UI expectations elsewhere are deliberate test scenarios and **must remain** anchored to the canonical fixture until a separately approved fixture update.
+
+**Corrections:**
+- `tests/browser/support/fixtures.ts`: own `BROWSER_CLOCK_ISO`, `BROWSER_FIXED_DAY` and pure UTC `fixedBrowserDayOffset` for date expectations; keep Playwright's `clock.install` and the app clock untouched.
+- `tests/browser/rh0-diary-durability.spec.ts`: historical Move now selects the actual frozen-history date at -12 days and verifies `meal-entry-demo-history-12-0` by immutable ID on source/destination/reload, never an arbitrary first visible food.
+- `tests/browser/today-revision.spec.ts`: picker relocation now uses the same frozen clock; the deletion confirmation compares against the frozen logged day, and the modal title expectation uses the current canonical **Edit Food**, not retired **Food Details**.
+- `tests/app/browserTimeIsolationContract.test.ts`: source-level guards prohibit unsynchronized host-clock reads in all browser/E2E spec files and protect historical-log identity/title assertions.
+
+**Intentionally retained:** existing anchored October/November 2026 calendar checks, the six-row calendar and viewport-height checks, gesture dwell timings, fixed 2026 date-history unit fixtures, actual Copy/Move logic, app-wide storage, navigation, glass and modal controls, charts and user-visible content. This ticket does **not** certify that every browser test has passed; it only removes confirmed test-harness inconsistencies.
+
+**Validation gates:** exact read of current source and candidate diff; Vercel TypeScript/lint/export and exact SHA deployment are separate checks. **Application tests, Playwright and native/device execution remain NOT TESTED** until actually run. No GitHub Actions workflows are created or triggered. Visual review remains separate.

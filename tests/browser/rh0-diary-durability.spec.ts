@@ -1,6 +1,4 @@
-import {test,expect} from './support/fixtures';
-import {dateKey} from '../../src/domain/logic';
-import {moveDate} from '../../src/ui/weekCalendar';
+import {test,expect,fixedBrowserDayOffset} from './support/fixtures';
 
 async function demo(page:import('@playwright/test').Page){
  await page.goto('/');
@@ -25,10 +23,13 @@ async function restoreDemoWrites(page:import('@playwright/test').Page){
 
 test('moving generated-history Breakfast persists across reload and never resurrects the source',async({page})=>{
  await demo(page);
- const source=moveDate(dateKey(),-12);
- const destination=moveDate(source,1);
+ // Generated history is anchored to Playwright's browser day, not the host date.
+ const source=fixedBrowserDayOffset(-12);
+ const destination=fixedBrowserDayOffset(-11);
  await page.goto('/today?day='+source);
- const sourceEdit=page.getByRole('button',{name:/^Edit /}).first();
+ // Prove this is the never-before-edited generated-history entry, not a seed row.
+ const historicalId='meal-entry-demo-history-12-0';
+ const sourceEdit=page.getByTestId(historicalId);
  await expect(sourceEdit).toBeVisible();
  const foodName=await sourceEdit.getAttribute('aria-label');
  expect(foodName).toMatch(/^Edit /);
@@ -42,13 +43,14 @@ test('moving generated-history Breakfast persists across reload and never resurr
  await expect(sheet).toHaveCount(0);
  await expect(page.getByText(/moved to Breakfast/)).toBeVisible();
  await page.reload();
- await expect(page.getByRole('button',{name:foodName!})).toHaveCount(0);
+ await expect(page.getByTestId(historicalId)).toHaveCount(0);
  await page.goto('/today?day='+destination);
- await expect(page.getByRole('button',{name:foodName!})).toHaveCount(1);
+ await expect(page.getByTestId(historicalId)).toHaveCount(1);
+ await expect(page.getByTestId(historicalId)).toHaveAttribute('aria-label',foodName!);
  await page.reload();
- await expect(page.getByRole('button',{name:foodName!})).toHaveCount(1);
+ await expect(page.getByTestId(historicalId)).toHaveCount(1);
  await page.goto('/today?day='+source);
- await expect(page.getByRole('button',{name:foodName!})).toHaveCount(0);
+ await expect(page.getByTestId(historicalId)).toHaveCount(0);
 });
 
 test('Food Search keeps its editor open on rejected persistence and completes after retry',async({page})=>{
@@ -87,8 +89,9 @@ test('Edit Food does not close after rejected write and allows an explicit retry
 
 test('Move retry after unavailable storage cannot display a premature success message',async({page})=>{
  await demo(page);
- const source=moveDate(dateKey(),-12);
- const destination=moveDate(source,1);
+ // Generated history is anchored to Playwright's browser day, not the host date.
+ const source=fixedBrowserDayOffset(-12);
+ const destination=fixedBrowserDayOffset(-11);
  await page.goto('/today?day='+source);
  await page.getByTestId('meal-ellipsis-Breakfast').click();
  await page.getByRole('button',{name:'Move all Breakfast entries'}).click();

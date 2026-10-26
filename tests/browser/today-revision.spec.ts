@@ -1,4 +1,4 @@
-import {test,expect} from './support/fixtures';
+import {test,expect,BROWSER_FIXED_DAY,fixedBrowserDayOffset} from './support/fixtures';
 test('compact food diary has centered date timeline, editable goals and category cards',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await expect(page.getByTestId('daily-date-carousel')).toBeVisible();
@@ -128,15 +128,19 @@ test('weekly Food Logs detail keeps a four-part stacked chart, common axis and b
  await expect(pill).not.toContainText(before);
 });
 
-test('food deletion confirmation is compact and uses the logged day as Oct 22, 2026',async({page})=>{
+test('food deletion confirms the actual logged day, not the wall-clock date',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.goto('/today?day=2026-10-22');
+ // The selected day is the same frozen day used by the browser and demo seed.
+ await page.goto('/today?day='+BROWSER_FIXED_DAY);
  const row=page.getByRole('button',{name:'Edit Egg, whole'}).first();
  const rect=await row.boundingBox();expect(rect).toBeTruthy();
  await page.mouse.move(rect!.x+rect!.width/2,rect!.y+rect!.height/2);
  await page.mouse.down();await page.waitForTimeout(490);await page.mouse.up();
  await page.getByRole('button',{name:'Delete selected food entry'}).click();
- await expect(page.getByText('Egg, whole will be removed from Oct 22, 2026.')).toBeVisible();
+ const formatted=new Date(BROWSER_FIXED_DAY+'T12:00:00Z').toLocaleDateString('en-US',{
+  month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
+ });
+ await expect(page.getByText('Egg, whole will be removed from '+formatted+'.')).toBeVisible();
  await expect(page.getByRole('button',{name:'Cancel deletion'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Confirm delete'})).toBeVisible();
  await page.getByRole('button',{name:'Cancel deletion'}).click();
@@ -165,7 +169,7 @@ test('Food Details edits a logged snapshot in place with one Check save and date
  await food.click();
  const sheet=page.getByTestId('food-details-fixed-modal');
  await expect(sheet).toBeVisible();
- await expect(sheet.getByText('Food Details')).toBeVisible();
+ await expect(sheet.getByText('Edit Food',{exact:true})).toBeVisible();
  await expect(sheet.getByRole('button',{name:'Save changes'})).toBeVisible();
  await expect(sheet.getByRole('button',{name:'Delete'})).toHaveCount(0);
  await expect(sheet.getByRole('button',{name:'Edit serving'})).toHaveCount(0);
@@ -175,9 +179,7 @@ test('Food Details edits a logged snapshot in place with one Check save and date
  await sheet.getByTestId('food-details-meal').click();
  await page.getByRole('button',{name:'Choose Lunch'}).click();
  await sheet.getByTestId('food-details-date').click();
- const day=new Date();
- day.setDate(day.getDate()-1);
- const previous=day.toISOString().slice(0,10);
+ const previous=fixedBrowserDayOffset(-1);
  await page.getByTestId('pick-date-'+previous).click();
  await sheet.getByRole('button',{name:'Save changes'}).click();
  await expect(sheet).toHaveCount(0);

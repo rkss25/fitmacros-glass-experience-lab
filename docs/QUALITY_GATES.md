@@ -45,3 +45,13 @@ For moves and edits of generated historical diary entries, pure `mealBulk` tests
 Food Search Add/Edit, Food Details Edit and Copy/Move destination confirmations must not claim completion while a promised storage write is unresolved or rejected. Test injected `AsyncStorage.setItem` failure, slow writes and rapid repeated Check/Move inputs. Failed writes must preserve the editing surface, display an error, and allow retry; successful writes may dismiss/navigate only after acknowledgement. Maintain distinct editor purposes without building another generalized modal/save component. No unapproved product schema, nutrient calculation or UI redesign.
 
 The new helper and static contract tests are **not** a substitute for actual executed app tests or Playwright. Require browser iPhone-size and desktop paths (including post-refresh persistence), actual Safari/Android where applicable, and honest PASS/FAIL/NOT TESTED evidence. Hosted GitHub Actions remain disabled by design.
+
+## RH0-B — Deterministic browser-clock and selector reliability gate (26 October 2026)
+
+The Playwright browser fixture deliberately pins the browser to **22 October 2026 at 12:00 UTC** using `page.clock.install`, rather than freezing animation timers. **October/November 2026 UI assertions are intentional fixtures, not automatically stale expectations.** Do not replace the fixture with the CI host's current date or indiscriminately rewrite intentionally pinned visual scenarios.
+
+All browser and E2E scenarios deriving *expected application dates* must use `BROWSER_FIXED_DAY` or `fixedBrowserDayOffset(days)` from the canonical `tests/browser/support/fixtures.ts`, never `new Date()` or `dateKey()` computed by the Node/CI runner. `tests/app/browserTimeIsolationContract.test.ts` enforces this negative rule and checks the RH0-A historical ID and Food Details title guards. Date-related tests should assert a **specific deterministic fixture**, not silently depend on the external calendar.
+
+For historical-move persistence, assert the actual generated log's `meal-entry-demo-history-12-0` test ID, its identity after reload, and its absence at the source; locating an arbitrary food by visible name is insufficient. Keep generated history, meal copy/move and 37-nutrient data logic unchanged.
+
+Browser test fixes are **source-level only** until `npm run test:app` and `npm run test:browser` are executed in a supported environment. A typecheck/lint/web export by Vercel is not actual Playwright execution. The mobile Playwright project uses Chromium emulation, not real iPhone Safari/Android QA. GitHub Actions remain disabled by user design.
