@@ -1,5 +1,5 @@
 import React,{useRef,useState} from 'react';
-import {Text,View,useWindowDimensions} from 'react-native';
+import {Text,View} from 'react-native';
 import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
@@ -14,8 +14,8 @@ type Props={
  mealOptions?:readonly Meal[];
  onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void;
 };
-/** One compact destination sheet for Copy/Move. Meal choices are deliberately data-driven
- * and live in an anchored FloatingModal rather than permanently allocated meal tiles. */
+/** One viewport-fixed destination sheet for Copy/Move. Month length changes
+ * calendar content only; meal choices use the existing anchored FloatingModal. */
 export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mealOptions=defaultMeals,
  onClose,onCopy,onMove}:Props){
  const [month,setMonth]=useState(sourceDay.slice(0,7));
@@ -23,10 +23,8 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [mealPickerOpen,setMealPickerOpen]=useState(false);
  const anchorRef=useRef<View>(null);
- const {height}=useWindowDimensions();
  const copy=mode==='copy';
- const dates=monthCells(month),weekCount=dates.length/7;
- const sheetHeight=340+weekCount*39;
+ const dates=monthCells(month);
  const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
@@ -62,7 +60,6 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
   <FixedModal visible title={title} onClose={()=>{setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
-   scrollContent={height<680} compactHeight={sheetHeight}
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
     <View style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,

@@ -149,3 +149,13 @@ npm run test:browser
 The Playwright configuration uses a local web server and a mobile Chromium device emulation. This is **not native iOS Safari/WebKit**, and not actual iOS/Android QA. Its HTML report and failure traces/screenshots belong in the locally run test evidence. Record exact GitHub SHA, project names, failed assertions, browser version, console/accessibility warnings and screenshot links before claiming test PASS. Do not grant 10/10 or release acceptance without hands-on behavior and user visual review.
 
 **Next gate:** execute this suite in an authorized reachable local browser environment; classify real failures versus stale/incorrect assertions. Fix confirmed defects in separate scoped guarded increments. Do not resume cosmetic page migration merely because Vercel is READY.
+
+## Corrective increment — month-dependent FixedModal height (26 October 2026)
+
+**User-reported issue:** two genuine iPhone-browser screenshots show Copy Breakfast opening at different vertical positions for October versus November 2026. Calendar month is the only changed state; October renders 5 rows and November 6.
+
+**Source root cause:** `src/ui/MealDestinationSheet.tsx` calculated `sheetHeight=340+weekCount*39` and supplied that as `compactHeight` to the shared FixedModal, which supported that one-off outer-height override. The shared default was only 90% of usable viewport.
+
+**Correction:** `src/ui/ModalPresentation.tsx` now uses the single `Math.round(usable*.95)` outer height for all FixedModal consumers. The old `compactHeight` API is retired entirely (no other consumer uses it); `MealDestinationSheet` removes the one-off week-derived geometry and no longer forces non-scrolling content on taller viewports. Month rows can vary without resizing the sheet. The existing internal ScrollView owns overflow. No changes to FloatingModal, calendar calculations, meal selection, copying/moving logic, fixed-header appearance, X/Check, motion, dark materials, bottom attachment, or protected Food Logs/Insights.
+
+**Regression checks added:** `tests/app/fixedModalViewportContract.test.ts` asserts source ownership, four/five/six-row counts, 95% height and no compact override. `tests/browser/fixed-modal-viewport.spec.ts` uses actual DOM measurements to verify Copy 5→6→5 and Move 5→6 month transitions keep the same viewport-relative top, bottom and height. The prior screenshots prove a **failure before correction**, not a pass afterward. Tests are NOT EXECUTED unless explicitly run in a real reachable browser/native environment. GitHub Actions remain disabled by design; Vercel typecheck/lint/export and user iPhone review must be recorded separately.

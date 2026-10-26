@@ -100,3 +100,13 @@ Functional tests: centered float keeps margins; dynamic sizing; trigger-anchored
 Report source, web/mobile viewport, real iOS native, Android, deployment and **USER VISUAL REVIEW** separately as PASS/FAIL/NOT TESTED/BLOCKED. `Vercel READY` is not native/iPhone visual approval.
 
 **Implementation and release are a separate NEXT TICKET.** This governance update does not claim modal migration, visual polish or runtime tests have already been done.
+
+## 26 October 2026 — User-observed viewport height correction (supersedes 90% geometry)
+
+The user supplied two iPhone-browser screenshots of **Copy Breakfast** showing the upper edge of the FixedModal shifting between five-row October and six-row November, while the bottom stays attached. This is a confirmed user-observed regression. The live source showed `MealDestinationSheet` setting a per-month `compactHeight` calculated as `340 + weekCount * 39`.
+
+**New explicit requirement:** every FixedModal remains bottom-attached, full-width and **95% of the currently usable viewport height**, with a stable top edge **independent of content height**. Long forms and varying 4–6-row calendars scroll *inside* the fixed sheet. Keyboard height, device rotation and reduced viewport may affect available height; changing the displayed calendar month must not.
+
+The canonical shared geometry owner is `src/ui/ModalPresentation.tsx`. Remove the now-obsolete `compactHeight` API and Copy/Move's per-month override; no new modal family, independent calendar-height compensation or altered outer rest treatment. Preserve existing 28px top corners, 68px header blur, X/Check behavior, native glass control rims, dark elevation, backdrop, drag/dismissal animation, and dirty-state safety. FloatingModal remains content-sized and unchanged.
+
+The 95% rule supersedes the old ~90% specification in the original FixedModal geometry section. Source and web build success alone are not rendered/mobile Safari/native visual approval. Validate via real geometry tests from October→November→December and physical device feedback.
