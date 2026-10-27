@@ -51,3 +51,7 @@ These are **source-only** decisions, not device acceptance. Status labels denote
 ## Post-publication lint correction record
 
 The initial Git-linked Vercel build for commit `51b3492e3478166e52dcf2bbb4be528370962de2` **FAILED lint** (TypeScript passed): strict React hooks exhaustive-deps warns about incrementing mutable refs directly inside cleanup closures. The next scoped correction replaces direct cleanup ref mutation with stable `useCallback` invalidation functions in `CameraCapture.tsx` and `NativeSpeech.ios.ts`, retaining cancellation semantics and existing platform boundaries. The new commit's build result must be checked independently; never relabel the failed initial build PASS.
+
+### Strict compiler follow-up
+
+The next deployment (commit `6b71bfa233809af5fa1f5b5e6a06d4a41cf12bbb`) passed TypeScript but identified remaining `react-hooks/immutability` errors in the camera module: direct `session.current++` mutations elsewhere after the ref had been captured by the new stable helper. All camera session invalidations now go through the single `invalidateSession` callback, with appropriate effect dependencies; no lint bypass or extra state owner was introduced. Build status remains independently pending on the following corrective SHA.

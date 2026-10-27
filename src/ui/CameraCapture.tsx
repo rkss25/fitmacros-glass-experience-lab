@@ -28,21 +28,21 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const mounted=useRef(true),session=useRef(0);
  useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;invalidateSession();};},[invalidateSession]);
  // A mode change invalidates every pending capture or picker result from the old mode.
- useEffect(()=>{if(Platform.OS==='ios')session.current++;},[mode]);
+ useEffect(()=>{if(Platform.OS==='ios')invalidateSession();},[mode,invalidateSession]);
  useEffect(()=>{
   if(Platform.OS!=='ios')return;
   const sub=AppState.addEventListener('change',next=>{
    const wasAway=previousAppState.current==='inactive'||previousAppState.current==='background';
    previousAppState.current=next;
    if(wasAway&&next==='active'&&!systemCameraPending.current&&!galleryPending.current){
-    session.current++;
+    invalidateSession();
     setReady(false);setPreviewGeneration(n=>n+1);
    }
   });
   return ()=>sub.remove();
- },[]);
+ },[invalidateSession]);
  const retryPreview=()=>{
-  session.current++;
+  invalidateSession();
   setReady(false);setCameraError('');setPreviewGeneration(value=>value+1);
  };
  const openSystemCamera=async()=>{
