@@ -5,6 +5,9 @@ import type {SpeechCallbacks} from './NativeSpeech';
 // Metro resolves this file on iOS only; the browser retains its established Web Speech path.
 export function useNativeSpeech(){
  const active=useRef<SpeechCallbacks|null>(null);
+ // Only the most recent permission request is allowed to start recognition.
+ // Native recognition events are global; actual late-event ordering needs iPhone QA.
+ const requestGeneration=useRef(0);
  useEffect(()=>{
   const listeners=[
    ExpoSpeechRecognitionModule.addListener('start',()=>active.current?.onStart()),
@@ -18,12 +21,14 @@ export function useNativeSpeech(){
    })
   ];
   return ()=>{
+   requestGeneration.current++;
    active.current=null;
    listeners.forEach(listener=>listener.remove());
    try{ExpoSpeechRecognitionModule.abort();}catch{/* Already stopped. */}
   };
  },[]);
  const start=useCallback(async (handlers:SpeechCallbacks):Promise<boolean>=>{
+  const generation=++requestGeneration.current;
   active.current=handlers;
   try{
    if(!ExpoSpeechRecognitionModule.isRecognitionAvailable()){
@@ -32,7 +37,7 @@ export function useNativeSpeech(){
     return false;
    }
    const permission=await ExpoSpeechRecognitionModule.requestPermissionsAsync();
-   if(active.current!==handlers)return false;
+   if(requestGeneration.current!==generation||active.current!==handlers)return false;
    if(!permission.granted){
     handlers.onError('Microphone or speech recognition permission was denied. Enable access in iOS Settings.');
     active.current=null;
@@ -49,6 +54,7 @@ export function useNativeSpeech(){
   }
  },[]);
  const stop=useCallback(()=>{
+  requestGeneration.current++;
   active.current=null;
   try{ExpoSpeechRecognitionModule.abort();}catch{/* Not currently recording. */}
  },[]);

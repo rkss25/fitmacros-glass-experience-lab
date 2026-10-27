@@ -54,11 +54,12 @@ test('native material obeys the actual glass versus solid-accent semantic bounda
  assert.doesNotMatch(chrome,/tintColor=\{fixedSheet\?fixedModalFill:colors.canvas\}/);
 });
 
-test('Reduce Motion keeps native navigation immediate without altering the normal 285ms glide',()=>{
- const shell=source('src/ui/Shell.tsx');
- assert.match(shell,/AccessibilityInfo\.isReduceMotionEnabled\(\)/);
- assert.match(shell,/reduceMotionChanged/);
- assert.match(shell,/if\(Platform.OS==='ios'&&reduceMotion\)/);
+test('native motion belongs to NativeScrubTabs while other platforms keep the 285ms glide',()=>{
+ const shell=source('src/ui/Shell.tsx'),selector=source('src/ui/NativeScrubTabs.ios.tsx');
+ assert.match(selector,/AccessibilityInfo\.isReduceMotionEnabled\(\)/);
+ assert.match(selector,/reduceMotionChanged/);
+ assert.match(shell,/if\(Platform.OS==='ios'\)\{/);
+ assert.match(shell,/position\.stopAnimation\(\);position\.setValue\(slot\)/);
  assert.match(shell,/duration:285/);
 });
 

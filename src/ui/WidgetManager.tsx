@@ -99,7 +99,9 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
    Animated.timing(highlight,{toValue:0,duration:100,useNativeDriver:false})
   ]).start();
   return ()=>highlight.stopAnimation();
- },[reordering,moving,reduced,highlight]);
+ },[index,reordering,moving,reduced,highlight]);
+ // Index is part of the native highlight trigger: repeated Up/Down on the SAME row
+ // must replay feedback even though movingMetric itself has not changed.
  // Every reordered row is an opaque cutout of the EXISTING card material.
  // Translucent rows expose overlapping labels during the FLIP crossing.
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});

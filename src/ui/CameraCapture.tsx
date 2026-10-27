@@ -20,6 +20,9 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const [cameraError,setCameraError]=useState('');
  const [previewGeneration,setPreviewGeneration]=useState(0);
  const [usingSystemCamera,setUsingSystemCamera]=useState(false);
+ // Physical iPhone buttons can be tapped again before React commits a busy state.
+ // Only the native capture actions need these synchronous invocation guards.
+ const capturePending=useRef(false),galleryPending=useRef(false),systemCameraPending=useRef(false);
  const previousAppState=useRef(AppState.currentState);
  useEffect(()=>{
   if(Platform.OS!=='ios')return;
@@ -36,7 +39,8 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
   setReady(false);setCameraError('');setPreviewGeneration(value=>value+1);
  };
  const openSystemCamera=async()=>{
-  if(usingSystemCamera)return;
+  if(usingSystemCamera||systemCameraPending.current)return;
+  systemCameraPending.current=true;
   try{
    const access=await ImagePicker.requestCameraPermissionsAsync();
    if(!access.granted){onMessage('Camera permission is required. Allow access in iOS Settings.');return;}
@@ -47,7 +51,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     onPhoto(result.assets[0].uri);
    }
   }catch{onMessage('iPhone camera could not open. Try the photo library or retry the live preview.');}
-  finally{setUsingSystemCamera(false);retryPreview();}
+  finally{systemCameraPending.current=false;setUsingSystemCamera(false);retryPreview();}
  };
  // iOS keeps its CameraView mounted. Guarded render-time mode synchronization avoids
  // a post-render reset effect and clears barcode/photo state before the new mode paints.
@@ -58,19 +62,25 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
   setImage(null);
  }
  const gallery=async()=>{
+  if(Platform.OS==='ios'&&galleryPending.current)return;
+  if(Platform.OS==='ios')galleryPending.current=true;
   try{
    const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:.85});
    if(!picked.canceled&&picked.assets[0]){
     setImage(picked.assets[0].uri);onPhoto(picked.assets[0].uri);
    }
   }catch{onMessage('Unable to open the photo library. Check device permissions.');}
+  finally{galleryPending.current=false;}
  };
  const take=async()=>{
+  if(Platform.OS==='ios'&&capturePending.current)return;
   if(!ready||!camera.current){onMessage('Camera preview is not ready yet.');return;}
+  if(Platform.OS==='ios')capturePending.current=true;
   try{
    const picture=await camera.current.takePictureAsync({quality:.82});
    if(picture?.uri){setImage(picture.uri);onPhoto(picture.uri);}
   }catch{onMessage('Camera capture failed. You can choose a photo from your gallery.');}
+  finally{capturePending.current=false;}
  };
  return <View style={{flex:1,gap:10}}>
   <View style={{flex:1,minHeight:180,borderRadius:23,overflow:'hidden',backgroundColor:'#111A16'}}>
