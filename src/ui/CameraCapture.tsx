@@ -35,7 +35,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const retryPreview=()=>{
   setReady(false);setCameraError('');setPreviewGeneration(value=>value+1);
  };
- const useSystemCamera=async()=>{
+ const openSystemCamera=async()=>{
   if(usingSystemCamera)return;
   try{
    const access=await ImagePicker.requestCameraPermissionsAsync();
@@ -127,7 +127,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     <Text style={{fontSize:13,color:colors.ink}}>Restart Preview</Text>
    </Pressable>
    {mode==='photo'&&<Pressable accessibilityRole="button" accessibilityLabel="Use iPhone system camera"
-    onPress={()=>void useSystemCamera()} disabled={usingSystemCamera}
+    onPress={()=>void openSystemCamera()} disabled={usingSystemCamera}
     style={{minHeight:44,justifyContent:'center',paddingHorizontal:10}}>
     <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>Use iPhone Camera</Text>
    </Pressable>}
