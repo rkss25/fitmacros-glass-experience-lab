@@ -24,6 +24,13 @@
         }
       ],
       [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow fitmacros to record what you say when voice logging foods",
+          "speechRecognitionPermission": "Allow fitmacros to transcribe spoken food logs"
+        }
+      ],
+      [
         "expo-build-properties",
         { "ios": { "enableSceneSupport": true } }
       ],

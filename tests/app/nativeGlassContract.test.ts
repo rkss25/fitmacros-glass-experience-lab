@@ -11,7 +11,8 @@ test('native iOS Liquid Glass remains guarded and navigation glide stays native'
  assert.match(glass,/Platform\.OS==='ios'&&isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)/);
  assert.match(glass,/<GlassView/);
  assert.match(glass,/isInteractive=\{interactive\}/);
- assert.match(shell,/<GlassContainer spacing=\{9\}/);
+ assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+ assert.doesNotMatch(shell,/<GlassContainer spacing=/);
  assert.match(shell,/Animated\.timing\(position/);
 });
 test('exactly two shared modal presentations plus fullscreen camera',()=>{

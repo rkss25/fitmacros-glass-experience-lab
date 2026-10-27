@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useMemo,useState} from 'react';
+import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
 import {Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
@@ -16,6 +16,7 @@ import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
 import {GlassControl} from './GlassSurface';
+import {useNativeSpeech} from './NativeSpeech';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -46,20 +47,32 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
+ const nativeSpeech=useNativeSpeech(),nativeIos=Platform.OS==='ios';
+ // Wait for the native sheet to detach before mounting the camera's fullscreen Modal.
+ const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
+ const cameraReturn=useRef<Source>('suggestions');
+ const openCamera=()=>{if(nativeIos)setCameraPhase('waiting');setScreen('photo');};
+ const closeCameraTo=(next:Source)=>{
+  if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
+  else setScreen(next);
+ };
+ const cameraDidDismiss=()=>{
+  if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
+ };
  const allFoods=useMemo(()=>[...(state.userFoods??[]),...foodCatalog],[state.userFoods]);
  const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
- const closeVoice=useCallback(()=>{recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer]);
+ const closeVoice=useCallback(()=>{nativeSpeech.stop();recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer,nativeSpeech.stop]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);setOpen(true);
+  setMessage('');setBarcode('');setVoiceOpen(false);setCameraPhase('idle');setOpen(true);
  };
- const select=(food:Food)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
+ const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
   if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
-  setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);setScreen('review');setMessage('');};
+  setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);if(fromCamera)closeCameraTo('review');else setScreen('review');setMessage('');};
  const interpret=()=>{
   if(!query.trim())return;
   const result=libraryInterpret(query,allFoods);
@@ -69,6 +82,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   else{setScreen('search');setMessage('A reliable library match was not found. AI nutrition estimation is not connected in this Lab; refine the search or use Manual Log.');}
  };
  const startVoice=()=>{
+  if(nativeIos){
+   nativeSpeech.stop(); // Retry must end an existing native session before requesting a new one.
+   setMessage('');setVoiceText('');setListening(false);
+   void nativeSpeech.start({
+    onStart:()=>setListening(true),
+    onResult:words=>setVoiceText(words),
+    onEnd:()=>setListening(false),
+    onError:reason=>{setMessage('Microphone: '+reason);setListening(false);}
+   });
+   return;
+  }
   if(Platform.OS!=='web'||typeof window==='undefined'){setMessage('Voice transcription is unavailable on this device. Text search is available.');return;}
   const W=window as unknown as {SpeechRecognition?:new()=>SpeechRecognizer;webkitSpeechRecognition?:new()=>SpeechRecognizer};
   const Speech=W.SpeechRecognition??W.webkitSpeechRecognition;
@@ -95,6 +119,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  return <Context.Provider value={{open:start,close:hide,isOpen:open}}>{children}
   <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'}
+    onDismissComplete={()=>{if(nativeIos&&cameraPhase==='waiting')setCameraPhase('presented');}}
    title={screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food'}
    onClose={hide} onConfirm={screen==='review'?save:undefined}
    confirmLabel={screen==='review'?'Confirm food log':'Save changes'}
@@ -180,19 +205,20 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Mic size={21} color={colors.ink}/>
        </GlassButton>
       </View>
-      <GlassButton label="Scan food or barcode" onPress={()=>setScreen('photo')}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
+      <GlassButton label="Scan food or barcode" onPress={openCamera}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
      </View>}
   </FixedModal>
-  <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')}
+  <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')&&(!nativeIos||cameraPhase==='presented')}
    mode={screen==='barcode'?'barcode':'photo'}
-   onClose={()=>setScreen(query.trim()?'search':'suggestions')}
+   onClose={()=>closeCameraTo(query.trim()?'search':'suggestions')}
+   onDismiss={cameraDidDismiss}
    onModeChange={setScreen} onMessage={setMessage}
    barcode={barcode} onBarcodeChange={setBarcode}
    onBarcodeLookup={()=>{const found=findByBarcode(allFoods,barcode);
-    if(found)select(found);else setMessage('No verified barcode match in this demo.');}}
+    if(found)select(found,true);else setMessage('No verified barcode match in this demo.');}}
    onPhoto={()=>setMessage('Photo captured. AI image nutrition analysis is not connected; use Search or Manual to log this meal.')}
    onBarcode={code=>{setBarcode(code);const found=findByBarcode(allFoods,code);
-    if(found)select(found);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
+    if(found)select(found,true);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
   <VoiceRecorderModal visible={voiceOpen&&open} listening={listening} transcript={voiceText}
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{

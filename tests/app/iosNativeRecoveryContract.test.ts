@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const s=(path:string)=>readFileSync(path,'utf8');
+
+test('native tab navigation is immediate while all other platforms retain their transitions',()=>{
+ const layout=s('app/_layout.tsx');
+ assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
+ assert.match(layout,/const detailTransition=Platform.OS==='ios'\?/);
+ assert.match(s('src/ui/Shell.tsx'),/duration:285/);
+});
+test('three header actions are contained within exactly one native glass capsule',()=>{
+ const shell=s('src/ui/Shell.tsx');
+ assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+ assert.match(shell,/buttons\.map\(renderButton\)/);
+ assert.doesNotMatch(shell,/<GlassContainer/);
+});
+test('neutral native iOS glass uses system material without opaque white tint',()=>{
+ const glass=s('src/ui/GlassSurface.tsx');
+ assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone.tint:undefined\}/);
+ assert.match(glass,/canNativeGlass&&!reduced/);
+});
+test('native iOS gets a 90% fixed sheet while web/Android stay at their approved 95%',()=>{
+ assert.match(s('src/ui/ModalPresentation.tsx'),/usable\*\(Platform.OS==='ios' \? 0\.90 : 0\.95\)/);
+});
+test('iOS Widget Manager avoids mixed-driver animated row relocation',()=>{
+ const manager=s('src/ui/WidgetManager.tsx');
+ assert.match(manager,/if\(Platform.OS==='ios'\)return;/);
+ assert.match(manager,/LayoutAnimation\.configureNext/);
+ assert.match(manager,/transform:Platform.OS==='ios'\?undefined/);
+ assert.match(manager,/moveMetric\(old,metric,direction,kind\)/);
+});
+test('native speech uses the dedicated iOS adapter and correct permission declarations',()=>{
+ const log=s('src/ui/LoggingModal.tsx');
+ assert.match(log,/if\(nativeIos\)\{/);
+ assert.match(log,/void nativeSpeech\.start/);
+ const native=s('src/ui/NativeSpeech.ios.ts');
+ assert.match(native,/ExpoSpeechRecognitionModule\.requestPermissionsAsync/);
+ assert.match(native,/ExpoSpeechRecognitionModule\.addListener\('result'/);
+ assert.match(s('ios/fitmacrosLab/Info.plist'),/NSSpeechRecognitionUsageDescription/);
+ assert.equal(JSON.parse(s('package.json')).dependencies['expo-speech-recognition'],'57.0.0');
+});
+test('camera waits for the sheet to detach before presenting iOS fullscreen preview',()=>{
+ const log=s('src/ui/LoggingModal.tsx');
+ assert.match(log,/cameraPhase==='waiting'/);
+ assert.match(log,/onDismissComplete=/);
+ assert.match(log,/cameraPhase==='presented'/);
+ assert.match(log,/onDismiss=\{cameraDidDismiss\}/);
+ const camera=s('src/ui/FullscreenCamera.tsx');
+ assert.match(camera,/animationType=\{Platform.OS==='ios'\?'none':'slide'\}/);
+ assert.match(camera,/persistent-native-camera/);
+ assert.match(s('src/ui/CameraCapture.tsx'),/onMountError=/);
+});

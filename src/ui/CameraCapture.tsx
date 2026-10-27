@@ -1,5 +1,5 @@
-import React,{useRef,useState} from 'react';
-import {Image,Pressable,Text,View} from 'react-native';
+import React,{useEffect,useRef,useState} from 'react';
+import {Image,Platform,Pressable,Text,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
@@ -17,6 +17,9 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const [facing,setFacing]=useState<'front'|'back'>('back');
  const [image,setImage]=useState<string|null>(null);
  const [scanned,setScanned]=useState(false);
+ const [cameraError,setCameraError]=useState('');
+ // Keep the native iOS AV preview alive when switching Photo/Barcode modes.
+ useEffect(()=>{if(Platform.OS==='ios'){setScanned(false);setImage(null);}},[mode]);
  const gallery=async()=>{
   try{
    const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:.85});
@@ -44,8 +47,16 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
       style={({pressed})=>[{minHeight:44,backgroundColor:colors.accent,paddingHorizontal:21,borderRadius:22,justifyContent:'center'},pressFeedback(pressed,'control')]}>
       <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Allow Camera</Text>
      </Pressable>
+    </View>:Platform.OS==='ios'&&cameraError?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:20,gap:12}}>
+     <Text accessibilityRole="alert" style={{color:'#FFFFFF',textAlign:'center'}}>Camera preview could not start.</Text>
+     <Pressable accessibilityRole="button" accessibilityLabel="Retry camera preview"
+      onPress={()=>{setCameraError('');setReady(false);}}
+      style={{minHeight:44,justifyContent:'center',paddingHorizontal:20,borderRadius:22,backgroundColor:colors.accent}}>
+      <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Retry Camera</Text>
+     </Pressable>
     </View>:<CameraView ref={camera} style={{flex:1}} facing={facing} enableTorch={torch}
-     onCameraReady={()=>setReady(true)}
+     onMountError={Platform.OS==='ios'?event=>{setReady(false);setCameraError(event.message);onMessage('Camera: '+event.message);}:undefined}
+     onCameraReady={()=>{setReady(true);setCameraError('');}}
      onBarcodeScanned={mode==='barcode'&&!scanned?({data})=>{setScanned(true);onBarcode(data);}:undefined}
      barcodeScannerSettings={{barcodeTypes:['ean13','ean8','upc_a','upc_e']}}>
      {mode==='barcode'&&<View pointerEvents="none" style={{flex:1,justifyContent:'center',alignItems:'center'}}>

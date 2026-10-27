@@ -51,7 +51,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
    Animated.timing(shine,{toValue:.88,duration:105,useNativeDriver:true})
   ]).start();
  };
- const remaining=()=>reduced.current?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
+ // Native iOS already renders interactive glass feedback: do not delay the action itself.
+ const remaining=()=>reduced.current||nativeGlass?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
  const release=()=>{
   if(!pressedAt.current)return;
   if(releaseTimer.current)clearTimeout(releaseTimer.current);

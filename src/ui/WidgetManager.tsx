@@ -1,5 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Text,View,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,LayoutAnimation,Platform,Text,View,type ViewStyle} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
@@ -71,6 +71,8 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  },[]);
  useLayoutEffect(()=>{
   const from=previous.current;previous.current=index;
+  // iOS layout relocation stays on one native mechanism: no mixed-driver FLIP transforms.
+  if(Platform.OS==='ios')return;
   if(from===index||!reordering||reduced){
    translate.stopAnimation();translate.setValue(0);
    highlight.stopAnimation();highlight.setValue(0);
@@ -88,12 +90,22 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
   ]).start();
   else highlight.setValue(0);
  },[index,reordering,moving,reduced,translate,highlight]);
+ useEffect(()=>{
+  if(Platform.OS!=='ios'||!reordering||!moving)return;
+  highlight.stopAnimation();
+  Animated.sequence([
+   Animated.timing(highlight,{toValue:1,duration:60,useNativeDriver:false}),
+   Animated.delay(110),
+   Animated.timing(highlight,{toValue:0,duration:100,useNativeDriver:false})
+  ]).start();
+  return ()=>highlight.stopAnimation();
+ },[reordering,moving,highlight]);
  // Every reordered row is an opaque cutout of the EXISTING card material.
  // Translucent rows expose overlapping labels during the FLIP crossing.
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
   style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fill,
-  transform:[{translateY:translate}],zIndex:moving?3:1}]}>{children}</Animated.View>;
+  transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>{children}</Animated.View>;
 }
 
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
@@ -111,6 +123,12 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
   if(kind==='goals')setGoalsWidgets(normalizeGoalMetrics(active));
   else setInsightsWidgets(normalizeInsightMetrics(active));
   onClose();
+ };
+ const reorder=(metric:WidgetMetric,direction:-1|1)=>{
+  if(Platform.OS==='ios')LayoutAnimation.configureNext({duration:180,
+   update:{type:LayoutAnimation.Types.easeInEaseOut}});
+  setMovingMetric(metric);
+  setActive(old=>moveMetric(old,metric,direction,kind));
  };
  const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
   (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
@@ -141,10 +159,10 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
        </View>
        {!fixed&&<>
         <FlatIconAction label={'Move '+fullWidgetLabel(metric)+' up'}
-         accessibilityState={{disabled:first}} disabled={first} onPress={()=>{setMovingMetric(metric);setActive(old=>moveMetric(old,metric,-1,kind));}}
+         accessibilityState={{disabled:first}} disabled={first} onPress={()=>reorder(metric,-1)}
          style={{...actionHit,borderRadius:10}}><MoveUp size={19} color={colors.ink}/></FlatIconAction>
         <FlatIconAction label={'Move '+fullWidgetLabel(metric)+' down'}
-         accessibilityState={{disabled:last}} disabled={last} onPress={()=>{setMovingMetric(metric);setActive(old=>moveMetric(old,metric,1,kind));}}
+         accessibilityState={{disabled:last}} disabled={last} onPress={()=>reorder(metric,1)}
          style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></FlatIconAction>
        </>}
       </ReorderRow>;

@@ -5,9 +5,9 @@ import {monthCells} from '../../src/ui/monthCalendarMath';
 
 const source=(file:string)=>readFileSync(file,'utf8');
 
-test('FixedModal uses one 95%-viewport outer height regardless of content',()=>{
+test('FixedModal uses 90% native iOS and keeps 95% web/Android viewport geometry',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
- assert.match(modal,/const sheetHeight=Math\.round\(usable\*\.95\)/);
+ assert.match(modal,/const sheetHeight=Math\.round\(usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)\)/);
  assert.match(modal,/const usable=Math\.max\(320,height-keyboardHeight\)/);
  assert.doesNotMatch(modal,/compactHeight/);
  assert.match(modal,/height:sheetHeight,width:'100%'/);

@@ -106,7 +106,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  }:base;
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
-   colorScheme={isDark?'dark':'light'} tintColor={tone.tint} isInteractive={interactive}
+   colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
    style={[{borderRadius:radius},style]}>{children}</GlassView>;
  }
  const fallback:ViewStyle={

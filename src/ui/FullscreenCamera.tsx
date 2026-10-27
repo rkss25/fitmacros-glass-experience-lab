@@ -1,5 +1,5 @@
 import React from 'react';
-import {Modal,Pressable,Text,TextInput,View} from 'react-native';
+import {Modal,Platform,Pressable,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
@@ -7,13 +7,13 @@ import {GlassControl} from './GlassSurface';
 import {colors,spacing} from './tokens';
 type Mode='photo'|'barcode';
 /** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
-export function FullscreenCamera({visible,mode,onClose,onModeChange,onPhoto,onBarcode,onMessage,barcode='',onBarcodeChange,onBarcodeLookup}:{
- visible:boolean;mode:Mode;onClose:()=>void;onModeChange:(mode:Mode)=>void;
+export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,barcode='',onBarcodeChange,onBarcodeLookup}:{
+ visible:boolean;mode:Mode;onClose:()=>void;onDismiss?:()=>void;onModeChange:(mode:Mode)=>void;
  onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void;
  barcode?:string;onBarcodeChange?:(value:string)=>void;onBarcodeLookup?:()=>void;
 }){
- return <Modal visible={visible} transparent={false} animationType="slide"
-  presentationStyle="fullScreen" onRequestClose={onClose}>
+ return <Modal visible={visible} transparent={false} animationType={Platform.OS==='ios'?'none':'slide'}
+  presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}>
   <SafeAreaView edges={['top','bottom']} style={{flex:1,backgroundColor:colors.canvas,
    paddingHorizontal:spacing.screen,paddingBottom:spacing.sm}}>
    <View style={{height:59,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -25,7 +25,7 @@ export function FullscreenCamera({visible,mode,onClose,onModeChange,onPhoto,onBa
     </GlassControl>
    </View>
    <View style={{flex:1,minHeight:0}}>
-    {visible&&<CameraCapture key={mode} mode={mode}
+    {visible&&<CameraCapture key={Platform.OS==='ios'?'persistent-native-camera':mode} mode={mode}
      onPhoto={onPhoto} onBarcode={onBarcode} onMessage={onMessage}/>}
    </View>
    {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:8,marginTop:10}}>

@@ -15,7 +15,7 @@ import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
-import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -238,12 +238,14 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    transform:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !nativeActionGlass?glassHaloStyle():null]}>
    {nativeActionGlass?
-    <GlassContainer spacing={9} style={{width:PILL_WIDTH,height:52,flexDirection:'row',alignItems:'center',gap:2,padding:4}}>
-     {buttons.map(button=><GlassView key={button.action} glassEffectStyle="regular" isInteractive
-      colorScheme={isDark?'dark':'light'} tintColor={isDark?'#262628':'#FFFFFF'} style={buttonStyle}>
-      {renderButton(button)}
-     </GlassView>)}
-    </GlassContainer>:
+    // One native glass capsule containing three independent accessible actions.
+    // GlassContainer would merge the three child bubbles at rest.
+    <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
+     style={{width:PILL_WIDTH,height:52,borderRadius:26}}>
+     <View style={{flex:1,flexDirection:'row',gap:2,padding:4}}>
+      {buttons.map(renderButton)}
+     </View>
+    </GlassView>:
     <GlassSurface radius={30} interactive halo={false} style={{width:'100%',height:52,borderRadius:30}}>
      <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
       <View style={{flexDirection:'row',gap:2,padding:4,height:52,width:PILL_WIDTH}}>

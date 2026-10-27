@@ -173,7 +173,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const usable=Math.max(320,height-keyboardHeight);
  // All FixedModal consumers share a viewport-derived height, never content-derived.
- const sheetHeight=Math.round(usable*.95);
+ // Native iOS gets the newly approved 90% sheet; non-iOS keeps accepted 95% geometry.
+  const sheetHeight=Math.round(usable*(Platform.OS==='ios' ? 0.90 : 0.95));
  useEffect(()=>{
   if(!mounted)return;
   if(visible){
