@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {Pressable,Text,View,type DimensionValue} from 'react-native';
+import {Platform,Pressable,Text,View,type DimensionValue} from 'react-native';
 import {displayNumber} from './metricMath';
 import {colors,flatSelectionColor,metricColor} from './tokens';
 import {chartAxis,visibleXAxisTicks,type PeriodAxis} from './chartAxis';
@@ -27,7 +27,7 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
     const y=(1-i/3)*(plotHeight-1);
     return <React.Fragment key={i}>
      <Text testID="chart-y-axis-tick" style={{position:'absolute',top:Math.max(0,y-8),
-      left:0,width:compact?32:41,textAlign:'right',fontSize:compact?9:10,color:colors.muted,
+      left:0,width:compact?32:41,textAlign:'right',fontSize:Platform.OS==='ios'?(compact?11:12):compact?9:10,color:colors.muted,
       fontVariant:['tabular-nums']}}>
       {value.toLocaleString(undefined,{maximumFractionDigits:Math.abs(axis.step)<1?3:0})}
      </Text>
@@ -80,7 +80,7 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
     const labelWidth=period==='Yearly'?42:period==='Monthly'?30:28;
     return <Text testID="chart-x-visible-tick" key={index} numberOfLines={1}
      style={{position:'absolute',left:Math.max(0,Math.min(innerWidth-labelWidth,center-labelWidth/2)),
-      width:labelWidth,textAlign:'center',fontSize:11,
+      width:labelWidth,textAlign:'center',fontSize:Platform.OS==='ios'?12:11,
       color:selectedIndex===index?colors.accent:colors.muted}}>{label}</Text>;
    })}
   </View>

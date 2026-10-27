@@ -7,13 +7,19 @@ import {GlassControl} from './GlassSurface';
 import {colors,spacing} from './tokens';
 type Mode='photo'|'barcode';
 /** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
-export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,barcode='',onBarcodeChange,onBarcodeLookup}:{
+export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,feedback='',barcode='',onBarcodeChange,onBarcodeLookup}:{
  visible:boolean;mode:Mode;onClose:()=>void;onDismiss?:()=>void;onModeChange:(mode:Mode)=>void;
  onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void;
- barcode?:string;onBarcodeChange?:(value:string)=>void;onBarcodeLookup?:()=>void;
+ feedback?:string;barcode?:string;onBarcodeChange?:(value:string)=>void;onBarcodeLookup?:()=>void;
 }){
+ const [nativeNotice,setNativeNotice]=React.useState('');
+ const report=(value:string)=>{
+  if(Platform.OS==='ios')setNativeNotice(value);
+  onMessage(value);
+ };
  return <Modal visible={visible} transparent={false} animationType={Platform.OS==='ios'?'none':'slide'}
-  presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}>
+  presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}
+  onShow={Platform.OS==='ios'?()=>setNativeNotice(''):undefined}>
   <SafeAreaView edges={['top','bottom']} style={{flex:1,backgroundColor:colors.canvas,
    paddingHorizontal:spacing.screen,paddingBottom:spacing.sm}}>
    <View style={{height:59,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -26,8 +32,13 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
    </View>
    <View style={{flex:1,minHeight:0}}>
     {visible&&<CameraCapture key={Platform.OS==='ios'?'persistent-native-camera':mode} mode={mode}
-     onPhoto={onPhoto} onBarcode={onBarcode} onMessage={onMessage}/>}
+     onPhoto={uri=>{
+      if(Platform.OS==='ios')setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');
+      onPhoto(uri);
+     }} onBarcode={onBarcode} onMessage={report}/>}
    </View>
+   {Platform.OS==='ios'&&!!(feedback||nativeNotice)&&<Text accessibilityRole="alert"
+    style={{color:colors.ink,fontSize:13,textAlign:'center',paddingVertical:5}}{feedback||nativeNotice}</Text>}
    {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:8,marginTop:10}}>
     <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN"
      value={barcode} onChangeText={onBarcodeChange} keyboardType="number-pad"

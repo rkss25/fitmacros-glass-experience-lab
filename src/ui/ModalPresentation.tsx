@@ -40,9 +40,9 @@ type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
- spotlight?:boolean;
+ spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
 };
-export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false}:FloatingProps){
+export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
@@ -111,6 +111,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
  return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
+  onShow={onShow} onDismiss={onDismissComplete}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   <View style={{flex:1,alignItems:'center',justifyContent:'center',
    paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
@@ -158,15 +159,19 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   setLastVisible(visible);
   if(visible){setMounted(true);setDiscard(false);setBlurOffset(0);}
  }
- // A dismissal completes after the exit animation has detached the Modal.
- // This covers X, backdrop, drag gesture and platform back with one lifecycle.
+ // React state detachment is not the same as native UIKit dismissal.
+ // On iOS report completion ONLY when Modal.onDismiss confirms the native surface is gone.
+ const reportDismiss=useCallback(()=>{
+  if(!dismissalPending.current||dismissalNotified.current)return;
+  dismissalPending.current=false;
+  dismissalNotified.current=true;
+  onDismissComplete?.();
+ },[onDismissComplete]);
  useEffect(()=>{
   if(visible){dismissalPending.current=false;dismissalNotified.current=false;}
   else if(mounted){dismissalPending.current=true;}
-  else if(dismissalPending.current&&!dismissalNotified.current){
-   dismissalPending.current=false;dismissalNotified.current=true;onDismissComplete?.();
-  }
- },[visible,mounted,onDismissComplete]);
+  else if(Platform.OS!=='ios')reportDismiss();
+ },[visible,mounted,reportDismiss]);
  const wasOpen=useRef(false);
  const [drag]=useState(()=>new Animated.Value(0)),[sheetY]=useState(()=>new Animated.Value(height));
  const [scrollY]=useState(()=>new Animated.Value(0)),[scrollAtTop,setScrollAtTop]=useState(true);
@@ -182,12 +187,12 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     wasOpen.current=true;
     scrollY.setValue(0);
     sheetY.setValue(reduceMotion?0:sheetHeight);
-    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:280,
+    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:Platform.OS==='ios'?215:280,
      easing:Easing.out(Easing.cubic),useNativeDriver:true}).start();
    }
   }else{
    wasOpen.current=false;
-   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:230,useNativeDriver:true})
+   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:Platform.OS==='ios'?175:230,useNativeDriver:true})
     .start(({finished})=>{if(finished)setMounted(false);});
   }
  },[visible,mounted,sheetY,sheetHeight,reduceMotion,scrollY]);
@@ -214,7 +219,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const headerTitleY=scrollY.interpolate({inputRange:[0,95],outputRange:[0,-3],extrapolate:'clamp'});
  return <>
   <Modal visible={mounted} transparent animationType="none" statusBarTranslucent
-   navigationBarTranslucent onRequestClose={dismiss} accessibilityViewIsModal>
+   navigationBarTranslucent onRequestClose={dismiss} onDismiss={Platform.OS==='ios'?reportDismiss:undefined} accessibilityViewIsModal>
    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
     style={{flex:1,justifyContent:'flex-end'}}>
     <Pressable testID="fixed-modal-backdrop" accessibilityRole="button" accessibilityLabel="Dismiss sheet"

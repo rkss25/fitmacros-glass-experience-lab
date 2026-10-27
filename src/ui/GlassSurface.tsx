@@ -27,7 +27,7 @@ const surface={
  destructive:{fill:'rgba(253,237,238,.95)',solid:'#FDEDEE',tint:'#FDEDEE',blur:8},
 } as const;
 const canNativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-function useReduceTransparency(){
+export function useReduceTransparency(){
  const [reduced,setReduced]=useState(false);
  useEffect(()=>{
   if(Platform.OS!=='ios')return;
@@ -104,6 +104,16 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
   solid:variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:colors.paper,
   tint:colors.paper,blur:base.blur
  }:base;
+ // An opaque solid-accent button must remain opaque on native iOS.
+ if(Platform.OS==='ios'&&variant==='solidAccent'){
+  return <View {...props} style={[{backgroundColor:colors.accent,borderRadius:radius,overflow:'hidden'},style]}>
+   {shine&&<Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+    borderRadius:radius,backgroundColor:'#FFFFFF',
+    opacity:shine.interpolate({inputRange:[0,.88],outputRange:[0,.12],extrapolate:'clamp'})}}/>}
+   {children}
+   <ReflectiveRim radius={radius} strength={.72} tone="accent"/>
+  </View>;
+ }
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
    colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
@@ -155,7 +165,9 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;
 }){
- const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true});
+ const reducedTransparency=useReduceTransparency();
+ const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true,
+  nativeGrowth:variant==='solidAccent'||(canNativeGlass&&reducedTransparency)});
  const [held,setHeld]=useState(false);
  const [expansion]=useState(()=>new Animated.Value(0));
  const grow=(expanded:boolean)=>{
@@ -184,8 +196,8 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   delayLongPress={450}
   onPressIn={trigger} onPressOut={()=>{release();if(held)grow(false);}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
-  {canNativeGlass?
+  {canNativeGlass&&!reducedTransparency&&variant!=='solidAccent'?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44}}>{material}</Animated.View>:
-   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
+   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale:Platform.OS==='ios'?subtleScale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
  </Pressable>;
 }

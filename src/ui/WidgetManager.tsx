@@ -1,5 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,LayoutAnimation,Platform,Text,View,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,Platform,Text,View,type ViewStyle} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal} from './ModalPresentation';
@@ -91,7 +91,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
   else highlight.setValue(0);
  },[index,reordering,moving,reduced,translate,highlight]);
  useEffect(()=>{
-  if(Platform.OS!=='ios'||!reordering||!moving)return;
+  if(Platform.OS!=='ios'||!reordering||!moving||reduced)return;
   highlight.stopAnimation();
   Animated.sequence([
    Animated.timing(highlight,{toValue:1,duration:60,useNativeDriver:false}),
@@ -99,7 +99,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
    Animated.timing(highlight,{toValue:0,duration:100,useNativeDriver:false})
   ]).start();
   return ()=>highlight.stopAnimation();
- },[reordering,moving,highlight]);
+ },[reordering,moving,reduced,highlight]);
  // Every reordered row is an opaque cutout of the EXISTING card material.
  // Translucent rows expose overlapping labels during the FLIP crossing.
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
@@ -125,8 +125,9 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
   onClose();
  };
  const reorder=(metric:WidgetMetric,direction:-1|1)=>{
-  if(Platform.OS==='ios')LayoutAnimation.configureNext({duration:180,
-   update:{type:LayoutAnimation.Types.easeInEaseOut}});
+  // iOS: deterministic React key reconciliation avoids combining native LayoutAnimation
+  // with Animated row fill while the crash is being diagnosed on a physical device.
+  // The moving row retains a brief localized highlight; non-iOS FLIP is unchanged.
   setMovingMetric(metric);
   setActive(old=>moveMetric(old,metric,direction,kind));
  };

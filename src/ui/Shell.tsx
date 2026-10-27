@@ -1,11 +1,11 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
+import {AccessibilityInfo,Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,SlidingSelectionFill,glassHaloStyle} from './GlassSurface';
+import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -38,6 +38,13 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  useAppearance();
  const router=useRouter();
  const [moreOpen,setMoreOpen]=useState(false);
+ const [reduceMotion,setReduceMotion]=useState(false);
+ useEffect(()=>{
+  if(Platform.OS!=='ios')return;
+  AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduceMotion);
+  return ()=>sub.remove();
+ },[]);
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const openMore=useCallback(()=>setMoreOpen(true),[]);
@@ -55,11 +62,15 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const move=useCallback((slot:number)=>{
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
+  if(Platform.OS==='ios'&&reduceMotion){
+   position.stopAnimation();position.setValue(slot);setMoving(false);
+   return;
+  }
   setMoving(true);
   Animated.timing(position,{toValue:slot,duration:285,
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
    .start(({finished})=>{if(finished)setMoving(false);});
- },[position]);
+ },[position,reduceMotion]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
   <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
    <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={()=>headerRecovery.current()} onNavigate={openDestination}/>
@@ -81,7 +92,7 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop();
+ const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop({nativeGrowth:true});
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
@@ -99,7 +110,7 @@ function NavBar({active}:{active:string}){
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
-    style={{flex:1,height:65,transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+    style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
    <GlassSurface radius={35} variant="navigation" interactive
     style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
@@ -113,7 +124,7 @@ function NavBar({active}:{active:string}){
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
-      onPressIn={navDown} onPressOut={navUp}
+      onPressIn={Platform.OS==='ios'?undefined:navDown} onPressOut={Platform.OS==='ios'?undefined:navUp}
       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
@@ -127,7 +138,7 @@ function NavBar({active}:{active:string}){
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
     onPress={()=>runPlusAction(()=>logging.open())} onPressIn={animatePlus} onPressOut={releasePlus}
     style={{width:62,height:62,borderRadius:32}}>
-    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
+    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:Platform.OS==='ios'?plusScale.interpolate({inputRange:[1,1.13],outputRange:[1,1.035],extrapolate:'clamp'}):plusScale}]}}>
      <GlassSurface variant="solidAccent" radius={32} interactive
       style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
       <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
@@ -160,6 +171,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const {openMore}=useMoreNavigation();
  const {isDark}=useAppearance();
+ const reduceTransparency=useReduceTransparency();
+ const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
@@ -225,7 +238,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    // Share launches synchronously in this user gesture for browser share permissions;
    // the share promise always performs final animation recovery.
    onPressOut={release} onPress={()=>{release();handle(action);}}
-   style={nativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
+   style={showNativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
@@ -235,9 +248,9 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   height:Math.max(insets.top,8)+70,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+5,
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
-   transform:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
-   !nativeActionGlass?glassHaloStyle():null]}>
-   {nativeActionGlass?
+   transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
+   !showNativeActionGlass?glassHaloStyle():null]}>
+   {showNativeActionGlass?
     // One native glass capsule containing three independent accessible actions.
     // GlassContainer would merge the three child bubbles at rest.
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}

@@ -26,7 +26,7 @@ test('native iOS gets a 90% fixed sheet while web/Android stay at their approved
 test('iOS Widget Manager avoids mixed-driver animated row relocation',()=>{
  const manager=s('src/ui/WidgetManager.tsx');
  assert.match(manager,/if\(Platform.OS==='ios'\)return;/);
- assert.match(manager,/LayoutAnimation\.configureNext/);
+ assert.doesNotMatch(manager,/LayoutAnimation\.configureNext/);
  assert.match(manager,/transform:Platform.OS==='ios'\?undefined/);
  assert.match(manager,/moveMetric\(old,metric,direction,kind\)/);
 });

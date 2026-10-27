@@ -1,0 +1,52 @@
+# fitmacros Glass Lab — Native iOS enhancement implementation and acceptance gate
+
+**Date:** 27 October 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab`, Workflow A.
+**Pinned source base:** `c2b4169f69944ec3a63bc0cd0a0696ed009c2027` / `6da917bcb99c34c27f0bc75bc8cce7a660dd7b6a`.
+**User authorization:** Continue fully implementing React Native native-iOS quality corrections while the user is away from their Mac; do not wait for immediate device testing.
+**Status:** SOURCE IMPLEMENTED CANDIDATE — exact GitHub commit, web-build status and native validation recorded separately at delivery. **No native runtime, camera, transcription, crash or visual PASS is implied.**
+
+## Boundaries and non-regression
+
+- `fitmacros-prod` remains strictly READ ONLY. Never alter production services, nutrition calculations, catalog entries, diary persistence rules, 37-nutrient known/null semantics, widget presets or the app's product identity.
+- Other platforms (desktop web, mobile web, installed PWA and Android) retain approved architecture, glass fallback, press feedback, chart density, 95% Fixed Modals, route transitions and camera/voice behavior. All changed presentation is guarded behind `Platform.OS==='ios'` or isolated iOS platform module resolution.
+- React Native + Expo remains the canonical framework. No SwiftUI rewrite, parallel iOS screen implementation, new backend, billable CI workflow, Vercel project or sandbox.
+- The native Fixed Modal contract is **90%** of the usable viewport with content-independent geometry; keyboard and safe-area adaptation applies. The separate calendar remains 42 dates/six rows.
+- Do not introduce separate rendered glass for each header action. Keep three independent accessible actions within **one genuine system glass capsule**. Solid green primary/check/plus buttons are not translucent glass.
+
+## Extended source corrections
+
+| Concern | Canonical source | Change | Real iPhone evidence still required |
+| --- | --- | --- | --- |
+| Native Fixed Modal interrupted by another modal | `src/ui/ModalPresentation.tsx` | iOS reports dismissal only via native `Modal.onDismiss`; other platforms retain earlier state-based reporting | Repeated entry/exit without stacking warnings, missing modal or black surface |
+| Native Voice conflicts with Fixed Modal | `src/ui/LoggingModal.tsx`, `src/ui/VoiceRecorderModal.tsx` | Wait for sheet native dismissal, show voice, request recognition when voice modal is shown, dismiss voice before restoring sheet. Retain browser speech flow | First-use speech+mic permissions, cancel, restart, actual transcript and subsequent logging |
+| Native camera black preview / no recoverable path | `src/ui/CameraCapture.tsx`, `src/ui/FullscreenCamera.tsx` | Live camera preview retains its mode lifecycle, supports a restart, restarts after app resume, reports mount errors, and offers separate iOS system-camera fallback via Expo ImagePicker; photo results are visible, barcode mode retains manual entry | Live pixels from real camera, Photo and Barcode, interrupted/resumed session, fallback preview, permission denial |
+| Excessive native navigation and sheet motion | `src/ui/Shell.tsx`, `src/ui/ModalPresentation.tsx` | Keep 285ms moving selection; remove whole-native-nav/header glass stretching, shorten native sheet entry/exit to 215/175ms; native Reduce Motion disables indicator animation | Rapid 20+ tab changes, background/resume and reduced-motion system setting |
+| Native glass and solid button optics | `src/ui/GlassSurface.tsx`, `src/ui/Shell.tsx`, `src/ui/HeaderChrome.tsx` | Un-tinted neutral native glass; one header capsule; native opaque green primary controls with restrained specular rim and subtle press illumination; honor Reduce Transparency and app color scheme in header blur | Light/dark physical-device visual comparison over varied surfaces; no double rings, fake card glass or merged segments |
+| Widget Manager native crash risk | `src/ui/WidgetManager.tsx` | iOS avoids both FLIP and native `LayoutAnimation`; direct keyed reorder with a short moving-row highlight and functional state updates; non-iOS FLIP unchanged | **Still a device crash gate**, not a confirmed root cause — capture actual exception if reproduced after repeated rapid move taps |
+| Inadequate mobile chart readability | `src/ui/MetricTile.tsx`, `src/ui/TrendChart.tsx` | iOS-only slightly taller Insights cards/charts and larger chart labels, units, footers and days | iPhone 320–430pt, light/dark, VoiceOver, Dynamic Type clipping and content fits |
+
+## Verification matrix
+
+1. **SOURCE** — GitHub ref/tree/diff/negative assertions; source-contract tests are not runtime/device tests.
+2. **WEB BUILD** — existing Git-linked Vercel typecheck, lint and Expo export. READY is build evidence only. No unauthorized hosting/project creation.
+3. **EXECUTED TESTS** — local `npm run test:app`, `npm run data:verify`, Playwright mobile/desktop plus test-negative cases remain NOT TESTED until actually run. Existing GitHub Actions remain disabled by design.
+4. **NATIVE BUILD** — install new iOS dependency from the prior increment `expo-speech-recognition@57.0.0`, run `npm run ios:prepare` (which safely backs up before CocoaPods; never `prebuild --clean`), build and install a fresh signed Release via `docs/IOS_DEVICE_SETUP.md`; verify signed entitlement, microphone/speech/camera Info.plist keys.
+5. **REAL DEVICE** — photo live preview and system fallback, barcode scanning and manual fallback, voice real transcription, 30+ widget Up/Down taps, repeated modal show/dismiss, native header actions, light/dark and selected indicator glide, 90% Fixed Modal height, access settings, reduced motion/transparency, app resume, backgrounding and native route parity.
+6. **USER VISUAL ACCEPTANCE** — receive actual post-build iOS screenshots/video and explicit approval. No automated status or static assertion substitutes for this final gate.
+
+## Open blockers: do not misrepresent these as resolved
+
+- The reported Widget Manager crash has not been reproduced with an exception and stack. We have isolated plausible animation hazards, not proven its underlying trigger.
+- Expo SDK 57's reported iOS camera black-preview issue `expo/expo#49760` is not automatically repaired by sheet staging; system-camera fallback provides an additional escape but needs physical hardware validation.
+- App icon artwork is present in the native asset catalog but has not been visually validated; do not invent/rebrand icon art without user review.
+- Real native Liquid Glass's visibility depends on OS support, appearance, device accessibility settings, underlying surfaces, and actual installed binary. Only user/device evidence can establish acceptable visual depth and responsiveness.
+- Screen-by-screen native typography and focus/accessibility QA remain an acceptance gate even after source-level label adjustments.
+
+## References
+
+- Expo SDK 57 glass effect: https://docs.expo.dev/versions/v57.0.0/sdk/glass-effect/
+- React Navigation native stack: https://reactnavigation.org/docs/native-stack-navigator/
+- React Native native Modal dismissal: https://reactnative.dev/docs/modal
+- Expo SDK 57 ImagePicker: https://docs.expo.dev/versions/v57.0.0/sdk/imagepicker/
+- Expo Camera iOS black-preview report: https://github.com/expo/expo/issues/49760
+- Prior exact Lab recovery: [IOS_NATIVE_QUALITY_RECOVERY_2026-10-27.md](IOS_NATIVE_QUALITY_RECOVERY_2026-10-27.md)

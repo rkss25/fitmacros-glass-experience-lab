@@ -5,9 +5,9 @@ import {colors,spacing} from './tokens';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {FloatingModal} from './ModalPresentation';
 type Props={visible:boolean;listening:boolean;transcript:string;error:string;
- onRestart:()=>void;onClose:()=>void;onUse:()=>void};
-export function VoiceRecorderModal({visible,listening,transcript,error,onRestart,onClose,onUse}:Props){
- return <FloatingModal visible={visible} onClose={onClose} maxWidth={420}>
+ onRestart:()=>void;onClose:()=>void;onUse:()=>void;onShown?:()=>void;onDismissComplete?:()=>void};
+export function VoiceRecorderModal({visible,listening,transcript,error,onRestart,onClose,onUse,onShown,onDismissComplete}:Props){
+ return <FloatingModal visible={visible} onClose={onClose} onShow={onShown} onDismissComplete={onDismissComplete} maxWidth={420}>
   <View style={{gap:spacing.base}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
     <GlassControl label="Close voice recording" onPress={onClose} style={{width:44,height:44}}>

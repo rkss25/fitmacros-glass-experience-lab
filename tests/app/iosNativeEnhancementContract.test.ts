@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const source=(path:string)=>readFileSync(path,'utf8');
+
+test('UIKit reports dismissal only after the native FixedModal has actually closed',()=>{
+ const modal=source('src/ui/ModalPresentation.tsx');
+ assert.match(modal,/onDismiss=\{Platform.OS==='ios'\?reportDismiss:undefined\}/);
+ assert.match(modal,/dismissalPending\.current/);
+ assert.match(modal,/dismissalNotified\.current/);
+ assert.match(modal,/else if\(Platform.OS!=='ios'\)reportDismiss\(\)/);
+ assert.match(modal,/onShow=\{onShow\} onDismiss=\{onDismissComplete\}/);
+});
+
+test('camera and voice are staged separately from the FixedModal on iOS',()=>{
+ const log=source('src/ui/LoggingModal.tsx');
+ assert.match(log,/cameraPhase==='waiting'/);
+ assert.match(log,/cameraPhase==='presented'/);
+ assert.match(log,/voicePhase==='waiting'/);
+ assert.match(log,/voicePhase==='presented'/);
+ assert.match(log,/voicePhase==='idle'/);
+ assert.match(log,/onShown=\{nativeIos\?startVoice:undefined\}/);
+ assert.match(log,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
+ assert.match(log,/onDismiss=\{cameraDidDismiss\}/);
+ assert.match(source('src/ui/VoiceRecorderModal.tsx'),/onShow=\{onShown\}/);
+});
+
+test('a non-rendering iOS preview has an independent system camera and retry path',()=>{
+ const camera=source('src/ui/CameraCapture.tsx');
+ const full=source('src/ui/FullscreenCamera.tsx');
+ assert.match(camera,/ImagePicker\.requestCameraPermissionsAsync\(\)/);
+ assert.match(camera,/ImagePicker\.launchCameraAsync/);
+ assert.match(camera,/onMountError=/);
+ assert.match(camera,/retryPreview/);
+ assert.match(camera,/AppState\.addEventListener\('change'/);
+ assert.match(camera,/Platform.OS==='ios'&&<View/);
+ assert.match(full,/onDismiss=\{onDismiss\}/);
+ assert.match(full,/onShow=\{Platform.OS==='ios'/);
+ assert.match(full,/persistent-native-camera/);
+});
+
+test('native material obeys the actual glass versus solid-accent semantic boundary',()=>{
+ const glass=source('src/ui/GlassSurface.tsx');
+ const shell=source('src/ui/Shell.tsx');
+ const chrome=source('src/ui/HeaderChrome.tsx');
+ assert.match(glass,/Platform.OS==='ios'&&variant==='solidAccent'/);
+ assert.match(glass,/backgroundColor:colors\.accent/);
+ assert.match(glass,/export function useReduceTransparency/);
+ assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
+ assert.match(shell,/showNativeActionGlass\?undefined:\[\{scaleX:headerScaleX/);
+ assert.match(shell,/transform:Platform.OS==='ios'\?undefined:/);
+ assert.match(chrome,/colorScheme=\{isDark\?'dark':'light'\}/);
+ assert.doesNotMatch(chrome,/tintColor=\{fixedSheet\?fixedModalFill:colors.canvas\}/);
+});
+
+test('Reduce Motion keeps native navigation immediate without altering the normal 285ms glide',()=>{
+ const shell=source('src/ui/Shell.tsx');
+ assert.match(shell,/AccessibilityInfo\.isReduceMotionEnabled\(\)/);
+ assert.match(shell,/reduceMotionChanged/);
+ assert.match(shell,/if\(Platform.OS==='ios'&&reduceMotion\)/);
+ assert.match(shell,/duration:285/);
+});
+
+test('native widgets are more legible while web and Android retain original sizing',()=>{
+ const tile=source('src/ui/MetricTile.tsx');
+ const chart=source('src/ui/TrendChart.tsx');
+ assert.match(tile,/const height=Platform.OS==='ios'\?\(combo\?194:190\):/);
+ assert.match(tile,/height=\{Platform.OS==='ios'\?112:103\}/);
+ assert.match(chart,/Platform.OS==='ios'\?12:11/);
+});
+
+test('iOS reordering no longer uses native layout animation alongside animated row fill',()=>{
+ const widget=source('src/ui/WidgetManager.tsx');
+ assert.doesNotMatch(widget,/LayoutAnimation\.configureNext/);
+ assert.match(widget,/transform:Platform.OS==='ios'\?undefined/);
+ assert.match(widget,/moveMetric\(old,metric,direction,kind\)/);
+ assert.match(widget,/Animated\.sequence\(\[/);
+});
+
+test('platform fallbacks and the user's 90%-native/95%-other sheet split remain',()=>{
+ const modal=source('src/ui/ModalPresentation.tsx');
+ const layout=source('app/_layout.tsx');
+ const log=source('src/ui/LoggingModal.tsx');
+ assert.match(modal,/Platform.OS==='ios' \? 0\.90 : 0\.95/);
+ assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
+ assert.match(log,/Platform.OS!=='web'\|\|typeof window==='undefined'/);
+ assert.match(source('src/ui/GlassSurface.tsx'),/ReflectiveRim/);
+});

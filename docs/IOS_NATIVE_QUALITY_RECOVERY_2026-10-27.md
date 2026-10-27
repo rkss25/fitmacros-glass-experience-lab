@@ -13,7 +13,7 @@
 | Native light-glass looks opaque or white | `src/ui/GlassSurface.tsx` | Stop injecting white tint into neutral native glass; keep accent tint and native Reduce Transparency behavior | Genuine system optics against varied background content and both themes |
 | Glass actions feel artificially delayed | `src/ui/usePressPop.ts` | Remove 155ms synthetic action hold only when native Liquid Glass is available | Immediate responsive Close/Back/Plus/Share and repeated taps |
 | Native Fixed Modals occupy too much screen | `src/ui/ModalPresentation.tsx` | 90% usable viewport height on iOS; preserve web/PWA/Android 95% baseline | Single size across months, six-row calendar, keyboard, landscape/safe-area layouts |
-| Widget Manager Up/Down reported crash | `src/ui/WidgetManager.tsx` | Native iOS row movement uses `LayoutAnimation` instead of FLIP translate + background driver combination; other platforms untouched; keep moving-row feedback | **NOT VERIFIED:** reproduce 30+ Up/Down operations and reversals; capture exact native crash message/stack; no claims of root-cause proof |
+| Widget Manager Up/Down reported crash | `src/ui/WidgetManager.tsx` | Native iOS row relocation now uses direct keyed React layout updates and a brief moving-row highlight (no `LayoutAnimation` or FLIP transforms); non-iOS FLIP remains unchanged | **NOT VERIFIED:** reproduce 30+ Up/Down operations and reversals; capture exact native crash message/stack; no claims of root-cause proof |
 | Native camera blank/not rendering | `src/ui/LoggingModal.tsx`, `src/ui/FullscreenCamera.tsx`, `src/ui/CameraCapture.tsx` | Wait for fixed-sheet dismissal before fullscreen camera, restore sheet after native camera dismissal, keep camera mounted while changing Photo/Barcode mode, expose mount error and retry | **NOT VERIFIED:** permissions, camera-ready, visible pixels, photo capture, barcode scan, mode changes, 10 reopen cycles |
 | iOS Voice explicitly refused | `src/ui/LoggingModal.tsx`, `src/ui/NativeSpeech.ios.ts`, `package.json`, `app.json`, `ios/fitmacrosLab/Info.plist` | SDK-57-aligned `expo-speech-recognition@57.0.0` iOS adapter, iOS mic/speech permissions; browser Web Speech retained unchanged | **NOT BUILT:** local install, Pods, signed build and speech permission/recognition/retry/close tests needed |
 
@@ -47,3 +47,11 @@ This repo tracks an iOS Xcode project; protect native signing and scene support.
 - React Navigation native stack `none`, `simple_push`, `animationDuration`: https://reactnavigation.org/docs/native-stack-navigator/
 - Expo SDK 57 native speech library: https://github.com/jamsch/expo-speech-recognition
 - Open camera black-preview report: https://github.com/expo/expo/issues/49760
+
+## Continued native quality enhancement — 27 October 2026
+
+A subsequent **iOS-only source implementation** expands this recovery. Its dedicated implementation and acceptance ledger is [IOS_NATIVE_ENHANCEMENT_IMPLEMENTATION_2026-10-27.md](IOS_NATIVE_ENHANCEMENT_IMPLEMENTATION_2026-10-27.md).
+
+Additional scope: use real UIKit `Modal.onDismiss` for native sheet handoffs; sequential native voice modal presentation and start-on-show; independent Expo ImagePicker system-camera photo fallback, preview retry, app-resume recovery and visible camera notices; native opaque solid-accent controls rather than transparent green glass; Reduce Transparency/Reduce Motion handling; remove native stretching of entire navigation/header glass surfaces; improve iOS-only widget/chart text sizing and action speed. **Never apply these changes to web/PWA/Android by accident.**
+
+This is **source-only and is not an iPhone PASS**. In particular, system-camera fallback does not prove live Expo Camera preview is fixed; direct widget reorder does not independently prove the historical crash cause; camera, microphone, voice, Swift system presentation, accessibility settings and native iOS glass must all be tested on the actual signed device build.

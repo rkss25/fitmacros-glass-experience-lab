@@ -46,12 +46,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
+ const [voicePhase,setVoicePhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
  // Wait for the native sheet to detach before mounting the camera's fullscreen Modal.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
- const openCamera=()=>{if(nativeIos)setCameraPhase('waiting');setScreen('photo');};
+ const openCamera=()=>{if(nativeIos){setMessage('');setCameraPhase('waiting');}setScreen('photo');};
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
   else setScreen(next);
@@ -63,12 +64,16 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
- const closeVoice=useCallback(()=>{stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer,stopNativeSpeech]);
+ const closeVoice=useCallback(()=>{
+  stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);
+  if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
+  setVoiceOpen(false);
+ },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);setCameraPhase('idle');setOpen(true);
+  setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setOpen(true);
  };
  const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
   if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
@@ -108,6 +113,16 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setRecognizer(rec);setMessage('');setVoiceText('');setListening(true);
   try{rec.start();}catch{setListening(false);setMessage('Microphone could not start. Check browser permissions.');}
  };
+ const openVoice=()=>{
+  setVoiceOpen(true);
+  if(nativeIos){
+   // Wait for UIKit to finish dismissing the FixedModal before opening native voice.
+   setVoicePhase('waiting');
+  }else startVoice();
+ };
+ const voiceDidDismiss=()=>{
+  if(nativeIos&&voicePhase==='closing')setVoicePhase('idle');
+ };
  const save=()=>{
   if(!items.length)return;
   const amounts=grams.map((value,i)=>measuredToGrams(Number(value),foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
@@ -118,8 +133,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   hide();router.replace({pathname:'/today',params:{day}});
  };
  return <Context.Provider value={{open:start,close:hide,isOpen:open}}>{children}
-  <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'}
-    onDismissComplete={()=>{if(nativeIos&&cameraPhase==='waiting')setCameraPhase('presented');}}
+  <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'&&(!nativeIos||voicePhase==='idle')}
+    onDismissComplete={()=>{
+     if(nativeIos&&cameraPhase==='waiting')setCameraPhase('presented');
+     if(nativeIos&&voicePhase==='waiting')setVoicePhase('presented');
+    }}
    title={screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food'}
    onClose={hide} onConfirm={screen==='review'?save:undefined}
    confirmLabel={screen==='review'?'Confirm food log':'Save changes'}
@@ -201,7 +219,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </MatteAction>}
-       <GlassButton label="Voice Log" onPress={()=>{setVoiceOpen(true);startVoice();}}>
+       <GlassButton label="Voice Log" onPress={openVoice}>
         <Mic size={21} color={colors.ink}/>
        </GlassButton>
       </View>
@@ -212,14 +230,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    mode={screen==='barcode'?'barcode':'photo'}
    onClose={()=>closeCameraTo(query.trim()?'search':'suggestions')}
    onDismiss={cameraDidDismiss}
-   onModeChange={setScreen} onMessage={setMessage}
+   onModeChange={value=>{if(nativeIos)setMessage('');setScreen(value);}} onMessage={setMessage}
+   feedback={nativeIos?message:''}
    barcode={barcode} onBarcodeChange={setBarcode}
    onBarcodeLookup={()=>{const found=findByBarcode(allFoods,barcode);
     if(found)select(found,true);else setMessage('No verified barcode match in this demo.');}}
    onPhoto={()=>setMessage('Photo captured. AI image nutrition analysis is not connected; use Search or Manual to log this meal.')}
    onBarcode={code=>{setBarcode(code);const found=findByBarcode(allFoods,code);
     if(found)select(found,true);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
-  <VoiceRecorderModal visible={voiceOpen&&open} listening={listening} transcript={voiceText}
+  <VoiceRecorderModal visible={voiceOpen&&open&&(!nativeIos||voicePhase==='presented')}
+   onShown={nativeIos?startVoice:undefined} onDismissComplete={nativeIos?voiceDidDismiss:undefined}
+   listening={listening} transcript={voiceText}
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{
     closeVoice();const transcript=voiceText.trim();setQuery(transcript);const resolution=libraryInterpret(transcript,allFoods);

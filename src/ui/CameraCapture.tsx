@@ -1,5 +1,5 @@
-import React,{useRef,useState} from 'react';
-import {Image,Platform,Pressable,Text,View} from 'react-native';
+import React,{useEffect,useRef,useState} from 'react';
+import {AppState,Image,Platform,Pressable,Text,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
@@ -18,6 +18,37 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const [image,setImage]=useState<string|null>(null);
  const [scanned,setScanned]=useState(false);
  const [cameraError,setCameraError]=useState('');
+ const [previewGeneration,setPreviewGeneration]=useState(0);
+ const [usingSystemCamera,setUsingSystemCamera]=useState(false);
+ const previousAppState=useRef(AppState.currentState);
+ useEffect(()=>{
+  if(Platform.OS!=='ios')return;
+  const sub=AppState.addEventListener('change',next=>{
+   const wasAway=previousAppState.current==='inactive'||previousAppState.current==='background';
+   previousAppState.current=next;
+   if(wasAway&&next==='active'){
+    setReady(false);setPreviewGeneration(n=>n+1);
+   }
+  });
+  return ()=>sub.remove();
+ },[]);
+ const retryPreview=()=>{
+  setReady(false);setCameraError('');setPreviewGeneration(value=>value+1);
+ };
+ const useSystemCamera=async()=>{
+  if(usingSystemCamera)return;
+  try{
+   const access=await ImagePicker.requestCameraPermissionsAsync();
+   if(!access.granted){onMessage('Camera permission is required. Allow access in iOS Settings.');return;}
+   setUsingSystemCamera(true);
+   const result=await ImagePicker.launchCameraAsync({mediaTypes:['images'],quality:.82});
+   if(!result.canceled&&result.assets[0]){
+    setImage(result.assets[0].uri);
+    onPhoto(result.assets[0].uri);
+   }
+  }catch{onMessage('iPhone camera could not open. Try the photo library or retry the live preview.');}
+  finally{setUsingSystemCamera(false);retryPreview();}
+ };
  // iOS keeps its CameraView mounted. Guarded render-time mode synchronization avoids
  // a post-render reset effect and clears barcode/photo state before the new mode paints.
  const [lastMode,setLastMode]=useState(mode);
@@ -53,14 +84,16 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
       style={({pressed})=>[{minHeight:44,backgroundColor:colors.accent,paddingHorizontal:21,borderRadius:22,justifyContent:'center'},pressFeedback(pressed,'control')]}>
       <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Allow Camera</Text>
      </Pressable>
+    </View>:Platform.OS==='ios'&&usingSystemCamera?<View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+     <Text style={{color:'#FFFFFF'}}>iPhone Camera is open…</Text>
     </View>:Platform.OS==='ios'&&cameraError?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:20,gap:12}}>
      <Text accessibilityRole="alert" style={{color:'#FFFFFF',textAlign:'center'}}>Camera preview could not start.</Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Retry camera preview"
-      onPress={()=>{setCameraError('');setReady(false);}}
+      onPress={retryPreview}
       style={{minHeight:44,justifyContent:'center',paddingHorizontal:20,borderRadius:22,backgroundColor:colors.accent}}>
       <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Retry Camera</Text>
      </Pressable>
-    </View>:<CameraView ref={camera} style={{flex:1}} facing={facing} enableTorch={torch}
+    </View>:<CameraView key={Platform.OS==='ios'?previewGeneration:undefined} ref={camera} style={{flex:1}} facing={facing} enableTorch={torch}
      onMountError={Platform.OS==='ios'?event=>{setReady(false);setCameraError(event.message);onMessage('Camera: '+event.message);}:undefined}
      onCameraReady={()=>{setReady(true);setCameraError('');}}
      onBarcodeScanned={mode==='barcode'&&!scanned?({data})=>{setScanned(true);onBarcode(data);}:undefined}
@@ -88,6 +121,17 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     <RefreshCw size={21} color={colors.ink}/>
    </GlassControl>
   </View>
+  {Platform.OS==='ios'&&<View style={{flexDirection:'row',gap:12,justifyContent:'center',alignItems:'center'}}>
+   <Pressable accessibilityRole="button" accessibilityLabel="Restart camera preview"
+    onPress={retryPreview} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8}}>
+    <Text style={{fontSize:13,color:colors.ink}}>Restart Preview</Text>
+   </Pressable>
+   {mode==='photo'&&<Pressable accessibilityRole="button" accessibilityLabel="Use iPhone system camera"
+    onPress={()=>void useSystemCamera()} disabled={usingSystemCamera}
+    style={{minHeight:44,justifyContent:'center',paddingHorizontal:10}}>
+    <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>Use iPhone Camera</Text>
+   </Pressable>}
+  </View>}
   {mode==='barcode'&&scanned&&<Pressable accessibilityRole="button" onPress={()=>setScanned(false)}
    style={({pressed})=>[{minHeight:44,alignItems:'center',justifyContent:'center'},pressFeedback(pressed,'control')]}>
    <Text style={{color:colors.accent,fontWeight:'600'}}>Scan another barcode</Text>
