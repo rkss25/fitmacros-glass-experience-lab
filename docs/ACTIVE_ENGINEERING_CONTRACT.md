@@ -47,3 +47,13 @@ For governance changes run `npm run agents:verify`, `npm run workflow:verify` an
 
 ## New session startup and finish
 Read this file, root `AGENTS.md`, `docs/DEVELOPMENT_WORKFLOWS.md`, live source, the applicable canonical agent/skills and relevant active topic contracts. State pinned SHA, ticket boundary, canonical owner, equivalent consumers and available evidence. No inferred new requirements. At completion state paths actually changed, exact commit SHA if published, actual tests, deployment status and pending user review. Do not say complete if required evidence or publication is missing.
+
+## 27 October 2026 — explicit native-iOS interaction expansion
+
+The user subsequently authorized bringing the native Liquid Glass gesture/hold experience into the **actual iOS implementation**, rather than limiting work to the isolated pilot, while expressly preserving all established web/PWA/Android experiences. This later authorization supersedes only the earlier *pilot-only* migration gate; it does **not** constitute iPhone runtime or visual acceptance.
+
+- On iOS only, bottom navigation and metric period tabs use the canonical `src/ui/NativeScrubTabs.ios.tsx` UI-thread draggable indicator. The selector is matte at rest; genuine un-tinted native `GlassView` is visible during movement/settle when supported and transparency is permitted. On gesture release, exactly one route/period update occurs; no route changes mid-drag. Reduce Motion/Transparency use simplified or matte fallback.
+- Web/PWA/Android retain the exact existing `Shell.tsx` `Animated.timing(position,...duration:285)` bottom navigation, `SlidingSelectionFill`, and `app/metric.tsx` spring selection; the new non-iOS selector is a no-op fallback.
+- On iOS only, compact `GlassControl` icon actions default to informative hold previews; release following a hold never executes the command. Header pill icons and Log Food Plus use their own specialized previews. Full-width actions do **not** expand into tiny icon pills. Accessibility names remain independent of hold.
+- On iOS only, synthetic press-action dispatch dwell is removed for `usePressPop` controls and capped at 60ms for `useMattePress` controls. Other platforms keep their current 155/150ms defaults and existing feedback.
+- The pilot remains accessible for visual A/B comparison; the full native app is the new interaction source, but **physical-device QA remains OPEN**. There must be no claims that native glass optics, real drag/drop, long-hold, crash prevention, voice or camera have passed solely because web tests or Vercel passed.

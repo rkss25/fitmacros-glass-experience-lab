@@ -1,13 +1,14 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useEffect,useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
-import {Animated,Pressable,Text,View} from 'react-native';
+import {Animated,Platform,Pressable,Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey} from '../src/domain/logic';
 import {nutrientDisplayLabel} from '../src/domain/nutrientLabels';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
 import {SlidingSelectionFill} from '../src/ui/GlassSurface';
+import {NativeScrubTabs} from '../src/ui/NativeScrubTabs';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
@@ -139,7 +140,18 @@ export default function MetricDetail(){
  const selectedGoal=chosen?dailyGoal(state.targets,metricKey,chosen.end>today?today:chosen.end):null;
  return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
   onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
-  <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
+  {Platform.OS==='ios'?
+   <View testID="metric-period-tabs" style={{marginBottom:spacing.base}}>
+    <NativeScrubTabs mode="period" height={49}
+     items={horizons.map(name=>({key:name,label:name}))}
+     selectedIndex={horizons.indexOf(period)}
+     onSelect={index=>{
+      const name=horizons[index];
+      if(!name||period===name)return;
+      setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);
+     }}/>
+   </View>:
+   <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
    style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
     backgroundColor:flatTrackFill,flexDirection:'row'}}>
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
@@ -152,7 +164,8 @@ export default function MetricDetail(){
    {horizons.map(name=><PeriodTab key={name} name={name} selected={period===name}
     onPress={()=>{if(period!==name)setIndicatorMoving(true);setPeriod(name);
      setViewAnchor(anchor);setSelectedIndex(null);}}/>)}
-  </View>
+  </View>}
+
   <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
    <View style={{gap:5,minHeight:145}}>
     <Text style={{fontSize:12,color:colors.muted}}>

@@ -75,3 +75,7 @@
 ## Native Liquid Glass gesture study — separate pilot, not RC1 live-route replacement
 
 See [the isolated pilot implementation and acceptance ledger](IOS_LIQUID_GLASS_GESTURE_PILOT_2026-10-27.md). The live native bottom-navigation and metric-period selectors are **not migrated** by that source increment: their current implementation is deliberately frozen until the finger-tracked glass selector and long-hold previews are measured on the actual iPhone. The pilot is accessible under More → Pages on iOS only. Gesture Handler `~2.32.0` is required at the next native install; rebuild Pods, do not run clean prebuild. Web/PWA/Android typography, navigation, state, delay, glass fallback and layouts remain protected.
+
+## Live native Liquid Glass interaction migration
+
+The later user authorization expands the isolated pilot into live iOS native bottom navigation, metric period tabs, GlassControl compact icon hold labels, specialized header/Plus previews and native-only action timing. Refer to [the live native interaction ledger](IOS_LIQUID_GLASS_LIVE_INTEGRATION_2026-10-27.md). Source publication/build gates and on-device visual and functional acceptance remain separate. No web/PWA/Android interaction migration is authorized.

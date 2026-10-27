@@ -82,3 +82,9 @@ A second lint check identified `react-hooks/immutability` errors when modifying 
 ## Manual memoization compatibility
 
 A later strict React Compiler lint gate flagged manual `useCallback` memoization around the pilot's mutable shared-value objects, even after switching to `get/set`. The callback has no identity-sensitive consumer and is now an ordinary function in component scope; native UI-thread gesture callbacks still use `scheduleOnRN` only for committed state changes. No lint rule was disabled and no production selector owner changed.
+
+## Superseding user authorization — live iOS integration
+
+After pilot delivery, the user explicitly requested implementing the complete native iOS improvements now, to enable a broad device QA later. The live iOS navigation and metric selectors were therefore migrated behind `Platform.OS==='ios'` to `src/ui/NativeScrubTabs.ios.tsx`; the isolated pilot stays available as a comparison tool. This *authorization to implement* overrides only the pilot's earlier requirement to wait before live migration. It does NOT establish successful native runtime, Apple-like optics or user visual approval. The original web/PWA/Android selectors and timing remain preserved in their non-iOS branches.
+
+For implementation details, known caveats and the evening test gate, refer to [IOS_LIQUID_GLASS_LIVE_INTEGRATION_2026-10-27.md](IOS_LIQUID_GLASS_LIVE_INTEGRATION_2026-10-27.md).

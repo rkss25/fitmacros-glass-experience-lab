@@ -4,6 +4,8 @@ This is an interactive cross-platform Lab using realistic **local demo data**, n
 
 **Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [two selectable workflows (A default)](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
 
+**Native iOS live Liquid Glass interaction integration:** [Native scrub, hold, timing and evidence gates](docs/IOS_LIQUID_GLASS_LIVE_INTEGRATION_2026-10-27.md). iOS only; other platforms remain protected.
+
 **Native iOS Liquid Glass interaction pilot:** [Research, architecture and iPhone acceptance](docs/IOS_LIQUID_GLASS_GESTURE_PILOT_2026-10-27.md). Access on iOS via More → Pages; live bottom navigation and metric tabs are not changed. Requires a fresh native build with Gesture Handler 2.32 and a real-device review before shared integration.
 
 **Native iOS stabilization, 27 October:** [Native Quality Recovery Ledger](docs/IOS_NATIVE_QUALITY_RECOVERY_2026-10-27.md) and [Extended Native iOS Enhancement Gate](docs/IOS_NATIVE_ENHANCEMENT_IMPLEMENTATION_2026-10-27.md). The user's installed native iPhone build failed visual and functional acceptance. New source changes require a rebuilt signed app, crash/camera/speech verification and a separate user visual decision. Other platforms are protected baselines.

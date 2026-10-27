@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Easing} from 'react-native';
+import {AccessibilityInfo,Animated,Easing,Platform} from 'react-native';
 import {cardFill,colors} from './tokens';
 
 /** The ONLY matte feedback controller.
@@ -34,7 +34,8 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
   if(releaseTimer.current)clearTimeout(releaseTimer.current);
   pressedAt.current=Date.now();fade(1,65);
  };
- const remaining=()=>reduced.current?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
+ // Native iOS dispatches promptly; preserve the web/PWA/Android 150ms tactile dwell.
+ const remaining=()=>reduced.current?0:Math.max(0,(Platform.OS==='ios'?60:minimumMs)-(Date.now()-pressedAt.current));
  const release=()=>{
   const delay=remaining();
   if(releaseTimer.current)clearTimeout(releaseTimer.current);

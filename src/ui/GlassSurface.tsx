@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useState} from 'react';
+import React,{useEffect,useId,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
@@ -155,8 +155,10 @@ export function SlidingSelectionFill({moving,radius=radii.button,style,...props}
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced&&moving){
-  return <GlassView {...props} glassEffectStyle="clear" colorScheme={isDark?'dark':'light'}
-   tintColor={isDark?'#55555B':'#D1D4D8'} isInteractive={false} style={[{borderRadius:radius},style]}/>;
+  // Do not gray-tint the real iOS material. Contrast is supplied by its backdrop,
+  // not by the legacy pale-gray web/PWA selection palette.
+  return <GlassView {...props} glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
+   isInteractive={false} style={[{borderRadius:radius},style]}/>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }
@@ -169,6 +171,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true,
   nativeGrowth:variant==='solidAccent'||(canNativeGlass&&reducedTransparency)});
  const [held,setHeld]=useState(false);
+ const consumedHold=useRef(false);
  const [expansion]=useState(()=>new Animated.Value(0));
  const grow=(expanded:boolean)=>{
   setHeld(expanded);
@@ -179,22 +182,29 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const controlRadius=typeof style?.borderRadius==='number'?style.borderRadius:
   typeof controlWidth==='number'&&typeof style?.height==='number'&&controlWidth===style.height?controlWidth/2:radii.button;
  const wide=controlWidth==='100%';
+ // Only compact icon actions expand into a label. Full-width controls must never
+ // shrink into a 44pt pill just because the user touches and holds them.
+ const nativeLabel=Platform.OS==='ios'?
+  (!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
  const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
     {children}
-    {holdLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
-     {holdLabel}</Text>}
+    {nativeLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
+     {nativeLabel}</Text>}
    </View>
   </GlassSurface>;
- const previewWidth=holdLabel?expansion.interpolate({inputRange:[0,1],outputRange:[44,Math.min(190,72+holdLabel.length*7)]}):controlWidth;
+ const previewWidth=nativeLabel?expansion.interpolate({inputRange:[0,1],
+  outputRange:[Platform.OS==='ios'?(typeof controlWidth==='number'?controlWidth:44):44,Math.min(190,72+nativeLabel.length*7)]}):controlWidth;
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
-  accessibilityHint={holdLabel?'Hold to preview: '+holdLabel:undefined}
+  accessibilityHint={nativeLabel?'Hold to preview: '+nativeLabel:undefined}
   accessibilityState={{disabled}} disabled={disabled}
-  onPress={()=>runAction(onPress)} onLongPress={holdLabel?()=>grow(true):undefined}
-  delayLongPress={450}
-  onPressIn={trigger} onPressOut={()=>{release();if(held)grow(false);}}
+  onPress={()=>{if(Platform.OS==='ios'&&consumedHold.current)return;runAction(onPress);}}
+  onLongPress={nativeLabel?()=>{if(Platform.OS==='ios')consumedHold.current=true;grow(true);}:undefined}
+  delayLongPress={Platform.OS==='ios'?360:450}
+  onPressIn={()=>{consumedHold.current=false;trigger();}}
+  onPressOut={()=>{release();if(held)grow(false);}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
   {canNativeGlass&&!reducedTransparency&&variant!=='solidAccent'?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44}}>{material}</Animated.View>:

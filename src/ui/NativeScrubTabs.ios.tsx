@@ -1,0 +1,128 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
+import {Gesture,GestureDetector} from 'react-native-gesture-handler';
+import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
+import {scheduleOnRN} from 'react-native-worklets';
+import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {NotebookPen} from 'lucide-react-native';
+import {FlatSelectionFill,useReduceTransparency} from './GlassSurface';
+import {colors} from './tokens';
+import {useAppearance} from './appearance';
+
+export type ScrubItem={key:string;label:string;Icon?:typeof NotebookPen};
+type Props={items:readonly ScrubItem[];selectedIndex:number;onSelect:(index:number)=>void;
+ height:number;mode:'bottom'|'period';testID?:string};
+
+const nativeGlass=isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
+const clamp=(n:number,lo:number,hi:number)=>{'worklet';return Math.max(lo,Math.min(hi,n));};
+
+/** One iOS-only native gesture owner for bottom destinations and metric period tabs.
+ * Selection is committed once, on release; no route/data writes during finger tracking.
+ * Other platforms load NativeScrubTabs.tsx and never import a native gesture module.
+ */
+export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID}:Props){
+ const {isDark}=useAppearance();
+ const reduceTransparency=useReduceTransparency();
+ const [reduceMotion,setReduceMotion]=useState(false);
+ const [width,setWidth]=useState(0),[moving,setMoving]=useState(false);
+ const [dragging,setDragging]=useState(false);
+ const count=items.length,step=width/count;
+ const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
+ const dragAt=useRef(0);
+ useEffect(()=>{
+  let active=true;
+  AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)setReduceMotion(value);}).catch(()=>{});
+  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduceMotion);
+  return ()=>{active=false;sub.remove();};
+ },[]);
+ const measure=(value:number)=>{
+  if(width===value)return;
+  const next=value/count;
+  cell.set(next);lastCommitted.set(selectedIndex);x.set(selectedIndex*next);
+  setWidth(value);
+ };
+ useEffect(()=>{
+  if(width<=0||dragging||moving)return;
+  lastCommitted.set(selectedIndex);
+  x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:145}));
+ },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,x]);
+ const beginDrag=()=>{
+  dragAt.current=Date.now();
+  setDragging(true);
+  setMoving(!reduceMotion);
+ };
+ const endMotion=()=>{setDragging(false);setMoving(false);};
+ const choose=(index:number)=>{
+  if(index<0||index>=count)return;
+  onSelect(index);
+ };
+ const press=(index:number)=>{
+  // After a recognized pan, the surrounding Pressable may still emit onPress
+  // on some platform builds. It must not dispatch a second navigation action.
+  if(Date.now()-dragAt.current<240)return;
+  if(index===selectedIndex)return;
+  lastCommitted.set(index);
+  if(!reduceMotion)setMoving(true);
+  x.set(withTiming(index*step,{duration:reduceMotion?0:165},done=>{
+   if(done)scheduleOnRN(endMotion);
+  }));
+  choose(index);
+ };
+ const pan=Gesture.Pan().activeOffsetX([-6,6]).failOffsetY([-20,20]).maxPointers(1)
+  .onStart(event=>{
+   if(cell.get()<=0)return;
+   scheduleOnRN(beginDrag);
+   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
+  })
+  .onUpdate(event=>{
+   if(cell.get()<=0)return;
+   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
+  })
+  .onEnd(()=>{
+   if(cell.get()<=0)return;
+   const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
+   lastCommitted.set(index);
+   x.set(withSpring(index*cell.get(),{
+    damping:24,stiffness:300,mass:.88,overshootClamping:true
+   },done=>{if(done)scheduleOnRN(endMotion);}));
+   scheduleOnRN(choose,index);
+  })
+  .onFinalize((_event,success)=>{
+   if(success)return;
+   x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
+    done=>{if(done)scheduleOnRN(endMotion);}));
+  });
+ const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
+ return <GestureDetector gesture={pan}>
+  <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
+   style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',
+    backgroundColor:mode==='period'?(isDark?'#333338':'#E6E8EB'):'transparent',
+    overflow:'hidden'}}>
+   {step>0&&<Animated.View testID="native-scrub-indicator" pointerEvents="none"
+    style={[{position:'absolute',top:mode==='bottom'?4:4,left:mode==='bottom'?3:4,
+     width:Math.max(0,step-(mode==='bottom'?6:8)),height:height-8,
+     borderRadius:(height-8)/2,overflow:'hidden'},indicator]}>
+    {moving&&nativeGlass&&!reduceTransparency&&!reduceMotion?
+     <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
+      isInteractive={false} style={{flex:1,borderRadius:(height-8)/2}}/>:
+     <FlatSelectionFill radius={(height-8)/2} style={{flex:1}}/>}
+   </Animated.View>}
+   <View style={{flexDirection:'row',height:'100%'}}>
+    {items.map((item,index)=>{
+     const Icon=item.Icon,active=index===selectedIndex;
+     return <Pressable key={item.key} testID={'native-scrub-'+item.key.replace(/[^a-z0-9]/gi,'-')}
+      accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
+      accessibilityState={{selected:active}} onPress={()=>press(index)}
+      style={{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',gap:mode==='bottom'?1:0}}>
+      {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55}
+       color={active?colors.accent:colors.ink}/>}
+      <Text numberOfLines={1} style={{fontSize:mode==='bottom'?11.4:13,
+       fontWeight:active?'600':'500',color:active?colors.accent:colors.ink}}>
+       {item.label}
+      </Text>
+     </Pressable>;
+    })}
+   </View>
+  </View>
+ </GestureDetector>;
+}

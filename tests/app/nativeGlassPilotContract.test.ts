@@ -59,13 +59,15 @@ test('native long hold reveals an action without dispatching on release',()=>{
  assert.match(s,/accessibilityHint=/);
 });
 
-test('all supported platforms keep the already approved live interaction implementations',()=>{
+test('the reference pilot remains available alongside the migrated iOS native selectors',()=>{
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  const press=src('src/ui/usePressPop.ts');
  assert.match(shell,/duration:285/);
  assert.match(shell,/bottom-active-indicator/);
+ assert.match(shell,/NativeScrubTabs mode="bottom"/);
+ assert.match(metric,/NativeScrubTabs mode="period"/);
  assert.match(metric,/metric-period-tabs/);
  assert.match(metric,/SlidingSelectionFill/);
  assert.match(glass,/export function SlidingSelectionFill/);

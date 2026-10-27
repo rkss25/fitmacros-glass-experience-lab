@@ -76,7 +76,9 @@ test('header pill uses shared glass recovery on normal release, interruption and
  assert.match(shell,/nativeGrowth:true,onRest:\(\)=>setActiveHeaderAction\(null\)/);
  assert.match(shell,/registerDismissRecovery\(\(\)=>cancelRef\.current\(\)\)/);
  assert.match(shell,/onDismissComplete=\{cancel\}/);
- assert.match(shell,/onPressOut=\{release\} onPress=\{\(\)=>\{release\(\);handle\(action\);\}\}/);
+ assert.match(shell,/onLongPress=\{Platform.OS==='ios'\?/);
+ assert.match(shell,/consumedHeaderHold\.current===action/);
+ assert.match(shell,/onPressOut=\{\(\)=>\{release\(\);if\(Platform.OS==='ios'\)setHeaderHoldLabel\(null\);\}\}/);
  assert.doesNotMatch(shell,/finally\{[\s\S]*?cancel\(\)/);
  assert.match(shell,/Never reset again from an/);
  assert.doesNotMatch(shell,/cancel\(\);setActiveHeaderAction\(null\)/);

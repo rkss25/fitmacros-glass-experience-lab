@@ -3,6 +3,7 @@ import {Platform} from 'react-native';
 import {Stack} from 'expo-router';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {StatusBar} from 'expo-status-bar';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {DemoProvider} from '../src/data/demo';
 import {AppearanceProvider,useAppearance} from '../src/ui/appearance';
 import {NavMotionProvider} from '../src/ui/Shell';
@@ -28,5 +29,7 @@ function Routes(){
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }
 export default function RootLayout(){
- return <SafeAreaProvider><AppearanceProvider><Routes/></AppearanceProvider></SafeAreaProvider>;
+ return <SafeAreaProvider>{Platform.OS==='ios'?
+  <GestureHandlerRootView style={{flex:1}}><AppearanceProvider><Routes/></AppearanceProvider></GestureHandlerRootView>:
+  <AppearanceProvider><Routes/></AppearanceProvider>}</SafeAreaProvider>;
 }

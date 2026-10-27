@@ -16,6 +16,7 @@ import {scrollBlurStrength} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {NativeScrubTabs} from './NativeScrubTabs';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -93,6 +94,8 @@ function NavBar({active}:{active:string}){
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
  const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop({nativeGrowth:true});
+ const [plusHold,setPlusHold]=useState(false);
+ const consumedPlusHold=useRef(false);
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
@@ -115,7 +118,14 @@ function NavBar({active}:{active:string}){
     style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:'hidden'}}>
-    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
+    {Platform.OS==='ios'?
+     <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
+      <NativeScrubTabs mode="bottom" height={62}
+       items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
+       selectedIndex={selected<0?0:selected}
+       onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
+     </View>:
+     <>    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX},{scaleX:stretch}]}}>
      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
       style={{flex:1,borderRadius:29}}/>
@@ -124,7 +134,7 @@ function NavBar({active}:{active:string}){
      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
-      onPressIn={Platform.OS==='ios'?undefined:navDown} onPressOut={Platform.OS==='ios'?undefined:navUp}
+      onPressIn={navDown} onPressOut={navUp}
       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
@@ -132,11 +142,18 @@ function NavBar({active}:{active:string}){
        color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
      </Pressable>)}
     </View>
+
+     </>}
     </View>
    </GlassSurface>
    </Animated.View>
    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
-    onPress={()=>runPlusAction(()=>logging.open())} onPressIn={animatePlus} onPressOut={releasePlus}
+    accessibilityHint={Platform.OS==='ios'?'Hold to preview Log food':undefined}
+    onPress={()=>{if(consumedPlusHold.current)return;runPlusAction(()=>logging.open());}}
+    onLongPress={Platform.OS==='ios'?()=>{consumedPlusHold.current=true;setPlusHold(true);}:undefined}
+    delayLongPress={360}
+    onPressIn={()=>{consumedPlusHold.current=false;animatePlus();}}
+    onPressOut={()=>{releasePlus();if(Platform.OS==='ios')setPlusHold(false);}}
     style={{width:62,height:62,borderRadius:32}}>
     <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:Platform.OS==='ios'?plusScale.interpolate({inputRange:[1,1.13],outputRange:[1,1.035],extrapolate:'clamp'}):plusScale}]}}>
      <GlassSurface variant="solidAccent" radius={32} interactive
@@ -145,6 +162,13 @@ function NavBar({active}:{active:string}){
      </GlassSurface>
     </Animated.View>
    </Pressable>
+   {Platform.OS==='ios'&&plusHold&&<View pointerEvents="none"
+    style={{position:'absolute',bottom:69,right:0,minWidth:92}}>
+    <GlassSurface radius={19} variant="popup" style={{minHeight:36,paddingHorizontal:13,
+     borderRadius:19,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{fontSize:13,color:colors.ink,fontWeight:'600'}}>Log food</Text>
+    </GlassSurface>
+   </View>}
   </View>
  </View>;
 }
@@ -177,6 +201,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const actions=routeActions[pathname]??[];
  const [pillWidth]=useState(()=>new Animated.Value(actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH));
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
+ const [headerHoldLabel,setHeaderHoldLabel]=useState<string|null>(null);
+ const consumedHeaderHold=useRef<HeaderAction|null>(null);
  // Specialized pill geometry stays here; shared glass motion owns its recovery.
  const {scale,shine,trigger,release,cancel}=usePressPop({
   nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
@@ -234,10 +260,14 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  ];
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof Share2})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
-   onPressIn={()=>{setActiveHeaderAction(action);trigger();}}
-   // Share launches synchronously in this user gesture for browser share permissions;
-   // the share promise always performs final animation recovery.
-   onPressOut={release} onPress={()=>{release();handle(action);}}
+   onPressIn={()=>{consumedHeaderHold.current=null;setActiveHeaderAction(action);trigger();}}
+   onLongPress={Platform.OS==='ios'?()=>{
+    consumedHeaderHold.current=action;setHeaderHoldLabel(label);
+   }:undefined}
+   delayLongPress={360}
+   // A long-hold previews the action. Lifting the finger must never activate it.
+   onPressOut={()=>{release();if(Platform.OS==='ios')setHeaderHoldLabel(null);}}
+   onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
    style={showNativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
@@ -267,6 +297,13 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
      </View>
     </GlassSurface>}
   </Animated.View>
+  {Platform.OS==='ios'&&headerHoldLabel&&<View pointerEvents="none"
+   style={{position:'absolute',top:Math.max(insets.top,8)+63,right,width:146,zIndex:35}}>
+   <GlassSurface variant="popup" radius={20} style={{minHeight:37,borderRadius:20,
+    paddingHorizontal:12,justifyContent:'center',alignItems:'center'}}>
+    <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
+   </GlassSurface>
+  </View>}
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}

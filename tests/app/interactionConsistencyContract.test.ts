@@ -89,7 +89,9 @@ test('Share reliably restores header motion without an in-app sheet',()=>{
  assert.match(src,/await navigator\.share/);
  assert.match(src,/await navigator\.clipboard\.writeText/);
  assert.match(src,/finally\s*\{[\s\S]*?cancel\(\);setActiveHeaderAction\(null\)/);
- assert.match(src,/onPressOut=\{release\} onPress=\{\(\)=>\{release\(\);handle\(action\);\}\}/);
+ assert.match(src,/onLongPress=\{Platform.OS==='ios'\?/);
+ assert.match(src,/consumedHeaderHold\.current===action/);
+ assert.match(src,/onPressOut=\{\(\)=>\{release\(\);if\(Platform.OS==='ios'\)setHeaderHoldLabel\(null\);\}\}/);
  assert.doesNotMatch(src,/Share fitmacros.*toast/i);
 });
 
