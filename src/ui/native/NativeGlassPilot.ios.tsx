@@ -1,4 +1,4 @@
-import React,{useCallback,useEffect,useRef,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {useRouter} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -47,8 +47,8 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
   x.set(selected*slot);
   setTrackWidth(measured);
  };
- const finish=useCallback((index:number)=>onSelect(index),[onSelect]);
- const tap=useCallback((index:number)=>{
+ const finish=(index:number)=>onSelect(index);
+ const tap=(index:number)=>{
   if(width<=0)return;
   setInMotion(motionEnabled);
   const destination=index*width;
@@ -62,7 +62,7 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
    }));
   }
   finish(index);
- },[finish,width,x,selectedValue,motionEnabled,reducedMotion]);
+ };
  const pan=Gesture.Pan().activeOffsetX([-7,7]).failOffsetY([-22,22]).maxPointers(1)
   .onStart(event=>{
    if(cell.get()<=0)return;

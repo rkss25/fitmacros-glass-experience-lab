@@ -78,3 +78,7 @@ The first source candidate passed `tsc --noEmit` but failed ESLint `react-hooks/
 ## Reanimated 4.5.1 / React Compiler compatibility correction
 
 A second lint check identified `react-hooks/immutability` errors when modifying shared value `.value` after passing the shared value to React hooks. This is specifically addressed in [Reanimated v4 shared-value documentation](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/shared-values/): **`.get()` and `.set()` are the React Compiler-compatible APIs**. The pilot now uses those for UI-thread drag/settle updates and the action-preview animation; no lint rule is disabled. This is an implementation-source correction only, **not native runtime evidence**.
+
+## Manual memoization compatibility
+
+A later strict React Compiler lint gate flagged manual `useCallback` memoization around the pilot's mutable shared-value objects, even after switching to `get/set`. The callback has no identity-sensitive consumer and is now an ordinary function in component scope; native UI-thread gesture callbacks still use `scheduleOnRN` only for committed state changes. No lint rule was disabled and no production selector owner changed.

@@ -37,6 +37,7 @@ test('native-thread pilot selector has one drag engine for bottom navigation and
  assert.match(s,/overshootClamping:true/);
  assert.match(s,/GestureHandlerRootView/);
  assert.doesNotMatch(s,/PanResponder/);
+ assert.doesNotMatch(s,/useCallback\(/);
 });
 
 test('the native selector shows system glass only in motion, flat on rest',()=>{
