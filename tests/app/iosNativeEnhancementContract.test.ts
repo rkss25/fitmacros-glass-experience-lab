@@ -87,3 +87,16 @@ test('platform fallbacks preserve the 90%-native/95%-other sheet split',()=>{
  assert.match(log,/Platform.OS!=='web'\|\|typeof window==='undefined'/);
  assert.match(source('src/ui/GlassSurface.tsx'),/ReflectiveRim/);
 });
+
+test('iOS native appearance follows System mode without changing web/Android defaults',()=>{
+ const app=JSON.parse(source('app.json')).expo;
+ const plist=source('ios/fitmacrosLab/Info.plist');
+ const appearance=source('src/ui/appearance.tsx');
+ assert.equal(app.userInterfaceStyle,'light');
+ assert.equal(app.ios.userInterfaceStyle,'automatic');
+ assert.ok(plist.includes('<key>UIUserInterfaceStyle</key>'));
+ assert.ok(plist.includes('<string>Automatic</string>'));
+ assert.ok(!plist.includes('<string>Light</string>'));
+ assert.ok(appearance.includes("if(Platform.OS!=='ios'||!hydrated)return;"));
+ assert.ok(appearance.includes("Appearance.setColorScheme(mode==='system'?'unspecified':mode)"));
+});

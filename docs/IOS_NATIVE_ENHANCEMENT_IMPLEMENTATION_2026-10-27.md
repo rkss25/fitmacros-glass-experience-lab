@@ -50,3 +50,24 @@
 - Expo SDK 57 ImagePicker: https://docs.expo.dev/versions/v57.0.0/sdk/imagepicker/
 - Expo Camera iOS black-preview report: https://github.com/expo/expo/issues/49760
 - Prior exact Lab recovery: [IOS_NATIVE_QUALITY_RECOVERY_2026-10-27.md](IOS_NATIVE_QUALITY_RECOVERY_2026-10-27.md)
+
+## RC1 native appearance correction (27 October 2026)
+
+**Finding:** iOS previously declared `UIUserInterfaceStyle=Light` while fitmacros also offered a `System` theme. Apple's documented behavior is that `Light` disables reacting to changes in system dark mode.
+
+**Source change:** `ios.userInterfaceStyle=automatic` and `Info.plist=Automatic` now align with the native system preference. The shared AppearanceProvider calls `Appearance.setColorScheme(mode==='system'?'unspecified':mode)` on iOS after stored preferences hydrate. Web/PWA/Android continue using their existing style pathways; root `userInterfaceStyle=light` is unchanged.
+
+**Evening iPhone acceptance:** After installing the latest signed Release, select Light, Dark, then System inside fitmacros; toggle iPhone Settings > Display & Brightness between appearances with System selected. Confirm cards, glass controls, native system dialogs, and status bar are coherent. Also verify Reduce Motion and Reduce Transparency behaviors. This is not verified until actually run.
+
+## RC1 evening test order
+
+1. From the real local Mac checkout, inspect `git status --short`. Do not overwrite any uncommitted local changes. Once reconciled, fast-forward to the latest Glass Lab `main`.
+2. Follow `docs/IOS_DEVICE_SETUP.md`, including `npm_config_package_lock=false npm install`, `npm run expo:deps:check`, `npm run ios:prepare`, signed Release build, install and launch. Never run `prebuild --clean`.
+3. Record the exact Git SHA of the locally built app. A web/Vercel deployment does not update an installed IPA.
+4. First run: launch, close, reopen; background/foreground; rapid navigation across all four bottom tabs (20 changes); confirm no phantom/overlapping screens.
+5. Widget Manager: reorder at least 30 times, reverse direction, add/remove widgets, exit/reopen and save; capture an Xcode Console exception if a crash occurs. Do not label as crash-free from source changes alone.
+6. Camera: open Photo from Log Food, grant permissions, confirm live preview, capture, retake, swap Photo/Barcode, scan a real code, use manual barcode input; retry preview and system-camera fallback if black; reopen 10 times.
+7. Voice: allow mic/speech permissions, speak a food, verify actual transcript, retry, cancel, continue to Review, and reopen; test denial/recovery separately.
+8. Fixed Modals: verify 90% height on all main sheets, 42-cell calendar in different months, scrolling, keyboard behavior and dismiss/restore.
+9. Native appearance: compare Light/Dark/System, glass capsule and bottom-nav selector, green solid actions, Reduced Motion/Transparency, chart label legibility, and scroll header concealment.
+10. Capture one screen recording plus full error messages and Xcode Console details for failures. User visual approval remains separate; do not relabel an untested native gate as PASS.

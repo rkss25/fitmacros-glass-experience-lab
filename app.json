@@ -43,6 +43,7 @@
       "shortName": "fitmacros"
     },
     "ios": {
+      "userInterfaceStyle": "automatic",
       "supportsTablet": true,
       "bundleIdentifier": "app.fitmacros.lab",
       "buildNumber": "1"

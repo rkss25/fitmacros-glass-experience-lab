@@ -1,6 +1,6 @@
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {Platform,useColorScheme} from 'react-native';
+import {Appearance,Platform,useColorScheme} from 'react-native';
 import {applyAppearancePalette} from './tokens';
 
 export type AppearanceMode='light'|'dark'|'system';
@@ -23,6 +23,12 @@ export function AppearanceProvider({children}:{children:React.ReactNode}){
   }).catch(()=>{}).finally(()=>{if(live)setHydrated(true);});
   return ()=>{live=false;};
  },[]);
+ // Synchronize native iOS UIKit traits to the selected appearance after hydration.
+ // Browser, PWA and Android appearance implementations are deliberately unchanged.
+ useEffect(()=>{
+  if(Platform.OS!=='ios'||!hydrated)return;
+  Appearance.setColorScheme(mode==='system'?'unspecified':mode);
+ },[hydrated,mode]);
  useEffect(()=>{
   applyAppearancePalette(isDark);
   if(Platform.OS==='web'&&typeof document!=='undefined'){
