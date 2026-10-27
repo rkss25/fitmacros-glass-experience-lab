@@ -42,9 +42,9 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
  const measure=(measured:number)=>{
   if(measured===trackWidth)return;
   const slot=measured/count;
-  cell.value=slot;
-  selectedValue.value=selected;
-  x.value=selected*slot;
+  cell.set(slot);
+  selectedValue.set(selected);
+  x.set(selected*slot);
   setTrackWidth(measured);
  };
  const finish=useCallback((index:number)=>onSelect(index),[onSelect]);
@@ -52,47 +52,47 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
   if(width<=0)return;
   setInMotion(motionEnabled);
   const destination=index*width;
-  selectedValue.value=index;
+  selectedValue.set(index);
   if(reducedMotion){
-   x.value=destination;
+   x.set(destination);
    setInMotion(false);
   }else{
-   x.value=withTiming(destination,{duration:motionEnabled?155:180},completed=>{
+   x.set(withTiming(destination,{duration:motionEnabled?155:180},completed=>{
     if(completed)scheduleOnRN(setInMotion,false);
-   });
+   }));
   }
   finish(index);
  },[finish,width,x,selectedValue,motionEnabled,reducedMotion]);
  const pan=Gesture.Pan().activeOffsetX([-7,7]).failOffsetY([-22,22]).maxPointers(1)
   .onStart(event=>{
-   if(cell.value<=0)return;
+   if(cell.get()<=0)return;
    if(!reducedMotion)scheduleOnRN(setInMotion,true);
-   x.value=clamp(event.x-cell.value/2,0,(count-1)*cell.value);
+   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
   })
   .onUpdate(event=>{
-   if(cell.value<=0)return;
-   x.value=clamp(event.x-cell.value/2,0,(count-1)*cell.value);
+   if(cell.get()<=0)return;
+   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
   })
   .onEnd(()=>{
-   if(cell.value<=0)return;
-   const index=clamp(Math.round(x.value/cell.value),0,count-1);
-   selectedValue.value=index;
-   const target=index*cell.value;
+   if(cell.get()<=0)return;
+   const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
+   selectedValue.set(index);
+   const target=index*cell.get();
    if(reducedMotion){
-    x.value=target;
+    x.set(target);
     scheduleOnRN(setInMotion,false);
    }else{
-    x.value=withSpring(target,{damping:23,stiffness:285,mass:0.9,overshootClamping:true},
-     done=>{if(done)scheduleOnRN(setInMotion,false);});
+    x.set(withSpring(target,{damping:23,stiffness:285,mass:0.9,overshootClamping:true},
+     done=>{if(done)scheduleOnRN(setInMotion,false);}));
    }
    scheduleOnRN(finish,index);
   })
   .onFinalize((_event,success)=>{
    if(success)return;
-   x.value=selectedValue.value*cell.value;
+   x.set(selectedValue.get()*cell.get());
    scheduleOnRN(setInMotion,false);
   });
- const movingStyle=useAnimatedStyle(()=>({transform:[{translateX:x.value}]}));
+ const movingStyle=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
  return <GestureDetector gesture={pan}>
   <View testID={showIcons?'pilot-bottom-track':'pilot-period-track'}
    onLayout={event=>measure(event.nativeEvent.layout.width)}
@@ -135,10 +135,10 @@ function HoldPreview({title,Icon,onAction,reducedMotion}:{
  const expandedWidth=Math.min(175,80+title.length*7);
  const expand=(next:boolean)=>{
   setHeld(next);
-  expansion.value=reducedMotion?(next?1:0):
-   withTiming(next?1:0,{duration:next?180:140});
+  expansion.set(reducedMotion?(next?1:0):
+   withTiming(next?1:0,{duration:next?180:140}));
  };
- const style=useAnimatedStyle(()=>({width:50+(expandedWidth-50)*expansion.value}));
+ const style=useAnimatedStyle(()=>({width:50+(expandedWidth-50)*expansion.get()}));
  return <Pressable accessibilityRole="button" accessibilityLabel={title}
   accessibilityHint={'Hold to preview '+title+', release to dismiss without activating'}
   onPressIn={()=>{ignoreTap.current=false;}}

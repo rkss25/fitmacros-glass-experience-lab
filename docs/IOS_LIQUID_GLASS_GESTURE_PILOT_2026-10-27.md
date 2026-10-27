@@ -74,3 +74,7 @@ If the custom glass cannot reproduce Apple's native tab-bar quality, consider ch
 ## Corrected pilot source preflight
 
 The first source candidate passed `tsc --noEmit` but failed ESLint `react-hooks/immutability`: shared values used as React effect dependencies were also modified inside a native gesture worklet. The corrective pilot owns its initial position at the actual `onLayout` measurement and then updates those shared values only from explicit taps/gestures, avoiding ordinary React-effect mutation. This changes no live components. Re-test TypeScript/lint/Expo export on the new commit; do not count the failed build as a pass.
+
+## Reanimated 4.5.1 / React Compiler compatibility correction
+
+A second lint check identified `react-hooks/immutability` errors when modifying shared value `.value` after passing the shared value to React hooks. This is specifically addressed in [Reanimated v4 shared-value documentation](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/shared-values/): **`.get()` and `.set()` are the React Compiler-compatible APIs**. The pilot now uses those for UI-thread drag/settle updates and the action-preview animation; no lint rule is disabled. This is an implementation-source correction only, **not native runtime evidence**.
