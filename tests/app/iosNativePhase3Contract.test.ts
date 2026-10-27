@@ -29,5 +29,8 @@ test('cancelled native microphone permission flows cannot start an outdated reco
  assert.match(speech,/const generation=\+\+requestGeneration\.current/);
  assert.match(speech,/if\(requestGeneration\.current!==generation\|\|active\.current!==handlers\)return false/);
  assert.match(speech,/requestGeneration\.current\+\+;/);
+ assert.match(speech,/const invalidatePending=useCallback/);
+ assert.match(speech,/return \(\)=>\{\s*invalidatePending\(\)/);
+ assert.match(speech,/\},\[invalidatePending\]\);/);
  assert.match(speech,/ExpoSpeechRecognitionModule\.abort\(\)/);
 });

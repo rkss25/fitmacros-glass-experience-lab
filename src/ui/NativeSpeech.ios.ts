@@ -8,6 +8,8 @@ export function useNativeSpeech(){
  // Only the most recent permission request is allowed to start recognition.
  // Native recognition events are global; actual late-event ordering needs iPhone QA.
  const requestGeneration=useRef(0);
+ // A stable invalidator is shared by unmount and Stop; cleanup never reads a ref directly.
+ const invalidatePending=useCallback(()=>{requestGeneration.current++;},[]);
  useEffect(()=>{
   const listeners=[
    ExpoSpeechRecognitionModule.addListener('start',()=>active.current?.onStart()),
@@ -21,12 +23,12 @@ export function useNativeSpeech(){
    })
   ];
   return ()=>{
-   requestGeneration.current++;
+   invalidatePending();
    active.current=null;
    listeners.forEach(listener=>listener.remove());
    try{ExpoSpeechRecognitionModule.abort();}catch{/* Already stopped. */}
   };
- },[]);
+ },[invalidatePending]);
  const start=useCallback(async (handlers:SpeechCallbacks):Promise<boolean>=>{
   const generation=++requestGeneration.current;
   active.current=handlers;
@@ -54,9 +56,9 @@ export function useNativeSpeech(){
   }
  },[]);
  const stop=useCallback(()=>{
-  requestGeneration.current++;
+  invalidatePending();
   active.current=null;
   try{ExpoSpeechRecognitionModule.abort();}catch{/* Not currently recording. */}
- },[]);
+ },[invalidatePending]);
  return {start,stop};
 }
