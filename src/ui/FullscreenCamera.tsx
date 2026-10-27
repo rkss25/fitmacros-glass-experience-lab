@@ -38,7 +38,7 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
      }} onBarcode={onBarcode} onMessage={report}/>}
    </View>
    {Platform.OS==='ios'&&!!(feedback||nativeNotice)&&<Text accessibilityRole="alert"
-    style={{color:colors.ink,fontSize:13,textAlign:'center',paddingVertical:5}}{feedback||nativeNotice}</Text>}
+    style={{color:colors.ink,fontSize:13,textAlign:'center',paddingVertical:5}}>{feedback||nativeNotice}</Text>}
    {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:8,marginTop:10}}>
     <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN"
      value={barcode} onChangeText={onBarcodeChange} keyboardType="number-pad"

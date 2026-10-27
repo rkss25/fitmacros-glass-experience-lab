@@ -78,7 +78,7 @@ test('iOS reordering no longer uses native layout animation alongside animated r
  assert.match(widget,/Animated\.sequence\(\[/);
 });
 
-test('platform fallbacks and the user's 90%-native/95%-other sheet split remain',()=>{
+test('platform fallbacks preserve the 90%-native/95%-other sheet split',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const layout=source('app/_layout.tsx');
  const log=source('src/ui/LoggingModal.tsx');
