@@ -151,11 +151,11 @@ export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps
   borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
 /** Supported native iOS shows true system glass ONLY while sliding; all other states stay flat. */
-export function SlidingSelectionFill({moving,radius=radii.button,nativeMaterial='regular',style,...props}:
- ViewProps&{moving:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
+export function SlidingSelectionFill({moving,persistent=false,radius=radii.button,nativeMaterial='regular',style,...props}:
+ ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
- if(canNativeGlass&&!reduced&&moving){
+ if(canNativeGlass&&!reduced&&(moving||persistent)){
   // Do not gray-tint the real iOS material. Contrast is supplied by its backdrop,
   // not by the legacy pale-gray web/PWA selection palette.
   return <GlassView {...props} glassEffectStyle={nativeMaterial} colorScheme={isDark?'dark':'light'}
@@ -186,12 +186,12 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  // Only compact icon actions expand into a label. Full-width controls must never
  // shrink into a 44pt pill just because the user touches and holds them.
  const nativeLabel=Platform.OS==='ios'?
-  (!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
+  (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
  const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
-    {children}
+    {Platform.OS==='ios'&&nativeLabel&&held?null:children}
     {nativeLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
      {nativeLabel}</Text>}
    </View>

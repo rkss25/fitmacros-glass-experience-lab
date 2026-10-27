@@ -4,6 +4,8 @@ This is an interactive cross-platform Lab using realistic **local demo data**, n
 
 **Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [two selectable workflows (A default)](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
 
+**Approved native iOS and personal Library corrective integration:** [Ten deliverables, architecture and open device gates](docs/IOS_APPROVED_TEN_DELIVERABLES_2026-10-27.md). Supersedes earlier iOS flat-at-rest selector behavior only where explicitly authorized. Non-iOS visual branches and both development workflows are protected.
+
 **Native iOS F01–F12 corrective ledger:** [Engineering health, behavioral test evidence and remaining runtime blockers](docs/IOS_12_FINDING_CORRECTIVE_LEDGER_2026-10-27.md). The native device, reproducible dependency-lock and signing acceptance gates remain open.
 
 **Native iOS live Liquid Glass interaction integration:** [Native scrub, hold, timing and evidence gates](docs/IOS_LIQUID_GLASS_LIVE_INTEGRATION_2026-10-27.md). iOS only; other platforms remain protected.

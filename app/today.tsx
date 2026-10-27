@@ -90,7 +90,7 @@ function Diary({initialDay}:{initialDay:string}){
   setMoveChoice(null);
  };
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
- return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Food Logs"
+ return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
   actions={['share','notifications','settings']}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>

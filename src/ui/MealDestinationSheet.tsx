@@ -1,5 +1,5 @@
 import React,{useRef,useState} from 'react';
-import {Text,View} from 'react-native';
+import {Platform,Text,View} from 'react-native';
 import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
@@ -129,13 +129,34 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
        <ChevronDown size={19} color={colors.muted}/>
       </MatteAction>
      </View>
+     {Platform.OS==='ios'&&mealPickerOpen&&<View testID="destination-meal-inline-picker"
+      style={{...fixedModalCardSurface,borderRadius:17,overflow:'hidden',
+       paddingHorizontal:spacing.sm,paddingVertical:spacing.xs}}>
+      {mealOptions.map((value,index)=>{
+       const selected=selectedMeals.includes(value);
+       return <MatteAction key={value} kind="selection" surface="modal-card"
+        feedback="darken" label={'Choose destination '+value}
+        accessibilityState={{selected}} testID={'destination-meal-'+value}
+        onPress={()=>toggleMeal(value)}
+        style={{minHeight:48,borderRadius:12,paddingHorizontal:spacing.sm,
+         borderTopWidth:index===0?0:1,borderTopColor:colors.line,
+         flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+        <Text style={{fontSize:14.5,fontWeight:selected?'600':'400',color:colors.ink}}>{value}</Text>
+        {selected&&<Check size={18} color={colors.accent}/>}
+       </MatteAction>;
+      })}
+      {copy&&<MatteAction label="Done selecting meals" immediate onPress={()=>setMealPickerOpen(false)}
+       style={{minHeight:43,alignSelf:'flex-end',paddingHorizontal:12}}>
+       <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Done</Text>
+      </MatteAction>}
+     </View>}
      <Text testID="destination-count" numberOfLines={2}
       style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>
     </View>
    </View>
   </FixedModal>
-  <FloatingModal visible={mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
+  <FloatingModal visible={Platform.OS!=='ios'&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
    placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
    estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
    testID="destination-meal-floating-picker">

@@ -17,6 +17,8 @@ export type Food = {
   quantityGrams?: number; curated?: boolean; preparation?: 'raw'|'cooked';
   /** Legacy saved-user-food field, no longer source-derived or used for new curated definitions. */
   servingGrams?: number;
+  /** Personal library update time; reference USDA data does not use this. */
+  updatedAt?: number;
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
 export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number;
@@ -35,5 +37,6 @@ export type Profile = {
 export type Targets = { effectiveDate: string; calories: number; protein: number; carbohydrates: number; total_fat: number; };
 export type WidgetMetric = NutrientKey|'weight'|'entries'|'streak'|'combined_macros';
 export type InsightWidget = { id: string; metric: WidgetMetric };
-export type DemoState = { goalsWidgets?: WidgetMetric[]; userFoods?: Food[]; deletedDemoEntryIds?:string[]; mode: 'welcome'|'active'|'onboarding'; profile: Profile; targets: Targets[];
+export type DemoState = { goalsWidgets?: WidgetMetric[]; userFoods?: Food[];
+  userCollections?: import('./personalLibrary').LibraryCollection[]; deletedDemoEntryIds?:string[]; mode: 'welcome'|'active'|'onboarding'; profile: Profile; targets: Targets[];
   entries: LogEntry[]; widgets: InsightWidget[]; };

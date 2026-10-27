@@ -7,7 +7,7 @@ import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
 
 export default function Simulator(){
  useAppearance();
- return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader route="/simulator" title="Simulator"
+ return <Shell active="/simulator" stickyHeader={progress=><ScreenHeader route="/simulator" title="Simulator" subtitle="Scenarios & Projections"
    progress={progress} actions={['settings']}/>}>
   <View style={{...flatCardSurface,borderRadius:26,padding:spacing.xl,alignItems:'center',gap:spacing.md,marginTop:spacing.md}}>
    <View style={{width:64,height:64,borderRadius:32,backgroundColor:'#FFE8DC',

@@ -38,9 +38,11 @@ test('Move acknowledges successful storage only, and an error leaves the destina
  assert.match(today,/await updateEntries\(source\);\s*setCopyFeedback\(/);
  assert.doesNotMatch(today,/void updateEntries\(source\)/);
  assert.match(sheet,/onMove\?:\(day:string,meal:Meal\)=>void\|Promise<void>/);
- assert.match(sheet,/try\{await onMove\?\.\(chosenDay,chosenMeal\);\}/);
- assert.match(sheet,/catch\{setError\('Could not move entries\. Try again\.'\);\}/);
+ assert.match(sheet,/await gate\.current\.run\(\(\)=>copy\?/);
+ assert.match(sheet,/onMove\?\.\(chosenDay,chosenMeal\)/);
+ assert.match(sheet,/copy\?'Could not copy entries\. Try again\.':'Could not move entries\. Try again\.'/);
  assert.match(sheet,/confirmDisabled=\{!valid\|\|saving\}/);
  assert.match(sheet,/accessibilityRole=\{error\?'alert':undefined\}/);
- assert.match(sheet,/savePending\.current=true;setSaving\(true\)/);
+ assert.match(sheet,/setMealPickerOpen\(false\);setSaving\(true\);setError\(''\)/);
+ assert.match(sheet,/gate\.current\.run/);
 });

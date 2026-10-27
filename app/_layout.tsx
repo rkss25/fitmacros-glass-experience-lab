@@ -9,7 +9,7 @@ import {AppearanceProvider,useAppearance} from '../src/ui/appearance';
 import {NavMotionProvider} from '../src/ui/Shell';
 import {LoggingProvider} from '../src/ui/LoggingModal';
 // Native bottom destinations do not cross-fade whole pages; detailed routes retain a short push.
-const detailTransition=Platform.OS==='ios'?{animation:'simple_push' as const,animationDuration:220}:{animation:'slide_from_right' as const};
+const detailTransition=Platform.OS==='ios'?{animation:'simple_push' as const,animationDuration:290}:{animation:'slide_from_right' as const};
 function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>

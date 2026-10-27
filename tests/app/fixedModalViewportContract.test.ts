@@ -34,9 +34,10 @@ test('Copy and Move delegate all outer geometry to FixedModal in every month',()
 test('Copy/Move destination actions, selection and anchored meal picker are preserved',()=>{
  const s=source('src/ui/MealDestinationSheet.tsx');
  assert.match(s,/const valid=count>0&&\(copy\?copies>0/);
- assert.match(s,/if\(!valid\|\|savePending\.current\)return;/);
+ assert.match(s,/if\(!valid\|\|gate\.current\.locked\)return;/);
  assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\|\|saving\}/);
- assert.match(s,/<FloatingModal visible=\{mealPickerOpen\}/);
+ assert.match(s,/<FloatingModal visible=\{Platform\.OS!=='ios'&&mealPickerOpen\}/);
+ assert.match(s,/testID="destination-meal-inline-picker"/);
  assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.match(s,/accessibilityState=\{\{selected\}\}/);
 });

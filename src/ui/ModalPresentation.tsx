@@ -1,13 +1,14 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Check,Share2,X,Eraser} from 'lucide-react-native';
+import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
+import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing} from './tokens';
+import {LiquidAccentAction} from './LiquidAccentAction';
 import {useAppearance} from './appearance';
 import {motion} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
@@ -205,12 +206,12 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     wasOpen.current=true;
     scrollY.setValue(0);
     sheetY.setValue(reduceMotion?0:sheetHeight);
-    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:Platform.OS==='ios'?215:280,
+    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:Platform.OS==='ios'?280:280,
      easing:Easing.out(Easing.cubic),useNativeDriver:true}).start();
    }
   }else{
    wasOpen.current=false;
-   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:Platform.OS==='ios'?175:230,useNativeDriver:true})
+   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:Platform.OS==='ios'?230:230,useNativeDriver:true})
     .start(({finished})=>{if(finished)setMounted(false);});
   }
  },[visible,mounted,sheetY,sheetHeight,reduceMotion,scrollY]);
@@ -233,6 +234,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
  }),[drag,scrollAtTop,dismiss]);
  const action=rightAction??(onConfirm?'check':'none');
+ const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
+ const contentInset=Platform.OS==='ios'?headerHeight+14:78;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
  const headerTitleY=scrollY.interpolate({inputRange:[0,95],outputRange:[0,-3],extrapolate:'clamp'});
  return <>
@@ -264,31 +267,60 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
        setScrollAtTop(y<=1);
       }}
       contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg,
-       paddingTop:78}}>{children}</ScrollView>:
-      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:78}}>{children}</View>}
+       paddingTop:contentInset}}>{children}</ScrollView>:
+      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={FIXED_MODAL_HEADER_HEIGHT} strength={scrollBlurStrength(blurOffset,0,24)}/>
-      <View {...pan.panHandlers} style={{minHeight:68,flexDirection:'row',alignItems:'center',
-       paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
+      <ModalHeaderBlur height={headerHeight} strength={scrollBlurStrength(blurOffset,0,24)}/>
+      <View {...pan.panHandlers} style={{minHeight:headerHeight,flexDirection:'row',alignItems:'center',
+       paddingVertical:Platform.OS==='ios'?14:0,
+       paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10,
+       borderBottomWidth:Platform.OS==='ios'&&blurOffset>8?1:0,borderBottomColor:colors.line}}>
        <GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
        <Animated.Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?<GlassControl testID="fixed-modal-confirm" label={confirmLabel}
-        variant="solidAccent" onPress={onConfirm} disabled={confirmDisabled} style={{width:44,height:44}}>
-        <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
-        style={{width:44,height:44}}><Share2 size={21} color={colors.ink}/></GlassControl>:
+       {action==='check'&&onConfirm?(Platform.OS==='ios'?
+        <LiquidAccentAction testID="fixed-modal-confirm" label={confirmLabel}
+         onPress={onConfirm} disabled={confirmDisabled} size={44}>
+         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
+        </LiquidAccentAction>:
+        <GlassControl testID="fixed-modal-confirm" label={confirmLabel}
+         variant="solidAccent" onPress={onConfirm} disabled={confirmDisabled} style={{width:44,height:44}}>
+         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
+        </GlassControl>):action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
+        style={{width:44,height:44}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
         action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:44,height:44}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
         <View style={{width:44,height:44}}/>}
       </View>
+      {Platform.OS==='ios'&&discard&&visible&&<View testID="native-inline-discard-confirmation"
+       style={{position:'absolute',top:0,left:0,right:0,bottom:0,zIndex:22,
+        alignItems:'center',justifyContent:'center',padding:spacing.lg,
+        backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
+       <View style={{width:'100%',maxWidth:370,backgroundColor:fixedModalFill,
+        borderRadius:24,padding:spacing.lg,gap:spacing.md}}>
+        <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Discard changes?</Text>
+        <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>Your unsaved changes will be lost.</Text>
+        <View style={{flexDirection:'row',gap:10}}>
+         <MatteAction label="Keep editing" kind="confirmation" feedback="lighten"
+          onPress={()=>setDiscard(false)}
+          style={{flex:1,minHeight:48,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+          <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
+         </MatteAction>
+         <MatteAction label="Discard changes" kind="confirmation" feedback="lighten"
+          onPress={()=>{setDiscard(false);onClose();}}
+          style={{flex:1,minHeight:48,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+          <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
+         </MatteAction>
+        </View>
+       </View>
+      </View>}
      </View>
      </View>
     </Animated.View>
    </KeyboardAvoidingView>
   </Modal>
-  <FloatingModal visible={discard&&visible} title="Discard changes?" titleAlign="left"
+  <FloatingModal visible={Platform.OS!=='ios'&&discard&&visible} title="Discard changes?" titleAlign="left"
    onClose={()=>setDiscard(false)} maxWidth={390}>
    <Text style={{color:colors.muted,fontSize:14,lineHeight:20,marginBottom:16}}>
     Your unsaved changes will be lost.

@@ -6,7 +6,7 @@ test('four-tab capsule and separate Plus open/close shared modal',async({page},i
  await page.getByRole('button',{name:'Insights',exact:true}).click();
  await expect(page.getByRole('button',{name:'Insights',exact:true})).toHaveAttribute('aria-current','page');
  await page.getByRole('button',{name:'Library',exact:true}).click();
- await expect(page.getByRole('textbox',{name:'Search library'})).toBeVisible();
+ await expect(page.getByTestId('personal-library-foods')).toBeVisible();
  await page.getByRole('button',{name:'Simulator',exact:true}).click();
  await expect(page.getByText('Simulator is coming to the Lab')).toBeVisible();
  await page.getByRole('button',{name:'Food Log',exact:true}).click();
@@ -75,8 +75,8 @@ test('desktop sidebar navigates and opens real logging',async({page},info)=>{
  await page.getByRole('button',{name:'Insights',exact:true}).click();
  await expect(page.getByTestId('metric-insights-calories')).toBeVisible();
  await page.getByRole('button',{name:'Library',exact:true}).click();
- await expect(page.getByRole('textbox',{name:'Search library'})).toBeVisible();
- await page.getByRole('button',{name:'Food Logs',exact:true}).click();
+ await expect(page.getByTestId('personal-library-foods')).toBeVisible();
+ await page.getByRole('button',{name:'Logs',exact:true}).click();
  await page.getByRole('button',{name:'Log food',exact:true}).click();
  await expect(page.getByTestId('logging-fixed-modal')).toBeVisible();
 });

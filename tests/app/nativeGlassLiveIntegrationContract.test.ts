@@ -31,15 +31,15 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
  assert.doesNotMatch(fallback,/react-native-gesture-handler|react-native-reanimated|expo-glass-effect/);
 });
 
-test('the shared native indicator is flat at idle and genuine un-tinted system glass in flight',()=>{
+test('the native indicator remains a glass lens at rest and in motion',()=>{
  const selector=src('src/ui/NativeScrubTabs.ios.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
- assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} persistent nativeMaterial=\{material\}/);
  assert.doesNotMatch(selector,/<GlassView/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.doesNotMatch(selector,/tintColor=/);
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&\(moving\|\|persistent\)\)/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\} colorScheme=/);
  assert.doesNotMatch(glass,/tintColor=\{isDark\?'#55555B':'#D1D4D8'\}/);
 });
@@ -58,9 +58,9 @@ test('long hold previews but never dispatches glass icon commands on release',()
  assert.match(glass,/onLongPress=\{nativeLabel\?/);
  assert.match(glass,/onPress=\{\(\)=>\{if\(Platform\.OS==='ios'&&consumedHold\.current\)return;runAction\(onPress\);\}\}/);
  assert.match(shell,/consumedHeaderHold\.current===action/);
- assert.match(shell,/headerHoldLabel&&<View pointerEvents="none"/);
- assert.match(shell,/consumedPlusHold\.current/);
- assert.match(shell,/plusHold&&<View pointerEvents="none"/);
+ assert.match(shell,/headerHoldLabel\?<Text numberOfLines=\{1\}/);
+ assert.match(shell,/LiquidAccentAction testID="today-log-food"/);
+ assert.doesNotMatch(shell,/plusHold&&<View pointerEvents="none"/);
 });
 
 test('native iOS uses faster command dispatch but other platforms retain their exact dwell',()=>{

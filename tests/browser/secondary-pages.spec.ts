@@ -6,7 +6,7 @@ test('Pages destinations use accessible links and preserve navigation targets',a
  await page.goto('/pages');
  const link=page.getByTestId('pages-today');
  await expect(link).toBeVisible();
- await expect(link).toHaveAttribute('aria-label','Food Logs');
+ await expect(link).toHaveAttribute('aria-label','Logs');
  // The secondary link keeps one transparent resting plane even while pressed.
  const rest=await link.evaluate(el=>getComputedStyle(el).backgroundColor);
  expect(rest).toBe('rgba(0, 0, 0, 0)');

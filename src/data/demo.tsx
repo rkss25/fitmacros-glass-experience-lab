@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food,Targets} from '../domain/types';
 import {foodCatalog} from './catalog';
+import type {LibraryCollection} from '../domain/personalLibrary';
 import {generateDemoHistory} from './demoHistory';
 import {upsertStoredEntries,visibleDiaryEntries} from './diaryEntries';
 import {defaultGoalMetrics,defaultInsightMetrics,normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
@@ -25,7 +26,7 @@ export const demoProfile: Profile = {
 function initialState():DemoState {
  const today=dateKey();
  return {mode:'welcome',profile:{...demoProfile},targets:[estimateTargets(demoProfile,today)],
-   goalsWidgets:[...defaultGoalMetrics],userFoods:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
+   goalsWidgets:[...defaultGoalMetrics],userFoods:[],userCollections:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
      makeEntry(foodCatalog[1]!,100,'Breakfast',today,'seed-egg',2)],
    widgets:defaultMetrics.map(metric=>({id:'default-'+metric,metric}))};
 }
@@ -39,7 +40,9 @@ type DemoContextValue={
  deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
- setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;saveUserFood:(food:Food)=>void;
+ setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;
+ saveUserFood:(food:Food)=>void;deleteUserFood:(id:string)=>void;
+ saveUserCollection:(collection:LibraryCollection)=>void;deleteUserCollection:(id:string)=>void;
 };
 const Context=createContext<DemoContextValue|null>(null);
 export function DemoProvider({children}:{children:React.ReactNode}) {
@@ -57,6 +60,7 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
       parsed.goalsWidgets=normalizeGoalMetrics(parsed.goalsWidgets);
       parsed.widgets=normalizeInsights(parsed.widgets);
       parsed.userFoods??=[];
+      parsed.userCollections??=[];
       setState(parsed);
     }
   }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
@@ -114,6 +118,10 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   setGoalsWidgets:keys=>update(s=>({...s,goalsWidgets:normalizeGoalMetrics(keys)})),
   setInsightsWidgets:keys=>update(s=>({...s,widgets:normalizeInsights(keys.map((metric,i)=>({id:'managed-'+i+'-'+metric,metric})))})),
   saveUserFood:food=>update(s=>({...s,userFoods:[...(s.userFoods??[]).filter(f=>f.id!==food.id),food]})),
+  deleteUserFood:id=>update(s=>({...s,userFoods:(s.userFoods??[]).filter(f=>f.id!==id)})),
+  saveUserCollection:collection=>update(s=>({...s,userCollections:[
+   ...(s.userCollections??[]).filter(item=>item.id!==collection.id),collection]})),
+  deleteUserCollection:id=>update(s=>({...s,userCollections:(s.userCollections??[]).filter(item=>item.id!==id)})),
  };
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }

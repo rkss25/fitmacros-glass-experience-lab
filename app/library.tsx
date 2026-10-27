@@ -1,60 +1,112 @@
-import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useState} from 'react';
-import {useRouter} from 'expo-router';
-import {Text,TextInput,View} from 'react-native';
-import {ChevronRight,Search,X} from 'lucide-react-native';
-import {foodCatalog,bundledFoodCount,catalogNote} from '../src/data/catalog';
-import {searchFoods} from '../src/domain/logic';
+import {Text,View} from 'react-native';
+import {BookOpen,Carrot,ChevronLeft,ChevronRight,NotebookPen,Plus} from 'lucide-react-native';
+import {useDemo} from '../src/data/demo';
+import {useAppearance} from '../src/ui/appearance';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
-import {FoodResultContent} from '../src/ui/FoodResultContent';
-import {flatCardSurface,colors,spacing,searchFieldFill} from '../src/ui/tokens';
+import {PersonalLibraryEditor,type PersonalKind,type PersonalSelection} from '../src/ui/PersonalLibraryEditor';
+import {useFixedModalRetention} from '../src/ui/ModalPresentation';
 import {MatteAction} from '../src/ui/MatteAction';
-import {FlatIconAction} from '../src/ui/FlatIconAction';
-type Category='All'|'Ingredients'|'Prepared dishes';
+import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
+
+const sections:PersonalKind[]=['Foods','Recipes','Meals'];
+const categoryIcon={Foods:Carrot,Recipes:BookOpen,Meals:NotebookPen};
 export default function Library(){
- const {isDark}=useAppearance();
- const router=useRouter();
- const [query,setQuery]=useState(''),[category,setCategory]=useState<Category>('All'),[limit,setLimit]=useState(30);
- const result=useMemo(()=>{
-  const found=searchFoods(foodCatalog,query,Math.max(limit,80));
-  return found.filter(f=>category==='All'||(category==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));
- },[category,limit,query]);
+ useAppearance();
+ const {state,saveUserFood,deleteUserFood,saveUserCollection,deleteUserCollection}=useDemo();
+ const [category,setCategory]=useState<PersonalKind|null>(null);
+ const [creating,setCreating]=useState(false);
+ const [editing,setEditing]=useState<PersonalSelection|null>(null);
+ const retained=useFixedModalRetention(editing);
+ const foods=state.userFoods??[],collections=state.userCollections??[];
+ const items=useMemo(()=>[
+  ...foods.map(food=>({id:food.id,kind:'Foods' as PersonalKind,name:food.name,
+   subtitle:food.subtitle,updatedAt:food.updatedAt??0})),
+  ...collections.map(item=>({id:item.id,kind:(item.kind==='recipe'?'Recipes':'Meals') as PersonalKind,
+   name:item.name,subtitle:item.ingredients.length+' ingredients',updatedAt:item.updatedAt}))
+ ],[foods,collections]);
+ const visibleItems=category?items.filter(item=>item.kind===category):[...items].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,5);
+ const countFor=(kind:PersonalKind)=>items.filter(item=>item.kind===kind).length;
+ const create=(kind:PersonalKind)=>{setCreating(false);setEditing({kind});};
+ const add=()=>{if(category)create(category);else setCreating(v=>!v);};
+ const recentLabel=(item:{kind:PersonalKind;name:string;subtitle:string})=>
+  item.name+' · '+item.kind.slice(0,-1);
  return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
-   progress={progress} actions={['settings']}/>}>
-  <Text style={{fontSize:13,color:'#8E9A91',marginTop:spacing.xs,marginBottom:spacing.base}}>{bundledFoodCount.toLocaleString()} USDA foods on this device</Text>
-  <View style={{backgroundColor:searchFieldFill,borderRadius:15,paddingHorizontal:14,minHeight:54,
-   flexDirection:'row',alignItems:'center',gap:spacing.sm,marginBottom:spacing.md}}>
-   <Search size={20} color={colors.muted}/>
-   <TextInput accessibilityLabel="Search library" testID="library-search" placeholder="Search foods and ingredients"
-    placeholderTextColor={colors.muted} value={query} onChangeText={v=>{setQuery(v);setLimit(30);}}
-    autoCapitalize="none" style={{flex:1,minHeight:52,fontSize:16,color:colors.ink}}/>
-   {query.length>0&&<FlatIconAction label="Clear library search" onPress={()=>setQuery('')}
-    style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}><X size={19} color="#8C9890"/></FlatIconAction>}
-  </View>
-  <View style={{flexDirection:'row',gap:18,marginBottom:spacing.base}}>
-   {(['All','Ingredients','Prepared dishes'] as Category[]).map(item=><MatteAction key={item} kind="row" immediate
-    label={'Filter '+item} accessibilityState={{selected:category===item}}
-    onPress={()=>{setCategory(item);setLimit(30);}}
-    style={{minHeight:43,justifyContent:'center',borderBottomWidth:item===category?2:0,
-     borderBottomColor:colors.accent}}>
-    <Text style={{fontSize:13,color:category===item?colors.accent:colors.muted,
-     fontWeight:category===item?'700':'500'}}>{item}</Text>
-   </MatteAction>)}
-  </View>
-  <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:16}}>
-   {result.slice(0,limit).map((food,i)=><MatteAction kind="row" feedback="darken" key={food.id}
-    label={'View '+food.name} onPress={()=>router.push({pathname:'/food-log',params:{foodId:food.id}})}
-    style={{minHeight:78,paddingVertical:13,flexDirection:'row',alignItems:'center',
-     gap:spacing.sm,borderTopWidth:i===0?0:1,borderTopColor:isDark?colors.line:'#F0F2F0'}}>
-    <FoodResultContent presentation="browse" food={food} nutrients={food.per100}/>
-    <ChevronRight size={18} color="#ADB8B0"/>
-   </MatteAction>)}
-   {result.length===0&&<Text style={{paddingVertical:24,fontSize:14,color:colors.muted}}>No matching foods. Try a different name.</Text>}
-  </View>
-  {result.length>limit&&<MatteAction kind="row" immediate label="Show more library foods"
-   onPress={()=>setLimit(n=>n+30)} style={{minHeight:50,justifyContent:'center',alignItems:'center'}}>
-   <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more</Text>
-  </MatteAction>}
-  <Text style={{fontSize:11,color:'#98A39C',lineHeight:17,marginTop:19}}>{catalogNote}</Text>
+  subtitle="Foods · Recipes · Meals" progress={progress}
+  actions={['share','notifications','settings']}
+  contextAction={{label:'Create',onPress:add}}/>}>
+  {!category?<View style={{gap:spacing.lg}}>
+   <View style={{gap:6,marginBottom:spacing.xs}}>
+    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Your Library</Text>
+    <Text style={{fontSize:13,color:colors.muted,lineHeight:19}}>Foods, recipes and meals you create and save. Reference ingredients remain available when building a recipe or logging food.</Text>
+   </View>
+   <View style={{...flatCardSurface,borderRadius:24,overflow:'hidden',paddingHorizontal:spacing.base}}>
+    {sections.map((kind,index)=>{
+     const Icon=categoryIcon[kind];
+     return <MatteAction key={kind} kind="row" feedback="darken"
+      label={'Open '+kind} testID={'personal-library-'+kind.toLowerCase()}
+      onPress={()=>{setCategory(kind);setCreating(false);}}
+      style={{height:74,borderTopWidth:index===0?0:1,borderTopColor:colors.line,
+       flexDirection:'row',alignItems:'center',gap:13}}>
+      <Icon size={23} color={colors.accent}/>
+      <View style={{flex:1}}><Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{kind}</Text>
+       <Text style={{fontSize:12,color:colors.muted}}>{countFor(kind)} saved</Text></View>
+      <ChevronRight size={20} color={colors.quiet}/>
+     </MatteAction>;
+    })}
+   </View>
+   {creating&&<View testID="library-create-choices" style={{...flatCardSurface,borderRadius:22,padding:spacing.md,gap:4}}>
+    <Text style={{fontSize:16,fontWeight:'600',color:colors.ink,marginBottom:5}}>Create in Library</Text>
+    {sections.map(kind=><MatteAction kind="row" feedback="darken" key={kind}
+     label={'Create '+kind.slice(0,-1)} onPress={()=>create(kind)}
+     style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+     <Text style={{fontSize:14.5,color:colors.ink}}>{'New '+kind.slice(0,-1)}</Text>
+     <Plus size={20} color={colors.accent}/>
+    </MatteAction>)}
+   </View>}
+   <View style={{gap:spacing.sm}}>
+    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Recently Modified</Text>
+    <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.md}}>
+     {visibleItems.length?visibleItems.map((item,index)=><MatteAction kind="row" feedback="darken"
+      key={item.id} label={'Edit '+recentLabel(item)} onPress={()=>setEditing({kind:item.kind,id:item.id})}
+      style={{minHeight:67,flexDirection:'row',gap:10,alignItems:'center',borderTopWidth:index?1:0,borderTopColor:colors.line}}>
+      <View style={{flex:1}}><Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.name}</Text>
+       <Text style={{fontSize:12,color:colors.muted}}>{item.kind} · {item.subtitle}</Text></View>
+      <ChevronRight size={18} color={colors.quiet}/>
+     </MatteAction>):
+      <Text style={{paddingVertical:20,fontSize:13.5,lineHeight:20,color:colors.muted}}>Your saved creations will appear here. Start with a food, recipe, or meal.</Text>}
+    </View>
+   </View>
+  </View>:<View style={{gap:spacing.md}}>
+   <MatteAction kind="row" immediate label="Back to Library" onPress={()=>setCategory(null)}
+    style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:6}}>
+    <ChevronLeft size={20} color={colors.ink}/><Text style={{fontSize:15,color:colors.ink}}>Library</Text>
+   </MatteAction>
+   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+    <Text style={{fontSize:22,fontWeight:'600',color:colors.ink}}>{category}</Text>
+    <MatteAction immediate label={'Create '+category.slice(0,-1)} testID="library-create"
+     onPress={()=>create(category)} style={{paddingHorizontal:15,minHeight:44,borderRadius:22,
+     backgroundColor:colors.paper,flexDirection:'row',gap:6,alignItems:'center'}}>
+     <Plus size={19} color={colors.accent}/><Text style={{fontSize:14,color:colors.accent,fontWeight:'600'}}>Create</Text>
+    </MatteAction>
+   </View>
+   <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.md}}>
+    {visibleItems.length?visibleItems.map((item,index)=><MatteAction kind="row" feedback="darken"
+     label={'Edit '+item.name} key={item.id} onPress={()=>setEditing({kind:item.kind,id:item.id})}
+     style={{minHeight:67,borderTopWidth:index?1:0,borderTopColor:colors.line,
+      flexDirection:'row',alignItems:'center',gap:10}}>
+     <View style={{flex:1}}><Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.name}</Text>
+      <Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>{item.subtitle}</Text></View>
+     <ChevronRight size={18} color={colors.quiet}/>
+    </MatteAction>):<Text style={{paddingVertical:26,fontSize:14,color:colors.muted}}>
+     No {category.toLowerCase()} yet. Create one to start your personal collection.
+    </Text>}
+   </View>
+  </View>}
+  {retained.value&&<PersonalLibraryEditor key={retained.value.kind+'-'+(retained.value.id??'new')}
+   selection={retained.value} visible={retained.visible} onDismissComplete={retained.onDismissComplete}
+   foods={foods} collections={collections}
+   onClose={()=>setEditing(null)} onSaveFood={saveUserFood} onDeleteFood={deleteUserFood}
+   onSaveCollection={saveUserCollection} onDeleteCollection={deleteUserCollection}/>}
  </Shell>;
 }

@@ -46,16 +46,16 @@ test('frosted surfaces have a centered micro-halo and six localized specular pat
  assert.doesNotMatch(source('src/ui/ModalPresentation.tsx'),/0 7px 20px/);
  assert.doesNotMatch(shell,/textShadow|text-shadow|<EdgeBlur edge="bottom"/);
  assert.match(shell,/<EdgeBlur edge="top"/);
- assert.match(shell,/const fadeBottom=contentTop-10/);
+ assert.match(shell,/const fadeBottom=nativeHeader\?headerBottom:contentTop-10/);
 });
-test('flat selectors and native-only moving system glass share one authority',()=>{
+test('non-iOS flat selectors and persistent native iOS glass share one authority',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  const detail=source('app/metric.tsx');
  const diary=source('src/ui/DayCarousel.tsx');
  assert.match(glass,/export function FlatSelectionFill/);
  assert.match(glass,/export function SlidingSelectionFill/);
- assert.match(glass,/canNativeGlass&&!reduced&&moving/);
+ assert.match(glass,/canNativeGlass&&!reduced&&\(moving\|\|persistent\)/);
  assert.match(glass,/shadowOpacity:0,elevation:0/);
  assert.match(glass,/navigation:/);
  assert.match(glass,/solidAccent:/);

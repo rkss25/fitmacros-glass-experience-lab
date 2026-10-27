@@ -4,6 +4,7 @@ import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
 import {useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
+import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../domain/logic';
 import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
 import type {Food,Meal} from '../domain/types';
@@ -60,8 +61,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const cameraDidDismiss=()=>{
   if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
  };
- const allFoods=useMemo(()=>[...(state.userFoods??[]),...foodCatalog],[state.userFoods]);
- const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
+ const myFoods=useMemo(()=>[...(state.userFoods??[]),
+  ...(state.userCollections??[]).map(item=>collectionAsFood(item,[...(state.userFoods??[]),...foodCatalog]))
+   .filter((food):food is Food=>food!==null)],[state.userFoods,state.userCollections]);
+ const allFoods=useMemo(()=>[...myFoods,...foodCatalog],[myFoods]);
+ const matching=useMemo(()=>tab==='mine'?myFoods:foodCatalog,[tab,myFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
  const closeVoice=useCallback(()=>{
