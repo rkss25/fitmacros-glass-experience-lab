@@ -22,8 +22,11 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
  assert.match(native,/\.set\(/);
  assert.match(native,/\.get\(\)/);
  assert.doesNotMatch(native,/\b(?:x|cell|lastCommitted)\.value\b/);
- assert.match(native,/setSuppressTap\(true\)/);
- assert.match(native,/onPressIn=\{\(\)=>\{if\(!dragging\)setSuppressTap\(false\);\}\}/);
+ assert.match(native,/panActive\.set\(true\)/);
+ assert.match(native,/didPan\.set\(true\)/);
+ assert.match(native,/if\(didPan\.get\(\)\|\|panActive\.get\(\)\)return/);
+ assert.match(native,/if\(success\|\|!activated\)return/);
+ assert.match(native,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);\}\}/);
  assert.doesNotMatch(native,/Date\.now\(\)|dragAt\.current|useRef\(/);
  assert.doesNotMatch(fallback,/react-native-gesture-handler|react-native-reanimated|expo-glass-effect/);
 });

@@ -26,9 +26,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [reduceMotion,setReduceMotion]=useState(false);
  const [width,setWidth]=useState(0),[moving,setMoving]=useState(false);
  const [dragging,setDragging]=useState(false);
- const [suppressTap,setSuppressTap]=useState(false);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
+ // Gesture-owned suppression: unlike scheduled React state, this is set synchronously
+ // by the UI-thread Pan and cleared only by a genuinely new Pressable touch.
+ const panActive=useSharedValue(false),didPan=useSharedValue(false);
  useEffect(()=>{
   let active=true;
   AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)setReduceMotion(value);}).catch(()=>{});
@@ -47,7 +49,6 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:145}));
  },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,x]);
  const beginDrag=()=>{
-  setSuppressTap(true);
   setDragging(true);
   setMoving(!reduceMotion);
  };
@@ -57,9 +58,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   onSelect(index);
  };
  const press=(index:number)=>{
-  // A recognized drag suppresses its trailing Pressable event; the next new
-  // touch explicitly rearms the tap. No timer or JS timestamp is involved.
-  if(suppressTap||dragging)return;
+  // Never dispatch a trailing Pressable activation for a UI-thread drag.
+  // A new touch rearms this bit in onPressIn, including during spring settle.
+  if(didPan.get()||panActive.get())return;
   if(index===selectedIndex)return;
   lastCommitted.set(index);
   if(!reduceMotion)setMoving(true);
@@ -71,6 +72,8 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const pan=Gesture.Pan().activeOffsetX([-6,6]).failOffsetY([-20,20]).maxPointers(1)
   .onStart(event=>{
    if(cell.get()<=0)return;
+   panActive.set(true);
+   didPan.set(true);
    scheduleOnRN(beginDrag);
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
   })
@@ -88,7 +91,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    scheduleOnRN(choose,index);
   })
   .onFinalize((_event,success)=>{
-   if(success)return;
+   const activated=panActive.get();
+   panActive.set(false);
+   // Every ordinary tap also finalizes a failed Pan. It must NOT overwrite
+   // the Pressable selection animation with a rollback to the former cell.
+   if(success||!activated)return;
    x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
     done=>{if(done)scheduleOnRN(endMotion);}));
   });
@@ -113,7 +120,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      return <Pressable key={item.key} testID={'native-scrub-'+item.key.replace(/[^a-z0-9]/gi,'-')}
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active}}
-      onPressIn={()=>{if(!dragging)setSuppressTap(false);}}
+      onPressIn={()=>{if(!panActive.get())didPan.set(false);}}
       onPress={()=>press(index)}
       style={{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',gap:mode==='bottom'?1:0}}>
       {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55}

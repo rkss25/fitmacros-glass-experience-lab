@@ -64,11 +64,16 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
-  entrance.setValue(reduceMotion?0:open?16:12);drag.setValue(0);
-  appearScale.setValue(reduceMotion?1:open?.91:.97);
+  entrance.setValue(reduceMotion?0:Platform.OS==='ios'?6:open?16:12);drag.setValue(0);
+  appearScale.setValue(reduceMotion||Platform.OS==='ios'?1:open?.91:.97);
   Animated.parallel([
-   Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:open?8:10,tension:open?170:120}),
-   Animated.spring(appearScale,{toValue:1,useNativeDriver:true,friction:open?9:11,tension:open?200:125})
+   Platform.OS==='ios'?
+    Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:145,
+     easing:Easing.out(Easing.cubic),useNativeDriver:true}):
+    Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:open?8:10,tension:open?170:120}),
+   Platform.OS==='ios'?
+    Animated.timing(appearScale,{toValue:1,duration:0,useNativeDriver:true}):
+    Animated.spring(appearScale,{toValue:1,useNativeDriver:true,friction:open?9:11,tension:open?200:125})
   ]).start();
  },[visible,open,reduceMotion,entrance,drag,appearScale]);
  useEffect(()=>{
@@ -85,8 +90,10 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   setClosing(true);
   if(reduceMotion){setClosing(false);onClose();return;}
   Animated.parallel([
-   Animated.timing(entrance,{toValue:open?10:14,duration:motion.floatingExit,useNativeDriver:true}),
-   Animated.timing(appearScale,{toValue:open?.96:.98,duration:motion.floatingExit,useNativeDriver:true})
+   Animated.timing(entrance,{toValue:Platform.OS==='ios'?6:open?10:14,
+    duration:Platform.OS==='ios'?105:motion.floatingExit,useNativeDriver:true}),
+   Animated.timing(appearScale,{toValue:Platform.OS==='ios'?1:open?.96:.98,
+    duration:Platform.OS==='ios'?105:motion.floatingExit,useNativeDriver:true})
   ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
  },[closing,reduceMotion,onClose,entrance,open,appearScale]);
  const pan=useMemo(()=>PanResponder.create({

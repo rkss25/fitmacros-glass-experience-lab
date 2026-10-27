@@ -5,6 +5,7 @@ import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-g
 import {FIXED_MODAL_HEADER_HEIGHT} from './headerMaterialMath';
 import {colors,fixedModalFill} from './tokens';
 import {useAppearance} from './appearance';
+import {useReduceTransparency} from './GlassSurface';
 
 type Edge='top';
 // Scroll-gated concealment: optical diffusion plus a neutral, masked readability veil.
@@ -14,6 +15,7 @@ const tintMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 41%,rgba(0,0,
 
 export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;height:number;strength?:number;fixedSheet?:boolean}){
  const {isDark}=useAppearance();
+ const reduceTransparency=useReduceTransparency();
  const amount=Math.max(0,Math.min(1,strength));
  if(amount<=.001)return null;
  const web=Platform.OS==='web';
@@ -33,7 +35,7 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
-   {Platform.OS==='ios'&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
+   {Platform.OS==='ios'&&!reduceTransparency&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
     <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
      style={{position:'absolute',top:0,left:0,right:0,height:'76%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
