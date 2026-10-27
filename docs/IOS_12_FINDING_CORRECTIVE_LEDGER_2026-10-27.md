@@ -47,3 +47,7 @@ These are **source-only** decisions, not device acceptance. Status labels denote
 4. **Independent code review:** Challenge cancellation edge cases, tests, duplicate state, iOS-only imports and full platform diffs before assigning native acceptance.
 
 **Quality judgment (provisional and source scoped):** Shared ownership improved by removal of one duplicated gesture/material path and correction of two asynchronous flows. A meaningful full repository/native score cannot be regraded from those checks alone. **Final gate: CONDITIONAL SOURCE DELIVERY, NATIVE ACCEPTANCE OPEN** (not a runtime PASS). The pending F06/F08/F11 findings are not silently reclassified as fixed.
+
+## Post-publication lint correction record
+
+The initial Git-linked Vercel build for commit `51b3492e3478166e52dcf2bbb4be528370962de2` **FAILED lint** (TypeScript passed): strict React hooks exhaustive-deps warns about incrementing mutable refs directly inside cleanup closures. The next scoped correction replaces direct cleanup ref mutation with stable `useCallback` invalidation functions in `CameraCapture.tsx` and `NativeSpeech.ios.ts`, retaining cancellation semantics and existing platform boundaries. The new commit's build result must be checked independently; never relabel the failed initial build PASS.

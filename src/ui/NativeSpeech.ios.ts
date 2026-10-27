@@ -14,6 +14,7 @@ export function useNativeSpeech(){
  const queued=useRef<SpeechCallbacks|null>(null);
  const phase=useRef<Phase>('idle');
  const requestGeneration=useRef(0);
+ const invalidatePending=useCallback(()=>{requestGeneration.current++;},[]);
 
  const start=useCallback(async (handlers:SpeechCallbacks):Promise<boolean>=>{
   if(phase.current==='stopping'){
@@ -107,13 +108,13 @@ export function useNativeSpeech(){
    if(next==='background'&&phase.current!=='idle')stop();
   });
   return ()=>{
-   requestGeneration.current++;
+   invalidatePending();
    queued.current=null;active.current=null;
    const shouldAbort=phase.current==='starting'||phase.current==='listening';
    phase.current='idle';
    appState.remove();listeners.forEach(listener=>listener.remove());
    if(shouldAbort)try{ExpoSpeechRecognitionModule.abort();}catch{/* Already stopped. */}
   };
- },[start,stop]);
+ },[start,stop,invalidatePending]);
  return {start,stop};
 }

@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {AppState,Image,Platform,Pressable,Text,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
@@ -24,8 +24,9 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  // Only the native capture actions need these synchronous invocation guards.
  const capturePending=useRef(false),galleryPending=useRef(false),systemCameraPending=useRef(false);
  const previousAppState=useRef(AppState.currentState);
+ const invalidateSession=useCallback(()=>{session.current++;},[]);
  const mounted=useRef(true),session=useRef(0);
- useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;session.current++;};},[]);
+ useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;invalidateSession();};},[invalidateSession]);
  // A mode change invalidates every pending capture or picker result from the old mode.
  useEffect(()=>{if(Platform.OS==='ios')session.current++;},[mode]);
  useEffect(()=>{
