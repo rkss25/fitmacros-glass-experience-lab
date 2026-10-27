@@ -70,3 +70,7 @@ If the custom glass cannot reproduce Apple's native tab-bar quality, consider ch
 - Gesture Handler installation and root view: https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/fundamentals/installation/
 - Native-thread gestures and composition: https://docs.swmansion.com/react-native-gesture-handler/docs/2.x/gestures/pan-gesture/
 - Reanimated v4 `scheduleOnRN`: https://docs.swmansion.com/react-native-worklets/docs/threading/scheduleOnRN/
+
+## Corrected pilot source preflight
+
+The first source candidate passed `tsc --noEmit` but failed ESLint `react-hooks/immutability`: shared values used as React effect dependencies were also modified inside a native gesture worklet. The corrective pilot owns its initial position at the actual `onLayout` measurement and then updates those shared values only from explicit taps/gestures, avoiding ordinary React-effect mutation. This changes no live components. Re-test TypeScript/lint/Expo export on the new commit; do not count the failed build as a pass.

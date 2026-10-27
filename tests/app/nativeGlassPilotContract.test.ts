@@ -26,6 +26,8 @@ test('native-thread pilot selector has one drag engine for bottom navigation and
  assert.match(s,/\.activeOffsetX\(\[-7,7\]\)/);
  assert.match(s,/\.failOffsetY\(\[-22,22\]\)/);
  assert.match(s,/useSharedValue/);
+ assert.match(s,/const measure=\(measured:number\)=>/);
+ assert.doesNotMatch(s,/useEffect\(\(\)=>\{\s*cell\.value=/);
  assert.match(s,/useAnimatedStyle/);
  assert.match(s,/scheduleOnRN\(finish,index\)/);
  assert.match(s,/\.onFinalize\(/);

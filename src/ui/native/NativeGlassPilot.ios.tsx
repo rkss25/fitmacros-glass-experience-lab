@@ -36,16 +36,23 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
  const x=useSharedValue(0),cell=useSharedValue(0),count=items.length;
  const selectedValue=useSharedValue(selected);
  const motionEnabled=nativeGlass&&!reducedTransparency&&!reducedMotion;
- useEffect(()=>{
-  cell.value=width;
+ // Synchronize position only from actual layout measurement and explicit interactions.
+ // Do not mutate UI-thread shared values in an ordinary React effect: React compiler
+ // treats those references as immutable effect dependencies.
+ const measure=(measured:number)=>{
+  if(measured===trackWidth)return;
+  const slot=measured/count;
+  cell.value=slot;
   selectedValue.value=selected;
-  if(width>0&&!inMotion)x.value=selected*width;
- },[width,selected,inMotion,cell,selectedValue,x]);
+  x.value=selected*slot;
+  setTrackWidth(measured);
+ };
  const finish=useCallback((index:number)=>onSelect(index),[onSelect]);
  const tap=useCallback((index:number)=>{
   if(width<=0)return;
   setInMotion(motionEnabled);
   const destination=index*width;
+  selectedValue.value=index;
   if(reducedMotion){
    x.value=destination;
    setInMotion(false);
@@ -55,7 +62,7 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
    });
   }
   finish(index);
- },[finish,width,x,motionEnabled,reducedMotion]);
+ },[finish,width,x,selectedValue,motionEnabled,reducedMotion]);
  const pan=Gesture.Pan().activeOffsetX([-7,7]).failOffsetY([-22,22]).maxPointers(1)
   .onStart(event=>{
    if(cell.value<=0)return;
@@ -88,7 +95,7 @@ function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=fal
  const movingStyle=useAnimatedStyle(()=>({transform:[{translateX:x.value}]}));
  return <GestureDetector gesture={pan}>
   <View testID={showIcons?'pilot-bottom-track':'pilot-period-track'}
-   onLayout={event=>setTrackWidth(event.nativeEvent.layout.width)}
+   onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,backgroundColor:contrast?'transparent':isDark?'#2A2A2E':'#F7F8F9',
     justifyContent:'center',overflow:'hidden'}}>
    {width>0&&<Animated.View testID="pilot-animated-selection" pointerEvents="none"
