@@ -20,7 +20,7 @@ test('FixedModal uses 90% native iOS and keeps 95% web/Android viewport geometry
 });
 test('Copy and Move delegate all outer geometry to FixedModal in every month',()=>{
  const c=source('src/ui/MealDestinationSheet.tsx');
- assert.match(c,/<FixedModal visible title=\{title\}/);
+ assert.match(c,/<FixedModal visible=\{visible\} onDismissComplete=\{onDismissComplete\} title=\{title\}/);
  assert.match(c,/testID="meal-destination-fixed-modal"/);
  assert.doesNotMatch(c,/compactHeight|weekCount|sheetHeight|scrollContent=\{height<680\}/);
  assert.match(c,/const dates=monthCells\(month\)/);
@@ -34,8 +34,8 @@ test('Copy and Move delegate all outer geometry to FixedModal in every month',()
 test('Copy/Move destination actions, selection and anchored meal picker are preserved',()=>{
  const s=source('src/ui/MealDestinationSheet.tsx');
  assert.match(s,/const valid=count>0&&\(copy\?copies>0/);
- assert.match(s,/if\(!valid\)return;/);
- assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\}/);
+ assert.match(s,/if\(!valid\|\|savePending\.current\)return;/);
+ assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\|\|saving\}/);
  assert.match(s,/<FloatingModal visible=\{mealPickerOpen\}/);
  assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.match(s,/accessibilityState=\{\{selected\}\}/);
