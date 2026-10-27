@@ -71,3 +71,7 @@
 8. Fixed Modals: verify 90% height on all main sheets, 42-cell calendar in different months, scrolling, keyboard behavior and dismiss/restore.
 9. Native appearance: compare Light/Dark/System, glass capsule and bottom-nav selector, green solid actions, Reduced Motion/Transparency, chart label legibility, and scroll header concealment.
 10. Capture one screen recording plus full error messages and Xcode Console details for failures. User visual approval remains separate; do not relabel an untested native gate as PASS.
+
+## Native Liquid Glass gesture study — separate pilot, not RC1 live-route replacement
+
+See [the isolated pilot implementation and acceptance ledger](IOS_LIQUID_GLASS_GESTURE_PILOT_2026-10-27.md). The live native bottom-navigation and metric-period selectors are **not migrated** by that source increment: their current implementation is deliberately frozen until the finger-tracked glass selector and long-hold previews are measured on the actual iPhone. The pilot is accessible under More → Pages on iOS only. Gesture Handler `~2.32.0` is required at the next native install; rebuild Pods, do not run clean prebuild. Web/PWA/Android typography, navigation, state, delay, glass fallback and layouts remain protected.

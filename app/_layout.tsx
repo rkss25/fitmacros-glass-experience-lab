@@ -23,6 +23,7 @@ function Routes(){
    <Stack.Screen name="pages" options={detailTransition}/>
    <Stack.Screen name="resources" options={detailTransition}/>
    <Stack.Screen name="about" options={detailTransition}/>
+   <Stack.Screen name="native-glass-pilot" options={detailTransition}/>
   </Stack>
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }
