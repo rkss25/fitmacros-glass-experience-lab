@@ -258,7 +258,9 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       onScroll={e=>{
        const y=e.nativeEvent.contentOffset.y;
        scrollY.setValue(y);
-       setBlurOffset(y);
+       // Native concealment saturates at 24pt; keep true Animated offset.
+       const nativeBlur=Platform.OS==='ios'?Math.min(24,Math.max(0,Math.round(y))):y;
+       setBlurOffset(previous=>previous===nativeBlur?previous:nativeBlur);
        setScrollAtTop(y<=1);
       }}
       contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg,

@@ -432,7 +432,15 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   <View style={{flex:1}}>
   <ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
    style={{flex:1}}
-   scrollEventThrottle={16} onScroll={e=>{if(stickyHeader)setScrollY(e.nativeEvent.contentOffset.y);}}
+   scrollEventThrottle={16} onScroll={e=>{
+     if(!stickyHeader)return;
+     const y=e.nativeEvent.contentOffset.y;
+     // Native header state saturates before 240pt; stop long-scroll page re-renders.
+     if(Platform.OS==='ios'){
+      const next=Math.min(240,Math.max(0,Math.round(y)));
+      setScrollY(previous=>previous===next?previous:next);
+     }else setScrollY(y);
+    }}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>

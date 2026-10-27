@@ -119,13 +119,15 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      const Icon=item.Icon,active=index===selectedIndex;
      return <Pressable key={item.key} testID={'native-scrub-'+item.key.replace(/[^a-z0-9]/gi,'-')}
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
+      accessibilityHint={mode==='bottom'?'Drag across tabs or double-tap to open':'Drag or double-tap to select a period'}
       accessibilityState={{selected:active}}
       onPressIn={()=>{if(!panActive.get())didPan.set(false);}}
       onPress={()=>press(index)}
       style={{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',gap:mode==='bottom'?1:0}}>
       {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55}
        color={active?colors.accent:colors.ink}/>}
-      <Text numberOfLines={1} style={{fontSize:mode==='bottom'?11.4:13,
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.85}
+       style={{fontSize:mode==='bottom'?11.4:13,
        fontWeight:active?'600':'500',color:active?colors.accent:colors.ink}}>
        {item.label}
       </Text>
