@@ -21,6 +21,18 @@ test('unknown nutrition is not converted to zero and known zero remains valid',(
  assert.equal(recipe?.per100.protein,0);
  assert.equal(recipe?.per100.water,0);
 });
+test('weight edits recalculate recipe totals without mutating an earlier snapshot',()=>{
+ const recipe={id:'r',kind:'recipe' as const,name:'Eggs',updatedAt:1,
+  ingredients:[{foodId:'a',grams:100},{foodId:'b',grams:10}]};
+ const original=collectionAsFood(recipe,[a,b]);
+ const edited=collectionAsFood({...recipe,ingredients:[{foodId:'a',grams:200},{foodId:'b',grams:10}]},[a,b]);
+ assert.equal(original?.defaultLogAmount,110);
+ assert.equal(edited?.defaultLogAmount,210);
+ assert.ok(Math.abs(edited!.per100.calories!*2.1-(280+90))<1e-9);
+ assert.equal(edited?.per100.water,null);
+ assert.equal(original?.per100.water,null);
+ assert.equal(recipe.ingredients[0]!.grams,100);
+});
 test('missing referenced ingredient and impossible portions cannot create guessed nutrition',()=>{
  const value={id:'r',kind:'recipe' as const,name:'Recipe',updatedAt:1,
   ingredients:[{foodId:'missing',grams:100}]};

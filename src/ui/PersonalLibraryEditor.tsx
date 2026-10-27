@@ -94,7 +94,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  };
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete}
   title={(id?'Edit ':'Create ')+(isFood?'Food':kind==='Recipes'?'Recipe':'Meal')}
-  onClose={()=>{if(searching){setSearching(false);return;}onClose();}}
+  onClose={onClose}
   onConfirm={searching||deleting?undefined:save} confirmDisabled={!canSave}
   dirty={dirty}
   confirmLabel={id?'Save changes':'Save to Library'}

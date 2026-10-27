@@ -25,4 +25,15 @@ test('personal Library manages a user recipe inside one Fixed Modal',async({page
  await expect(page.getByText('Homemade eggs')).toBeVisible();
  await page.getByText('Homemade eggs').click();
  await expect(page.getByTestId('personal-library-editor')).toBeVisible();
+ await modal.getByRole('textbox',{name:'Recipe name'}).fill('Homemade eggs updated');
+ await modal.getByTestId('fixed-modal-confirm').click();
+ await expect(page.getByText('Homemade eggs updated')).toBeVisible();
+ await page.getByText('Homemade eggs updated').click();
+ await modal.getByRole('button',{name:'Delete Homemade eggs updated'}).click();
+ await expect(modal.getByTestId('library-delete-confirm')).toBeVisible();
+ await modal.getByRole('button',{name:'Keep item'}).click();
+ await expect(modal.getByTestId('library-delete-confirm')).toHaveCount(0);
+ await modal.getByRole('button',{name:'Delete Homemade eggs updated'}).click();
+ await modal.getByRole('button',{name:'Confirm delete'}).click();
+ await expect(page.getByText('Homemade eggs updated')).toHaveCount(0);
 });

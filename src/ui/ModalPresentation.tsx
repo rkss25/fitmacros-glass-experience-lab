@@ -271,14 +271,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
       <ModalHeaderBlur height={headerHeight} strength={scrollBlurStrength(blurOffset,0,24)}/>
-      <View {...pan.panHandlers} style={{minHeight:headerHeight,flexDirection:'row',alignItems:'center',
+      <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{minHeight:headerHeight,flexDirection:'row',alignItems:'center',
        paddingVertical:Platform.OS==='ios'?14:0,
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10,
        borderBottomWidth:Platform.OS==='ios'&&blurOffset>8?1:0,borderBottomColor:colors.line}}>
        <GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
-       <Animated.Text accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
+       <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?(Platform.OS==='ios'?
         <LiquidAccentAction testID="fixed-modal-confirm" label={confirmLabel}
@@ -293,7 +293,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:44,height:44}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
         <View style={{width:44,height:44}}/>}
       </View>
-      {Platform.OS==='ios'&&discard&&visible&&<View testID="native-inline-discard-confirmation"
+     </View>
+      {Platform.OS==='ios'&&discard&&visible&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
        style={{position:'absolute',top:0,left:0,right:0,bottom:0,zIndex:22,
         alignItems:'center',justifyContent:'center',padding:spacing.lg,
         backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
@@ -315,7 +316,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         </View>
        </View>
       </View>}
-     </View>
      </View>
     </Animated.View>
    </KeyboardAvoidingView>

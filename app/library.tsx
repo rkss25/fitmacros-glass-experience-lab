@@ -2,6 +2,8 @@ import React,{useMemo,useState} from 'react';
 import {Text,View} from 'react-native';
 import {BookOpen,Carrot,ChevronLeft,ChevronRight,NotebookPen,Plus} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
+import type {Food} from '../src/domain/types';
+import type {LibraryCollection} from '../src/domain/personalLibrary';
 import {useAppearance} from '../src/ui/appearance';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {PersonalLibraryEditor,type PersonalKind,type PersonalSelection} from '../src/ui/PersonalLibraryEditor';
@@ -11,6 +13,9 @@ import {flatCardSurface,colors,spacing} from '../src/ui/tokens';
 
 const sections:PersonalKind[]=['Foods','Recipes','Meals'];
 const categoryIcon={Foods:Carrot,Recipes:BookOpen,Meals:NotebookPen};
+// Stable empty references preserve memo dependencies before stored library migration.
+const emptyUserFoods:readonly Food[]=[];
+const emptyUserCollections:readonly LibraryCollection[]=[];
 export default function Library(){
  useAppearance();
  const {state,saveUserFood,deleteUserFood,saveUserCollection,deleteUserCollection}=useDemo();
@@ -18,7 +23,7 @@ export default function Library(){
  const [creating,setCreating]=useState(false);
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
  const retained=useFixedModalRetention(editing);
- const foods=state.userFoods??[],collections=state.userCollections??[];
+ const foods=state.userFoods??emptyUserFoods,collections=state.userCollections??emptyUserCollections;
  const items=useMemo(()=>[
   ...foods.map(food=>({id:food.id,kind:'Foods' as PersonalKind,name:food.name,
    subtitle:food.subtitle,updatedAt:food.updatedAt??0})),
