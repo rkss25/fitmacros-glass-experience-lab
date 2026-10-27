@@ -1,7 +1,7 @@
 import React,{createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {AccessibilityInfo,Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
+import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share2} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
@@ -39,18 +39,43 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  useAppearance();
  const router=useRouter();
  const [moreOpen,setMoreOpen]=useState(false);
- const [reduceMotion,setReduceMotion]=useState(false);
- useEffect(()=>{
-  if(Platform.OS!=='ios')return;
-  AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(()=>{});
-  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduceMotion);
-  return ()=>sub.remove();
- },[]);
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
+ const pathname=usePathname();
+ const destinationAfterDismiss=useRef<MoreDestination|null>(null);
+ const returnAfterPop=useRef(false);
  const openMore=useCallback(()=>setMoreOpen(true),[]);
- const returnToMore=useCallback(()=>{if(router.canGoBack())router.back();else router.replace('/today');setMoreOpen(true);},[router]);
- const openDestination=useCallback((route:MoreDestination)=>{setMoreOpen(false);router.push(route);},[router]);
+ const returnToMore=useCallback(()=>{
+  if(Platform.OS!=='ios'){
+   if(router.canGoBack())router.back();else router.replace('/today');
+   setMoreOpen(true);return;
+  }
+  if(!router.canGoBack()){router.replace('/today');setMoreOpen(true);return;}
+  returnAfterPop.current=true;
+  router.back();
+ },[router]);
+ useEffect(()=>{
+  if(Platform.OS!=='ios'||!returnAfterPop.current||!nav.some(item=>item.route===pathname))return;
+  // Let the existing 220ms native-stack detail pop settle before showing More.
+  const handle=setTimeout(()=>{
+   if(!returnAfterPop.current)return;
+   returnAfterPop.current=false;setMoreOpen(true);
+  },230);
+  return ()=>clearTimeout(handle);
+ },[pathname]);
+ const openDestination=useCallback((route:MoreDestination)=>{
+  if(Platform.OS==='ios'){
+   destinationAfterDismiss.current=route;
+   setMoreOpen(false);
+  }else{setMoreOpen(false);router.push(route);}
+ },[router]);
+ const onMoreDismiss=useCallback(()=>{
+  headerRecovery.current();
+  if(Platform.OS!=='ios')return;
+  const destination=destinationAfterDismiss.current;
+  destinationAfterDismiss.current=null;
+  if(destination)router.push(destination);
+ },[router]);
  const [position]=useState(()=>new Animated.Value(0));
  const [moving,setMoving]=useState(false);
  const lastNavTarget=useRef(0);
@@ -63,7 +88,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const move=useCallback((slot:number)=>{
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
-  if(Platform.OS==='ios'&&reduceMotion){
+  if(Platform.OS==='ios'){
+   // NativeScrubTabs owns UI-thread animation; never animate the unused JS indicator.
    position.stopAnimation();position.setValue(slot);setMoving(false);
    return;
   }
@@ -71,10 +97,10 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
   Animated.timing(position,{toValue:slot,duration:285,
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
    .start(({finished})=>{if(finished)setMoving(false);});
- },[position,reduceMotion]);
+ },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader}}>
   <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
-   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={()=>headerRecovery.current()} onNavigate={openDestination}/>
+   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={onMoreDismiss} onNavigate={openDestination}/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
 }

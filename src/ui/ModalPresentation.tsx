@@ -143,6 +143,17 @@ type FixedProps={
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
 };
+/** Preserve conditional iOS FixedModal content until UIKit finishes the exit.
+ * Non-iOS consumers retain immediate conditional unmount behavior.
+ */
+export function useFixedModalRetention<T>(current:T|null){
+ const [retained,setRetained]=useState<T|null>(current);
+ if(current!==null&&retained!==current)setRetained(current);
+ const onDismissComplete=useCallback(()=>{
+  if(Platform.OS==='ios'&&current===null)setRetained(null);
+ },[current]);
+ return {value:Platform.OS==='ios'?retained:current,visible:current!==null,onDismissComplete};
+}
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
  confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes'}:FixedProps){

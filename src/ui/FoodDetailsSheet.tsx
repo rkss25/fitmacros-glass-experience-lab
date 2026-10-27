@@ -3,7 +3,7 @@ import {Text,TextInput,View} from 'react-native';
 import {makeNutrients} from '../domain/logic';
 import {entryMeasureUnit,gramsToMeasured,measuredToGrams,numberText,type MeasureUnit} from '../domain/servingAmount';
 import {nutrientKeys,type Food,type LogEntry,type Meal} from '../domain/types';
-import {FixedModal} from './ModalPresentation';
+import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {SelectDropdown,DatePickerField} from './FormDropdowns';
 import {NutritionFacts} from './NutritionFacts';
 import {displayNumber} from './metricMath';
@@ -28,13 +28,17 @@ function validDay(day:string){
 export function FoodDetailsSheet({entry,onClose,onSave}:{
  entry:LogEntry|null;onClose:()=>void;onSave:(updated:LogEntry)=>void|Promise<void>;
 }){
- if(!entry)return null;
- // Remount for each original entry instead of leaking a former editor's draft.
- return <EditFood key={entry.id+'-'+entry.grams+'-'+entry.date+'-'+entry.meal}
-  original={entry} onClose={onClose} onSave={onSave}/>;
+ const sheet=useFixedModalRetention(entry);
+ if(!sheet.value)return null;
+ const original=sheet.value;
+ // Preserve the original log snapshot during iOS exit; remount for a different log.
+ return <EditFood key={original.id+'-'+original.grams+'-'+original.date+'-'+original.meal}
+  original={original} visible={sheet.visible} onDismissComplete={sheet.onDismissComplete}
+  onClose={onClose} onSave={onSave}/>;
 }
-function EditFood({original,onClose,onSave}:{
- original:LogEntry;onClose:()=>void;onSave:(updated:LogEntry)=>void|Promise<void>;
+function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
+ original:LogEntry;visible:boolean;onDismissComplete:()=>void;
+ onClose:()=>void;onSave:(updated:LogEntry)=>void|Promise<void>;
 }){
  const unit=loggedMeasureUnit(original);
  const [amount,setAmount]=useState(()=>numberText(gramsToMeasured(original.grams,unit,original.gramsPerMl)));
@@ -70,7 +74,7 @@ function EditFood({original,onClose,onSave}:{
   finally{savePending.current=false;setSaving(false);}
  }
  const currentSummary=valid?displayNumber(nutrients.calories):'—';
- return <FixedModal visible title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
+ return <FixedModal visible={visible} onDismissComplete={onDismissComplete} title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
   dirty={dirty} confirmDisabled={!valid||saving} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
    <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>

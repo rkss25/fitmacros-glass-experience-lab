@@ -11,13 +11,14 @@ import {FlatIconAction} from './FlatIconAction';
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
  mode:'copy'|'move';sourceMeal:Meal;sourceDay:string;count:number;single:boolean;
+ visible?:boolean;onDismissComplete?:()=>void;
  mealOptions?:readonly Meal[];
  onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void|Promise<void>;
 };
 /** One viewport-fixed destination sheet for Copy/Move. Month length changes
  * calendar content only; meal choices use the existing anchored FloatingModal. */
-export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mealOptions=defaultMeals,
- onClose,onCopy,onMove}:Props){
+export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,visible=true,onDismissComplete,
+ mealOptions=defaultMeals,onClose,onCopy,onMove}:Props){
  const [month,setMonth]=useState(sourceDay.slice(0,7));
  const [days,setDays]=useState<string[]>(mode==='move'?[sourceDay]:[]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
@@ -64,7 +65,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,mea
   selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
  return <>
-  <FixedModal visible title={title} onClose={()=>{if(savePending.current)return;setMealPickerOpen(false);onClose();}}
+  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title} onClose={()=>{if(savePending.current)return;setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">

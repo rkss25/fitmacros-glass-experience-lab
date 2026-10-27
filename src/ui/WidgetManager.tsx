@@ -2,7 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Text,View,type ViewStyle} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
-import {FixedModal} from './ModalPresentation';
+import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
@@ -109,9 +109,13 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
 }
 
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
- return visible?<ManagerContents kind={kind} onClose={onClose}/>:null;
+ const sheet=useFixedModalRetention(visible?kind:null);
+ return sheet.value?<ManagerContents kind={sheet.value} visible={sheet.visible}
+  onDismissComplete={sheet.onDismissComplete} onClose={onClose}/>:null;
 }
-function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
+function ManagerContents({kind,visible,onDismissComplete,onClose}:{
+ kind:Kind;visible:boolean;onDismissComplete:()=>void;onClose:()=>void;
+}){
  const {state,setGoalsWidgets,setInsightsWidgets}=useDemo();
  const [movingMetric,setMovingMetric]=useState<WidgetMetric|null>(null);
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
@@ -134,7 +138,7 @@ function ManagerContents({kind,onClose}:{kind:Kind;onClose:()=>void}){
  const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
   (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
  })).filter(group=>group.metrics.length>0);
- return <FixedModal visible onClose={onClose} onConfirm={save}
+ return <FixedModal visible={visible} onDismissComplete={onDismissComplete} onClose={onClose} onConfirm={save}
   dirty={active.join('|')!==(kind==='goals'?normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric))).join('|')}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}>
   <View style={{gap:spacing.md,paddingTop:spacing.xs}}>

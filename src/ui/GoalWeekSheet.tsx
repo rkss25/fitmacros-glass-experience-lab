@@ -1,10 +1,10 @@
-import React,{useState} from 'react';
+import React,{useMemo,useState} from 'react';
 import {Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../data/demo';
 import {dateKey} from '../domain/logic';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import type {Meal,NutrientKey} from '../domain/types';
-import {FixedModal} from './ModalPresentation';
+import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
 import {colors,mealColors,metricColor,radii,fixedModalCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
@@ -18,11 +18,15 @@ const mealPalette=MEALS.map(meal=>mealColors[meal]);
 export function GoalWeekSheet({visible,onClose,metric,day}:{
  visible:boolean;onClose:()=>void;metric:NutrientKey|null;day:string;
 }){
- if(!visible||!metric)return null;
- return <GoalWeekContents key={metric+'-'+day} onClose={onClose} metric={metric} day={day}/>;
+ const current=useMemo(()=>visible&&metric?{metric,day}:null,[visible,metric,day]);
+ const sheet=useFixedModalRetention(current);
+ if(!sheet.value)return null;
+ return <GoalWeekContents key={sheet.value.metric+'-'+sheet.value.day}
+  visible={sheet.visible} onDismissComplete={sheet.onDismissComplete}
+  onClose={onClose} metric={sheet.value.metric} day={sheet.value.day}/>;
 }
-function GoalWeekContents({onClose,metric,day}:{
- onClose:()=>void;metric:NutrientKey;day:string;
+function GoalWeekContents({visible,onDismissComplete,onClose,metric,day}:{
+ visible:boolean;onDismissComplete:()=>void;onClose:()=>void;metric:NutrientKey;day:string;
 }){
  const {state}=useDemo(),{height}=useWindowDimensions();
  const today=dateKey();
@@ -69,7 +73,7 @@ function GoalWeekContents({onClose,metric,day}:{
  const minimumChartHeight=Math.max(145,Math.min(255,Math.floor(height*.9-475)));
  const [chartCardHeight,setChartCardHeight]=useState(0);
  const chartHeight=chartCardHeight>0?Math.max(145,chartCardHeight-18):minimumChartHeight;
- return <FixedModal visible onClose={onClose} title={nutrientDisplayLabel(metric,'full')}
+ return <FixedModal visible={visible} onDismissComplete={onDismissComplete} onClose={onClose} title={nutrientDisplayLabel(metric,'full')}
   rightAction="none" dismissLabel="Close" scrollContent={false}
   testID="week-detail-fixed-modal">
   <View style={{flex:1,gap:10}}>

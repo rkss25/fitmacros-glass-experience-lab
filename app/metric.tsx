@@ -87,8 +87,11 @@ export default function MetricDetail(){
  const [pillWidth,setPillWidth]=useState(0);
  const [slide]=useState(()=>new Animated.Value(0));
  const [indicatorMoving,setIndicatorMoving]=useState(false);
- useEffect(()=>{Animated.spring(slide,{toValue:horizons.indexOf(period),useNativeDriver:true,
-  friction:10,tension:95}).start(({finished})=>{if(finished)setIndicatorMoving(false);});
+  useEffect(()=>{
+  // The iOS native selector owns its own UI-thread motion.
+  if(Platform.OS==='ios')return;
+  Animated.spring(slide,{toValue:horizons.indexOf(period),useNativeDriver:true,
+   friction:10,tension:95}).start(({finished})=>{if(finished)setIndicatorMoving(false);});
  },[period,slide]);
  const intervals=useMemo(()=>chartIntervals(viewAnchor,period),[viewAnchor,period]);
  const points=useMemo(()=>intervals.map(interval=>{
