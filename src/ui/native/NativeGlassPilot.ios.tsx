@@ -2,128 +2,25 @@ import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {useRouter} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Gesture,GestureDetector,GestureHandlerRootView} from 'react-native-gesture-handler';
-import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
-import {scheduleOnRN} from 'react-native-worklets';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import Animated,{useAnimatedStyle,useSharedValue,withTiming} from 'react-native-reanimated';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {NativeScrubTabs,type ScrubItem} from '../NativeScrubTabs';
 import {Bell,BookOpen,ChevronLeft,FileSliders,Info,NotebookPen,Share2,BarChart3} from 'lucide-react-native';
 import {colors,flatCardSurface,spacing} from '../tokens';
-import {FlatSelectionFill,useReduceTransparency} from '../GlassSurface';
+import {useReduceTransparency} from '../GlassSurface';
 import {useAppearance} from '../appearance';
 
 type PilotStyle='regular'|'clear';
-type Item={label:string;Icon?:typeof NotebookPen};
-const navigation:Item[]=[
- {label:'Logs',Icon:NotebookPen},{label:'Insights',Icon:BarChart3},
- {label:'Library',Icon:BookOpen},{label:'Simulator',Icon:FileSliders}
+const navigation:ScrubItem[]=[
+ {key:'logs',label:'Logs',Icon:NotebookPen},{key:'insights',label:'Insights',Icon:BarChart3},
+ {key:'library',label:'Library',Icon:BookOpen},{key:'simulator',label:'Simulator',Icon:FileSliders}
 ];
-const periods:Item[]=[{label:'Weekly'},{label:'Monthly'},{label:'Yearly'}];
+const periods:ScrubItem[]=[
+ {key:'weekly',label:'Weekly'},{key:'monthly',label:'Monthly'},{key:'yearly',label:'Yearly'}
+];
 
 const nativeGlass=isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-const clamp=(n:number,min:number,max:number)=>{
- 'worklet';
- return Math.min(max,Math.max(min,n));
-};
-
-/** Isolated pilot ONLY: no routing or data changes. The same gesture owner serves both selector sizes. */
-function ScrubSelector({items,selected,onSelect,height=60,material,showIcons=false,reducedMotion=false,contrast=false}:{
- items:readonly Item[];selected:number;onSelect:(index:number)=>void;height?:number;
- material:PilotStyle;showIcons?:boolean;reducedMotion?:boolean;contrast?:boolean;
-}){
- const {isDark}=useAppearance(),reducedTransparency=useReduceTransparency();
- const [trackWidth,setTrackWidth]=useState(0),[inMotion,setInMotion]=useState(false);
- const width=trackWidth/items.length;
- const x=useSharedValue(0),cell=useSharedValue(0),count=items.length;
- const selectedValue=useSharedValue(selected);
- const motionEnabled=nativeGlass&&!reducedTransparency&&!reducedMotion;
- // Synchronize position only from actual layout measurement and explicit interactions.
- // Do not mutate UI-thread shared values in an ordinary React effect: React compiler
- // treats those references as immutable effect dependencies.
- const measure=(measured:number)=>{
-  if(measured===trackWidth)return;
-  const slot=measured/count;
-  cell.set(slot);
-  selectedValue.set(selected);
-  x.set(selected*slot);
-  setTrackWidth(measured);
- };
- const finish=(index:number)=>onSelect(index);
- const tap=(index:number)=>{
-  if(width<=0)return;
-  setInMotion(motionEnabled);
-  const destination=index*width;
-  selectedValue.set(index);
-  if(reducedMotion){
-   x.set(destination);
-   setInMotion(false);
-  }else{
-   x.set(withTiming(destination,{duration:motionEnabled?155:180},completed=>{
-    if(completed)scheduleOnRN(setInMotion,false);
-   }));
-  }
-  finish(index);
- };
- const pan=Gesture.Pan().activeOffsetX([-7,7]).failOffsetY([-22,22]).maxPointers(1)
-  .onStart(event=>{
-   if(cell.get()<=0)return;
-   if(!reducedMotion)scheduleOnRN(setInMotion,true);
-   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-  })
-  .onUpdate(event=>{
-   if(cell.get()<=0)return;
-   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-  })
-  .onEnd(()=>{
-   if(cell.get()<=0)return;
-   const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
-   selectedValue.set(index);
-   const target=index*cell.get();
-   if(reducedMotion){
-    x.set(target);
-    scheduleOnRN(setInMotion,false);
-   }else{
-    x.set(withSpring(target,{damping:23,stiffness:285,mass:0.9,overshootClamping:true},
-     done=>{if(done)scheduleOnRN(setInMotion,false);}));
-   }
-   scheduleOnRN(finish,index);
-  })
-  .onFinalize((_event,success)=>{
-   if(success)return;
-   x.set(selectedValue.get()*cell.get());
-   scheduleOnRN(setInMotion,false);
-  });
- const movingStyle=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
- return <GestureDetector gesture={pan}>
-  <View testID={showIcons?'pilot-bottom-track':'pilot-period-track'}
-   onLayout={event=>measure(event.nativeEvent.layout.width)}
-   style={{width:'100%',height,borderRadius:height/2,backgroundColor:contrast?'transparent':isDark?'#2A2A2E':'#F7F8F9',
-    justifyContent:'center',overflow:'hidden'}}>
-   {width>0&&<Animated.View testID="pilot-animated-selection" pointerEvents="none"
-    style={[{position:'absolute',left:3,top:3,width:Math.max(0,width-6),height:height-6,
-     borderRadius:(height-6)/2,overflow:'hidden'},movingStyle]}>
-    {inMotion&&nativeGlass&&!reducedTransparency&&!reducedMotion?
-     <GlassView glassEffectStyle={material} colorScheme={isDark?'dark':'light'}
-      isInteractive={false} style={{flex:1,borderRadius:(height-6)/2}}/>:
-     <FlatSelectionFill radius={(height-6)/2} style={{flex:1}}/>}
-   </Animated.View>}
-   <View style={{height:'100%',flexDirection:'row'}}>
-    {items.map((item,index)=>{
-     const Icon=item.Icon;
-     const chosen=selected===index;
-     return <Pressable key={item.label} testID={'pilot-selector-'+item.label.toLowerCase()}
-      accessibilityRole="tab" accessibilityLabel={item.label}
-      accessibilityState={{selected:chosen}} onPress={()=>tap(index)}
-      style={{flex:1,justifyContent:'center',alignItems:'center',gap:1}}>
-      {showIcons&&Icon&&<Icon size={22} strokeWidth={2.4} color={chosen?colors.accent:colors.ink}/>}
-      <Text style={{fontSize:showIcons?11:14,fontWeight:chosen?'600':'500',
-       color:chosen?colors.accent:colors.ink}}>{item.label}</Text>
-     </Pressable>;
-    })}
-   </View>
-  </View>
- </GestureDetector>;
-}
-
 /** Long-hold shows a label and never dispatches the associated tap on release. */
 function HoldPreview({title,Icon,onAction,reducedMotion}:{
  title:string;Icon:typeof Bell;onAction:(name:string)=>void;reducedMotion:boolean;
@@ -223,8 +120,9 @@ export default function NativeGlassPilot(){
      </Text>
      <View style={{padding:contrast?12:0,borderRadius:28,
       backgroundColor:contrast?(isDark?'#334F57':'#B8D6DD'):'transparent'}}>
-      <ScrubSelector items={navigation} selected={bottom} onSelect={setBottom} height={65}
-       material={material} showIcons reducedMotion={reducedMotion} contrast={contrast}/>
+      <NativeScrubTabs items={navigation} selectedIndex={bottom} onSelect={setBottom}
+       mode="bottom" height={65} material={material} contrastBackdrop={contrast}
+       testID="pilot-bottom-track"/>
      </View>
      <Text style={{fontSize:12,color:colors.muted}}>Preview selection: {navigation[bottom]?.label}</Text>
     </View>
@@ -235,8 +133,9 @@ export default function NativeGlassPilot(){
      </Text>
      <View style={{padding:contrast?10:0,borderRadius:22,
       backgroundColor:contrast?(isDark?'#503E50':'#ECD9E9'):'transparent'}}>
-      <ScrubSelector items={periods} selected={period} onSelect={setPeriod} height={48}
-       material={material} reducedMotion={reducedMotion} contrast={contrast}/>
+      <NativeScrubTabs items={periods} selectedIndex={period} onSelect={setPeriod}
+       mode="period" height={48} material={material} contrastBackdrop={contrast}
+       testID="pilot-period-track"/>
      </View>
      <Text style={{fontSize:12,color:colors.muted}}>Preview period: {periods[period]?.label}</Text>
     </View>
@@ -255,7 +154,7 @@ export default function NativeGlassPilot(){
      </Text>
     </View>
     <Text style={{fontSize:12,lineHeight:18,color:colors.muted}}>
-     Pilot only. Production tab routes, GlassControl, matte cards, calendar, widget interactions,
+     Pilot only. Production routes use this canonical selector too. Matte cards, calendar, widget interactions,
      web, Android and PWA are not modified. Compare in Light/Dark and with Reduce Transparency enabled;
      final animations and material choices require actual iPhone acceptance.
     </Text>

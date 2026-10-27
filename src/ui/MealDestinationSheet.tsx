@@ -7,13 +7,14 @@ import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 import {colors,fixedModalCardSurface,spacing} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
+import {createSubmissionGate} from './submissionGate';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
  mode:'copy'|'move';sourceMeal:Meal;sourceDay:string;count:number;single:boolean;
  visible?:boolean;onDismissComplete?:()=>void;
  mealOptions?:readonly Meal[];
- onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void;onMove?:(day:string,meal:Meal)=>void|Promise<void>;
+ onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void|Promise<void>;onMove?:(day:string,meal:Meal)=>void|Promise<void>;
 };
 /** One viewport-fixed destination sheet for Copy/Move. Month length changes
  * calendar content only; meal choices use the existing anchored FloatingModal. */
@@ -24,7 +25,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [mealPickerOpen,setMealPickerOpen]=useState(false);
  const [saving,setSaving]=useState(false),[error,setError]=useState('');
- const savePending=useRef(false);
+ const gate=useRef(createSubmissionGate());
  const anchorRef=useRef<View>(null);
  const copy=mode==='copy';
  const dates=monthCells(month);
@@ -33,13 +34,16 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
  const title=(copy?'Copy ':'Move ')+(single?'Food':sourceMeal);
  const confirm=async()=>{
-  if(!valid||savePending.current)return;
-  setMealPickerOpen(false);
-  if(copy){onCopy?.([...days].sort(),[...selectedMeals]);return;}
-  savePending.current=true;setSaving(true);setError('');
-  try{await onMove?.(chosenDay,chosenMeal);}
-  catch{setError('Could not move entries. Try again.');}
-  finally{savePending.current=false;setSaving(false);}
+  if(!valid||gate.current.locked)return;
+  setMealPickerOpen(false);setSaving(true);setError('');
+  try{
+   // The synchronous gate is acquired before invoking either operation.
+   // A completed request stays consumed until a fresh sheet mounts; a failed
+   // request unlocks, allowing a deliberate retry without a duplicate write.
+   await gate.current.run(()=>copy?
+    onCopy?.([...days].sort(),[...selectedMeals]):onMove?.(chosenDay,chosenMeal));
+  }catch{setError(copy?'Could not copy entries. Try again.':'Could not move entries. Try again.');}
+  finally{setSaving(false);}
  };
  const toggleDay=(value:string)=>{
   setError('');
@@ -65,7 +69,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
   selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
  return <>
-  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title} onClose={()=>{if(savePending.current)return;setMealPickerOpen(false);onClose();}}
+  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title} onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">

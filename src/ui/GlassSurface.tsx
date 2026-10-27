@@ -151,13 +151,14 @@ export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps
   borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
 /** Supported native iOS shows true system glass ONLY while sliding; all other states stay flat. */
-export function SlidingSelectionFill({moving,radius=radii.button,style,...props}:ViewProps&{moving:boolean;radius?:number}){
+export function SlidingSelectionFill({moving,radius=radii.button,nativeMaterial='regular',style,...props}:
+ ViewProps&{moving:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced&&moving){
   // Do not gray-tint the real iOS material. Contrast is supplied by its backdrop,
   // not by the legacy pale-gray web/PWA selection palette.
-  return <GlassView {...props} glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
+  return <GlassView {...props} glassEffectStyle={nativeMaterial} colorScheme={isDark?'dark':'light'}
    isInteractive={false} style={[{borderRadius:radius},style]}/>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;

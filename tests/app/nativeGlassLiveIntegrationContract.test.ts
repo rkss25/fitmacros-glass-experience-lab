@@ -34,12 +34,13 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
 test('the shared native indicator is flat at idle and genuine un-tinted system glass in flight',()=>{
  const selector=src('src/ui/NativeScrubTabs.ios.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
- assert.match(selector,/moving&&nativeGlass&&!reduceTransparency&&!reduceMotion/);
- assert.match(selector,/<GlassView glassEffectStyle="regular"/);
- assert.match(selector,/<FlatSelectionFill radius=/);
+ assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.doesNotMatch(selector,/<GlassView/);
+ assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
+ assert.match(glass,/return <FlatSelectionFill/);
  assert.doesNotMatch(selector,/tintColor=/);
  assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
- assert.match(glass,/glassEffectStyle="regular" colorScheme=/);
+ assert.match(glass,/glassEffectStyle=\{nativeMaterial\} colorScheme=/);
  assert.doesNotMatch(glass,/tintColor=\{isDark\?'#55555B':'#D1D4D8'\}/);
 });
 

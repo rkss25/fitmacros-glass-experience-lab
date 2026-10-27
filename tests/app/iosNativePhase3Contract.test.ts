@@ -23,14 +23,16 @@ test('iPhone photo, gallery, and system camera actions are guarded against doubl
  assert.match(camera,/onMountError=/);
 });
 
-test('cancelled native microphone permission flows cannot start an outdated recognizer',()=>{
+test('native speech cancels stale permissions and serializes restarts after native end',()=>{
  const speech=src('src/ui/NativeSpeech.ios.ts');
  assert.match(speech,/const requestGeneration=useRef\(0\)/);
  assert.match(speech,/const generation=\+\+requestGeneration\.current/);
- assert.match(speech,/if\(requestGeneration\.current!==generation\|\|active\.current!==handlers\)return false/);
- assert.match(speech,/requestGeneration\.current\+\+;/);
- assert.match(speech,/const invalidatePending=useCallback/);
- assert.match(speech,/return \(\)=>\{\s*invalidatePending\(\)/);
- assert.match(speech,/\},\[invalidatePending\]\);/);
+ assert.match(speech,/requestGeneration\.current!==generation/);
+ assert.match(speech,/phase\.current==='stopping'/);
+ assert.match(speech,/queued\.current=handlers/);
+ assert.match(speech,/ExpoSpeechRecognitionModule\.getStateAsync\(\)/);
+ assert.match(speech,/ExpoSpeechRecognitionModule\.addListener\('end'/);
+ assert.match(speech,/if\(wasStopping&&queued\.current\)/);
+ assert.match(speech,/AppState\.addEventListener\('change'/);
  assert.match(speech,/ExpoSpeechRecognitionModule\.abort\(\)/);
 });

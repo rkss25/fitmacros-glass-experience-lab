@@ -24,34 +24,46 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  // Only the native capture actions need these synchronous invocation guards.
  const capturePending=useRef(false),galleryPending=useRef(false),systemCameraPending=useRef(false);
  const previousAppState=useRef(AppState.currentState);
+ const mounted=useRef(true),session=useRef(0);
+ useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;session.current++;};},[]);
+ // A mode change invalidates every pending capture or picker result from the old mode.
+ useEffect(()=>{if(Platform.OS==='ios')session.current++;},[mode]);
  useEffect(()=>{
   if(Platform.OS!=='ios')return;
   const sub=AppState.addEventListener('change',next=>{
    const wasAway=previousAppState.current==='inactive'||previousAppState.current==='background';
    previousAppState.current=next;
-   if(wasAway&&next==='active'){
+   if(wasAway&&next==='active'&&!systemCameraPending.current&&!galleryPending.current){
+    session.current++;
     setReady(false);setPreviewGeneration(n=>n+1);
    }
   });
   return ()=>sub.remove();
  },[]);
  const retryPreview=()=>{
+  session.current++;
   setReady(false);setCameraError('');setPreviewGeneration(value=>value+1);
  };
  const openSystemCamera=async()=>{
   if(usingSystemCamera||systemCameraPending.current)return;
   systemCameraPending.current=true;
+  const started=session.current;
   try{
    const access=await ImagePicker.requestCameraPermissionsAsync();
+   if(!mounted.current||session.current!==started)return;
    if(!access.granted){onMessage('Camera permission is required. Allow access in iOS Settings.');return;}
    setUsingSystemCamera(true);
    const result=await ImagePicker.launchCameraAsync({mediaTypes:['images'],quality:.82});
-   if(!result.canceled&&result.assets[0]){
+   if(!result.canceled&&result.assets[0]&&mounted.current&&session.current===started){
     setImage(result.assets[0].uri);
     onPhoto(result.assets[0].uri);
    }
-  }catch{onMessage('iPhone camera could not open. Try the photo library or retry the live preview.');}
-  finally{systemCameraPending.current=false;setUsingSystemCamera(false);retryPreview();}
+  }catch{if(mounted.current&&session.current===started)
+   onMessage('iPhone camera could not open. Try the photo library or retry the live preview.');}
+  finally{
+   systemCameraPending.current=false;
+   if(mounted.current&&session.current===started){setUsingSystemCamera(false);retryPreview();}
+  }
  };
  // iOS keeps its CameraView mounted. Guarded render-time mode synchronization avoids
  // a post-render reset effect and clears barcode/photo state before the new mode paints.
@@ -64,22 +76,28 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const gallery=async()=>{
   if(Platform.OS==='ios'&&galleryPending.current)return;
   if(Platform.OS==='ios')galleryPending.current=true;
+  const started=session.current;
   try{
    const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:.85});
-   if(!picked.canceled&&picked.assets[0]){
+   if(!picked.canceled&&picked.assets[0]&&mounted.current&&session.current===started){
     setImage(picked.assets[0].uri);onPhoto(picked.assets[0].uri);
    }
-  }catch{onMessage('Unable to open the photo library. Check device permissions.');}
+  }catch{if(mounted.current&&session.current===started)
+   onMessage('Unable to open the photo library. Check device permissions.');}
   finally{galleryPending.current=false;}
  };
  const take=async()=>{
   if(Platform.OS==='ios'&&capturePending.current)return;
   if(!ready||!camera.current){onMessage('Camera preview is not ready yet.');return;}
   if(Platform.OS==='ios')capturePending.current=true;
+  const started=session.current;
   try{
    const picture=await camera.current.takePictureAsync({quality:.82});
-   if(picture?.uri){setImage(picture.uri);onPhoto(picture.uri);}
-  }catch{onMessage('Camera capture failed. You can choose a photo from your gallery.');}
+   if(picture?.uri&&mounted.current&&session.current===started){
+    setImage(picture.uri);onPhoto(picture.uri);
+   }
+  }catch{if(mounted.current&&session.current===started)
+   onMessage('Camera capture failed. You can choose a photo from your gallery.');}
   finally{capturePending.current=false;}
  };
  return <View style={{flex:1,gap:10}}>

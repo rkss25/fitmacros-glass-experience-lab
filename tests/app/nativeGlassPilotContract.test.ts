@@ -17,39 +17,28 @@ test('gesture pilot is isolated and only linked inside the native iOS Pages sect
  assert.doesNotMatch(fallback,/react-native-gesture-handler|react-native-reanimated|expo-glass-effect/);
 });
 
-test('native-thread pilot selector has one drag engine for bottom navigation and period tabs',()=>{
- const s=native();
- assert.match(s,/function ScrubSelector\(/);
- assert.match(s,/<ScrubSelector items=\{navigation\}/);
- assert.match(s,/<ScrubSelector items=\{periods\}/);
- assert.match(s,/Gesture\.Pan\(\)/);
- assert.match(s,/\.activeOffsetX\(\[-7,7\]\)/);
- assert.match(s,/\.failOffsetY\(\[-22,22\]\)/);
- assert.match(s,/useSharedValue/);
- assert.match(s,/x\.set\(/);
- assert.match(s,/x\.get\(\)/);
- assert.doesNotMatch(s,/\b(?:x|cell|selectedValue|expansion)\.value\b/);
- assert.match(s,/const measure=\(measured:number\)=>/);
- assert.doesNotMatch(s,/useEffect\(\(\)=>\{\s*cell\.value=/);
- assert.match(s,/useAnimatedStyle/);
- assert.match(s,/scheduleOnRN\(finish,index\)/);
- assert.match(s,/\.onFinalize\(/);
- assert.match(s,/overshootClamping:true/);
- assert.match(s,/GestureHandlerRootView/);
- assert.doesNotMatch(s,/PanResponder/);
- assert.doesNotMatch(s,/useCallback\(/);
+test('diagnostic pilot reuses the single canonical native selector for both geometries',()=>{
+ const pilot=native();
+ const canonical=src('src/ui/NativeScrubTabs.ios.tsx');
+ assert.match(pilot,/import \{NativeScrubTabs,type ScrubItem\} from '..\/NativeScrubTabs'/);
+ assert.match(pilot,/<NativeScrubTabs items=\{navigation\}/);
+ assert.match(pilot,/<NativeScrubTabs items=\{periods\}/);
+ assert.doesNotMatch(pilot,/function ScrubSelector|Gesture\.Pan\(\)/);
+ assert.match(canonical,/Gesture\.Pan\(\)/);
+ assert.match(canonical,/useSharedValue/);
+ assert.match(canonical,/scheduleOnRN\(choose,index\)/);
+ assert.match(canonical,/material='regular'/);
+ assert.match(canonical,/contrastBackdrop=false/);
 });
-
-test('the native selector shows system glass only in motion, flat on rest',()=>{
- const s=native();
- assert.match(s,/inMotion&&nativeGlass&&!reducedTransparency&&!reducedMotion/);
- assert.match(s,/<GlassView glassEffectStyle=\{material\}/);
- assert.match(s,/<FlatSelectionFill radius=/);
- assert.match(s,/isInteractive=\{false\}/);
- assert.doesNotMatch(s,/opacity:\s*0/);
- assert.match(s,/material=P/); // material prop is required, never silently inferred from global UI.
+test('the pilot compares Regular and Clear using the production material owner',()=>{
+ const pilot=native(),selector=src('src/ui/NativeScrubTabs.ios.tsx');
+ const glass=src('src/ui/GlassSurface.tsx');
+ assert.match(pilot,/const \[material,setMaterial\]=useState<PilotStyle>\('regular'\)/);
+ assert.match(pilot,/material=\{material\} contrastBackdrop=\{contrast\}/);
+ assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
+ assert.match(glass,/return <FlatSelectionFill/);
 });
-
 test('native long hold reveals an action without dispatching on release',()=>{
  const s=native();
  assert.match(s,/delayLongPress=\{380\}/);

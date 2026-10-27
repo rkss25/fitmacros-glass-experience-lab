@@ -3,26 +3,23 @@ import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
 import {scheduleOnRN} from 'react-native-worklets';
-import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {NotebookPen} from 'lucide-react-native';
-import {FlatSelectionFill,useReduceTransparency} from './GlassSurface';
+import {SlidingSelectionFill} from './GlassSurface';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 
 export type ScrubItem={key:string;label:string;Icon?:typeof NotebookPen};
 type Props={items:readonly ScrubItem[];selectedIndex:number;onSelect:(index:number)=>void;
- height:number;mode:'bottom'|'period';testID?:string};
+ height:number;mode:'bottom'|'period';testID?:string;material?:'regular'|'clear';contrastBackdrop?:boolean};
 
-const nativeGlass=isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 const clamp=(n:number,lo:number,hi:number)=>{'worklet';return Math.max(lo,Math.min(hi,n));};
 
 /** One iOS-only native gesture owner for bottom destinations and metric period tabs.
  * Selection is committed once, on release; no route/data writes during finger tracking.
  * Other platforms load NativeScrubTabs.tsx and never import a native gesture module.
  */
-export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID}:Props){
+export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID,material='regular',contrastBackdrop=false}:Props){
  const {isDark}=useAppearance();
- const reduceTransparency=useReduceTransparency();
  const [reduceMotion,setReduceMotion]=useState(false);
  const [width,setWidth]=useState(0),[moving,setMoving]=useState(false);
  const [dragging,setDragging]=useState(false);
@@ -109,16 +106,14 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',
-    backgroundColor:mode==='period'?(isDark?'#333338':'#E6E8EB'):'transparent',
+    backgroundColor:contrastBackdrop?'transparent':mode==='period'?(isDark?'#333338':'#E6E8EB'):'transparent',
     overflow:'hidden'}}>
    {step>0&&<Animated.View testID="native-scrub-indicator" pointerEvents="none"
     style={[{position:'absolute',top:mode==='bottom'?4:4,left:mode==='bottom'?3:4,
      width:Math.max(0,step-(mode==='bottom'?6:8)),height:height-8,
      borderRadius:(height-8)/2,overflow:'hidden'},indicator]}>
-    {moving&&nativeGlass&&!reduceTransparency&&!reduceMotion?
-     <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
-      isInteractive={false} style={{flex:1,borderRadius:(height-8)/2}}/>:
-     <FlatSelectionFill radius={(height-8)/2} style={{flex:1}}/>}
+    <SlidingSelectionFill moving={moving&&!reduceMotion} nativeMaterial={material}
+     radius={(height-8)/2} style={{flex:1,borderRadius:(height-8)/2}}/>
    </Animated.View>}
    <View style={{flexDirection:'row',height:'100%'}}>
     {items.map((item,index)=>{
