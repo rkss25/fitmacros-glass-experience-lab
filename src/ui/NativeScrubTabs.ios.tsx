@@ -85,9 +85,15 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    if(cell.get()<=0)return;
    const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
    lastCommitted.set(index);
-   x.set(withSpring(index*cell.get(),{
-    damping:24,stiffness:300,mass:.88,overshootClamping:true
-   },done=>{if(done)scheduleOnRN(endMotion);}));
+   if(reduceMotion){
+    // Direct finger tracking is still permitted; avoid animated settle on release.
+    x.set(index*cell.get());
+    scheduleOnRN(endMotion);
+   }else{
+    x.set(withSpring(index*cell.get(),{
+     damping:24,stiffness:300,mass:.88,overshootClamping:true
+    },done=>{if(done)scheduleOnRN(endMotion);}));
+   }
    scheduleOnRN(choose,index);
   })
   .onFinalize((_event,success)=>{
