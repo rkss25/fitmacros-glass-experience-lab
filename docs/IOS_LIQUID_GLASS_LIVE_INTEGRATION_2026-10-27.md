@@ -48,3 +48,7 @@ The user explicitly authorized implementing native iOS gesture, optic and intera
 ## Honest limitations
 
 We cannot validate Apple's live glass compositor, UI-thread real-device gesture correctness, on-device safe-area presentation, correct native long-press recognition, camera preview, voice recognition or actual crashes without installing and exercising the binary. Source and Vercel READY must **never** be called native QA PASS. Pilot remains to compare Regular vs Clear, but live iOS now uses a carefully untinted Regular candidate. If a device-recorded regression exists, fix the shared iOS owner and keep the other platform branches protected.
+
+## Compiler-safe drag-tap suppression correction
+
+The initial native selector source passed TypeScript but the existing strict ESLint React Compiler checks rejected `Date.now()` / ref-based duplicate-tap guarding inside the gesture callback construction. Live native selection now tracks `suppressTap` as explicit React state: a recognized drag prevents a trailing `onPress`, and a subsequent fresh press rearms the normal tap. No timers or changing other-platform dispatch timing, no lint suppression. The correction is source candidate only pending real iPhone validation.

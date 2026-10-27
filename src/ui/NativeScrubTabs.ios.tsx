@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
@@ -26,9 +26,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [reduceMotion,setReduceMotion]=useState(false);
  const [width,setWidth]=useState(0),[moving,setMoving]=useState(false);
  const [dragging,setDragging]=useState(false);
+ const [suppressTap,setSuppressTap]=useState(false);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
- const dragAt=useRef(0);
  useEffect(()=>{
   let active=true;
   AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)setReduceMotion(value);}).catch(()=>{});
@@ -47,7 +47,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:145}));
  },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,x]);
  const beginDrag=()=>{
-  dragAt.current=Date.now();
+  setSuppressTap(true);
   setDragging(true);
   setMoving(!reduceMotion);
  };
@@ -57,9 +57,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   onSelect(index);
  };
  const press=(index:number)=>{
-  // After a recognized pan, the surrounding Pressable may still emit onPress
-  // on some platform builds. It must not dispatch a second navigation action.
-  if(Date.now()-dragAt.current<240)return;
+  // A recognized drag suppresses its trailing Pressable event; the next new
+  // touch explicitly rearms the tap. No timer or JS timestamp is involved.
+  if(suppressTap||dragging)return;
   if(index===selectedIndex)return;
   lastCommitted.set(index);
   if(!reduceMotion)setMoving(true);
@@ -112,7 +112,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      const Icon=item.Icon,active=index===selectedIndex;
      return <Pressable key={item.key} testID={'native-scrub-'+item.key.replace(/[^a-z0-9]/gi,'-')}
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
-      accessibilityState={{selected:active}} onPress={()=>press(index)}
+      accessibilityState={{selected:active}}
+      onPressIn={()=>{if(!dragging)setSuppressTap(false);}}
+      onPress={()=>press(index)}
       style={{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',gap:mode==='bottom'?1:0}}>
       {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55}
        color={active?colors.accent:colors.ink}/>}
