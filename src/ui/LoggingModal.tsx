@@ -47,7 +47,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
- const nativeSpeech=useNativeSpeech(),nativeIos=Platform.OS==='ios';
+ const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
  // Wait for the native sheet to detach before mounting the camera's fullscreen Modal.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
@@ -63,7 +63,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const matching=useMemo(()=>tab==='mine'?(state.userFoods??[]):foodCatalog,[tab,state.userFoods]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
  const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
- const closeVoice=useCallback(()=>{nativeSpeech.stop();recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer,nativeSpeech.stop]);
+ const closeVoice=useCallback(()=>{stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);setVoiceOpen(false);},[recognizer,stopNativeSpeech]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
  const start=(input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
@@ -83,9 +83,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const startVoice=()=>{
   if(nativeIos){
-   nativeSpeech.stop(); // Retry must end an existing native session before requesting a new one.
+   stopNativeSpeech(); // Retry must end an existing native session before requesting a new one.
    setMessage('');setVoiceText('');setListening(false);
-   void nativeSpeech.start({
+   void startNativeSpeech({
     onStart:()=>setListening(true),
     onResult:words=>setVoiceText(words),
     onEnd:()=>setListening(false),

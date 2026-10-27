@@ -33,7 +33,7 @@ test('iOS Widget Manager avoids mixed-driver animated row relocation',()=>{
 test('native speech uses the dedicated iOS adapter and correct permission declarations',()=>{
  const log=s('src/ui/LoggingModal.tsx');
  assert.match(log,/if\(nativeIos\)\{/);
- assert.match(log,/void nativeSpeech\.start/);
+ assert.match(log,/void startNativeSpeech\(/);
  const native=s('src/ui/NativeSpeech.ios.ts');
  assert.match(native,/ExpoSpeechRecognitionModule\.requestPermissionsAsync/);
  assert.match(native,/ExpoSpeechRecognitionModule\.addListener\('result'/);

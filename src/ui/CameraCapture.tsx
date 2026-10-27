@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useRef,useState} from 'react';
 import {Image,Platform,Pressable,Text,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
@@ -18,8 +18,14 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const [image,setImage]=useState<string|null>(null);
  const [scanned,setScanned]=useState(false);
  const [cameraError,setCameraError]=useState('');
- // Keep the native iOS AV preview alive when switching Photo/Barcode modes.
- useEffect(()=>{if(Platform.OS==='ios'){setScanned(false);setImage(null);}},[mode]);
+ // iOS keeps its CameraView mounted. Guarded render-time mode synchronization avoids
+ // a post-render reset effect and clears barcode/photo state before the new mode paints.
+ const [lastMode,setLastMode]=useState(mode);
+ if(Platform.OS==='ios'&&lastMode!==mode){
+  setLastMode(mode);
+  setScanned(false);
+  setImage(null);
+ }
  const gallery=async()=>{
   try{
    const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:.85});
