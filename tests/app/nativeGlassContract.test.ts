@@ -26,7 +26,7 @@ test('exactly two shared modal presentations plus fullscreen camera',()=>{
  assert.match(modal,/dirty\?\:boolean/);
  assert.match(modal,/Discard changes\?/);
  assert.match(modal,/variant="popup"/);
- assert.match(modal,/variant="solidAccent"/);
+ assert.match(source('src/ui/LiquidAccentAction.tsx'),/variant="solidAccent"/);
  assert.match(modal,/<MatteAction label="Keep editing" kind="confirmation" feedback="lighten"/);
  assert.match(modal,/<Check size=\{23\}.*color="#FFFFFF"/);
 });
@@ -48,14 +48,14 @@ test('frosted surfaces have a centered micro-halo and six localized specular pat
  assert.match(shell,/<EdgeBlur edge="top"/);
  assert.match(shell,/const fadeBottom=nativeHeader\?headerBottom:contentTop-10/);
 });
-test('non-iOS flat selectors and persistent native iOS glass share one authority',()=>{
+test('flat-rest and moving-glass selectors share one authority',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  const detail=source('app/metric.tsx');
  const diary=source('src/ui/DayCarousel.tsx');
  assert.match(glass,/export function FlatSelectionFill/);
  assert.match(glass,/export function SlidingSelectionFill/);
- assert.match(glass,/canNativeGlass&&!reduced&&\(moving\|\|persistent\)/);
+ assert.match(glass,/if\(moving&&!reduced\)/);
  assert.match(glass,/shadowOpacity:0,elevation:0/);
  assert.match(glass,/navigation:/);
  assert.match(glass,/solidAccent:/);

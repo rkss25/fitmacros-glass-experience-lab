@@ -17,7 +17,7 @@ import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {NativeScrubTabs} from './NativeScrubTabs';
-import {LiquidAccentAction} from './LiquidAccentAction';
+import {LiquidPlusAction} from './LiquidPlusAction';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -126,7 +126,6 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {scale:plusScale,trigger:animatePlus,release:releasePlus,runAction:runPlusAction}=usePressPop({nativeGrowth:true});
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
@@ -139,7 +138,7 @@ function NavBar({active}:{active:string}){
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
  const stretch=position.interpolate({inputRange:[0,.5,1,1.5,2,2.5,3],
-  outputRange:[1,1.09,1,1.09,1,1.09,1],extrapolate:'clamp'});
+  outputRange:[1,1.20,1,1.20,1,1.20,1],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
@@ -178,21 +177,10 @@ function NavBar({active}:{active:string}){
     </View>
    </GlassSurface>
    </Animated.View>
-   {Platform.OS==='ios'?
-    <LiquidAccentAction testID="today-log-food" label="Log food" onPress={()=>logging.open()} size={62}>
-     <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
-    </LiquidAccentAction>:
-    <Pressable testID="today-log-food" accessibilityRole="button" accessibilityLabel="Log food"
-    onPress={()=>runPlusAction(()=>logging.open())} onPressIn={animatePlus} onPressOut={releasePlus}
-    style={{width:62,height:62,borderRadius:32}}>
-    <Animated.View style={{width:62,height:62,borderRadius:32,transform:[{scale:plusScale}]}}>
-     <GlassSurface variant="solidAccent" radius={32} interactive
-      style={{width:62,height:62,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
-      <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
-     </GlassSurface>
-    </Animated.View>
-   </Pressable>
-}
+   <LiquidPlusAction testID="today-log-food" label="Log food"
+    onPress={()=>logging.open()} size={62}>
+    <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
+   </LiquidPlusAction>
   </View>
  </View>;
 }

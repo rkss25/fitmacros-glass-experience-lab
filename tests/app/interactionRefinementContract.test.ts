@@ -35,7 +35,7 @@ test('entire bottom navigation grows within its gap, green plus stays independen
  assert.match(shell,/bottom-nav-grown-surface/);
  assert.match(shell,/scaleX:navGrowthX/);
  assert.match(shell,/scaleY:navGrowthY/);
- assert.match(shell,/plusScale/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
  assert.match(shell,/scaleX:stretch/);
 });
 test('meal entries use contained smooth feedback and shared scoped actions, no trash icon',()=>{

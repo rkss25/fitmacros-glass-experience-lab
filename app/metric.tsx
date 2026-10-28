@@ -124,6 +124,8 @@ export default function MetricDetail(){
  const isNutrient=nutrientKeys.includes(metricKey as NutrientKey);
  const longName=nutrientDisplayLabel(metricKey,'full');
  const segmentWidth=Math.max(0,(pillWidth-8)/3);
+ const segmentStretch=slide.interpolate({inputRange:[0,.5,1,1.5,2],
+  outputRange:[1,1.18,1,1.18,1],extrapolate:'clamp'});
  const combo=macroDistribution(intervalEntries);
  const nextAnchor=shiftPeriodAnchor(viewAnchor,period,1);
  const canNext=nextAnchor<=today;
@@ -160,7 +162,7 @@ export default function MetricDetail(){
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
     height:41,width:segmentWidth,borderRadius:22,
     transform:[{translateX:slide.interpolate({inputRange:[0,2],
-     outputRange:[0,segmentWidth*2]})}]}}>
+     outputRange:[0,segmentWidth*2]})},{scaleX:segmentStretch}]}}>
     <SlidingSelectionFill radius={22} moving={indicatorMoving} testID="period-active-selection"
      style={{flex:1,borderRadius:22}}/>
    </Animated.View>}

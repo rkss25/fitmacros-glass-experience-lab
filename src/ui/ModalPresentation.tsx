@@ -280,15 +280,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
        </GlassControl>
        <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?(Platform.OS==='ios'?
-        <LiquidAccentAction testID="fixed-modal-confirm" label={confirmLabel}
-         onPress={onConfirm} disabled={confirmDisabled} size={44}>
-         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-        </LiquidAccentAction>:
-        <GlassControl testID="fixed-modal-confirm" label={confirmLabel}
-         variant="solidAccent" onPress={onConfirm} disabled={confirmDisabled} style={{width:44,height:44}}>
-         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-        </GlassControl>):action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
+       {action==='check'&&onConfirm?<LiquidAccentAction
+        testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
+        disabled={confirmDisabled} size={44}>
+        <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
+       </LiquidAccentAction>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
         style={{width:44,height:44}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
         action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:44,height:44}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
         <View style={{width:44,height:44}}/>}

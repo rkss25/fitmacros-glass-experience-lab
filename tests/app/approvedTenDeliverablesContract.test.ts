@@ -3,19 +3,21 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const code=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS native accents own liquid hold and normal taps without plus label popup',()=>{
- const ios=code('src/ui/LiquidAccentAction.ios.tsx');
- const fallback=code('src/ui/LiquidAccentAction.tsx');
+test('only native Plus owns liquid drag while modal Check uses ordinary glass feedback',()=>{
+ const ios=code('src/ui/LiquidPlusAction.ios.tsx');
+ const fallback=code('src/ui/LiquidPlusAction.tsx');
+ const accent=code('src/ui/LiquidAccentAction.tsx');
  const shell=code('src/ui/Shell.tsx');
  const modal=code('src/ui/ModalPresentation.tsx');
  assert.match(ios,/Gesture\.Race\(tap,pan\)/);
  assert.match(ios,/activateAfterLongPress\(320\)/);
- assert.match(ios,/limit\(event.translationX\*\.36\)/);
- assert.match(ios,/limit\(event.translationY\*\.36\)/);
+ assert.match(ios,/stretchX\.set\(sx\);stretchY\.set\(sy\)/);
+ assert.match(ios,/offsetX\.set\(Math\.sign\(dx\)/);
  assert.match(ios,/scheduleOnRN\(onPress\)/);
  assert.match(ios,/onAccessibilityAction=/);
- assert.match(shell,/<LiquidAccentAction testID="today-log-food"/);
- assert.match(modal,/<LiquidAccentAction testID="fixed-modal-confirm"/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
+ assert.match(accent,/<GlassControl label=\{label\}/);
  assert.doesNotMatch(shell,/plusHold&&<View|consumedPlusHold/);
  assert.doesNotMatch(fallback,/GestureDetector|react-native-reanimated/);
 });
@@ -44,16 +46,17 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.match(fixed,/FloatingModal visible=\{Platform.OS!=='ios'&&discard&&visible\}/);
 });
 
-test('native bottom and period selectors render persistent glass while keeping web/Android flat',()=>{
+test('bottom and period selectors are flat at rest and glass only in motion',()=>{
  const ios=code('src/ui/NativeScrubTabs.ios.tsx');
  const glass=code('src/ui/GlassSurface.tsx');
  const shell=code('src/ui/Shell.tsx');
  const app=code('app/metric.tsx');
  assert.match(ios,/previewIndex\?\?selectedIndex/);
  assert.match(ios,/scheduleOnRN\(showPreview,slot\)/);
- assert.match(ios,/moving=\{moving&&!reduceMotion\} persistent nativeMaterial=\{material\}/);
- assert.match(glass,/persistent=false/);
- assert.match(glass,/moving\|\|persistent/);
+ assert.match(ios,/moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.match(glass,/persistent:_persistent=false/);
+ assert.match(glass,/if\(moving&&!reduced\)/);
+ assert.match(glass,/return <FlatSelectionFill/);
  assert.match(shell,/NativeScrubTabs mode="bottom"/);
  assert.match(app,/NativeScrubTabs mode="period"/);
  assert.match(shell,/duration:285/);

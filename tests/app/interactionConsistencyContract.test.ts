@@ -56,7 +56,7 @@ test('dark selector is a shared neutral material darker than the navigation trac
   assert.match(glass,/return <FlatSelectionFill/);
   assert.match(glass,/backgroundColor:flatSelectionColor/);
   assert.match(glass,/solid:variant==='selection'\|\|variant==='tabHighlight'\?flatSelectionSolid/);
-  assert.match(glass,/canNativeGlass&&!reduced&&\(moving\|\|persistent\)/);
+  assert.match(glass,/if\(moving&&!reduced\)/);
   assert.match(shell,/<SlidingSelectionFill radius=\{29\} moving=\{sliding\}/);
   assert.match(detail,/<SlidingSelectionFill radius=\{22\} moving=\{indicatorMoving\}/);
  }finally{applyAppearancePalette(false);}

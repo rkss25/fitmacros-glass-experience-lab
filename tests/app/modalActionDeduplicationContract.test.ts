@@ -37,8 +37,9 @@ test('Food Search editor preserves add/edit via Check and keeps Delete independe
 test('original FixedModal Check, X and dirty-discard behavior remains authoritative',()=>{
  const s=src('src/ui/ModalPresentation.tsx');
  assert.match(s,/const action=rightAction\?\?\(onConfirm\?'check':'none'\)/);
- assert.match(s,/<GlassControl testID="fixed-modal-confirm" label=\{confirmLabel\}/);
- assert.match(s,/variant="solidAccent" onPress=\{onConfirm\}/);
+ assert.match(s,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm" label=\{confirmLabel\}/);
+ assert.match(src('src/ui/LiquidAccentAction.tsx'),/variant="solidAccent"/);
+ assert.match(s,/onPress=\{onConfirm\}/);
  assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\}/);
  assert.match(s,/const dismiss=useCallback\(\(\)=>\{if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);\}/);
 });

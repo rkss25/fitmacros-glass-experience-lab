@@ -26,6 +26,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [previewIndex,setPreviewIndex]=useState<number|null>(null);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
+ const stretch=useSharedValue(1);
  const previewSlot=useSharedValue(selectedIndex);
  // Gesture-owned suppression: unlike scheduled React state, this is set synchronously
  // by the UI-thread Pan and cleared only by a genuinely new Pressable touch.
@@ -39,7 +40,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const measure=(value:number)=>{
   if(width===value)return;
   const next=value/count;
-  cell.set(next);lastCommitted.set(selectedIndex);previewSlot.set(selectedIndex);x.set(selectedIndex*next);
+  cell.set(next);lastCommitted.set(selectedIndex);previewSlot.set(selectedIndex);x.set(selectedIndex*next);stretch.set(1);
   setWidth(value);
  };
  useEffect(()=>{
@@ -65,7 +66,12 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   if(index===selectedIndex)return;
   lastCommitted.set(index);
   setPreviewIndex(index);
-  if(!reduceMotion)setMoving(true);
+  if(!reduceMotion){
+   setMoving(true);
+   stretch.set(withTiming(1.24,{duration:105},done=>{
+    if(done)stretch.set(withTiming(1,{duration:110}));
+   }));
+  }
   x.set(withTiming(index*step,{duration:reduceMotion?0:215},done=>{
    if(done)scheduleOnRN(endMotion);
   }));
@@ -78,10 +84,15 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    didPan.set(true);
    scheduleOnRN(beginDrag);
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
+   stretch.set(1);
   })
   .onUpdate(event=>{
    if(cell.get()<=0)return;
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
+   if(!reduceMotion){
+    const travel=Math.abs(x.get()-lastCommitted.get()*cell.get())/cell.get();
+    stretch.set(1+Math.min(.32,travel*.18));
+   }
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
     previewSlot.set(slot);
@@ -93,6 +104,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
    lastCommitted.set(index);
    previewSlot.set(index);
+   stretch.set(withSpring(1,{damping:22,stiffness:260,overshootClamping:true}));
    scheduleOnRN(showPreview,index);
    if(reduceMotion){
     // Direct finger tracking is still permitted; avoid animated settle on release.
@@ -112,10 +124,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    // the Pressable selection animation with a rollback to the former cell.
    if(success||!activated)return;
    scheduleOnRN(showPreview,lastCommitted.get());
+   stretch.set(withSpring(1,{damping:22,stiffness:260}));
    x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
     done=>{if(done)scheduleOnRN(endMotion);}));
   });
- const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
+ const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()},{scaleX:stretch.get()}]}));
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',
@@ -125,7 +138,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
     style={[{position:'absolute',top:2,left:mode==='bottom'?3:4,
      width:Math.max(0,step-(mode==='bottom'?6:8)),height:height-4,
      borderRadius:(height-4)/2,overflow:'hidden'},indicator]}>
-    <SlidingSelectionFill moving={moving&&!reduceMotion} persistent nativeMaterial={material}
+    <SlidingSelectionFill moving={moving&&!reduceMotion} nativeMaterial={material}
      radius={(height-4)/2} style={{flex:1,borderRadius:(height-4)/2}}/>
    </Animated.View>}
    <View style={{flexDirection:'row',height:'100%'}}>

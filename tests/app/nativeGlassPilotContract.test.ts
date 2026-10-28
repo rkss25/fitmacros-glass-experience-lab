@@ -35,7 +35,7 @@ test('the pilot compares Regular and Clear using the production material owner',
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(pilot,/const \[material,setMaterial\]=useState<PilotStyle>\('regular'\)/);
  assert.match(pilot,/material=\{material\} contrastBackdrop=\{contrast\}/);
- assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} persistent nativeMaterial=\{material\}/);
+ assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
  assert.match(glass,/return <FlatSelectionFill/);
 });
