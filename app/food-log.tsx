@@ -14,7 +14,7 @@ import {MatteAction} from '../src/ui/MatteAction';
 import {FlatIconAction} from '../src/ui/FlatIconAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill,radii} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
 
@@ -113,7 +113,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
      style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
     {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
-     style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22}}>
+     style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:radii.button}}>
       <X color="#7F8B85" size={19}/>
     </FlatIconAction>}
    </View>
@@ -177,7 +177,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
       </View>
-      <View style={{backgroundColor:fixedModalCardFill,borderRadius:17,padding:16,gap:11}}>
+      <View style={{backgroundColor:fixedModalCardFill,borderRadius:radii.listRow,padding:16,gap:11}}>
        <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
         {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>

@@ -132,13 +132,11 @@ function NavBar({active}:{active:string}){
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
- // The selected material stays flat off-iOS; only its silhouette stretches as it glides.
+ // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
  const navGrowthX=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
- const stretch=position.interpolate({inputRange:[0,.5,1,1.5,2,2.5,3],
-  outputRange:[1,1.20,1,1.20,1,1.20,1],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
@@ -156,7 +154,7 @@ function NavBar({active}:{active:string}){
        onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
      </View>:
      <>    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
-     height:57,borderRadius:29,transform:[{translateX},{scaleX:stretch}]}}>
+     height:57,borderRadius:29,transform:[{translateX}]}}>
      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
       style={{flex:1,borderRadius:29}}/>
     </Animated.View>

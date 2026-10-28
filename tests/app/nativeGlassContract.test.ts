@@ -55,7 +55,7 @@ test('flat-rest and moving-glass selectors share one authority',()=>{
  const diary=source('src/ui/DayCarousel.tsx');
  assert.match(glass,/export function FlatSelectionFill/);
  assert.match(glass,/export function SlidingSelectionFill/);
- assert.match(glass,/if\(moving&&!reduced\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
  assert.match(glass,/shadowOpacity:0,elevation:0/);
  assert.match(glass,/navigation:/);
  assert.match(glass,/solidAccent:/);

@@ -34,14 +34,16 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
 test('the native indicator rests flat and becomes glass only during motion',()=>{
  const selector=src('src/ui/NativeScrubTabs.ios.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
- assert.match(selector,/SlidingSelectionFill moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.match(selector,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
  assert.doesNotMatch(selector,/<GlassView/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
  assert.match(glass,/return <FlatSelectionFill/);
- assert.match(glass,/<GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
+ assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
  assert.doesNotMatch(selector,/tintColor=/);
- assert.match(glass,/if\(moving&&!reduced\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\} colorScheme=/);
+ assert.match(selector,/glassOpacity\.set\(withTiming\(1,\{duration:55\}\)\)/);
+ assert.doesNotMatch(selector,/stretch\.set\(|scaleX:stretch/);
  assert.doesNotMatch(glass,/tintColor=\{isDark\?'#55555B':'#D1D4D8'\}/);
 });
 

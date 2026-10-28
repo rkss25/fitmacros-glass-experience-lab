@@ -5,7 +5,7 @@ import {Shell,useMoreNavigation} from './Shell';
 import {useAppearance} from './appearance';
 import {PageHeader} from './PageHeader';
 import {MatteAction} from './MatteAction';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,flatCardSurface,spacing,radii} from './tokens';
 
 export function SettingsPage({route,title,children,action}:{
  route:string;title:string;children:React.ReactNode;action?:{label:string;onPress:()=>void};
@@ -21,7 +21,7 @@ export function SettingsCard({title,children}:{
  title?:string;children:React.ReactNode;
 }){
  useAppearance();
- return <View style={{...flatCardSurface,padding:spacing.lg,borderRadius:24,gap:spacing.md}}>
+ return <View style={{...flatCardSurface,padding:spacing.lg,borderRadius:radii.panel,gap:spacing.md}}>
   {title&&<Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>}
   {children}
  </View>;
@@ -38,7 +38,7 @@ export function SettingsNavigationRow({title,onPress,testID}:{
  useAppearance();
  return <MatteAction kind="row" immediate label={title} onPress={onPress} testID={testID}
   style={{minHeight:48,flexDirection:'row',alignItems:'center',
-   paddingHorizontal:spacing.md,paddingVertical:spacing.sm,borderRadius:13,gap:spacing.md}}>
+   paddingHorizontal:spacing.md,paddingVertical:spacing.sm,borderRadius:radii.row,gap:spacing.md}}>
   <Text style={{flex:1,fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
   <ChevronRight size={18} color={colors.quiet}/>
  </MatteAction>;

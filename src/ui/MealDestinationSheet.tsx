@@ -1,10 +1,10 @@
 import React,{useRef,useState} from 'react';
-import {Platform,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
-import {colors,fixedModalCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import {createSubmissionGate} from './submissionGate';
@@ -74,7 +74,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
-    <View testID="destination-calendar-card" style={{...fixedModalCardSurface,borderRadius:22,paddingHorizontal:spacing.sm,
+    <View testID="destination-calendar-card" style={{...fixedModalCardSurface,borderRadius:radii.card,paddingHorizontal:spacing.sm,
      paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
      <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
       <FlatIconAction label="Previous destination month"
@@ -119,7 +119,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
       <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
        label="Choose destination meals"
        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
-       style={{...fixedModalCardSurface,borderRadius:16,paddingHorizontal:spacing.md,
+       style={{...fixedModalCardSurface,borderRadius:radii.field,paddingHorizontal:spacing.md,
         height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
        <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
         fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
@@ -129,34 +129,13 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
        <ChevronDown size={19} color={colors.muted}/>
       </MatteAction>
      </View>
-     {Platform.OS==='ios'&&mealPickerOpen&&<View testID="destination-meal-inline-picker"
-      style={{...fixedModalCardSurface,borderRadius:17,overflow:'hidden',
-       paddingHorizontal:spacing.sm,paddingVertical:spacing.xs}}>
-      {mealOptions.map((value,index)=>{
-       const selected=selectedMeals.includes(value);
-       return <MatteAction key={value} kind="selection" surface="modal-card"
-        feedback="darken" pressMode={copy?'selection':'tap'} label={'Choose destination '+value}
-        accessibilityState={{selected}} testID={'destination-meal-'+value}
-        onPress={()=>toggleMeal(value)}
-        style={{minHeight:48,borderRadius:12,paddingHorizontal:spacing.sm,
-         borderTopWidth:index===0?0:1,borderTopColor:colors.line,
-         flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-        <Text style={{fontSize:14.5,fontWeight:selected?'600':'400',color:colors.ink}}>{value}</Text>
-        {selected&&<Check size={18} color={colors.accent}/>}
-       </MatteAction>;
-      })}
-      {copy&&<MatteAction label="Done selecting meals" immediate onPress={()=>setMealPickerOpen(false)}
-       style={{minHeight:43,alignSelf:'flex-end',paddingHorizontal:12}}>
-       <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Done</Text>
-      </MatteAction>}
-     </View>}
      <Text testID="destination-count" numberOfLines={2}
       style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>
     </View>
    </View>
   </FixedModal>
-  <FloatingModal visible={Platform.OS!=='ios'&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
+  <FloatingModal visible={visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
    placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
    estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
    testID="destination-meal-floating-picker">
@@ -166,7 +145,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      return <MatteAction kind="selection" surface="floating" feedback="darken" pressMode={copy?'selection':'tap'} key={value} testID={'destination-meal-'+value}
       accessibilityRole="button" label={'Choose destination '+value}
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
-      style={{minHeight:46,borderRadius:12,paddingHorizontal:11,
+      style={{minHeight:46,borderRadius:radii.floatingOption,paddingHorizontal:11,
        flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
       <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
        color:colors.ink}}>{value}</Text>

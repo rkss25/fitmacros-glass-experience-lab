@@ -12,7 +12,7 @@ test('FixedModal uses 90% native iOS and keeps 95% web/Android viewport geometry
  assert.doesNotMatch(modal,/compactHeight/);
  assert.match(modal,/height:sheetHeight,width:'100%'/);
  assert.match(modal,/justifyContent:'flex-end'/);
- assert.match(modal,/borderTopLeftRadius:28,borderTopRightRadius:28/);
+ assert.match(modal,/borderTopLeftRadius:radii\.fixedModalTop,borderTopRightRadius:radii\.fixedModalTop/);
  assert.match(modal,/backgroundColor:fixedModalFill/);
  assert.match(modal,/paddingBottom:Math\.max\(insets\.bottom,8\)/);
  assert.match(modal,/onRequestClose=\{dismiss\}/);
@@ -36,8 +36,8 @@ test('Copy/Move destination actions, selection and anchored meal picker are pres
  assert.match(s,/const valid=count>0&&\(copy\?copies>0/);
  assert.match(s,/if\(!valid\|\|gate\.current\.locked\)return;/);
  assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\|\|saving\}/);
- assert.match(s,/<FloatingModal visible=\{Platform\.OS!=='ios'&&mealPickerOpen\}/);
- assert.match(s,/testID="destination-meal-inline-picker"/);
+ assert.match(s,/<FloatingModal visible=\{visible&&mealPickerOpen\}/);
+ assert.doesNotMatch(s,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
  assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.match(s,/accessibilityState=\{\{selected\}\}/);
 });

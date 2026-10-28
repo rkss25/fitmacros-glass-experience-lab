@@ -9,7 +9,7 @@ import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
-import {colors,fixedModalCardSurface,searchFieldFill,spacing} from './tokens';
+import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
 
 export type PersonalKind='Foods'|'Recipes'|'Meals';
@@ -138,7 +138,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     {query!==''&&<FlatIconAction label="Clear ingredient search" onPress={()=>setQuery('')}
      style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}><X size={19} color={colors.muted}/></FlatIconAction>}
    </View>
-   <View style={{...fixedModalCardSurface,borderRadius:20,paddingHorizontal:14}}>
+   <View style={{...fixedModalCardSurface,borderRadius:radii.innerCard,paddingHorizontal:14}}>
     {results.slice(0,30).map((food,i)=><MatteAction kind="row" surface="modal-card" feedback="darken"
      key={food.id} label={'Add '+(food.source==='Personal recipe'?'recipe ':'ingredient ')+food.name} testID={'ingredient-result-'+food.id}
      onPress={()=>{
@@ -158,7 +158,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   </View>:<View style={{gap:spacing.md}}>
    <Field label={isFood?'Food name':type==='recipe'?'Recipe name':'Meal name'} value={name}
     onChangeText={setName} placeholder={isFood?'e.g. Homemade granola':type==='recipe'?'e.g. Scrambled eggs':'e.g. Breakfast plate'}/>
-   {isFood?<View style={{...fixedModalCardSurface,borderRadius:20,padding:spacing.md,gap:spacing.md}}>
+   {isFood?<View style={{...fixedModalCardSurface,borderRadius:radii.innerCard,padding:spacing.md,gap:spacing.md}}>
     <Field label="Serving weight (g)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
     {([['Calories (kcal)',calories,setCalories],['Protein (g)',protein,setProtein],
       ['Carbohydrates (g)',carbs,setCarbs],['Total Fat (g)',fat,setFat]] as const)

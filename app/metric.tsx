@@ -12,7 +12,7 @@ import {NativeScrubTabs} from '../src/ui/NativeScrubTabs';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
-import {cardFill,flatTrackFill,colors,metricColor,spacing} from '../src/ui/tokens';
+import {cardFill,flatTrackFill,colors,metricColor,spacing,radii} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
 import {PeriodNavPill} from '../src/ui/PeriodNavPill';
 import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
@@ -36,7 +36,7 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
    {row.percent.toFixed(1)}%
   </Text>
  </View>;
- return <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.sm}}>
+ return <View style={{backgroundColor:cardFill,borderRadius:radii.panel,padding:spacing.base,gap:spacing.sm}}>
   <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Food Contributors</Text>
   <View style={{flexDirection:'row',gap:spacing.sm,paddingBottom:spacing.xs}}>
    <Text style={{flex:1,fontSize:11.5,color:colors.muted}}>Food</Text>
@@ -124,8 +124,6 @@ export default function MetricDetail(){
  const isNutrient=nutrientKeys.includes(metricKey as NutrientKey);
  const longName=nutrientDisplayLabel(metricKey,'full');
  const segmentWidth=Math.max(0,(pillWidth-8)/3);
- const segmentStretch=slide.interpolate({inputRange:[0,.5,1,1.5,2],
-  outputRange:[1,1.18,1,1.18,1],extrapolate:'clamp'});
  const combo=macroDistribution(intervalEntries);
  const nextAnchor=shiftPeriodAnchor(viewAnchor,period,1);
  const canNext=nextAnchor<=today;
@@ -162,7 +160,7 @@ export default function MetricDetail(){
    {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
     height:41,width:segmentWidth,borderRadius:22,
     transform:[{translateX:slide.interpolate({inputRange:[0,2],
-     outputRange:[0,segmentWidth*2]})},{scaleX:segmentStretch}]}}>
+     outputRange:[0,segmentWidth*2]})}]}}>
     <SlidingSelectionFill radius={22} moving={indicatorMoving} testID="period-active-selection"
      style={{flex:1,borderRadius:22}}/>
    </Animated.View>}
@@ -171,7 +169,7 @@ export default function MetricDetail(){
      setViewAnchor(anchor);setSelectedIndex(null);}}/>)}
   </View>}
 
-  <View style={{backgroundColor:cardFill,borderRadius:24,padding:spacing.base,gap:spacing.md}}>
+  <View style={{backgroundColor:cardFill,borderRadius:radii.panel,padding:spacing.base,gap:spacing.md}}>
    <View style={{gap:5,minHeight:145}}>
     <Text style={{fontSize:12,color:colors.muted}}>
      {metricKey==='streak'?'Current Streak':canTrend?'Average per Day':'Current Profile Value'}

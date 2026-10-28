@@ -1,7 +1,15 @@
 import type {ViewStyle} from 'react-native';
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
-export const radii={button:22,card:22,sheet:30} as const;
+/** Canonical semantic radii: sibling roles match across all screens while
+ * circles and pills derive their curve from physical dimensions.
+ * A floating option follows its 23pt parent inset by 6pt.
+ */
+export const radii={
+ button:22,card:22,sheet:30,
+ fixedModalTop:28,floating:23,floatingInset:6,floatingOption:17,
+ field:16,innerCard:20,row:13,listRow:17,panel:24
+} as const;
 export const widgetHeight={daily:112,insights:174,combined:180} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.

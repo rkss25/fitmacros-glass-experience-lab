@@ -1,7 +1,7 @@
 import React from 'react';
 import {Animated,Platform,Pressable,type ViewStyle} from 'react-native';
 import {useAppearance} from './appearance';
-import {mattePaint,type MatteKind,type MatteSurface,type MatteFeedback} from './tokens';
+import {mattePaint,radii,type MatteKind,type MatteSurface,type MatteFeedback} from './tokens';
 import {useMattePress,type MattePressMode} from './useMattePress';
 export type {MatteKind,MatteSurface,MatteFeedback} from './tokens';
 
@@ -41,7 +41,9 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
   disabled={disabled} onPressIn={tap?trigger:undefined}
   onPressOut={tap?release:undefined}
   onPress={()=>immediate||!tap?onPress():runAction(onPress)}
-  style={[kind==='row'&&feedback==='darken'?{borderRadius:16,overflow:'hidden'}:null,
+  style={[kind==='row'&&feedback==='darken'?{borderRadius:radii.field,overflow:'hidden'}:null,
+   (kind==='row'||kind==='selection')&&surface==='floating'&&indicatorSize===undefined?
+    {borderRadius:radii.floatingOption}:null,
    style,{backgroundColor:indicatorSize?'transparent':color},nativeTapStyle,disabled&&{opacity:.42}]}>
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,

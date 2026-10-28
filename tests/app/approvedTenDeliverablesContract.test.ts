@@ -58,9 +58,10 @@ test('bottom and period selectors are flat at rest and glass only in motion',()=
  const app=code('app/metric.tsx');
  assert.match(ios,/previewIndex\?\?selectedIndex/);
  assert.match(ios,/scheduleOnRN\(showPreview,slot\)/);
- assert.match(ios,/moving=\{moving&&!reduceMotion\} nativeMaterial=\{material\}/);
+ assert.match(ios,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.match(ios,/opacity:glassOpacity\.get\(\)/);
  assert.match(glass,/persistent:_persistent=false/);
- assert.match(glass,/if\(moving&&!reduced\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.match(shell,/NativeScrubTabs mode="bottom"/);
  assert.match(app,/NativeScrubTabs mode="period"/);
@@ -83,5 +84,7 @@ test('Library is user curated and ingredient search remains inside one FixedModa
  assert.match(editor,/setParts\(old=>/);
  assert.match(state,/saveUserCollection:/);
  assert.match(log,/collectionAsFood\(item/);
- assert.match(code('src/ui/MealDestinationSheet.tsx'),/destination-meal-inline-picker/);
+ const picker=code('src/ui/MealDestinationSheet.tsx');
+ assert.match(picker,/<FloatingModal visible=\{visible&&mealPickerOpen\}/);
+ assert.doesNotMatch(picker,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
 });

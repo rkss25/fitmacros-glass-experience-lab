@@ -12,7 +12,7 @@ import {simulatorPrintHtml} from '../src/ui/simulatorReport';
 import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
 import {ChoiceOptions,Field} from '../src/ui/kit';
 import {MatteAction} from '../src/ui/MatteAction';
-import {colors,flatCardSurface,spacing} from '../src/ui/tokens';
+import {colors,flatCardSurface,spacing,radii} from '../src/ui/tokens';
 
 const activityOptions=[
  {value:'sedentary',label:'Sedentary'},{value:'light',label:'Light'},
@@ -20,7 +20,7 @@ const activityOptions=[
 ] as const;
 const labelStyle=()=>({fontSize:12,color:colors.muted});
 function Surface({title,action,children}:{title:string;action?:React.ReactNode;children:React.ReactNode}){
- return <View style={{...flatCardSurface,borderRadius:24,padding:spacing.lg,gap:spacing.md}}>
+ return <View style={{...flatCardSurface,borderRadius:radii.panel,padding:spacing.lg,gap:spacing.md}}>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
    <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink,flexShrink:1}}>{title}</Text>
    {action}

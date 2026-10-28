@@ -33,3 +33,7 @@ No giant UI kit by default, gratuitous gradient, blurred content overlay or imag
 
 ## Example
 FormField shows label, input, error and focus in compact mobile and spacious desktop.
+
+## Approved global radius contract — 28 October 2026
+
+Reusable roles use canonical `radii` in `src/ui/tokens.ts`: floating =23, floatingInset=6, floatingOption=17, fixedModalTop=28, card=22, panel=24, field=16, innerCard=20, listRow=17, row=13; size-driven pills/circles follow their own geometry. Migrate equivalent consumers and inspect nested curves (parent minus inset), not blanket numeric replacements. The anchored dropdown is FloatingModal across iOS/web/PWA/Android. Visual consistency still requires device and screenshot QA.

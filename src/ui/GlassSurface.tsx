@@ -150,22 +150,17 @@ export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps
  return <View {...props} style={[{backgroundColor:flatSelectionColor,borderRadius:radius,
   borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
-/** One selector material owner: flat silver at rest on every platform;
- * expressive glass during travel. Native iOS uses the real system effect;
- * web, mobile web, PWA and Android use the existing glass approximation.
- * The legacy 'persistent' prop is retained but cannot force glass at rest.
+/** Only native iOS may reveal the real glass while moving.
+ * Web/mobile web/PWA/Android retain the same flat silver material throughout
+ * the existing glide. The persistent parameter is legacy compatibility.
  */
 export function SlidingSelectionFill({moving,persistent:_persistent=false,radius=radii.button,nativeMaterial='regular',style,...props}:
  ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
- if(moving&&!reduced){
-  if(canNativeGlass){
-   return <GlassView {...props} glassEffectStyle={nativeMaterial} colorScheme={isDark?'dark':'light'}
-    isInteractive={false} style={[{borderRadius:radius},style]}/>;
-  }
-  return <GlassSurface {...props} variant="tabHighlight" radius={radius} halo={false}
-   style={[{borderRadius:radius,overflow:'hidden'},style]}/>;
+ if(canNativeGlass&&!reduced&&moving){
+  return <GlassView {...props} glassEffectStyle={nativeMaterial} colorScheme={isDark?'dark':'light'}
+   isInteractive={false} style={[{borderRadius:radius},style]}/>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }

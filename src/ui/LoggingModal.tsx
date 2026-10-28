@@ -11,7 +11,7 @@ import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {fixedModalCardFill,colors,searchFieldFill} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -149,14 +149,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    scrollContent={false} testID="logging-fixed-modal">
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
-      {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:20,padding:14,gap:9}}>
+      {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
        <Text style={{fontSize:11,color:colors.muted}}>Source: {part.food.source}</Text>
        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
         <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
         <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
          value={grams[i]??String(defaultLogAmount(part.food))} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
-         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:16,textAlign:'center',fontSize:17,color:colors.ink}}/>
+         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:radii.field,textAlign:'center',fontSize:17,color:colors.ink}}/>
        </View>
        <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,measuredToGrams(
         Number(grams[i]??defaultLogAmount(part.food)),foodMeasureUnit(part.food),part.food.gramsPerMl)||0))}/>
@@ -200,7 +200,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" feedback="darken"
         label={'Choose '+food.name} onPress={()=>select(food)}
-        style={{padding:12,minHeight:60,marginBottom:6,borderRadius:17,justifyContent:'center',gap:4}}>
+        style={{padding:12,minHeight:60,marginBottom:6,borderRadius:radii.listRow,justifyContent:'center',gap:4}}>
         <FoodResultContent presentation="compact" food={food}
          nutrients={makeNutrients(food,measuredToGrams(
           defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>

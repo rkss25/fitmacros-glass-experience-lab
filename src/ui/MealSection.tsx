@@ -5,7 +5,7 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,flatCardSurface,spacing,radii} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 
@@ -50,7 +50,7 @@ function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
  label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;
 }){
  return <MatteAction label={accessibilityLabel} kind="row" surface="floating" feedback="darken" onPress={onPress}
-  style={{minHeight:50,borderRadius:13,paddingHorizontal:11,
+  style={{minHeight:50,borderRadius:radii.floatingOption,paddingHorizontal:11,
    flexDirection:'row',alignItems:'center',gap:11}}>
   <Icon size={18} strokeWidth={1.9} color={color}/>
   <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
@@ -129,7 +129,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   <FloatingModal visible={menuOpen||entryMenu!==null} placement="anchored"
    anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
    estimatedHeight={178} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
-   <View style={{gap:2,padding:2}}>
+   <View style={{gap:2}}>
     {menuItems.map(item=><MenuAction key={item.label} {...item} onPress={item.action}/>)}
    </View>
   </FloatingModal>

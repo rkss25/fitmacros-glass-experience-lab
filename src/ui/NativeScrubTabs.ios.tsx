@@ -4,7 +4,7 @@ import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
 import {scheduleOnRN} from 'react-native-worklets';
 import {NotebookPen} from 'lucide-react-native';
-import {SlidingSelectionFill} from './GlassSurface';
+import {SlidingSelectionFill,FlatSelectionFill} from './GlassSurface';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 
@@ -26,7 +26,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [previewIndex,setPreviewIndex]=useState<number|null>(null);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
- const stretch=useSharedValue(1);
+ const glassOpacity=useSharedValue(0);
  const previewSlot=useSharedValue(selectedIndex);
  // Gesture-owned suppression: unlike scheduled React state, this is set synchronously
  // by the UI-thread Pan and cleared only by a genuinely new Pressable touch.
@@ -40,15 +40,20 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const measure=(value:number)=>{
   if(width===value)return;
   const next=value/count;
-  cell.set(next);lastCommitted.set(selectedIndex);previewSlot.set(selectedIndex);x.set(selectedIndex*next);stretch.set(1);
+  cell.set(next);lastCommitted.set(selectedIndex);previewSlot.set(selectedIndex);x.set(selectedIndex*next);glassOpacity.set(0);
   setWidth(value);
  };
  useEffect(()=>{
   if(width<=0||dragging||moving)return;
+  const previous=lastCommitted.get();
   lastCommitted.set(selectedIndex);
   previewSlot.set(selectedIndex);
-  x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200}));
- },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x]);
+  if(!reduceMotion&&previous!==selectedIndex)
+   glassOpacity.set(withTiming(1,{duration:55}));
+  x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200},done=>{
+   if(done)glassOpacity.set(withTiming(0,{duration:reduceMotion?0:70}));
+  }));
+ },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x,glassOpacity]);
  const beginDrag=()=>{
   setDragging(true);
   setMoving(!reduceMotion);
@@ -68,12 +73,13 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   setPreviewIndex(index);
   if(!reduceMotion){
    setMoving(true);
-   stretch.set(withTiming(1.24,{duration:105},done=>{
-    if(done)stretch.set(withTiming(1,{duration:110}));
-   }));
+   glassOpacity.set(withTiming(1,{duration:55}));
   }
   x.set(withTiming(index*step,{duration:reduceMotion?0:215},done=>{
-   if(done)scheduleOnRN(endMotion);
+   if(done){
+    glassOpacity.set(withTiming(0,{duration:reduceMotion?0:70}));
+    scheduleOnRN(endMotion);
+   }
   }));
   choose(index);
  };
@@ -84,15 +90,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    didPan.set(true);
    scheduleOnRN(beginDrag);
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-   stretch.set(1);
+   glassOpacity.set(reduceMotion?0:1);
   })
   .onUpdate(event=>{
    if(cell.get()<=0)return;
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-   if(!reduceMotion){
-    const travel=Math.abs(x.get()-lastCommitted.get()*cell.get())/cell.get();
-    stretch.set(1+Math.min(.32,travel*.18));
-   }
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
     previewSlot.set(slot);
@@ -104,16 +106,19 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
    lastCommitted.set(index);
    previewSlot.set(index);
-   stretch.set(withSpring(1,{damping:22,stiffness:260,overshootClamping:true}));
    scheduleOnRN(showPreview,index);
    if(reduceMotion){
     // Direct finger tracking is still permitted; avoid animated settle on release.
     x.set(index*cell.get());
+    glassOpacity.set(0);
     scheduleOnRN(endMotion);
    }else{
     x.set(withSpring(index*cell.get(),{
      damping:25,stiffness:260,mass:.92,overshootClamping:true
-    },done=>{if(done)scheduleOnRN(endMotion);}));
+    },done=>{if(done){
+     glassOpacity.set(withTiming(0,{duration:70}));
+     scheduleOnRN(endMotion);
+    }}));
    }
    scheduleOnRN(choose,index);
   })
@@ -124,11 +129,14 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    // the Pressable selection animation with a rollback to the former cell.
    if(success||!activated)return;
    scheduleOnRN(showPreview,lastCommitted.get());
-   stretch.set(withSpring(1,{damping:22,stiffness:260}));
    x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
-    done=>{if(done)scheduleOnRN(endMotion);}));
+    done=>{if(done){
+     glassOpacity.set(withTiming(0,{duration:reduceMotion?0:70}));
+     scheduleOnRN(endMotion);
+    }}));
   });
- const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()},{scaleX:stretch.get()}]}));
+ const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
+ const glassLayer=useAnimatedStyle(()=>({opacity:glassOpacity.get()}));
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',
@@ -138,8 +146,14 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
     style={[{position:'absolute',top:2,left:mode==='bottom'?3:4,
      width:Math.max(0,step-(mode==='bottom'?6:8)),height:height-4,
      borderRadius:(height-4)/2,overflow:'hidden'},indicator]}>
-    <SlidingSelectionFill moving={moving&&!reduceMotion} nativeMaterial={material}
-     radius={(height-4)/2} style={{flex:1,borderRadius:(height-4)/2}}/>
+    <FlatSelectionFill radius={(height-4)/2}
+     style={{flex:1,borderRadius:(height-4)/2}}/>
+    <Animated.View pointerEvents="none" testID="native-scrub-glass-layer"
+     style={[{position:'absolute',top:0,bottom:0,left:0,right:0,
+      borderRadius:(height-4)/2,overflow:'hidden'},glassLayer]}>
+     <SlidingSelectionFill moving nativeMaterial={material}
+      radius={(height-4)/2} style={{flex:1,borderRadius:(height-4)/2}}/>
+    </Animated.View>
    </Animated.View>}
    <View style={{flexDirection:'row',height:'100%'}}>
     {items.map((item,index)=>{

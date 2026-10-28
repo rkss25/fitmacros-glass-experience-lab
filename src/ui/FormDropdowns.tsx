@@ -2,7 +2,7 @@ import React,{useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {FloatingModal} from './ModalPresentation';
-import {colors,flatCardSurface,spacing} from './tokens';
+import {colors,flatCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import type {Rect} from './modalGeometry';
@@ -43,7 +43,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
    <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken" pressMode="tap"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
     onPress={()=>{onChange(option.value);setOpen(false);}}
-    style={{minHeight:49,borderRadius:12,paddingHorizontal:12,justifyContent:'center'}}>
+    style={{minHeight:49,borderRadius:radii.floatingOption,paddingHorizontal:12,justifyContent:'center'}}>
     <Text style={{color:colors.ink,fontWeight:option.value===value?'700':'500'}}>{option.label}</Text>
    </MatteAction>)}</View>
   </FloatingModal>

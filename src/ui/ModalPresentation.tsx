@@ -7,7 +7,7 @@ import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStreng
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
-import {colors,fixedModalElevation,fixedModalFill,spacing} from './tokens';
+import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {LiquidAccentAction} from './LiquidAccentAction';
 import {useAppearance} from './appearance';
 import {motion} from './interactionMotion';
@@ -129,10 +129,10 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
      backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
-    style={[position,{borderRadius:23,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
-    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={23} style={{width:'100%',borderRadius:23,
+    style={[position,{borderRadius:radii.floating,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
+    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} style={{width:'100%',borderRadius:radii.floating,
      maxHeight:placementInfo?.height??maxHeight}}>
-     <View style={{borderRadius:23,overflow:'hidden',padding:open?6:spacing.base}}>
+     <View style={{borderRadius:radii.floating,overflow:'hidden',padding:open?radii.floatingInset:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
@@ -246,15 +246,15 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
       backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
     <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
-     borderTopLeftRadius:28,borderTopRightRadius:28,
+     borderTopLeftRadius:radii.fixedModalTop,borderTopRightRadius:radii.fixedModalTop,
      backgroundColor:fixedModalFill,
      shadowColor:'#000000',shadowOffset:{width:0,height:-5},
      shadowOpacity:isDark?fixedModalElevation.darkShadowOpacity:0,
      shadowRadius:isDark?fixedModalElevation.darkShadowRadius:0,
      elevation:isDark?10:0,
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
-     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:28,
-      borderTopRightRadius:28,overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
+     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:radii.fixedModalTop,
+      borderTopRightRadius:radii.fixedModalTop,overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={e=>{
