@@ -75,6 +75,23 @@ function toPacked(food,source){
  if(!Number.isSafeInteger(food.fdcId))throw Error('Invalid USDA FDC ID');
  return [food.fdcId,name,source.type==='FNDDS'?1:0,values];
 }
+async function fetchOfficialArchive(url){
+ let error;
+ for(let attempt=1;attempt<=4;attempt++){
+  try{
+   const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return Buffer.from(await response.arrayBuffer());
+  }catch(cause){
+   error=cause;
+   if(attempt===4)break;
+   const delayMs=1500*attempt*attempt;
+   console.warn('USDA source temporarily unavailable (attempt '+attempt+'/4). Retrying in '+delayMs+'ms.');
+   await new Promise(resolve=>setTimeout(resolve,delayMs));
+  }
+ }
+ throw Error('Official USDA archive unavailable: '+url+'; '+String(error));
+}
 async function run(){
  if(existsSync(OUT)&&existsSync(MANIFEST)&&process.env.FITMACROS_FORCE_USDA!=='1'){
   const data=JSON.parse(readFileSync(MANIFEST,'utf8'));
@@ -87,9 +104,7 @@ async function run(){
  const byId=new Map(),rawArchives=[];
  for(const source of SAMPLES){
   console.log('Fetching frozen '+source.release+' bulk archive');
-  const response=await fetch(source.url,{signal:AbortSignal.timeout(120000)});
-  if(!response.ok)throw Error(source.url+' HTTP '+response.status);
-  const bytes=Buffer.from(await response.arrayBuffer());
+  const bytes=await fetchOfficialArchive(source.url);
   const zipSha256=createHash('sha256').update(bytes).digest('hex');
   const unzipped=extractFirstEntry(bytes);
   const root=JSON.parse(unzipped.toString('utf8'))[source.root];
