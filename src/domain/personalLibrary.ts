@@ -1,5 +1,14 @@
 import {nutrientKeys,type Food,type NutrientKey} from './types';
 
+/** Personal Foods and reference ingredients are building blocks, not FNDDS
+ * prepared dishes. The full USDA dataset remains available to food logging.
+ * SR Legacy may include prepared staples usable as ingredients (e.g. rice).
+ */
+export function ingredientReferenceFoods(foods:readonly Food[]):Food[]{
+ return foods.filter(food=>food.source==='Personal food'||food.curated===true||
+  food.source.startsWith('USDA SR Legacy'));
+}
+
 export type LibraryKind='recipe'|'meal';
 /** Recipe components are raw foods; meals may combine recipes with individual foods. */
 export type LibraryIngredient={foodId:string;grams:number;recipeId?:never}|{recipeId:string;grams:number;foodId?:never};

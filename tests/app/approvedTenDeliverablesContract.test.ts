@@ -35,8 +35,8 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  const fixed=code('src/ui/ModalPresentation.tsx');
  const geometry=code('src/ui/headerMaterialMath.ts');
  assert.match(shell,/const headerBottom=Math\.max\(insets.top,8\)\+74/);
- assert.match(shell,/contentTop=nativeHeader\?headerBottom\+14:/);
- assert.match(shell,/borderBottomWidth:nativeHeader&&scrollY>8\?1:0/);
+ assert.match(shell,/contentTop=stickyHeader\?headerBottom\+16:/);
+ assert.match(shell,/borderBottomWidth:1,borderBottomColor:colors\.line/);
  assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
  assert.match(fixed,/headerHeight=Platform.OS==='ios'\?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT/);
  assert.match(fixed,/paddingTop:contentInset/);

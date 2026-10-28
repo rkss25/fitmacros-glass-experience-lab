@@ -39,4 +39,7 @@ test('header material begins above the title and continues below the full 74pt r
  const insights=readFileSync('app/insights.tsx','utf8');
  assert.doesNotMatch(insights,/useShellScrollProgress/);
  assert.match(insights,/contextAction=\{\{label:'Edit widgets'/);
+ // Existing major-screen action-pill shrink remains part of the approved interaction.
+ assert.match(shell,/scrollProgress>=\.65/);
+ assert.match(shell,/compactAction\?renderCompact\(\):buttons\.map\(renderButton\)/);
 });

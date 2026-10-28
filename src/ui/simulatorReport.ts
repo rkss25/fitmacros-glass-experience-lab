@@ -3,14 +3,14 @@ import type {ScenarioInputs,ProjectionResult} from '../domain/scenarioProjection
 type Pair=readonly [string,string];
 export type SimulatorReport={
  scenario:ScenarioInputs;projection:ProjectionResult;
- summary:ReadonlyArray<Pair>;influences:ReadonlyArray<Pair>;guide:ReadonlyArray<string>;
+ summary:readonly Pair[];influences:readonly Pair[];guide:readonly string[];
 };
 const htmlEntities:Record<string,string>={
  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
 };
 const esc=(s:string)=>s.replace(/[&<>"']/g,char=>htmlEntities[char]??char);
 const paragraph=(text:string)=>'<p>'+esc(text)+'</p>';
-const section=(title:string,items:ReadonlyArray<Pair>)=>
+const section=(title:string,items:readonly Pair[])=>
  '<h2>'+esc(title)+'</h2><div class="grid">'+items.map(([label,value])=>
  '<div><b>'+esc(value)+'</b><small>'+esc(label)+'</small></div>').join('')+'</div>';
 /** Same scenario inputs and projection result feed both screen and printable A4. */

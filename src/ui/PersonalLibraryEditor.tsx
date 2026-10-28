@@ -3,7 +3,7 @@ import {Text,TextInput,View} from 'react-native';
 import {ChevronLeft,Plus,Search,Trash2,X} from 'lucide-react-native';
 import {foodCatalog} from '../data/catalog';
 import type {Food,NutrientKey} from '../domain/types';
-import {collectionAsFood,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
+import {collectionAsFood,ingredientReferenceFoods,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
 import {searchFoods} from '../domain/logic';
 import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
@@ -39,7 +39,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  const [weightInputs,setWeightInputs]=useState<Record<number,string>>({});
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [deleting,setDeleting]=useState(false),[error,setError]=useState('');
- const rawSources=useMemo(()=>[...foods,...foodCatalog],[foods]);
+ const rawSources=useMemo(()=>ingredientReferenceFoods([...foods,...foodCatalog]),[foods]);
  const recipeOptions=useMemo(()=>collections.filter(item=>item.kind==='recipe').flatMap(recipe=>{
   const prepared=collectionAsFood(recipe,rawSources);
   return prepared?[prepared]:[];
@@ -177,7 +177,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
      {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>{type==='meal'?'Add recipes and individual foods to build a meal.':'Search ingredients and adjust each amount to match your recipe.'}</Text>}
      {parts.map((part,index)=>{
       const ingredient=sources.find(food=>food.id===(part.recipeId??part.foodId));
-      return <View key={part.foodId+'-'+index} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:54}}>
+      return <View key={(part.recipeId??part.foodId)+'-'+index} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:54}}>
        <View style={{flex:1}}><Text numberOfLines={2} style={{fontSize:14,color:colors.ink,fontWeight:'600'}}>{ingredient?.name??'Missing ingredient'}</Text>
         <Text style={{fontSize:12,color:colors.muted}}>{part.recipeId?'Recipe portion (g)':'Weight (g)'}</Text></View>
        <TextInput accessibilityLabel={'Weight for '+(ingredient?.name??'ingredient')}

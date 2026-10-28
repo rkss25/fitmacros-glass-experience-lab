@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useMemo,useState} from 'react';
 import {Platform,Share,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
 import {useAppearance} from '../src/ui/appearance';
@@ -117,10 +117,13 @@ export default function Simulator(){
  const {state}=useDemo();
  const currentTargets=useMemo(()=>targetsForDay(state.targets,dateKey()),[state.targets]);
  const baseline=useMemo(()=>scenarioFromProfile(state.profile,currentTargets),[state.profile,currentTargets]);
- const [scenario,setScenario]=useState<ScenarioInputs>(baseline);
+ // Scenario edits belong to the baseline they were created from. A profile/target
+ // update reveals a new baseline without a state-setting render effect.
+ const [scenarioDraft,setScenarioDraft]=useState<{baseline:ScenarioInputs;value:ScenarioInputs}|null>(null);
+ const scenario=scenarioDraft?.baseline===baseline?scenarioDraft.value:baseline;
+ const setScenario=(value:ScenarioInputs)=>setScenarioDraft({baseline,value});
  const [editing,setEditing]=useState(false);
  const [guideOpen,setGuideOpen]=useState(true);
- useEffect(()=>setScenario(baseline),[baseline]);
  const results=useMemo(()=>projectScenario(state.profile,scenario,baseline.calories),
   [state.profile,scenario,baseline.calories]);
  const editor=useFixedModalRetention(editing?scenario:null);

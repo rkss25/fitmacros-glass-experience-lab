@@ -41,7 +41,8 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
   disabled={disabled} onPressIn={tap?trigger:undefined}
   onPressOut={tap?release:undefined}
   onPress={()=>immediate||!tap?onPress():runAction(onPress)}
-  style={[style,{backgroundColor:indicatorSize?'transparent':color},nativeTapStyle,disabled&&{opacity:.42}]}>
+  style={[kind==='row'&&feedback==='darken'?{borderRadius:16,overflow:'hidden'}:null,
+   style,{backgroundColor:indicatorSize?'transparent':color},nativeTapStyle,disabled&&{opacity:.42}]}>
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,
     marginTop:-indicatorSize/2,marginLeft:-indicatorSize/2,borderRadius:indicatorSize/2,

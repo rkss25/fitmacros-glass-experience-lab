@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {collectionAsFood} from '../../src/domain/personalLibrary';
+import {collectionAsFood,ingredientReferenceFoods} from '../../src/domain/personalLibrary';
 import type {Food} from '../../src/domain/types';
 const a:Food={id:'a',name:'Egg',subtitle:'',source:'',sourceUrl:'',barcode:null,
  per100:{calories:140,protein:12,carbohydrates:1,total_fat:9,water:null}};
@@ -70,4 +70,13 @@ test('meal portions recalculate from the latest recipe without mutating meal ref
  assert.ok(previous&&updated);
  assert.notEqual(previous.per100.calories,updated.per100.calories);
  assert.equal(meal.ingredients[0]!.grams,100);
+});
+
+test('Library ingredient lookup excludes USDA prepared dishes but retains personal and reference foods',()=>{
+ const prepared:Food={...a,id:'prepared',source:'USDA FNDDS 2021–2023'};
+ const processed:Food={...a,id:'branded',source:'USDA Branded GDSN'};
+ const personal:Food={...a,id:'mine',source:'Personal food'};
+ const raw:Food={...a,id:'raw',source:'USDA SR Legacy 2018'};
+ const selected=ingredientReferenceFoods([prepared,processed,personal,raw]);
+ assert.deepEqual(selected.map(food=>food.id),['mine','raw']);
 });
