@@ -12,8 +12,8 @@ Repository: rkss25/fitmacros-glass-experience-lab; Workflow A, one guarded direc
 
 ## Ownership and exceptions
 
-- src/ui/LiquidPlusAction.ios.tsx — native Plus-only hold/pan and original-position glass deformation; no route or modal ownership.
-- src/ui/LiquidPlusAction.tsx — web/PWA/Android Plus-only press/touch deformation fallback, with existing usePressPop tap dispatch.
+- src/ui/LiquidPlusAction.ios.tsx — Plus-only system interactive glass, tap and hold-action suppression; no custom pan physics, routes or modal ownership.
+- src/ui/LiquidPlusAction.tsx and src/ui/plusDeformation.ts — web/PWA/Android bounded one-axis Plus deformation, shared glass grow/glow and existing usePressPop tap dispatch.
 - src/ui/LiquidAccentAction.tsx — ordinary accent-filled GlassControl wrapper for Check. The former native Plus/Check combined iOS override is retired.
 - src/ui/GlassSurface.tsx — the single shared resting/moving selector material; a blurred fallback only while moving, never a second pressed fill.
 - src/ui/NativeScrubTabs.ios.tsx, src/ui/Shell.tsx, app/metric.tsx — indicator geometry and wiring, with route and data behavior unchanged.
@@ -22,3 +22,14 @@ Repository: rkss25/fitmacros-glass-experience-lab; Workflow A, one guarded direc
 ## Verification boundary
 
 Source contract assertions cover owner separation, one-action semantics, flat/rest material, gesture and stretch implementation, preserved timing, and legacy negative cases. Executable TypeScript, lint, app tests, desktop/mobile browser visual interactions, Android behavior, native iOS gesture/material/device behavior and user's aesthetic sign-off require separately obtained evidence. A Vercel READY status alone does not establish UI correctness. No change to fitmacros-prod, schema, billing, camera, data or logging logic.
+
+## 28 October follow-up — native-first corrective approval
+
+The user rejected the oversized browser Plus seen after the first implementation. The previous two-axis 62% stretching and additional synthetic iOS pan/scale/glow are **superseded**. In particular, the previous iOS hold/pan owner described above must not be restored.
+
+- **Supported native iOS:** render the Plus using the system's interactive, accent-tinted `GlassView`, with no custom Pan recognizer, no independently animated scale/translation, and no overlaid fake glow. Apple's interactive material provides the basic organic grow/glow response and any available touch deformation. A long hold is prevented from accidentally invoking Log Food; a normal tap and an accessibility activation invoke the existing action once. Whether iOS reproduces FoodNoms' exact directional drag remains **unverified** until real iPhone testing.
+- **Native iOS fallback:** when Liquid Glass is unavailable or Reduce Transparency is enabled, use existing shared glass press feedback, rather than fabricate native liquid physics.
+- **Web/mobile web/PWA/Android:** keep the same basic glass grow/glow, but constrain the additional Plus-only drag deformation to a **maximum of 10% on one axis**, translating the drawn material by half that extension while keeping its original center glyph/touch target anchored. Do not allow independent simultaneous horizontal and vertical enlargement. Restore geometry on release, interruption, blur and disabled state. Respect reduced-motion settings.
+- **Unchanged:** Check/X/Back ownership, bottom navigation and period selectors, 285ms glide, modal actions, data state, layout and theme. Native-first is a guiding implementation principle, not authorization for unrelated rewrites.
+
+Verification must distinguish source assertions and bounded math tests from rendered browser/Android/iOS interactions. This corrective does not imply native/device visual acceptance.

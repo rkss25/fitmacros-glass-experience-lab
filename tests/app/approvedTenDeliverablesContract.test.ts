@@ -3,23 +3,25 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const code=(path:string)=>readFileSync(path,'utf8');
 
-test('only native Plus owns liquid drag while modal Check uses ordinary glass feedback',()=>{
+test('native Plus trusts Apple interactive material; Check keeps shared glass feedback',()=>{
  const ios=code('src/ui/LiquidPlusAction.ios.tsx');
  const fallback=code('src/ui/LiquidPlusAction.tsx');
  const accent=code('src/ui/LiquidAccentAction.tsx');
  const shell=code('src/ui/Shell.tsx');
  const modal=code('src/ui/ModalPresentation.tsx');
- assert.match(ios,/Gesture\.Race\(tap,pan\)/);
- assert.match(ios,/activateAfterLongPress\(320\)/);
- assert.match(ios,/stretchX\.set\(sx\);stretchY\.set\(sy\)/);
- assert.match(ios,/offsetX\.set\(Math\.sign\(dx\)/);
- assert.match(ios,/scheduleOnRN\(onPress\)/);
+ assert.match(ios,/isInteractive=\{!disabled\}/);
+ assert.match(ios,/glassEffectStyle="regular"/);
+ assert.match(ios,/tintColor=\{colors\.accent\}/);
+ assert.match(ios,/onPressIn=\{\(\)=>\{consumedHold\.current=false;trigger\(\);\}\}/);
+ assert.match(ios,/onPressOut=\{release\}/);
  assert.match(ios,/onAccessibilityAction=/);
+ assert.doesNotMatch(ios,/Gesture\.Race|activateAfterLongPress|useSharedValue|withSpring\(/);
  assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(accent,/<GlassControl label=\{label\}/);
+ assert.match(fallback,/usePressPop\(\{nativeGrowth:true\}\)/);
+ assert.match(fallback,/plusDeformation\(/);
  assert.doesNotMatch(shell,/plusHold&&<View|consumedPlusHold/);
- assert.doesNotMatch(fallback,/GestureDetector|react-native-reanimated/);
 });
 
 test('native glass buttons morph to labels instead of appending text to icon',()=>{

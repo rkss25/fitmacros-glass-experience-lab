@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('Plus owns the only anchored stretch gesture; Check uses the ordinary accent glass control',()=>{
+test('Plus defers to native iOS interactive glass and keeps one exclusive hold action',()=>{
  const shell=src('src/ui/Shell.tsx');
  const modal=src('src/ui/ModalPresentation.tsx');
- const plus=src('src/ui/LiquidPlusAction.ios.tsx');
+ const ios=src('src/ui/LiquidPlusAction.ios.tsx');
  const fallback=src('src/ui/LiquidPlusAction.tsx');
  const standard=src('src/ui/LiquidAccentAction.tsx');
  assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
@@ -14,17 +14,17 @@ test('Plus owns the only anchored stretch gesture; Check uses the ordinary accen
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.doesNotMatch(modal,/<LiquidPlusAction/);
  assert.match(standard,/<GlassControl label=\{label\}/);
- assert.doesNotMatch(standard,/Gesture\.Pan\(\)/);
- assert.match(plus,/Gesture\.Pan\(\)\.activateAfterLongPress\(320\)/);
- assert.match(plus,/Math\.sign\(dx\)\*\(sx-1\)\*size\/2/);
- assert.match(plus,/Math\.sign\(dy\)\*\(sy-1\)\*size\/2/);
- assert.match(plus,/\{scaleX:stretchX\.get\(\)\}/);
- assert.match(plus,/\{scaleY:stretchY\.get\(\)\}/);
- assert.match(plus,/scheduleOnRN\(onPress\)/);
- assert.match(fallback,/onLongPress=/);
- assert.match(fallback,/consumedHold\.current=true/);
+ assert.match(ios,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
+ assert.match(ios,/tintColor=\{colors\.accent\}/);
+ assert.match(ios,/usePressPop\(\{nativeGrowth:!useSystemGlass\}\)/);
+ assert.match(ios,/onLongPress=\{\(\)=>\{consumedHold\.current=true;\}\}/);
+ assert.match(ios,/if\(!consumedHold\.current\)runAction\(onPress\)/);
+ assert.doesNotMatch(ios,/GestureDetector|Gesture\.Pan|react-native-reanimated|scaleX|stretchX|offsetX/);
+ assert.match(fallback,/plusDeformation\(x-origin\.current\.x,y-origin\.current\.y,size\)/);
+ assert.match(fallback,/shine=\{shine\}/);
  assert.match(fallback,/if\(!consumedHold\.current\)runAction\(onPress\)/);
- assert.match(fallback,/pressRetentionOffset=/);
+ assert.match(fallback,/pressRetentionOffset=\{\{top:32,bottom:32,left:32,right:32\}\}/);
+ assert.doesNotMatch(fallback,/Math\.min\(\.62|scaleX:stretchX,scaleY:stretchY/);
 });
 
 test('both selectors settle to flat silver and switch to glass only while moving',()=>{
