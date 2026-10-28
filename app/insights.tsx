@@ -4,7 +4,7 @@ import {Platform,Pressable,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {normalizeInsightMetrics} from '../src/ui/widgetPresets';
 import {dateKey} from '../src/domain/logic';
-import {Shell,ScreenHeader,useShellScrollProgress} from '../src/ui/Shell';
+import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {MetricTile} from '../src/ui/MetricTile';
 import {metricDaily} from '../src/ui/metricMath';
@@ -13,12 +13,10 @@ import {colors,spacing} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {pressFeedback} from '../src/ui/interactionMotion';
 function InsightsEdit({onPress}:{onPress:()=>void}){
- const scroll=useShellScrollProgress()*170;
- const hidden=Math.max(0,Math.min(1,(scroll-38)/56));
  return <Pressable testID="insights-section-edit" accessibilityRole="button"
-  accessibilityLabel="Edit insights widgets" disabled={hidden>=.95} onPress={onPress}
-  style={({pressed})=>[{minHeight:44,justifyContent:'center',paddingHorizontal:7},pressFeedback(pressed,'control'),{opacity:1-hidden}]}>
-  <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Edit</Text>
+  accessibilityLabel="Edit insights widgets" onPress={onPress}
+  style={({pressed})=>[{minHeight:44,justifyContent:'center',paddingHorizontal:7},pressFeedback(pressed,'control')]}>
+  <Text style={{fontSize:16,fontWeight:'500',color:colors.accent}}>Edit</Text>
  </Pressable>;
 }
 export default function Insights(){

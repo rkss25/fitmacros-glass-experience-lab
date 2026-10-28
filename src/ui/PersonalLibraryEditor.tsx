@@ -39,13 +39,20 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  const [weightInputs,setWeightInputs]=useState<Record<number,string>>({});
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [deleting,setDeleting]=useState(false),[error,setError]=useState('');
- const sources=useMemo(()=>[...foods,...foodCatalog],[foods]);
- const results=useMemo(()=>searchFoods(sources,query,40),[sources,query]);
+ const rawSources=useMemo(()=>[...foods,...foodCatalog],[foods]);
+ const recipeOptions=useMemo(()=>collections.filter(item=>item.kind==='recipe').flatMap(recipe=>{
+  const prepared=collectionAsFood(recipe,rawSources);
+  return prepared?[prepared]:[];
+ }),[collections,rawSources]);
+ const sources=useMemo(()=>type==='meal'?[...recipeOptions,...rawSources]:rawSources,[type,recipeOptions,rawSources]);
+ const results=useMemo(()=>type==='meal'&&!query.trim()? 
+  [...recipeOptions,...searchFoods(rawSources,query,40)].slice(0,40):
+  searchFoods(sources,query,40),[type,query,recipeOptions,rawSources,sources]);
  const draft:LibraryCollection={id:id??'',name,kind:type,ingredients:parts,
   updatedAt:currentCollection?.updatedAt??0};
  const computed=useMemo(()=>collectionAsFood({
   id:id??'',name,kind:type,ingredients:parts,updatedAt:0
- },sources),[name,parts,sources,type,id]);
+ },rawSources,collections),[name,parts,rawSources,collections,type,id]);
  const validName=Boolean(name.trim());
  const amount=Number(grams),validAmount=Number.isFinite(amount)&&amount>0&&amount<=5000;
  const nutrients=[calories,protein,carbs,fat];
@@ -89,6 +96,11 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    setError('This food is used in a saved recipe or meal. Remove it from those ingredients before deleting.');
    return;
   }
+  if(!isFood&&type==='recipe'&&collections.some(item=>item.kind==='meal'&&
+   item.ingredients.some(part=>part.recipeId===id))){
+   setDeleting(false);setError('This recipe is used in a saved meal. Remove it from that meal before deleting.');
+   return;
+  }
   if(isFood)onDeleteFood(id);else onDeleteCollection(id);
   onClose();
  };
@@ -120,7 +132,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    <View style={{backgroundColor:searchFieldFill,borderRadius:18,paddingHorizontal:12,flexDirection:'row',alignItems:'center',gap:8}}>
     <Search size={20} color={colors.muted}/>
     <TextInput testID="library-ingredient-search" accessibilityLabel="Search ingredients"
-     placeholder="Find an ingredient" placeholderTextColor={colors.muted}
+     placeholder={type==='meal'?'Find recipes or foods':'Find an ingredient'} placeholderTextColor={colors.muted}
      value={query} onChangeText={setQuery} autoCapitalize="none"
      style={{flex:1,height:52,fontSize:16,color:colors.ink}}/>
     {query!==''&&<FlatIconAction label="Clear ingredient search" onPress={()=>setQuery('')}
@@ -128,9 +140,11 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    </View>
    <View style={{...fixedModalCardSurface,borderRadius:20,paddingHorizontal:14}}>
     {results.slice(0,30).map((food,i)=><MatteAction kind="row" surface="modal-card" feedback="darken"
-     key={food.id} label={'Add ingredient '+food.name} testID={'ingredient-result-'+food.id}
+     key={food.id} label={'Add '+(food.source==='Personal recipe'?'recipe ':'ingredient ')+food.name} testID={'ingredient-result-'+food.id}
      onPress={()=>{
-      setParts(old=>[...old,{foodId:food.id,grams:food.defaultLogAmount??100}]);
+      setParts(old=>[...old,type==='meal'&&food.source==='Personal recipe'?
+       {recipeId:food.id,grams:food.defaultLogAmount??100}:
+       {foodId:food.id,grams:food.defaultLogAmount??100}]);
       setSearching(false);setQuery('');setError('');
      }}
      style={{minHeight:64,borderTopWidth:i>0?1:0,borderTopColor:colors.line,
@@ -152,20 +166,20 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     <Text style={{fontSize:12,color:colors.muted,lineHeight:18}}>Leave unknown nutrients blank. Values are entered for the serving weight above and stored per 100 g.</Text>
    </View>:<>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{color:colors.ink,fontSize:16,fontWeight:'600'}}>Ingredients</Text>
-     <MatteAction label="Search and add ingredients" immediate onPress={()=>{setSearching(true);setError('');}}
+     <Text style={{color:colors.ink,fontSize:16,fontWeight:'600'}}>{type==='meal'?'Recipes & Foods':'Ingredients'}</Text>
+     <MatteAction label={type==='meal'?'Search and add recipes or foods':'Search and add ingredients'} immediate onPress={()=>{setSearching(true);setError('');}}
       testID="library-add-ingredient" style={{minHeight:44,paddingHorizontal:14,borderRadius:22,
        flexDirection:'row',alignItems:'center',gap:6,backgroundColor:colors.paper}}>
-      <Plus size={18} color={colors.accent}/><Text style={{color:colors.accent,fontWeight:'600'}}>Add Ingredient</Text>
+      <Plus size={18} color={colors.accent}/><Text style={{color:colors.accent,fontWeight:'600'}}>{type==='meal'?'Add Recipe or Food':'Add Ingredient'}</Text>
      </MatteAction>
     </View>
     <View style={{...fixedModalCardSurface,padding:spacing.md,borderRadius:20,gap:12}}>
-     {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>Search ingredients and adjust each amount to match your recipe.</Text>}
+     {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>{type==='meal'?'Add recipes and individual foods to build a meal.':'Search ingredients and adjust each amount to match your recipe.'}</Text>}
      {parts.map((part,index)=>{
-      const ingredient=sources.find(food=>food.id===part.foodId);
+      const ingredient=sources.find(food=>food.id===(part.recipeId??part.foodId));
       return <View key={part.foodId+'-'+index} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:54}}>
        <View style={{flex:1}}><Text numberOfLines={2} style={{fontSize:14,color:colors.ink,fontWeight:'600'}}>{ingredient?.name??'Missing ingredient'}</Text>
-        <Text style={{fontSize:12,color:colors.muted}}>Weight (g)</Text></View>
+        <Text style={{fontSize:12,color:colors.muted}}>{part.recipeId?'Recipe portion (g)':'Weight (g)'}</Text></View>
        <TextInput accessibilityLabel={'Weight for '+(ingredient?.name??'ingredient')}
         keyboardType="decimal-pad" value={weightInputs[index]??String(part.grams)}
         onChangeText={value=>{

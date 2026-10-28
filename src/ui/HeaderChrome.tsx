@@ -37,7 +37,7 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
   </>:<>
    {Platform.OS==='ios'&&!reduceTransparency&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
     <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
-     style={{position:'absolute',top:0,left:0,right:0,height:'76%'}}/>}
+     style={{position:'absolute',top:0,left:0,right:0,height:'78%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
      <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -52,7 +52,7 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
   </>}
  </View>;
 }
-/** The fixed-sheet optical boundary ends at the 68px header/button row, not below it. */
+/** The optical material covers the entire control row and fades beyond its bottom divider. */
 export function ModalHeaderBlur({height=FIXED_MODAL_HEADER_HEIGHT,strength=0}:{
  height?:number;strength?:number;
 }){

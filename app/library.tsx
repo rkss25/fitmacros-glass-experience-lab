@@ -28,7 +28,7 @@ export default function Library(){
   ...foods.map(food=>({id:food.id,kind:'Foods' as PersonalKind,name:food.name,
    subtitle:food.subtitle,updatedAt:food.updatedAt??0})),
   ...collections.map(item=>({id:item.id,kind:(item.kind==='recipe'?'Recipes':'Meals') as PersonalKind,
-   name:item.name,subtitle:item.ingredients.length+' ingredients',updatedAt:item.updatedAt}))
+   name:item.name,subtitle:item.ingredients.length+(item.kind==='meal'?' items':' ingredients'),updatedAt:item.updatedAt}))
  ],[foods,collections]);
  const visibleItems=category?items.filter(item=>item.kind===category):[...items].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,5);
  const countFor=(kind:PersonalKind)=>items.filter(item=>item.kind===kind).length;
@@ -45,13 +45,13 @@ export default function Library(){
     <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Your Library</Text>
     <Text style={{fontSize:13,color:colors.muted,lineHeight:19}}>Foods, recipes and meals you create and save. Reference ingredients remain available when building a recipe or logging food.</Text>
    </View>
-   <View style={{...flatCardSurface,borderRadius:24,overflow:'hidden',paddingHorizontal:spacing.base}}>
-    {sections.map((kind,index)=>{
+   <View style={{...flatCardSurface,borderRadius:24,overflow:'hidden',paddingHorizontal:6,paddingVertical:5}}>
+    {sections.map(kind=>{
      const Icon=categoryIcon[kind];
      return <MatteAction key={kind} kind="row" feedback="darken"
       label={'Open '+kind} testID={'personal-library-'+kind.toLowerCase()}
       onPress={()=>{setCategory(kind);setCreating(false);}}
-      style={{height:74,borderTopWidth:index===0?0:1,borderTopColor:colors.line,
+      style={{height:74,borderRadius:17,overflow:'hidden',paddingHorizontal:12,marginVertical:2,
        flexDirection:'row',alignItems:'center',gap:13}}>
       <Icon size={23} color={colors.accent}/>
       <View style={{flex:1}}><Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{kind}</Text>
@@ -71,10 +71,10 @@ export default function Library(){
    </View>}
    <View style={{gap:spacing.sm}}>
     <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Recently Modified</Text>
-    <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.md}}>
-     {visibleItems.length?visibleItems.map((item,index)=><MatteAction kind="row" feedback="darken"
+    <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:6,paddingVertical:6}}>
+     {visibleItems.length?visibleItems.map(item=><MatteAction kind="row" feedback="darken"
       key={item.id} label={'Edit '+recentLabel(item)} onPress={()=>setEditing({kind:item.kind,id:item.id})}
-      style={{minHeight:67,flexDirection:'row',gap:10,alignItems:'center',borderTopWidth:index?1:0,borderTopColor:colors.line}}>
+      style={{minHeight:67,borderRadius:16,overflow:'hidden',paddingHorizontal:10,marginVertical:2,flexDirection:'row',gap:10,alignItems:'center'}}>
       <View style={{flex:1}}><Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.name}</Text>
        <Text style={{fontSize:12,color:colors.muted}}>{item.kind} · {item.subtitle}</Text></View>
       <ChevronRight size={18} color={colors.quiet}/>
@@ -95,10 +95,10 @@ export default function Library(){
      <Plus size={19} color={colors.accent}/><Text style={{fontSize:14,color:colors.accent,fontWeight:'600'}}>Create</Text>
     </MatteAction>
    </View>
-   <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:spacing.md}}>
-    {visibleItems.length?visibleItems.map((item,index)=><MatteAction kind="row" feedback="darken"
+   <View style={{...flatCardSurface,borderRadius:22,paddingHorizontal:6,paddingVertical:6}}>
+    {visibleItems.length?visibleItems.map(item=><MatteAction kind="row" feedback="darken"
      label={'Edit '+item.name} key={item.id} onPress={()=>setEditing({kind:item.kind,id:item.id})}
-     style={{minHeight:67,borderTopWidth:index?1:0,borderTopColor:colors.line,
+     style={{minHeight:67,borderRadius:16,overflow:'hidden',paddingHorizontal:10,marginVertical:2,
       flexDirection:'row',alignItems:'center',gap:10}}>
      <View style={{flex:1}}><Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.name}</Text>
       <Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>{item.subtitle}</Text></View>

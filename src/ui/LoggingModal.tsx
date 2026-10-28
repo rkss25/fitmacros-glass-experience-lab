@@ -62,7 +62,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
  };
  const myFoods=useMemo(()=>[...(state.userFoods??[]),
-  ...(state.userCollections??[]).map(item=>collectionAsFood(item,[...(state.userFoods??[]),...foodCatalog]))
+  ...(state.userCollections??[]).map(item=>collectionAsFood(item,[...(state.userFoods??[]),...foodCatalog],state.userCollections??[]))
    .filter((food):food is Food=>food!==null)],[state.userFoods,state.userCollections]);
  const allFoods=useMemo(()=>[...myFoods,...foodCatalog],[myFoods]);
  const matching=useMemo(()=>tab==='mine'?myFoods:foodCatalog,[tab,myFoods]);

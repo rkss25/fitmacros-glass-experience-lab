@@ -374,7 +374,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
 
  </View>;
 }
-export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,dateProgress,contextAction}:{
+export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction}:{
  route:'/today'|'/insights'|'/library'|'/simulator';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
@@ -385,40 +385,18 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   if(!registerHeader)return;
   return registerHeader(route,{onEdit,onClose,onCompact:contextAction?.onPress,shareText});
  },[registerHeader,route,onEdit,onClose,contextAction,shareText]);
+
  const motionState=headerTransition((progress??0)*170);
- const compactVisibility=progress===undefined?1:((dateProgress??motionState.dateOpacity)>0?1:0);
- const contextVisibility=Math.max(0,Math.min(1,((progress??0)*170-38)/56));
- if(Platform.OS==='ios')return <View testID="native-main-header"
+ // Title and subtitle share one stable layout. Context actions belong to
+ // PersistentHeaderActions; a scrolling copy must never overlay screen content.
+ return <View testID={Platform.OS==='ios'?'native-main-header':'main-screen-header'}
   style={{height:74,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
   <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}
-    style={{fontSize:progress!==undefined&&progress>.45?21:25,fontWeight:'600',
-     letterSpacing:-.6,color:colors.ink}}>{title}</Text>
+    style={{fontSize:progress!==undefined?25-4*motionState.title:compact?21:25,
+     fontWeight:'600',letterSpacing:-.6,color:colors.ink}}>{title}</Text>
    {subtitle&&<Text testID="compact-header-date" numberOfLines={1}
     style={{fontSize:12.5,lineHeight:18,color:colors.muted}}>{subtitle}</Text>}
-  </View>
-  <View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>
- </View>;
- return <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-  gap:spacing.sm,minHeight:62}}>
-  <View style={{flex:1,height:62,justifyContent:'center'}}>
-   <Animated.Text numberOfLines={1} style={{fontSize:progress!==undefined?26-6*motionState.title:compact?20:26,
-    fontWeight:'600',letterSpacing:-.7,color:colors.ink,
-    transform:[{translateY:progress!==undefined?-8*motionState.title:0}]}}>{title}</Animated.Text>
-   {contextAction&&<Pressable testID="compact-insights-edit" accessibilityRole="button"
-    accessibilityLabel={contextAction.label} disabled={contextVisibility<.95} onPress={contextAction.onPress}
-    pointerEvents={contextVisibility<.95?'none':'auto'}
-    style={{position:'absolute',top:33,left:0,minHeight:44,justifyContent:'center',
-     opacity:contextVisibility,transform:[{translateY:(1-contextVisibility)*5}]}}>
-    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>{contextAction.label}</Text>
-   </Pressable>}
-   {subtitle&&compactVisibility>0&&<Animated.Text
-    testID="compact-header-date" numberOfLines={1} style={{position:'absolute',top:39,left:0,right:0,
-     fontSize:12,lineHeight:17,color:colors.ink,
-     opacity:1,
-     transform:[{translateY:0}]}}>
-    {subtitle}
-   </Animated.Text>}
   </View>
   {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>}
  </View>;
@@ -456,11 +434,11 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  const motion=useContext(NavContext);
  const nativeHeader=Platform.OS==='ios'&&Boolean(stickyHeader);
  const headerBottom=Math.max(insets.top,8)+74;
- const contentTop=nativeHeader?headerBottom+14:
-  stickyHeader?Math.max(78,insets.top+67):wide?34:Math.max(8,insets.top);
- // Top blur extends beyond the title/action pill, then falls off continuously.
- // Geometry: progressive concealment ends just before the date strip starts.
- const fadeBottom=nativeHeader?headerBottom:contentTop-10;
+ // The scrolling content starts below the COMPLETE header on every platform.
+ const contentTop=stickyHeader?headerBottom+16:wide?34:Math.max(8,insets.top);
+ // Blur covers the safe-area, title, subtitle and action pill together.
+ // The final 28pt is a soft fade into the content, not a second header row.
+ const fadeBottom=headerBottom+28;
  // No blur at rest. Gradually diffuse only when scrolling content reaches the header.
  const blurStrength=scrollBlurStrength(scrollY,0,28);
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
@@ -490,12 +468,9 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),paddingBottom:nativeHeader?0:3,
    paddingHorizontal:wide?30:spacing.screen,
-   borderBottomWidth:nativeHeader&&scrollY>8?1:0,borderBottomColor:colors.line}}
+   borderBottomWidth:1,borderBottomColor:colors.line}}
    pointerEvents="box-none">
    <EdgeBlur edge="top" height={fadeBottom} strength={blurStrength}/>
-   {nativeHeader&&scrollY>8&&nativeActionGlass&&<View pointerEvents="none"
-    style={{position:'absolute',top:0,left:0,right:0,height:fadeBottom,
-     backgroundColor:colors.canvas,opacity:.90}}/>}
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
    </View>

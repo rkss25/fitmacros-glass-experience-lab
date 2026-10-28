@@ -57,7 +57,7 @@ function Diary({initialDay}:{initialDay:string}){
  const target=targetsForDay(state.targets,selected);
  const totals=aggregate(entries);
  const selectedDate=new Date(selected+'T12:00:00');
- const when=selectedDate.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+ const when=selectedDate.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
  const widgets=normalizeGoalMetrics(state.goalsWidgets);
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-300,1160)-60:width-34;

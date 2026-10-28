@@ -39,3 +39,35 @@ test('missing referenced ingredient and impossible portions cannot create guesse
  assert.equal(collectionAsFood(value,[a]),null);
  assert.equal(collectionAsFood({...value,ingredients:[{foodId:'a',grams:0}]},[a]),null);
 });
+
+test('meal combines a recipe portion and standalone food without changing recipe nutrition',()=>{
+ const recipe={id:'breakfast-eggs',kind:'recipe' as const,name:'Scrambled eggs',updatedAt:1,
+  ingredients:[{foodId:'a',grams:100},{foodId:'b',grams:10}]};
+ const meal={id:'breakfast',kind:'meal' as const,name:'Breakfast',updatedAt:2,
+  ingredients:[{recipeId:'breakfast-eggs',grams:55},{foodId:'a',grams:50}]};
+ const result=collectionAsFood(meal,[a,b],[recipe]);
+ assert.ok(result);
+ assert.equal(result.defaultLogAmount,105);
+ // Half of a recipe (115 kcal) plus a 50g egg (70 kcal).
+ assert.ok(Math.abs(result.per100.calories!*1.05-185)<1e-8);
+ assert.ok(Math.abs(collectionAsFood(recipe,[a,b])!.per100.calories!*1.1-230)<1e-8);
+});
+test('meals reject unresolved recipes and recipes reject nested recipes',()=>{
+ const missing={id:'m',kind:'meal' as const,name:'Breakfast',updatedAt:1,
+  ingredients:[{recipeId:'unknown',grams:100}]};
+ assert.equal(collectionAsFood(missing,[a,b],[]),null);
+ const nested={id:'r',kind:'recipe' as const,name:'Invalid',updatedAt:1,
+  ingredients:[{recipeId:'other',grams:100}]};
+ assert.equal(collectionAsFood(nested,[a,b],[]),null);
+});
+test('meal portions recalculate from the latest recipe without mutating meal references',()=>{
+ const recipe={id:'r',kind:'recipe' as const,name:'Egg',updatedAt:1,
+  ingredients:[{foodId:'a',grams:100}]};
+ const meal={id:'m',kind:'meal' as const,name:'Plate',updatedAt:1,
+  ingredients:[{recipeId:'r',grams:100},{foodId:'b',grams:10}]};
+ const previous=collectionAsFood(meal,[a,b],[recipe]);
+ const updated=collectionAsFood(meal,[a,b],[{...recipe,ingredients:[{foodId:'a',grams:50},{foodId:'b',grams:50}]}]);
+ assert.ok(previous&&updated);
+ assert.notEqual(previous.per100.calories,updated.per100.calories);
+ assert.equal(meal.ingredients[0]!.grams,100);
+});

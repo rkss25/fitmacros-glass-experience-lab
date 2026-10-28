@@ -13,10 +13,10 @@ test('optical blur is completely absent without overlap and progresses smoothly'
  assert.equal(scrollBlurStrength(NaN,12,60),0);
 });
 
-test('fixed sheet diffusion ends at its 68px controls, not a large painted band',()=>{
+test('fixed sheet blur covers the full control row and fades past the bottom divider',()=>{
  assert.equal(FIXED_MODAL_HEADER_HEIGHT,68);
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
- assert.match(modal,/ModalHeaderBlur height=\{FIXED_MODAL_HEADER_HEIGHT\}/);
+ assert.match(modal,/ModalHeaderBlur height=\{headerHeight\+28\}/);
  assert.match(modal,/strength=\{scrollBlurStrength\(blurOffset,0,24\)\}/);
  assert.doesNotMatch(modal,/ModalHeaderBlur height=\{114\}/);
 });
@@ -29,4 +29,14 @@ test('ordinary cards remain quieter than the web Liquid Glass material',()=>{
  assert.match(glass,/floating:\{fill:'rgba\(255,255,255,\.83\)'/);
  assert.match(chrome,/blur\(21px\)/);
  assert.doesNotMatch(chrome,/blur\(38px\)|blur\(23px\)/);
+});
+
+test('header material begins above the title and continues below the full 74pt row',()=>{
+ const shell=readFileSync('src/ui/Shell.tsx','utf8');
+ assert.match(shell,/const fadeBottom=headerBottom\+28/);
+ assert.match(shell,/paddingTop:Math\.max\(insets\.top,8\)/);
+ assert.doesNotMatch(shell,/nativeHeader&&scrollY>8&&nativeActionGlass/);
+ const insights=readFileSync('app/insights.tsx','utf8');
+ assert.doesNotMatch(insights,/useShellScrollProgress/);
+ assert.match(insights,/contextAction=\{\{label:'Edit widgets'/);
 });
