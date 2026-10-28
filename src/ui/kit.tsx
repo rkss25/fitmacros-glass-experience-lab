@@ -1,6 +1,6 @@
 import React from 'react';
 import {StyleSheet,Text,TextInput,View,type TextInputProps,type ViewStyle} from 'react-native';
-import {colors,spacing,flatCardSurface,typography} from './tokens';
+import {colors,spacing,flatCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
 import {useAppearance} from './appearance';
 export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;subtitle?:string}){
@@ -49,7 +49,7 @@ export type ChoiceOption<T extends string|number>={value:T;label:string};
 export function ChoiceOptions<T extends string|number>({options,selected,onChange,wrap=true}:{
  options:readonly ChoiceOption<T>[];selected:T;onChange:(value:T)=>void;wrap?:boolean;
 }){
- return <View style={{flexDirection:'row',flexWrap:wrap?'wrap':undefined,gap:spacing.sm}}>
+ return <View style={{flexDirection:'row',flexWrap:wrap?'wrap':undefined,gap:8}}>
   {options.map(option=><Chip key={String(option.value)} label={option.label}
    selected={selected===option.value} onPress={()=>onChange(option.value)}/>)}
  </View>;
@@ -59,17 +59,17 @@ export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyl
  return <View style={[styles.panel,{backgroundColor:colors.paper},style]}>{children}</View>;
 }
 export const styles=StyleSheet.create({
- eyebrow:{fontSize:typography.micro,letterSpacing:1.7,color:colors.accent,fontWeight:'700'},
- title:{fontSize:typography.display,letterSpacing:-1.1,color:colors.ink,fontWeight:'700'},
- subtitle:{fontSize:typography.secondary,lineHeight:typography.secondaryLine,color:colors.muted,maxWidth:600},
+ eyebrow:{fontSize:11,letterSpacing:1.7,color:colors.accent,fontWeight:'700'},
+ title:{fontSize:31,letterSpacing:-1.1,color:colors.ink,fontWeight:'700'},
+ subtitle:{fontSize:14,lineHeight:21,color:colors.muted,maxWidth:600},
  button:{minHeight:46,paddingHorizontal:spacing.lg,borderRadius:13,alignItems:'center',justifyContent:'center',alignSelf:'stretch'},
  quiet:{backgroundColor:'transparent'},danger:{backgroundColor:'#F9ECEB'},
- buttonText:{fontSize:typography.body,color:'#FFFFFF',fontWeight:'700'},
+ buttonText:{fontSize:15,color:'#FFFFFF',fontWeight:'700'},
  field:{minHeight:49,borderWidth:1,borderColor:colors.line,borderRadius:12,
-   backgroundColor:colors.paper,fontSize:typography.body,paddingHorizontal:spacing.md,color:colors.ink},
- fieldLabel:{fontSize:typography.secondary,fontWeight:'600',color:colors.ink},
+   backgroundColor:colors.paper,fontSize:16,paddingHorizontal:spacing.md,color:colors.ink},
+ fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink},
  chip:{borderWidth:1,borderColor:colors.line,backgroundColor:colors.paper,
   borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:41,justifyContent:'center'},
- chipText:{fontSize:typography.secondary,color:colors.muted},
+ chipText:{fontSize:13,color:colors.muted},
  panel:{...flatCardSurface,padding:spacing.lg},
 });

@@ -9,7 +9,7 @@ import {ChoiceOptions,Field,FormGroupLabel,Panel} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal} from '../src/ui/ModalPresentation';
-import {colors,spacing,typography} from '../src/ui/tokens';
+import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
  useAppearance();
@@ -39,10 +39,10 @@ export default function ManualFood(){
    confirmLabel="Save manual food"
    dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
    testID="manual-food-fixed-modal">
-   <Text style={{fontSize:typography.secondary,color:colors.muted,marginBottom:spacing.md}}>
+   <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>
     Create an entry without a catalog match.
    </Text>
-  <Panel style={{gap:spacing.base}}>
+  <Panel style={{gap:16}}>
    <Field label="Food name" value={name} onChangeText={setName} placeholder="e.g. Homemade dish"/>
    <Field label="Serving (grams)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
    <View style={{flexDirection:'row',gap:spacing.md,flexWrap:'wrap'}}>
@@ -51,11 +51,11 @@ export default function ManualFood(){
      <View key={label} style={{flexBasis:'46%',flexGrow:1}}>
       <Field label={label} value={value} onChangeText={change} keyboardType="decimal-pad"/></View>)}
    </View>
-   <Text style={{fontSize:typography.caption,color:colors.muted}}>Other nutrients remain unknown (not zero) unless verified.</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Other nutrients remain unknown (not zero) unless verified.</Text>
    <FormGroupLabel>Meal</FormGroupLabel>
    <ChoiceOptions options={meals.map(m=>({value:m,label:m}))}
     selected={meal} onChange={setMeal}/>
-   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:typography.secondary}}>{error}</Text>:null}
+   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
   </Panel>
   </FixedModal>
  </Shell>;

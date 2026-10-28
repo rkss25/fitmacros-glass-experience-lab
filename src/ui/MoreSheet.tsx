@@ -3,7 +3,7 @@ import {Text,View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical,ChevronRight} from 'lucide-react-native';
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
-import {colors,fixedModalCardSurface,spacing,radii,typography} from './tokens';
+import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings';
 type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
@@ -19,17 +19,17 @@ const resources:MoreRow[]=[
  {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
 export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visible:boolean;onClose:()=>void;onDismissComplete?:()=>void;onNavigate:(route:MoreDestination)=>void}){
- const group=(title:string,rows:MoreRow[])=><View style={{gap:spacing.sm}} key={title}>
-  <Text style={{fontSize:typography.caption,fontWeight:'600',color:colors.muted,paddingLeft:spacing.xs}}>{title}</Text>
+ const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
+  <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <View style={{...fixedModalCardSurface,borderRadius:radii.card,overflow:'hidden'}}>
    {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" surface="modal-card" feedback="darken"
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
-    style={{minHeight:66,paddingHorizontal:spacing.base,paddingVertical:11,flexDirection:'row',
+    style={{minHeight:66,paddingHorizontal:16,paddingVertical:11,flexDirection:'row',
      alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
     <Icon size={22} color={colors.ink}/>
     <View style={{flex:1,gap:3}}>
-     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{label}</Text>
-     <Text style={{fontSize:typography.caption,color:colors.muted}}>{subtitle}</Text>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{label}</Text>
+     <Text style={{fontSize:12.5,color:colors.muted}}>{subtitle}</Text>
     </View>
     <ChevronRight size={18} color={colors.quiet}/>
    </MatteAction>)}

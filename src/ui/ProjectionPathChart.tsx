@@ -2,7 +2,7 @@ import React from 'react';
 import {Text,View} from 'react-native';
 import Svg,{Line,Polyline} from 'react-native-svg';
 import type {ProjectionPoint} from '../domain/scenarioProjection';
-import {colors,typography,spacing} from './tokens';
+import {colors} from './tokens';
 
 type SeriesKey='baseline'|'cautious'|'scenario'|'target';
 export function ProjectionPathChart({points}:{points:readonly ProjectionPoint[]}){
@@ -11,10 +11,10 @@ export function ProjectionPathChart({points}:{points:readonly ProjectionPoint[]}
  const line=(key:SeriesKey)=>points.map((point,index)=>
   (12+index*296/Math.max(1,points.length-1)).toFixed(1)+','+
   (172-(point[key]-min)/Math.max(1,max-min)*156).toFixed(1)).join(' ');
- return <View testID="simulator-projection-chart" style={{gap:spacing.sm}}>
+ return <View testID="simulator-projection-chart" style={{gap:8}}>
   <View style={{flexDirection:'row',justifyContent:'space-between'}}>
-   <Text style={{fontSize:typography.micro,color:colors.muted}}>{max.toFixed(1)} kg</Text>
-   <Text style={{fontSize:typography.micro,color:colors.muted}}>Illustrative range</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>{max.toFixed(1)} kg</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Illustrative range</Text>
   </View>
   <Svg width="100%" height={190} viewBox="0 0 320 184" accessible={false}>
    {[0,1,2,3,4].map(i=><Line key={i} x1={12} x2={308} y1={16+i*39} y2={16+i*39}

@@ -4,7 +4,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
 import {GlassControl} from './GlassSurface';
-import {colors,spacing,typography} from './tokens';
+import {colors,spacing} from './tokens';
 type Mode='photo'|'barcode';
 /** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
 export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,feedback='',barcode='',onBarcodeChange,onBarcodeLookup}:{
@@ -23,7 +23,7 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
   <SafeAreaView edges={['top','bottom']} style={{flex:1,backgroundColor:colors.canvas,
    paddingHorizontal:spacing.screen,paddingBottom:spacing.sm}}>
    <View style={{height:59,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-    <Text accessibilityRole="header" style={{fontSize:typography.section,fontWeight:'600',color:colors.ink}}>
+    <Text accessibilityRole="header" style={{fontSize:20,fontWeight:'600',color:colors.ink}}>
      {mode==='barcode'?'Scan Barcode':'Photo Log'}
     </Text>
     <GlassControl label="Close camera" onPress={onClose} style={{width:44,height:44}}>
@@ -38,8 +38,8 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
      }} onBarcode={onBarcode} onMessage={report}/>}
    </View>
    {Platform.OS==='ios'&&!!(feedback||nativeNotice)&&<Text accessibilityRole="alert"
-    style={{color:colors.ink,fontSize:typography.secondary,textAlign:'center',paddingVertical:5}}>{feedback||nativeNotice}</Text>}
-   {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:spacing.sm,marginTop:10}}>
+    style={{color:colors.ink,fontSize:13,textAlign:'center',paddingVertical:5}}>{feedback||nativeNotice}</Text>}
+   {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:8,marginTop:10}}>
     <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN"
      value={barcode} onChangeText={onBarcodeChange} keyboardType="number-pad"
      style={{flex:1,minHeight:46,backgroundColor:colors.paper,borderRadius:18,
@@ -50,7 +50,7 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
      <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Look up</Text>
     </Pressable>
    </View>}
-   <View style={{flexDirection:'row',gap:spacing.sm,marginTop:spacing.md}}>
+   <View style={{flexDirection:'row',gap:8,marginTop:12}}>
     {(['photo','barcode'] as Mode[]).map(value=><Pressable key={value} accessibilityRole="button"
      accessibilityLabel={value==='photo'?'Photo capture':'Barcode scan'}
      accessibilityState={{selected:value===mode}} onPress={()=>onModeChange(value)}

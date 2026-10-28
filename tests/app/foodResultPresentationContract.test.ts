@@ -26,10 +26,10 @@ test('a canonical result-body owner is shared by all three result presentations'
   assert.match(content,/feedback="darken"/,path);
  }
 });
-test('shared food-result typography uses readable muted supporting text across light and dark',()=>{
+test('original light typography is preserved; dark titles and subtitles have legible token contrast',()=>{
  const shared=src('src/ui/FoodResultContent.tsx');
  assert.match(shared,/isDark\?colors\.ink:'#25332B'/);
- assert.match(shared,/const subtitleInk=colors\.muted/);
+ assert.match(shared,/isDark\?colors\.muted:presentation==='browse'\?'#89958E':'#89968E'/);
  try{
   applyAppearancePalette(true);
   assert.ok(contrast(colors.ink,cardFill)>=4.5,'dark title');

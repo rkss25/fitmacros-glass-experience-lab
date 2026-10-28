@@ -7,7 +7,7 @@ import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStreng
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
-import {colors,fixedModalElevation,fixedModalFill,spacing,radii,typography} from './tokens';
+import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {LiquidAccentAction} from './LiquidAccentAction';
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
@@ -135,8 +135,8 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} style={{width:'100%',borderRadius:radii.floating,
      maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:radii.floating,overflow:'hidden',padding:open?radii.floatingInset:spacing.base}}>
-     {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:spacing.sm}}>{titleIcon}
-      <Text accessibilityRole="header" style={{fontSize:open?typography.body:typography.section,fontWeight:'600',
+     {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
+      <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
       paddingHorizontal:open?9:0,marginBottom:open?0:8}}>{title}</Text></View>:null}
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
@@ -296,8 +296,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
        <View style={{width:'100%',maxWidth:370,backgroundColor:fixedModalFill,
         borderRadius:24,padding:spacing.lg,gap:spacing.md}}>
-        <Text accessibilityRole="header" style={{fontSize:typography.section,fontWeight:'600',color:colors.ink}}>Discard changes?</Text>
-        <Text style={{fontSize:typography.secondary,lineHeight:20,color:colors.muted}}>Your unsaved changes will be lost.</Text>
+        <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Discard changes?</Text>
+        <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>Your unsaved changes will be lost.</Text>
         <View style={{flexDirection:'row',gap:10}}>
          <MatteAction label="Keep editing" kind="confirmation" feedback="lighten"
           onPress={()=>setDiscard(false)}
@@ -318,7 +318,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   </Modal>
   <FloatingModal visible={Platform.OS!=='ios'&&discard&&visible} title="Discard changes?" titleAlign="left"
    onClose={()=>setDiscard(false)} maxWidth={390}>
-   <Text style={{color:colors.muted,fontSize:typography.secondary,lineHeight:20,marginBottom:spacing.base}}>
+   <Text style={{color:colors.muted,fontSize:14,lineHeight:20,marginBottom:16}}>
     Your unsaved changes will be lost.
    </Text>
    <View style={{flexDirection:'row',gap:10}}>

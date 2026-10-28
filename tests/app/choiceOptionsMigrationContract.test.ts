@@ -6,7 +6,7 @@ const src=(path:string)=>readFileSync(path,'utf8');
 test('single canonical choice row owns layout and delegates selected materials to Chip',()=>{
  const kit=src('src/ui/kit.tsx');
  assert.match(kit,/export function ChoiceOptions<T extends string\|number>/);
- assert.match(kit,/flexDirection:'row',flexWrap:wrap\?'wrap':undefined,gap:spacing.sm/);
+ assert.match(kit,/flexDirection:'row',flexWrap:wrap\?'wrap':undefined,gap:8/);
  assert.match(kit,/<Chip key=\{String\(option\.value\)\} label=\{option\.label\}/);
  assert.match(kit,/selected=\{selected===option\.value\} onPress=\{\(\)=>onChange\(option\.value\)\}/);
  assert.match(kit,/<MatteAction label=\{label\} onPress=\{onPress\} immediate kind="chip"/);

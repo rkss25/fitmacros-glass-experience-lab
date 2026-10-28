@@ -6,7 +6,7 @@ import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import type {Meal,NutrientKey} from '../domain/types';
 import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {dailyGoal,displayNumber,metricUnit,shiftDate} from './metricMath';
-import {colors,mealColors,metricColor,radii,fixedModalCardSurface,typography,spacing} from './tokens';
+import {colors,mealColors,metricColor,radii,fixedModalCardSurface} from './tokens';
 import {startOfWeek} from './weekCalendar';
 import {TrendChart} from './TrendChart';
 import {MetricGlyph} from './MetricGlyph';
@@ -78,19 +78,19 @@ function GoalWeekContents({visible,onDismissComplete,onClose,metric,day}:{
   testID="week-detail-fixed-modal">
   <View style={{flex:1,gap:10}}>
    <View testID="week-consumed-goal" style={{...fixedModalCardSurface,borderRadius:radii.card,
-    minHeight:105,paddingHorizontal:10,paddingVertical:spacing.md,gap:5,alignItems:'center',justifyContent:'center'}}>
-    <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:spacing.sm}}>
+    minHeight:105,paddingHorizontal:10,paddingVertical:12,gap:5,alignItems:'center',justifyContent:'center'}}>
+    <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center',gap:8}}>
      <MetricGlyph metric={metric} size={26} badge/>
-     <Text style={{fontSize:typography.hero,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
-     <Text style={{fontSize:typography.body,color:colors.muted}}>
+     <Text style={{fontSize:26,fontWeight:'600',color,fontVariant:['tabular-nums']}}>{headline}</Text>
+     <Text style={{fontSize:15,color:colors.muted}}>
       {goal!=null?' / '+displayNumber(goal):''} {unit}
      </Text>
     </View>
-    <Text style={{fontSize:typography.caption,color:colors.muted}}>
+    <Text style={{fontSize:12.5,color:colors.muted}}>
      {new Date(selected+'T12:00:00Z').toLocaleDateString('en-US',{
       weekday:'long',month:'short',day:'numeric',timeZone:'UTC'})}
     </Text>
-    <Text testID="goal-week-status" style={{fontSize:typography.secondary,fontWeight:'500',color:colors.ink}}>
+    <Text testID="goal-week-status" style={{fontSize:13,fontWeight:'500',color:colors.ink}}>
      {status}
     </Text>
    </View>
@@ -104,14 +104,14 @@ function GoalWeekContents({visible,onDismissComplete,onClose,metric,day}:{
       borderRadius:radii.card,paddingHorizontal:10,paddingVertical:7,justifyContent:'center',gap:3}}>
       <View style={{flexDirection:'row',alignItems:'center',gap:6}}>
        <View style={{width:9,height:9,borderRadius:5,backgroundColor:mealPalette[i]}}/>
-       <Text style={{fontSize:typography.caption,color:colors.ink}}>{meal}</Text>
+       <Text style={{fontSize:12,color:colors.ink}}>{meal}</Text>
       </View>
-      <View style={{flexDirection:'row',alignItems:'baseline',gap:spacing.xs}}>
-       <Text numberOfLines={1} style={{flex:1,fontSize:typography.secondary,fontWeight:'600',color:colors.ink,
+      <View style={{flexDirection:'row',alignItems:'baseline',gap:4}}>
+       <Text numberOfLines={1} style={{flex:1,fontSize:14,fontWeight:'600',color:colors.ink,
         fontVariant:['tabular-nums']}}>
         {part.reported?displayNumber(part.value)+' '+unit:part.entries?'—':'0 '+unit}
        </Text>
-       <Text style={{fontSize:typography.micro,color:colors.muted}}>{share==null?'—':share+'%'}</Text>
+       <Text style={{fontSize:11.5,color:colors.muted}}>{share==null?'—':share+'%'}</Text>
       </View>
      </View>;
     })}

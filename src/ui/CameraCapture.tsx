@@ -3,7 +3,7 @@ import {AppState,Image,Platform,Pressable,Text,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
-import {colors,typography,spacing} from './tokens';
+import {colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {GlassControl} from './GlassSurface';
 
@@ -104,9 +104,9 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  return <View style={{flex:1,gap:10}}>
   <View style={{flex:1,minHeight:180,borderRadius:23,overflow:'hidden',backgroundColor:'#111A16'}}>
    {image&&mode==='photo'?<Image source={{uri:image}} resizeMode="contain" style={{flex:1}}/>:
-    !permission?<Text style={{color:'#FFFFFF',padding:spacing.lg}}>Checking camera permissions…</Text>:
-    !permission.granted?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:spacing.lg,gap:15}}>
-     <Text style={{color:'#FFFFFF',textAlign:'center',fontSize:typography.secondary}}>
+    !permission?<Text style={{color:'#FFFFFF',padding:20}}>Checking camera permissions…</Text>:
+    !permission.granted?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:20,gap:15}}>
+     <Text style={{color:'#FFFFFF',textAlign:'center',fontSize:14}}>
       Allow camera access to take food photos and scan barcodes.
      </Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Allow camera" onPress={()=>void requestPermission()}
@@ -115,11 +115,11 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
      </Pressable>
     </View>:Platform.OS==='ios'&&usingSystemCamera?<View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
      <Text style={{color:'#FFFFFF'}}>iPhone Camera is open…</Text>
-    </View>:Platform.OS==='ios'&&cameraError?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:spacing.lg,gap:spacing.md}}>
+    </View>:Platform.OS==='ios'&&cameraError?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:20,gap:12}}>
      <Text accessibilityRole="alert" style={{color:'#FFFFFF',textAlign:'center'}}>Camera preview could not start.</Text>
      <Pressable accessibilityRole="button" accessibilityLabel="Retry camera preview"
       onPress={retryPreview}
-      style={{minHeight:44,justifyContent:'center',paddingHorizontal:spacing.lg,borderRadius:22,backgroundColor:colors.accent}}>
+      style={{minHeight:44,justifyContent:'center',paddingHorizontal:20,borderRadius:22,backgroundColor:colors.accent}}>
       <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Retry Camera</Text>
      </Pressable>
     </View>:<CameraView key={Platform.OS==='ios'?previewGeneration:undefined} ref={camera} style={{flex:1}} facing={facing} enableTorch={torch}
@@ -144,21 +144,21 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     onPress={()=>{if(image){setImage(null);setReady(false);}else void take();}}
     style={{width:64,height:64,borderRadius:32}}>
     {image?<RefreshCw size={26} color="#FFFFFF"/>:<Camera size={29} color="#FFFFFF"/>}
-   </GlassControl>:<Text style={{fontSize:typography.micro,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
+   </GlassControl>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
    <GlassControl label="Flip camera" onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}
     style={{width:48,height:48,borderRadius:24}}>
     <RefreshCw size={21} color={colors.ink}/>
    </GlassControl>
   </View>
-  {Platform.OS==='ios'&&<View style={{flexDirection:'row',gap:spacing.md,justifyContent:'center',alignItems:'center'}}>
+  {Platform.OS==='ios'&&<View style={{flexDirection:'row',gap:12,justifyContent:'center',alignItems:'center'}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Restart camera preview"
-    onPress={retryPreview} style={{minHeight:44,justifyContent:'center',paddingHorizontal:spacing.sm}}>
-    <Text style={{fontSize:typography.data,color:colors.ink}}>Restart Preview</Text>
+    onPress={retryPreview} style={{minHeight:44,justifyContent:'center',paddingHorizontal:8}}>
+    <Text style={{fontSize:13,color:colors.ink}}>Restart Preview</Text>
    </Pressable>
    {mode==='photo'&&<Pressable accessibilityRole="button" accessibilityLabel="Use iPhone system camera"
     onPress={()=>void openSystemCamera()} disabled={usingSystemCamera}
     style={{minHeight:44,justifyContent:'center',paddingHorizontal:10}}>
-    <Text style={{fontSize:typography.data,fontWeight:'600',color:colors.accent}}>Use iPhone Camera</Text>
+    <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>Use iPhone Camera</Text>
    </Pressable>}
   </View>}
   {mode==='barcode'&&scanned&&<Pressable accessibilityRole="button" onPress={()=>setScanned(false)}

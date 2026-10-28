@@ -14,7 +14,7 @@ import {MatteAction} from '../src/ui/MatteAction';
 import {FlatIconAction} from '../src/ui/FlatIconAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill,radii,typography} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill,radii} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
 
@@ -111,7 +111,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     <TextInput accessibilityLabel="Search food" testID="food-search" value={query}
      onChangeText={s=>{setQuery(s);setLimit(30);}} placeholder="Search foods and ingredients"
      placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
-     style={{minHeight:52,flex:1,color:colors.ink,fontSize:typography.body}}/>
+     style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
     {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
      style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:radii.button}}>
       <X color="#7F8B85" size={19}/>
@@ -123,7 +123,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      onPress={()=>{setFilter(option);setLimit(30);}}
      style={{minHeight:43,justifyContent:'center',borderBottomWidth:filter===option?2:0,
       borderBottomColor:colors.accent}}>
-     <Text style={{fontSize:typography.secondary,color:filter===option?colors.accent:colors.muted,
+     <Text style={{fontSize:13,color:filter===option?colors.accent:colors.muted,
       fontWeight:filter===option?'700':'500'}}>{option}</Text>
     </MatteAction>)}
    </View>
@@ -132,19 +132,19 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     placeholder="016000275263" keyboardType="number-pad"
     onChangeText={v=>{setBarcode(v);setBarcodeAsked(false);}}/>
    <Button title="Find barcode" onPress={()=>setBarcodeAsked(true)} testID="barcode-find"/>
-   <Text style={{fontSize:typography.caption,color:colors.muted}}>Offline verified UPC lookup. Camera and online services are not connected.</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Offline verified UPC lookup. Camera and online services are not connected.</Text>
   </View>}
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:11}}>
-   <Text style={{fontSize:typography.body,fontWeight:'700',color:colors.ink}}>
+   <Text style={{fontSize:15,fontWeight:'700',color:colors.ink}}>
     {mode==='barcode'?'Barcode match':query?'Search results':'Suggested foods'}
    </Text>
-   {mode==='search'&&<Text style={{fontSize:typography.caption,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
+   {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
   </View>
   <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:15}}>
    {shown.map((food,index)=><MatteAction kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}
     label={'Select '+food.name} onPress={()=>choose(food)}
-    style={{minHeight:77,paddingVertical:spacing.md,borderTopWidth:index?1:0,
-     borderTopColor:isDark?colors.line:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:spacing.md}}>
+    style={{minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
+     borderTopColor:isDark?colors.line:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
     <FoodResultContent presentation="choose" food={food}
      nutrients={makeNutrients(food,measuredToGrams(
       defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
@@ -152,38 +152,38 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    </MatteAction>)}
    {!shown.length&&<View style={{minHeight:120,alignItems:'center',justifyContent:'center',gap:10}}>
     {mode==='barcode'?<ScanBarcode size={25} color="#A4ADA6"/>:<Search size={24} color="#A4ADA6"/>}
-    <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>No matching food</Text>
-    <Text style={{fontSize:typography.caption,color:colors.muted,textAlign:'center'}}>
+    <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>No matching food</Text>
+    <Text style={{fontSize:12,color:colors.muted,textAlign:'center'}}>
      {mode==='barcode'?'No verified barcode in this offline catalog.':'Try another search or create a manual food.'}
     </Text>
    </View>}
   </View>
   {results.length>shown.length&&<MatteAction kind="row" immediate label="Show more foods"
    onPress={()=>setLimit(v=>v+30)} style={{minHeight:49,alignItems:'center',justifyContent:'center'}}>
-   <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
+   <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
   </MatteAction>}
-  <Text style={{fontSize:typography.micro,color:'#9BA69F',marginTop:18}}>
+  <Text style={{fontSize:11,color:'#9BA69F',marginTop:18}}>
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
    onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
     confirmDisabled={saving} confirmLabel={editing?'Save changes':'Add to diary'} dirty={dirtySelection}
    testID="food-serving-fixed-modal">
-     <View style={{gap:spacing.base}}>
-      <Text style={{fontSize:typography.caption,color:colors.muted}}>{selected?.source}</Text>
+     <View style={{gap:16}}>
+      <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
       <Field label={activeUnit==='mL'?'Volume (mL)':'Weight (g)'} value={grams} onChangeText={setGrams}
        keyboardType="decimal-pad" testID="serving-grams"/>
-      <Text style={{fontSize:typography.secondary,fontWeight:'700',color:colors.ink}}>Meal</Text>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.sm}}>
+      <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Meal</Text>
+      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
       </View>
-      <View style={{backgroundColor:fixedModalCardFill,borderRadius:radii.listRow,padding:spacing.base,gap:11}}>
-       <Text style={{fontSize:typography.secondary,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
+      <View style={{backgroundColor:fixedModalCardFill,borderRadius:radii.listRow,padding:16,gap:11}}>
+       <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
         {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>
-         <Text style={{fontSize:typography.micro,color:colors.muted}}>
+         <Text style={{fontSize:11,color:colors.muted}}>
           {k==='calories'?'Calories':k==='carbohydrates'?'Carbs':k==='total_fat'?'Fat':'Protein'}</Text>
-         <Text style={{fontSize:typography.section,fontWeight:'700',color:c}}>
+         <Text style={{fontSize:18,fontWeight:'700',color:c}}>
           {label(selected?.per100[k]==null||!Number.isFinite(enteredGrams)?null:selected.per100[k]!*enteredGrams/100)}
          </Text>
         </View>)}
@@ -194,19 +194,19 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
         accessibilityState={{expanded:showFacts}}
         onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
         alignItems:'center',justifyContent:'space-between'}}>
-        <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
+        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
         <ChevronDown size={17} color={colors.accent} style={{transform:[{rotate:showFacts?'180deg':'0deg'}]}}/>
        </MatteAction>
        {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
       </View>}
-      {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:typography.secondary}}>{formError}</Text>}
+      {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
       {editing&&<Button title="Delete this entry" kind="danger"
        onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}
      </View>
   </FixedModal>
   <FloatingModal visible={confirmDelete} title="Delete this food entry?" titleAlign="left"
    onClose={()=>setConfirmDelete(false)} maxWidth={390}>
-   <Text style={{fontSize:typography.secondary,color:colors.muted,marginBottom:15}}>
+   <Text style={{fontSize:14,color:colors.muted,marginBottom:15}}>
     This entry will be removed from your diary.
    </Text>
    <View style={{flexDirection:'row',gap:9}}>

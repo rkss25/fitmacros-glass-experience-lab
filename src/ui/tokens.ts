@@ -1,19 +1,6 @@
 import type {ViewStyle} from 'react-native';
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
-export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10,
- rowInset:12,cardInset:16,sectionGap:20,pageGap:24} as const;
-/** Semantic text roles. Readable body content is 17pt; compact labels are
- * reserved for space-constrained data, graphs and bottom navigation.
- * React Native Text/TextInput retain system font scaling by default.
- */
-export const typography={
- nav:11.5,micro:12,data:13,caption:14,secondary:15,body:17,emphasis:18,
- section:20,sectionLarge:23,page:25,metric:27,hero:28,display:34,
- captionLine:20,secondaryLine:22,bodyLine:25
-} as const;
-/** Density measured by purpose instead of arbitrary per-screen padding. */
-export const density={listRow:60,controlRow:48,cardInset:spacing.cardInset,
- sectionGap:spacing.sectionGap,pageGap:spacing.pageGap} as const;
+export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
 /** Canonical semantic radii: sibling roles match across all screens while
  * circles and pills derive their curve from physical dimensions.
  * A floating option follows its 23pt parent inset by 6pt.

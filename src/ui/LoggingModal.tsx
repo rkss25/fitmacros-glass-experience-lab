@@ -11,7 +11,7 @@ import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {fixedModalCardFill,colors,searchFieldFill,radii,typography,spacing} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -148,43 +148,43 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    dirty={screen==='review'||query.trim().length>0||screen==='search'}
    scrollContent={false} testID="logging-fixed-modal">
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
-      <Text style={{fontSize:typography.secondary,color:colors.muted}}>Review portions and meal category before saving.</Text>
+      <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
-       <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
-       <Text style={{fontSize:typography.micro,color:colors.muted}}>Source: {part.food.source}</Text>
+       <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
+       <Text style={{fontSize:11,color:colors.muted}}>Source: {part.food.source}</Text>
        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
-        <Text style={{fontSize:typography.secondary,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
+        <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
         <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
          value={grams[i]??String(defaultLogAmount(part.food))} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
-         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:radii.field,textAlign:'center',fontSize:typography.emphasis,color:colors.ink}}/>
+         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:radii.field,textAlign:'center',fontSize:17,color:colors.ink}}/>
        </View>
        <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,measuredToGrams(
         Number(grams[i]??defaultLogAmount(part.food)),foodMeasureUnit(part.food),part.food.gramsPerMl)||0))}/>
       </View>)}
-      <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>Meal category</Text>
+      <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Meal category</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
        {meals.map(m=><MatteAction key={m} kind="chip" immediate label={'Choose '+m}
         accessibilityState={{selected:meal===m}} onPress={()=>setMeal(m)}
         style={{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24}}>
-        <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:typography.secondary}}>{m}</Text>
+        <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:13}}>{m}</Text>
        </MatteAction>)}
       </View>
-      <Text style={{fontSize:typography.caption,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
+      <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
            </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
       <View style={{gap:13}}>
-       <Text style={{fontSize:typography.body,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
-       <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.sm}}>
+       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
+       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
         {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
          accessibilityState={{selected:false}} label={'Suggest '+food.name}
          onPress={()=>{setQuery(food.name);setScreen('search');}}
-         style={{width:'31%',flexDirection:'row',gap:spacing.xs,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'}}>
-         <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:typography.caption,color:colors.ink}}>{food.name}</Text>
+         style={{width:'31%',flexDirection:'row',gap:4,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'}}>
+         <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:12,color:colors.ink}}>{food.name}</Text>
         </MatteAction>)}
        </View>
        <MatteAction kind="chip" immediate accessibilityState={{selected:false}}
         label="Manual Log" onPress={()=>{hide();router.push({pathname:'/manual',params:{day,meal}});}}
         style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,paddingHorizontal:15}}>
-        <Plus size={17} color={colors.accent}/><Text style={{fontSize:typography.secondary,color:colors.ink}}>Manual</Text>
+        <Plus size={17} color={colors.accent}/><Text style={{fontSize:14,color:colors.ink}}>Manual</Text>
        </MatteAction>
        
       </View>
@@ -200,7 +200,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
        {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" feedback="darken"
         label={'Choose '+food.name} onPress={()=>select(food)}
-        style={{padding:spacing.md,minHeight:60,marginBottom:6,borderRadius:radii.listRow,justifyContent:'center',gap:spacing.xs}}>
+        style={{padding:12,minHeight:60,marginBottom:6,borderRadius:radii.listRow,justifyContent:'center',gap:4}}>
         <FoodResultContent presentation="compact" food={food}
          nutrients={makeNutrients(food,measuredToGrams(
           defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
@@ -208,20 +208,20 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        {tab==='mine'&&!results.length&&<Text style={{color:colors.muted,padding:15}}>Your saved custom foods will appear here. Use Manual Log to create one.</Text>}
       </ScrollView>
      </View>}
-     {message?<Text accessibilityRole="alert" style={{fontSize:typography.caption,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
-     {(screen==='suggestions'||screen==='search')&&<View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+     {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
+     {(screen==='suggestions'||screen==='search')&&<View style={{flexDirection:'row',alignItems:'center',gap:8}}>
       <View style={{flex:1,minHeight:52,borderRadius:26,backgroundColor:colors.paper,
         borderWidth:inputFocused?1:0,borderColor:colors.accent,
-       flexDirection:'row',alignItems:'center',gap:7,paddingLeft:13,paddingRight:spacing.sm}}>
+       flexDirection:'row',alignItems:'center',gap:7,paddingLeft:13,paddingRight:8}}>
        <Search size={19} color={colors.ink}/>
        <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask" placeholderTextColor={colors.muted}
         value={query} onFocus={()=>setInputFocused(true)} onBlur={()=>setInputFocused(false)}
          onChangeText={text=>{setQuery(text);if(text)setScreen('search');}}
-        style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:typography.body,
+        style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
           ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
        {!!query.trim()&&<MatteAction kind="neutral" immediate label="Ask to interpret food" onPress={interpret}
         style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
-        <Text style={{fontWeight:'600',color:colors.accent,fontSize:typography.caption}}>Ask</Text>
+        <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </MatteAction>}
        <GlassButton label="Voice Log" onPress={openVoice}>
         <Mic size={21} color={colors.ink}/>

@@ -6,7 +6,7 @@ import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
-import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,typography} from './tokens';
+import {colors,spacing,fixedModalCardFill,fixedModalCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
@@ -42,15 +42,15 @@ function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;
  return <MatteAction kind="row" surface="modal-sheet" immediate accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
   style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:12}}>
-  <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{label}</Text>
+  <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
   <DisclosureChevron expanded={expanded}/>
  </MatteAction>;
 }
 function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
  const displayed=metrics.slice(0,3).map(fullWidgetLabel).join(' · ')+(metrics.length>3?' · …':'');
  return <View testID="widget-group-summary" style={{padding:spacing.base,gap:spacing.xs,minHeight:67}}>
-  <Text style={{fontSize:typography.caption,color:colors.muted}}>{metrics.length} {active?'widgets':'available'}</Text>
-  <Text numberOfLines={1} style={{fontSize:typography.secondary,color:colors.ink}}>{displayed}</Text>
+  <Text style={{fontSize:12,color:colors.muted}}>{metrics.length} {active?'widgets':'available'}</Text>
+  <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>{displayed}</Text>
  </View>;
 }
 /** Reorder motion is a FLIP transform: existing rows trade places without a layout jump.
@@ -161,8 +161,8 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
         style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
-        <Text numberOfLines={1} style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
-        <Text numberOfLines={1} style={{fontSize:typography.micro,color:colors.muted}}>{metricCategory(metric)}</Text>
+        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
+        <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
         <FlatIconAction label={'Move '+fullWidgetLabel(metric)+' up'}
@@ -190,7 +190,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
        style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
-       <Text style={{fontSize:typography.body,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
+       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
       </MatteAction>)}
       </View></CollapsibleContent>
       <CollapsibleContent expanded={!open}><Summary metrics={group.metrics}/></CollapsibleContent>

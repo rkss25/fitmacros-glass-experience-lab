@@ -1,6 +1,6 @@
 import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,PanResponder,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
-import {colors,spacing,typography} from './tokens';
+import {colors,spacing} from './tokens';
 import {ReflectiveRim} from './GlassSurface';
 import {pressFeedback} from './interactionMotion';
 import {weekDates,weekdayIndex} from './weekCalendar';
@@ -87,11 +87,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       accessibilityState={{selected:active}} aria-current={active?'date':undefined}
       onPress={()=>{if(!moving)onSelect(day);}}
       style={({pressed})=>[{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3},pressFeedback(pressed,'selection')]}>
-      <Text style={{fontSize:typography.micro,fontWeight:highlighted?'600':'500',
+      <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
        color:highlighted?'#FFFFFF':isToday?colors.accent:colors.muted}}>
        {date.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}
       </Text>
-      <Text style={{fontSize:typography.section,fontWeight:highlighted||isToday?'700':'500',
+      <Text style={{fontSize:19,fontWeight:highlighted||isToday?'700':'500',
        color:highlighted?'#FFFFFF':isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
      </Pressable>;
     })}

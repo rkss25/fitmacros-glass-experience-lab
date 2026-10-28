@@ -2,7 +2,7 @@ import React,{useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {FloatingModal} from './ModalPresentation';
-import {colors,flatCardSurface,spacing,radii,typography} from './tokens';
+import {colors,flatCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import type {Rect} from './modalGeometry';
@@ -23,16 +23,16 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   else setOpen(true);
  };
  return <View style={{gap:compact?0:spacing.sm}}>
-  {!compact&&<Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>{label}</Text>}
+  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>{label}</Text>}
   <View ref={trigger} collapsable={false}>
   <MatteAction kind="card" immediate testID={testID}
    label={label+': '+(options.find(x=>x.value===value)?.label??value)}
    accessibilityState={{expanded:open}} onPress={show}
    style={{...flatCardSurface,minHeight:compact?52:49,paddingHorizontal:compact?0:14,
-    flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
-   {compact&&<Text style={{fontSize:typography.secondary,fontWeight:'500',color:colors.ink}}>{label}</Text>}
-   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-    <Text style={{fontSize:typography.secondary,color:colors.muted}}>{options.find(x=>x.value===value)?.label??value}</Text>
+    flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+   {compact&&<Text style={{fontSize:14,fontWeight:'500',color:colors.ink}}>{label}</Text>}
+   <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
+    <Text style={{fontSize:14,color:colors.muted}}>{options.find(x=>x.value===value)?.label??value}</Text>
     <ChevronDown size={18} color={colors.muted}/>
    </View>
   </MatteAction>
@@ -43,7 +43,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
    <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken" pressMode="tap"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
     onPress={()=>{onChange(option.value);setOpen(false);}}
-    style={{minHeight:49,borderRadius:radii.floatingOption,paddingHorizontal:spacing.md,justifyContent:'center'}}>
+    style={{minHeight:49,borderRadius:radii.floatingOption,paddingHorizontal:12,justifyContent:'center'}}>
     <Text style={{color:colors.ink,fontWeight:option.value===value?'700':'500'}}>{option.label}</Text>
    </MatteAction>)}</View>
   </FloatingModal>
@@ -53,27 +53,27 @@ export function DatePickerField({value,onChange,compact=false}:{value:string;onC
  const [open,setOpen]=useState(false),[month,setMonth]=useState(value.slice(0,7));
  const dates=monthCells(month);
  return <View style={{gap:compact?0:spacing.sm}}>
-  {!compact&&<Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>Date</Text>}
+  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Date</Text>}
   <MatteAction testID="food-details-date" kind="card" immediate
    label={'Choose date, currently '+value}
    onPress={()=>{setMonth(value.slice(0,7));setOpen(true);}}
    style={{...flatCardSurface,minHeight:compact?52:49,flexDirection:'row',
     alignItems:'center',gap:10,paddingHorizontal:compact?0:14}}>
-   {compact?<Text style={{fontSize:typography.secondary,fontWeight:'500',color:colors.ink,flex:1}}>Date</Text>:
+   {compact?<Text style={{fontSize:14,fontWeight:'500',color:colors.ink,flex:1}}>Date</Text>:
     <CalendarDays size={18} color={colors.muted}/>}
-   <Text style={{fontSize:typography.secondary,color:compact?colors.muted:colors.ink,
+   <Text style={{fontSize:14,color:compact?colors.muted:colors.ink,
     flex:compact?undefined:1}}>{new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
     month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</Text>
    <ChevronDown size={18} color={colors.muted}/>
   </MatteAction>
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={360}>
-   <View style={{gap:spacing.md}}>
+   <View style={{gap:12}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <FlatIconAction label="Previous month" onPress={()=>setMonth(m=>shiftMonth(m,-1))}
       style={{minWidth:44,minHeight:44,justifyContent:'center',alignItems:'center'}}>
       <ChevronLeft size={22} color={colors.ink}/>
      </FlatIconAction>
-     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>
+     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
       {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'UTC'})}
      </Text>
      <FlatIconAction label="Next month" onPress={()=>setMonth(m=>shiftMonth(m,1))}
@@ -82,13 +82,13 @@ export function DatePickerField({value,onChange,compact=false}:{value:string;onC
      </FlatIconAction>
     </View>
     <View style={{flexDirection:'row'}}>{calendarWeekdays.map(day=><Text key={day}
-     style={{flex:1,textAlign:'center',fontSize:typography.micro,color:colors.muted}}>{day}</Text>)}</View>
+     style={{flex:1,textAlign:'center',fontSize:11,color:colors.muted}}>{day}</Text>)}</View>
     <View style={{flexDirection:'row',flexWrap:'wrap',rowGap:3}}>
      {dates.map(day=><MatteAction key={day} testID={'pick-date-'+day} kind="selection" selectionTone="accent" surface="floating" immediate
       label={'Select '+day} accessibilityState={{selected:day===value}}
       onPress={()=>{onChange(day);setOpen(false);}}
       style={{width:'14.2857%',height:41,alignItems:'center',justifyContent:'center',borderRadius:16}}>
-      <Text style={{fontSize:typography.secondary,fontWeight:day===value?'700':'500',
+      <Text style={{fontSize:13,fontWeight:day===value?'700':'500',
        color:day===value?'#FFFFFF':day.slice(0,7)===month?colors.ink:colors.quiet}}>{Number(day.slice(8))}</Text>
      </MatteAction>)}
     </View>

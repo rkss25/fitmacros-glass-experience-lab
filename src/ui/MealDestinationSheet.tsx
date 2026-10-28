@@ -4,7 +4,7 @@ import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
-import {colors,fixedModalCardSurface,spacing,radii,typography} from './tokens';
+import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import {createSubmissionGate} from './submissionGate';
@@ -82,7 +82,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
        style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
        <ChevronLeft color={colors.ink} size={22}/>
       </FlatIconAction>
-      <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>
+      <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
        {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
         month:'long',year:'numeric',timeZone:'UTC'})}
       </Text>
@@ -94,7 +94,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      </View>
      <View style={{height:22,flexDirection:'row',alignItems:'center'}}>
       {calendarWeekdays.map(value=><Text key={value} style={{flex:1,textAlign:'center',
-       fontSize:typography.micro,fontWeight:'500',color:colors.muted}}>{value}</Text>)}
+       fontSize:11.5,fontWeight:'500',color:colors.muted}}>{value}</Text>)}
      </View>
      <View style={{flexDirection:'row',flexWrap:'wrap'}}>
       {dates.map(value=>{
@@ -104,7 +104,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
         accessibilityState={{selected}} onPress={()=>toggleDay(value)}
         style={{width:'14.2857%',height:39,alignItems:'center',justifyContent:'center'}}>
         <View style={{width:35,height:35,alignItems:'center',justifyContent:'center'}}>
-         <Text style={{fontSize:typography.secondary,fontWeight:selected?'700':'500',
+         <Text style={{fontSize:13.5,fontWeight:selected?'700':'500',
           color:inMonth?colors.ink:colors.quiet}}>{Number(value.slice(8))}</Text>
         </View>
        </MatteAction>;
@@ -112,7 +112,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      </View>
     </View>
     <View testID="destination-meal-group" style={{gap:spacing.xs}}>
-     <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>
+     <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
       {copy?'Destination Meals':'Destination Meal'}
      </Text>
      <View ref={anchorRef} collapsable={false}>
@@ -121,16 +121,16 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
        style={{...fixedModalCardSurface,borderRadius:radii.field,paddingHorizontal:spacing.md,
         height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-       <Text numberOfLines={1} style={{flex:1,fontSize:typography.body,
+       <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
         fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
-       {copy&&selectedMeals.length>1&&<Text style={{fontSize:typography.caption,color:colors.muted}}>
+       {copy&&selectedMeals.length>1&&<Text style={{fontSize:12,color:colors.muted}}>
         {selectedMeals.length} selected
        </Text>}
        <ChevronDown size={19} color={colors.muted}/>
       </MatteAction>
      </View>
      <Text testID="destination-count" numberOfLines={2}
-      style={{fontSize:typography.caption,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
+      style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>
     </View>
    </View>
@@ -146,8 +146,8 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
       accessibilityRole="button" label={'Choose destination '+value}
       accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
       style={{minHeight:46,borderRadius:radii.floatingOption,paddingHorizontal:11,
-       flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
-      <Text numberOfLines={2} style={{flex:1,fontSize:typography.secondary,fontWeight:selected?'600':'400',
+       flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+      <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
        color:colors.ink}}>{value}</Text>
       {selected&&<Check size={18} color={colors.accent}/>}
      </MatteAction>;
