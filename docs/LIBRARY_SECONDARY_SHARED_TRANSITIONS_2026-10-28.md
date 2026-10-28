@@ -22,3 +22,7 @@ Do not replace different presentation roles with a single arbitrary animation. D
 ## Verification status
 
 Source-contract checks can confirm route registration, shared ownership, absence of local category swap, preserved actions and common presets. Expo Router/browser transition visuals, native UIKit push/pop, sheet animation/easing and Android/PWA interaction must still be tested in real runtimes. Vercel build/READY is not native acceptance.
+
+## Approved icon roles and Vercel build correction — 28 October 2026
+
+Library home category glyphs: Foods = Lucide `Apple`, Recipes = `CookingPot`, Meals = `UtensilsCrossed`. The canonical `MetricGlyph` uses `Pill` for all vitamin-prefixed metrics and `Atom` for the defined mineral metrics across widgets, manager rows, and metric details; no extra icon mapping per consumer. Keep existing accent, metric colors, sizes, stroke widths, layout, and accessibility unchanged. `Gem` is intentionally unassigned pending separate user approval. Correct the shared FloatingModal centered transition key from `transitions.floating.center` to `transitions.floating.centered`, addressing the documented TS2551 Vercel build failure on commit `6efaa00b0908bf57e1945e77519e2ef2d9f79a1e` without changing the approved transition timing or navigation behavior. Build and device acceptance remain independent evidence gates.

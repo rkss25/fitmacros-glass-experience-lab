@@ -63,7 +63,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  },[visible,anchorRef]);
  const open=placement==='anchored';
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
-  open?transitions.floating.anchored:transitions.floating.center;
+  open?transitions.floating.anchored:transitions.floating.centered;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;

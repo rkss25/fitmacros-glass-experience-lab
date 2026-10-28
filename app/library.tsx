@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Text,View} from 'react-native';
-import {BookOpen,Carrot,ChevronRight,NotebookPen,Plus} from 'lucide-react-native';
+import {Apple,ChevronRight,CookingPot,Plus,UtensilsCrossed} from 'lucide-react-native';
 import {useAppearance} from '../src/ui/appearance';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import type {PersonalKind,PersonalSelection} from '../src/ui/PersonalLibraryEditor';
@@ -11,7 +11,7 @@ import {MatteAction} from '../src/ui/MatteAction';
 import {flatCardSurface,colors,spacing,radii} from '../src/ui/tokens';
 
 const sections=personalLibraryKinds;
-const categoryIcon={Foods:Carrot,Recipes:BookOpen,Meals:NotebookPen};
+const categoryIcon={Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed};
 export default function Library(){
  useAppearance();
  const router=useRouter();
