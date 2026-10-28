@@ -10,8 +10,8 @@ import {useReduceTransparency} from './GlassSurface';
 type Edge='top';
 // Scroll-gated concealment: optical diffusion plus a neutral, masked readability veil.
 // The veil is strong where labels sit and fades to zero without a hard line.
-const opticalMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 48%,rgba(0,0,0,.76) 69%,transparent 100%)';
-const tintMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.98) 41%,rgba(0,0,0,.90) 63%,rgba(0,0,0,.46) 81%,transparent 100%)';
+const opticalMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.96) 40%,rgba(0,0,0,.66) 68%,transparent 100%)';
+const tintMask='linear-gradient(to bottom,black 0%,rgba(0,0,0,.92) 37%,rgba(0,0,0,.63) 64%,rgba(0,0,0,.22) 84%,transparent 100%)';
 
 export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;height:number;strength?:number;fixedSheet?:boolean}){
  const {isDark}=useAppearance();
@@ -31,19 +31,20 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
    } as unknown as ViewStyle}/>
    <View testID={edge+'-blur-tint'} pointerEvents="none" style={{
     position:'absolute',top:0,bottom:0,left:0,right:0,
-    backgroundColor:isDark&&fixedSheet?'rgba(28,28,30,.94)':isDark?'rgba(16,16,18,.94)':'rgba(238,240,241,.94)',
+    backgroundColor:reduceTransparency?(isDark?'rgba(16,16,18,.96)':'rgba(238,240,241,.96)'):
+     isDark&&fixedSheet?'rgba(28,28,30,.75)':isDark?'rgba(16,16,18,.75)':'rgba(238,240,241,.75)',
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
    {Platform.OS==='ios'&&!reduceTransparency&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
     <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
-     style={{position:'absolute',top:0,left:0,right:0,height:'78%'}}/>}
+     style={{position:'absolute',top:0,left:0,right:0,height:'78%',opacity:.60*amount}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
      <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <Stop offset="0%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.96*amount}/>
-      <Stop offset="48%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.92*amount}/>
-      <Stop offset="75%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={.34*amount}/>
+      <Stop offset="0%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.96 : 0.50)*amount}/>
+      <Stop offset="48%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.92 : 0.46)*amount}/>
+      <Stop offset="75%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.34 : 0.17)*amount}/>
       <Stop offset="100%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={0}/>
      </LinearGradient>
     </Defs>
@@ -52,7 +53,7 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
   </>}
  </View>;
 }
-/** The optical material covers the entire control row and fades beyond its bottom divider. */
+/** The scroll-gated optical material covers the control row and fades into content without any divider. */
 export function ModalHeaderBlur({height=FIXED_MODAL_HEADER_HEIGHT,strength=0}:{
  height?:number;strength?:number;
 }){

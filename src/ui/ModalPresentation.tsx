@@ -237,7 +237,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
  const contentInset=headerHeight+16;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
- const headerTitleY=scrollY.interpolate({inputRange:[0,95],outputRange:[0,-3],extrapolate:'clamp'});
  return <>
   <Modal visible={mounted} transparent animationType="none" statusBarTranslucent
    navigationBarTranslucent onRequestClose={dismiss} onDismiss={Platform.OS==='ios'?reportDismiss:undefined} accessibilityViewIsModal>
@@ -271,15 +270,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
       <ModalHeaderBlur height={headerHeight+28} strength={scrollBlurStrength(blurOffset,0,24)}/>
-      <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{minHeight:headerHeight,flexDirection:'row',alignItems:'center',
-       paddingVertical:Platform.OS==='ios'?14:0,
-       paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10,
-       borderBottomWidth:1,borderBottomColor:colors.line}}>
+      <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
+       height:headerHeight,flexDirection:'row',alignItems:'center',
+       paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
        <GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
        <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
-        fontSize:headerTitleSize,fontWeight:'600',color:colors.ink,transform:[{translateY:headerTitleY}]}}>{title}</Animated.Text>
+        fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<LiquidAccentAction
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
         disabled={confirmDisabled} size={44}>

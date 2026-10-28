@@ -46,7 +46,7 @@ test('frosted surfaces have a centered micro-halo and six localized specular pat
  assert.doesNotMatch(source('src/ui/ModalPresentation.tsx'),/0 7px 20px/);
  assert.doesNotMatch(shell,/textShadow|text-shadow|<EdgeBlur edge="bottom"/);
  assert.match(shell,/<EdgeBlur edge="top"/);
- assert.match(shell,/const fadeBottom=nativeHeader\?headerBottom:contentTop-10/);
+ assert.match(shell,/const fadeBottom=headerBottom\+28/);
 });
 test('flat-rest and moving-glass selectors share one authority',()=>{
  const glass=source('src/ui/GlassSurface.tsx');

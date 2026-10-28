@@ -12,7 +12,7 @@ import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
-import {scrollBlurStrength} from './headerMaterialMath';
+import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
@@ -306,8 +306,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   <compactAction.Icon color={colors.ink} size={22} strokeWidth={2.35}/>
  </Pressable>:null;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
-  height:Math.max(insets.top,8)+(Platform.OS==='ios'?74:70),zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+(Platform.OS==='ios'?11:5),
+  height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
+  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT),
    right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
@@ -375,16 +375,21 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  },[registerHeader,route,onEdit,onClose,contextAction,shareText]);
 
  const motionState=headerTransition((progress??0)*170);
- // Title and subtitle share one stable layout. Context actions belong to
- // PersistentHeaderActions; a scrolling copy must never overlay screen content.
+ const {titleShiftY,taglineOpacity,taglineShiftY}=headerTitlePresentation(motionState.title);
+ // Keep reserved subtitle space stable; at rest show only the centered title.
+ // Shrinking and tagline reveal use the existing shared scroll progress.
  return <View testID={Platform.OS==='ios'?'native-main-header':'main-screen-header'}
-  style={{height:74,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+  style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
   <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}
     style={{fontSize:progress!==undefined?25-4*motionState.title:compact?21:25,
-     fontWeight:'600',letterSpacing:-.6,color:colors.ink}}>{title}</Text>
+     fontWeight:'600',letterSpacing:-.6,color:colors.ink,
+     transform:[{translateY:subtitle?titleShiftY:0}]}}>{title}</Text>
    {subtitle&&<Text testID="compact-header-date" numberOfLines={1}
-    style={{fontSize:12.5,lineHeight:18,color:colors.muted}}>{subtitle}</Text>}
+    accessibilityElementsHidden={taglineOpacity<.02}
+    importantForAccessibility={taglineOpacity<.02?'no-hide-descendants':'auto'}
+    style={{fontSize:12.5,lineHeight:18,color:colors.muted,
+     opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
   </View>
   {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>}
  </View>;
@@ -420,8 +425,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  const wide=isDesktopExperience(Platform.OS,width);
  const [scrollY,setScrollY]=useState(0);
  const motion=useContext(NavContext);
- const nativeHeader=Platform.OS==='ios'&&Boolean(stickyHeader);
- const headerBottom=Math.max(insets.top,8)+74;
+ const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
  // The scrolling content starts below the COMPLETE header on every platform.
  const contentTop=stickyHeader?headerBottom+16:wide?34:Math.max(8,insets.top);
  // Blur covers the safe-area, title, subtitle and action pill together.
@@ -454,9 +458,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
-   paddingTop:Math.max(insets.top,8),paddingBottom:nativeHeader?0:3,
-   paddingHorizontal:wide?30:spacing.screen,
-   borderBottomWidth:1,borderBottomColor:colors.line}}
+   paddingTop:Math.max(insets.top,8),
+   paddingHorizontal:wide?30:spacing.screen}}
    pointerEvents="box-none">
    <EdgeBlur edge="top" height={fadeBottom} strength={blurStrength}/>
    <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from '../../src/ui/headerMaterialMath';
+import {FIXED_MODAL_HEADER_HEIGHT,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation,scrollBlurStrength} from '../../src/ui/headerMaterialMath';
 
 test('optical blur is completely absent without overlap and progresses smoothly',()=>{
  assert.equal(scrollBlurStrength(0,12,60),0);
@@ -13,7 +13,7 @@ test('optical blur is completely absent without overlap and progresses smoothly'
  assert.equal(scrollBlurStrength(NaN,12,60),0);
 });
 
-test('fixed sheet blur covers the full control row and fades past the bottom divider',()=>{
+test('fixed sheet blur covers the full control row and fades without a divider',()=>{
  assert.equal(FIXED_MODAL_HEADER_HEIGHT,68);
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
  assert.match(modal,/ModalHeaderBlur height=\{headerHeight\+28\}/);
@@ -42,4 +42,37 @@ test('header material begins above the title and continues below the full 74pt r
  // Existing major-screen action-pill shrink remains part of the approved interaction.
  assert.match(shell,/scrollProgress>=\.65/);
  assert.match(shell,/compactAction\?renderCompact\(\):buttons\.map\(renderButton\)/);
+});
+
+test('page and fixed-modal action geometry is centered on every platform',()=>{
+ assert.equal(MAIN_SCREEN_HEADER_HEIGHT,74);
+ assert.equal(HEADER_ACTION_PILL_HEIGHT,52);
+ assert.equal(centeredHeaderOffset(74,52),11);
+ assert.equal(centeredHeaderOffset(72,44),14);
+ assert.equal(centeredHeaderOffset(68,44),12);
+ assert.equal(centeredHeaderOffset(10,44),0);
+});
+
+test('large title rests centered and subtitle reveals only with scroll progress',()=>{
+ assert.deepEqual(headerTitlePresentation(0),{titleShiftY:11,taglineOpacity:0,taglineShiftY:4});
+ assert.deepEqual(headerTitlePresentation(1),{titleShiftY:0,taglineOpacity:1,taglineShiftY:0});
+ assert.deepEqual(headerTitlePresentation(.5),{titleShiftY:5.5,taglineOpacity:.5,taglineShiftY:2});
+ assert.equal(headerTitlePresentation(-1).taglineOpacity,0);
+ assert.equal(headerTitlePresentation(8).taglineOpacity,1);
+ assert.equal(headerTitlePresentation(Number.NaN).taglineOpacity,0);
+ const shell=readFileSync('src/ui/Shell.tsx','utf8');
+ assert.match(shell,/subtitle\?titleShiftY:0/);
+ assert.match(shell,/opacity:taglineOpacity/);
+ assert.doesNotMatch(shell,/borderBottomWidth:1,borderBottomColor:colors\.line/);
+ const fixed=readFileSync('src/ui/ModalPresentation.tsx','utf8');
+ assert.doesNotMatch(fixed,/borderBottomWidth:1,borderBottomColor:colors\.line/);
+});
+
+test('scroll-only header optical layers remain balanced and not almost solid',()=>{
+ const chrome=readFileSync('src/ui/HeaderChrome.tsx','utf8');
+ assert.match(chrome,/if\(amount<=\.001\)return null/);
+ assert.match(chrome,/rgba\(238,240,241,\.75\)/);
+ assert.match(chrome,/height:'78%',opacity:\.60\*amount/);
+ assert.match(chrome,/reduceTransparency \? 0\.96 : 0\.50/);
+ assert.match(chrome,/offset="100%"[^>]*stopOpacity=\{0\}/);
 });
