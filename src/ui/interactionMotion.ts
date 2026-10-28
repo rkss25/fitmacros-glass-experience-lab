@@ -1,7 +1,26 @@
 import {Platform,type ViewStyle} from 'react-native';
 // Preserve immediate response, but never globally shrink a row, card or control.
 export type PressKind='icon'|'control'|'row'|'card'|'selection';
-export const motion={floatingExit:170,nav:285,selection:190,content:220} as const;
+/** Canonical route and modal transition ownership.
+ * Different presentation roles keep distinct motion, but every consumer of
+ * a role uses these same presets. Native platform navigation retains push/pop.
+ */
+export const transitions={
+ detailPage:Platform.OS==='ios'?
+  {animation:'simple_push' as const,animationDuration:290}:
+  {animation:'slide_from_right' as const},
+ floating:{
+  ios:{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105,
+   translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
+  anchored:{enterY:16,enterScale:.91,enterMs:145,exitY:10,exitScale:.96,exitMs:170,
+   translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
+  centered:{enterY:12,enterScale:.97,enterMs:145,exitY:14,exitScale:.98,exitMs:170,
+   translateSpring:{friction:10,tension:120},scaleSpring:{friction:11,tension:125}}
+ },
+ fixed:{enterMs:280,exitMs:230}
+} as const;
+/** Legacy motion naming remains for current consumers without parallel values. */
+export const motion={floatingExit:transitions.floating.anchored.exitMs,nav:285,selection:190,content:220} as const;
 export function pressFeedback(pressed:boolean,kind:PressKind='control'):ViewStyle{
  const pressedOpacity=(kind==='row'||kind==='card') ? .96 : .91;
  return {opacity:pressed?pressedOpacity:1,

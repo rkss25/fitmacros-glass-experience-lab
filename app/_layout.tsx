@@ -8,23 +8,25 @@ import {DemoProvider} from '../src/data/demo';
 import {AppearanceProvider,useAppearance} from '../src/ui/appearance';
 import {NavMotionProvider} from '../src/ui/Shell';
 import {LoggingProvider} from '../src/ui/LoggingModal';
-// Native bottom destinations do not cross-fade whole pages; detailed routes retain a short push.
-const detailTransition=Platform.OS==='ios'?{animation:'simple_push' as const,animationDuration:290}:{animation:'slide_from_right' as const};
+import {transitions} from '../src/ui/interactionMotion';
+// Main tabs retain their own interaction; every secondary page shares the same push/pop.
+
 function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
   <Stack screenOptions={{headerShown:false,animation:Platform.OS==='ios'?'none':'fade'}}>
-   <Stack.Screen name="metric" options={detailTransition}/>
-   <Stack.Screen name="food-log" options={detailTransition}/>
-   <Stack.Screen name="manual" options={detailTransition}/>
-   <Stack.Screen name="settings" options={detailTransition}/>
-   <Stack.Screen name="profile" options={detailTransition}/>
-   <Stack.Screen name="goals" options={detailTransition}/>
-   <Stack.Screen name="appearance" options={detailTransition}/>
-   <Stack.Screen name="pages" options={detailTransition}/>
-   <Stack.Screen name="resources" options={detailTransition}/>
-   <Stack.Screen name="about" options={detailTransition}/>
-   <Stack.Screen name="native-glass-pilot" options={detailTransition}/>
+   <Stack.Screen name="metric" options={transitions.detailPage}/>
+   <Stack.Screen name="food-log" options={transitions.detailPage}/>
+   <Stack.Screen name="manual" options={transitions.detailPage}/>
+   <Stack.Screen name="settings" options={transitions.detailPage}/>
+   <Stack.Screen name="profile" options={transitions.detailPage}/>
+   <Stack.Screen name="library/[category]" options={transitions.detailPage}/>
+   <Stack.Screen name="goals" options={transitions.detailPage}/>
+   <Stack.Screen name="appearance" options={transitions.detailPage}/>
+   <Stack.Screen name="pages" options={transitions.detailPage}/>
+   <Stack.Screen name="resources" options={transitions.detailPage}/>
+   <Stack.Screen name="about" options={transitions.detailPage}/>
+   <Stack.Screen name="native-glass-pilot" options={transitions.detailPage}/>
   </Stack>
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }

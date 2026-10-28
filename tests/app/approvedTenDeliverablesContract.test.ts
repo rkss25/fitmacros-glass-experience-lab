@@ -73,9 +73,12 @@ test('Library is user curated and ingredient search remains inside one FixedModa
  const editor=code('src/ui/PersonalLibraryEditor.tsx');
  const state=code('src/data/demo.tsx');
  const log=code('src/ui/LoggingModal.tsx');
- assert.match(library,/personal-library-foods/);
- assert.match(library,/personal-library-recipes/);
- assert.match(library,/personal-library-meals/);
+ assert.match(library,/personal-library-'\+kind\.toLowerCase\(\)/);
+ assert.match(library,/router\.push\(\{pathname:'\/library\/\[category\]'/);
+ const category=code('app/library/[category].tsx');
+ assert.match(category,/title=\{kind\}/);
+ assert.match(category,/PersonalLibraryEditorHost/);
+ assert.doesNotMatch(category,/<ScreenHeader|contextAction=/);
  assert.doesNotMatch(library,/bundledFoodCount|catalogNote|searchFoods\(foodCatalog/);
  assert.match(editor,/library-inline-ingredient-search/);
  assert.match(editor,/ingredient-result-/);

@@ -8,7 +8,7 @@ import {pressFeedback} from './interactionMotion';
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
 export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
  title:string;onBack:()=>void;progress?:number;backPreviewLabel?:string;
- action?:{label:string;onPress:()=>void};
+ action?:{label:string;onPress:()=>void;testID?:string};
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
@@ -22,7 +22,7 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
     fontSize:23-5*p,fontWeight:'600',color:colors.ink,textAlign:'center',
     transform:[{translateY:-5*p}]}}>{title}</Text>
   </View>
-  {action?<Pressable accessibilityRole="button" accessibilityLabel={action.label}
+  {action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
    onPress={action.onPress} style={({pressed})=>[{minWidth:44,minHeight:44,
     paddingHorizontal:spacing.xs,alignItems:'center',justifyContent:'center'},
     pressFeedback(pressed,'control')]}>

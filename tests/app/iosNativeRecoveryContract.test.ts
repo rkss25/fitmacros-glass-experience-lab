@@ -6,7 +6,10 @@ const s=(path:string)=>readFileSync(path,'utf8');
 test('native tab navigation is immediate while all other platforms retain their transitions',()=>{
  const layout=s('app/_layout.tsx');
  assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
- assert.match(layout,/const detailTransition=Platform.OS==='ios'\?/);
+ assert.match(layout,/options=\{transitions\.detailPage\}/);
+ const presets=s('src/ui/interactionMotion.ts');
+ assert.match(presets,/detailPage:Platform.OS==='ios'\?/);
+ assert.match(presets,/animation:'simple_push' as const,animationDuration:290/);
  assert.match(s('src/ui/Shell.tsx'),/duration:285/);
 });
 test('three header actions are contained within exactly one native glass capsule',()=>{

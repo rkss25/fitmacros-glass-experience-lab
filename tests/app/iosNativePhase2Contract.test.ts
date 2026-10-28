@@ -22,8 +22,10 @@ test('glass optics honor native Reduce Transparency and keep light palette',()=>
 
 test('native floating popups do not scale dramatically while existing non-iOS springs remain',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
- assert.match(modal,/appearScale\.setValue\(reduceMotion\|\|Platform.OS==='ios'\?1:/);
- assert.match(modal,/Platform.OS==='ios'\?6:open\?16:12/);
+ const presets=src('src/ui/interactionMotion.ts');
+ assert.match(modal,/appearScale\.setValue\(reduceMotion\?1:floatingPreset\.enterScale\)/);
+ assert.match(modal,/floatingPreset=Platform.OS==='ios'\?transitions\.floating\.ios/);
  assert.match(modal,/Animated\.spring\(appearScale/);
- assert.match(modal,/Platform.OS==='ios'\?105:motion\.floatingExit/);
+ assert.match(modal,/duration:floatingPreset\.exitMs/);
+ assert.match(presets,/ios:\{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105/);
 });

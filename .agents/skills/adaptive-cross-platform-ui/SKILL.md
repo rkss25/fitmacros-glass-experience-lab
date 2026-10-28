@@ -33,3 +33,7 @@ Do not solve responsiveness only with CSS scale or force one navigation pattern 
 
 ## Example
 Food log actions remain available as desktop toolbar or thumb-reachable mobile affordance.
+
+## Library secondary pages and canonical navigation motion — 28 October 2026
+
+Do not substitute a local `setCategory` screen swap for a secondary destination: Library Foods/Recipes/Meals are real `/library/[category]` routes using the shared `PageHeader` centered title, Back, Create and normal detail route stack, with no main bottom nav or action pill. The existing Profile route is the model; only main Library retains the four-tab shell. All secondary Stack destinations consume `transitions.detailPage` from `src/ui/interactionMotion.ts`. `FloatingModal` and `FixedModal` also consume the central `transitions.floating` and `transitions.fixed` role presets, respectively, keeping their different motions and native/Reduce Motion behavior. Never create one-off screen-specific or modal-specific durations. Lists and edit modals share `usePersonalLibraryItems` and `PersonalLibraryEditorHost`. See `docs/LIBRARY_SECONDARY_SHARED_TRANSITIONS_2026-10-28.md`.

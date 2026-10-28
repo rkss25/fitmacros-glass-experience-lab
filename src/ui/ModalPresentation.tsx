@@ -10,7 +10,7 @@ import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {LiquidAccentAction} from './LiquidAccentAction';
 import {useAppearance} from './appearance';
-import {motion} from './interactionMotion';
+import {transitions} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
 
 function useReducedMotion(){
@@ -62,21 +62,23 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   };
  },[visible,anchorRef]);
  const open=placement==='anchored';
+ const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
+  open?transitions.floating.anchored:transitions.floating.center;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
-  entrance.setValue(reduceMotion?0:Platform.OS==='ios'?6:open?16:12);drag.setValue(0);
-  appearScale.setValue(reduceMotion||Platform.OS==='ios'?1:open?.91:.97);
+  entrance.setValue(reduceMotion?0:floatingPreset.enterY);drag.setValue(0);
+  appearScale.setValue(reduceMotion?1:floatingPreset.enterScale);
   Animated.parallel([
    Platform.OS==='ios'?
-    Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:145,
+    Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:floatingPreset.enterMs,
      easing:Easing.out(Easing.cubic),useNativeDriver:true}):
-    Animated.spring(entrance,{toValue:0,useNativeDriver:true,friction:open?8:10,tension:open?170:120}),
+    Animated.spring(entrance,{toValue:0,useNativeDriver:true,...floatingPreset.translateSpring}),
    Platform.OS==='ios'?
     Animated.timing(appearScale,{toValue:1,duration:0,useNativeDriver:true}):
-    Animated.spring(appearScale,{toValue:1,useNativeDriver:true,friction:open?9:11,tension:open?200:125})
+    Animated.spring(appearScale,{toValue:1,useNativeDriver:true,...floatingPreset.scaleSpring})
   ]).start();
- },[visible,open,reduceMotion,entrance,drag,appearScale]);
+ },[visible,floatingPreset,reduceMotion,entrance,drag,appearScale]);
  useEffect(()=>{
   if(!visible||!open||!anchorRef?.current)return;
   const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>setAnchor({x,y,width:w,height:h}));
@@ -91,12 +93,12 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   setClosing(true);
   if(reduceMotion){setClosing(false);onClose();return;}
   Animated.parallel([
-   Animated.timing(entrance,{toValue:Platform.OS==='ios'?6:open?10:14,
-    duration:Platform.OS==='ios'?105:motion.floatingExit,useNativeDriver:true}),
-   Animated.timing(appearScale,{toValue:Platform.OS==='ios'?1:open?.96:.98,
-    duration:Platform.OS==='ios'?105:motion.floatingExit,useNativeDriver:true})
+   Animated.timing(entrance,{toValue:floatingPreset.exitY,
+    duration:floatingPreset.exitMs,useNativeDriver:true}),
+   Animated.timing(appearScale,{toValue:floatingPreset.exitScale,
+    duration:floatingPreset.exitMs,useNativeDriver:true})
   ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
- },[closing,reduceMotion,onClose,entrance,open,appearScale]);
+ },[closing,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
@@ -206,12 +208,12 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     wasOpen.current=true;
     scrollY.setValue(0);
     sheetY.setValue(reduceMotion?0:sheetHeight);
-    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:Platform.OS==='ios'?280:280,
+    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:transitions.fixed.enterMs,
      easing:Easing.out(Easing.cubic),useNativeDriver:true}).start();
    }
   }else{
    wasOpen.current=false;
-   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:Platform.OS==='ios'?230:230,useNativeDriver:true})
+   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:transitions.fixed.exitMs,useNativeDriver:true})
     .start(({finished})=>{if(finished)setMounted(false);});
   }
  },[visible,mounted,sheetY,sheetHeight,reduceMotion,scrollY]);
