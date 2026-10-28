@@ -20,11 +20,15 @@ test('Plus defers to native iOS interactive glass and keeps one exclusive hold a
  assert.match(ios,/onLongPress=\{\(\)=>\{consumedHold\.current=true;\}\}/);
  assert.match(ios,/if\(!consumedHold\.current\)runAction\(onPress\)/);
  assert.doesNotMatch(ios,/GestureDetector|Gesture\.Pan|react-native-reanimated|scaleX|stretchX|offsetX/);
- assert.match(fallback,/plusDeformation\(x-origin\.current\.x,y-origin\.current\.y,size\)/);
- assert.match(fallback,/shine=\{shine\}/);
- assert.match(fallback,/if\(!consumedHold\.current\)runAction\(onPress\)/);
- assert.match(fallback,/pressRetentionOffset=\{\{top:32,bottom:32,left:32,right:32\}\}/);
- assert.doesNotMatch(fallback,/Math\.min\(\.62|scaleX:stretchX,scaleY:stretchY/);
+ assert.match(fallback,/export \{LiquidAccentAction as LiquidPlusAction\} from '\.\/LiquidAccentAction'/);
+ assert.doesNotMatch(fallback,/Gesture|onLongPress|onTouchMove|onPointerMove|plusDeformation|Animated|Pressable/);
+ assert.match(standard,/variant="solidAccent"/);
+ const control=src('src/ui/GlassSurface.tsx');
+ assert.match(control,/const \{scale,shine,trigger,release,runAction\}=usePressPop/);
+ assert.match(control,/shine=\{shine\}/);
+ assert.match(control,/onPress=\{\(\)=>\{if\(Platform\.OS==='ios'&&consumedHold\.current\)return;runAction\(onPress\);\}\}/);
+ assert.match(control,/accessibilityLabel=\{label\}/);
+ assert.doesNotMatch(fallback,/Math\.min|scaleX|scaleY|offsetX|offsetY/);
 });
 
 test('both selectors settle to flat silver and switch to glass only while moving',()=>{

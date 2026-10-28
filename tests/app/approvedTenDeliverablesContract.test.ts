@@ -19,8 +19,8 @@ test('native Plus trusts Apple interactive material; Check keeps shared glass fe
  assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(accent,/<GlassControl label=\{label\}/);
- assert.match(fallback,/usePressPop\(\{nativeGrowth:true\}\)/);
- assert.match(fallback,/plusDeformation\(/);
+ assert.match(fallback,/export \{LiquidAccentAction as LiquidPlusAction\} from '\.\/LiquidAccentAction'/);
+ assert.doesNotMatch(fallback,/plusDeformation|Gesture|onTouchMove|onLongPress/);
  assert.doesNotMatch(shell,/plusHold&&<View|consumedPlusHold/);
 });
 
