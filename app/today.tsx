@@ -21,7 +21,7 @@ import {FloatingModal,useFixedModalRetention} from '../src/ui/ModalPresentation'
 import {WidgetManager} from '../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../src/ui/GoalWeekSheet';
 import {useLogging} from '../src/ui/LoggingModal';
-import {colors,spacing} from '../src/ui/tokens';
+import {colors,spacing,typography} from '../src/ui/tokens';
 import {isDesktopExperience} from '../src/ui/platformLayout';
 import {formatLogDate} from '../src/ui/periodNavigation';
 
@@ -97,10 +97,10 @@ function Diary({initialDay}:{initialDay:string}){
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:6}}>
-    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
+    <Text style={{fontSize:typography.section,fontWeight:'500',color:colors.ink}}>Goals</Text>
     <MatteAction kind="row" immediate label="Edit daily goals" onPress={()=>setManage(true)}
      style={{minHeight:44,paddingHorizontal:7,borderRadius:12,justifyContent:'center'}}>
-     <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
+     <Text style={{fontSize:typography.body,color:colors.accent,fontWeight:'400'}}>Edit</Text>
     </MatteAction>
    </View>
    <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
@@ -117,9 +117,9 @@ function Diary({initialDay}:{initialDay:string}){
    </View>
    <MatteAction testID="nutrient-totals-button" kind="row" immediate label="Nutrient Totals"
     onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',
-     alignItems:'center',gap:6,marginTop:4,borderRadius:12}}>
+     alignItems:'center',gap:6,marginTop:spacing.xs,borderRadius:12}}>
     <FileText size={17} color={colors.accent}/>
-    <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
+    <Text style={{fontSize:typography.body,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
    </MatteAction>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
@@ -136,8 +136,8 @@ function Diary({initialDay}:{initialDay:string}){
   </View>
   {copyFeedback!==''&&<MatteAction kind="chip" immediate accessibilityState={{selected:false}}
    label="Dismiss copy confirmation" onPress={()=>setCopyFeedback('')}
-   style={{paddingVertical:10,paddingHorizontal:14,borderRadius:14,marginVertical:8}}>
-   <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
+   style={{paddingVertical:10,paddingHorizontal:14,borderRadius:14,marginVertical:spacing.sm}}>
+   <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:typography.secondary}}>{copyFeedback} · Dismiss</Text>
   </MatteAction>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   {copySheet.value!==null&&<MealDestinationSheet
@@ -160,7 +160,7 @@ function Diary({initialDay}:{initialDay:string}){
   <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
    onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
    title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} maxWidth={390} titleAlign="left" testID="meal-delete-floating">
-   <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>
+   <Text style={{fontSize:typography.secondary,lineHeight:20,color:colors.muted}}>
     {pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
      pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
    </Text>

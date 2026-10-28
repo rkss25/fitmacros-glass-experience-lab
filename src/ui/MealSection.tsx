@@ -5,7 +5,7 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing,radii,typography} from './tokens';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 
@@ -38,11 +38,11 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
   onPressOut={()=>{if(holdTimer.current)clearTimeout(holdTimer.current);release();}}
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
   style={{width:'100%',minHeight:76,borderRadius:16,
-   paddingHorizontal:12,paddingVertical:11,gap:5,justifyContent:'center',
+   paddingHorizontal:spacing.md,paddingVertical:11,gap:5,justifyContent:'center',
    backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
   <Text selectable={false} numberOfLines={2}
-   style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
-  <Text selectable={false} style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
+   style={{fontSize:typography.body,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
+  <Text selectable={false} style={{fontSize:typography.caption,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
   <NutrientStrip nutrients={entry.nutrients}/>
  </AnimatedPressable>;
 }
@@ -53,7 +53,7 @@ function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
   style={{minHeight:50,borderRadius:radii.floatingOption,paddingHorizontal:11,
    flexDirection:'row',alignItems:'center',gap:11}}>
   <Icon size={18} strokeWidth={1.9} color={color}/>
-  <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
+  <Text selectable={false} style={{fontSize:typography.body,fontWeight:'500',color}}>{label}</Text>
  </MatteAction>;
 }
 export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry}:Props){
@@ -82,7 +82,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  ];
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
+   <Text style={{fontSize:typography.section,fontWeight:'500',color:colors.ink}}>{meal}</Text>
    {foods.length>0&&<MatteAction kind="row" immediate label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
     style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
@@ -92,7 +92,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
    <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
     <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
+     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>Total</Text>
      {foods.length>0&&<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
       onPressIn={moreDown} onPressOut={moreUp}
@@ -106,7 +106,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
       </Animated.View>
      </Pressable>}
     </View>
-    <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
+    <Text style={{fontSize:typography.caption,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
     <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
      <NutrientStrip nutrients={totals??{}}/>
     </View>
@@ -115,7 +115,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
      gap:spacing.md,minHeight:22}}>
      <View testID={'entries-divider-left-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
-     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
+     <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.muted}}>Entries</Text>
      <View testID={'entries-divider-right-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
@@ -136,7 +136,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   <MatteAction kind="row" immediate label={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
     paddingHorizontal:spacing.sm,borderRadius:12}}>
-   <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
+   <Text style={{fontSize:typography.body,fontWeight:'400',color:colors.accent}}>Add Food</Text>
   </MatteAction>
  </View>;
 }

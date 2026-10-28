@@ -2,7 +2,7 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii,flatSelectionColor,flatSelectionSolid,pressOverlayFill,isDarkPalette} from './tokens';
+import {colors,radii,flatSelectionColor,flatSelectionSolid,pressOverlayFill,isDarkPalette,typography} from './tokens';
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
@@ -193,7 +193,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
     {Platform.OS==='ios'&&nativeLabel&&held?null:children}
-    {nativeLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
+    {nativeLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:typography.data,fontWeight:'600'}}>
      {nativeLabel}</Text>}
    </View>
   </GlassSurface>;

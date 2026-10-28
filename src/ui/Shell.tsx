@@ -3,7 +3,7 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Pencil,Settings,Settings2,Share as ShareIcon} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
+import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill,typography} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
 import {useDemo} from '../data/demo';
@@ -166,7 +166,7 @@ function NavBar({active}:{active:string}){
       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
       <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
-      <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
+      <Text numberOfLines={1} style={{fontSize:typography.nav,fontWeight:active===item.route?'600':'500',
        color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
      </Pressable>)}
     </View>
@@ -185,8 +185,8 @@ function NavBar({active}:{active:string}){
 export function Logo({small=false}:{small?:boolean}){
  return <View style={{flexDirection:'row',alignItems:'center',gap:9}}>
   <View style={{width:28,height:28,borderRadius:14,backgroundColor:colors.accent,
-   alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'600',fontSize:18}}>f</Text></View>
-  {!small&&<Text style={{fontSize:19,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
+   alignItems:'center',justifyContent:'center'}}><Text style={{color:'white',fontWeight:'600',fontSize:typography.section}}>f</Text></View>
+  {!small&&<Text style={{fontSize:typography.section,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
  </View>;
 }
 type HeaderAction='share'|'notifications'|'settings'|'close';
@@ -312,27 +312,27 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
      style={{width:'100%',height:52,borderRadius:26}}>
-     <View style={{flex:1,flexDirection:'row',gap:2,padding:4,
+     <View style={{flex:1,flexDirection:'row',gap:2,padding:spacing.xs,
       alignItems:'center',justifyContent:'center'}}>
       {compactAction?renderCompact():buttons.map(renderButton)}
       {headerHoldLabel&&<View pointerEvents="none" style={{
        position:'absolute',top:0,bottom:0,left:3,right:3,
        justifyContent:'center',alignItems:'center'}}>
-       <Text numberOfLines={1} style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
+       <Text numberOfLines={1} style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
       </View>}
      </View>
     </GlassView>:
     <GlassSurface radius={30} interactive halo={false}
      style={{width:'100%',height:52,borderRadius:30}}>
      <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:2,padding:4,height:52,
+      <View style={{flexDirection:'row',gap:2,padding:spacing.xs,height:52,
        width:Platform.OS==='ios'?'100%':PILL_WIDTH,
        alignItems:'center',justifyContent:'center'}}>
        {Platform.OS==='ios'&&compactAction?renderCompact():buttons.map(renderButton)}
        {Platform.OS==='ios'&&headerHoldLabel&&<View pointerEvents="none" style={{
         position:'absolute',top:0,bottom:0,left:3,right:3,
         justifyContent:'center',alignItems:'center'}}>
-        <Text numberOfLines={1} style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
+        <Text numberOfLines={1} style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
        </View>}
       </View>
      </View>
@@ -343,18 +343,18 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    onClose={()=>setNotice(null)}
    onDismissComplete={cancel}
    testID="notifications-fixed-modal">
-   {notifications.length?<View style={{gap:10,paddingBottom:20}}>
+   {notifications.length?<View style={{gap:10,paddingBottom:spacing.lg}}>
     {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,
-     borderRadius:18,padding:16,gap:6}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
-     <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>
-     <Text style={{fontSize:11.5,color:colors.quiet}}>{item.when}</Text>
+     borderRadius:18,padding:spacing.base,gap:6}}>
+     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
+     <Text style={{fontSize:typography.secondary,lineHeight:20,color:colors.muted}}>{item.body}</Text>
+     <Text style={{fontSize:typography.micro,color:colors.quiet}}>{item.when}</Text>
     </View>)}
    </View>:<View testID="notifications-empty" style={{alignItems:'center',
     justifyContent:'center',minHeight:320,gap:10}}>
     <Bell size={38} color={colors.muted}/>
-    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
-    <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
+    <Text style={{fontSize:typography.section,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
+    <Text style={{fontSize:typography.secondary,color:colors.muted}}>You have no notifications.</Text>
    </View>}
   </FixedModal>
 
@@ -380,13 +380,13 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
   <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}
-    style={{fontSize:progress!==undefined?25-4*motionState.title:compact?21:25,
+    style={{fontSize:progress!==undefined?typography.page-4*motionState.title:compact?typography.sectionLarge:typography.page,
      fontWeight:'600',letterSpacing:-.6,color:colors.ink,
      transform:[{translateY:subtitle?titleShiftY:0}]}}>{title}</Text>
    {subtitle&&<Text testID="compact-header-date" numberOfLines={1}
     accessibilityElementsHidden={taglineOpacity<.02}
     importantForAccessibility={taglineOpacity<.02?'no-hide-descendants':'auto'}
-    style={{fontSize:12.5,lineHeight:18,color:colors.muted,
+    style={{fontSize:typography.caption,lineHeight:18,color:colors.muted,
      opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
   </View>
   {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>}
@@ -400,10 +400,10 @@ function DesktopSidebar({active}:{active:string}){
   <View style={{gap:5}}>
    {nav.map(item=><Pressable key={item.route} accessibilityRole="button"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
-    style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
+    style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:spacing.md,
      backgroundColor:active===item.route?flatSelectionColor:'transparent'}}>
     <item.Icon size={20} strokeWidth={2} color={active===item.route?colors.accent:colors.ink}/>
-    <Text style={{fontSize:15,fontWeight:active===item.route?'600':'500',
+    <Text style={{fontSize:typography.body,fontWeight:active===item.route?'600':'500',
      color:active===item.route?colors.accent:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
    </Pressable>)}
   </View>
@@ -411,10 +411,10 @@ function DesktopSidebar({active}:{active:string}){
    style={{minHeight:49,borderRadius:16,backgroundColor:colors.accent,flexDirection:'row',
     alignItems:'center',justifyContent:'center',gap:9}}>
    <Plus size={19} color="#FFFFFF"/>
-   <Text style={{fontSize:15,fontWeight:'600',color:'#FFFFFF'}}>Log Food</Text>
+   <Text style={{fontSize:typography.body,fontWeight:'600',color:'#FFFFFF'}}>Log Food</Text>
   </Pressable>
   <View style={{flex:1}}/>
-  <Text style={{color:colors.muted,fontSize:12,marginBottom:20}}>fitmacros · Coach workspace preview</Text>
+  <Text style={{color:colors.muted,fontSize:typography.caption,marginBottom:spacing.lg}}>fitmacros · Coach workspace preview</Text>
  </View>;
 }
 export function Shell({active,children,stickyHeader}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode)}){
@@ -450,8 +450,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
-   {storageError&&<View style={{padding:12,backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
-    <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
+   {storageError&&<View style={{padding:spacing.md,backgroundColor:colors.paper,borderRadius:12,marginBottom:spacing.md}}>
+    <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:typography.secondary}}>{storageError}</Text>
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>
@@ -468,8 +468,8 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
 export function TextLink({title,route}:{title:string;route:Href}){
  const router=useRouter();
  return <Pressable accessibilityRole="link" onPress={()=>router.push(route)}
-  style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:4}}>
-  <Text style={{color:colors.accent,fontWeight:'600',fontSize:14}}>{title}</Text>
+  style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
+  <Text style={{color:colors.accent,fontWeight:'600',fontSize:typography.secondary}}>{title}</Text>
   <ChevronRight color={colors.accent} size={17}/>
  </Pressable>;
 }

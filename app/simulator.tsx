@@ -12,25 +12,25 @@ import {simulatorPrintHtml} from '../src/ui/simulatorReport';
 import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
 import {ChoiceOptions,Field} from '../src/ui/kit';
 import {MatteAction} from '../src/ui/MatteAction';
-import {colors,flatCardSurface,spacing,radii} from '../src/ui/tokens';
+import {colors,flatCardSurface,spacing,radii,typography} from '../src/ui/tokens';
 
 const activityOptions=[
  {value:'sedentary',label:'Sedentary'},{value:'light',label:'Light'},
  {value:'moderate',label:'Moderate'},{value:'very',label:'Very Active'}
 ] as const;
-const labelStyle=()=>({fontSize:12,color:colors.muted});
+const labelStyle=()=>({fontSize:typography.data,color:colors.muted});
 function Surface({title,action,children}:{title:string;action?:React.ReactNode;children:React.ReactNode}){
  return <View style={{...flatCardSurface,borderRadius:radii.panel,padding:spacing.lg,gap:spacing.md}}>
-  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-   <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink,flexShrink:1}}>{title}</Text>
+  <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
+   <Text accessibilityRole="header" style={{fontSize:typography.section,fontWeight:'600',color:colors.ink,flexShrink:1}}>{title}</Text>
    {action}
   </View>{children}
  </View>;
 }
 function Readout({label,value}:{label:string;value:string}){
- return <View style={{minWidth:110,flex:1,gap:4}}>
-  <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>{value}</Text>
-  <Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
+ return <View style={{minWidth:110,flex:1,gap:spacing.xs}}>
+  <Text style={{fontSize:typography.section,fontWeight:'600',color:colors.ink}}>{value}</Text>
+  <Text style={{fontSize:typography.data,color:colors.muted}}>{label}</Text>
  </View>;
 }
 type Draft={[K in keyof ScenarioInputs]:string};
@@ -71,30 +71,30 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
   onClose={onClose} onConfirm={()=>onApply(parsed())} dirty={edited}
   confirmLabel="Update Simulation" testID="simulator-scenario-editor">
   <View style={{gap:spacing.lg,paddingBottom:spacing.lg}}>
-   <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>Changes affect this scenario only, never your saved profile or targets.</Text>
-   <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Goal & Timeframe</Text>
+   <Text style={{fontSize:typography.caption,lineHeight:20,color:colors.muted}}>Changes affect this scenario only, never your saved profile or targets.</Text>
+   <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>Goal & Timeframe</Text>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.md}}>
     {field('currentWeightKg','Current weight (kg)')}
     {field('targetWeightKg','Target weight (kg)')}
     {field('horizonWeeks','Horizon (weeks)')}
    </View>
-   <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Nutrition & Activity</Text>
+   <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>Nutrition & Activity</Text>
    <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.md}}>
     {field('calories','Daily calories (kcal)')}
     {field('proteinG','Protein (g)')}
     {field('carbsG','Carbohydrates (g)')}
     {field('fatG','Fat (g)')}
    </View>
-   <Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Activity level</Text>
+   <Text style={{fontSize:typography.caption,fontWeight:'600',color:colors.ink}}>Activity level</Text>
    <ChoiceOptions options={activityOptions} selected={draft.activityLevel as ActivityLevel}
     onChange={value=>update('activityLevel',value)}/>
    <MatteAction label="Toggle advanced influences" immediate onPress={()=>setAdvanced(value=>!value)}
     style={{minHeight:46,borderRadius:14,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Advanced Influences</Text>
+    <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>Advanced Influences</Text>
     {advanced?<ChevronUp size={19} color={colors.muted}/>:<ChevronDown size={19} color={colors.muted}/>}
    </MatteAction>
    {advanced&&<View style={{gap:spacing.sm}}>
-    <Text style={{fontSize:12,lineHeight:18,color:colors.muted}}>Adjust planning assumptions. Protein bias changes assumed intake but is not treated as a separate weight-loss mechanism.</Text>
+    <Text style={{fontSize:typography.data,lineHeight:18,color:colors.muted}}>Adjust planning assumptions. Protein bias changes assumed intake but is not treated as a separate weight-loss mechanism.</Text>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.md}}>
      {field('execution','Execution (%)')}
      {field('calorieBias','Calorie bias (kcal)')}
@@ -104,10 +104,10 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
     </View>
    </View>}
    <MatteAction kind="row" feedback="darken" label="Reset to Current" onPress={onReset}
-    style={{borderRadius:18,minHeight:48,paddingHorizontal:12,
+    style={{borderRadius:18,minHeight:48,paddingHorizontal:spacing.md,
      flexDirection:'row',alignItems:'center',justifyContent:'center',gap:9}}>
     <RotateCcw color={colors.accent} size={18}/>
-    <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Reset to Current</Text>
+    <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.accent}}>Reset to Current</Text>
    </MatteAction>
   </View>
  </FixedModal>;
@@ -167,28 +167,28 @@ export default function Simulator(){
   <View style={{gap:spacing.lg}}>
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{fontSize:12,fontWeight:'700',letterSpacing:1,color:colors.muted}}>SIMULATION OUTLOOK</Text>
+     <Text style={{fontSize:typography.data,fontWeight:'700',letterSpacing:1,color:colors.muted}}>SIMULATION OUTLOOK</Text>
      <MatteAction label={Platform.OS==='web'?'Export simulator PDF':'Share simulation outlook'} feedback="darken" onPress={exportReport}
       style={{minHeight:42,paddingHorizontal:10,borderRadius:15,flexDirection:'row',
        alignItems:'center',gap:6}}>
       <FileDown size={17} color={colors.accent}/>
-      <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>{Platform.OS==='web'?'Export PDF':'Share Outlook'}</Text>
+      <Text style={{fontSize:typography.caption,fontWeight:'600',color:colors.accent}}>{Platform.OS==='web'?'Export PDF':'Share Outlook'}</Text>
      </MatteAction>
     </View>
-    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
      <View style={{flex:1,gap:5}}>
-      <Text style={{fontSize:23,fontWeight:'700',letterSpacing:-.7,color:colors.ink}}>{weight(scenario.currentWeightKg)}</Text>
+      <Text style={{fontSize:typography.page,fontWeight:'700',letterSpacing:-.7,color:colors.ink}}>{weight(scenario.currentWeightKg)}</Text>
       <Text style={labelStyle()}>Current weight</Text>
      </View>
      <TrendingUp size={24} color={colors.accent}/>
      <View style={{flex:1,alignItems:'flex-end',gap:5}}>
-      <Text style={{fontSize:23,fontWeight:'700',letterSpacing:-.7,color:colors.accent}}>{weight(results.projectedWeightKg)}</Text>
+      <Text style={{fontSize:typography.page,fontWeight:'700',letterSpacing:-.7,color:colors.accent}}>{weight(results.projectedWeightKg)}</Text>
       <Text style={labelStyle()}>Projected weight</Text>
      </View>
     </View>
-    <View style={{borderRadius:16,padding:spacing.md,backgroundColor:colors.canvas,gap:4}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{results.status}</Text>
-     <Text style={{fontSize:12,lineHeight:18,color:colors.muted}}>Based on the current scenario and planning assumptions.</Text>
+    <View style={{borderRadius:16,padding:spacing.md,backgroundColor:colors.canvas,gap:spacing.xs}}>
+     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{results.status}</Text>
+     <Text style={{fontSize:typography.data,lineHeight:18,color:colors.muted}}>Based on the current scenario and planning assumptions.</Text>
     </View>
     <View style={{height:1,backgroundColor:colors.line}}/>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.md}}>
@@ -198,9 +198,9 @@ export default function Simulator(){
     </View>
    </View>
    <Surface title="Projected Weight" action={
-    <Text style={{fontSize:12,color:colors.muted}}>{scenario.horizonWeeks} weeks</Text>}>
+    <Text style={{fontSize:typography.data,color:colors.muted}}>{scenario.horizonWeeks} weeks</Text>}>
     <ProjectionPathChart points={results.points}/>
-    <Text style={{fontSize:12,lineHeight:18,color:colors.muted}}>Scenario, baseline and conservative paths use the same simplified planning model. They are not forecasts of actual outcomes.</Text>
+    <Text style={{fontSize:typography.data,lineHeight:18,color:colors.muted}}>Scenario, baseline and conservative paths use the same simplified planning model. They are not forecasts of actual outcomes.</Text>
    </Surface>
    <Surface title="Scenario Summary" action={
     <MatteAction label="Edit simulator scenario" testID="simulator-edit-scenario"
@@ -208,12 +208,12 @@ export default function Simulator(){
      style={{minHeight:44,borderRadius:14,paddingHorizontal:10,gap:6,
       flexDirection:'row',alignItems:'center'}}>
      <Pencil size={17} color={colors.accent}/>
-     <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>Edit Scenario</Text>
+     <Text style={{fontSize:typography.caption,fontWeight:'600',color:colors.accent}}>Edit Scenario</Text>
     </MatteAction>}>
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.lg}}>
      {summary.map(([label,value])=><View key={label} style={{flexBasis:'44%',flexGrow:1,gap:5}}>
-      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{value}</Text>
-      <Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
+      <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{value}</Text>
+      <Text style={{fontSize:typography.data,color:colors.muted}}>{label}</Text>
      </View>)}
     </View>
    </Surface>
@@ -221,8 +221,8 @@ export default function Simulator(){
     <View style={{flexDirection:'row',flexWrap:'wrap',gap:spacing.lg}}>
      {influences.map(([label,value])=><View key={label}
       style={{minWidth:125,flexBasis:'42%',flexGrow:1,gap:5}}>
-      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{value}</Text>
-      <Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
+      <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{value}</Text>
+      <Text style={{fontSize:typography.data,color:colors.muted}}>{label}</Text>
      </View>)}
     </View>
    </Surface>
@@ -233,14 +233,14 @@ export default function Simulator(){
      {guideOpen?<ChevronUp size={20} color={colors.ink}/>:<ChevronDown size={20} color={colors.ink}/>}
     </MatteAction>}>
     {guideOpen&&<View style={{gap:spacing.md}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Use the projection as a planning guide</Text>
+     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>Use the projection as a planning guide</Text>
      {guide.map(item=><View key={item} style={{flexDirection:'row',gap:9}}>
       <Info size={16} color={colors.accent}/>
-      <Text style={{fontSize:13,lineHeight:20,color:colors.muted,flex:1}}>{item}</Text>
+      <Text style={{fontSize:typography.caption,lineHeight:20,color:colors.muted,flex:1}}>{item}</Text>
      </View>)}
     </View>}
    </Surface>
-   <Text style={{fontSize:12,lineHeight:19,color:colors.muted,paddingHorizontal:4}}>
+   <Text style={{fontSize:typography.data,lineHeight:19,color:colors.muted,paddingHorizontal:spacing.xs}}>
     This is an illustrative scenario, not a clinical prediction. Adjustments do not change saved targets, logs or profile.
    </Text>
   </View>

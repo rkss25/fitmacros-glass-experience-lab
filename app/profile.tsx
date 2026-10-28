@@ -6,13 +6,13 @@ import type {Profile as ProfileData} from '../src/domain/types';
 import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
 import {bmrSexChoices,settingsActivityChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
-import {colors} from '../src/ui/tokens';
+import {colors,typography,spacing} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
 
 function Info({label,value}:{label:string;value:string}){
- return <View style={{minHeight:47,justifyContent:'center',gap:4}}>
-  <Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
-  <Text style={{fontSize:16,color:colors.ink,fontWeight:'500'}}>{value}</Text>
+ return <View style={{minHeight:47,justifyContent:'center',gap:spacing.xs}}>
+  <Text style={{fontSize:typography.caption,color:colors.muted}}>{label}</Text>
+  <Text style={{fontSize:typography.body,color:colors.ink,fontWeight:'500'}}>{value}</Text>
  </View>;
 }
 export default function Profile(){
@@ -37,8 +37,8 @@ export default function Profile(){
  const action=(section:string,open:boolean,toggle:()=>void)=>(
   <MatteAction kind="row" immediate label={(open?'Done editing ':'Edit ')+section}
    onPress={toggle} style={{minWidth:44,minHeight:44,borderRadius:12,
-    paddingHorizontal:8,alignItems:'center',justifyContent:'center'}}>
-   <Text style={{color:colors.accent,fontSize:14,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
+    paddingHorizontal:spacing.sm,alignItems:'center',justifyContent:'center'}}>
+   <Text style={{color:colors.accent,fontSize:typography.secondary,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
   </MatteAction>);
  return <SettingsPage route="/profile" title="Profile">
   <SettingsCard title="Overview">
@@ -47,7 +47,7 @@ export default function Profile(){
   </SettingsCard>
   <SettingsCard>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Personal Information</Text>
+    <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>Personal Information</Text>
     {action('Personal Information',personal,()=>setPersonal(v=>!v))}
    </View>
    {personal?<>
@@ -67,7 +67,7 @@ export default function Profile(){
   </SettingsCard>
   <SettingsCard>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-    <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Body Details</Text>
+    <Text style={{fontSize:typography.emphasis,fontWeight:'600',color:colors.ink}}>Body Details</Text>
     {action('Body Details',body,()=>setBody(v=>!v))}
    </View>
    {body?<>

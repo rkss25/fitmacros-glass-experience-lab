@@ -7,7 +7,7 @@ import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {SelectDropdown,DatePickerField} from './FormDropdowns';
 import {NutritionFacts} from './NutritionFacts';
 import {displayNumber} from './metricMath';
-import {colors,fixedModalCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing,typography} from './tokens';
 import {NutrientStrip} from './NutrientIcons';
 
 const MEALS:{value:Meal;label:string}[]=[
@@ -77,35 +77,35 @@ function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete} title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
   dirty={dirty} confirmDisabled={!valid||saving} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
-   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>
-    <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>As Logged</Text>
-    <Text testID="food-details-original-name" style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
+   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
+    <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.muted}}>As Logged</Text>
+    <Text testID="food-details-original-name" style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>
      {original.foodName}
     </Text>
-    <Text style={{fontSize:12,color:colors.muted}}>
+    <Text style={{fontSize:typography.caption,color:colors.muted}}>
      {displayNumber(original.grams)} g · {original.meal} · {original.date}
     </Text>
     <NutrientStrip nutrients={original.nutrients} compact/>
-    <Text style={{fontSize:11.5,color:colors.muted}}>
+    <Text style={{fontSize:typography.micro,color:colors.muted}}>
      Original nutrient values are preserved from this logged entry.
     </Text>
    </View>
    <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Portion &amp; Meal</Text>
+    <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>Portion &amp; Meal</Text>
     <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md}}>
      <View style={{flex:1,gap:5}}>
-      <Text style={{fontSize:13,color:colors.ink,fontWeight:'500'}}>
+      <Text style={{fontSize:typography.secondary,color:colors.ink,fontWeight:'500'}}>
        {unit==='mL'?'Volume (mL)':'Weight (g)'}
       </Text>
       <TextInput testID="food-details-amount"
        accessibilityLabel={unit==='mL'?'Volume (mL)':'Weight (g)'}
        value={amount} onChangeText={v=>{setAmount(v);setError('');}} keyboardType="decimal-pad"
-       style={{minHeight:46,paddingHorizontal:13,fontSize:18,color:colors.ink,
+       style={{minHeight:46,paddingHorizontal:13,fontSize:typography.section,color:colors.ink,
         backgroundColor:colors.paper,borderRadius:13}}/>
      </View>
-     <View style={{alignItems:'flex-end',gap:4}}>
-      <Text style={{fontSize:12,color:colors.muted}}>Calories</Text>
-      <Text testID="food-details-calories" style={{fontSize:18,fontWeight:'700',color:colors.ink}}>
+     <View style={{alignItems:'flex-end',gap:spacing.xs}}>
+      <Text style={{fontSize:typography.caption,color:colors.muted}}>Calories</Text>
+      <Text testID="food-details-calories" style={{fontSize:typography.section,fontWeight:'700',color:colors.ink}}>
        {currentSummary} kcal
       </Text>
      </View>
@@ -115,12 +115,12 @@ function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
      testID="food-details-meal"/>
     <DatePickerField compact value={date} onChange={setDate}/>
    </View>
-   {error&&<Text accessibilityRole="alert" style={{fontSize:13,color:colors.danger}}>{error}</Text>}
+   {error&&<Text accessibilityRole="alert" style={{fontSize:typography.secondary,color:colors.danger}}>{error}</Text>}
    <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
+    <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>
      Detailed Macro &amp; Micro Nutrients
     </Text>
-    <Text style={{fontSize:12,color:colors.muted}}>Nutrients for the edited portion</Text>
+    <Text style={{fontSize:typography.caption,color:colors.muted}}>Nutrients for the edited portion</Text>
     <NutritionFacts nutrients={nutrients} source="Saved logged food snapshot" showExplanation={false}/>
    </View>
   </View>

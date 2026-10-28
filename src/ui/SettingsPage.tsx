@@ -5,7 +5,7 @@ import {Shell,useMoreNavigation} from './Shell';
 import {useAppearance} from './appearance';
 import {PageHeader} from './PageHeader';
 import {MatteAction} from './MatteAction';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing,radii,typography} from './tokens';
 
 export function SettingsPage({route,title,children,action}:{
  route:string;title:string;children:React.ReactNode;action?:{label:string;onPress:()=>void};
@@ -21,14 +21,14 @@ export function SettingsCard({title,children}:{
  title?:string;children:React.ReactNode;
 }){
  useAppearance();
- return <View style={{...flatCardSurface,padding:spacing.lg,borderRadius:radii.panel,gap:spacing.md}}>
-  {title&&<Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>}
+ return <View style={{...flatCardSurface,padding:spacing.cardInset,borderRadius:radii.panel,gap:spacing.md}}>
+  {title&&<Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{title}</Text>}
   {children}
  </View>;
 }
 export function HelperText({children,error=false}:{children:React.ReactNode;error?:boolean}){
  useAppearance();
- return <Text style={{fontSize:13,lineHeight:19,color:error?colors.danger:colors.muted}}>{children}</Text>;
+ return <Text style={{fontSize:typography.secondary,lineHeight:typography.secondaryLine,color:error?colors.danger:colors.muted}}>{children}</Text>;
 }
 
 /** Secondary-page destination link. Modal menu rows retain their distinct interaction contract. */
@@ -39,7 +39,7 @@ export function SettingsNavigationRow({title,onPress,testID}:{
  return <MatteAction kind="row" immediate label={title} onPress={onPress} testID={testID}
   style={{minHeight:48,flexDirection:'row',alignItems:'center',
    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,borderRadius:radii.row,gap:spacing.md}}>
-  <Text style={{flex:1,fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
+  <Text style={{flex:1,fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{title}</Text>
   <ChevronRight size={18} color={colors.quiet}/>
  </MatteAction>;
 }

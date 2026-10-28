@@ -7,7 +7,7 @@ import {FixedModal} from './ModalPresentation';
 import {SelectDropdown} from './FormDropdowns';
 import {MatteAction} from './MatteAction';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
-import {colors,fixedModalCardSurface,spacing} from './tokens';
+import {colors,fixedModalCardSurface,spacing,typography} from './tokens';
 
 const groups:[string,number,number][]=[
  ['Core Nutrition',0,4],['Carbohydrates',4,9],['Fats',9,14],
@@ -67,16 +67,16 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
      label={(open?'Collapse ':'Expand ')+title+', '+reported.length+' reported'}
      accessibilityState={{expanded:open}} onPress={()=>setExpanded(old=>({...old,[title]:!open}))}
      style={{minHeight:54,flexDirection:'row',justifyContent:'space-between',
-      alignItems:'center',paddingHorizontal:spacing.md,gap:8}}>
+      alignItems:'center',paddingHorizontal:spacing.md,gap:spacing.sm}}>
      <View style={{flex:1,gap:3}}>
-      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
-      <Text style={{fontSize:11.5,color:colors.muted}}>{reported.length} of {keys.length} reported</Text>
+      <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{title}</Text>
+      <Text style={{fontSize:typography.micro,color:colors.muted}}>{reported.length} of {keys.length} reported</Text>
      </View>
      <DisclosureChevron expanded={open}/>
     </MatteAction>
     {!open&&<Text testID={'nutrient-preview-'+title.replace(/\s/g,'-')}
      numberOfLines={1} ellipsizeMode="tail"
-     style={{paddingHorizontal:spacing.md,paddingBottom:11,color:colors.muted,fontSize:12}}>
+     style={{paddingHorizontal:spacing.md,paddingBottom:11,color:colors.muted,fontSize:typography.caption}}>
      {preview||'No reported nutrient values'}
     </Text>}
     <CollapsibleContent expanded={open}>
@@ -84,13 +84,13 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
       {keys.map(key=>{
        const amount=nutrients[key];
        const percent=nutrientPercent(key,amount,percentMode,nutrients.calories,calorieGoal);
-       return <View key={key} style={{minHeight:41,paddingVertical:8,flexDirection:'row',
-        alignItems:'center',gap:8,borderTopWidth:1,borderTopColor:colors.line}}>
-        <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
-        <Text style={{fontSize:13,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+       return <View key={key} style={{minHeight:41,paddingVertical:spacing.sm,flexDirection:'row',
+        alignItems:'center',gap:spacing.sm,borderTopWidth:1,borderTopColor:colors.line}}>
+        <Text style={{fontSize:typography.secondary,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
+        <Text style={{fontSize:typography.secondary,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
          {amount===null?'—':displayNumber(amount)+' '+metricUnit(key)}
         </Text>
-        {percentMode&&<Text style={{fontSize:12,color:colors.accent,
+        {percentMode&&<Text style={{fontSize:typography.caption,color:colors.accent,
          textAlign:'right',minWidth:54,fontVariant:['tabular-nums']}}>
          {percent===null?'—':displayNumber(percent)+'%'}
         </Text>}
@@ -108,7 +108,7 @@ export function NutritionFacts({nutrients,source,percentMode,calorieGoal,showExp
 }){
  return <View style={{gap:spacing.md}}>
   <NutrientCategoryCards nutrients={nutrients} percentMode={percentMode} calorieGoal={calorieGoal}/>
-  {showExplanation&&<Text style={{fontSize:12,color:colors.muted,lineHeight:19,marginBottom:4}}>
+  {showExplanation&&<Text style={{fontSize:typography.caption,color:colors.muted,lineHeight:19,marginBottom:spacing.xs}}>
    {NOTE} {explanation(percentMode)} Source: {source}.
   </Text>}
  </View>;
@@ -141,20 +141,20 @@ export function NutrientTotalsSheet({visible,onClose,nutrients,day,calorieGoal,i
  return <FixedModal visible={visible} title="Nutrient Totals" onClose={onClose}
   rightAction="share" onShare={()=>{void share();}} testID="nutrient-totals-fixed-modal">
   <View style={{gap:spacing.base,paddingTop:spacing.xs}}>
-   <Text style={{fontSize:13,color:colors.muted}}>{new Date(day+'T12:00:00Z')
+   <Text style={{fontSize:typography.secondary,color:colors.muted}}>{new Date(day+'T12:00:00Z')
     .toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric',
      year:'numeric',timeZone:'UTC'})}</Text>
    <View style={{...fixedModalCardSurface,padding:spacing.base,flexDirection:'row',
     alignItems:'center',justifyContent:'space-between'}}>
-    <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>Calories</Text>
-    <Text style={{fontSize:22,fontWeight:'700',color:colors.ink}}>
+    <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>Calories</Text>
+    <Text style={{fontSize:typography.sectionLarge,fontWeight:'700',color:colors.ink}}>
      {displayNumber(nutrients.calories)} kcal
     </Text>
    </View>
    <SelectDropdown value={mode} options={MODE_OPTIONS} onChange={setMode}
     label="Percentage reference" testID="nutrient-percentage-mode"/>
    <NutrientCategoryCards nutrients={nutrients} percentMode={mode} calorieGoal={calorieGoal}/>
-   <Text style={{fontSize:12,color:colors.muted,lineHeight:19,marginBottom:6}}>
+   <Text style={{fontSize:typography.caption,color:colors.muted,lineHeight:19,marginBottom:6}}>
     {NOTE} {explanation(mode)} Source: {source}.{incomplete?' Some logged foods have unreported nutrients.':''}
    </Text>
   </View>

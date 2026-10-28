@@ -9,7 +9,7 @@ import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
-import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii} from './tokens';
+import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii,typography} from './tokens';
 import {useAppearance} from './appearance';
 
 export type PersonalKind='Foods'|'Recipes'|'Meals';
@@ -112,9 +112,9 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   confirmLabel={id?'Save changes':'Save to Library'}
   testID="personal-library-editor">
   {deleting?<View testID="library-delete-confirm" style={{...fixedModalCardSurface,padding:spacing.lg,gap:spacing.md}}>
-   <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>Delete {name}?</Text>
-   <Text style={{fontSize:14,color:colors.muted,lineHeight:20}}>This removes it from your personal Library. Already logged entries retain their nutrition snapshots.</Text>
-   <View style={{flexDirection:'row',gap:12}}>
+   <Text style={{fontSize:typography.section,fontWeight:'600',color:colors.ink}}>Delete {name}?</Text>
+   <Text style={{fontSize:typography.secondary,color:colors.muted,lineHeight:20}}>This removes it from your personal Library. Already logged entries retain their nutrition snapshots.</Text>
+   <View style={{flexDirection:'row',gap:spacing.md}}>
     <MatteAction kind="confirmation" feedback="lighten" label="Keep item" onPress={()=>setDeleting(false)}
      style={{flex:1,minHeight:48,borderRadius:18,alignItems:'center',justifyContent:'center'}}>
      <Text style={{color:colors.ink,fontWeight:'600'}}>Keep</Text>
@@ -126,15 +126,15 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    </View>
   </View>:searching?<View testID="library-inline-ingredient-search" style={{gap:spacing.md}}>
    <MatteAction label="Back to ingredients" immediate onPress={()=>{setSearching(false);setQuery('');}}
-    style={{height:44,flexDirection:'row',alignItems:'center',gap:8}}>
-    <ChevronLeft size={20} color={colors.ink}/><Text style={{color:colors.ink,fontSize:15}}>Ingredients</Text>
+    style={{height:44,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+    <ChevronLeft size={20} color={colors.ink}/><Text style={{color:colors.ink,fontSize:typography.body}}>Ingredients</Text>
    </MatteAction>
-   <View style={{backgroundColor:searchFieldFill,borderRadius:18,paddingHorizontal:12,flexDirection:'row',alignItems:'center',gap:8}}>
+   <View style={{backgroundColor:searchFieldFill,borderRadius:18,paddingHorizontal:spacing.md,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
     <Search size={20} color={colors.muted}/>
     <TextInput testID="library-ingredient-search" accessibilityLabel="Search ingredients"
      placeholder={type==='meal'?'Find recipes or foods':'Find an ingredient'} placeholderTextColor={colors.muted}
      value={query} onChangeText={setQuery} autoCapitalize="none"
-     style={{flex:1,height:52,fontSize:16,color:colors.ink}}/>
+     style={{flex:1,height:52,fontSize:typography.body,color:colors.ink}}/>
     {query!==''&&<FlatIconAction label="Clear ingredient search" onPress={()=>setQuery('')}
      style={{width:44,height:44,justifyContent:'center',alignItems:'center'}}><X size={19} color={colors.muted}/></FlatIconAction>}
    </View>
@@ -149,11 +149,11 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
      }}
      style={{minHeight:64,borderTopWidth:i>0?1:0,borderTopColor:colors.line,
       flexDirection:'row',alignItems:'center',gap:10}}>
-     <View style={{flex:1}}><Text style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{food.name}</Text>
-      <Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>{food.subtitle}</Text></View>
+     <View style={{flex:1}}><Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>{food.name}</Text>
+      <Text numberOfLines={1} style={{fontSize:typography.caption,color:colors.muted}}>{food.subtitle}</Text></View>
      <Plus size={20} color={colors.accent}/>
     </MatteAction>)}
-    {!results.length&&<Text style={{padding:16,color:colors.muted}}>No matching ingredients.</Text>}
+    {!results.length&&<Text style={{padding:spacing.base,color:colors.muted}}>No matching ingredients.</Text>}
    </View>
   </View>:<View style={{gap:spacing.md}}>
    <Field label={isFood?'Food name':type==='recipe'?'Recipe name':'Meal name'} value={name}
@@ -163,30 +163,30 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     {([['Calories (kcal)',calories,setCalories],['Protein (g)',protein,setProtein],
       ['Carbohydrates (g)',carbs,setCarbs],['Total Fat (g)',fat,setFat]] as const)
       .map(([label,value,change])=><Field key={label} label={label} value={value} onChangeText={change} keyboardType="decimal-pad"/>)}
-    <Text style={{fontSize:12,color:colors.muted,lineHeight:18}}>Leave unknown nutrients blank. Values are entered for the serving weight above and stored per 100 g.</Text>
+    <Text style={{fontSize:typography.caption,color:colors.muted,lineHeight:18}}>Leave unknown nutrients blank. Values are entered for the serving weight above and stored per 100 g.</Text>
    </View>:<>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{color:colors.ink,fontSize:16,fontWeight:'600'}}>{type==='meal'?'Recipes & Foods':'Ingredients'}</Text>
+     <Text style={{color:colors.ink,fontSize:typography.body,fontWeight:'600'}}>{type==='meal'?'Recipes & Foods':'Ingredients'}</Text>
      <MatteAction label={type==='meal'?'Search and add recipes or foods':'Search and add ingredients'} immediate onPress={()=>{setSearching(true);setError('');}}
       testID="library-add-ingredient" style={{minHeight:44,paddingHorizontal:14,borderRadius:22,
        flexDirection:'row',alignItems:'center',gap:6,backgroundColor:colors.paper}}>
       <Plus size={18} color={colors.accent}/><Text style={{color:colors.accent,fontWeight:'600'}}>{type==='meal'?'Add Recipe or Food':'Add Ingredient'}</Text>
      </MatteAction>
     </View>
-    <View style={{...fixedModalCardSurface,padding:spacing.md,borderRadius:20,gap:12}}>
-     {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>{type==='meal'?'Add recipes and individual foods to build a meal.':'Search ingredients and adjust each amount to match your recipe.'}</Text>}
+    <View style={{...fixedModalCardSurface,padding:spacing.md,borderRadius:20,gap:spacing.md}}>
+     {parts.length===0&&<Text style={{fontSize:typography.secondary,color:colors.muted}}>{type==='meal'?'Add recipes and individual foods to build a meal.':'Search ingredients and adjust each amount to match your recipe.'}</Text>}
      {parts.map((part,index)=>{
       const ingredient=sources.find(food=>food.id===(part.recipeId??part.foodId));
       return <View key={(part.recipeId??part.foodId)+'-'+index} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:54}}>
-       <View style={{flex:1}}><Text numberOfLines={2} style={{fontSize:14,color:colors.ink,fontWeight:'600'}}>{ingredient?.name??'Missing ingredient'}</Text>
-        <Text style={{fontSize:12,color:colors.muted}}>{part.recipeId?'Recipe portion (g)':'Weight (g)'}</Text></View>
+       <View style={{flex:1}}><Text numberOfLines={2} style={{fontSize:typography.secondary,color:colors.ink,fontWeight:'600'}}>{ingredient?.name??'Missing ingredient'}</Text>
+        <Text style={{fontSize:typography.caption,color:colors.muted}}>{part.recipeId?'Recipe portion (g)':'Weight (g)'}</Text></View>
        <TextInput accessibilityLabel={'Weight for '+(ingredient?.name??'ingredient')}
         keyboardType="decimal-pad" value={weightInputs[index]??String(part.grams)}
         onChangeText={value=>{
          setWeightInputs(old=>({...old,[index]:value}));
          setParts(old=>old.map((p,i)=>i===index?{...p,grams:value.trim()?Number(value):0}:p));
         }}
-        style={{backgroundColor:searchFieldFill,minWidth:74,height:45,borderRadius:12,textAlign:'center',fontSize:15,color:colors.ink}}/>
+        style={{backgroundColor:searchFieldFill,minWidth:74,height:45,borderRadius:12,textAlign:'center',fontSize:typography.body,color:colors.ink}}/>
        <FlatIconAction label={'Remove '+(ingredient?.name??'ingredient')}
         onPress={()=>{setParts(old=>old.filter((_,i)=>i!==index));setWeightInputs({});}}
         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}><X size={18} color={colors.danger}/></FlatIconAction>
@@ -194,14 +194,14 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
      })}
     </View>
     <View style={{...fixedModalCardSurface,padding:spacing.md,borderRadius:20,gap:6}}>
-     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>Derived nutrition</Text>
-     <Text style={{fontSize:13,color:colors.muted}}>Based on {parts.length} ingredients · {parts.reduce((sum,p)=>sum+p.grams,0)} g total</Text>
-     <Text style={{fontSize:14,color:colors.ink}}>Calories: {text(computed?.per100.calories==null?null:computed.per100.calories*(computed.defaultLogAmount??0)/100,'kcal')}</Text>
-     <Text style={{fontSize:14,color:colors.ink}}>Protein: {text(computed?.per100.protein==null?null:computed.per100.protein*(computed.defaultLogAmount??0)/100,'g')}</Text>
-     <Text style={{fontSize:12,color:colors.muted}}>Missing source nutrients remain unknown. Changes to ingredient weights recalculate these totals.</Text>
+     <Text style={{fontSize:typography.body,fontWeight:'600',color:colors.ink}}>Derived nutrition</Text>
+     <Text style={{fontSize:typography.secondary,color:colors.muted}}>Based on {parts.length} ingredients · {parts.reduce((sum,p)=>sum+p.grams,0)} g total</Text>
+     <Text style={{fontSize:typography.secondary,color:colors.ink}}>Calories: {text(computed?.per100.calories==null?null:computed.per100.calories*(computed.defaultLogAmount??0)/100,'kcal')}</Text>
+     <Text style={{fontSize:typography.secondary,color:colors.ink}}>Protein: {text(computed?.per100.protein==null?null:computed.per100.protein*(computed.defaultLogAmount??0)/100,'g')}</Text>
+     <Text style={{fontSize:typography.caption,color:colors.muted}}>Missing source nutrients remain unknown. Changes to ingredient weights recalculate these totals.</Text>
     </View>
    </>}
-   {error!==''&&<Text accessibilityRole="alert" style={{fontSize:13,color:colors.danger}}>{error}</Text>}
+   {error!==''&&<Text accessibilityRole="alert" style={{fontSize:typography.secondary,color:colors.danger}}>{error}</Text>}
    {id&&<MatteAction kind="confirmation" feedback="lighten" label={'Delete '+name}
     onPress={()=>setDeleting(true)} style={{minHeight:46,alignSelf:'flex-start',paddingHorizontal:14,borderRadius:22,
     flexDirection:'row',alignItems:'center',gap:7}}>
