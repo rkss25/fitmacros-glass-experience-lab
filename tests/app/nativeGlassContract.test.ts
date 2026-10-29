@@ -55,7 +55,7 @@ test('flat-rest and moving-glass selectors share one authority',()=>{
  const diary=source('src/ui/DayCarousel.tsx');
  assert.match(glass,/export function FlatSelectionFill/);
  assert.match(glass,/export function SlidingSelectionFill/);
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
  assert.match(glass,/shadowOpacity:0,elevation:0/);
  assert.match(glass,/navigation:/);
  assert.match(glass,/solidAccent:/);
@@ -67,7 +67,7 @@ test('flat-rest and moving-glass selectors share one authority',()=>{
  assert.match(detail,/testID="metric-period-tabs"/);
  assert.match(source('src/ui/PeriodNavPill.tsx'),/flatCardSurface/);
  assert.doesNotMatch(source('src/ui/PeriodNavPill.tsx'),/GlassSurface/);
- assert.match(diary,/tone="accent"/);
+ assert.match(diary,/variant="solidAccent"/);
 });
 test('meal menu is anchored and delete confirmations only occur on explicit buttons',()=>{
  const meal=source('src/ui/MealSection.tsx'),today=source('app/today.tsx');

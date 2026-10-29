@@ -248,7 +248,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
       backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
     <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
-     borderTopLeftRadius:radii.fixedModalTop,borderTopRightRadius:radii.fixedModalTop,
+     borderTopLeftRadius:radii.fixedModalTop,borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
      backgroundColor:fixedModalFill,
      shadowColor:'#000000',shadowOffset:{width:0,height:-5},
      shadowOpacity:isDark?fixedModalElevation.darkShadowOpacity:0,
@@ -256,7 +256,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      elevation:isDark?10:0,
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:radii.fixedModalTop,
-      borderTopRightRadius:radii.fixedModalTop,overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
+      borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       scrollEventThrottle={16}
       onScroll={e=>{

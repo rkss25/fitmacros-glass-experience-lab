@@ -46,8 +46,8 @@ test('header material begins above the title and continues below the full 74pt r
 
 test('page and fixed-modal action geometry is centered on every platform',()=>{
  assert.equal(MAIN_SCREEN_HEADER_HEIGHT,74);
- assert.equal(HEADER_ACTION_PILL_HEIGHT,52);
- assert.equal(centeredHeaderOffset(74,HEADER_ACTION_PILL_HEIGHT),11);
+ assert.equal(HEADER_ACTION_PILL_HEIGHT,44);
+ assert.equal(centeredHeaderOffset(74,HEADER_ACTION_PILL_HEIGHT),15);
  assert.equal(centeredHeaderOffset(72,44),14);
  assert.equal(centeredHeaderOffset(68,44),12);
  assert.equal(centeredHeaderOffset(10,44),0);
@@ -72,7 +72,8 @@ test('scroll-only header optical layers remain balanced and not almost solid',()
  const chrome=readFileSync('src/ui/HeaderChrome.tsx','utf8');
  assert.match(chrome,/if\(amount<=\.001\)return null/);
  assert.match(chrome,/rgba\(238,240,241,\.75\)/);
- assert.match(chrome,/height:'78%',opacity:\.60\*amount/);
- assert.match(chrome,/reduceTransparency \? 0\.96 : 0\.50/);
+ assert.match(chrome,/height:'78%'/);
+ assert.doesNotMatch(chrome,/height:'78%',opacity/);
+ assert.match(chrome,/reduceTransparency \? 0\.96 : 0\.62/);
  assert.match(chrome,/offset="100%"[^>]*stopOpacity=\{0\}/);
 });

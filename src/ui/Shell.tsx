@@ -137,15 +137,15 @@ function NavBar({active}:{active:string}){
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
- return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
+ return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+(Platform.OS==='ios'?0:8),
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
     style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
    <GlassSurface radius={35} variant="navigation" interactive
-    style={{flex:1,height:65,borderRadius:35}}>
+    style={{flex:1,height:65,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
-     style={{flex:1,borderRadius:35,overflow:Platform.OS==='ios'?'visible':'hidden'}}>
+     style={{flex:1,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:Platform.OS==='ios'?'visible':'hidden'}}>
     {Platform.OS==='ios'?
      <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
       <NativeScrubTabs mode="bottom" height={62}
@@ -196,7 +196,7 @@ const routeActions:Record<string,HeaderAction[]>={
  '/today':standardActions,'/insights':standardActions,
  '/library':standardActions,'/simulator':standardActions
 };
-const PILL_WIDTH=146;
+const PILL_WIDTH=158;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -269,7 +269,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    // A long hold never invokes an action on release or transforms the capsule.
    onPressOut={release}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
-   style={showNativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
+   style={buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
@@ -277,22 +277,23 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT),
-   right,width:PILL_WIDTH,height:52,borderRadius:30,overflow:'visible',
+  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
+   right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
-     style={{width:'100%',height:52,borderRadius:26}}>
-     <View style={{flex:1,flexDirection:'row',gap:2,padding:4,
+     tintColor={isDark?'rgba(255,255,255,.06)':'rgba(255,255,255,.18)'}
+     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,borderCurve:'continuous'}}>
+     <View style={{flex:1,flexDirection:'row',gap:7,paddingHorizontal:6,
       alignItems:'center',justifyContent:'center'}}>
       {buttons.map(renderButton)}
      </View>
     </GlassView>:
-    <GlassSurface radius={30} interactive halo={false}
-     style={{width:'100%',height:52,borderRadius:30}}>
-     <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:2,padding:4,height:52,
+    <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
+     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
+     <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
+      <View style={{flexDirection:'row',gap:7,paddingHorizontal:6,height:HEADER_ACTION_PILL_HEIGHT,
        width:Platform.OS==='ios'?'100%':PILL_WIDTH,
        alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
@@ -339,7 +340,8 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  // Keep reserved subtitle space stable; at rest show only the centered title.
  // Shrinking and tagline reveal use the existing shared scroll progress.
  return <View testID={Platform.OS==='ios'?'native-main-header':'main-screen-header'}
-  style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+  style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm,
+    transform:Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
   <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}
     style={{fontSize:progress!==undefined?25-4*motionState.title:compact?21:25,

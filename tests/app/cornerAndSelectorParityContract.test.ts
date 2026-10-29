@@ -54,7 +54,7 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
  const native=src('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
  assert.match(shell,/duration:285/);
@@ -62,8 +62,8 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.match(native,/glassOpacity\.set\(withTiming\(1,\{duration:55\}\)\)/);
- assert.match(native,/opacity:glassOpacity\.get\(\)/);
- assert.match(native,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.doesNotMatch(native,/glassOpacity/);
+ assert.doesNotMatch(native,/glassOpacity/);
+ assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
  assert.doesNotMatch(native,/withTiming\(1\.24|scaleX:stretch\.get/);
 });

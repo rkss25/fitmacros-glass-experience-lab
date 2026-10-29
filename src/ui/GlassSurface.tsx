@@ -117,11 +117,12 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
    colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
-   style={[{borderRadius:radius},style]}>{children}</GlassView>;
+   style={[{borderRadius:radius,borderCurve:'continuous'},style]}>{children}</GlassView>;
  }
  const fallback:ViewStyle={
   backgroundColor:reduced?tone.solid:tone.fill,
   borderWidth:0,borderRadius:radius,
+  ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
   ...(reduced||!halo?{}:glassHaloStyle()),
   ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
    backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
@@ -148,18 +149,25 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
 export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps&{radius?:number}){
  useAppearance();
  return <View {...props} style={[{backgroundColor:flatSelectionColor,borderRadius:radius,
-  borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
+  ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
-/** Web/mobile web/PWA/Android glide one unchanged flat silver fill.
- * NativeScrubTabs.ios.tsx independently owns the persistent system-glass lens.
+/** The same flat selector on every platform at rest. Supported iOS transitions
+ * its existing native material between 'none' and 'regular' on press/drag/move;
+ * never animate a GlassView ancestor to opacity zero (Expo SDK 57 limitation).
+ * Web/PWA/Android keep one unchanged silver fill through their existing glide.
  */
 export function SlidingSelectionFill({moving,persistent:_persistent=false,radius=radii.button,nativeMaterial='regular',style,...props}:
  ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
- if(canNativeGlass&&!reduced&&moving){
-  return <GlassView {...props} glassEffectStyle={nativeMaterial} colorScheme={isDark?'dark':'light'}
-   isInteractive={false} style={[{borderRadius:radius},style]}/>;
+ if(canNativeGlass&&!reduced){
+  return <View {...props} style={[{borderRadius:radius,borderCurve:'continuous'},style]}>
+   <FlatSelectionFill radius={radius} style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>
+   <GlassView pointerEvents="none" colorScheme={isDark?'dark':'light'}
+    glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,animationDuration:0.12}}
+    style={{position:'absolute',left:0,right:0,top:0,bottom:0,
+     borderRadius:radius,borderCurve:'continuous'}}/>
+  </View>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }

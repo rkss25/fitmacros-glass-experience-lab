@@ -9,7 +9,7 @@ test('Reduce Motion never springs after an iOS scrub gesture release',()=>{
  assert.ok(native.includes('x.set(index*cell.get());\n    scheduleOnRN(endMotion);'));
  assert.ok(native.includes('}else{\n    x.set(withSpring(index*cell.get(),{'));
  assert.ok(native.includes('scheduleOnRN(choose,index)'));
- assert.ok(native.includes('onPressIn={()=>{if(!panActive.get())didPan.set(false);}}'));
+ assert.ok(native.includes('onPressIn={()=>{if(!panActive.get())didPan.set(false);setPressing(true);}}'));
 });
 test('the one-pass gate inherits iOS-only ownership and the four prior phase checks',()=>{
  for(const name of ['iosNativePhase1Contract','iosNativePhase2Contract','iosNativePhase3Contract','iosNativePhase4Contract']){

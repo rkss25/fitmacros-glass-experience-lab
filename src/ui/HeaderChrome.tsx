@@ -36,14 +36,15 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
     maskImage:tintMask,WebkitMaskImage:tintMask
    } as unknown as ViewStyle}/>
   </>:<>
-   {Platform.OS==='ios'&&!reduceTransparency&&amount>.2&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
-    <GlassView glassEffectStyle="regular" colorScheme={isDark?'dark':'light'}
-     style={{position:'absolute',top:0,left:0,right:0,height:'78%',opacity:.60*amount}}/>}
+   {Platform.OS==='ios'&&!reduceTransparency&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
+    <GlassView glassEffectStyle={{style:amount>.2?'regular':'none',animate:true,animationDuration:0.16}}
+     colorScheme={isDark?'dark':'light'}
+     style={{position:'absolute',top:0,left:0,right:0,height:'78%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
      <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <Stop offset="0%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.96 : 0.50)*amount}/>
-      <Stop offset="48%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.92 : 0.46)*amount}/>
+      <Stop offset="0%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.96 : 0.62)*amount}/>
+      <Stop offset="48%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.92 : 0.55)*amount}/>
       <Stop offset="75%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={(reduceTransparency ? 0.34 : 0.17)*amount}/>
       <Stop offset="100%" stopColor={fixedSheet?fixedModalFill:colors.canvas} stopOpacity={0}/>
      </LinearGradient>

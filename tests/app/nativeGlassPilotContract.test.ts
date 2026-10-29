@@ -35,8 +35,8 @@ test('the pilot compares Regular and Clear using the production material owner',
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(pilot,/const \[material,setMaterial\]=useState<PilotStyle>\('regular'\)/);
  assert.match(pilot,/material=\{material\} contrastBackdrop=\{contrast\}/);
- assert.match(selector,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
- assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
+ assert.match(selector,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
+ assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
  assert.match(glass,/return <FlatSelectionFill/);
 });
 test('native long hold reveals an action without dispatching on release',()=>{

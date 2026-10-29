@@ -57,10 +57,10 @@ test('bottom and period selectors are flat at rest and glass only in motion',()=
  const app=code('app/metric.tsx');
  assert.match(ios,/previewIndex\?\?selectedIndex/);
  assert.match(ios,/scheduleOnRN\(showPreview,slot\)/);
- assert.match(ios,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
- assert.match(ios,/opacity:glassOpacity\.get\(\)/);
+ assert.match(ios,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
+ assert.doesNotMatch(ios,/glassOpacity/);
  assert.match(glass,/persistent:_persistent=false/);
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.match(shell,/NativeScrubTabs mode="bottom"/);
  assert.match(app,/NativeScrubTabs mode="period"/);

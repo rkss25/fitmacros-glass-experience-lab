@@ -1,7 +1,7 @@
 import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,PanResponder,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {colors,spacing} from './tokens';
-import {ReflectiveRim} from './GlassSurface';
+import {GlassSurface} from './GlassSurface';
 import {pressFeedback} from './interactionMotion';
 import {weekDates,weekdayIndex} from './weekCalendar';
 import {swipeWeekDecision} from './weekSwipe';
@@ -71,13 +71,12 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
     style={{width:viewport,height:70,flexDirection:'row',
      alignItems:'center',overflow:'hidden'}}>
     <Animated.View pointerEvents="none" style={{position:'absolute',top:3,
-     left:(slot-pill)/2,width:pill,height:61,borderRadius:20,overflow:'hidden',
+     left:(slot-pill)/2,width:pill,height:61,borderRadius:20,
+     ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
-     <View testID="date-selection-fill" style={{flex:1,
-      backgroundColor:colors.accent,borderRadius:20}}>
-      <ReflectiveRim radius={20} tone="accent"/>
-     </View>
+     <GlassSurface testID="date-selection-fill" variant="solidAccent" radius={20}
+      interactive style={{flex:1,borderRadius:20,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}/>
     </Animated.View>
     {week.map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),highlighted=i===index;

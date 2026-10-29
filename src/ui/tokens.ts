@@ -1,4 +1,4 @@
-import type {ViewStyle} from 'react-native';
+import {Platform,type ViewStyle} from 'react-native';
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
 /** Canonical semantic radii: sibling roles match across all screens while
@@ -25,12 +25,12 @@ export let pressOverlayFill='rgba(255,255,255,.42)';
 export let searchFieldFill='#E9ECEA';
 // Only intentional press feedback darkens matte content, never an idle card.
 
-export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
-export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
+export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
+export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
 /** Reusable FixedModal material roles, never substitutions for ordinary page cards. */
 export let fixedModalFill='#EEF0F1';
 export let fixedModalCardFill=cardFill;
-export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
+export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
  cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',sheetPressed:'#E0E2E5',floatingPressed:'#E0E2E5',
  accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',confirmationLightPressed:'rgba(232,236,239,.88)',

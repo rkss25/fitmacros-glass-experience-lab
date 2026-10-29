@@ -26,7 +26,7 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
  assert.match(native,/didPan\.set\(true\)/);
  assert.match(native,/if\(didPan\.get\(\)\|\|panActive\.get\(\)\)return/);
  assert.match(native,/if\(success\|\|!activated\)return/);
- assert.match(native,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);\}\}/);
+ assert.match(native,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);setPressing\(true\);\}\}/);
  assert.doesNotMatch(native,/Date\.now\(\)|dragAt\.current|useRef\(/);
  assert.doesNotMatch(fallback,/react-native-gesture-handler|react-native-reanimated|expo-glass-effect/);
 });
@@ -34,15 +34,15 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
 test('the native indicator rests flat and becomes glass only during motion',()=>{
  const selector=src('src/ui/NativeScrubTabs.ios.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
- assert.match(selector,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.match(selector,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
  assert.doesNotMatch(selector,/<GlassView/);
- assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
+ assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
  assert.doesNotMatch(selector,/tintColor=/);
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
- assert.match(glass,/glassEffectStyle=\{nativeMaterial\} colorScheme=/);
- assert.match(selector,/glassOpacity\.set\(withTiming\(1,\{duration:55\}\)\)/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
+ assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
+ assert.doesNotMatch(selector,/glassOpacity/);
  assert.doesNotMatch(selector,/stretch\.set\(|scaleX:stretch/);
  assert.doesNotMatch(glass,/tintColor=\{isDark\?'#55555B':'#D1D4D8'\}/);
 });

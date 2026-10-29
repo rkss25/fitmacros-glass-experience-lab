@@ -43,6 +43,6 @@ test('diagnostic native pilot does not own a second Pan recognizer or selected m
  assert.match(pilot,/<NativeScrubTabs items=\{navigation\}/);
  assert.match(pilot,/<NativeScrubTabs items=\{periods\}/);
  assert.doesNotMatch(native,/<GlassView/);
- assert.match(native,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
 });

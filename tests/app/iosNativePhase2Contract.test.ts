@@ -8,14 +8,15 @@ test('a failed unactivated Pan cannot override a native tap',()=>{
  assert.match(s,/const panActive=useSharedValue\(false\),didPan=useSharedValue\(false\)/);
  assert.match(s,/if\(success\|\|!activated\)return/);
  assert.match(s,/if\(didPan\.get\(\)\|\|panActive\.get\(\)\)return/);
- assert.match(s,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);\}\}/);
+ assert.match(s,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);setPressing\(true\);\}\}/);
  assert.doesNotMatch(s,/suppressTap|setSuppressTap|Date\.now/);
 });
 
 test('glass optics honor native Reduce Transparency and keep light palette',()=>{
  const chrome=src('src/ui/HeaderChrome.tsx');
  assert.match(chrome,/const reduceTransparency=useReduceTransparency\(\)/);
- assert.match(chrome,/Platform.OS==='ios'&&!reduceTransparency&&amount>\.2/);
+ assert.match(chrome,/Platform.OS==='ios'&&!reduceTransparency&&isGlassEffectAPIAvailable\(\)/);
+ assert.match(chrome,/glassEffectStyle=\{\{style:amount>\.2\?'regular':'none',animate:true/);
  assert.match(chrome,/colorScheme=\{isDark\?'dark':'light'\}/);
  assert.doesNotMatch(chrome,/tintColor/);
 });
