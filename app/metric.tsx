@@ -145,7 +145,7 @@ export default function MetricDetail(){
   onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
   {Platform.OS==='ios'?
    <View testID="metric-period-tabs" style={{marginBottom:spacing.base}}>
-    <NativeScrubTabs mode="period" height={49}
+    <NativeScrubTabs mode="period" height={44}
      items={horizons.map(name=>({key:name,label:name}))}
      selectedIndex={horizons.indexOf(period)}
      onSelect={index=>{

@@ -62,8 +62,8 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.match(native,/glassOpacity\.set\(withTiming\(1,\{duration:55\}\)\)/);
- assert.match(native,/opacity:glassOpacity\.get\(\)/);
- assert.match(native,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.match(native,/<GlassContainer testID=/);
+ assert.match(native,/<GlassView testID="native-scrub-glass-lens"/);
+ assert.doesNotMatch(native,/glassOpacity|<SlidingSelectionFill|withTiming\(1\.24/);
  assert.doesNotMatch(native,/withTiming\(1\.24|scaleX:stretch\.get/);
 });

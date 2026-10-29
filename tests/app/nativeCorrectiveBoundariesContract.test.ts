@@ -42,7 +42,8 @@ test('diagnostic native pilot does not own a second Pan recognizer or selected m
  assert.doesNotMatch(pilot,/function ScrubSelector|Gesture.Pan\(\)/);
  assert.match(pilot,/<NativeScrubTabs items=\{navigation\}/);
  assert.match(pilot,/<NativeScrubTabs items=\{periods\}/);
- assert.doesNotMatch(native,/<GlassView/);
- assert.match(native,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.match(native,/<GlassContainer testID=/);
+ assert.match(native,/<GlassView testID="native-scrub-glass-lens"/);
+ assert.doesNotMatch(native,/glassOpacity|<SlidingSelectionFill/);
  assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
 });

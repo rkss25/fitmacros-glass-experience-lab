@@ -105,7 +105,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
   tint:colors.paper,blur:base.blur
  }:base;
  // An opaque solid-accent button must remain opaque on native iOS.
- if(Platform.OS==='ios'&&variant==='solidAccent'){
+ if(Platform.OS==='ios'&&variant==='solidAccent'&&(!canNativeGlass||reduced)){
   return <View {...props} style={[{backgroundColor:colors.accent,borderRadius:radius,overflow:'hidden'},style]}>
    {shine&&<Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
     borderRadius:radius,backgroundColor:'#FFFFFF',
@@ -150,9 +150,8 @@ export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps
  return <View {...props} style={[{backgroundColor:flatSelectionColor,borderRadius:radius,
   borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
-/** Only native iOS may reveal the real glass while moving.
- * Web/mobile web/PWA/Android retain the same flat silver material throughout
- * the existing glide. The persistent parameter is legacy compatibility.
+/** Web/mobile web/PWA/Android glide one unchanged flat silver fill.
+ * NativeScrubTabs.ios.tsx independently owns the persistent system-glass lens.
  */
 export function SlidingSelectionFill({moving,persistent:_persistent=false,radius=radii.button,nativeMaterial='regular',style,...props}:
  ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
@@ -171,7 +170,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
 }){
  const reducedTransparency=useReduceTransparency();
  const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true,
-  nativeGrowth:variant==='solidAccent'||(canNativeGlass&&reducedTransparency)});
+  nativeGrowth:!canNativeGlass||reducedTransparency});
  const [held,setHeld]=useState(false);
  const consumedHold=useRef(false);
  const [expansion]=useState(()=>new Animated.Value(0));
@@ -208,7 +207,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   onPressIn={()=>{consumedHold.current=false;trigger();}}
   onPressOut={()=>{release();if(held)grow(false);}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
-  {canNativeGlass&&!reducedTransparency&&variant!=='solidAccent'?
+  {canNativeGlass&&!reducedTransparency?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44}}>{material}</Animated.View>:
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale:Platform.OS==='ios'?subtleScale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
  </Pressable>;

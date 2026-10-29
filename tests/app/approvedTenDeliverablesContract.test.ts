@@ -24,14 +24,13 @@ test('native Plus trusts Apple interactive material; Check keeps shared glass fe
  assert.doesNotMatch(shell,/plusHold&&<View|consumedPlusHold/);
 });
 
-test('native glass buttons morph to labels instead of appending text to icon',()=>{
+test('secondary GlassControl hold labels remain, but the persistent main header never morphs',()=>{
  const surface=code('src/ui/GlassSurface.tsx');
  const shell=code('src/ui/Shell.tsx');
- assert.match(surface,/variant!=='solidAccent'/);
  assert.match(surface,/Platform.OS==='ios'&&nativeLabel&&held\?null:children/);
- assert.match(shell,/headerHoldLabel&&<View pointerEvents="none"/);
- assert.match(shell,/opacity:headerHoldLabel\?0:1/);
- assert.doesNotMatch(shell,/headerHoldLabel&&<View pointerEvents="none"\s*style=\{\{position:'absolute',top:Math\.max/);
+ assert.match(shell,/buttons\.map\(renderButton\)/);
+ assert.match(shell,/width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT/);
+ assert.doesNotMatch(shell,/headerHoldLabel|compactAction|renderCompact|SMALL_PILL_WIDTH/);
 });
 
 test('iOS native headers derive their bottom edge and content inset from the same row geometry',()=>{
@@ -51,20 +50,20 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.match(fixed,/FloatingModal visible=\{Platform.OS!=='ios'&&discard&&visible\}/);
 });
 
-test('bottom and period selectors are flat at rest and glass only in motion',()=>{
+test('iOS bottom and period tabs share persistent native optical lens while non-iOS stays flat',()=>{
  const ios=code('src/ui/NativeScrubTabs.ios.tsx');
  const glass=code('src/ui/GlassSurface.tsx');
  const shell=code('src/ui/Shell.tsx');
  const app=code('app/metric.tsx');
  assert.match(ios,/previewIndex\?\?selectedIndex/);
  assert.match(ios,/scheduleOnRN\(showPreview,slot\)/);
- assert.match(ios,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
- assert.match(ios,/opacity:glassOpacity\.get\(\)/);
+ assert.match(ios,/<GlassContainer testID=/);
+ assert.match(ios,/<GlassView testID="native-scrub-glass-lens"/);
+ assert.doesNotMatch(ios,/glassOpacity|<SlidingSelectionFill/);
  assert.match(glass,/persistent:_persistent=false/);
- assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.match(shell,/NativeScrubTabs mode="bottom"/);
- assert.match(app,/NativeScrubTabs mode="period"/);
+ assert.match(app,/NativeScrubTabs mode="period" height=\{44\}/);
  assert.match(shell,/duration:285/);
 });
 

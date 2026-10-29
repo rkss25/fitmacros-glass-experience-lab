@@ -2,7 +2,7 @@ import React,{createContext,useCallback,useContext,useEffect,useRef,useState} fr
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Pencil,Settings,Settings2,Share as ShareIcon} from 'lucide-react-native';
+import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share as ShareIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
@@ -128,6 +128,12 @@ function NavBar({active}:{active:string}){
  const [measured,setMeasured]=useState(0);
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
+ const reduceTransparency=useReduceTransparency();
+ const nativeNavGlass=nativeActionGlass&&!reduceTransparency;
+ const nativeScrub=<NativeScrubTabs mode="bottom" height={nativeNavGlass?65:62}
+  items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
+  selectedIndex={selected<0?0:selected}
+  onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>;
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
@@ -142,16 +148,15 @@ function NavBar({active}:{active:string}){
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
     style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   <GlassSurface radius={35} variant="navigation" interactive
-    style={{flex:1,height:65,borderRadius:35}}>
+   {nativeNavGlass?
+    <View testID="floating-bottom-nav" style={{flex:1,height:65,overflow:'visible'}}>{nativeScrub}</View>:
+    <GlassSurface radius={35} variant="navigation" interactive
+     style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:Platform.OS==='ios'?'visible':'hidden'}}>
     {Platform.OS==='ios'?
      <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
-      <NativeScrubTabs mode="bottom" height={62}
-       items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
-       selectedIndex={selected<0?0:selected}
-       onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
+      {nativeScrub}
      </View>:
      <>    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
@@ -173,7 +178,7 @@ function NavBar({active}:{active:string}){
 
      </>}
     </View>
-   </GlassSurface>
+   </GlassSurface>}
    </Animated.View>
    <LiquidPlusAction testID="today-log-food" label="Log food"
     onPress={()=>logging.open()} size={62}>
@@ -196,7 +201,7 @@ const routeActions:Record<string,HeaderAction[]>={
  '/today':standardActions,'/insights':standardActions,
  '/library':standardActions,'/simulator':standardActions
 };
-const PILL_WIDTH=146,SMALL_PILL_WIDTH=52;
+const PILL_WIDTH=158;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -204,21 +209,12 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const {openMore}=useMoreNavigation();
- const headerMotion=useContext(NavContext);
- const scrollProgress=headerMotion?.headerScroll.route===pathname?headerMotion.headerScroll.progress:0;
- const compactAction=Platform.OS==='ios'&&scrollProgress>=.65&&pathname!=='/today'?
-  pathname==='/insights'?{label:'Edit Widgets',Icon:Pencil,onPress:()=>getHeader(pathname)?.onCompact?.()}:
-  pathname==='/library'?{label:'Create',Icon:Plus,onPress:()=>getHeader(pathname)?.onCompact?.()}:
-  pathname==='/simulator'?{label:'Settings',Icon:Settings2,onPress:openMore}:null:null;
  const {isDark}=useAppearance();
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
  const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
- const compactVisible=Boolean(compactAction);
- const [pillWidth]=useState(()=>new Animated.Value(PILL_WIDTH));
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
- const [headerHoldLabel,setHeaderHoldLabel]=useState<string|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
  // Specialized pill geometry stays here; shared glass motion owns its recovery.
  const {scale,shine,trigger,release,cancel}=usePressPop({
@@ -238,13 +234,6 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   {id:'streak',title:'Keep Your Logging Streak Going',body:'Your next meal log is only a few taps away.',when:'Yesterday'},
   {id:'welcome',title:'Welcome to fitmacros',body:'Explore your goals, Insights and Food Log.',when:'Earlier'}
  ]);
- useEffect(()=>{
-  if(!actions.length)return;
-  const target=headerHoldLabel?
-   Math.max(86,Math.min(196,52+headerHoldLabel.length*7.2)):compactVisible?SMALL_PILL_WIDTH:
-   actions.length===1?SMALL_PILL_WIDTH:PILL_WIDTH;
-  Animated.spring(pillWidth,{toValue:target,useNativeDriver:false,friction:13,tension:110}).start();
- },[actions.length,compactVisible,headerHoldLabel,pillWidth]);
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
@@ -269,7 +258,6 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    void share();
   }
  };
- const short=actions.length===1||Boolean(compactAction);
 
  const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
  const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
@@ -279,61 +267,40 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   {action:'settings' as const,label:'Settings',Icon:Settings}
  ];
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof ShareIcon})=>
-  <Pressable key={action} accessibilityRole="button" accessibilityLabel={label} disabled={short&&action!=='settings'}
+  <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
    onPressIn={()=>{consumedHeaderHold.current=null;setActiveHeaderAction(action);trigger();}}
-   onLongPress={Platform.OS==='ios'?()=>{
-    consumedHeaderHold.current=action;setHeaderHoldLabel(label);
-   }:undefined}
+   onLongPress={Platform.OS==='ios'?()=>{consumedHeaderHold.current=action;}:undefined}
    delayLongPress={360}
-   // A long-hold previews the action. Lifting the finger must never activate it.
-   onPressOut={()=>{release();if(Platform.OS==='ios')setHeaderHoldLabel(null);}}
+   // A long hold never invokes an action on release or transforms the capsule.
+   onPressOut={release}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
-   style={showNativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center',opacity:headerHoldLabel?0:1}:
-    {...buttonStyle,opacity:headerHoldLabel?0:1}}>
+   style={buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
- const renderCompact=()=>compactAction?<Pressable accessibilityRole="button" accessibilityLabel={compactAction.label}
-  onPressIn={()=>{consumedHeaderHold.current=null;trigger();}}
-  onLongPress={()=>{consumedHeaderHold.current='close';setHeaderHoldLabel(compactAction.label);}}
-  delayLongPress={360} onPressOut={()=>{release();setHeaderHoldLabel(null);}}
-  onPress={()=>{if(consumedHeaderHold.current==='close')return;compactAction.onPress();}}
-  style={{height:44,width:44,alignItems:'center',justifyContent:'center',opacity:headerHoldLabel?0:1}}>
-  <compactAction.Icon color={colors.ink} size={22} strokeWidth={2.35}/>
- </Pressable>:null;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT),
-   right,width:pillWidth,height:52,borderRadius:30,overflow:'visible',
+   right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
-     style={{width:'100%',height:52,borderRadius:26}}>
-     <View style={{flex:1,flexDirection:'row',gap:2,padding:4,
+     tintColor={isDark?'rgba(151,159,170,.18)':'rgba(112,125,141,.16)'}
+     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
+     <View style={{height:'100%',flexDirection:'row',gap:7,paddingHorizontal:6,
       alignItems:'center',justifyContent:'center'}}>
-      {compactAction?renderCompact():buttons.map(renderButton)}
-      {headerHoldLabel&&<View pointerEvents="none" style={{
-       position:'absolute',top:0,bottom:0,left:3,right:3,
-       justifyContent:'center',alignItems:'center'}}>
-       <Text numberOfLines={1} style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
-      </View>}
+      {buttons.map(renderButton)}
      </View>
     </GlassView>:
-    <GlassSurface radius={30} interactive halo={false}
-     style={{width:'100%',height:52,borderRadius:30}}>
-     <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:2,padding:4,height:52,
-       width:Platform.OS==='ios'?'100%':PILL_WIDTH,
-       alignItems:'center',justifyContent:'center'}}>
-       {Platform.OS==='ios'&&compactAction?renderCompact():buttons.map(renderButton)}
-       {Platform.OS==='ios'&&headerHoldLabel&&<View pointerEvents="none" style={{
-        position:'absolute',top:0,bottom:0,left:3,right:3,
-        justifyContent:'center',alignItems:'center'}}>
-        <Text numberOfLines={1} style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>{headerHoldLabel}</Text>
-       </View>}
+    <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
+     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
+     <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
+      <View style={{flexDirection:'row',gap:7,paddingHorizontal:6,height:HEADER_ACTION_PILL_HEIGHT,
+       width:PILL_WIDTH,alignItems:'center',justifyContent:'center'}}>
+       {buttons.map(renderButton)}
       </View>
      </View>
     </GlassSurface>}
@@ -389,7 +356,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
     style={{fontSize:12.5,lineHeight:18,color:colors.muted,
      opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
   </View>
-  {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:52}}/>}
+  {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
 function DesktopSidebar({active}:{active:string}){

@@ -39,15 +39,15 @@ test('header material begins above the title and continues below the full 74pt r
  const insights=readFileSync('app/insights.tsx','utf8');
  assert.doesNotMatch(insights,/useShellScrollProgress/);
  assert.match(insights,/contextAction=\{\{label:'Edit widgets'/);
- // Existing major-screen action-pill shrink remains part of the approved interaction.
- assert.match(shell,/scrollProgress>=\.65/);
- assert.match(shell,/compactAction\?renderCompact\(\):buttons\.map\(renderButton\)/);
+ // The title still shrinks, but the three-action pill no longer morphs into a contextual action.
+ assert.match(shell,/buttons\.map\(renderButton\)/);
+ assert.doesNotMatch(shell,/scrollProgress>=\.65|compactAction|renderCompact|pillWidth/);
 });
 
 test('page and fixed-modal action geometry is centered on every platform',()=>{
  assert.equal(MAIN_SCREEN_HEADER_HEIGHT,74);
- assert.equal(HEADER_ACTION_PILL_HEIGHT,52);
- assert.equal(centeredHeaderOffset(74,52),11);
+ assert.equal(HEADER_ACTION_PILL_HEIGHT,48);
+ assert.equal(centeredHeaderOffset(74,HEADER_ACTION_PILL_HEIGHT),13);
  assert.equal(centeredHeaderOffset(72,44),14);
  assert.equal(centeredHeaderOffset(68,44),12);
  assert.equal(centeredHeaderOffset(10,44),0);
