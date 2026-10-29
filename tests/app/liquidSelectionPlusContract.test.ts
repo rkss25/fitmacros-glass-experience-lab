@@ -31,18 +31,21 @@ test('Plus defers to native iOS interactive glass and keeps one exclusive hold a
  assert.doesNotMatch(fallback,/Math\.min|scaleX|scaleY|offsetX|offsetY/);
 });
 
-test('native iOS lens is raised and persistent, fallback selector remains unchanged',()=>{
+test('both selectors settle to flat silver and switch to glass only while moving',()=>{
  const glass=src('src/ui/GlassSurface.tsx');
  const native=src('src/ui/NativeScrubTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/<GlassView \{\.\.\.props\} glassEffectStyle=\{nativeMaterial\}/);
+ assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
  assert.match(glass,/return <FlatSelectionFill/);
- assert.match(glass,/export function SlidingSelectionFill/);
- assert.match(native,/<GlassContainer testID=/);
- assert.match(native,/<GlassView testID="native-scrub-glass-lens"/);
- assert.match(native,/lensHeight=height\+\(mode==='bottom'\?10:6\)/);
- assert.match(native,/isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)&&!reduceTransparency/);
- assert.doesNotMatch(native,/glassOpacity|<SlidingSelectionFill|scaleX:stretch|withTiming\(1\.24/);
+ assert.doesNotMatch(glass,/if\(canNativeGlass&&!reduced&&\(moving\|\|persistent\)\)/);
+ assert.match(native,/opacity:glassOpacity\.get\(\)/);
+ assert.match(native,/<FlatSelectionFill radius=\{\(height-4\)\/2\}/);
+ assert.match(native,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.doesNotMatch(native,/scaleX:stretch\.get\(\)|withTiming\(1\.24/);
+ assert.doesNotMatch(native,/moving=\{moving&&!reduceMotion\} persistent/);
  assert.match(shell,/duration:285/);
  assert.doesNotMatch(shell,/scaleX:stretch|const stretch=position\.interpolate/);
  assert.doesNotMatch(metric,/scaleX:segmentStretch|const segmentStretch=/);

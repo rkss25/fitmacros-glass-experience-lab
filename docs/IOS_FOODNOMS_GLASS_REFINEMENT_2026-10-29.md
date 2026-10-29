@@ -1,5 +1,8 @@
 # Native iOS Liquid Glass — FoodNoms-reference refinement
 
+**REJECTED AFTER iPHONE REVIEW — NOT THE CURRENT IMPLEMENTATION CONTRACT.** The user rejected the oversize/merged selector and tinted header result shown after commit `7a0e4d2`. The Check-button change alone was accepted. The exact earlier selector/header visuals were restored while keeping a persistent three-action header; see [`IOS_GLASS_RESTORATION_2026-10-29.md`](IOS_GLASS_RESTORATION_2026-10-29.md). All design assertions below describe the rejected attempt and must not be followed as active requirements.
+
+
 **Approved:** 29 October 2026  
 **Baseline:** `82b155c48c0097a2d6ccf20bd4b05e1a7e46c7a9`  
 **Workflow:** A — one guarded GitHub direct-main commit, no PR/branch.  

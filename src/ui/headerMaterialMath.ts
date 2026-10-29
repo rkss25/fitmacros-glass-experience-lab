@@ -1,6 +1,6 @@
 /** Shared vertical geometry for major-screen chrome on every platform. */
 export const MAIN_SCREEN_HEADER_HEIGHT=74;
-export const HEADER_ACTION_PILL_HEIGHT=48;
+export const HEADER_ACTION_PILL_HEIGHT=52;
 export function centeredHeaderOffset(rowHeight:number,controlHeight:number){
  if(!Number.isFinite(rowHeight)||!Number.isFinite(controlHeight))return 0;
  return Math.max(0,(rowHeight-controlHeight)/2);

@@ -46,8 +46,8 @@ test('header material begins above the title and continues below the full 74pt r
 
 test('page and fixed-modal action geometry is centered on every platform',()=>{
  assert.equal(MAIN_SCREEN_HEADER_HEIGHT,74);
- assert.equal(HEADER_ACTION_PILL_HEIGHT,48);
- assert.equal(centeredHeaderOffset(74,HEADER_ACTION_PILL_HEIGHT),13);
+ assert.equal(HEADER_ACTION_PILL_HEIGHT,52);
+ assert.equal(centeredHeaderOffset(74,HEADER_ACTION_PILL_HEIGHT),11);
  assert.equal(centeredHeaderOffset(72,44),14);
  assert.equal(centeredHeaderOffset(68,44),12);
  assert.equal(centeredHeaderOffset(10,44),0);

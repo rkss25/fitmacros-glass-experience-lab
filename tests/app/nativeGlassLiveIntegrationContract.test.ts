@@ -7,8 +7,7 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
  const native=src('src/ui/NativeScrubTabs.ios.tsx');
  const fallback=src('src/ui/NativeScrubTabs.tsx');
  const shell=src('src/ui/Shell.tsx'),metric=src('app/metric.tsx');
- assert.match(shell,/<NativeScrubTabs mode="bottom"/);
- assert.match(shell,/nativeNavGlass\?/);
+ assert.match(shell,/Platform.OS==='ios'\?\s*<View[^>]*>[\s\S]*?<NativeScrubTabs mode="bottom"/);
  assert.match(metric,/Platform.OS==='ios'\?\s*<View[^>]*>[\s\S]*?<NativeScrubTabs mode="period"/);
  assert.match(shell,/bottom-active-indicator/);
  assert.match(shell,/<SlidingSelectionFill radius=\{29\} moving=\{sliding\}/);
@@ -32,21 +31,20 @@ test('one native-only scrub selector drives the actual bottom and metric tab nav
  assert.doesNotMatch(fallback,/react-native-gesture-handler|react-native-reanimated|expo-glass-effect/);
 });
 
-test('native iOS renders one permanent raised glass lens inside a merging system glass container',()=>{
+test('the native indicator rests flat and becomes glass only during motion',()=>{
  const selector=src('src/ui/NativeScrubTabs.ios.tsx');
- const shell=src('src/ui/Shell.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
- assert.match(selector,/<GlassContainer testID=/);
- assert.match(selector,/spacing=\{8\}/);
- assert.match(selector,/<GlassView glassEffectStyle="regular"/);
- assert.match(selector,/<GlassView testID="native-scrub-glass-lens" glassEffectStyle=\{material\}/);
- assert.match(selector,/lensHeight=height\+\(mode==='bottom'\?10:6\)/);
- assert.match(selector,/top:\(height-lensHeight\)\/2/);
- assert.match(selector,/showGlass=isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)&&!reduceTransparency/);
- assert.doesNotMatch(selector,/glassOpacity|opacity:|scaleX:stretch|<SlidingSelectionFill/);
- assert.match(shell,/nativeNavGlass\?/);
+ assert.match(selector,/<SlidingSelectionFill moving nativeMaterial=\{material\}/);
+ assert.doesNotMatch(selector,/<GlassView/);
+ assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
  assert.match(glass,/return <FlatSelectionFill/);
- assert.match(selector,/tintColor=\{isDark\?'rgba\(164,174,187,\.23\)':'rgba\(136,151,169,\.19\)'\}/);
+ assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
+ assert.doesNotMatch(selector,/tintColor=/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced&&moving\)/);
+ assert.match(glass,/glassEffectStyle=\{nativeMaterial\} colorScheme=/);
+ assert.match(selector,/glassOpacity\.set\(withTiming\(1,\{duration:55\}\)\)/);
+ assert.doesNotMatch(selector,/stretch\.set\(|scaleX:stretch/);
+ assert.doesNotMatch(glass,/tintColor=\{isDark\?'#55555B':'#D1D4D8'\}/);
 });
 
 test('iOS gesture handler root is opt-in and non-iOS root JSX remains unchanged',()=>{

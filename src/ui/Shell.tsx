@@ -128,12 +128,6 @@ function NavBar({active}:{active:string}){
  const [measured,setMeasured]=useState(0);
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
- const reduceTransparency=useReduceTransparency();
- const nativeNavGlass=nativeActionGlass&&!reduceTransparency;
- const nativeScrub=<NativeScrubTabs mode="bottom" height={nativeNavGlass?65:62}
-  items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
-  selectedIndex={selected<0?0:selected}
-  onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>;
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
  const itemWidth=((measured||mainWidth)-6)/4;
@@ -148,15 +142,16 @@ function NavBar({active}:{active:string}){
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
     style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   {nativeNavGlass?
-    <View testID="floating-bottom-nav" style={{flex:1,height:65,overflow:'visible'}}>{nativeScrub}</View>:
-    <GlassSurface radius={35} variant="navigation" interactive
-     style={{flex:1,height:65,borderRadius:35}}>
+   <GlassSurface radius={35} variant="navigation" interactive
+    style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:Platform.OS==='ios'?'visible':'hidden'}}>
     {Platform.OS==='ios'?
      <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
-      {nativeScrub}
+      <NativeScrubTabs mode="bottom" height={62}
+       items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
+       selectedIndex={selected<0?0:selected}
+       onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
      </View>:
      <>    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
@@ -178,7 +173,7 @@ function NavBar({active}:{active:string}){
 
      </>}
     </View>
-   </GlassSurface>}
+   </GlassSurface>
    </Animated.View>
    <LiquidPlusAction testID="today-log-food" label="Log food"
     onPress={()=>logging.open()} size={62}>
@@ -201,7 +196,7 @@ const routeActions:Record<string,HeaderAction[]>={
  '/today':standardActions,'/insights':standardActions,
  '/library':standardActions,'/simulator':standardActions
 };
-const PILL_WIDTH=158;
+const PILL_WIDTH=146;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -274,7 +269,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    // A long hold never invokes an action on release or transforms the capsule.
    onPressOut={release}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
-   style={buttonStyle}>
+   style={showNativeActionGlass?{flex:1,justifyContent:'center',alignItems:'center'}:buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
@@ -283,28 +278,28 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT),
-   right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'visible',
+   right,width:PILL_WIDTH,height:52,borderRadius:30,overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
-     tintColor={isDark?'rgba(151,159,170,.18)':'rgba(112,125,141,.16)'}
-     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
-     <View style={{height:'100%',flexDirection:'row',gap:7,paddingHorizontal:6,
+     style={{width:'100%',height:52,borderRadius:26}}>
+     <View style={{flex:1,flexDirection:'row',gap:2,padding:4,
       alignItems:'center',justifyContent:'center'}}>
       {buttons.map(renderButton)}
      </View>
     </GlassView>:
-    <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
-     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
-     <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:7,paddingHorizontal:6,height:HEADER_ACTION_PILL_HEIGHT,
-       width:PILL_WIDTH,alignItems:'center',justifyContent:'center'}}>
+    <GlassSurface radius={30} interactive halo={false}
+     style={{width:'100%',height:52,borderRadius:30}}>
+     <View style={{width:'100%',height:52,borderRadius:30,overflow:'hidden'}}>
+      <View style={{flexDirection:'row',gap:2,padding:4,height:52,
+       width:Platform.OS==='ios'?'100%':PILL_WIDTH,
+       alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
       </View>
      </View>
     </GlassSurface>}
-     </Animated.View>
+  </Animated.View>
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
