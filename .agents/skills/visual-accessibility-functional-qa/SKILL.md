@@ -17,6 +17,7 @@ Get the current working-copy source and approved scope; use Playwright, real bro
 Before the single direct-main Lab commit, review changed code and use existing desktop/mobile screenshot, functionality, focus, keyboard and console checks where available. Fix **known** serious defects. When runtime tools are unavailable, mark them **NOT TESTED**; do not create branches, detached rehearsal commits or extra browser/sandbox environments. After Vercel, let the user promptly evaluate the actual Lab. Only explicit user feedback can mark **VISUAL ACCEPTED**. Do not confuse BUILDING or READY with user acceptance.
 
 ## Procedure
+0. Check `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` and the ticket's role/consumer/platform matrix. Require positive and negative visual-parity assertions for selection colors, typography roles, straight list separators, widget/chart dimensions, date labels and intentional glass exceptions. Compare identical fixture state and comparable viewport; never conflate green chart point or calendar day with neutral period tab text. Static checks are not a substitute for rendered native/browser QA.
 1. Use existing desktop/mobile viewport or device tooling when available to test navigation, keyboard, focus, touch and scrolling; otherwise record NOT TESTED.
 2. Review labels, contrast, dynamic text, reduced motion and safe areas in code; use VoiceOver/TalkBack only with real supported devices.
 3. Verify food/target data content, empty/loading/error/pending states and no new console/a11y warnings.

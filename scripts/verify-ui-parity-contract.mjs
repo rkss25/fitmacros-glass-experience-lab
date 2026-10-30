@@ -1,0 +1,78 @@
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+
+/** Bounded governance/source invariant audit.
+ * These checks protect the presently approved roles, not a frozen screenshot or
+ * an arbitrary ban on future expressly approved design changes.
+ * Browser/native rendering and user visual acceptance are separate gates.
+ */
+export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
+ const errors=[];
+ const src=(p)=>{try{return read(p)}catch(e){errors.push(p+': missing/unreadable ('+e.message+')');return ''}};
+ const must=(p,pattern,why)=>{
+  if(!pattern.test(src(p)))errors.push(p+': '+why);
+ };
+ const mustNot=(p,pattern,why)=>{
+  if(pattern.test(src(p)))errors.push(p+': '+why);
+ };
+ const contract=src('docs/SHARED_UI_EXPERIENCE_CONTRACT.md');
+ for(const phrase of ['Approval-first change control','Cross-platform parity is the default',
+  'Semantic visual roles','Chart improvement decisions','Required pre-commit parity record']){
+  if(!contract.includes(phrase))errors.push('UI contract missing: '+phrase);
+ }
+ const entry=src('AGENTS.md'),active=src('docs/ACTIVE_ENGINEERING_CONTRACT.md');
+ if(!entry.includes('docs/SHARED_UI_EXPERIENCE_CONTRACT.md'))
+  errors.push('AGENTS.md does not route agents to the current UI contract');
+ if(!entry.includes('first discuss **1–3 issues**'))
+  errors.push('AGENTS.md does not require explicit approval before UI implementation');
+ if(!src('docs/QUALITY_GATES.md').includes('Required cross-platform UI parity gate'))
+  errors.push('Quality gates missing explicit cross-platform parity review');
+ if(!active.includes('SHARED_UI_EXPERIENCE_CONTRACT.md'))
+  errors.push('Constitution missing current shared UI authority');
+ if(active.includes('with a UI-thread opacity transition rather than a synthetic stretch'))
+  errors.push('Constitution still activates superseded opacity-only selector motion');
+ if(active.includes('native text Share')||active.includes('only shares a plain-text'))
+  errors.push('Constitution still treats superseded Simulator text export as current');
+ must('src/ui/NativeScrubTabs.ios.tsx',
+  /fontWeight:active\?'600':'500',color:mode==='bottom'&&active\?colors\.accent:colors\.ink/,
+  'period selected label must remain neutral; bottom active destination retains accent');
+ must('app/metric.tsx',/fontWeight:selected\?'600':'500',color:colors\.ink/,
+  'non-native period selected label must remain neutral');
+ must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
+  'shared compact period surface/hit geometry changed without contract update');
+ must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(engaged\?1\.22:1/,
+  'native lens should temporarily expand only while engaged, never stay permanently enlarged');
+ must('src/ui/GlassSurface.tsx',/\{!moving&&<FlatSelectionFill/,
+  'native selector must retain flat resting fill');
+ must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fill,/,
+  'internal reorder row must remain rectangular; outer card owns rounding');
+ must('src/ui/WidgetManager.tsx',/borderTopWidth:index>0\?1:0,borderTopColor:colors\.line/,
+  'inner item dividers must be straight');
+ mustNot('src/ui/WidgetManager.tsx',
+  /style=\{\[style,\{borderRadius:\d+,overflow:'hidden',backgroundColor:fill,/,
+  'rounded per-row Widget Manager clips reintroduced');
+ for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){
+  if(!new RegExp('export const '+part+'=\\{').test(src('src/ui/tokens.ts')))
+   errors.push('src/ui/tokens.ts: missing '+name);
+ }
+ must('src/ui/MetricTile.tsx',/fontSize:widgetText\.supporting/,
+  'MetricTile must use semantic compact widget typography');
+ must('src/ui/TrendChart.tsx',/fontSize:chartText\.xAxis/,
+  'TrendChart must use shared chart label typography');
+ mustNot('src/ui/MetricTile.tsx',/fontSize:Platform\.OS/,
+  'platform-specific widget typography drift reintroduced');
+ mustNot('src/ui/TrendChart.tsx',/fontSize:Platform\.OS/,
+  'platform-specific chart label typography drift reintroduced');
+ must('app/metric.tsx',/formatSelectedMetricDate\(chosen\.start,period==='Yearly'\)/,
+  'selected metric date is not shared across platforms');
+ must('src/ui/simulatorPdfExport.ts',/const html=simulatorPrintHtml\(report\)/,
+  'Simulator web and native must use one A4 report source');
+ mustNot('app/simulator.tsx',/Share Outlook|Share\.share\(/,
+  'retired Simulator text sharing or divergent label reintroduced');
+ return errors;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const issues=verifyUiParity();
+ if(issues.length){console.error('FAIL UI parity contract:\n'+issues.map(x=>'- '+x).join('\n'));process.exitCode=1}
+ else console.log('PASS bounded UI parity invariants. Browser/native/user visual acceptance: NOT TESTED by this script.');
+}

@@ -18,6 +18,8 @@ This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and
 Own canonical shared surface materials, tap feedback, typography, color semantics, selection geometry and motion within an authorized scope.
 
 ## Scope and tools
+Before implementation, map **purpose-specific** typography/density, selected-state color, interior separator/outer radius and reusable chart roles across consumers. Do not make a global font adjustment to solve compact-widget issues. Read `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` and document intentional exceptions rather than creating per-platform styling drift.
+
 Classify glass, matte press, persistent selection and sliding indicators separately under the constitution. Search existing UI owners and migrate relevant consumers rather than add screen-specific variants. Preserve user-locked fills and button motion.
 
 ## Inputs and outputs

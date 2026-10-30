@@ -14,6 +14,7 @@ Use for any destination on desktop, mobile browser, PWA, iOS or Android.
 Read flow contract and screen dimensions/input modes, then list task/data/action parity.
 
 ## Procedure
+0. Read `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`; build a short same-data, role/owner/consumer matrix for every changed UI part. Classify each `Platform.OS` or platform-file visual exception by capability, safe area, responsiveness or input mode; unreasoned semantic divergence is a defect, not adaptation.
 1. Map desktop columns/navigation, compact mobile thumb reach, installed PWA safe area, native keyboard/back stacks.
 2. Share data and action ownership; permit appropriate placement/gestures by platform, not identical pixels.
 3. Verify desktop+mobile Playwright routes and screenshots; inspect native when runtime exists.

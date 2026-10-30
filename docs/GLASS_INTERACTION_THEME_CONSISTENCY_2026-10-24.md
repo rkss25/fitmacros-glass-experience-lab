@@ -1,4 +1,6 @@
 # Glass Experience Lab — Interaction and Theme Consistency
+
+**HISTORICAL 24 OCTOBER DESIGN EVIDENCE, NOT CURRENT DESIGN AUTHORITY.** Some earlier flat/glass and accent rules below were superseded by approvals on 28–30 October. Current authority: `docs/ACTIVE_ENGINEERING_CONTRACT.md` and `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`. Preserve this record for provenance; do not implement its superseded styling.
 2026-10-24 corrective release. Visual sign-off pending.
 
 ## Authority

@@ -19,6 +19,8 @@ This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and
 Review desktop browser, mobile web/PWA, native iOS and Android parity and real platform differences.
 
 ## Scope and tools
+Make one shared semantics baseline (text, selection, color, density roles, chart data, dividers) across iOS/Android/desktop/mobile web/PWA; list *each* justified adaptation and fallback. Inspect `.ios.tsx`, `Platform.OS`, viewport conditions and duplicated parallel consumers; visual branches need a named capability/safe-area/responsiveness reason. Follow `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` before modifying UI.
+
 Inspect Expo/router/shared component consumption and platform capability boundaries. Preserve native iOS Liquid Glass and flat-at-rest cross-platform selectors; avoid duplicate feature forks.
 
 ## Inputs and outputs

@@ -11,7 +11,7 @@ description: "Use after every delivery or handoff; use at task start for orienta
 Use after every delivery or handoff; use at task start for orientation.
 
 ## Prerequisites
-Read live branch SHA and `docs/CURRENT_STATE.md`, not a remembered older snapshot.
+Read live branch SHA, the **maintained** `docs/CURRENT_STATE.md` and `docs/HANDOFF.md`, plus current `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` for UI tickets. Historical snapshots are preserved under `docs/archive/` and are not active decisions.
 
 ## Preserve working and failed approaches
 For each user-reviewed screen release, record what worked, what failed, what was explicitly rejected, and which accepted elements stay locked. Update `docs/CURRENT_STATE.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md` and the dated session-learnings file, keeping actual CI/deployment and user aesthetic acceptance separate. Do not allow older “five-food catalog” or outdated Vercel ID notes to supersede current implementation facts.

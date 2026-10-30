@@ -2,7 +2,7 @@
 
 This is an interactive cross-platform Lab using realistic **local demo data**, not the production fitmacros application. GitHub `rkss25/fitmacros-glass-experience-lab` `main` is the source of truth.
 
-**Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [AGENTS](AGENTS.md), [two selectable workflows (A default)](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [product contracts](docs/PRODUCT_CONTRACT.md), and [current interaction/theme authority](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). Dated plans and rejected attempts are historical evidence, not alternative instructions.
+**Start here:** [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [current Shared UI Experience Contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [AGENTS](AGENTS.md), [two selectable workflows (A default)](docs/DEVELOPMENT_WORKFLOWS.md), [current handoff](docs/HANDOFF.md), [current state](docs/CURRENT_STATE.md), and [product contracts](docs/PRODUCT_CONTRACT.md). Older [interaction/theme material](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md), dated plans and rejected attempts are historical evidence, not alternative active instructions.
 
 **Approved native iOS and personal Library corrective integration:** [Ten deliverables, architecture and open device gates](docs/IOS_APPROVED_TEN_DELIVERABLES_2026-10-27.md). Supersedes earlier iOS flat-at-rest selector behavior only where explicitly authorized. Non-iOS visual branches and both development workflows are protected.
 
@@ -25,6 +25,7 @@ This repository intentionally contains **no `.github/workflows/`**. Continuous W
 ```sh
 npm install
 npm run agents:verify
+npm run parity:verify
 npm run workflow:verify
 npm run audit
 npm run validate

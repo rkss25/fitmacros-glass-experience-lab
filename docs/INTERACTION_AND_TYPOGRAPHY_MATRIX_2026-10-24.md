@@ -1,4 +1,6 @@
 # Glass Lab — Interaction and Typography Coverage Matrix
+
+**HISTORICAL SOURCE INVENTORY ONLY.** Its dated roles and old Simulator-placeholder claims do not describe current code or authorize implementation. The current shared role/parity contract is `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`; the live repository, not this inventory, decides actual owners and test scope. Use this file only to investigate earlier component coverage.
 **Date:** 2026-10-25 • **Original baseline:** `22754f3b7d3adabf23c8198e4cc86c246df005ef` • **Follow-up source base:** `f1a6772971adc0978ea77b2da11375a9231acdc8` • **Status:** IN PROGRESS (no runtime proof).
 This is a **source-derived file-level responsibility matrix, not an assertion that every individual control was behaviorally tested.** 17 app routes + 44 existing UI modules (61 total), plus the new shared `MatteAction` owner described below. Each row was catalogued from the pinned source. Exact per-control runtime verification remains a separate closure task.
 

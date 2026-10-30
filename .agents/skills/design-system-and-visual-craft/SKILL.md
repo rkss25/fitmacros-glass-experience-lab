@@ -14,6 +14,7 @@ Use when adding tokens, components, typography, icons, motion or reviewing consi
 Obtain approved product tasks and current base primitives; check HIG and contrast.
 
 ## Procedure
+0. Read `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`; before changes, discuss 1–3 user-identified issues and await approval. Write semantic owner/consumer roles, including compact widget vs reading/chart/form typography and neutral vs accent selection. Never apply blanket font/radius/selection changes or reopen old visual approvals.
 1. Define few semantic colors, type scales, spacing intervals, widths and focus/touch thresholds in `src/ui/` once app exists.
 2. Build accessible primitives with disabled/loading/error variants, system safe-area and text-scale support.
 3. Validate rendering in desktop/mobile web plus native evidence; compare real screenshots and fix alignment/density drift.
