@@ -2,7 +2,7 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii,flatSelectionColor,flatSelectionSolid,pressOverlayFill,isDarkPalette} from './tokens';
+import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint,pressOverlayFill,isDarkPalette} from './tokens';
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
@@ -166,6 +166,7 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
     style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>}
    <GlassView pointerEvents="none" colorScheme={isDark?'dark':'light'}
     isInteractive={moving}
+    tintColor={moving&&nativeMaterial==='clear'?neutralSilverGlassTint:undefined}
     glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,animationDuration:0.12}}
     style={{position:'absolute',left:0,right:0,top:0,bottom:0,
      borderRadius:radius,borderCurve:'continuous'}}/>

@@ -20,14 +20,21 @@ export const chartText={yAxis:12,compactYAxis:11,xAxis:12} as const;
 export let cardFill='#FBFCFD';
 // Flat navigation tracks and date-range controls are NOT ordinary content cards.
 export let flatTrackFill=cardFill;
-export let flatSelectionColor='rgba(100,108,117,.24)';
-export let flatSelectionSolid='#CACDD1';
+/** Shared light silver: translucent resting selector, opaque matte press plane,
+ * and a delicate tint over truly refractive native iOS glass. */
+const LIGHT_SILVER={fill:'rgba(173,183,196,.18)',solid:'#F0F2F4',glassTint:'rgba(173,183,196,.10)'};
+const DARK_SILVER={fill:'rgba(205,212,222,.15)',solid:'#3A3C41',glassTint:'rgba(205,212,222,.10)'};
+export let neutralSilverFill=LIGHT_SILVER.fill;
+export let neutralSilverSurface=LIGHT_SILVER.solid;
+export let neutralSilverGlassTint=LIGHT_SILVER.glassTint;
+export let flatSelectionColor=neutralSilverFill;
+export let flatSelectionSolid=neutralSilverSurface;
 /** One neutral, flat selection material for bottom nav, period tabs and compact selectors. */
 /** Glass-only pressed illumination: translucent light, not neutral matte shading. */
 export let pressOverlayFill='rgba(255,255,255,.42)';
 /** Theme-aware field fill; unlike action green, fields carry no semantic color. */
 export let searchFieldFill='#E9ECEA';
-// Only intentional press feedback darkens matte content, never an idle card.
+// Only explicitly opted-in feedback paints the pale-silver material, never an idle card.
 
 export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
 export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
@@ -36,8 +43,8 @@ export let fixedModalFill='#EEF0F1';
 export let fixedModalCardFill=cardFill;
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
- cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',sheetPressed:'#E0E2E5',floatingPressed:'#E0E2E5',
- accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',confirmationLightPressed:'rgba(232,236,239,.88)',
+ cardPressed:neutralSilverSurface,selectionPressed:neutralSilverSurface,sheetPressed:neutralSilverSurface,floatingPressed:neutralSilverSurface,
+ accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
  canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
  line:'#E8EAED',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
@@ -91,8 +98,8 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:'#E0E2E5',selectionPressed:'rgba(100,108,117,.36)',sheetPressed:'#E0E2E5',floatingPressed:'#E0E2E5',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#E0E2E5',confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:'#17171A',selectionPressed:'rgba(5,5,7,.62)',sheetPressed:'#151518',floatingPressed:'#17171A',accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:'#242427',confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#16A34A',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#13883E',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#16A34A',glass:'rgba(35,35,38,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};
@@ -109,8 +116,11 @@ export function applyAppearancePalette(dark:boolean){
  Object.assign(nutrientColors,lightNutrientColors);
  Object.assign(macroColors,lightMacroColors);
  cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;
- flatSelectionColor=dark?'rgba(5,5,7,.42)':'rgba(100,108,117,.24)';
- flatSelectionSolid=dark?'#151518':'#CACDD1';
+ const silver=dark?DARK_SILVER:LIGHT_SILVER;
+ neutralSilverFill=silver.fill;neutralSilverSurface=silver.solid;
+ neutralSilverGlassTint=silver.glassTint;
+ flatSelectionColor=neutralSilverFill;
+ flatSelectionSolid=neutralSilverSurface;
  pressOverlayFill=dark?'rgba(255,255,255,.18)':'rgba(255,255,255,.42)';
  searchFieldFill=dark?'#242427':'#E9ECEA';
  fixedModalFill=dark?'#1C1C1E':colors.canvas;

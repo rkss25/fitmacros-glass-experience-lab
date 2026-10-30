@@ -28,6 +28,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
  const previewSlot=useSharedValue(selectedIndex);
+ const lensScaleX=useSharedValue(1),lensScaleY=useSharedValue(1);
  // Gesture-owned suppression: unlike scheduled React state, this is set synchronously
  // by the UI-thread Pan and cleared only by a genuinely new Pressable touch.
  const panActive=useSharedValue(false),didPan=useSharedValue(false);
@@ -83,6 +84,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   .onUpdate(event=>{
    if(cell.get()<=0)return;
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
+   // One lens stretches most while passing between destinations.
+   if(mode==='bottom'&&!reduceMotion){
+    const between=Math.abs(x.get()/cell.get()-Math.round(x.get()/cell.get()));
+    lensScaleX.set(1.5+between*.55);
+   }
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
     previewSlot.set(slot);
@@ -100,6 +106,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
     x.set(index*cell.get());
     scheduleOnRN(endMotion);
    }else{
+    if(mode==='bottom')lensScaleX.set(withSpring(1.5,{
+     damping:24,stiffness:255,overshootClamping:true
+    }));
     x.set(withSpring(index*cell.get(),{
      damping:25,stiffness:260,mass:.92,overshootClamping:true
     },done=>{if(done){
@@ -122,28 +131,36 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   });
  const engaged=moving||dragging||pressing;
  // Movement belongs to the existing scrub's UI-thread selection position.
- // The same lens grows only while active; at rest its exact flat geometry returns.
- const lensScaleX=useSharedValue(1),lensScaleY=useSharedValue(1);
+ // Bottom tabs elongate mainly along X; metric period tabs retain restrained motion.
+ // End of interaction always springs both axes to their flat resting dimensions.
  useEffect(()=>{
-  lensScaleX.set(withSpring(engaged?1.12:1,{damping:24,stiffness:260,overshootClamping:true}));
-  lensScaleY.set(withSpring(engaged?1.22:1,{damping:24,stiffness:260,overshootClamping:true}));
- },[engaged,lensScaleX,lensScaleY]);
+  const expand=engaged&&!reduceMotion;
+  lensScaleX.set(withSpring(expand?(mode==='bottom'?1.5:1.12):1,{
+   damping:24,stiffness:255,overshootClamping:true
+  }));
+  lensScaleY.set(withSpring(expand?(mode==='bottom'?1.18:1.22):1,{
+   damping:24,stiffness:255,overshootClamping:true
+  }));
+ },[engaged,mode,reduceMotion,lensScaleX,lensScaleY]);
  const indicator=useAnimatedStyle(()=>({transform:[
   {translateX:x.get()},{scaleX:lensScaleX.get()},{scaleY:lensScaleY.get()}
  ]}));
+ const pillHeight=mode==='bottom'?42:height-4;
+ const selection=step>0?<Animated.View testID="native-scrub-indicator" pointerEvents="none"
+  accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+  style={[{position:'absolute',top:mode==='bottom'?(height-pillHeight)/2:2,left:mode==='bottom'?3:4,
+   width:Math.max(0,step-(mode==='bottom'?6:8)),height:pillHeight,
+   borderRadius:pillHeight/2,borderCurve:'continuous',overflow:'visible'},indicator]}>
+  <SlidingSelectionFill moving={moving||dragging||pressing} nativeMaterial={material}
+   radius={pillHeight/2} style={{flex:1,borderRadius:pillHeight/2}}/>
+ </Animated.View>:null;
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',
     backgroundColor:contrastBackdrop?'transparent':mode==='period'?cardFill:'transparent',
     borderCurve:'continuous',
     overflow:'visible'}}>
-   {step>0&&<Animated.View testID="native-scrub-indicator" pointerEvents="none"
-    style={[{position:'absolute',top:2,left:mode==='bottom'?3:4,
-     width:Math.max(0,step-(mode==='bottom'?6:8)),height:height-4,
-     borderRadius:(height-4)/2,borderCurve:'continuous',overflow:'visible'},indicator]}>
-    <SlidingSelectionFill moving={moving||dragging||pressing} nativeMaterial={material}
-     radius={(height-4)/2} style={{flex:1,borderRadius:(height-4)/2}}/>
-   </Animated.View>}
+   {mode==='period'&&selection}
    <View style={{flexDirection:'row',height:'100%'}}>
     {items.map((item,index)=>{
      const Icon=item.Icon,active=index===(previewIndex??selectedIndex);
@@ -165,6 +182,8 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      </Pressable>;
     })}
    </View>
+   {/* Refractive bottom lens overlays the glyphs, without intercepting tabs. */}
+   {mode==='bottom'&&selection}
   </View>
  </GestureDetector>;
 }

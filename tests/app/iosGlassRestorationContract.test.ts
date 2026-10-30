@@ -20,20 +20,19 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('iOS bottom navigation matches side and bottom safe-area insets without changing gesture ownership',()=>{
+test('iOS bottom nav has independent edge fit and keeps native scrub gesture ownership',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(shell,/const nativeOuterInset=Math.max\(insets.bottom,12\)/);
- assert.match(shell,/bottom:Platform.OS==='ios'\?nativeOuterInset:Math.max\(insets.bottom,8\)\+8/);
- assert.match(shell,/left:Platform.OS==='ios'\?nativeOuterInset:12/);
- assert.match(shell,/right:Platform.OS==='ios'\?nativeOuterInset:12/);
- assert.match(shell,/<GlassSurface radius=\{35\} variant="navigation" interactive/);
- assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\}/);
+ assert.match(shell,/const nativeBottom=Math.max\(insets.bottom-6,12\)/);
+ assert.match(shell,/const iosGutter=Math.max\(15,Math.min\(20,Math.round\(width\*\.045\)\)\)/);
+ assert.match(shell,/const navHeight=Platform.OS==='ios'\?58:65/);
+ assert.match(shell,/const navRadius=Platform.OS==='ios'\?29:35/);
+ assert.match(shell,/<GlassSurface radius=\{navRadius\} variant="navigation" interactive/);
+ assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/);
  assert.match(native,/Gesture\.Pan\(\)/);
  assert.match(native,/scheduleOnRN\(choose,index\)/);
- assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\}/);
  assert.match(native,/onPressOut=\{\(\)=>setPressing\(false\)\}/);
- assert.doesNotMatch(native,/glassOpacity|<GlassContainer|native-scrub-glass-lens|lensHeight=height/);
+ assert.doesNotMatch(native,/<GlassContainer|glassOpacity/);
  assert.match(shell,/duration:285/);
 });
 

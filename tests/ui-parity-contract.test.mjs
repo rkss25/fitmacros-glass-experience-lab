@@ -31,9 +31,15 @@ expectRejected('cannot reinstate accent selected period text on native','src/ui/
  text=>text.replace("color:mode==='bottom'&&active?colors.accent:colors.ink",
   "color:active?colors.accent:colors.ink"),'period selected label');
 expectRejected('cannot round Widget Manager internal rows again','src/ui/WidgetManager.tsx',
- text=>text.replace("style={[style,{overflow:'hidden',backgroundColor:fill,",
-  "style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fill,"),
+ text=>text.replace("style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,",
+  "style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fixedModalCardFill,"),
  'internal reorder row');
+expectRejected('cannot square the Widget Manager feedback fill','src/ui/WidgetManager.tsx',
+ text=>text.replace('borderRadius:12,backgroundColor:fill','borderRadius:0,backgroundColor:fill'),
+ 'moving-row feedback must retain rounded corners');
+expectRejected('cannot restore the too-tall native bottom nav','src/ui/Shell.tsx',
+ text=>text.replace("const navHeight=Platform.OS==='ios'?58:65",
+  "const navHeight=Platform.OS==='ios'?65:65"),'native nav must stay compact');
 expectRejected('cannot sneak platform-only widget typography back','src/ui/MetricTile.tsx',
  text=>text.replace('fontSize:widgetText.supporting', "fontSize:Platform.OS==='ios'?12:10"),
  'platform-specific widget typography');

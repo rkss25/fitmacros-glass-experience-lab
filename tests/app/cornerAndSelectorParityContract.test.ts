@@ -46,7 +46,7 @@ test('same-role cards, panels and fields reuse semantic tokens without flattenin
  assert.match(src('src/ui/PersonalLibraryEditor.tsx'),/borderRadius:radii\.innerCard/);
  assert.match(src('src/ui/LoggingModal.tsx'),/borderRadius:radii\.innerCard/);
  assert.match(src('src/ui/FormDropdowns.tsx'),/selectionTone="accent"/);
- assert.match(src('src/ui/Shell.tsx'),/borderRadius:35/);
+ assert.match(src('src/ui/Shell.tsx'),/const navRadius=Platform.OS==='ios'\?29:35/);
 });
 
 test('web, mobile web, PWA and Android glide without fake glass or elastic shape switching',()=>{

@@ -41,14 +41,18 @@ test('a single canonical accent replaces forest greens in all application UI sou
  }finally{applyAppearancePalette(false);}
 });
 
-test('dark selector is a shared neutral material darker than the navigation track',()=>{
+test('shared light-silver selector and matte press surfaces remain perceptually aligned in both themes',()=>{
  try{
   applyAppearancePalette(false);
-  assert.equal(flatSelectionColor,'rgba(100,108,117,.24)');
+  assert.equal(flatSelectionColor,'rgba(173,183,196,.18)');
+  assert.equal(flatSelectionSolid,'#F0F2F4');
+  assert.equal(colors.cardPressed,flatSelectionSolid);
   applyAppearancePalette(true);
-  assert.equal(flatSelectionColor,'rgba(5,5,7,.42)');
-  assert.equal(flatSelectionSolid,'#151518');
-  assert.ok(brightness(flatSelectionSolid)<brightness(cardFill));
+  assert.equal(flatSelectionColor,'rgba(205,212,222,.15)');
+  assert.equal(flatSelectionSolid,'#3A3C41');
+  assert.equal(colors.cardPressed,flatSelectionSolid);
+  assert.equal(colors.modalCardPressed,flatSelectionSolid);
+  assert.ok(brightness(flatSelectionSolid)>brightness(cardFill));
   assert.equal(cardFill,'#202023');
   const glass=source('src/ui/GlassSurface.tsx');
   const shell=source('src/ui/Shell.tsx');
@@ -78,8 +82,8 @@ test('glass shine stays separate; widgets and food entries darken',()=>{
   assert.equal(pressOverlayFill,'rgba(255,255,255,.42)');
   applyAppearancePalette(true);
   assert.equal(pressOverlayFill,'rgba(255,255,255,.18)');
-  assert.equal(colors.cardPressed,'#17171A');
-  assert.ok(brightness(colors.cardPressed)<brightness(cardFill));
+  assert.equal(colors.cardPressed,'#3A3C41');
+  assert.ok(brightness(colors.cardPressed)>brightness(cardFill));
  }finally{applyAppearancePalette(false);}
 });
 

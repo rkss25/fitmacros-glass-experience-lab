@@ -31,3 +31,9 @@
 5. Historical files only for context, not executable instructions.
 
 Earlier narrative state text is preserved at `docs/archive/CURRENT_STATE_THROUGH_2026-10-24.md`, with old Git commits available for forensic reference. See `docs/HANDOFF.md` for next-session startup.
+
+## Approved native glass/nav and shared silver refinement — 30 October 2026
+
+- **Source candidate:** iOS bottom bar moves to 58pt capsule / 54pt scrub / 58pt Plus with 7pt gap and 15–20pt horizontal gutters derived from width, while bottom safe-area clearance stays independently lowered. Native bottom selection rests as a light-silver 42pt pill and becomes a more refractive clear/silver lens with horizontal stretch; iOS 44pt metric period selector, native Plus gestures and all non-iOS geometry remain unchanged.
+- **Shared color:** Existing opted-in neutral matte feedback and flat resting selectors use one perceptually aligned pale-silver palette with opaque surfaces where needed. No new pressed-fill roles, no changed domain logic or chart changes.
+- **Validation:** Source checks/candidate diff do not establish real iOS optical fidelity. Fresh iOS rebuild and device gesture/safe-area/Reduce Motion/Reduce Transparency/VoiceOver evidence, plus cross-platform light/dark visual checks, remain NOT TESTED pending real execution.

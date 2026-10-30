@@ -40,17 +40,25 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'non-native period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
   'shared compact period surface/hit geometry changed without contract update');
- must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(engaged\?1\.22:1/,
+ must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.18:1\.22\):1/,
   'native lens should temporarily expand only while engaged, never stay permanently enlarged');
  must('src/ui/GlassSurface.tsx',/\{!moving&&<FlatSelectionFill/,
   'native selector must retain flat resting fill');
- must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fill,/,
+ must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'internal reorder row must remain rectangular; outer card owns rounding');
  must('src/ui/WidgetManager.tsx',/borderTopWidth:index>0\?1:0,borderTopColor:colors\.line/,
   'inner item dividers must be straight');
  mustNot('src/ui/WidgetManager.tsx',
-  /style=\{\[style,\{borderRadius:\d+,overflow:'hidden',backgroundColor:fill,/,
+  /style=\{\[style,\{borderRadius:\d+,overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'rounded per-row Widget Manager clips reintroduced');
+ must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
+  'moving-row feedback must retain rounded corners independently of dividers');
+ must('src/ui/Shell.tsx',/const navHeight=Platform.OS==='ios'\?58:65/,
+  'native nav must stay compact without altering other platforms');
+ must('src/ui/Shell.tsx',/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/,
+  'native tab selector must use clear glass with compact height');
+ must('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,
+  'native refractive lens must overlay tab artwork');
  for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){
   if(!new RegExp('export const '+part+'=\\{').test(src('src/ui/tokens.ts')))
    errors.push('src/ui/tokens.ts: missing '+name);
