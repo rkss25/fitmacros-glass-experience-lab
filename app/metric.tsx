@@ -71,7 +71,7 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
 function PeriodTab({name,selected,onPress}:{name:Period;selected:boolean;onPress:()=>void}){
  return <Pressable accessibilityRole="button" accessibilityLabel={name+' view'}
   accessibilityState={{selected}} onPress={onPress}
-  style={{flex:1,minHeight:41,alignItems:'center',justifyContent:'center'}}>
+  style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center'}}>
   <Text style={{fontSize:13,fontWeight:selected?'600':'500',color:colors.ink}}>{name}</Text>
  </Pressable>;
 }
@@ -155,14 +155,14 @@ export default function MetricDetail(){
      }}/>
    </View>:
    <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
-   style={{height:49,borderRadius:25,padding:4,marginBottom:spacing.base,
+   style={{height:44,borderRadius:22,paddingHorizontal:4,marginBottom:spacing.base,
     backgroundColor:flatTrackFill,flexDirection:'row'}}>
-   {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:4,left:4,
-    height:41,width:segmentWidth,borderRadius:22,
+   {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:2,left:4,
+    height:40,width:segmentWidth,borderRadius:20,
     transform:[{translateX:slide.interpolate({inputRange:[0,2],
      outputRange:[0,segmentWidth*2]})}]}}>
-    <SlidingSelectionFill radius={22} moving={indicatorMoving} testID="period-active-selection"
-     style={{flex:1,borderRadius:22}}/>
+    <SlidingSelectionFill radius={20} moving={indicatorMoving} testID="period-active-selection"
+     style={{flex:1,borderRadius:20}}/>
    </Animated.View>}
    {horizons.map(name=><PeriodTab key={name} name={name} selected={period===name}
     onPress={()=>{if(period!==name)setIndicatorMoving(true);setPeriod(name);

@@ -103,10 +103,12 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  // Index is part of the native highlight trigger: repeated Up/Down on the SAME row
  // must replay feedback even though movingMetric itself has not changed.
  // Every reordered row is an opaque cutout of the EXISTING card material.
+ // The shared parent owns rounded corners; rows stay rectangular so their
+ // straight separators cannot acquire browser-only rounded outlines.
  // Translucent rows expose overlapping labels during the FLIP crossing.
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
-  style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fill,
+  style={[style,{overflow:'hidden',backgroundColor:fill,
   transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>{children}</Animated.View>;
 }
 

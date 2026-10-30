@@ -159,7 +159,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
        color={active?colors.accent:colors.ink}/>}
       <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.85}
        style={{fontSize:mode==='bottom'?11.4:13,
-       fontWeight:active?'600':'500',color:active?colors.accent:colors.ink}}>
+       fontWeight:active?'600':'500',color:mode==='bottom'&&active?colors.accent:colors.ink}}>
        {item.label}
       </Text>
      </Pressable>;
