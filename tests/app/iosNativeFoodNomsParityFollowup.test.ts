@@ -36,13 +36,15 @@ test('native glass selector grows only during interaction and returns to its fla
  assert.match(native,/scheduleOnRN\(choose,index\)/);
 });
 
-test('bottom safe-area and outer horizontal gaps match on iOS without moving lower',()=>{
+test('native bottom nav restores full width while moving lower without shrinking content',()=>{
  const shell=source('src/ui/Shell.tsx');
- assert.match(shell,/const nativeOuterInset=Math.max\(insets.bottom,12\)/);
- assert.match(shell,/bottom:Platform.OS==='ios'\?nativeOuterInset:Math.max\(insets.bottom,8\)\+8/);
- assert.match(shell,/left:Platform.OS==='ios'\?nativeOuterInset:12/);
- assert.match(shell,/right:Platform.OS==='ios'\?nativeOuterInset:12/);
+ assert.match(shell,/const nativeBottom=Math.max\(insets.bottom-6,12\)/);
+ assert.match(shell,/bottom:Platform.OS==='ios'\?nativeBottom:Math.max\(insets.bottom,8\)\+8/);
+ assert.match(shell,/left:12,right:12,alignItems:'center',zIndex:15/);
+ assert.doesNotMatch(shell,/left:Platform.OS==='ios'\?nativeOuterInset:12/);
+ assert.match(shell,/style=\{\{flex:1,height:65,transform:Platform.OS==='ios'\?undefined/);
  assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\}/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"[\s\S]*?size=\{62\}/);
  assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
  assert.match(native,/minHeight:44/);

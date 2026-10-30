@@ -6,7 +6,8 @@
 - The Lab is one Expo/React Native TypeScript application with real local demo workflows and separate web, mobile web/PWA, native iOS and Android presentations. It is **not** `fitmacros-prod` or a production Firebase migration.
 - User-authorized bounded source improvements delivered recently: native Liquid Glass gestures/header, Shared Widget Manager/period tabs, compact widget/chart typography, consistent selected-date format, and Simulator native PDF export source. The source is not sufficient evidence of complete cross-platform visual or native runtime correctness.
 - Current UI rules: `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`; implementation and evidence ledger: `docs/CROSS_PLATFORM_PARITY_REGISTER_2026-10-30.md`.
-- The user's **next session** will discuss visual refinements to charts, **1–3 issues at a time**, with proposal and explicit approval **before code**. No overall chart redesign has been approved.
+- User device QA exposed two visual regressions: the native bottom nav was narrowed by mistaken horizontal safe-area insets, and Widget Manager reorder highlight corners were squared during a divider fix. The approved corrective addresses **position without resizing** and **straight dividers without square highlight fill**; actual iOS reinstallation and visual acceptance remain pending.
+- Chart design exploration remains separate; no chart redesign has been implemented or approved.
 
 ## Evidence status by platform
 | Gate | Status | Reason |

@@ -102,14 +102,17 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  },[index,reordering,moving,reduced,highlight]);
  // Index is part of the native highlight trigger: repeated Up/Down on the SAME row
  // must replay feedback even though movingMetric itself has not changed.
- // Every reordered row is an opaque cutout of the EXISTING card material.
- // The shared parent owns rounded corners; rows stay rectangular so their
- // straight separators cannot acquire browser-only rounded outlines.
- // Translucent rows expose overlapping labels during the FLIP crossing.
+ // Keep the rectangular row opaque and its separator straight. Round only the
+ // temporary moving-row fill INSIDE it; the parent card owns outer corners.
+ // The opaque base prevents labels showing through during FLIP transitions.
  const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
-  style={[style,{overflow:'hidden',backgroundColor:fill,
-  transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>{children}</Animated.View>;
+  style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,
+  transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>
+  <Animated.View pointerEvents="none" style={{position:'absolute',top:1,left:0,right:0,bottom:0,
+   borderRadius:12,backgroundColor:fill}}/>
+  {children}
+ </Animated.View>;
 }
 
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){

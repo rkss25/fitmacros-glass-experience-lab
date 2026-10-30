@@ -11,7 +11,8 @@
 | Typography | Purpose-specific reading/form/widget/log/chart roles; no blanket global font enlargement; compact widgets stay compact | Approved rollback and 30 October parity |
 | Selection | Neutral selected period text and flat resting silver indicator; active bottom destination accent; Food Logs calendar date green exception; chart point accent retained | Latest accepted scope and code |
 | iOS optical selection | Only a transient, native glass lens during interaction, flat at rest; never a permanently enlarged blob or duplicate motion system | Rejected 29 October lens, corrected 30 October behavior |
-| List geometry | Widget Manager uses one rounded outer card and **straight internal row separators** | 30 October parity batch |
+| iOS bottom nav | Preserve original 12pt horizontal gaps and 65/62/62pt capsule/tabs/Plus; move whole assembly 6pt lower via vertical offset, not width | 30 October user corrective approval, native retest pending |
+| List geometry | Widget Manager uses one rounded outer card, **straight internal row separators**, and separately rounded 12pt temporary moving-row fill | 30 October user corrective approval |
 | Compact chart/widget | Role-specific tokens, widget dimensions 174/180, daily 112; chart labels 11–12; charts may adapt density by context but share data semantics | 30 October parity batch 2 |
 | Date labels | Consistent `en-US` metric selection date; UTC-safe calendar-day interpretation; no arbitrary environment-order drift | 30 October parity batch 3 |
 | Simulator PDF | Same canonical A4 report from web and native source; web print, native generated PDF + save/share (native runtime pending) | 30 October approved source implementation |

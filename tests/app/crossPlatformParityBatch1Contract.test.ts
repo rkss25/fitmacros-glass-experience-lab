@@ -29,10 +29,12 @@ test('period tabs share 44-point visual height and 44-point touch targets withou
  assert.doesNotMatch(metric,/height:49,borderRadius:25,padding:4/);
 });
 
-test('widget manager rows have straight separators inside one rounded shared parent',()=>{
+test('widget manager has straight separators but rounded temporary reorder feedback',()=>{
  const manager=src('src/ui/WidgetManager.tsx');
- assert.match(manager,/style=\{\[style,\{overflow:'hidden',backgroundColor:fill,/);
- assert.doesNotMatch(manager,/style=\{\[style,\{borderRadius:12,overflow:'hidden',backgroundColor:fill,/);
+ assert.match(manager,/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/);
+ assert.match(manager,/<Animated.View pointerEvents="none" style=\{\{position:'absolute',top:1,left:0,right:0,bottom:0,\s*borderRadius:12,backgroundColor:fill\}\}\/>/);
+ assert.doesNotMatch(manager,/style=\{\[style,\{borderRadius:12,overflow:'hidden'/);
+ assert.doesNotMatch(manager,/style=\{\[style,\{overflow:'hidden',backgroundColor:fill,/);
  assert.match(manager,/borderTopWidth:index>0\?1:0,borderTopColor:colors\.line/);
  assert.match(manager,/borderTopWidth:index\?1:0,borderTopColor:colors\.line/);
  assert.match(manager,/style=\{\{\.\.\.fixedModalCardSurface,overflow:'hidden'\}\}/);
