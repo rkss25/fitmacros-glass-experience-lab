@@ -1,5 +1,5 @@
-import React,{useMemo,useState} from 'react';
-import {Platform,Share,Text,View} from 'react-native';
+import React,{useMemo,useRef,useState} from 'react';
+import {Alert,Platform,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
 import {useAppearance} from '../src/ui/appearance';
 import {useDemo} from '../src/data/demo';
@@ -8,7 +8,7 @@ import {dateKey,targetsForDay} from '../src/domain/logic';
 import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../src/domain/scenarioProjection';
 import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {ProjectionPathChart} from '../src/ui/ProjectionPathChart';
-import {simulatorPrintHtml} from '../src/ui/simulatorReport';
+import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
 import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
 import {ChoiceOptions,Field} from '../src/ui/kit';
 import {MatteAction} from '../src/ui/MatteAction';
@@ -124,6 +124,8 @@ export default function Simulator(){
  const setScenario=(value:ScenarioInputs)=>setScenarioDraft({baseline,value});
  const [editing,setEditing]=useState(false);
  const [guideOpen,setGuideOpen]=useState(true);
+ const [exporting,setExporting]=useState(false);
+ const exportInFlight=useRef(false);
  const results=useMemo(()=>projectScenario(state.profile,scenario,baseline.calories),
   [state.profile,scenario,baseline.calories]);
  const editor=useFixedModalRetention(editing?scenario:null);
@@ -148,18 +150,21 @@ export default function Simulator(){
   'Scenario edits never modify saved goals or profile.',
   'Protein and recovery assumptions contextualize the scenario; they are not separate guarantees of change.'
  ];
- const report='fitmacros Simulator\n'+weight(scenario.currentWeightKg)+' → '+
-  weight(results.projectedWeightKg)+'\n'+results.status+'\nHorizon: '+
-  scenario.horizonWeeks+' weeks\n'+summary.map(([label,value])=>label+': '+value).join('\n');
- const exportReport=()=>{
-  if(Platform.OS==='web'&&typeof window!=='undefined'){
-   const popup=window.open('','_blank');
-   if(popup){
-    popup.document.write(simulatorPrintHtml({scenario,projection:results,summary,influences,guide}));
-    popup.document.close();popup.focus();popup.print();return;
-   }
+ const exportReport=async()=>{
+  if(exportInFlight.current)return;
+  exportInFlight.current=true;
+  setExporting(true);
+  try{
+   await exportSimulatorPdf({scenario,projection:results,summary,influences,guide});
+  }catch(error){
+   const message=error instanceof Error&&error.message?error.message:
+    'Please try exporting the PDF again.';
+   if(Platform.OS==='web'&&typeof window!=='undefined')window.alert(message);
+   else Alert.alert('Unable to export PDF',message);
+  }finally{
+   exportInFlight.current=false;
+   setExporting(false);
   }
-  void Share.share({message:report}).catch(()=>{});
  };
  return <Shell active="/simulator" stickyHeader={progress=>
   <ScreenHeader route="/simulator" title="Simulator" subtitle="Scenarios & Projections"
@@ -168,11 +173,15 @@ export default function Simulator(){
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Text style={{fontSize:12,fontWeight:'700',letterSpacing:1,color:colors.muted}}>SIMULATION OUTLOOK</Text>
-     <MatteAction label={Platform.OS==='web'?'Export simulator PDF':'Share simulation outlook'} feedback="darken" onPress={exportReport}
+     <MatteAction label="Export simulator PDF" testID="simulator-export-pdf"
+      disabled={exporting} immediate feedback="darken"
+      onPress={()=>{void exportReport();}}
       style={{minHeight:42,paddingHorizontal:10,borderRadius:15,flexDirection:'row',
        alignItems:'center',gap:6}}>
       <FileDown size={17} color={colors.accent}/>
-      <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>{Platform.OS==='web'?'Export PDF':'Share Outlook'}</Text>
+      <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>
+       {exporting?'Preparing PDF…':'Export PDF'}
+      </Text>
      </MatteAction>
     </View>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>

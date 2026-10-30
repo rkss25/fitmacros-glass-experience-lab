@@ -43,15 +43,25 @@ test('Streak and demo-history state still use one shared canonical implementatio
  assert.match(detail,/metricDaily\(state\.entries,'streak',viewAnchor,state\.profile\.weightKg\)\.value/);
 });
 
-test('Simulator web A4 export and native text share must not be falsely labeled equivalent',()=>{
+test('Simulator native and browser use the exact same canonical A4 report source',()=>{
  const screen=readFileSync('app/simulator.tsx','utf8');
+ const adapter=readFileSync('src/ui/simulatorPdfExport.ts','utf8');
  const report=readFileSync('src/ui/simulatorReport.ts','utf8');
  const deps=JSON.parse(readFileSync('package.json','utf8')).dependencies;
- assert.match(screen,/simulatorPrintHtml\(\{scenario,projection:results,summary,influences,guide\}\)/);
- assert.match(screen,/popup\.print\(\)/);
- assert.match(screen,/Share\.share\(\{message:report\}\)/);
- assert.match(screen,/Platform\.OS==='web'\?'Export PDF':'Share Outlook'/);
+ assert.match(screen,/exportSimulatorPdf\(\{scenario,projection:results,summary,influences,guide\}\)/);
+ assert.match(screen,/testID="simulator-export-pdf"/);
+ assert.match(screen,/Preparing PDF…/);
+ assert.match(screen,/Export PDF/);
+ assert.doesNotMatch(screen,/Share\.share|Share Outlook|message:report/);
+ assert.match(adapter,/const html=simulatorPrintHtml\(report\)/);
+ assert.match(adapter,/Platform.OS==='web'/);
+ assert.match(adapter,/popup\.print\(\)/);
+ assert.match(adapter,/Print\.printToFileAsync\(\{html,width:595,height:842\}\)/);
+ assert.match(adapter,/Sharing\.isAvailableAsync\(\)/);
+ assert.match(adapter,/Sharing\.shareAsync\(file\.uri/);
+ assert.match(adapter,/mimeType:'application\/pdf'/);
+ assert.match(adapter,/file\.numberOfPages<1/);
  assert.match(report,/@page\{size:A4/);
- assert.equal(deps['expo-print'],undefined);
- assert.equal(deps['expo-sharing'],undefined);
+ assert.equal(deps['expo-print'],'~57.0.2');
+ assert.equal(deps['expo-sharing'],'~57.0.24');
 });
