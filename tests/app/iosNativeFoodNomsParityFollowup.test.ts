@@ -50,12 +50,14 @@ test('hold and scrub become a taller clear lens, commit only once on release',()
  assert.match(native,/if\(mode==='bottom'&&heldWithoutDrag.current&&!fromHeldRelease\)return/);
  assert.match(native,/if\(mode==='bottom'&&heldWithoutDrag.current&&!didPan.get\(\)&&!panActive.get\(\)\)/);
  assert.match(native,/scheduleOnRN\(finishDrag\)/);
- assert.match(native,/\{mode==='period'&&selection\}/);
- assert.match(native,/\{mode==='bottom'&&selection\}/);
- assert.ok(native.indexOf("{mode==='bottom'&&selection}")>native.indexOf('{items.map((item,index)=>'));
+ assert.match(native,/\{selection\}/);
+ assert.ok(native.indexOf('{selection}')<native.indexOf('{items.map((item,index)=>'));
+ assert.doesNotMatch(native,/\{mode==='bottom'&&selection\}/);
  assert.match(native,/transitionDuration=\{mode==='bottom'\?0\.28:0\.12\}/);
  assert.match(glass,/animationDuration:transitionDuration/);
- assert.match(glass,/\{!moving&&<FlatSelectionFill radius=\{radius\}/);
+ assert.match(glass,/const isClear=nativeMaterial==='clear'/);
+ assert.match(glass,/toValue:moving\?0\.14:1/);
+ assert.match(glass,/animationDuration:transitionDuration/);
  assert.match(native,/scheduleOnRN\(choose,index\)/);
  assert.doesNotMatch(native,/<GlassContainer|glassOpacity|lensHeight/);
 });
@@ -92,4 +94,35 @@ test('Copy and Move retain the same nested native floating picker and selection 
  assert.match(meal,/onPress=\{\(\)=>setMealPickerOpen\(true\)\}/);
  assert.match(meal,/testID="destination-meal-floating-picker"/);
  assert.match(modal,/if\(embedded\)return visible\?<View/);
+});
+
+test('bottom tab selection follows the glass and route commits only on spring completion',()=>{
+ const native=source('src/ui/NativeScrubTabs.ios.tsx');
+ assert.match(native,/useAnimatedReaction\(/);
+ assert.match(native,/scheduleOnRN\(showPreview,slot\)/);
+ assert.match(native,/if\(mode==='period'\)choose\(index\)/);
+ assert.match(native,/if\(mode==='period'\)scheduleOnRN\(choose,index\)/);
+ assert.match(native,/if\(done\)scheduleOnRN\(finishBottomSelection,index\)/);
+ assert.match(native,/awaitingRoute\.current=index/);
+ assert.match(native,/awaitingRoute\.current!==selectedIndex\)return/);
+ assert.match(native,/if\(mode==='bottom'&&!moving&&!dragging&&previewIndex!==null&&previewIndex===selectedIndex\)/);
+ assert.match(native,/if\(mode==='period'\)setPreviewIndex\(index\)/);
+ assert.doesNotMatch(native,/^  setPreviewIndex\(index\);\s*if\(!reduceMotion\)/m);
+});
+test('scrubbing starts from current lens position without teleporting to the touch',()=>{
+ const native=source('src/ui/NativeScrubTabs.ios.tsx');
+ assert.match(native,/if\(mode==='bottom'\)dragStartX\.set\(x\.get\(\)\)/);
+ assert.match(native,/mode==='bottom'\?dragStartX\.get\(\)\+event\.translationX/);
+ assert.match(native,/else x\.set\(clamp\(event\.x-cell\.get\(\)\/2/);
+});
+test('bottom glass is behind legible labels and silver underlay is continuous',()=>{
+ const native=source('src/ui/NativeScrubTabs.ios.tsx');
+ const glass=source('src/ui/GlassSurface.tsx');
+ assert.ok(native.indexOf('{selection}')<native.indexOf('{items.map((item,index)=>'));
+ assert.match(glass,/<Animated.View pointerEvents="none"/);
+ assert.match(glass,/opacity:baseOpacity/);
+ assert.match(glass,/toValue:moving\?0\.14:1/);
+ assert.match(glass,/useNativeDriver:true/);
+ assert.match(glass,/isClear\?/);
+ assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none'/);
 });

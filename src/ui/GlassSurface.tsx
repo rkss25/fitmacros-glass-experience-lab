@@ -160,10 +160,26 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear';transitionDuration?:number}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
+ // Only bottom-nav clear glass crossfades its pale-silver underlay. The
+ // GlassView itself is never faded or wrapped in an animated-opacity ancestor.
+ const isClear=nativeMaterial==='clear';
+ const [baseOpacity]=useState(()=>new Animated.Value(1));
+ useEffect(()=>{
+  if(!isClear)return;
+  Animated.timing(baseOpacity,{
+   toValue:moving?0.14:1,duration:transitionDuration*1000,
+   useNativeDriver:true
+  }).start();
+ },[baseOpacity,isClear,moving,transitionDuration]);
  if(canNativeGlass&&!reduced){
   return <View {...props} style={[{borderRadius:radius,borderCurve:'continuous'},style]}>
-   {!moving&&<FlatSelectionFill radius={radius}
-    style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>}
+   {isClear?
+    <Animated.View pointerEvents="none" style={{position:'absolute',left:0,right:0,top:0,bottom:0,
+     opacity:baseOpacity}}>
+     <FlatSelectionFill radius={radius} style={{flex:1}}/>
+    </Animated.View>
+    :!moving&&<FlatSelectionFill radius={radius}
+      style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>}
    <GlassView pointerEvents="none" colorScheme={isDark?'dark':'light'}
     isInteractive={moving}
     tintColor={moving&&nativeMaterial==='clear'?neutralSilverGlassTint:undefined}

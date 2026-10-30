@@ -22,3 +22,7 @@ Latest iOS/Android, web/PWA visual parity, Liquid Glass selector, FixedModal, Co
 After any delivered change, update `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` and this handoff only when their **current** information changes; do not append stale release narratives as competing instructions. Older source history is preserved under `docs/archive/` and Git.
 
 **Next session response:** prioritize a fresh iPhone video comparing **rest / quick tap / long hold / scrub / release**, including watery settling and accidental double-navigation checks, before claiming visual acceptance. Check light/dark and Reduce Motion/Transparency. Return to chart exploration only when the user requests it.
+
+## Latest iOS selector corrective (30 October 2026)
+
+User device recording supersedes the previous lens-over-icons approach. The next checkpoint should render native glass below crisp tab icons/labels, keep a crossfading pale-silver underlay mounted, move selected accent with the lens's nearest position, defer `router.replace` until the spring reaches the destination, and avoid teleporting the lens on drag initiation. Previously accepted 58pt resting / 58pt high quick tap / ~72pt hold and 65/62/62pt nav/Plus geometry are unchanged. Verify fresh actual-device tap, fast repeated tap, hold, scrub, cancellation, Reduce Motion/Transparency and VoiceOver before claiming visual acceptance. Native device verification has NOT been performed in this delivery.

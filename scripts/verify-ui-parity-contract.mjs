@@ -75,8 +75,22 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native bottom glass transition must accept role-specific duration');
  must('src/ui/NativeScrubTabs.ios.tsx',/borderRadius:actualHeight\/2/,
   'iOS lens must keep circular pill end caps');
- must('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,
-  'native refractive lens must overlay tab artwork');
+ must('src/ui/NativeScrubTabs.ios.tsx',/\{selection\}\s*<View style=\{\{flexDirection:'row',height:'100%'\}\}>/,
+  'native glass lens must sit behind crisp, readable tab glyphs');
+ mustNot('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,
+  'do not return the refractive lens above icons and labels');
+ must('src/ui/NativeScrubTabs.ios.tsx',/useAnimatedReaction\(/,
+  'active accent must track lens location instead of changing early');
+ must('src/ui/NativeScrubTabs.ios.tsx',/awaitingRoute\.current!==selectedIndex\)return/,
+  'navigation must wait for the lens without snapping to old route');
+ must('src/ui/NativeScrubTabs.ios.tsx',/if\(done\)scheduleOnRN\(finishBottomSelection,index\)/,
+  'bottom navigation must commit after spring settles');
+ must('src/ui/NativeScrubTabs.ios.tsx',/dragStartX\.get\(\)\+event\.translationX/,
+  'scrub must not teleport to touch coordinate on activation');
+ must('src/ui/GlassSurface.tsx',/toValue:moving\?0\.14:1/,
+  'native clear glass must crossfade the silver resting underlay');
+ must('src/ui/GlassSurface.tsx',/opacity:baseOpacity/,
+  'native clear glass underlay must remain mounted through transition');
  for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){
   if(!new RegExp('export const '+part+'=\\{').test(src('src/ui/tokens.ts')))
    errors.push('src/ui/tokens.ts: missing '+name);

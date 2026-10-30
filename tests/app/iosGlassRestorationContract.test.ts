@@ -30,7 +30,8 @@ test('iOS bottom nav restores original capsule and Plus geometry with lower posi
  assert.ok(shell.includes('onPress={()=>logging.open()} size={62}'));
  assert.match(native,/Gesture\.Pan\(\)/);
  assert.match(native,/scheduleOnRN\(choose,index\)/);
- assert.match(native,/onPressOut=\{\(\)=>setPressing\(false\)\}/);
+ assert.match(native,/onPressOut=\{\(\)=>\{/);
+ assert.match(native,/onLongPress=\{mode==='bottom'\?\(\)=>\{/);
  assert.doesNotMatch(native,/<GlassContainer|glassOpacity/);
  assert.match(shell,/duration:285/);
 });

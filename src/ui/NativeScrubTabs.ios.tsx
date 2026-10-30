@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
-import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
+import Animated,{useAnimatedReaction,useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
 import {scheduleOnRN} from 'react-native-worklets';
 import {NotebookPen} from 'lucide-react-native';
 import {SlidingSelectionFill} from './GlassSurface';
@@ -31,10 +31,11 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [pressing,setPressing]=useState(false);
  const [holding,setHolding]=useState(false);
  const heldWithoutDrag=useRef(false);
+ const awaitingRoute=useRef<number|null>(null);
  const [previewIndex,setPreviewIndex]=useState<number|null>(null);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
- const previewSlot=useSharedValue(selectedIndex);
+ const previewSlot=useSharedValue(selectedIndex),dragStartX=useSharedValue(0);
  const lensScaleX=useSharedValue(1),lensScaleY=useSharedValue(1);
  // Gesture-owned suppression: unlike scheduled React state, this is set synchronously
  // by the UI-thread Pan and cleared only by a genuinely new Pressable touch.
@@ -53,6 +54,10 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  };
  useEffect(()=>{
   if(width<=0||dragging||moving)return;
+  // Router state can lag a completed optical transition. Never spring
+  // backwards to the old route while the newly selected screen mounts.
+  if(mode==='bottom'&&awaitingRoute.current!==null&&awaitingRoute.current!==selectedIndex)return;
+  if(awaitingRoute.current===selectedIndex)awaitingRoute.current=null;
   lastCommitted.set(selectedIndex);
   previewSlot.set(selectedIndex);
   if(mode==='bottom'&&!reduceMotion){
@@ -60,26 +65,43 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   }else{
    x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200}));
   }
- },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x]);
+ },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x,mode]);
  const beginDrag=()=>{
   setDragging(true);
   setMoving(!reduceMotion);
  };
  const finishDrag=()=>{setDragging(false);setHolding(false);};
  const showPreview=(index:number)=>setPreviewIndex(index);
- const endMotion=()=>{setDragging(false);setMoving(false);setPressing(false);setHolding(false);setPreviewIndex(null);};
+ // A route update is deliberately delayed until the iOS lens has arrived.
+ // Keep the visual selection through that update so no old-accent flash occurs.
+ const endMotion=()=>{
+  setDragging(false);setMoving(false);setPressing(false);setHolding(false);
+  if(mode==='period')setPreviewIndex(null);
+ };
+ useEffect(()=>{
+  if(mode==='bottom'&&!moving&&!dragging&&previewIndex!==null&&previewIndex===selectedIndex)
+   setPreviewIndex(null);
+ },[mode,moving,dragging,previewIndex,selectedIndex]);
  const choose=(index:number)=>{
   if(index<0||index>=count)return;
   onSelect(index);
+ };
+ const finishBottomSelection=(index:number)=>{
+  // Cancelled springs do not call this; a later touch owns the destination.
+  if(index<0||index>=count)return;
+  lastCommitted.set(index);
+  awaitingRoute.current=index;
+  setPreviewIndex(index);
+  endMotion();
+  choose(index);
  };
  const press=(index:number,fromHeldRelease=false)=>{
   // Never dispatch a trailing Pressable activation for a UI-thread drag.
   // A new touch rearms this bit in onPressIn, including during spring settle.
   if(didPan.get()||panActive.get())return;
   if(mode==='bottom'&&heldWithoutDrag.current&&!fromHeldRelease)return;
-  if(index===selectedIndex){setPreviewIndex(null);return;}
-  lastCommitted.set(index);
-  setPreviewIndex(index);
+  if(index===selectedIndex&&!moving&&!dragging){setPreviewIndex(null);return;}
+  if(mode==='period')setPreviewIndex(index);
   if(!reduceMotion)setMoving(true);
   if(mode==='period'){
    x.set(withTiming(index*step,{duration:reduceMotion?0:215},done=>{
@@ -87,27 +109,29 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    }));
   }else if(reduceMotion){
    x.set(index*step);
-   endMotion();
+   finishBottomSelection(index);
   }else{
    x.set(withSpring(index*step,WATER_SLIDE,done=>{
-    if(done)scheduleOnRN(endMotion);
+    if(done)scheduleOnRN(finishBottomSelection,index);
    }));
   }
-  choose(index);
+  if(mode==='period')choose(index);
  };
  const pan=Gesture.Pan().activeOffsetX([-6,6]).failOffsetY([-20,20]).maxPointers(1)
   .onStart(event=>{
    if(cell.get()<=0)return;
    panActive.set(true);
    didPan.set(true);
+   if(mode==='bottom')dragStartX.set(x.get());
+   else x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
    scheduleOnRN(beginDrag);
-   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
   })
   .onUpdate(event=>{
    if(cell.get()<=0)return;
-   x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-   // Follow the finger exactly. Width/height are governed separately by
-   // the hold/scrub state so motion cannot unexpectedly distort the pill.
+   // Main navigation tracks translation from its lens, avoiding an initial
+   // teleport. Period selectors retain their original absolute-finger behavior.
+   x.set(clamp(mode==='bottom'?dragStartX.get()+event.translationX:
+    event.x-cell.get()/2,0,(count-1)*cell.get()));
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
     previewSlot.set(slot);
@@ -117,22 +141,23 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   .onEnd(()=>{
    if(cell.get()<=0)return;
    const index=clamp(Math.round(x.get()/cell.get()),0,count-1);
-   lastCommitted.set(index);
    previewSlot.set(index);
    scheduleOnRN(showPreview,index);
    scheduleOnRN(finishDrag);
    if(reduceMotion){
     // Finger tracking remains available; no inertial animation in Reduce Motion.
     x.set(index*cell.get());
-    scheduleOnRN(endMotion);
+    if(mode==='bottom')scheduleOnRN(finishBottomSelection,index);
+    else scheduleOnRN(endMotion);
    }else{
     x.set(withSpring(index*cell.get(),mode==='bottom'?WATER_SLIDE:{
      damping:25,stiffness:260,mass:.92,overshootClamping:true
     },done=>{if(done){
-     scheduleOnRN(endMotion);
+     if(mode==='bottom')scheduleOnRN(finishBottomSelection,index);
+     else scheduleOnRN(endMotion);
     }}));
    }
-   scheduleOnRN(choose,index);
+   if(mode==='period')scheduleOnRN(choose,index);
   })
   .onFinalize((_event,success)=>{
    const activated=panActive.get();
@@ -153,6 +178,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const engaged=moving||dragging||pressing||holding;
  // A tap widens the full-height pill without increasing height. Only hold/scrub
  // creates the taller native lens. Both return with the same soft spring.
+ // The selected text follows the lens's nearest cell, not the route change.
  const tall=mode==='bottom'&&(holding||dragging)&&!reduceMotion;
  useEffect(()=>{
   const expand=engaged&&!reduceMotion;
@@ -161,6 +187,15 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   lensScaleY.set(withSpring(mode==='bottom'?(tall?(height+10)/(height-4):1):(expand?1.22:1),
    mode==='bottom'?WATER_SPRING:{damping:24,stiffness:260,overshootClamping:true}));
  },[engaged,tall,mode,height,reduceMotion,lensScaleX,lensScaleY]);
+ useAnimatedReaction(
+  ()=>cell.get()>0?clamp(Math.round(x.get()/cell.get()),0,count-1):selectedIndex,
+  (slot)=>{
+   if(mode==='bottom'&&slot!==previewSlot.get()){
+    previewSlot.set(slot);
+    scheduleOnRN(showPreview,slot);
+   }
+  },[mode,count,selectedIndex]
+ );
  const indicator=useAnimatedStyle(()=>{
   // Vary physical width/height so the glass keeps circular end caps during
   // transitions. The icons beneath retain their own original dimensions.
@@ -195,7 +230,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
     backgroundColor:contrastBackdrop?'transparent':mode==='period'?cardFill:'transparent',
     borderCurve:'continuous',
     overflow:'visible'}}>
-   {mode==='period'&&selection}
+   {/* Place native optical material BELOW icon/label artwork: the native
+       refraction shapes the capsule background, not the readable glyphs. */}
+   {selection}
    <View style={{flexDirection:'row',height:'100%'}}>
     {items.map((item,index)=>{
      const Icon=item.Icon,active=index===(previewIndex??selectedIndex);
@@ -211,7 +248,6 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
        if(!panActive.get()){
         heldWithoutDrag.current=true;
         setHolding(true);
-        setPreviewIndex(index);
         if(index!==selectedIndex&&!reduceMotion){
          x.set(withSpring(index*step,WATER_SLIDE));
         }
@@ -239,8 +275,6 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      </Pressable>;
     })}
    </View>
-   {/* Refractive bottom lens overlays the glyphs, without intercepting tabs. */}
-   {mode==='bottom'&&selection}
   </View>
  </GestureDetector>;
 }

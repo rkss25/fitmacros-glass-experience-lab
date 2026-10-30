@@ -70,3 +70,15 @@ expectRejected('cannot restore rushed quick-tap glide','src/ui/NativeScrubTabs.i
  text=>text.replace("const WATER_SLIDE={damping:19,stiffness:155,mass:1,overshootClamping:false}",
   "const WATER_SLIDE={damping:25,stiffness:260,mass:1,overshootClamping:true}"),
  'native quick-tap motion must use watery spring');
+
+expectRejected('cannot put refractive glass back over the icons','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace("   {selection}\n   <View style={{flexDirection:'row',height:'100%'}}>",
+  "   <View style={{flexDirection:'row',height:'100%'}}>{selection}"),
+ 'native glass lens must sit behind crisp, readable tab glyphs');
+expectRejected('cannot navigate ahead of the iOS lens','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace("if(done)scheduleOnRN(finishBottomSelection,index)",
+  "if(done)scheduleOnRN(endMotion)"),
+ 'bottom navigation must commit after spring settles');
+expectRejected('cannot teleport scrub on start','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace("dragStartX.get()+event.translationX","event.x-cell.get()/2"),
+ 'scrub must not teleport to touch coordinate on activation');
