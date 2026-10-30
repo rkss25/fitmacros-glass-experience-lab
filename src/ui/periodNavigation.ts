@@ -9,6 +9,17 @@ export function formatLogDate(iso:string):string{
   month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
  });
 }
+/** Stable metric-selection date across iOS, Android and browsers. ISO input is
+ * interpreted in UTC so the selected calendar day cannot shift by timezone.
+ * This matches the existing en-US period-navigation date convention. */
+export function formatSelectedMetricDate(iso:string,yearOnly=false):string{
+ const day=new Date(iso+'T12:00:00Z');
+ return yearOnly?day.toLocaleDateString('en-US',{
+  month:'long',year:'numeric',timeZone:'UTC'
+ }):day.toLocaleDateString('en-US',{
+  weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
+ });
+}
 const short=(iso:string)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{
  month:'short',day:'numeric',timeZone:'UTC'
 });

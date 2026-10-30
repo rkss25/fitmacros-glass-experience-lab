@@ -15,7 +15,7 @@ import {MetricGlyph} from '../src/ui/MetricGlyph';
 import {cardFill,flatTrackFill,colors,metricColor,spacing,radii} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
 import {PeriodNavPill} from '../src/ui/PeriodNavPill';
-import {periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
+import {formatSelectedMetricDate,periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
 import {chartIntervals,entriesInRange,foodContributors,macroDistribution,
  macroStacksForIntervals,type Period} from '../src/ui/widgetMath';
 
@@ -134,10 +134,8 @@ export default function MetricDetail(){
  };
  const macroSeries=useMemo(()=>macroStacksForIntervals(state.entries,intervals),
   [state.entries,intervals]);
- const selectedLabel=chosen?(period==='Yearly'?new Date(chosen.start+'T12:00:00Z')
-  .toLocaleDateString(undefined,{month:'long',year:'numeric',timeZone:'UTC'}):
-  new Date(chosen.start+'T12:00:00Z').toLocaleDateString(undefined,{
-   weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})):'No reported interval';
+ const selectedLabel=chosen?formatSelectedMetricDate(chosen.start,period==='Yearly'):
+  'No reported interval';
  const averageValue=metricKey==='streak'?
   metricDaily(state.entries,'streak',viewAnchor,state.profile.weightKg).value:avg;
  const selectedGoal=chosen?dailyGoal(state.targets,metricKey,chosen.end>today?today:chosen.end):null;
