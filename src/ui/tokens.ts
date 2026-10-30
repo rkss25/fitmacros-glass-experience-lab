@@ -11,6 +11,10 @@ export const radii={
  field:16,innerCard:20,row:13,listRow:17,panel:24
 } as const;
 export const widgetHeight={daily:112,insights:174,combined:180} as const;
+/** Compact metric-card typography. Shared across native/web without changing reading-page text. */
+export const widgetText={title:15,supporting:12,unit:12.5,micro:11.5} as const;
+/** Plot labels have a different density role from card titles and body copy. */
+export const chartText={yAxis:12,compactYAxis:11,xAxis:12} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
 export let cardFill='#FBFCFD';

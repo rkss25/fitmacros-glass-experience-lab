@@ -1,10 +1,10 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type DimensionValue} from 'react-native';
+import {AccessibilityInfo,Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
 import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
 import {dateKey,widgetLabel} from '../domain/logic';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight} from './tokens';
+import {colors,flatCardSurface,metricColor,nutrientTracks,spacing,widgetHeight,widgetText} from './tokens';
 import {useMattePress} from './useMattePress';
 import {macroStacksForIntervals} from './widgetMath';
 import {weekDates} from './weekCalendar';
@@ -55,21 +55,21 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
    <Animated.View style={{flex:1,justifyContent:'space-between',...dateEntrance}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={17}/>
-    <Text numberOfLines={1} style={{fontSize:Platform.OS==='ios'?15:14,fontWeight:'600',color:colors.ink,flex:1}}>
+    <Text numberOfLines={1} style={{fontSize:widgetText.title,fontWeight:'600',color:colors.ink,flex:1}}>
      {widgetLabel(metric)}
     </Text>
    </View>
    <View style={{flexDirection:'row',alignItems:'baseline',gap:spacing.xs}}>
     <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:23,
      fontWeight:'600',letterSpacing:-.5,color}}>{displayNumber(value)}</Text>
-    <Text numberOfLines={1} style={{fontSize:Platform.OS==='ios'?12.5:11.5,color:colors.muted,flexShrink:1}}>
+    <Text numberOfLines={1} style={{fontSize:widgetText.unit,color:colors.muted,flexShrink:1}}>
      {goal!=null?' / '+displayNumber(goal)+' '+unit:unit}
     </Text>
    </View>
    <View style={{height:5,borderRadius:4,backgroundColor:track,overflow:'hidden'}}>
     <View style={{height:5,borderRadius:4,width:(progress+'%') as DimensionValue,backgroundColor:color}}/>
    </View>
-   <Text numberOfLines={1} style={{fontSize:Platform.OS==='ios'?12:10.5,color:colors.muted}}>
+   <Text numberOfLines={1} style={{fontSize:widgetText.supporting,color:colors.muted}}>
     {value===null?'Not reported':goal!=null&&goal>0?
      displayNumber(Math.abs(goal-value))+' '+unit+(value>goal?' over':' remaining'):
      partial?'Partial nutrient data':'No daily target'}
@@ -87,7 +87,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
  const days=weekDates(selectedDay??dateKey());
  const stacks=combo?macroStacksForIntervals(macroEntries,days.map((day,i)=>({label:['M','T','W','T','F','S','S'][i]!,start:day,end:day}))):[];
  const ceiling=Math.max(...history.map(p=>p.value),1);
- const height=Platform.OS==='ios'?(combo?194:190):(combo?widgetHeight.combined:widgetHeight.insights);
+ const height=combo?widgetHeight.combined:widgetHeight.insights;
  const open=onPress??(()=>router.push({pathname:'/metric',params:{metric,day:selectedDay}}));
  return <View style={{width:'100%',height}}>
   <AnimatedPressable testID={'metric-insights-'+metric} accessibilityRole="button"
@@ -97,7 +97,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
     paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
     <MetricGlyph metric={metric} size={18}/>
-    <Text numberOfLines={1} style={{fontSize:Platform.OS==='ios'?16:15,fontWeight:'600',color:colors.ink,flex:1}}>
+    <Text numberOfLines={1} style={{fontSize:widgetText.title,fontWeight:'600',color:colors.ink,flex:1}}>
      {widgetLabel(metric)}
     </Text>
    </View>
@@ -107,10 +107,10 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
       <View key={label} style={{flexDirection:'row',alignItems:'center',gap:4}}>
        <View style={{width:9,height:9,borderRadius:5,
         backgroundColor:[metricColor('protein'),metricColor('carbohydrates'),metricColor('total_fat')][index]}}/>
-       <Text style={{fontSize:Platform.OS==='ios'?12:11,color:colors.muted}}>{label}</Text>
+       <Text style={{fontSize:widgetText.micro,color:colors.muted}}>{label}</Text>
       </View>)}
     </View>
-    <TrendChart compact showYAxis height={Platform.OS==='ios'?112:103} points={stacks.map(row=>({label:row.label,value:row.total,
+    <TrendChart compact showYAxis height={103} points={stacks.map(row=>({label:row.label,value:row.total,
      known:row.known,partial:row.partial}))}
      stacks={stacks.map(row=>row.parts)} color={color} unit="kcal"/>
    </View>:<>
@@ -120,9 +120,9 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
       letterSpacing:-.6,fontVariant:['tabular-nums'],flexShrink:1}}>{displayNumber(value)}</Text>
      {metric!=='streak'&&metric!=='weight'&&metric!=='entries'?
       <View style={{gap:1,justifyContent:'center'}}>
-       <Text style={{fontSize:Platform.OS==='ios'?12.5:11.5,color:colors.muted}}>avg.</Text>
-       <Text style={{fontSize:Platform.OS==='ios'?12.5:11.5,color:colors.muted}}>{unit}</Text>
-      </View>:<Text style={{fontSize:Platform.OS==='ios'?13:12,color:colors.muted}}>{unit}</Text>}
+       <Text style={{fontSize:widgetText.unit,color:colors.muted}}>avg.</Text>
+       <Text style={{fontSize:widgetText.unit,color:colors.muted}}>{unit}</Text>
+      </View>:<Text style={{fontSize:widgetText.unit,color:colors.muted}}>{unit}</Text>}
     </View>
     <View style={{gap:4}}>
      <View style={{height:48,justifyContent:'flex-end'}}>
@@ -136,10 +136,10 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
      </View>
      <View style={{flexDirection:'row',gap:5}}>
       {['M','T','W','T','F','S','S'].map((label,index)=><Text key={index}
-       style={{flex:1,textAlign:'center',fontSize:Platform.OS==='ios'?12:10.5,color:colors.muted}}>{label}</Text>)}
+       style={{flex:1,textAlign:'center',fontSize:widgetText.supporting,color:colors.muted}}>{label}</Text>)}
      </View>
     </View>
-    {partial&&<Text numberOfLines={1} style={{fontSize:Platform.OS==='ios'?12:10,color:colors.muted}}>Reported data only</Text>}
+    {partial&&<Text numberOfLines={1} style={{fontSize:widgetText.supporting,color:colors.muted}}>Reported data only</Text>}
    </>}
   </AnimatedPressable>
  </View>;

@@ -63,12 +63,19 @@ test('native motion belongs to NativeScrubTabs while other platforms keep the 28
  assert.match(shell,/duration:285/);
 });
 
-test('native widgets are more legible while web and Android retain original sizing',()=>{
+test('compact widget and chart typography is shared across platforms',()=>{
  const tile=source('src/ui/MetricTile.tsx');
  const chart=source('src/ui/TrendChart.tsx');
- assert.match(tile,/const height=Platform.OS==='ios'\?\(combo\?194:190\):/);
- assert.match(tile,/height=\{Platform.OS==='ios'\?112:103\}/);
- assert.match(chart,/Platform.OS==='ios'\?12:11/);
+ const tokens=source('src/ui/tokens.ts');
+ assert.match(tile,/const height=combo\?widgetHeight.combined:widgetHeight.insights/);
+ assert.match(tile,/height=\{103\}/);
+ assert.match(tile,/fontSize:widgetText.title/);
+ assert.match(chart,/fontSize:compact\?chartText.compactYAxis:chartText.yAxis/);
+ assert.match(chart,/fontSize:chartText.xAxis/);
+ assert.match(tokens,/export const widgetText=\{/);
+ assert.match(tokens,/export const chartText=\{/);
+ assert.doesNotMatch(tile,/Platform.OS/);
+ assert.doesNotMatch(chart,/Platform.OS/);
 });
 
 test('iOS reordering no longer uses native layout animation alongside animated row fill',()=>{
