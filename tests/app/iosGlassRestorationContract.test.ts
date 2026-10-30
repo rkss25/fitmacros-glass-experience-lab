@@ -39,7 +39,9 @@ test('shared selector stays flat at rest and uses the supported native GlassView
  const glass=source('src/ui/GlassSurface.tsx');
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
  const metric=source('app/metric.tsx');
- assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true,animationDuration:0\.12\}\}/);
+ assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true,/);
+ assert.match(glass,/animationDuration:transitionDuration/);
+ assert.match(glass,/transitionDuration=0\.12/);
  assert.match(glass,/<FlatSelectionFill radius=\{radius\}/);
  assert.doesNotMatch(native,/glassOpacity|opacity:glassOpacity|scaleX:stretch/);
  assert.match(native,/backgroundColor:contrastBackdrop\?'transparent':mode==='period'\?cardFill:'transparent'/);

@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
@@ -14,6 +14,11 @@ type Props={items:readonly ScrubItem[];selectedIndex:number;onSelect:(index:numb
 
 const clamp=(n:number,lo:number,hi:number)=>{'worklet';return Math.max(lo,Math.min(hi,n));};
 
+// Mildly underdamped springs: a smooth water-like settle without an abrupt snap.
+// Shared only by the iOS bottom selector; metric-period navigation is unchanged.
+const WATER_SPRING={damping:18,stiffness:150,mass:1,overshootClamping:false};
+const WATER_SLIDE={damping:19,stiffness:155,mass:1,overshootClamping:false};
+
 /** One iOS-only native gesture owner for bottom destinations and metric period tabs.
  * Selection is committed once, on release; no route/data writes during finger tracking.
  * Other platforms load NativeScrubTabs.tsx and never import a native gesture module.
@@ -24,6 +29,8 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [width,setWidth]=useState(0),[moving,setMoving]=useState(false);
  const [dragging,setDragging]=useState(false);
  const [pressing,setPressing]=useState(false);
+ const [holding,setHolding]=useState(false);
+ const heldWithoutDrag=useRef(false);
  const [previewIndex,setPreviewIndex]=useState<number|null>(null);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
@@ -48,29 +55,44 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   if(width<=0||dragging||moving)return;
   lastCommitted.set(selectedIndex);
   previewSlot.set(selectedIndex);
-  x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200}));
+  if(mode==='bottom'&&!reduceMotion){
+   x.set(withSpring(selectedIndex*step,WATER_SLIDE));
+  }else{
+   x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200}));
+  }
  },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x]);
  const beginDrag=()=>{
   setDragging(true);
   setMoving(!reduceMotion);
  };
+ const finishDrag=()=>{setDragging(false);setHolding(false);};
  const showPreview=(index:number)=>setPreviewIndex(index);
- const endMotion=()=>{setDragging(false);setMoving(false);setPressing(false);setPreviewIndex(null);};
+ const endMotion=()=>{setDragging(false);setMoving(false);setPressing(false);setHolding(false);setPreviewIndex(null);};
  const choose=(index:number)=>{
   if(index<0||index>=count)return;
   onSelect(index);
  };
- const press=(index:number)=>{
+ const press=(index:number,fromHeldRelease=false)=>{
   // Never dispatch a trailing Pressable activation for a UI-thread drag.
   // A new touch rearms this bit in onPressIn, including during spring settle.
   if(didPan.get()||panActive.get())return;
-  if(index===selectedIndex)return;
+  if(mode==='bottom'&&heldWithoutDrag.current&&!fromHeldRelease)return;
+  if(index===selectedIndex){setPreviewIndex(null);return;}
   lastCommitted.set(index);
   setPreviewIndex(index);
   if(!reduceMotion)setMoving(true);
-  x.set(withTiming(index*step,{duration:reduceMotion?0:215},done=>{
-   if(done)scheduleOnRN(endMotion);
-  }));
+  if(mode==='period'){
+   x.set(withTiming(index*step,{duration:reduceMotion?0:215},done=>{
+    if(done)scheduleOnRN(endMotion);
+   }));
+  }else if(reduceMotion){
+   x.set(index*step);
+   endMotion();
+  }else{
+   x.set(withSpring(index*step,WATER_SLIDE,done=>{
+    if(done)scheduleOnRN(endMotion);
+   }));
+  }
   choose(index);
  };
  const pan=Gesture.Pan().activeOffsetX([-6,6]).failOffsetY([-20,20]).maxPointers(1)
@@ -84,11 +106,8 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   .onUpdate(event=>{
    if(cell.get()<=0)return;
    x.set(clamp(event.x-cell.get()/2,0,(count-1)*cell.get()));
-   // One lens stretches most while passing between destinations.
-   if(mode==='bottom'&&!reduceMotion){
-    const between=Math.abs(x.get()/cell.get()-Math.round(x.get()/cell.get()));
-    lensScaleX.set(1.58+between*.34);
-   }
+   // Follow the finger exactly. Width/height are governed separately by
+   // the hold/scrub state so motion cannot unexpectedly distort the pill.
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
     previewSlot.set(slot);
@@ -101,15 +120,13 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    lastCommitted.set(index);
    previewSlot.set(index);
    scheduleOnRN(showPreview,index);
+   scheduleOnRN(finishDrag);
    if(reduceMotion){
-    // Direct finger tracking is still permitted; avoid animated settle on release.
+    // Finger tracking remains available; no inertial animation in Reduce Motion.
     x.set(index*cell.get());
     scheduleOnRN(endMotion);
    }else{
-    if(mode==='bottom')lensScaleX.set(withSpring(1.58,{
-     damping:24,stiffness:255,overshootClamping:true
-    }));
-    x.set(withSpring(index*cell.get(),{
+    x.set(withSpring(index*cell.get(),mode==='bottom'?WATER_SLIDE:{
      damping:25,stiffness:260,mass:.92,overshootClamping:true
     },done=>{if(done){
      scheduleOnRN(endMotion);
@@ -123,32 +140,34 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    // Every ordinary tap also finalizes a failed Pan. It must NOT overwrite
    // the Pressable selection animation with a rollback to the former cell.
    if(success||!activated)return;
+   scheduleOnRN(finishDrag);
    scheduleOnRN(showPreview,lastCommitted.get());
-   x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
-    done=>{if(done){
-     scheduleOnRN(endMotion);
-    }}));
+   if(mode==='bottom'&&!reduceMotion){
+    x.set(withSpring(lastCommitted.get()*cell.get(),WATER_SLIDE,
+     done=>{if(done)scheduleOnRN(endMotion);}));
+   }else{
+    x.set(withTiming(lastCommitted.get()*cell.get(),{duration:reduceMotion?0:130},
+     done=>{if(done)scheduleOnRN(endMotion);}));
+   }
   });
- const engaged=moving||dragging||pressing;
- // Movement belongs to the existing scrub's UI-thread selection position.
- // Animate the bottom lens frame, not a nonuniformly stretched oval.
- // Metric period selectors preserve their original transform and motion.
+ const engaged=moving||dragging||pressing||holding;
+ // A tap widens the full-height pill without increasing height. Only hold/scrub
+ // creates the taller native lens. Both return with the same soft spring.
+ const tall=mode==='bottom'&&(holding||dragging)&&!reduceMotion;
  useEffect(()=>{
   const expand=engaged&&!reduceMotion;
-  lensScaleX.set(withSpring(expand?(mode==='bottom'?1.58:1.12):1,{
-   damping:24,stiffness:255,overshootClamping:true
-  }));
-  lensScaleY.set(withSpring(expand?(mode==='bottom'?1.88:1.22):1,{
-   damping:24,stiffness:255,overshootClamping:true
-  }));
- },[engaged,mode,reduceMotion,lensScaleX,lensScaleY]);
+  lensScaleX.set(withSpring(expand?(mode==='bottom'?1.16:1.12):1,
+   mode==='bottom'?WATER_SPRING:{damping:24,stiffness:260,overshootClamping:true}));
+  lensScaleY.set(withSpring(mode==='bottom'?(tall?(height+10)/(height-4):1):(expand?1.22:1),
+   mode==='bottom'?WATER_SPRING:{damping:24,stiffness:260,overshootClamping:true}));
+ },[engaged,tall,mode,height,reduceMotion,lensScaleX,lensScaleY]);
  const indicator=useAnimatedStyle(()=>{
   // Vary physical width/height so the glass keeps circular end caps during
   // transitions. The icons beneath retain their own original dimensions.
   if(mode==='bottom'){
    const restWidth=Math.max(0,cell.get()-6);
    const actualWidth=restWidth*lensScaleX.get();
-   const actualHeight=42*lensScaleY.get();
+   const actualHeight=(height-4)*lensScaleY.get();
    return {
     left:3-(actualWidth-restWidth)/2,
     top:(height-actualHeight)/2,
@@ -161,14 +180,14 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    {translateX:x.get()},{scaleX:lensScaleX.get()},{scaleY:lensScaleY.get()}
   ]};
  });
- const pillHeight=mode==='bottom'?42:height-4;
+ const pillHeight=height-4;
  const selection=step>0?<Animated.View testID="native-scrub-indicator" pointerEvents="none"
   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
   style={[{position:'absolute',top:mode==='bottom'?(height-pillHeight)/2:2,left:mode==='bottom'?3:4,
    width:Math.max(0,step-(mode==='bottom'?6:8)),height:pillHeight,
    borderRadius:mode==='bottom'?999:pillHeight/2,borderCurve:'continuous',overflow:'visible'},indicator]}>
-  <SlidingSelectionFill moving={moving||dragging||pressing} nativeMaterial={material}
-   radius={mode==='bottom'?999:pillHeight/2} style={{flex:1,borderRadius:mode==='bottom'?999:pillHeight/2}}/>
+  <SlidingSelectionFill moving={engaged} nativeMaterial={material}
+   transitionDuration={mode==='bottom'?0.28:0.12} radius={mode==='bottom'?999:pillHeight/2} style={{flex:1,borderRadius:mode==='bottom'?999:pillHeight/2}}/>
  </Animated.View>:null;
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
@@ -184,8 +203,30 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
       accessibilityHint={mode==='bottom'?'Drag across tabs or double-tap to open':'Drag or double-tap to select a period'}
       accessibilityState={{selected:active}}
-      onPressIn={()=>{if(!panActive.get())didPan.set(false);setPressing(true);}}
-      onPressOut={()=>setPressing(false)}
+      onPressIn={()=>{
+       if(!panActive.get()){didPan.set(false);heldWithoutDrag.current=false;}
+       setPressing(true);
+      }}
+      onLongPress={mode==='bottom'?()=>{
+       if(!panActive.get()){
+        heldWithoutDrag.current=true;
+        setHolding(true);
+        setPreviewIndex(index);
+        if(index!==selectedIndex&&!reduceMotion){
+         x.set(withSpring(index*step,WATER_SLIDE));
+        }
+       }
+      }:undefined}
+      delayLongPress={mode==='bottom'?320:undefined}
+      onPressOut={()=>{
+       setPressing(false);
+       setHolding(false);
+       // RN may suppress onPress after onLongPress. Commit exactly once on
+       // release if this hold never became a Pan; Pan owns scrub selection.
+       if(mode==='bottom'&&heldWithoutDrag.current&&!didPan.get()&&!panActive.get()){
+        press(index,true);
+       }
+      }}
       onPress={()=>press(index)}
       style={{flex:1,minWidth:0,minHeight:44,alignItems:'center',justifyContent:'center',gap:mode==='bottom'?1:0}}>
       {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55}

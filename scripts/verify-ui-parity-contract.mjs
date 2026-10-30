@@ -40,8 +40,18 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'non-native period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
   'shared compact period surface/hit geometry changed without contract update');
- must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.88:1\.22\):1/,
-  'native lens should temporarily expand only while engaged, never stay permanently enlarged');
+ must('src/ui/NativeScrubTabs.ios.tsx',/const pillHeight=height-4/,
+  'bottom selector must rest at full proportional tab height');
+ must('src/ui/NativeScrubTabs.ios.tsx',/const tall=mode==='bottom'&&\(holding\|\|dragging\)&&!reduceMotion/,
+  'native taller lens must be hold/scrub only, not quick tap');
+ must('src/ui/NativeScrubTabs.ios.tsx',/const WATER_SLIDE=\{damping:19,stiffness:155,mass:1,overshootClamping:false\}/,
+  'native quick-tap motion must use watery spring, not rushed timing');
+ must('src/ui/NativeScrubTabs.ios.tsx',/onLongPress=\{mode==='bottom'\?\(\)=>\{/,
+  'native selector must distinguish hold from tap');
+ must('src/ui/NativeScrubTabs.ios.tsx',/if\(mode==='bottom'&&heldWithoutDrag.current&&!fromHeldRelease\)return/,
+  'native long press must not commit twice');
+ must('src/ui/NativeScrubTabs.ios.tsx',/transitionDuration=\{mode==='bottom'\?0\.28:0\.12\}/,
+  'native bottom glass material transition must be smooth without changing period tabs');
  must('src/ui/GlassSurface.tsx',/\{!moving&&<FlatSelectionFill/,
   'native selector must retain flat resting fill');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,
@@ -61,6 +71,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native tab selector must retain full-size geometry and clear glass');
  must('src/ui/NativeScrubTabs.ios.tsx',/const actualWidth=restWidth\*lensScaleX\.get\(\)/,
   'iOS lens must animate physical width instead of squashing rounded ends');
+ must('src/ui/GlassSurface.tsx',/animationDuration:transitionDuration/,
+  'native bottom glass transition must accept role-specific duration');
  must('src/ui/NativeScrubTabs.ios.tsx',/borderRadius:actualHeight\/2/,
   'iOS lens must keep circular pill end caps');
  must('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,

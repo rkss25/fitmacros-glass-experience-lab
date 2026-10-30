@@ -58,3 +58,15 @@ expectRejected('cannot orphan chart text role','src/ui/TrendChart.tsx',
 expectRejected('cannot downgrade native PDF parity to text share','app/simulator.tsx',
  text=>text.replace('exportSimulatorPdf','Share Outlook'),
  'retired Simulator text sharing');
+
+expectRejected('cannot shrink resting native selector','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace('const pillHeight=height-4', "const pillHeight=mode==='bottom'?42:height-4"),
+ 'bottom selector must rest at full proportional tab height');
+expectRejected('cannot make quick taps tall like holds','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace("const tall=mode==='bottom'&&(holding||dragging)&&!reduceMotion",
+  "const tall=mode==='bottom'&&(holding||dragging||pressing)&&!reduceMotion"),
+ 'native taller lens must be hold/scrub only');
+expectRejected('cannot restore rushed quick-tap glide','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace("const WATER_SLIDE={damping:19,stiffness:155,mass:1,overshootClamping:false}",
+  "const WATER_SLIDE={damping:25,stiffness:260,mass:1,overshootClamping:true}"),
+ 'native quick-tap motion must use watery spring');

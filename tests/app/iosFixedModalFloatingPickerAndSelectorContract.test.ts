@@ -45,9 +45,10 @@ test('native selectors are unoccluded regular glass only while moving, flat silv
  assert.match(material,/\{!moving&&<FlatSelectionFill radius=\{radius\}/);
  assert.match(material,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
  assert.doesNotMatch(material,/<FlatSelectionFill radius=\{radius\} style=\{\{position:'absolute'/);
- assert.match(scrub,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\}/);
- assert.match(scrub,/onPressIn=\{\(\)=>\{if\(!panActive.get\(\)\)didPan.set\(false\);setPressing\(true\);\}\}/);
- assert.match(scrub,/onPressOut=\{\(\)=>setPressing\(false\)\}/);
+ assert.match(scrub,/<SlidingSelectionFill moving=\{engaged\}/);
+ assert.match(scrub,/onPressIn=\{\(\)=>\{/);
+ assert.match(scrub,/onLongPress=\{mode==='bottom'\?\(\)=>\{/);
+ assert.match(scrub,/onPressOut=\{\(\)=>\{/);
  assert.doesNotMatch(scrub,/glassOpacity|<GlassContainer|lensHeight=/);
  assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\}/);
  assert.match(metric,/<NativeScrubTabs mode="period" height=\{44\}/);

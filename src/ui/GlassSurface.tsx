@@ -152,12 +152,12 @@ export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps
   ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
 /** The same flat selector on every platform at rest. Supported iOS transitions
- * its existing native material between 'none' and 'regular' on press/drag/move;
+ * its native material between 'none' and the selected glass style on interaction;
  * never animate a GlassView ancestor to opacity zero (Expo SDK 57 limitation).
  * Web/PWA/Android keep one unchanged silver fill through their existing glide.
  */
-export function SlidingSelectionFill({moving,persistent:_persistent=false,radius=radii.button,nativeMaterial='regular',style,...props}:
- ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear'}){
+export function SlidingSelectionFill({moving,persistent:_persistent=false,radius=radii.button,nativeMaterial='regular',transitionDuration=0.12,style,...props}:
+ ViewProps&{moving:boolean;persistent?:boolean;radius?:number;nativeMaterial?:'regular'|'clear';transitionDuration?:number}){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced){
@@ -167,7 +167,8 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
    <GlassView pointerEvents="none" colorScheme={isDark?'dark':'light'}
     isInteractive={moving}
     tintColor={moving&&nativeMaterial==='clear'?neutralSilverGlassTint:undefined}
-    glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,animationDuration:0.12}}
+    glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,
+     animationDuration:transitionDuration}}
     style={{position:'absolute',left:0,right:0,top:0,bottom:0,
      borderRadius:radius,borderCurve:'continuous'}}/>
   </View>;
