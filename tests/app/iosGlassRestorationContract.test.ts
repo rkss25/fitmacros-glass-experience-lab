@@ -20,15 +20,14 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('iOS bottom nav has independent edge fit and keeps native scrub gesture ownership',()=>{
+test('iOS bottom nav restores original capsule and Plus geometry with lower positioning',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(shell,/const nativeBottom=Math.max\(insets.bottom-6,12\)/);
- assert.match(shell,/const iosGutter=Math.max\(15,Math.min\(20,Math.round\(width\*\.045\)\)\)/);
- assert.match(shell,/const navHeight=Platform.OS==='ios'\?58:65/);
- assert.match(shell,/const navRadius=Platform.OS==='ios'\?29:35/);
- assert.match(shell,/<GlassSurface radius=\{navRadius\} variant="navigation" interactive/);
- assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/);
+ assert.ok(shell.includes('const nativeBottom=Math.max(insets.bottom-10,10)'));
+ assert.ok(shell.includes("left:12,right:12,alignItems:'center',zIndex:15"));
+ assert.ok(shell.includes('<GlassSurface radius={35} variant="navigation" interactive'));
+ assert.ok(shell.includes('<NativeScrubTabs mode="bottom" height={62} material="clear"'));
+ assert.ok(shell.includes('onPress={()=>logging.open()} size={62}'));
  assert.match(native,/Gesture\.Pan\(\)/);
  assert.match(native,/scheduleOnRN\(choose,index\)/);
  assert.match(native,/onPressOut=\{\(\)=>setPressing\(false\)\}/);

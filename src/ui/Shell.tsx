@@ -132,12 +132,9 @@ function NavBar({active}:{active:string}){
  const mainWidth=Math.min(480,Math.max(210,width-92));
  // Lower the iOS assembly without changing its approved full-width proportions.
  // Vertical safe-area clearance must not be reused as a horizontal side inset.
- const nativeBottom=Math.max(insets.bottom-6,12);
- // Width/edge curvature and vertical safe-area are independent dimensions.
- const iosGutter=Math.max(15,Math.min(20,Math.round(width*.045)));
- const navHeight=Platform.OS==='ios'?58:65;
- const navRadius=Platform.OS==='ios'?29:35;
- const plusSize=Platform.OS==='ios'?58:62;
+ // Restore the previously accepted full-size assembly. Lower it independently
+ // of the horizontal margins so moving the nav cannot shrink its width again.
+ const nativeBottom=Math.max(insets.bottom-10,10);
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
@@ -146,18 +143,17 @@ function NavBar({active}:{active:string}){
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Platform.OS==='ios'?nativeBottom:Math.max(insets.bottom,8)+8,
-  left:Platform.OS==='ios'?iosGutter:12,
-  right:Platform.OS==='ios'?iosGutter:12,alignItems:'center',zIndex:15}}>
-  <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:Platform.OS==='ios'?7:9}}>
+  left:12,right:12,alignItems:'center',zIndex:15}}>
+  <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
-    style={{flex:1,height:navHeight,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   <GlassSurface radius={navRadius} variant="navigation" interactive
-    style={{flex:1,height:navHeight,borderRadius:navRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}>
+    style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+   <GlassSurface radius={35} variant="navigation" interactive
+    style={{flex:1,height:65,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
-     style={{flex:1,borderRadius:navRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:Platform.OS==='ios'?'visible':'hidden'}}>
+     style={{flex:1,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:Platform.OS==='ios'?'visible':'hidden'}}>
     {Platform.OS==='ios'?
      <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
-      <NativeScrubTabs mode="bottom" height={54} material="clear"
+      <NativeScrubTabs mode="bottom" height={62} material="clear"
        items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
        selectedIndex={selected<0?0:selected}
        onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
@@ -185,7 +181,7 @@ function NavBar({active}:{active:string}){
    </GlassSurface>
    </Animated.View>
    <LiquidPlusAction testID="today-log-food" label="Log food"
-    onPress={()=>logging.open()} size={plusSize}>
+    onPress={()=>logging.open()} size={62}>
     <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
    </LiquidPlusAction>
   </View>

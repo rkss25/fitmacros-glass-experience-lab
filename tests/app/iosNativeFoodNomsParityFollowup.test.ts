@@ -24,15 +24,19 @@ test('bottom selector uses clear silver-native refraction, stretches in motion a
  const glass=source('src/ui/GlassSurface.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(native,/const pillHeight=mode==='bottom'\?42:height-4/);
- assert.match(native,/lensScaleX\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.5:1\.12\):1/);
- assert.match(native,/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.18:1\.22\):1/);
- assert.match(native,/lensScaleX\.set\(1\.5\+between\*\.55\)/);
+ assert.ok(native.includes("lensScaleX.set(withSpring(expand?(mode==='bottom'?1.58:1.12):1"));
+ assert.ok(native.includes("lensScaleY.set(withSpring(expand?(mode==='bottom'?1.88:1.22):1"));
+ assert.ok(native.includes("lensScaleX.set(1.58+between*.34)"));
+ assert.ok(native.includes("const actualWidth=restWidth*lensScaleX.get()"));
+ assert.ok(native.includes("const actualHeight=42*lensScaleY.get()"));
+ assert.ok(native.includes("borderRadius:actualHeight/2"));
+ assert.ok(native.includes("radius={mode==='bottom'?999:pillHeight/2}"));
  assert.match(native,/const expand=engaged&&!reduceMotion/);
  assert.match(native,/\{mode==='period'&&selection\}/);
  assert.match(native,/\{mode==='bottom'&&selection\}/);
  assert.ok(native.indexOf("{mode==='bottom'&&selection}")>native.indexOf('{items.map((item,index)=>'));
  assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
- assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/);
+ assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\} material="clear"/);
  assert.match(glass,/tintColor=\{moving&&nativeMaterial==='clear'\?neutralSilverGlassTint:undefined\}/);
  assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true,animationDuration:0\.12\}\}/);
  assert.match(glass,/\{!moving&&<FlatSelectionFill radius=\{radius\}/);
@@ -40,18 +44,17 @@ test('bottom selector uses clear silver-native refraction, stretches in motion a
  assert.match(native,/scheduleOnRN\(choose,index\)/);
 });
 
-test('native nav follows iPhone corners without deriving horizontal width from bottom inset',()=>{
+test('original native nav dimensions return; only bottom clearance changes',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(shell,/const nativeBottom=Math.max\(insets.bottom-6,12\)/);
- assert.match(shell,/const iosGutter=Math.max\(15,Math.min\(20,Math.round\(width\*\.045\)\)\)/);
- assert.match(shell,/const navHeight=Platform.OS==='ios'\?58:65/);
- assert.match(shell,/const plusSize=Platform.OS==='ios'\?58:62/);
- assert.match(shell,/left:Platform.OS==='ios'\?iosGutter:12/);
- assert.match(shell,/right:Platform.OS==='ios'\?iosGutter:12/);
- assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/);
- assert.match(shell,/<LiquidPlusAction testID="today-log-food"[\s\S]*?size=\{plusSize\}/);
- assert.doesNotMatch(shell,/nativeOuterInset/);
+ assert.ok(shell.includes('const nativeBottom=Math.max(insets.bottom-10,10)'));
+ assert.ok(shell.includes("left:12,right:12,alignItems:'center',zIndex:15"));
+ assert.ok(shell.includes("style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined"));
+ assert.ok(shell.includes('<GlassSurface radius={35} variant="navigation" interactive'));
+ assert.ok(shell.includes('<NativeScrubTabs mode="bottom" height={62} material="clear"'));
+ assert.ok(shell.includes('onPress={()=>logging.open()} size={62}'));
+ assert.ok(shell.includes("flexDirection:'row',alignItems:'center',gap:9"));
+ assert.doesNotMatch(shell,/iosGutter|navHeight|plusSize|nativeOuterInset/);
  assert.match(native,/minHeight:44/);
 });
 

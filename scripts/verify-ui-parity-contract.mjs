@@ -40,7 +40,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'non-native period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
   'shared compact period surface/hit geometry changed without contract update');
- must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.18:1\.22\):1/,
+ must('src/ui/NativeScrubTabs.ios.tsx',/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.88:1\.22\):1/,
   'native lens should temporarily expand only while engaged, never stay permanently enlarged');
  must('src/ui/GlassSurface.tsx',/\{!moving&&<FlatSelectionFill/,
   'native selector must retain flat resting fill');
@@ -53,10 +53,16 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'rounded per-row Widget Manager clips reintroduced');
  must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
   'moving-row feedback must retain rounded corners independently of dividers');
- must('src/ui/Shell.tsx',/const navHeight=Platform.OS==='ios'\?58:65/,
-  'native nav must stay compact without altering other platforms');
- must('src/ui/Shell.tsx',/<NativeScrubTabs mode="bottom" height=\{54\} material="clear"/,
-  'native tab selector must use clear glass with compact height');
+ must('src/ui/Shell.tsx',/style=\{\{flex:1,height:65,transform:Platform.OS==='ios'\?undefined/,
+  'native nav must retain its approved full-size capsule');
+ must('src/ui/Shell.tsx',/const nativeBottom=Math.max\(insets.bottom-10,10\)/,
+  'native nav lower placement must not change side width');
+ must('src/ui/Shell.tsx',/<NativeScrubTabs mode="bottom" height=\{62\} material="clear"/,
+  'native tab selector must retain full-size geometry and clear glass');
+ must('src/ui/NativeScrubTabs.ios.tsx',/const actualWidth=restWidth\*lensScaleX\.get\(\)/,
+  'iOS lens must animate physical width instead of squashing rounded ends');
+ must('src/ui/NativeScrubTabs.ios.tsx',/borderRadius:actualHeight\/2/,
+  'iOS lens must keep circular pill end caps');
  must('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,
   'native refractive lens must overlay tab artwork');
  for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){

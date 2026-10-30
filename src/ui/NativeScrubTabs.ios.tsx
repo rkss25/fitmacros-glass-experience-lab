@@ -87,7 +87,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    // One lens stretches most while passing between destinations.
    if(mode==='bottom'&&!reduceMotion){
     const between=Math.abs(x.get()/cell.get()-Math.round(x.get()/cell.get()));
-    lensScaleX.set(1.5+between*.55);
+    lensScaleX.set(1.58+between*.34);
    }
    const slot=clamp(Math.round(x.get()/cell.get()),0,count-1);
    if(slot!==previewSlot.get()){
@@ -106,7 +106,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
     x.set(index*cell.get());
     scheduleOnRN(endMotion);
    }else{
-    if(mode==='bottom')lensScaleX.set(withSpring(1.5,{
+    if(mode==='bottom')lensScaleX.set(withSpring(1.58,{
      damping:24,stiffness:255,overshootClamping:true
     }));
     x.set(withSpring(index*cell.get(),{
@@ -131,28 +131,44 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   });
  const engaged=moving||dragging||pressing;
  // Movement belongs to the existing scrub's UI-thread selection position.
- // Bottom tabs elongate mainly along X; metric period tabs retain restrained motion.
- // End of interaction always springs both axes to their flat resting dimensions.
+ // Animate the bottom lens frame, not a nonuniformly stretched oval.
+ // Metric period selectors preserve their original transform and motion.
  useEffect(()=>{
   const expand=engaged&&!reduceMotion;
-  lensScaleX.set(withSpring(expand?(mode==='bottom'?1.5:1.12):1,{
+  lensScaleX.set(withSpring(expand?(mode==='bottom'?1.58:1.12):1,{
    damping:24,stiffness:255,overshootClamping:true
   }));
-  lensScaleY.set(withSpring(expand?(mode==='bottom'?1.18:1.22):1,{
+  lensScaleY.set(withSpring(expand?(mode==='bottom'?1.88:1.22):1,{
    damping:24,stiffness:255,overshootClamping:true
   }));
  },[engaged,mode,reduceMotion,lensScaleX,lensScaleY]);
- const indicator=useAnimatedStyle(()=>({transform:[
-  {translateX:x.get()},{scaleX:lensScaleX.get()},{scaleY:lensScaleY.get()}
- ]}));
+ const indicator=useAnimatedStyle(()=>{
+  // Vary physical width/height so the glass keeps circular end caps during
+  // transitions. The icons beneath retain their own original dimensions.
+  if(mode==='bottom'){
+   const restWidth=Math.max(0,cell.get()-6);
+   const actualWidth=restWidth*lensScaleX.get();
+   const actualHeight=42*lensScaleY.get();
+   return {
+    left:3-(actualWidth-restWidth)/2,
+    top:(height-actualHeight)/2,
+    width:actualWidth,height:actualHeight,
+    borderRadius:actualHeight/2,
+    transform:[{translateX:x.get()}]
+   };
+  }
+  return {transform:[
+   {translateX:x.get()},{scaleX:lensScaleX.get()},{scaleY:lensScaleY.get()}
+  ]};
+ });
  const pillHeight=mode==='bottom'?42:height-4;
  const selection=step>0?<Animated.View testID="native-scrub-indicator" pointerEvents="none"
   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
   style={[{position:'absolute',top:mode==='bottom'?(height-pillHeight)/2:2,left:mode==='bottom'?3:4,
    width:Math.max(0,step-(mode==='bottom'?6:8)),height:pillHeight,
-   borderRadius:pillHeight/2,borderCurve:'continuous',overflow:'visible'},indicator]}>
+   borderRadius:mode==='bottom'?999:pillHeight/2,borderCurve:'continuous',overflow:'visible'},indicator]}>
   <SlidingSelectionFill moving={moving||dragging||pressing} nativeMaterial={material}
-   radius={pillHeight/2} style={{flex:1,borderRadius:pillHeight/2}}/>
+   radius={mode==='bottom'?999:pillHeight/2} style={{flex:1,borderRadius:mode==='bottom'?999:pillHeight/2}}/>
  </Animated.View>:null;
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}

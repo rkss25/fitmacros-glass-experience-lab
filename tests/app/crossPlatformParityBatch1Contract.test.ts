@@ -24,7 +24,7 @@ test('period tabs share 44-point visual height and 44-point touch targets withou
  assert.match(metric,/style=\{\{flex:1,minHeight:44,alignItems:'center',justifyContent:'center'\}\}/);
  assert.match(native,/style=\{\{flex:1,minWidth:0,minHeight:44/);
  assert.match(native,/mode==='period'\?cardFill:'transparent'/);
- assert.match(native,/lensScaleY\.set\(withSpring\(expand\?\(mode==='bottom'\?1\.18:1\.22\):1/);
+ assert.ok(native.includes("lensScaleY.set(withSpring(expand?(mode==='bottom'?1.88:1.22):1"));
  assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
  assert.doesNotMatch(metric,/height:49,borderRadius:25,padding:4/);
 });

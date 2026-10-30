@@ -37,9 +37,18 @@ expectRejected('cannot round Widget Manager internal rows again','src/ui/WidgetM
 expectRejected('cannot square the Widget Manager feedback fill','src/ui/WidgetManager.tsx',
  text=>text.replace('borderRadius:12,backgroundColor:fill','borderRadius:0,backgroundColor:fill'),
  'moving-row feedback must retain rounded corners');
-expectRejected('cannot restore the too-tall native bottom nav','src/ui/Shell.tsx',
- text=>text.replace("const navHeight=Platform.OS==='ios'?58:65",
-  "const navHeight=Platform.OS==='ios'?65:65"),'native nav must stay compact');
+expectRejected('cannot shrink the native bottom nav again','src/ui/Shell.tsx',
+ text=>text.replace("style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined",
+  "style={{flex:1,height:58,transform:Platform.OS==='ios'?undefined"),
+ 'native nav must retain its approved full-size capsule');
+expectRejected('cannot move native nav upward again','src/ui/Shell.tsx',
+ text=>text.replace('const nativeBottom=Math.max(insets.bottom-10,10)',
+  'const nativeBottom=Math.max(insets.bottom-6,12)'),
+ 'native nav lower placement must not change side width');
+expectRejected('cannot reintroduce the oval-stretched native lens','src/ui/NativeScrubTabs.ios.tsx',
+ text=>text.replace('const actualWidth=restWidth*lensScaleX.get()',
+  'const actualWidth=restWidth'),
+ 'iOS lens must animate physical width instead of squashing rounded ends');
 expectRejected('cannot sneak platform-only widget typography back','src/ui/MetricTile.tsx',
  text=>text.replace('fontSize:widgetText.supporting', "fontSize:Platform.OS==='ios'?12:10"),
  'platform-specific widget typography');
