@@ -162,7 +162,8 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  const {isDark}=useAppearance();
  if(canNativeGlass&&!reduced){
   return <View {...props} style={[{borderRadius:radius,borderCurve:'continuous'},style]}>
-   <FlatSelectionFill radius={radius} style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>
+   {!moving&&<FlatSelectionFill radius={radius}
+    style={{position:'absolute',left:0,right:0,top:0,bottom:0}}/>}
    <GlassView pointerEvents="none" colorScheme={isDark?'dark':'light'}
     glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,animationDuration:0.12}}
     style={{position:'absolute',left:0,right:0,top:0,bottom:0,

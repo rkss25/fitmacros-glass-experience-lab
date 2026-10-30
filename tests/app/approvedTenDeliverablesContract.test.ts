@@ -87,6 +87,6 @@ test('Library is user curated and ingredient search remains inside one FixedModa
  assert.match(state,/saveUserCollection:/);
  assert.match(log,/collectionAsFood\(item/);
  const picker=code('src/ui/MealDestinationSheet.tsx');
- assert.match(picker,/<FloatingModal visible=\{visible&&mealPickerOpen\}/);
+ assert.match(picker,/<FloatingModal embedded=\{Platform.OS==='ios'\} visible=\{visible&&mealPickerOpen\}/);
  assert.doesNotMatch(picker,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
 });

@@ -16,7 +16,8 @@ test('optical blur is completely absent without overlap and progresses smoothly'
 test('fixed sheet blur covers the full control row and fades without a divider',()=>{
  assert.equal(FIXED_MODAL_HEADER_HEIGHT,68);
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
- assert.match(modal,/ModalHeaderBlur height=\{headerHeight\+28\}/);
+ assert.match(modal,/ModalHeaderBlur height=\{Platform\.OS==='ios'\?headerHeight:headerHeight\+28\}/);
+ assert.doesNotMatch(modal,/ModalHeaderBlur height=\{headerHeight\+28\}/);
  assert.match(modal,/strength=\{scrollBlurStrength\(blurOffset,0,24\)\}/);
  assert.doesNotMatch(modal,/ModalHeaderBlur height=\{114\}/);
 });

@@ -29,7 +29,7 @@ test('all anchored selection rows use one nested floating radius',()=>{
   assert.match(source,/borderRadius:radii\.floatingOption/,file);
  }
  const sheet=src('src/ui/MealDestinationSheet.tsx');
- assert.match(sheet,/<FloatingModal visible=\{visible&&mealPickerOpen\}/);
+ assert.match(sheet,/<FloatingModal embedded=\{Platform.OS==='ios'\} visible=\{visible&&mealPickerOpen\}/);
  assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.doesNotMatch(sheet,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
  assert.match(sheet,/pressMode=\{copy\?'selection':'tap'\}/);

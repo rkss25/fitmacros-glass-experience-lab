@@ -1,5 +1,5 @@
 import React,{useRef,useState} from 'react';
-import {Text,View} from 'react-native';
+import {Platform,Text,View} from 'react-native';
 import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
@@ -68,8 +68,30 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
   selectedMeals.length===1?selectedMeals[0]:
   selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
+ // Reuse the shared FloatingModal without asking iOS to stack a second
+ // React Native Modal over an already-presented FixedModal.
+ const picker=<FloatingModal embedded={Platform.OS==='ios'} visible={visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
+   placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
+   estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
+   testID="destination-meal-floating-picker">
+   <View style={{gap:2}}>
+    {mealOptions.map(value=>{
+     const selected=selectedMeals.includes(value);
+     return <MatteAction kind="selection" surface="floating" feedback="darken" pressMode={copy?'selection':'tap'} key={value} testID={'destination-meal-'+value}
+      accessibilityRole="button" label={'Choose destination '+value}
+      accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
+      style={{minHeight:46,borderRadius:radii.floatingOption,paddingHorizontal:11,
+       flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+      <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
+       color:colors.ink}}>{value}</Text>
+      {selected&&<Check size={18} color={colors.accent}/>}
+     </MatteAction>;
+    })}
+   </View>
+  </FloatingModal>;
  return <>
-  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title} onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
+  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title}
+   floatingOverlay={Platform.OS==='ios'?picker:undefined} onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
@@ -135,24 +157,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
     </View>
    </View>
   </FixedModal>
-  <FloatingModal visible={visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
-   placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
-   estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
-   testID="destination-meal-floating-picker">
-   <View style={{gap:2}}>
-    {mealOptions.map(value=>{
-     const selected=selectedMeals.includes(value);
-     return <MatteAction kind="selection" surface="floating" feedback="darken" pressMode={copy?'selection':'tap'} key={value} testID={'destination-meal-'+value}
-      accessibilityRole="button" label={'Choose destination '+value}
-      accessibilityState={{selected}} onPress={()=>toggleMeal(value)}
-      style={{minHeight:46,borderRadius:radii.floatingOption,paddingHorizontal:11,
-       flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-      <Text numberOfLines={2} style={{flex:1,fontSize:14,fontWeight:selected?'600':'400',
-       color:colors.ink}}>{value}</Text>
-      {selected&&<Check size={18} color={colors.accent}/>}
-     </MatteAction>;
-    })}
-   </View>
-  </FloatingModal>
+  {Platform.OS!=='ios'&&picker}
+
  </>;
 }

@@ -42,8 +42,10 @@ type FloatingProps={
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
+ /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
+ embedded?:boolean;
 };
-export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow}:FloatingProps){
+export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
@@ -120,10 +122,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
-  onShow={onShow} onDismiss={onDismissComplete}
-  statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
-  <View style={{flex:1,alignItems:'center',justifyContent:'center',
+ const body=<View style={{flex:1,alignItems:'center',justifyContent:'center',
    paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
@@ -145,13 +144,25 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
      </View>
     </GlassSurface>
    </Animated.View>
-  </View>
+  </View>;
+ // Copy/Move reuses this FloatingModal inside the existing native FixedModal.
+ // Avoid presenting a second UIKit modal above the already-presented sheet.
+ if(embedded)return visible?<View testID={testID?testID+'-host':undefined}
+  accessibilityViewIsModal
+  style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
+  {body}
+ </View>:null;
+ return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
+  onShow={onShow} onDismiss={onDismissComplete}
+  statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
+  {body}
  </Modal>;
 }
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
+ floatingOverlay?:React.ReactNode;
 };
 /** Preserve conditional iOS FixedModal content until UIKit finishes the exit.
  * Non-iOS consumers retain immediate conditional unmount behavior.
@@ -166,7 +177,7 @@ export function useFixedModalRetention<T>(current:T|null){
 }
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes'}:FixedProps){
+ confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
@@ -271,7 +282,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
        paddingTop:contentInset}}>{children}</ScrollView>:
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={headerHeight+28} strength={scrollBlurStrength(blurOffset,0,24)}/>
+      <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight:headerHeight+28} strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
@@ -314,6 +325,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       </View>}
      </View>
     </Animated.View>
+    {floatingOverlay}
    </KeyboardAvoidingView>
   </Modal>
   <FloatingModal visible={Platform.OS!=='ios'&&discard&&visible} title="Discard changes?" titleAlign="left"
