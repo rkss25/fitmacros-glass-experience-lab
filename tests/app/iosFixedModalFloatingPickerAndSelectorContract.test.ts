@@ -4,10 +4,12 @@ import {readFileSync} from 'node:fs';
 
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('FixedModal scrolling blur ends at its centered 44pt action row, without an extended lower band',()=>{
+test('FixedModal glass spans the centered control row and tapers softly below',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const geometry=src('src/ui/headerMaterialMath.ts');
- assert.match(modal,/ModalHeaderBlur height=\{Platform\.OS==='ios'\?headerHeight:headerHeight\+28\} strength=\{scrollBlurStrength\(blurOffset,0,24\)\}/);
+ assert.match(modal,/ModalHeaderBlur height=\{Platform\.OS==='ios'\?headerHeight\+16:headerHeight\+28\}/);
+ const chrome=src('src/ui/HeaderChrome.tsx');
+ assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:44,height:44\}\}/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?size=\{44\}/);

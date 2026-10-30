@@ -20,10 +20,13 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('iOS bottom navigation lowers safely and retains its existing material and gesture owner',()=>{
+test('iOS bottom navigation matches side and bottom safe-area insets without changing gesture ownership',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(shell,/bottom:Math.max\(insets.bottom,8\)\+\(Platform.OS==='ios'\?0:8\)/);
+ assert.match(shell,/const nativeOuterInset=Math.max\(insets.bottom,12\)/);
+ assert.match(shell,/bottom:Platform.OS==='ios'\?nativeOuterInset:Math.max\(insets.bottom,8\)\+8/);
+ assert.match(shell,/left:Platform.OS==='ios'\?nativeOuterInset:12/);
+ assert.match(shell,/right:Platform.OS==='ios'\?nativeOuterInset:12/);
  assert.match(shell,/<GlassSurface radius=\{35\} variant="navigation" interactive/);
  assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\}/);
  assert.match(native,/Gesture\.Pan\(\)/);

@@ -120,7 +120,17 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
      scheduleOnRN(endMotion);
     }}));
   });
- const indicator=useAnimatedStyle(()=>({transform:[{translateX:x.get()}]}));
+ const engaged=moving||dragging||pressing;
+ // Movement belongs to the existing scrub's UI-thread selection position.
+ // The same lens grows only while active; at rest its exact flat geometry returns.
+ const lensScaleX=useSharedValue(1),lensScaleY=useSharedValue(1);
+ useEffect(()=>{
+  lensScaleX.set(withSpring(engaged?1.12:1,{damping:24,stiffness:260,overshootClamping:true}));
+  lensScaleY.set(withSpring(engaged?1.22:1,{damping:24,stiffness:260,overshootClamping:true}));
+ },[engaged,lensScaleX,lensScaleY]);
+ const indicator=useAnimatedStyle(()=>({transform:[
+  {translateX:x.get()},{scaleX:lensScaleX.get()},{scaleY:lensScaleY.get()}
+ ]}));
  return <GestureDetector gesture={pan}>
   <View testID={testID??'native-scrub-tabs'} onLayout={event=>measure(event.nativeEvent.layout.width)}
    style={{width:'100%',height,borderRadius:height/2,justifyContent:'center',

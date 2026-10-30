@@ -39,7 +39,8 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
    {Platform.OS==='ios'&&!reduceTransparency&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable()&&
     <GlassView glassEffectStyle={{style:amount>.2?'regular':'none',animate:true,animationDuration:0.16}}
      colorScheme={isDark?'dark':'light'}
-     style={{position:'absolute',top:0,left:0,right:0,height:'78%'}}/>}
+     style={{position:'absolute',top:0,left:0,right:0,
+      height:fixedSheet&&Platform.OS==='ios'?height-16:'78%'}}/>}
    <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
     <Defs>
      <LinearGradient id="header-subtle-conceal" x1="0%" y1="0%" x2="0%" y2="100%">

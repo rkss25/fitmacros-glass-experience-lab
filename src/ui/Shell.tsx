@@ -130,6 +130,8 @@ function NavBar({active}:{active:string}){
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
+ // Preserve bottom clearance and match the side margins to the visible safe-area gap.
+ const nativeOuterInset=Math.max(insets.bottom,12);
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
@@ -137,8 +139,9 @@ function NavBar({active}:{active:string}){
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
- return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+(Platform.OS==='ios'?0:8),
-  left:12,right:12,alignItems:'center',zIndex:15}}>
+ return <View pointerEvents="box-none" style={{position:'absolute',bottom:Platform.OS==='ios'?nativeOuterInset:Math.max(insets.bottom,8)+8,
+  left:Platform.OS==='ios'?nativeOuterInset:12,
+  right:Platform.OS==='ios'?nativeOuterInset:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
     style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>

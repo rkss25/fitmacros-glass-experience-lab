@@ -282,7 +282,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
        paddingTop:contentInset}}>{children}</ScrollView>:
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight:headerHeight+28} strength={scrollBlurStrength(blurOffset,0,24)}/>
+      <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight+16:headerHeight+28}
+        strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
