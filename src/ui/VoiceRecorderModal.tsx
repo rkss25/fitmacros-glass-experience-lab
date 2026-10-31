@@ -3,6 +3,7 @@ import {Text,View} from 'react-native';
 import {Mic,RefreshCw,X} from 'lucide-react-native';
 import {colors,spacing} from './tokens';
 import {GlassControl,GlassSurface} from './GlassSurface';
+import {SystemGlassAction} from './SystemGlassAction';
 import {FloatingModal} from './ModalPresentation';
 type Props={visible:boolean;listening:boolean;transcript:string;error:string;
  onRestart:()=>void;onClose:()=>void;onUse:()=>void;onShown?:()=>void;onDismissComplete?:()=>void};
@@ -10,13 +11,13 @@ export function VoiceRecorderModal({visible,listening,transcript,error,onRestart
  return <FloatingModal visible={visible} onClose={onClose} onShow={onShown} onDismissComplete={onDismissComplete} maxWidth={420}>
   <View style={{gap:spacing.base}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-    <GlassControl label="Close voice recording" onPress={onClose} style={{width:44,height:44}}>
+    <SystemGlassAction label="Close voice recording" onPress={onClose} size={44}>
      <X size={20} color={colors.ink}/>
-    </GlassControl>
+    </SystemGlassAction>
     <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Voice Log</Text>
-    <GlassControl label="Retry voice recording" onPress={onRestart} style={{width:44,height:44}}>
+    <SystemGlassAction label="Retry voice recording" onPress={onRestart} size={44}>
      <RefreshCw size={20} color={colors.ink}/>
-    </GlassControl>
+    </SystemGlassAction>
    </View>
    <View style={{alignItems:'center',gap:11,paddingVertical:12}}>
     <GlassSurface variant="solidAccent" radius={37} interactive={false}

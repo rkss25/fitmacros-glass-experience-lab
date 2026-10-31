@@ -3,7 +3,7 @@ import {Modal,Platform,Pressable,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
-import {GlassControl} from './GlassSurface';
+import {SystemGlassAction} from './SystemGlassAction';
 import {colors,spacing} from './tokens';
 type Mode='photo'|'barcode';
 /** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
@@ -26,9 +26,9 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
     <Text accessibilityRole="header" style={{fontSize:20,fontWeight:'600',color:colors.ink}}>
      {mode==='barcode'?'Scan Barcode':'Photo Log'}
     </Text>
-    <GlassControl label="Close camera" onPress={onClose} style={{width:44,height:44}}>
+    <SystemGlassAction label="Close camera" onPress={onClose} size={44}>
      <X size={22} color={colors.ink}/>
-    </GlassControl>
+    </SystemGlassAction>
    </View>
    <View style={{flex:1,minHeight:0}}>
     {visible&&<CameraCapture key={Platform.OS==='ios'?'persistent-native-camera':mode} mode={mode}

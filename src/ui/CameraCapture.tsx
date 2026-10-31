@@ -5,21 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
 import {colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
-import {GlassControl} from './GlassSurface';
-import {NativeLiquidButton} from './NativeLiquidButton';
-import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
-
-// Only standalone camera actions use complete native Expo glass buttons.
-// FixedModal 44pt X/Check retain their separately protected geometry.
-const nativeCameraGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-function CameraGlassAction({label,onPress,children,size,accent=false}:{
- label:string;onPress:()=>void;children:React.ReactNode;size:number;accent?:boolean;
-}){
- if(nativeCameraGlass)return <NativeLiquidButton label={label} onPress={onPress}
-  size={size} accent={accent} suppressLongPress>{children}</NativeLiquidButton>;
- return <GlassControl label={label} onPress={onPress}
-  variant={accent?'solidAccent':'floating'} style={{width:size,height:size,borderRadius:size/2}}>{children}</GlassControl>;
-}
+import {SystemGlassAction} from './SystemGlassAction';
 
 type Mode='photo'|'barcode';
 type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void};
@@ -147,18 +133,18 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
     </CameraView>}
   </View>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:9}}>
-   {mode==='photo'?<CameraGlassAction label="Choose gallery photo" size={48} onPress={()=>void gallery()}>
+   {mode==='photo'?<SystemGlassAction label="Choose gallery photo" size={48} onPress={()=>void gallery()}>
     <ImagePlus size={22} color={colors.ink}/>
-   </CameraGlassAction>:<CameraGlassAction label="Toggle barcode flash" size={48} onPress={()=>setTorch(v=>!v)}>
+   </SystemGlassAction>:<SystemGlassAction label="Toggle barcode flash" size={48} onPress={()=>setTorch(v=>!v)}>
     <Flashlight size={22} color={torch?colors.accent:colors.ink}/>
-   </CameraGlassAction>}
-   {mode==='photo'?<CameraGlassAction accent size={64} label={image?'Retake photo':'Capture photo'}
+   </SystemGlassAction>}
+   {mode==='photo'?<SystemGlassAction accent size={64} label={image?'Retake photo':'Capture photo'}
     onPress={()=>{if(image){setImage(null);setReady(false);}else void take();}}>
     {image?<RefreshCw size={26} color="#FFFFFF"/>:<Camera size={29} color="#FFFFFF"/>}
-   </CameraGlassAction>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
-   <CameraGlassAction label="Flip camera" size={48} onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}>
+   </SystemGlassAction>:<Text style={{fontSize:12,color:colors.muted,flex:1,textAlign:'center'}}>Aim at a UPC or EAN barcode</Text>}
+   <SystemGlassAction label="Flip camera" size={48} onPress={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}>
     <RefreshCw size={21} color={colors.ink}/>
-   </CameraGlassAction>
+   </SystemGlassAction>
   </View>
   {Platform.OS==='ios'&&<View style={{flexDirection:'row',gap:12,justifyContent:'center',alignItems:'center'}}>
    <Pressable accessibilityRole="button" accessibilityLabel="Restart camera preview"

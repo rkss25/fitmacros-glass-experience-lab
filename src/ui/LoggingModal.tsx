@@ -16,7 +16,7 @@ import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
-import {GlassControl} from './GlassSurface';
+import {SystemGlassAction} from './SystemGlassAction';
 import {useNativeSpeech} from './NativeSpeech';
 
 type SpeechRecognizer={
@@ -33,11 +33,6 @@ const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
-function GlassButton({label,children,onPress}:{label:string;children:React.ReactNode;onPress:()=>void}){
- return <GlassControl label={label} onPress={onPress} style={{width:44,height:44}}>
-  {children}
- </GlassControl>;
-}
 export function LoggingProvider({children}:{children:React.ReactNode}){
  const router=useRouter(),{state,addEntry}=useDemo();
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
@@ -223,11 +218,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </MatteAction>}
-       <GlassButton label="Voice Log" onPress={openVoice}>
+       <SystemGlassAction size={44} label="Voice Log" onPress={openVoice}>
         <Mic size={21} color={colors.ink}/>
-       </GlassButton>
+       </SystemGlassAction>
       </View>
-      <GlassButton label="Scan food or barcode" onPress={openCamera}><ScanBarcode size={22} color={colors.ink}/></GlassButton>
+      <SystemGlassAction size={44} label="Scan food or barcode" onPress={openCamera}><ScanBarcode size={22} color={colors.ink}/></SystemGlassAction>
      </View>}
   </FixedModal>
   <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')&&(!nativeIos||cameraPhase==='presented')}

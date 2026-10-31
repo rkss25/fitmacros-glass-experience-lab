@@ -4,32 +4,53 @@ import {readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('standalone iOS camera glass controls use a complete native Expo button, not a simulated lens',()=>{
+test('standalone glass actions use one complete native Expo button on supported iOS',()=>{
  const camera=source('src/ui/CameraCapture.tsx');
  const native=source('src/ui/NativeLiquidButton.ios.tsx');
- assert.match(camera,/const nativeCameraGlass=Platform\.OS==='ios'&&isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)/);
- assert.match(camera,/if\(nativeCameraGlass\)return <NativeLiquidButton label=\{label\} onPress=\{onPress\}/);
- assert.match(camera,/size=\{size\} accent=\{accent\} suppressLongPress/);
+ const owner=source('src/ui/SystemGlassAction.tsx');
+ assert.match(owner,/const nativeSystemGlass=Platform\.OS==='ios'&&isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)/);
+ assert.match(owner,/if\(nativeSystemGlass\)return <NativeLiquidButton label=\{label\} onPress=\{onPress\}/);
+ assert.match(owner,/size=\{size\} accent=\{accent\} disabled=\{disabled\} testID=\{testID\} suppressLongPress/);
  assert.match(native,/import \{Button,Host,RNHostView\} from '@expo\/ui\/swift-ui'/);
  assert.match(native,/buttonStyle\(accent\?'glassProminent':'glass'\)/);
  assert.match(native,/\.\.\.\(accent\?\[tint\(colors\.accent\)\]:\[\]\)/);
  assert.doesNotMatch(native,/Animated\.spring\(|withSpring\(|scaleEffect\(|PanResponder\.create\(/);
  for(const label of ['Choose gallery photo','Toggle barcode flash','Flip camera'])
   assert.ok(camera.includes('label="'+label+'"'),'camera action missing '+label);
- assert.match(camera,/<CameraGlassAction accent size=\{64\} label=\{image\?'Retake photo':'Capture photo'\}/);
+ assert.match(camera,/<SystemGlassAction accent size=\{64\} label=\{image\?'Retake photo':'Capture photo'\}/);
 });
 
-test('the supported native button is an isolated camera opt-in; unsupported platforms retain approved glass control',()=>{
+test('unsupported platforms retain one geometry-compatible glass fallback and camera guards',()=>{
  const camera=source('src/ui/CameraCapture.tsx');
  const fallback=source('src/ui/NativeLiquidButton.tsx');
- assert.match(camera,/return <GlassControl label=\{label\} onPress=\{onPress\}/);
- assert.match(camera,/variant=\{accent\?'solidAccent':'floating'\} style=\{\{width:size,height:size,borderRadius:size\/2\}\}/);
+ const owner=source('src/ui/SystemGlassAction.tsx');
+ assert.match(owner,/return <GlassControl label=\{label\} onPress=\{onPress\} disabled=\{disabled\} testID=\{testID\}/);
+ assert.match(owner,/variant=\{accent\?'solidAccent':'floating'\} style=\{\{width:size,height:size,borderRadius:size\/2\}\}/);
  assert.match(fallback,/return null/);
  assert.match(camera,/capturePending\.current/);
  assert.match(camera,/galleryPending\.current/);
  assert.match(camera,/onBarcodeScanned=/);
  assert.match(camera,/setFacing\(v=>v==='back'\?'front':'back'\)/);
- assert.doesNotMatch(camera,/Animated\.spring|customGlass|ReflectiveRim|GlassContainer/);
+ assert.doesNotMatch(owner,/Animated\.spring|customGlass|ReflectiveRim|GlassContainer/);
+ assert.doesNotMatch(camera,/CameraGlassAction|NativeLiquidButton|<GlassControl/);
+});
+
+test('fullscreen camera, voice popup and logging launchers reuse the native owner without modifying presentation lifecycles',()=>{
+ const camera=source('src/ui/FullscreenCamera.tsx');
+ const voice=source('src/ui/VoiceRecorderModal.tsx');
+ const logging=source('src/ui/LoggingModal.tsx');
+ const modal=source('src/ui/ModalPresentation.tsx');
+ assert.match(camera,/<SystemGlassAction label="Close camera" onPress=\{onClose\} size=\{44\}>/);
+ assert.match(camera,/onDismiss=\{onDismiss\}/);
+ assert.match(camera,/persistent-native-camera/);
+ assert.match(voice,/<SystemGlassAction label="Close voice recording" onPress=\{onClose\} size=\{44\}>/);
+ assert.match(voice,/<SystemGlassAction label="Retry voice recording" onPress=\{onRestart\} size=\{44\}>/);
+ assert.match(voice,/<GlassControl label="Continue" variant="solidAccent" disabled=\{!transcript.trim\(\)\}/);
+ assert.equal((logging.match(/<SystemGlassAction size=\{44\} label=/g)||[]).length,2);
+ assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
+ assert.match(logging,/cameraPhase==='waiting'/);
+ assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
+ assert.doesNotMatch(modal,/SystemGlassAction|<NativeLiquidButton/);
 });
 
 test('prominent Plus stays one-row UIKit and is not falsely declared native green glass tint',()=>{
