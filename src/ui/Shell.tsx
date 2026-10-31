@@ -8,7 +8,6 @@ import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
-import {NativeDetachedLogAction} from './NativeDetachedLogAction';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {usePressPop} from './usePressPop';
 import {useAppearance} from './appearance';
@@ -17,11 +16,11 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
-const navBlue='#007AFF';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
+ {route:'/log' as const,label:'',Icon:Plus},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/more' as const,label:'More',Icon:Menu},
 ];
@@ -74,7 +73,7 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/><NativeDetachedLogAction/>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
 }
@@ -82,7 +81,7 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // NativeTabs owns four iOS destinations, alongside an independent glass Plus.
+ // NativeTabs owns the single unified iOS system bar, including its center Log action.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
@@ -98,52 +97,49 @@ function NavBar({active}:{active:string}){
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(560,Math.max(280,width-24));
- const itemWidth=((measured||mainWidth-74)-6)/4;
- const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
- // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
+ const itemWidth=((measured||mainWidth)-6)/5;
+ const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
  const navGrowthX=navPress.interpolate({inputRange:[1,1.13],
-  outputRange:[1,1+16/(measured||mainWidth-74)],extrapolate:'clamp'});
+  outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
-  <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center'}}>
-   <Animated.View testID="bottom-nav-grown-surface"
-    style={{flex:1,height:65,transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   <GlassSurface radius={35} variant="navigation" interactive
-    style={{flex:1,height:65,borderRadius:35}}>
+  <Animated.View testID="bottom-nav-grown-surface" style={{width:'100%',maxWidth:560,height:65,
+   transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+   <GlassSurface radius={35} variant="navigation" interactive style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:'hidden'}}>
-    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
-     height:57,borderRadius:29,transform:[{translateX}]}}>
-     <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
-      style={{flex:1,borderRadius:29}}/>
-    </Animated.View>
-    <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-     {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
-      accessibilityLabel={item.route==='/today'?'Food Log':item.label}
-      accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
-      onPressIn={navDown} onPressOut={navUp}
-      onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
-      style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
-      <item.Icon size={24} strokeWidth={2.55} color={active===item.route?navBlue:colors.ink}/>
-      <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
-       color:active===item.route?navBlue:colors.ink}}>{item.label}</Text>
-     </Pressable>)}
-    </View>
-
+     <Animated.View testID="bottom-active-indicator" pointerEvents="none"
+      style={{position:'absolute',left:3,top:4,width:itemWidth,height:57,borderRadius:29,
+       transform:[{translateX}]}}>
+      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
+       style={{flex:1,borderRadius:29}}/>
+     </Animated.View>
+     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
+      {nav.map((item,index)=>{
+       const isAction=item.route==='/log';
+       return <Pressable key={item.route} accessibilityRole="button"
+        accessibilityLabel={isAction?'Log food':item.route==='/today'?'Food Log':item.label}
+        accessibilityState={{selected:!isAction&&active===item.route}}
+        aria-current={!isAction&&active===item.route?'page':undefined}
+        onPressIn={navDown} onPressOut={navUp}
+        onPress={()=>{
+         if(isAction){logging.open();return;}
+         motionMove(index);
+         if(active!==item.route)router.replace(item.route);
+        }}
+        style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
+        <item.Icon size={isAction?27:24} strokeWidth={isAction?2.7:2.55} color={colors.ink}/>
+        {!isAction&&<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',color:colors.ink}}>
+         {item.label}
+        </Text>}
+       </Pressable>;
+      })}
+     </View>
     </View>
    </GlassSurface>
-   </Animated.View>
-   <Pressable testID="floating-log-food-button" accessibilityRole="button"
-    accessibilityLabel="Log food" onPress={()=>logging.open()}
-    style={{width:64,height:65,marginLeft:10,alignItems:'center',justifyContent:'center'}}>
-    <GlassSurface radius={32} variant="navigation" interactive
-     style={{width:64,height:64,borderRadius:32,alignItems:'center',justifyContent:'center'}}>
-     <Plus size={28} strokeWidth={2.7} color={navBlue}/>
-    </GlassSurface>
-   </Pressable>
-  </View>
+  </Animated.View>
  </View>;
 }
 export function Logo({small=false}:{small?:boolean}){
@@ -348,7 +344,7 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.map(item=><Pressable key={item.route} accessibilityRole="button"
+   {nav.filter(item=>item.route!=='/log').map(item=><Pressable key={item.route} accessibilityRole="button"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
      backgroundColor:active===item.route?flatSelectionColor:'transparent'}}>

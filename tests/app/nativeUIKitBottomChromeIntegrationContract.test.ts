@@ -6,13 +6,13 @@ const src=(p:string)=>readFileSync(p,'utf8');
 test('four native tabs plus a distinct neutral glass Log action',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(tabs,/hidden=\{logging.isOpen\}/);
- assert.match(tabs,/navBlue/);
+ assert.match(tabs,/neutralTint/);
  assert.doesNotMatch(tabs,/nativeChrome|FitmacrosBottomChrome|BottomAccessory|prominent/);
- assert.match(shell,/<NativeDetachedLogAction\//);
- assert.match(src('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
- assert.match(src('src/ui/NativeDetachedLogAction.ios.tsx'),/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
+ assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.match(src('app/(main)/log.tsx'),/router.replace\(lastRoute\)/);
  assert.match(src('app/(main)/more.tsx'),/MoreSheetContent onNavigate/);
  assert.match(src('app/simulator.tsx'),/onBack/);
 });
@@ -35,7 +35,7 @@ test('date indicator reuses neutral interactive glass without changing week gest
  assert.match(day,/Animated.spring\(highlight/);
 });
 test('the historical UIKit duplicate stays unmounted; detached SwiftUI Plus mounts',()=>{
- assert.ok(existsSync('modules/fitmacros-bottom-chrome/expo-module.config.json'));
- assert.match(src('src/ui/Shell.tsx'),/<NativeDetachedLogAction\//);
+ assert.ok(!existsSync('modules/fitmacros-bottom-chrome/expo-module.config.json'));
+ assert.doesNotMatch(src('src/ui/Shell.tsx'),/NativeDetachedLogAction/);
  assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/hasNativeCompactBottomChrome/);
 });

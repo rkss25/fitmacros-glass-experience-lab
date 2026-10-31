@@ -9,7 +9,7 @@ test('green FixedModal Check uses authentic native tint material in one measured
  assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(modal,/testID="fixed-modal-confirm" label=\{confirmLabel\} onPress=\{onConfirm\}/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(modal,/headerActionSize=44;/);
  assert.match(glass,/<GlassView/);
  assert.match(glass,/isInteractive=\{interactive\}/);
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
@@ -18,7 +18,7 @@ test('green FixedModal Check uses authentic native tint material in one measured
 test('X/Check share 52pt iOS alignment, other platforms remain 44pt',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const fallback=src('src/ui/LiquidAccentAction.tsx');
- assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(modal,/headerActionSize=44;/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
@@ -34,7 +34,7 @@ test('native More sheet properly bridges its single RN root, guards completion a
  assert.match(more,/dismissed\.current=true/);
  assert.match(more,/onDismiss=\{finish\}/);
  assert.match(more,/onDismissComplete\?\.\(\)/);
- assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:52,height:52\}\}>/);
+ assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:44,height:44\}\}>/);
  for(const route of ['/profile','/goals','/appearance','/pages','/resources','/about','/settings'])
   assert.ok(rows.includes("route:'"+route+"'"),route+' not retained');
 });

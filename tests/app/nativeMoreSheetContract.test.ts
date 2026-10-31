@@ -17,7 +17,7 @@ test('iOS More uses Expo-native sheet presentation rather than a second RN anima
  assert.match(native,/onDismiss=\{finish\}/);
  assert.match(native,/if\(visible\)onClose\(\)/);
  assert.match(native,/onDismissComplete\?\.\(\)/);
- assert.match(native,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:52,height:52\}\}>/);
+ assert.match(native,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:44,height:44\}\}>/);
  assert.doesNotMatch(native,/PanResponder|Animated\.timing|<FixedModal|setTimeout|<Modal /);
 });
 
@@ -36,7 +36,7 @@ test('More navigation is system-native, not another bottom overlay',()=>{
  const page=source('app/(main)/more.tsx');
  const day=source('src/ui/DayCarousel.tsx');
  assert.match(native,/<NativeTabs.Trigger name="more">/);
- assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(page,/title="More"/);
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
 });

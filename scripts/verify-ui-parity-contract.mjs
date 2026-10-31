@@ -46,27 +46,29 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
   'the extra UIKit bottom accessory glass row must be removed');
  const nativeTabSource=src('app/(main)/_layout.ios.tsx');
- if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==4)
-  errors.push('iOS must own exactly four system-native destinations');
- for(const name of ['today','insights','library','more'])
-  if(!nativeTabSource.includes('<NativeTabs.Trigger name="'+name+'">'))
+ if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==5)
+  errors.push('iOS must own exactly five system-native destinations');
+ for(const name of ['today','insights','log','library','more'])
+  if(!nativeTabSource.includes('<NativeTabs.Trigger name="'+name+'"'))
    errors.push('missing native tab '+name);
  if(/prominent|nativeChrome|BottomAccessory|FitmacrosBottomChrome/.test(nativeTabSource))
   errors.push('no custom tab bar, prominent action or separate accessory');
  must('app/(main)/_layout.ios.tsx',/hidden=\{logging.isOpen\}/,
   'native tab bar must hide while Log Food modal is open');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/onPress=\{\(\)=>logging.open\(\)\}/,'detached Plus opens the existing Log Food modal');
+ must('app/(main)/log.tsx',/isFocused/,'Plus must wait for native tab focus');
+ must('app/(main)/log.tsx',/router.replace\(lastRoute\)/,'Plus must restore previous destination');
+ must('app/(main)/log.tsx',/logging.open\(\)/,'Plus must open existing modal');
  must('app/(main)/more.tsx',/MoreSheetContent onNavigate/,'More must be a real destination');
  must('src/ui/Shell.tsx',/Icon:Menu/,'More must use Lucide Menu');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
- must('src/ui/Shell.tsx',/<NativeDetachedLogAction\//,'independent iOS Plus must mount');
+ mustNot('src/ui/Shell.tsx',/NativeDetachedLogAction/,'no detached Plus may mount');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');
  must('app/(main)/insights.tsx',/label:'Edit Widgets'/,'Insights menu edits existing widgets');
  must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="tabHighlight"/,
   'selected day must use neutral native glass');
  must('app/simulator.tsx',/exportSimulatorPdf/,'Simulator must remain accessible under More');
- for(const icon of ['notebook-pen','bar-chart-3','book-open','menu']){
+ for(const icon of ['notebook-pen','bar-chart-3','plus','book-open','menu']){
   if(!nativeTabSource.includes('assets/nav/'+icon+'.png'))
    errors.push('missing original navigation icon '+icon);
   for(const [suffix,expected] of [['',24],['@2x',48],['@3x',72]]){
@@ -91,8 +93,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'SwiftUI Host must not replace shared React Native button geometry');
  must('src/ui/ModalPresentation.tsx',/height:headerHeight,flexDirection:'row',alignItems:'center'/,
   'FixedModal must preserve vertically centered symmetric action row');
- must('src/ui/ModalPresentation.tsx',/headerActionSize=Platform.OS==='ios'\?52:44/,
-  'iOS modal actions must use 52pt while web/PWA/Android stay at 44pt');
+ must('src/ui/ModalPresentation.tsx',/headerActionSize=44;/,'all modal header actions must use compact 44pt geometry');
  must('src/ui/ModalPresentation.tsx',/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/,
   'FixedModal Check must retain centered symmetric platform-sized glass geometry');
  must('src/ui/ModalPresentation.tsx',/<GlassControl variant="solidAccent"/,
@@ -102,10 +103,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native Plus must mount a real SwiftUI glass button');
  mustNot('src/ui/LiquidPlusAction.ios.tsx',/size=\{size\} accent/,
   'detached Plus glass must remain untinted');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/<Plus color=\{navBlue\}/,
-  'detached Plus glyph should use blue');
- must('src/ui/Shell.tsx',/testID="floating-log-food-button"/,
-  'web PWA Android need their own detached Plus');
+ mustNot('app/(main)/_layout.ios.tsx',/navBlue|prominent/,'native Plus must be neutral');
+ must('src/ui/Shell.tsx',/if\(isAction\)\{logging.open\(\);return;\}/,'shared center Plus must open existing modal');
  must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,
   'native SwiftUI button must own its system glass motion');
  mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring|smallNativeGrowth|withSpring/,

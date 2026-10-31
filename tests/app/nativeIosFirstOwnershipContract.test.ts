@@ -8,13 +8,13 @@ test('UIKit system tab bar exclusively owns four native destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- for(const name of ['today','insights','library','more'])
-  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ for(const name of ['today','insights','log','library','more'])
+  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent|nativeChrome/);
  assert.doesNotMatch(tabs,/NativeScrubTabs|GlassContainer|SlidingSelectionFill|withSpring|Gesture\.Pan/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
- assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
 });
@@ -24,7 +24,7 @@ test('web/PWA/Android preserve a shared four-position capsule and separate Log a
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/<Animated.View testID="bottom-active-indicator"/);
  assert.match(shell,/<SlidingSelectionFill radius=\{29\} moving=\{sliding\}/);
- assert.match(shell,/accessibilityLabel="Log food" onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
  assert.match(shell,/duration:285/);
 });
 test('genuine Apple native glass still owns supported material instead of fake iOS rims',()=>{

@@ -1,4 +1,4 @@
-> **SUPERSEDED:** See [Four tabs + detached glass Plus](FOUR_TAB_DETACHED_PLUS_2026-10-31.md). The following is historical.
+> **CURRENT FIVE-ITEM NAVIGATION:** See [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md) for the latest source ownership, modal sizing, and QA gates. The five-position layout below is restored; any different details defer to the latest corrective.
 
 # Neutral native navigation and contextual actions — 2026-10-31
 

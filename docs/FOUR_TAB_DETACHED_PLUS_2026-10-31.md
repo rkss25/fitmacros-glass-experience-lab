@@ -1,3 +1,5 @@
+> **SUPERSEDED / HISTORICAL:** Current authority is [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md). Do not restore the split UIKit bar, detached Plus, accent navigation, or 52pt modal actions.
+
 # Four destinations + detached neutral Liquid Glass Plus — 2026-10-31
 
 Status: authorized source correction; native and cross-platform runtime validation pending.

@@ -6,29 +6,29 @@ const source=(path:string)=>readFileSync(path,'utf8');
 test('iOS bottom navigation is system-owned and uses four neutral destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- for(const route of ['today','insights','library','more'])
-  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'">'));
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ for(const route of ['today','insights','log','library','more'])
+  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'"'));
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('center Log is a proper modal-launching route and restores the last screen',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
- const log=source('src/ui/NativeDetachedLogAction.ios.tsx');
+ const log=source('app/(main)/log.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/hidden=\{logging.isOpen\}/);
  assert.match(log,/logging.open\(\)/);
- assert.match(log,/onPress=\{\(\)=>logging.open\(\)\}/);
- assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.match(log,/router.replace\(lastRoute\)/);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(shell,/<PersistentBottomNav\/>/);
- assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
 });
 test('FixedModal/More circular actions are large, aligned, and have real native glass material',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const more=source('src/ui/MoreSheet.ios.tsx');
  const surface=source('src/ui/GlassSurface.tsx');
- assert.equal((modal.match(/<GlassControl/g)||[]).length,4);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
  assert.doesNotMatch(modal,/<SystemGlassAction|<LiquidAccentAction/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
@@ -37,10 +37,10 @@ test('FixedModal/More circular actions are large, aligned, and have real native 
  assert.match(modal,/<GlassControl label="Share Nutrient Totals"/);
  assert.match(modal,/<GlassControl label="Clear Notifications"/);
  assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
- assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:52,height:52\}\}>/);
- assert.match(more,/<View style=\{\{width:52,height:52\}\}\/>/);
+ assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:44,height:44\}\}>/);
+ assert.match(more,/<View style=\{\{width:44,height:44\}\}\/>/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(modal,/headerActionSize=44;/);
  assert.match(surface,/<GlassView/);
  assert.match(surface,/isInteractive=\{interactive\}/);
  assert.match(surface,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);

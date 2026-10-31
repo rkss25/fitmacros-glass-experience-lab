@@ -1,8 +1,11 @@
 # Glass Lab — Active Engineering Constitution
 
-## Current four-tab navigation with independent neutral-glass Plus — 31 October 2026
+> **CURRENT AUTHORITY (31 October 2026):** [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md). The single native iOS system bar is **Logs · Insights · + · Library · More**. Plus is a neutral center in-bar logging action, not a separate bar/button or permanent destination. The native Apple Liquid Glass material/selector is retained. Web/PWA/Android use one five-item fallback bar. Modal X/Check/Share/Erase use 44pt circular glass hosts with symmetric top/side inset. More is a working page with direct navigable rows. Previous four-tab/split-UIKit/blue or green Plus/52pt geometry instructions below are historical and **MUST NOT be implemented**.
 
-**Supersedes the five-position Log-tab design.** The four native iOS Expo Router `NativeTabs` destinations are **Logs, Insights, Library, More**. A separately mounted untinted SwiftUI Liquid Glass Plus opens the original Log Food modal; only its glyph uses blue (`#007AFF`). The shared web/PWA/Android capsule likewise has four routes and an independent neutral-glass Plus. The legacy `FitmacrosBottomChrome` custom UIKit tab bar is unmounted: no second bar, no `BottomAccessory`, no fifth `/log` route. More retains Simulator as a secondary page. Contextual header ellipsis, date selector and unrelated app functionality remain. Device tests are pending. See [navigation contract](FOUR_TAB_DETACHED_PLUS_2026-10-31.md).
+
+## HISTORICAL: superseded four-tab navigation with detached Plus — 31 October 2026
+
+**SUPERSEDED by the current unified five-item navigation at the top of this document.** The four native iOS Expo Router `NativeTabs` destinations are **Logs, Insights, Library, More**. A separately mounted untinted SwiftUI Liquid Glass Plus opens the original Log Food modal; only its glyph uses blue (`#007AFF`). The shared web/PWA/Android capsule likewise has four routes and an independent neutral-glass Plus. The legacy `FitmacrosBottomChrome` custom UIKit tab bar is unmounted: no second bar, no `BottomAccessory`, no fifth `/log` route. More retains Simulator as a secondary page. Contextual header ellipsis, date selector and unrelated app functionality remain. Device tests are pending. See [navigation contract](FOUR_TAB_DETACHED_PLUS_2026-10-31.md).
 
 
 Status: ACTIVE. Authority: explicit user direction, 2026-10-24. Applies only to `rkss25/fitmacros-glass-experience-lab`.

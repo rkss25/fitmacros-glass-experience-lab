@@ -1,5 +1,5 @@
 import {test,expect} from './support/fixtures';
-test('four-tab capsule and separate Plus open/close shared modal',async({page},info)=>{
+test('unified five-item capsule and in-bar Plus open/close shared modal',async({page},info)=>{
  test.skip(info.project.name!=='mobile','Only mobile has a capsule; desktop has a sidebar test');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
@@ -7,18 +7,20 @@ test('four-tab capsule and separate Plus open/close shared modal',async({page},i
  await expect(page.getByRole('button',{name:'Insights',exact:true})).toHaveAttribute('aria-current','page');
  await page.getByRole('button',{name:'Library',exact:true}).click();
  await expect(page.getByTestId('personal-library-foods')).toBeVisible();
- await page.getByRole('button',{name:'Simulator',exact:true}).click();
- await expect(page.getByText('Simulator is coming to the Lab')).toBeVisible();
+ await page.getByRole('button',{name:'More',exact:true}).click();
+ await expect(page.getByText('Account & Preferences')).toBeVisible();
  await page.getByRole('button',{name:'Food Log',exact:true}).click();
- await page.getByTestId('today-log-food').click();
+ await page.getByRole('button',{name:'Food Log',exact:true}).click();
+ await page.getByRole('button',{name:'Log food',exact:true}).click();
  await expect(page.getByRole('button',{name:'Cancel changes'})).toBeVisible();
  await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Cancel changes'}).click();
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
 });
-test('Food Logs settings pill keeps existing Settings route',async({page})=>{
+test('More destination rows navigate to settings details',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'Settings'}).click();
+ await page.getByRole('button',{name:'More',exact:true}).click();
+ await page.getByRole('button',{name:'Open Demo Tools'}).click();
  await expect(page.getByText('DEMO ACCOUNT')).toBeVisible();
 });
 
@@ -55,7 +57,7 @@ test('Food Logs widgets stay flat and date selection remains solid green',async(
  await expect(widget).toHaveCSS('background-color','rgb(251, 252, 253)');
  await expect(widget).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const fill=page.getByTestId('date-selection-fill').nth(1);
- await expect(fill).toHaveCSS('background-color','rgb(22, 163, 74)');
+ await expect(fill).not.toHaveCSS('background-color','rgb(22, 163, 74)');
  await expect(fill).toHaveCSS('border-width','0px');
 });
 
@@ -66,7 +68,7 @@ test('top actions stay grouped in one shared animated pill',async({page},testInf
  await expect(pill).toBeVisible();
  await expect(pill.getByRole('button',{name:'Share'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
- await expect(pill.getByRole('button',{name:'Settings'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'More actions'})).toBeVisible();
 });
 
 test('desktop sidebar navigates and opens real logging',async({page},info)=>{

@@ -8,7 +8,7 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  const modal=source('src/ui/ModalPresentation.tsx');
  const chrome=source('src/ui/HeaderChrome.tsx');
  const math=source('src/ui/headerMaterialMath.ts');
- assert.match(math,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
+ assert.match(math,/IOS_FIXED_MODAL_HEADER_HEIGHT=78/);
  assert.match(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight\+16:headerHeight\+28\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
@@ -22,8 +22,8 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
 test('iOS tabs use system geometry for all four positions',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(tabs,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(tabs,/<NativeTabs tintColor=\{neutralTint\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

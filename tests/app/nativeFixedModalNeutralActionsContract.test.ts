@@ -8,7 +8,7 @@ test('FixedModal X, Share, Erase and Check share one aligned native glass-materi
  const owner=source('src/ui/SystemGlassAction.tsx');
  const native=source('src/ui/NativeLiquidButton.ios.tsx');
  const surface=source('src/ui/GlassSurface.tsx');
- assert.equal((modal.match(/<GlassControl/g)||[]).length,4);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl label="Share Nutrient Totals" onPress=\{onShare\}/);
  assert.match(modal,/<GlassControl label="Clear Notifications" onPress=\{onErase\} disabled=\{eraseDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
@@ -16,7 +16,7 @@ test('FixedModal X, Share, Erase and Check share one aligned native glass-materi
  assert.match(surface,/<GlassView/);
  assert.match(surface,/isInteractive=\{interactive\}/);
  assert.match(surface,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
- assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(modal,/headerActionSize=44;/);
  assert.doesNotMatch(modal,/<SystemGlassAction|<NativeLiquidButton|<Host/);
 });
 test('non-iOS glass fallback and protected FixedModal behavior remain unchanged',()=>{
@@ -33,8 +33,8 @@ test('non-iOS glass fallback and protected FixedModal behavior remain unchanged'
  assert.match(modal,/onDismiss=\{Platform.OS==='ios'\?reportDismiss:undefined\}/);
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(modal,/\{floatingOverlay\}/);
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
  assert.match(root,/<Stack screenOptions=\{\{headerShown:false/);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
 });

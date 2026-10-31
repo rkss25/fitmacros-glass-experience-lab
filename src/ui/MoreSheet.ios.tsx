@@ -37,12 +37,12 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
   <View style={{flex:1,backgroundColor:fixedModalFill,paddingBottom:Math.max(insets.bottom,8)}}>
    <View style={{height:IOS_FIXED_MODAL_HEADER_HEIGHT,flexDirection:'row',
     alignItems:'center',justifyContent:'space-between',paddingHorizontal:spacing.screen,gap:10}}>
-    <GlassControl label="Close More" onPress={onClose} style={{width:52,height:52}}>
+    <GlassControl label="Close More" onPress={onClose} style={{width:44,height:44}}>
      <X color={colors.ink} size={21}/>
     </GlassControl>
     <Text accessibilityRole="header" numberOfLines={1} style={{
      flex:1,textAlign:'center',fontSize:19,fontWeight:'600',color:colors.ink}}>More</Text>
-    <View style={{width:52,height:52}}/>
+    <View style={{width:44,height:44}}/>
    </View>
    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:16,

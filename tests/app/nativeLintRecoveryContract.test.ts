@@ -23,11 +23,11 @@ test('native segmented control has a lint-safe official default import alias',()
  assert.doesNotMatch(fallback,/import React from 'react'/);
 });
 
-test('lint hotfix leaves actual system tabs and Plus accessory intact',()=>{
+test('lint hotfix retains one five-position native glass bar with an in-bar Plus',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
- assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/logging.open\(\)/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4); // Four actual destinations plus detached glass action.
+ assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.open\(\)/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four navigable destinations and one in-bar Log action.
 });

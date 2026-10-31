@@ -19,17 +19,17 @@ const resources:MoreRow[]=[
  {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
 export function MoreSheetContent({onNavigate}:{onNavigate:(route:MoreDestination)=>void}){
- const group=(title:string,rows:MoreRow[])=><View style={{gap:9}} key={title}>
-  <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
+ const group=(title:string,rows:MoreRow[])=><View style={{gap:11}} key={title}>
+  <Text style={{fontSize:13,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <View style={{...flatCardSurface,borderRadius:radii.card,overflow:'hidden'}}>
-   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" feedback="darken"
+   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" feedback="darken" immediate
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
-    style={{minHeight:56,paddingHorizontal:15,paddingVertical:9,flexDirection:'row',
+    style={{minHeight:68,paddingHorizontal:16,paddingVertical:12,flexDirection:'row',
      alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
     <Icon size={22} color={colors.ink}/>
     <View style={{flex:1,gap:3}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{label}</Text>
-     <Text style={{fontSize:12.5,color:colors.muted}}>{subtitle}</Text>
+     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
+     <Text style={{fontSize:13,color:colors.muted,lineHeight:18}}>{subtitle}</Text>
     </View>
     <ChevronRight size={18} color={colors.quiet}/>
    </MatteAction>)}

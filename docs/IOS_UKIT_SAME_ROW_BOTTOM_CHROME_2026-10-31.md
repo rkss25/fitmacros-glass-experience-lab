@@ -1,3 +1,5 @@
+> **SUPERSEDED / HISTORICAL:** Current authority is [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md). Do not restore the split UIKit bar, detached Plus, accent navigation, or 52pt modal actions.
+
 # Native UIKit bottom chrome — same-row tabs + green Plus
 
 Status: **source implementation delivered; Xcode build, native runtime, iPhone optics and acceptance NOT TESTED**

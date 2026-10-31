@@ -7,13 +7,13 @@ test('SDK 58 native four-position navigation has a separate untinted glass Plus'
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- for(const name of ['today','insights','library','more'])
-  assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(layout,/<NativeTabs tintColor=\{neutralTint\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ for(const name of ['today','insights','log','library','more'])
+  assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|NativeGlassTabs/);
- assert.match(shell,/<NativeDetachedLogAction\//);
- assert.match(source('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
+ assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
  assert.match(source('app/(main)/_layout.tsx'),/return <Slot\/>/);
 });
 test('SDK 58 versions match the official bundled module map',()=>{
@@ -60,7 +60,7 @@ test('native metric periods, modal header geometry and four original navigation 
 test('separate neutral glass Plus is mounted without background tint',()=>{
  const shell=source('src/ui/Shell.tsx');
  const tabs=source('app/(main)/_layout.ios.tsx');
- assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.doesNotMatch(tabs,/prominent|FitmacrosBottomChrome/);
- assert.match(tabs,/navBlue/);
+ assert.match(tabs,/neutralTint/);
 });

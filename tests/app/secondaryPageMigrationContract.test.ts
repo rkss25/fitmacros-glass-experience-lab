@@ -25,16 +25,17 @@ test('unfinished static pages retain their product contract and adopt existing a
  }
  assert.match(src('app/resources.tsx'),/No support service or documentation link is implied/);
  assert.match(src('app/about.tsx'),/not your production account/);
- const simulator=src('app/(main)/simulator.tsx');
- assert.match(simulator,/\.\.\.flatCardSurface,borderRadius:26,padding:spacing\.xl/);
+ const simulator=src('app/simulator.tsx');
+ assert.match(simulator,/\.\.\.flatCardSurface,borderRadius:radii\.panel,padding:spacing\.lg/);
+ assert.match(simulator,/exportSimulatorPdf/);
  assert.doesNotMatch(simulator,/backgroundColor:cardFill/);
- assert.match(simulator,/Scenario editing and projections are not connected in this demo/);
 });
 test('protected navigation/modal/glass contracts remain distinct from secondary-page link semantics',()=>{
  const settings=src('src/ui/SettingsPage.tsx');
- const more=src('src/ui/MoreSheet.tsx');
+ const more=src('src/ui/MoreSheetContent.tsx');
+ const route=src('app/(main)/more.tsx');
  assert.match(settings,/kind="row" immediate label=\{title\}/);
- assert.match(more,/kind="row" surface="modal-card" feedback="darken"/);
- assert.match(more,/<FixedModal visible=\{visible\} title="More"/);
+ assert.match(more,/<MatteAction key=\{route\} label=\{'Open '\+label\} kind="row" feedback="darken" immediate/);
+ assert.match(route,/<MoreSheetContent onNavigate=\{route=>router\.push\(route\)\}\/>/);
  assert.doesNotMatch(settings,/useMattePress|usePressPop|<GlassSurface/);
 });

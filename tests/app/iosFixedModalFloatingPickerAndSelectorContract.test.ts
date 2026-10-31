@@ -14,7 +14,7 @@ test('FixedModal glass spans the centered control row and tapers softly below',(
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/paddingTop:contentInset/);
- assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
+ assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=78/);
  assert.match(geometry,/FIXED_MODAL_HEADER_HEIGHT=68/);
 });
 

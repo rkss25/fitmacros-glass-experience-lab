@@ -50,18 +50,18 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/cameraPhase==='waiting'/);
  assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
- assert.equal((modal.match(/<GlassControl/g)||[]).length,4);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
  assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
 
 test('native bottom Plus is a separate native glass button beside four routed tabs',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.doesNotMatch(layout,/<NativeTabs.Trigger name="log">/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(layout,/<NativeTabs.Trigger name="log"/);
  assert.match(layout,/hidden=\{logging.isOpen\}/);
- assert.match(source('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
- assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.doesNotMatch(shell,/NativeDetachedLogAction/);
 });
 test('selected date uses neutral interactive system glass material',()=>{
  const day=source('src/ui/DayCarousel.tsx');

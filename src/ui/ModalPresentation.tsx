@@ -247,7 +247,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  }),[drag,scrollAtTop,dismiss]);
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
- const headerActionSize=Platform.OS==='ios'?52:44;
+ const headerActionSize=44;
  const contentInset=headerHeight+16;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
  return <>

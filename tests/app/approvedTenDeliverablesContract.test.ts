@@ -36,7 +36,7 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.doesNotMatch(fixed,/borderBottomWidth:1,borderBottomColor:colors\.line/);
  assert.match(shell,/centeredHeaderOffset\(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT\)/);
  assert.match(fixed,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
+ assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=78/);
  assert.match(fixed,/headerHeight=Platform.OS==='ios'\?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT/);
  assert.match(fixed,/paddingTop:contentInset/);
  assert.match(fixed,/native-inline-discard-confirmation/);
@@ -47,7 +47,7 @@ test('native system tabs own the iOS bottom selection and period tabs use native
  const layout=code('app/(main)/_layout.ios.tsx');
  const shell=code('src/ui/Shell.tsx');
  const period=code('app/metric.tsx');
- assert.match(layout,/<NativeTabs tintColor=\{navBlue\}/);
+ assert.match(layout,/<NativeTabs tintColor=\{neutralTint\}/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
