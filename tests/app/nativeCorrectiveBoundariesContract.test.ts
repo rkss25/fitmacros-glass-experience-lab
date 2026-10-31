@@ -17,8 +17,9 @@ test('Copy and Move acquire one synchronous submission gate before invoking eith
 test('native camera asynchronous results cannot be delivered from invalidated sessions',()=>{
  const camera=source('src/ui/CameraCapture.tsx');
  assert.match(camera,/const mounted=useRef\(true\),session=useRef\(0\)/);
- assert.match(camera,/return \(\)=>\{mounted.current=false;session.current\+\+;\}/);
- assert.match(camera,/useEffect\(\(\)=>\{if\(Platform.OS==='ios'\)session.current\+\+;\},\[mode\]\)/);
+ assert.match(camera,/return \(\)=>\{mounted.current=false;invalidateSession\(\);\}/);
+ assert.match(camera,/const invalidateSession=useCallback\(\(\)=>\{session.current\+\+;\},\[\]\)/);
+ assert.match(camera,/useEffect\(\(\)=>\{if\(Platform.OS==='ios'\)invalidateSession\(\);\},\[mode,invalidateSession\]\)/);
  assert.match(camera,/!systemCameraPending.current&&!galleryPending.current/);
  assert.match(camera,/!result.canceled&&result.assets\[0\]&&mounted.current&&session.current===started/);
  assert.match(camera,/!picked.canceled&&picked.assets\[0\]&&mounted.current&&session.current===started/);
