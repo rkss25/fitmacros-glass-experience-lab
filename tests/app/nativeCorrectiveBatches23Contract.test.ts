@@ -35,12 +35,28 @@ test('native glass buttons own fluid deformation; no hand-spring on native path'
  assert.match(plus,/suppressLongPress onPress=\{onPress\}/);
  assert.match(action,/import \{Button,Host,RNHostView\} from '@expo\/ui\/swift-ui'/);
  assert.match(action,/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(action,/onLongPressGesture\(\(\)=>\{/);
+ assert.match(action,/onLongPressGesture\(nativeHoldOnly,0\.32\)/);
  assert.match(action,/accessibilityLabel\(label\)/);
  assert.doesNotMatch(action,/Animated|withSpring|scaleEffect|setTimeout/);
- assert.match(glass,/<NativeLiquidButton testID=\{testID\} label=\{label\}/);
+ assert.match(glass,/<Pressable testID={testID} accessibilityRole="button"/);
+ assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
+ assert.doesNotMatch(glass,/<NativeLiquidButton/);
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
  assert.match(shell,/transform:showNativeActionGlass\?undefined:/);
+});
+test('modal header Check stays within the same React Native 44pt geometry as X',()=>{
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const accent=src('src/ui/LiquidAccentAction.tsx');
+ const glass=src('src/ui/GlassSurface.tsx');
+ assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
+ assert.match(modal,/<GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>/);
+ assert.match(modal,/testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}/);
+ assert.match(modal,/disabled={confirmDisabled} size={44}/);
+ assert.match(accent,/style={{width:size,height:size,borderRadius:size\/2}}/);
+ assert.match(glass,/<Pressable testID={testID} accessibilityRole="button"/);
+ assert.match(glass,/style=\[\{minWidth:44,minHeight:44/);
+ assert.match(glass,/<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}/);
+ assert.doesNotMatch(glass,/<NativeLiquidButton|<Host|RNHostView/);
 });
 test('web and Android preserve previous primitive and all four application routes',()=>{
  const fallback=src('app/(main)/_layout.tsx');
@@ -59,4 +75,15 @@ test('native SwiftUI modifier owns hold gestures without JS timers or React refs
  assert.match(native,/const nativeHoldOnly=\(\)=>\{\};/);
  assert.match(native,/onLongPressGesture\(nativeHoldOnly,0\.32\)/);
  assert.doesNotMatch(native,/useRef|useCallback|Date\.now|setTimeout|Animated\.spring/);
+});
+
+test('iOS template PNGs use 24pt logical geometry at all device scales',()=>{
+ for(const name of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
+  for(const [suffix,px] of [['',24],['@2x',48],['@3x',72]] as const){
+   const img=readFileSync('assets/nav/'+name+suffix+'.png');
+   assert.equal(img.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+   assert.equal(img.readUInt32BE(16),px,name+suffix+' width');
+   assert.equal(img.readUInt32BE(20),px,name+suffix+' height');
+  }
+ }
 });

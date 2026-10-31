@@ -6,7 +6,6 @@ import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTin
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
-import {NativeLiquidButton} from './NativeLiquidButton';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -201,8 +200,10 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const [held,setHeld]=useState(false);
  const consumedHold=useRef(false);
  const [expansion]=useState(()=>new Animated.Value(0));
+ // Supported native GlassView owns its own tactile response; React Native owns
+ // the hit box and layout. Retain the existing spring only for fallback surfaces.
  const {scale,shine,trigger,release,cancel,runAction}=usePressPop({queueActions:true,
-  nativeGrowth:true,onRest:()=>{
+  nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
    if(held){setHeld(false);expansion.stopAnimation();expansion.setValue(0);}
   }});
  const grow=(expanded:boolean)=>{
@@ -219,16 +220,9 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const nativeLabel=Platform.OS==='ios'?
   (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
- // iOS 26 primary/check controls use a genuine SwiftUI glassProminent Button.
- // Its internal spring/deformation is native; never wrap it in Animated scale.
- if(canNativeGlass&&!reducedTransparency&&variant==='solidAccent'&&
-  typeof controlWidth==='number'&&controlWidth<=64&&typeof style?.height==='number'&&style.height<=64){
-  return <NativeLiquidButton testID={testID} label={label} onPress={onPress}
-   accent disabled={disabled} size={Math.max(44,controlWidth)}>
-   {children}
-  </NativeLiquidButton>;
- }
-
+ // A FixedModal check must stay in the same React Native 44pt layout slot as X.
+ // Never substitute a SwiftUI Host (which can remeasure its intrinsic button)
+ // here. GlassSurface itself mounts the real interactive native GlassView.
  const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>

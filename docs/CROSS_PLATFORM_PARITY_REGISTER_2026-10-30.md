@@ -134,7 +134,7 @@ Earlier entries in this register describing custom iOS `NativeScrubTabs` as acti
 | Bottom nav optical motion | Main NativeTabs and four unchanged routes | UIKit NativeTabs with original Lucide icon template PNGs | Existing Shell capsule/Plus and silver slide | Exact code and Vercel gates; optical/device QA NOT TESTED |
 | Independent Plus | NativeTabs.BottomAccessory | SwiftUI glassProminent Button and native spring, hold-release suppression | Existing LiquidAccentAction | Native placement above/inline may differ; device QA NOT TESTED |
 | Metric periods | NativePeriodTabs and app/metric | SwiftUI native Expo segmented control 44pt | Existing neutral 44pt silver track | No chart or date math change; device QA NOT TESTED |
-| Compact accent/Check | GlassControl solidAccent | Native SwiftUI glassProminent Button, no manual native scale | Existing RN feedback unchanged | Native device/bounce NOT TESTED |
+| Compact accent/Check | GlassControl solidAccent | React Native 44pt Pressable/GlassSurface with real native interactive GlassView; never SwiftUI Host in modal header | Existing RN feedback unchanged | Source corrected after screenshot; iPhone centering/feedback NOT TESTED |
 | Header glass | Shell persistent header | Native interactive GlassView, no manual parent scale | Existing bounded custom motion | Device native QA NOT TESTED |
 
 The previous 31 October custom Slot/NativeGlassTabs rows were a rejected source checkpoint, not accepted UI; never cite them as the current implemented owner. Exact UIKit optical fidelity takes precedence over unsupported adjacent iOS accessory geometry.

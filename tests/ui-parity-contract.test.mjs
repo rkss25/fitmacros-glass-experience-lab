@@ -41,6 +41,12 @@ expectRejected('cannot restore custom iOS period scrub','app/metric.tsx',
 expectRejected('cannot bring back old tab bar over native','src/ui/Shell.tsx',
  s=>s.replace("const visible=Platform.OS!=='ios'&&nav.some","const visible=nav.some"),
  'legacy bottom navigation must not render');
+expectRejected('cannot replace a shared React Native modal glass control with SwiftUI Host','src/ui/GlassSurface.tsx',
+ s=>s.replace('const material=<GlassSurface', 'const material=<NativeLiquidButton'),
+ 'SwiftUI Host must not replace shared React Native button geometry');
+expectRejected('cannot break symmetric modal Check width','src/ui/ModalPresentation.tsx',
+ s=>s.replace('disabled={confirmDisabled} size={44}', 'disabled={confirmDisabled} size={60}'),
+ 'FixedModal Check must keep exact 44pt geometry');
 expectRejected('cannot replace system glass button with custom motion','src/ui/NativeLiquidButton.ios.tsx',
  s=>s.replace("buttonStyle(accent?'glassProminent':'glass')","buttonStyle('bordered')"),
  'native SwiftUI button must own');

@@ -57,7 +57,7 @@ test('obsolete pilot pages and links are completely gone',()=>{
 test('native glass uses small press growth, without changing web fallback material',()=>{
  const glass=src('src/ui/GlassSurface.tsx');
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
- assert.match(glass,/nativeGrowth:true/);
+ assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
  assert.match(glass,/outputRange:\[1,1\.03\]/);
  assert.doesNotMatch(plus,/smallNativeGrowth/);
  assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);

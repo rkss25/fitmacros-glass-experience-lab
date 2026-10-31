@@ -59,12 +59,32 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native tab must preserve original book-open Lucide image');
  must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/file-sliders\.png"\)\}/,
   'native tab must preserve original file-sliders Lucide image');
+ for(const icon of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
+  for(const [suffix,expected] of [['',24],['@2x',48],['@3x',72]]){
+   const path='assets/nav/'+icon+suffix+'.png';
+   try{
+    const image=readFileSync(path);
+    if(image.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||
+     image.readUInt32BE(16)!==expected||image.readUInt32BE(20)!==expected)
+     errors.push(path+': native tab icon must use '+expected+'px '+(suffix||'1x')+' source');
+   }catch{errors.push(path+': native tab icon resolution asset missing');}
+  }
+ }
  mustNot('app\/(main)\/_layout.ios.tsx',/SlidingSelectionFill|Gesture\.Pan|withSpring|withTiming|<GlassView/,
   'native tab optics must not be implemented by another moving overlay');
  must('src/ui/Shell.tsx',/const visible=Platform.OS!=='ios'&&nav.some/,
   'legacy bottom navigation must not render over native iOS tabs');
- must('src/ui/GlassSurface.tsx',/<NativeLiquidButton testID=\{testID\}/,
-  'supported accent glass actions must use native SwiftUI button');
+ must('src/ui/GlassSurface.tsx',/nativeGrowth:!canNativeGlass\|\|reducedTransparency/,
+  'native glass press effects must be owned by the real GlassView material');
+ must('src/ui/GlassSurface.tsx',/<Pressable testID=\{testID\} accessibilityRole="button"/,
+  'shared glass actions must keep their React Native Pressable geometry');
+ mustNot('src/ui/GlassSurface.tsx',/<NativeLiquidButton|<Host|RNHostView/,
+  'SwiftUI Host must not replace shared React Native button geometry');
+ must('src/ui/ModalPresentation.tsx',/height:headerHeight,flexDirection:'row',alignItems:'center'/,
+  'FixedModal must preserve vertically centered symmetric action row');
+ must('src/ui/ModalPresentation.tsx',/disabled=\{confirmDisabled\} size=\{44\}/,
+  'FixedModal Check must keep exact 44pt geometry');
+
  must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
   'native Plus must mount a real SwiftUI glass button');
  must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,

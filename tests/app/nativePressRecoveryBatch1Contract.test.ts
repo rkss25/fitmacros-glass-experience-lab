@@ -26,7 +26,7 @@ test('glass actions retain native material, bounded growth and interruption reco
  const shell=source('src/ui/Shell.tsx');
  assert.match(press,/AppState\.addEventListener\('change'/);
  assert.match(press,/release\(\); \/\/ Restore after an action even if Pressable omitted/);
- assert.match(glass,/nativeGrowth:true,onRest:/);
+ assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency,onRest:/);
  assert.match(glass,/onTouchCancel=\{\(\)=>\{cancel\(\);grow\(false\);/);
  assert.match(glass,/outputRange:\[1,1\.03\]/);
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
