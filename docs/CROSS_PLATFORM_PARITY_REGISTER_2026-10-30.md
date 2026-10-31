@@ -113,3 +113,10 @@ Reference: `docs/NATIVE_SYSTEM_TABS_PILOT_2026-10-31.md`. No plus behavior or do
 | Removed | Both iOS native pilot routes, shared pilot visual components and their Pages links | No user data, app screens or domain logic removed | Source deletion verified |
 
 Earlier entries in this register describing custom iOS `NativeScrubTabs` as active are superseded; do not use their old numeric lens acceptance rules as current. See `docs/NATIVE_SYSTEM_NAVIGATION_INTEGRATION_2026-10-31.md`.
+
+## 31 October — corrective recovery Batch 1 source ledger (supersedes prior visual acceptance assumptions)
+| Role / owner | Consumers | Shared baseline and platform reason | Fallback/protected behavior | Evidence |
+| --- | --- | --- | --- | --- |
+| Matte press, `useMattePress` | `MetricTile` daily/Insights + `MatteAction` opt-in rows/options | Same approved one-plane silver darkening, iOS 60ms and other-platform 150ms minimum; reset on touch cancel, lost press-out, app background/focus loss | Persistent selections remain intentional; no new fills, fonts or transforms | Scoped source assertions; actual iOS/web/Android/PWA interaction NOT TESTED |
+| Glass press, `usePressPop` | `GlassControl`, Plus, header actions, flat icon owner | iOS native `GlassView` preserved; 1.03x glass action and subtle 1.03x/1.025x persistent header parent growth, Plus 1.04x; AppState/touch recovery | Existing non-iOS material/animation and Reduce Motion; no opacity animation over native glass | Scoped source assertions; true motion and on-device cancellation NOT TESTED |
+| Navigation/period controls | Same live NativeTabs/Expo segmented components | **No code changes in Batch 1**; user rejected replacement UI | Recovery requires separate approval, do not claim acceptance | Source boundary checked, visual FAIL by user report, native crash unknown |

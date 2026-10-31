@@ -1,5 +1,8 @@
 # Glass Lab — Current Shared UI Experience Contract
 
+**31 October 2026 user corrective supersession (Batch 1):** The system `NativeTabs`/accessory and SwiftUI period selector in §4 describe the *current source*, **not accepted final UI**. The user rejected their changed geometry, icons and visual presentation; separately approved Batches 2/3 must restore the previously approved 65pt + 62pt side-by-side navigation assembly, four Lucide icons and neutral 44pt period tabs **without losing native glass optics**. Do not preempt that later implementation in Batch 1. For Batch 1 the sole newly approved changes are shared opt-in matte tap recovery and observable native-glass-action growth/recovery: cancellation, lost press-out, queued navigation, app background/resume, controlled long holds, Reduce Motion and no new optical overlays. Glass `GlassView` remains genuinely native and non-iOS geometry/semantics remain unchanged. Device motion/visual acceptance is pending; see `docs/NATIVE_GLASS_CORRECTIVE_BATCH1_2026-10-31.md`.
+
+
 **Status:** ACTIVE design/semantic contract. **Authority:** newest explicit user approval, then `docs/ACTIVE_ENGINEERING_CONTRACT.md`, then this contract. **Applies to:** `rkss25/fitmacros-glass-experience-lab` across native iOS, Android, desktop/mobile browser and installed PWA. The source implementation and acceptance evidence must still be checked. This is not permission to redesign anything.
 
 ## 1. Approval-first change control

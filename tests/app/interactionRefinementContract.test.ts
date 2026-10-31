@@ -25,7 +25,7 @@ test('header shines behind only active action while entire pill scales',()=>{
  assert.match(shell,/activeHeaderAction/);
  assert.match(shell,/activeHeaderAction===action/);
  assert.match(shell,/header-action-pill/);
- assert.match(shell,/onPress=\{\(\)=>\{release\(\);handle\(action\);\}\}/);
+ assert.match(shell,/onPress=\{\(\)=>\{release\(\);if\(Platform\.OS==='ios'&&consumedHeaderHold\.current===action\)return;handle\(action\);\}\}/);
  assert.doesNotMatch(shell,/runHeaderAction/);
  assert.doesNotMatch(shell,/notice==='share'/);
  assert.doesNotMatch(shell,/halo=\{false\} shine=\{shine\}/);

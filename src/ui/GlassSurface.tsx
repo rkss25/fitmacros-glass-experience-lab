@@ -197,11 +197,13 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;
 }){
  const reducedTransparency=useReduceTransparency();
- const {scale,shine,trigger,release,runAction}=usePressPop({queueActions:true,
-  nativeGrowth:true});
  const [held,setHeld]=useState(false);
  const consumedHold=useRef(false);
  const [expansion]=useState(()=>new Animated.Value(0));
+ const {scale,shine,trigger,release,cancel,runAction}=usePressPop({queueActions:true,
+  nativeGrowth:true,onRest:()=>{
+   if(held){setHeld(false);expansion.stopAnimation();expansion.setValue(0);}
+  }});
  const grow=(expanded:boolean)=>{
   setHeld(expanded);
   Animated.spring(expansion,{toValue:expanded?1:0,friction:expanded?12:10,
@@ -234,6 +236,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   delayLongPress={Platform.OS==='ios'?360:450}
   onPressIn={()=>{consumedHold.current=false;trigger();}}
   onPressOut={()=>{release();if(held)grow(false);}}
+  onTouchCancel={()=>{cancel();grow(false);consumedHold.current=false;}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
   {canNativeGlass&&!reducedTransparency?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,

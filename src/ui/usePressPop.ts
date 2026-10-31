@@ -1,5 +1,5 @@
-import {useEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Platform} from 'react-native';
+import {useCallback,useEffect,useRef,useState} from 'react';
+import {AccessibilityInfo,Animated,AppState,Platform} from 'react-native';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 
 /** Shared glass-only touch response: preserve an observable bloom on a quick tap.
@@ -61,7 +61,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
   if(delay===0)reset();
   else releaseTimer.current=setTimeout(()=>{releaseTimer.current=null;reset();},delay);
  };
- const cancel=()=>{
+ const cancel=useCallback(()=>{
   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
   if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
   for(const timer of queuedTimers.current)clearTimeout(timer);
@@ -71,32 +71,27 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
   scale.stopAnimation();shine.stopAnimation();
   scale.setValue(1);shine.setValue(0);
   onRestRef.current?.();
- };
- // System share sheets and browser popup focus shifts can swallow onPressOut.
- // Do not leave the shared controller in a stale pressed state on focus loss.
- useEffect(()=>{
-  if(Platform.OS!=='web'||typeof window==='undefined')return;
-  const recover=()=>{
-   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
-   if(actionTimer.current){clearTimeout(actionTimer.current);actionTimer.current=null;}
-   for(const timer of queuedTimers.current)clearTimeout(timer);
-   queuedTimers.current.clear();
-   pressedAt.current=0;
-   scale.stopAnimation();shine.stopAnimation();
-   scale.setValue(1);shine.setValue(0);
-   onRestRef.current?.();
-  };
-  const onBlur=()=>recover();
-  const onHidden=()=>{if(document.visibilityState==='hidden')recover();};
-  window.addEventListener('blur',onBlur);
-  document.addEventListener('visibilitychange',onHidden);
-  return ()=>{window.removeEventListener('blur',onBlur);
-   document.removeEventListener('visibilitychange',onHidden);};
  },[scale,shine]);
+ // Shared recovery: screen/share focus loss and app background must not leave
+ // native glass or its outer press scale latched. Native material stays native.
+ useEffect(()=>{
+  if(Platform.OS==='web'){
+   if(typeof window==='undefined')return;
+   const onBlur=()=>cancel();
+   const onHidden=()=>{if(document.visibilityState==='hidden')cancel();};
+   window.addEventListener('blur',onBlur);
+   document.addEventListener('visibilitychange',onHidden);
+   return ()=>{window.removeEventListener('blur',onBlur);
+    document.removeEventListener('visibilitychange',onHidden);};
+  }
+  const sub=AppState.addEventListener('change',state=>{if(state!=='active')cancel();});
+  return ()=>sub.remove();
+ },[cancel]);
  const runAction=(action:()=>void)=>{
   if(!pressedAt.current)trigger(); // accessibility activation without touch down
   if(!queueActions&&actionTimer.current)clearTimeout(actionTimer.current);
   const delay=remaining();
+  release(); // Restore after an action even if Pressable omitted onPressOut.
   if(delay===0)action();
   else if(queueActions){
    const timer=setTimeout(()=>{queuedTimers.current.delete(timer);action();},delay);

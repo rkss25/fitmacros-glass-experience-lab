@@ -19,7 +19,7 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
  const reduceTransparency=useReduceTransparency();
  const useSystemGlass=nativeGlass&&!reduceTransparency;
  const consumedHold=useRef(false);
- const {scale,shine,trigger,release,runAction}=usePressPop({nativeGrowth:true});
+ const {scale,shine,trigger,release,cancel,runAction}=usePressPop({nativeGrowth:true});
  const smallNativeGrowth=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.04],extrapolate:'clamp'});
 
  return <Pressable testID={testID} accessible accessibilityRole="button"
@@ -34,6 +34,7 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
   delayLongPress={320}
   pressRetentionOffset={{top:32,bottom:32,left:32,right:32}}
   onPressOut={release}
+  onTouchCancel={()=>{cancel();consumedHold.current=false;}}
   onPress={()=>{if(!consumedHold.current)runAction(onPress);}}
   style={{width:size,height:size,borderRadius:size/2,opacity:disabled?0.4:1}}>
   {useSystemGlass?

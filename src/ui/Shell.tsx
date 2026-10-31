@@ -275,6 +275,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    delayLongPress={360}
    // A long hold never invokes an action on release or transforms the capsule.
    onPressOut={release}
+   onTouchCancel={()=>{consumedHeaderHold.current=null;cancel();}}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
    style={buttonStyle}>
    {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
@@ -286,7 +287,9 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
-   transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
+   transform:showNativeActionGlass?[{scaleX:scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'})},
+    {scaleY:scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.025],extrapolate:'clamp'})}]:
+    [{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}

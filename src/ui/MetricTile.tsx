@@ -41,7 +41,7 @@ export function MetricTile(props:Props){
  return <InsightMetricTile {...props}/>;
 }
 function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay}:Props){
- const {color:pressedFill,trigger,release,runAction}=useMattePress();
+ const {color:pressedFill,trigger,release,cancel,runAction}=useMattePress();
  const dateEntrance=useDateEntrance(selectedDay);
  const color=metricColor(metric),unit=metricUnit(metric);
  const track=nutrientTracks[metric as keyof typeof nutrientTracks]??'#E6ECF8';
@@ -49,7 +49,7 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
  return <View style={{width:'100%',height:widgetHeight.daily}}>
   <AnimatedPressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
-   onPressIn={trigger} onPressOut={release} onPress={()=>{if(onPress)runAction(onPress);}}
+   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel} onPress={()=>{if(onPress)runAction(onPress);}}
    style={{...flatCardSurface,backgroundColor:pressedFill,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
    <Animated.View style={{flex:1,justifyContent:'space-between',...dateEntrance}}>
@@ -81,7 +81,7 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
 function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,onPress,
  macroEntries=[]}:Props){
  const router=useRouter();
- const {color:pressedFill,trigger,release,runAction}=useMattePress();
+ const {color:pressedFill,trigger,release,cancel,runAction}=useMattePress();
  const color=metricColor(metric),unit=metricUnit(metric);
  const combo=metric==='combined_macros';
  const days=weekDates(selectedDay??dateKey());
@@ -92,7 +92,7 @@ function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,on
  return <View style={{width:'100%',height}}>
   <AnimatedPressable testID={'metric-insights-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' insights'}
-   onPressIn={trigger} onPressOut={release} onPress={()=>runAction(open)}
+   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel} onPress={()=>runAction(open)}
    style={{...flatCardSurface,backgroundColor:pressedFill,flex:1,
     paddingHorizontal:spacing.md,paddingVertical:spacing.md,justifyContent:'space-between'}}>
    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>

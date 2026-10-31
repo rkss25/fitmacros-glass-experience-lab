@@ -1,5 +1,8 @@
 # Glass Lab — Durable Current Decisions
 
+**31 October corrective decision supersession:** The table's iOS NativeTabs, SF icon/accessory and SwiftUI period entries describe **source currently shipped, not visual approval**. The user expressly rejected the geometry/icon/control redesign while accepting the new system Liquid Glass optical quality. Batch 1 is limited to shared interaction feedback lifecycle and native glass-action growth/recovery; restoring navigation and period structure requires separately scoped Batches 2/3. No silent compromise to Apple optics or approved layout is authorized. See `docs/NATIVE_GLASS_CORRECTIVE_BATCH1_2026-10-31.md`.
+
+
 **Status:** Current decision register, updated 30 October 2026. New explicit user approvals override this register. Historical full register is preserved at `docs/archive/DECISIONS_THROUGH_2026-10-24.md`; it is not active execution authority. Verify live `main` and `docs/ACTIVE_ENGINEERING_CONTRACT.md`.
 
 | Decision | Current rule | Evidence / supersession |

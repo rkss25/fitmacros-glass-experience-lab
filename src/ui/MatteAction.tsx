@@ -32,14 +32,14 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  // One shared owner. A selected option paints the SAME material as a tap.
  // Persistent choices have no release timer; dismissing choices use tap mode.
  const selectedFill=feedback!=='none'&&kind==='selection'&&isSelected;
- const {color,trigger,release,runAction}=useMattePress(150,rest,pressed,pressMode,selectedFill);
+ const {color,trigger,release,cancel,runAction}=useMattePress(150,rest,pressed,pressMode,selectedFill);
  const tap=feedback!=='none'&&pressMode==='tap';
  const nativeTapStyle=Platform.OS==='web'&&feedback!=='none'?
   ({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):undefined;
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
   disabled={disabled} onPressIn={tap?trigger:undefined}
-  onPressOut={tap?release:undefined}
+  onPressOut={tap?release:undefined} onTouchCancel={tap?cancel:undefined}
   onPress={()=>immediate||!tap?onPress():runAction(onPress)}
   style={[kind==='row'&&feedback==='darken'?{borderRadius:radii.field,overflow:'hidden'}:null,
    (kind==='row'||kind==='selection')&&surface==='floating'&&indicatorSize===undefined?

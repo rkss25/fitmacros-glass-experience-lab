@@ -1,5 +1,8 @@
 # Glass Lab — Current Session Entry and Handoff
 
+**31 October 2026 — active corrective recovery, Batch 1 only:** User approved shared matte-card feedback restoration and subtle iOS glass-action growth/recovery, with native crash investigation read-only. Implemented in source via `useMattePress`, `usePressPop`, `MetricTile`, `MatteAction`, `GlassSurface`, `LiquidPlusAction.ios`, and persistent header control in `Shell`. The user **has not approved** the current iOS `NativeTabs` geometry, SF icon substitutions, stacked Plus or SwiftUI segmented period design. They are defects reserved for separately approved Batch 2/3; do not undo Apple's approved glass optics. No bottom-navigation/period-tab code was changed in Batch 1. iOS build, device crash fix, native motion and user visual review require independent evidence. See `docs/NATIVE_GLASS_CORRECTIVE_BATCH1_2026-10-31.md`.
+
+
 **31 October 2026 production navigation change:** iOS four main routes moved under `app/(main)` with native SDK 57 `NativeTabs`; separate Plus lives in `NativeTabs.BottomAccessory` and still opens logging. On iPhone verify actual optical pill on tap/hold, regular-vs-inline Plus placement, route lifecycle, period SwiftUI segmented control, 3–4% glass-action growth, dark/Reduce Motion/Transparency/VoiceOver. Two obsolete pilot pages removed. Web/PWA/Android custom navigation stays. Native executable build/device evidence **NOT TESTED**; do not equate source checks with a verified installation. See `docs/NATIVE_SYSTEM_NAVIGATION_INTEGRATION_2026-10-31.md`.
 
 **Updated 30 October 2026.** This is a continuity index, never an implementation order or a substitute for live GitHub verification.

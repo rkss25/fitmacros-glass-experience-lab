@@ -71,7 +71,8 @@ test('header pill uses shared glass recovery on normal release, interruption and
  assert.match(hook,/onRest\?:\(\)=>void/);
  assert.match(hook,/start\(\(\{finished\}\)=>\{if\(finished\)finishRest\(\);\}\)/);
  assert.match(hook,/onRestRef\.current\?\.\(\)/);
- assert.match(hook,/const onBlur=\(\)=>recover\(\)/);
+ assert.match(hook,/const onBlur=\(\)=>cancel\(\)/);
+ assert.match(hook,/AppState\.addEventListener\('change'/);
  assert.match(hook,/pressedAt\.current=0;/);
  assert.match(shell,/nativeGrowth:true,onRest:\(\)=>setActiveHeaderAction\(null\)/);
  assert.match(shell,/registerDismissRecovery\(\(\)=>cancelRef\.current\(\)\)/);
