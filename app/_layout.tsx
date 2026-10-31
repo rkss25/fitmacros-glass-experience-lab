@@ -19,6 +19,7 @@ function Routes(){
    <Stack.Screen name="metric" options={transitions.detailPage}/>
    <Stack.Screen name="food-log" options={transitions.detailPage}/>
    <Stack.Screen name="manual" options={transitions.detailPage}/>
+   <Stack.Screen name="simulator" options={transitions.detailPage}/>
    <Stack.Screen name="settings" options={transitions.detailPage}/>
    <Stack.Screen name="profile" options={transitions.detailPage}/>
    <Stack.Screen name="library/[category]" options={transitions.detailPage}/>

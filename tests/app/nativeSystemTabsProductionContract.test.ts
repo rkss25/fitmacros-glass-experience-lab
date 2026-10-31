@@ -4,25 +4,25 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('real iOS home destinations use system-native tabs, not a custom lens',()=>{
+test('real iOS native tab bar contains five system-managed destinations',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
- for(const key of ['today','insights','library','simulator'])
+ assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ for(const key of ['today','insights','log','library','more'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
- assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,4); // Four real UIKit routes; Plus is independently floating.
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
  assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
-test('detached native Plus stays outside UIKit navigation, with no accessory row or fake tab',()=>{
+test('Log Food and More are routed without a second native tab bar',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- const fab=src('src/ui/NativeDetachedLogAction.ios.tsx');
+ const log=src('app/(main)/log.tsx');
+ const more=src('app/(main)/more.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.doesNotMatch(layout,/prominent disabled|log-food-action|BottomAccessory|plus-accent/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.match(fab,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
- assert.match(fab,/onPress=\{\(\)=>logging.open\(\)\}/);
- assert.match(shell,/<PersistentBottomNav\/><NativeDetachedLogAction\/>/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(log,/router.replace\(returnRoute\)/);
+ assert.match(more,/MoreSheetContent onNavigate/);
+ assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('period tabs use system segmented control and retain neutral semantic selections',()=>{
@@ -35,14 +35,12 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(detail,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });
-test('routes keep real application content on every platform',()=>{
- for(const key of ['today','insights','library','simulator']){
-  assert.ok(existsSync('app/(main)/'+key+'.tsx'),key+' route absent');
-  assert.ok(!existsSync('app/'+key+'.tsx'),key+' duplicate root route');
+test('routes keep application content; Simulator lives under More as a detail route',()=>{
+ for(const key of ['today','insights','library','more'])
   assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
- }
+ assert.match(src('app/simulator.tsx'),/from '..\/src\//);
  assert.match(src('app/(main)/_layout.tsx'),/return <Slot\/>/);
- assert.match(src('app/_layout.tsx'),/<Stack.Screen name="\(main\)"/);
+ assert.match(src('app/_layout.tsx'),/<Stack.Screen name="simulator"/);
  assert.equal(JSON.parse(src('package.json')).dependencies['@expo/ui'],'~58.0.25');
 });
 test('obsolete pilot pages and links are completely gone',()=>{

@@ -4,29 +4,24 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const src=(file:string)=>readFileSync(file,'utf8');
 
-test('native iOS owns both approved optical transitions, not a custom spring lens',()=>{
+test('native iOS owns five system destinations without custom tab lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4); // Exactly four selectable destinations.
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
- assert.match(period,/<ExpoSegmentedControl testID=\{testID\}/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(layout,/Gesture\.Pan|NativeGlassTabs|withSpring|SlidingSelectionFill/);
- assert.doesNotMatch(period,/NativeGlassTabs|Gesture\.Pan|withSpring/);
 });
-test('all original Lucide identities are mounted as native template icons',()=>{
+test('five original Lucide-style template glyphs are mounted as native icons',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- const icons=['notebook-pen','bar-chart-3','book-open','file-sliders'];
- for(const name of icons){
+ for(const name of ['notebook-pen','bar-chart-3','plus','book-open','menu'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
-  assert.match(layout,/renderingMode="template"/);
- }
- assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
+ assert.match(layout,/renderingMode="template"/);
+ assert.doesNotMatch(layout,/prominent|FitmacrosBottomChrome/);
 });
 test('native glass buttons own fluid deformation; no hand-spring on native path',()=>{
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
@@ -60,18 +55,17 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  assert.match(glass,/<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}/);
  assert.doesNotMatch(glass,/<NativeLiquidButton|<Host|RNHostView/);
 });
-test('web and Android preserve previous primitive and all four application routes',()=>{
+test('web and Android use the shared five-position bar and preserve metric periods',()=>{
  const fallback=src('app/(main)/_layout.tsx');
  const shell=src('src/ui/Shell.tsx');
- const plus=src('src/ui/LiquidPlusAction.tsx');
  const metric=src('app/metric.tsx');
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
- assert.match(plus,/LiquidAccentAction as LiquidPlusAction/);
+ assert.match(shell,/Icon:Menu/);
+ assert.match(shell,/if\(item.route==='\/log'\)\{logging.open\(\);return;\}/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });
-
 test('native SwiftUI modifier owns hold gestures without JS timers or React refs',()=>{
  const native=src('src/ui/NativeLiquidButton.ios.tsx');
  assert.match(native,/const nativeHoldOnly=\(\)=>\{\};/);

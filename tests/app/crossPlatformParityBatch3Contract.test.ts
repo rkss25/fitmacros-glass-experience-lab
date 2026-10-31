@@ -44,7 +44,7 @@ test('Streak and demo-history state still use one shared canonical implementatio
 });
 
 test('Simulator native and browser use the exact same canonical A4 report source',()=>{
- const screen=readFileSync('app/(main)/simulator.tsx','utf8');
+ const screen=readFileSync('app/simulator.tsx','utf8');
  const adapter=readFileSync('src/ui/simulatorPdfExport.ts','utf8');
  const report=readFileSync('src/ui/simulatorReport.ts','utf8');
  const deps=JSON.parse(readFileSync('package.json','utf8')).dependencies;

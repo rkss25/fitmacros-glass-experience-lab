@@ -3,21 +3,17 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
-test('SDK 58 owns four UIKit tabs while Plus floats independently with true Apple glass',()=>{
+test('SDK 58 native five-position navigation has no detached overlaid Plus',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
- const fab=source('src/ui/NativeDetachedLogAction.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
- for(const name of ['today','insights','library','simulator'])
+ assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ for(const name of ['today','insights','log','library','more'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|plus-accent|NativeGlassTabs/);
- assert.match(fab,/BUTTON_SIZE=64/);
- assert.match(fab,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
- assert.match(fab,/onPress=\{\(\)=>logging.open\(\)\}/);
- assert.match(shell,/<PersistentBottomNav\/><NativeDetachedLogAction\/>/);
- assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|NativeGlassTabs/);
+ assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
+ assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
  assert.match(source('app/(main)/_layout.tsx'),/return <Slot\/>/);
 });
 test('SDK 58 versions match the official bundled module map',()=>{
@@ -52,26 +48,19 @@ test('tracked iOS native target supports iOS 27 scene lifecycle',()=>{
  assert.match(app,/ExpoReactNativeFactoryProvider/);
  assert.doesNotMatch(source('app.json'),/enableSceneSupport/);
 });
-test('native metric periods, modal header geometry, and four Lucide glyphs are preserved',()=>{
+test('native metric periods, modal header geometry and five original navigation glyphs are preserved',()=>{
+ const layout=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
- const layout=source('app/(main)/_layout.ios.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- for(const name of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
+ for(const name of ['notebook-pen','bar-chart-3','plus','book-open','menu'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
- }
 });
-
-test('standalone green Plus is an original native tinted glass control without obsolete raster art',()=>{
- const fab=source('src/ui/NativeDetachedLogAction.ios.tsx');
- const plus=source('src/ui/LiquidPlusAction.ios.tsx');
- const native=source('src/ui/NativeLiquidButton.ios.tsx');
- assert.match(fab,/<Plus color="#FFFFFF" size=\{28\}/);
- assert.match(plus,/<NativeLiquidButton testID=\{testID\} label=\{label\}/);
- assert.match(native,/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(native,/tint\(colors.accent\)/);
- assert.ok(!existsSync('assets/nav/plus-accent.png'));
- assert.ok(!existsSync('assets/nav/plus-accent@2x.png'));
- assert.ok(!existsSync('assets/nav/plus-accent@3x.png'));
+test('legacy accent Plus implementation is not mounted on native or shared bottom bars',()=>{
+ const shell=source('src/ui/Shell.tsx');
+ const tabs=source('app/(main)/_layout.ios.tsx');
+ assert.doesNotMatch(shell,/<NativeDetachedLogAction|<LiquidPlusAction/);
+ assert.doesNotMatch(tabs,/prominent|FitmacrosBottomChrome/);
+ assert.match(tabs,/colors.ink/);
 });

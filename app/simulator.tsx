@@ -1,18 +1,20 @@
 import React,{useMemo,useRef,useState} from 'react';
+import {useRouter} from 'expo-router';
 import {Alert,Platform,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
-import {useAppearance} from '../../src/ui/appearance';
-import {useDemo} from '../../src/data/demo';
-import type {Activity as ActivityLevel} from '../../src/domain/types';
-import {dateKey,targetsForDay} from '../../src/domain/logic';
-import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../../src/domain/scenarioProjection';
-import {Shell,ScreenHeader} from '../../src/ui/Shell';
-import {ProjectionPathChart} from '../../src/ui/ProjectionPathChart';
-import {exportSimulatorPdf} from '../../src/ui/simulatorPdfExport';
-import {FixedModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
-import {ChoiceOptions,Field} from '../../src/ui/kit';
-import {MatteAction} from '../../src/ui/MatteAction';
-import {colors,flatCardSurface,spacing,radii} from '../../src/ui/tokens';
+import {useAppearance} from '../src/ui/appearance';
+import {useDemo} from '../src/data/demo';
+import type {Activity as ActivityLevel} from '../src/domain/types';
+import {dateKey,targetsForDay} from '../src/domain/logic';
+import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../src/domain/scenarioProjection';
+import {Shell} from '../src/ui/Shell';
+import {PageHeader} from '../src/ui/PageHeader';
+import {ProjectionPathChart} from '../src/ui/ProjectionPathChart';
+import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
+import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
+import {ChoiceOptions,Field} from '../src/ui/kit';
+import {MatteAction} from '../src/ui/MatteAction';
+import {colors,flatCardSurface,spacing,radii} from '../src/ui/tokens';
 
 const activityOptions=[
  {value:'sedentary',label:'Sedentary'},{value:'light',label:'Light'},
@@ -113,6 +115,7 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
  </FixedModal>;
 }
 export default function Simulator(){
+ const router=useRouter();
  useAppearance();
  const {state}=useDemo();
  const currentTargets=useMemo(()=>targetsForDay(state.targets,dateKey()),[state.targets]);
@@ -167,8 +170,7 @@ export default function Simulator(){
   }
  };
  return <Shell active="/simulator" stickyHeader={progress=>
-  <ScreenHeader route="/simulator" title="Simulator" subtitle="Scenarios & Projections"
-   progress={progress} actions={['share','notifications','settings']}/>}>
+  <PageHeader title="Simulator" progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/more')} backPreviewLabel="More"/>}>
   <View style={{gap:spacing.lg}}>
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>

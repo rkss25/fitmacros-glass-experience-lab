@@ -46,57 +46,37 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
   'the extra UIKit bottom accessory glass row must be removed');
  const nativeTabSource=src('app/(main)/_layout.ios.tsx');
- if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==4)
-  errors.push('iOS native tabs must own exactly four selectable routes');
- mustNot('app\/(main)\/_layout.ios.tsx',/prominent disabled|log-food-action|plus-accent|BottomAccessory|LogFoodAccessory|usePlacement\(/,
-  'the old fifth tab, green raster artwork and second accessory row must not return');
- if(existsSync('app/(main)/log-food-action.tsx'))errors.push('obsolete fifth-tab route must be removed');
- for(const suffix of ['', '@2x','@3x']){
-  if(existsSync('assets/nav/plus-accent'+suffix+'.png'))errors.push('obsolete green Plus raster still in repo: '+suffix);
- }
- must('app/(main)/_layout.ios.tsx',/hidden=\{nativeChrome\}/,
-  'compact iPhone native tab bar should be hidden only when full UIKit chrome is linked');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/requireOptionalNativeModule\('FitmacrosBottomChrome'\)/,
-  'native module availability must gate hiding system NativeTabs');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/<NativeBottomChrome style=\{\{width:'100%',height:112\}\}/,
-  'compact iOS navigation must use native UIKit tab-and-button view');
- must('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/UIButton.Configuration.prominentGlass\(\)/,
-  'Plus must use Apple UIKit accent glass, not a tab bitmap');
- must('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/private let tabBar = UITabBar\(\)/,
-  'four items must render through genuine public UIKit tab bar');
- mustNot('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/object_setClass|method_exchangeImplementations|swizzle/,
-  'no private UIKit mutation or runtime swizzling');
-  must('src/ui/Shell.tsx',/<PersistentBottomNav\/><NativeDetachedLogAction\/>/,
-  'the independent native Plus must mount in the existing persistent chrome layer');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/<LiquidPlusAction label="Log food" testID="today-log-food"/,
-  'native Plus must be a standalone labeled action, not a tab');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/onPress=\{\(\)=>logging.open\(\)\}/,
-  'detached Plus must invoke the existing logging action once');
- must('src/ui/NativeDetachedLogAction.ios.tsx',/BUTTON_SIZE=64/,
-  'detached Plus must use the approved 64pt native control');
- must('src/ui/NativeDetachedLogAction.tsx',/return null/,
-  'web/PWA/Android must not render duplicate detached Plus');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="today">/,
-  'Logs must remain a real native-tab destination');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="simulator">/,
-  'Simulator must remain a real native-tab destination');
- must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/notebook-pen\.png"\)\}/,
-  'native tab must preserve original notebook-pen Lucide image');
- must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/bar-chart-3\.png"\)\}/,
-  'native tab must preserve original bar-chart-3 Lucide image');
- must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/book-open\.png"\)\}/,
-  'native tab must preserve original book-open Lucide image');
- must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/file-sliders\.png"\)\}/,
-  'native tab must preserve original file-sliders Lucide image');
- for(const icon of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
+ if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==5)
+  errors.push('iOS must own exactly five system-native tab positions');
+ for(const name of ['today','insights','log','library','more'])
+  if(!nativeTabSource.includes('<NativeTabs.Trigger name="'+name+'">'))
+   errors.push('missing native tab '+name);
+ if(/prominent|nativeChrome|BottomAccessory|FitmacrosBottomChrome/.test(nativeTabSource))
+  errors.push('no custom tab bar, prominent action or separate accessory');
+ must('app/(main)/_layout.ios.tsx',/hidden=\{logging.isOpen\}/,
+  'native tab bar must hide while Log Food modal is open');
+ must('app/(main)/log.tsx',/logging.open\(\)/,'center native Log route opens existing Log Food modal');
+ must('app/(main)/more.tsx',/MoreSheetContent onNavigate/,'More must be a real destination');
+ must('src/ui/Shell.tsx',/Icon:Menu/,'More must use Lucide Menu');
+ must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
+ mustNot('src/ui/Shell.tsx',/<NativeDetachedLogAction\//,'no duplicate iOS bottom bar');
+ must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
+ must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');
+ must('app/(main)/insights.tsx',/label:'Edit Widgets'/,'Insights menu edits existing widgets');
+ must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="tabHighlight"/,
+  'selected day must use neutral native glass');
+ must('app/simulator.tsx',/exportSimulatorPdf/,'Simulator must remain accessible under More');
+ for(const icon of ['notebook-pen','bar-chart-3','plus','book-open','menu']){
+  if(!nativeTabSource.includes('assets/nav/'+icon+'.png'))
+   errors.push('missing original navigation icon '+icon);
   for(const [suffix,expected] of [['',24],['@2x',48],['@3x',72]]){
    const path='assets/nav/'+icon+suffix+'.png';
    try{
     const image=readFileSync(path);
     if(image.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||
      image.readUInt32BE(16)!==expected||image.readUInt32BE(20)!==expected)
-     errors.push(path+': native tab icon must use '+expected+'px '+(suffix||'1x')+' source');
-   }catch{errors.push(path+': native tab icon resolution asset missing');}
+     errors.push(path+': native icon must use '+expected+'px source');
+   }catch{errors.push(path+': native icon asset missing');}
   }
  }
  mustNot('app\/(main)\/_layout.ios.tsx',/SlidingSelectionFill|Gesture\.Pan|withSpring|withTiming|<GlassView/,
@@ -157,7 +137,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'selected metric date is not shared across platforms');
  must('src/ui/simulatorPdfExport.ts',/const html=simulatorPrintHtml\(report\)/,
   'Simulator web and native must use one A4 report source');
- mustNot('app/(main)/simulator.tsx',/Share Outlook|Share\.share\(/,
+ mustNot('app/simulator.tsx',/Share Outlook|Share\.share\(/,
   'retired Simulator text sharing or divergent label reintroduced');
  return errors;
 }

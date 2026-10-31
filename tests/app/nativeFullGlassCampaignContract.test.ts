@@ -54,28 +54,23 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
 
-test('detached native Plus is not a fifth tab and uses native accent tint',()=>{
+test('native bottom Plus is a real center tab route without a floating duplicate',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
- const fab=source('src/ui/NativeDetachedLogAction.ios.tsx');
- const plus=source('src/ui/LiquidPlusAction.ios.tsx');
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.doesNotMatch(layout,/prominent disabled|log-food-action|plus-accent|BottomAccessory/);
- assert.match(fab,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
- assert.match(fab,/onPress=\{\(\)=>logging.open\(\)\}/);
- assert.match(plus,/<NativeLiquidButton testID=\{testID\} label=\{label\}/);
- assert.match(source('src/ui/NativeLiquidButton.ios.tsx'),/tint\(colors.accent\)/);
+ const shell=source('src/ui/Shell.tsx');
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(layout,/<NativeTabs.Trigger name="log">/);
+ assert.match(layout,/hidden=\{logging.isOpen\}/);
+ assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.doesNotMatch(shell,/<NativeDetachedLogAction|<LiquidPlusAction/);
 });
-
-test('date selection retains native tinted material and React Native navigation by explicit user choice',()=>{
+test('selected date uses neutral interactive system glass material',()=>{
  const day=source('src/ui/DayCarousel.tsx');
  const glass=source('src/ui/GlassSurface.tsx');
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
  assert.match(day,/PanResponder\.create/);
  assert.match(day,/Animated\.spring\(highlight/);
- assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.match(glass,/isInteractive=\{interactive\}/);
 });
-
 test('native sheet/header migration blockers remain protected until physical-device evidence',()=>{
  const shell=source('src/ui/Shell.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');

@@ -17,9 +17,10 @@ import {displayNumber} from '../../src/ui/metricMath';
 import {NutrientTotalsSheet} from '../../src/ui/NutritionFacts';
 import {FoodDetailsSheet} from '../../src/ui/FoodDetailsSheet';
 import {MatteAction} from '../../src/ui/MatteAction';
-import {FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
+import {FixedModal,FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
 import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
+import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
 import {useLogging} from '../../src/ui/LoggingModal';
 import {colors,spacing} from '../../src/ui/tokens';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
@@ -50,6 +51,7 @@ function Diary({initialDay}:{initialDay:string}){
  const [moveChoice,setMoveChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
+ const [datePickerOpen,setDatePickerOpen]=useState(false),[clearDayOpen,setClearDayOpen]=useState(false);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
  const copySheet=useFixedModalRetention(copyMealChoice);
  const moveSheet=useFixedModalRetention(moveChoice);
@@ -92,7 +94,12 @@ function Diary({initialDay}:{initialDay:string}){
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
-  actions={['share','notifications','settings']}/>}>
+  actions={['share','notifications','more']}
+  menuActions={[
+   {label:'Edit Widgets',onPress:()=>setManage(true)},
+   {label:'Go to Date',onPress:()=>setDatePickerOpen(true)},
+   {label:'Clear Day',onPress:()=>setClearDayOpen(true),destructive:true}
+  ]}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>
@@ -140,6 +147,26 @@ function Diary({initialDay}:{initialDay:string}){
    <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
   </MatteAction>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
+  <GoToDateSheet key={selected} visible={datePickerOpen} selected={selected}
+   onClose={()=>setDatePickerOpen(false)} onSelect={setSelected}/>
+  <FixedModal visible={clearDayOpen} title="Clear Day" rightAction="none"
+   onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
+   <View style={{gap:16}}>
+    <Text style={{fontSize:16,lineHeight:23,color:colors.ink}}>
+     {entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
+    </Text>
+    <MatteAction kind="row" immediate label="Cancel Clear Day"
+     onPress={()=>setClearDayOpen(false)} style={{minHeight:48,alignItems:'center',justifyContent:'center'}}>
+     <Text style={{fontSize:16,color:colors.ink}}>Cancel</Text>
+    </MatteAction>
+    {entries.length>0&&<MatteAction kind="row" immediate label="Confirm Clear Day"
+     onPress={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}
+     style={{minHeight:50,alignItems:'center',justifyContent:'center',borderRadius:14,
+      backgroundColor:colors.danger}}>
+     <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Clear Day</Text>
+    </MatteAction>}
+   </View>
+  </FixedModal>
   {copySheet.value!==null&&<MealDestinationSheet
     key={'copy-'+copySheet.value.meal+'-'+(copySheet.value.entryId??'all')+'-'+selected}
     visible={copySheet.visible} onDismissComplete={copySheet.onDismissComplete}

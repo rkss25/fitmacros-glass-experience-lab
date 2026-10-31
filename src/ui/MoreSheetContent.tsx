@@ -2,9 +2,9 @@ import React from 'react';
 import {Text,View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical,ChevronRight} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
-import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing,radii} from './tokens';
 
-export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings';
+export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
 type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
 const account:MoreRow[]=[
  {title:'Profile',subtitle:'Personal Information & Body Details',route:'/profile',Icon:UserRound},
@@ -12,18 +12,19 @@ const account:MoreRow[]=[
  {title:'Appearance',subtitle:'Light, Dark & System Themes',route:'/appearance',Icon:Palette},
 ];
 const resources:MoreRow[]=[
+ {title:'Simulator',subtitle:'Scenarios & Projections',route:'/simulator',Icon:LayoutGrid},
  {title:'Pages',subtitle:'Explore Available Screens',route:'/pages',Icon:LayoutGrid},
  {title:'Help & Resources',subtitle:'Guides & Support',route:'/resources',Icon:BookOpen},
  {title:'About fitmacros',subtitle:'Application Information',route:'/about',Icon:Info},
  {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
 export function MoreSheetContent({onNavigate}:{onNavigate:(route:MoreDestination)=>void}){
- const group=(title:string,rows:MoreRow[])=><View style={{gap:8}} key={title}>
+ const group=(title:string,rows:MoreRow[])=><View style={{gap:9}} key={title}>
   <Text style={{fontSize:12,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
-  <View style={{...fixedModalCardSurface,borderRadius:radii.card,overflow:'hidden'}}>
-   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" surface="modal-card" feedback="darken"
+  <View style={{...flatCardSurface,borderRadius:radii.card,overflow:'hidden'}}>
+   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" feedback="darken"
     testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
-    style={{minHeight:66,paddingHorizontal:16,paddingVertical:11,flexDirection:'row',
+    style={{minHeight:56,paddingHorizontal:15,paddingVertical:9,flexDirection:'row',
      alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
     <Icon size={22} color={colors.ink}/>
     <View style={{flex:1,gap:3}}>

@@ -26,7 +26,7 @@ export default function Library(){
   item.name+' · '+item.kind.slice(0,-1);
  return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
-  actions={['share','notifications','settings']}
+  actions={['share','notifications']}
   contextAction={{label:'Create',onPress:add}}/>}>
   <View style={{gap:spacing.lg}}>
    <View style={{gap:6,marginBottom:spacing.xs}}>

@@ -62,7 +62,7 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.match(native,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
+ assert.match(native,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
  assert.doesNotMatch(native,/glassOpacity|SlidingSelectionFill|withSpring|NativeScrubTabs/);
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));

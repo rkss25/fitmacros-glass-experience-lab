@@ -3,36 +3,26 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS native tabs own exactly four real destinations, no fifth Plus route or accessory',()=>{
+test('iOS bottom navigation is system-owned and uses five neutral destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- for(const route of ['today','insights','library','simulator'])
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ for(const route of ['today','insights','log','library','more'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'">'));
- assert.doesNotMatch(tabs,/prominent|log-food-action|plus-accent|BottomAccessory|Gesture\.Pan/);
+ assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
-test('Plus is independent native green Liquid Glass, visible only on main tabs',()=>{
+test('center Log is a proper modal-launching route and restores the last screen',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
- const plus=source('src/ui/NativeDetachedLogAction.ios.tsx');
+ const log=source('app/(main)/log.tsx');
  const shell=source('src/ui/Shell.tsx');
- const nativeButton=source('src/ui/LiquidPlusAction.ios.tsx');
- assert.match(plus,/destinations=\['\/today','\/insights','\/library','\/simulator'\] as const/);
- assert.match(plus,/BUTTON_SIZE=64/);
- assert.match(plus,/BAR_CLEARANCE=82/);
- assert.match(plus,/requireOptionalNativeModule\('FitmacrosBottomChrome'\)/);
- assert.match(plus,/<NativeBottomChrome style=\{\{width:'100%',height:112\}\}/);
- assert.match(plus,/if\(hasNativeCompactBottomChrome&&width<600&&NativeBottomChrome\)/);
- assert.match(tabs,/hidden=\{nativeChrome\}/);
- assert.match(plus,/pointerEvents="box-none"/);
- assert.match(plus,/logging\.isOpen\|\|keyboardVisible/);
- assert.match(plus,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
- assert.match(plus,/onPress=\{\(\)=>logging\.open\(\)\}/);
- assert.match(nativeButton,/<NativeLiquidButton testID=\{testID\} label=\{label\}/);
- assert.match(nativeButton,/size=\{size\} accent disabled=\{disabled\} suppressLongPress/);
- assert.match(shell,/<PersistentBottomNav\/><NativeDetachedLogAction\/>/);
- assert.match(source('src/ui/NativeDetachedLogAction.tsx'),/return null/);
- assert.match(shell,/const visible=Platform\.OS!=='ios'&&nav\.some/);
+ assert.match(tabs,/hidden=\{logging.isOpen\}/);
+ assert.match(log,/logging.open\(\)/);
+ assert.match(log,/router.replace\(returnRoute\)/);
+ assert.match(shell,/useLastMainRoute\(\)/);
+ assert.match(shell,/<PersistentBottomNav\/>/);
+ assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
 });
 test('FixedModal/More circular actions are large, aligned, and have real native glass material',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');

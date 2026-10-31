@@ -21,34 +21,22 @@ test('iOS More uses Expo-native sheet presentation rather than a second RN anima
  assert.doesNotMatch(native,/PanResponder|Animated\.timing|<FixedModal|setTimeout|<Modal /);
 });
 
-test('More menu content and callbacks remain shared, with no data or navigation copies',()=>{
+test('More is a real page containing existing secondary destinations and Simulator',()=>{
  const content=source('src/ui/MoreSheetContent.tsx');
- const ios=source('src/ui/MoreSheet.ios.tsx');
- const fallback=source('src/ui/MoreSheet.tsx');
  const shell=source('src/ui/Shell.tsx');
- for(const item of ['/profile','/goals','/appearance','/pages','/resources','/about','/settings']){
-  assert.ok(content.includes("route:'"+item+"'"),item+' missing');
- }
- assert.match(content,/kind="row" surface="modal-card" feedback="darken"/);
- assert.match(content,/onPress=\{\(\)=>onNavigate\(route\)\}/);
- assert.match(ios,/<MoreSheetContent onNavigate=\{onNavigate\}\/>/);
- assert.match(fallback,/<MoreSheetContent onNavigate=\{onNavigate\}\/>/);
- assert.match(fallback,/<FixedModal visible=\{visible\} title="More" rightAction="none"/);
- assert.match(shell,/<MoreSheet visible=\{moreOpen\} onClose=\{\(\)=>setMoreOpen\(false\)\} onDismissComplete=\{onMoreDismiss\}/);
- assert.match(shell,/destinationAfterDismiss\.current=route/);
- assert.match(shell,/if\(destination\)router\.push\(destination\)/);
+ const page=source('app/(main)/more.tsx');
+ for(const item of ['/profile','/goals','/appearance','/pages','/resources','/about','/settings','/simulator'])
+  assert.ok(content.includes("route:'"+item+"'"));
+ assert.match(page,/MoreSheetContent onNavigate/);
+ assert.match(shell,/returnToMore/);
+ assert.match(source('app/simulator.tsx'),/PageHeader/);
 });
-
-test('native More sheet is isolated from editable FixedModal and the one-row UIKit tab bar',()=>{
- const more=source('src/ui/MoreSheet.ios.tsx');
+test('More navigation is system-native, not another bottom overlay',()=>{
  const native=source('app/(main)/_layout.ios.tsx');
- const modal=source('src/ui/ModalPresentation.tsx');
+ const page=source('app/(main)/more.tsx');
  const day=source('src/ui/DayCarousel.tsx');
- assert.doesNotMatch(more,/<NativeTabs|<NativeTabs\.BottomAccessory|NativeScrubTabs/);
- assert.doesNotMatch(native,/log-food-action|prominent disabled|plus-accent/);
- assert.equal((native.match(/<NativeTabs\.Trigger name=/g)||[]).length,4);
- assert.match(modal,/usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
- assert.match(modal,/<GlassControl variant="solidAccent"/);
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
+ assert.match(native,/<NativeTabs.Trigger name="more">/);
+ assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(page,/title="More"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
 });

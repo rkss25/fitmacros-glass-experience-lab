@@ -22,7 +22,7 @@ test('secondary GlassControl hold labels remain, but the persistent main header 
  const shell=code('src/ui/Shell.tsx');
  assert.match(surface,/Platform.OS==='ios'&&nativeLabel&&held\?null:children/);
  assert.match(shell,/buttons\.map\(renderButton\)/);
- assert.match(shell,/width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT/);
+ assert.match(shell,/width:pillWidth,height:HEADER_ACTION_PILL_HEIGHT/);
  assert.doesNotMatch(shell,/headerHoldLabel|compactAction|renderCompact|SMALL_PILL_WIDTH/);
 });
 
@@ -47,7 +47,7 @@ test('native system tabs own the iOS bottom selection and period tabs use native
  const layout=code('app/(main)/_layout.ios.tsx');
  const shell=code('src/ui/Shell.tsx');
  const period=code('app/metric.tsx');
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\}/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors.ink\}/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

@@ -25,9 +25,9 @@ test('native bottom tabs own iOS navigation and preserve standalone Plus action'
  const shell=source('src/ui/Shell.tsx');
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
- assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.open\(\)/);
  assert.match(layout,/<NativeTabs.Trigger name="today">/);
- assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
+ assert.match(layout,/<NativeTabs.Trigger name="more">/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
 });
@@ -46,7 +46,7 @@ test('date selection reuses existing native accent material and iOS surfaces hav
  const glass=source('src/ui/GlassSurface.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  const tokens=source('src/ui/tokens.ts');
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
  assert.match(glass,/variant==='solidAccent'&&\(!canNativeGlass\|\|reduced\)/);
  assert.match(glass,/borderCurve:'continuous'/);
  assert.match(day,/borderCurve:'continuous'/);
@@ -70,8 +70,8 @@ test('Check keeps accepted native green interactive glass, Plus remains separate
  const modal=source('src/ui/ModalPresentation.tsx');
  const plus=source('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(accent,/<GlassControl label=\{label\}/);
- assert.match(accent,/variant="solidAccent"/);
- assert.match(modal,/<GlassControl variant="solidAccent"/);
+ assert.match(accent,/variant="tabHighlight"/);
+ assert.match(modal,/<GlassControl variant="tabHighlight"/);
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.match(glass,/isInteractive=\{interactive\}/);
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);

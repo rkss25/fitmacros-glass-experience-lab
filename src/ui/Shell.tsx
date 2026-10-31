@@ -2,7 +2,7 @@ import React,{createContext,useCallback,useContext,useEffect,useRef,useState} fr
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,FileSliders,NotebookPen,Plus,Settings,Share as ShareIcon} from 'lucide-react-native';
+import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,Menu,NotebookPen,Plus,Share as ShareIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
@@ -14,33 +14,33 @@ import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
-import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
-import {LiquidPlusAction} from './LiquidPlusAction';
-import {NativeDetachedLogAction} from './NativeDetachedLogAction';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
+ {route:'/log' as const,label:'Log',Icon:Plus},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
- {route:'/simulator' as const,label:'Simulator',Icon:FileSliders},
+ {route:'/more' as const,label:'More',Icon:Menu},
 ];
-type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean};
+type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
- getHeader:(route:string)=>HeaderConfig|undefined};
+ getHeader:(route:string)=>HeaderConfig|undefined;
+ lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/library'|'/more'>};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
 type MoreNavigation={openMore:()=>void;returnToMore:()=>void;};
 const MoreNavContext=createContext<MoreNavigation|null>(null);
 export function useMoreNavigation(){const context=useContext(MoreNavContext);if(!context)throw new Error('More navigation not available');return context;}
+export function useLastMainRoute(){return useContext(NavContext)?.lastMainRoute.current??'/today';}
 export function NavMotionProvider({children}:{children:React.ReactNode}){
  useAppearance();
  const router=useRouter();
- const [moreOpen,setMoreOpen]=useState(false);
  const [headerScroll,setHeaderScrollState]=useState({route:'',progress:0});
  const setHeaderScroll=useCallback((route:string,progress:number)=>{
   const next=Math.max(0,Math.min(1,Math.round(progress*20)/20));
@@ -49,39 +49,11 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const pathname=usePathname();
- const destinationAfterDismiss=useRef<MoreDestination|null>(null);
- const returnAfterPop=useRef(false);
- const openMore=useCallback(()=>setMoreOpen(true),[]);
+ const lastMainRoute=useRef<'/today'|'/insights'|'/library'|'/more'>('/today');
+ useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/library'||pathname==='/more')lastMainRoute.current=pathname;},[pathname]);
+ const openMore=useCallback(()=>router.replace('/more'),[router]);
  const returnToMore=useCallback(()=>{
-  if(Platform.OS!=='ios'){
-   if(router.canGoBack())router.back();else router.replace('/today');
-   setMoreOpen(true);return;
-  }
-  if(!router.canGoBack()){router.replace('/today');setMoreOpen(true);return;}
-  returnAfterPop.current=true;
-  router.back();
- },[router]);
- useEffect(()=>{
-  if(Platform.OS!=='ios'||!returnAfterPop.current||!nav.some(item=>item.route===pathname))return;
-  // Let the existing 220ms native-stack detail pop settle before showing More.
-  const handle=setTimeout(()=>{
-   if(!returnAfterPop.current)return;
-   returnAfterPop.current=false;setMoreOpen(true);
-  },230);
-  return ()=>clearTimeout(handle);
- },[pathname]);
- const openDestination=useCallback((route:MoreDestination)=>{
-  if(Platform.OS==='ios'){
-   destinationAfterDismiss.current=route;
-   setMoreOpen(false);
-  }else{setMoreOpen(false);router.push(route);}
- },[router]);
- const onMoreDismiss=useCallback(()=>{
-  headerRecovery.current();
-  if(Platform.OS!=='ios')return;
-  const destination=destinationAfterDismiss.current;
-  destinationAfterDismiss.current=null;
-  if(destination)router.push(destination);
+  if(router.canGoBack())router.back();else router.replace('/more');
  },[router]);
  const [position]=useState(()=>new Animated.Value(0));
  const [moving,setMoving]=useState(false);
@@ -100,9 +72,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
- return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/><NativeDetachedLogAction/>
-   <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={onMoreDismiss} onNavigate={openDestination}/>
+ return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute}}>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
 }
@@ -110,8 +81,7 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // NativeTabs owns four iOS destinations; NativeDetachedLogAction owns the separate iOS Plus.
- // Only web/PWA/Android render this fallback bar.
+ // NativeTabs owns five iOS positions; web/PWA/Android own their shared bar.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
@@ -126,9 +96,9 @@ function NavBar({active}:{active:string}){
  const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
- const mainWidth=Math.min(480,Math.max(210,width-92));
- const itemWidth=((measured||mainWidth)-6)/4;
- const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
+ const mainWidth=Math.min(560,Math.max(280,width-24));
+ const itemWidth=((measured||mainWidth)-6)/5;
+ const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
  // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
  const navGrowthX=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
@@ -136,7 +106,7 @@ function NavBar({active}:{active:string}){
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
-  <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
+  <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center'}}>
    <Animated.View testID="bottom-nav-grown-surface"
     style={{flex:1,height:65,transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
    <GlassSurface radius={35} variant="navigation" interactive
@@ -153,21 +123,17 @@ function NavBar({active}:{active:string}){
       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active===item.route}} aria-current={active===item.route?'page':undefined}
       onPressIn={navDown} onPressOut={navUp}
-      onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
+      onPress={()=>{if(item.route==='/log'){logging.open();return;}motionMove(index);if(active!==item.route)router.replace(item.route);}}
       style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
-      <item.Icon size={24} strokeWidth={2.55} color={active===item.route?colors.accent:colors.ink}/>
+      <item.Icon size={24} strokeWidth={2.55} color={colors.ink}/>
       <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:active===item.route?'600':'500',
-       color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
+       color:colors.ink}}>{item.label}</Text>
      </Pressable>)}
     </View>
 
     </View>
    </GlassSurface>
    </Animated.View>
-   <LiquidPlusAction testID="today-log-food" label="Log food"
-    onPress={()=>logging.open()} size={62}>
-    <Plus size={30} strokeWidth={2.6} color="#FFFFFF"/>
-   </LiquidPlusAction>
   </View>
  </View>;
 }
@@ -178,12 +144,12 @@ export function Logo({small=false}:{small?:boolean}){
   {!small&&<Text style={{fontSize:19,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
  </View>;
 }
-type HeaderAction='share'|'notifications'|'settings'|'close';
+type HeaderAction='share'|'notifications'|'more'|'close';
 // The action pill stays mounted in NavMotionProvider while the screen routes change.
-const standardActions:HeaderAction[]=['share','notifications','settings'];
+const standardActions:HeaderAction[]=['share','notifications','more'];
 const routeActions:Record<string,HeaderAction[]>={
  '/today':standardActions,'/insights':standardActions,
- '/library':standardActions,'/simulator':standardActions
+ '/library':['share','notifications'],'/simulator':['share','notifications']
 };
 const PILL_WIDTH=158;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
@@ -192,12 +158,14 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  registerDismissRecovery:(recover:()=>void)=>void;
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
- const {openMore}=useMoreNavigation();
  const {isDark}=useAppearance();
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
- const {width}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
+ const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
+ const pillWidth=actions.length===2?110:PILL_WIDTH;
+ const [menuOpen,setMenuOpen]=useState(false);
+ useEffect(()=>setMenuOpen(false),[pathname]);
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
  // Specialized pill geometry stays here; shared glass motion owns its recovery.
@@ -210,7 +178,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/PILL_WIDTH],extrapolate:'clamp'});
+ const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/pillWidth],extrapolate:'clamp'});
  const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
@@ -221,7 +189,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
-  if(action==='settings')openMore();
+  if(action==='more')setMenuOpen(value=>!value);
   if(action==='close')header?.onClose?.();
   if(action==='notifications')setNotice('notifications');
   if(action==='share'){
@@ -248,9 +216,9 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const buttons=[
   {action:'share' as const,label:'Share',Icon:ShareIcon},
   {action:'notifications' as const,label:'Notifications',Icon:Bell},
-  {action:'settings' as const,label:'Settings',Icon:Settings}
- ];
- const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'settings';label:string;Icon:typeof ShareIcon})=>
+  {action:'more' as const,label:'More actions',Icon:Ellipsis}
+ ].filter(button=>actions.includes(button.action));
+ const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'more';label:string;Icon:typeof ShareIcon})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
    onPressIn={()=>{consumedHeaderHold.current=null;setActiveHeaderAction(action);trigger();}}
    onLongPress={Platform.OS==='ios'?()=>{consumedHeaderHold.current=action;}:undefined}
@@ -266,9 +234,9 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
-  height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
+  height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
-   right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
+   right,width:pillWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
@@ -284,13 +252,32 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
       <View style={{flexDirection:'row',gap:7,paddingHorizontal:6,height:HEADER_ACTION_PILL_HEIGHT,
-       width:Platform.OS==='ios'?'100%':PILL_WIDTH,
+       width:Platform.OS==='ios'?'100%':pillWidth,
        alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
       </View>
      </View>
     </GlassSurface>}
   </Animated.View>
+  {menuOpen&&getHeader(pathname)?.menuActions?.length?<View
+   testID="header-context-menu" pointerEvents="box-none"
+   style={{position:'absolute',top:0,left:0,right:0,height,zIndex:45}}>
+   <Pressable onPress={()=>setMenuOpen(false)} accessibilityLabel="Dismiss page actions"
+    style={{position:'absolute',top:0,left:0,right:0,bottom:0}}/>
+   <GlassSurface radius={18} variant="popup" style={{position:'absolute',
+    top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
+    right,width:224,borderRadius:18}}>
+    <View style={{padding:6}}>
+     {getHeader(pathname)?.menuActions?.map(action=><Pressable
+      key={action.label} accessibilityRole="button" accessibilityLabel={action.label}
+      testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
+      onPress={()=>{setMenuOpen(false);action.onPress();}}
+      style={{minHeight:49,paddingHorizontal:14,borderRadius:12,justifyContent:'center'}}>
+      <Text style={{fontSize:15,fontWeight:'500',color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
+     </Pressable>)}
+    </View>
+   </GlassSurface>
+  </View>:null}
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
@@ -313,17 +300,17 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
 
  </View>;
 }
-export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction}:{
- route:'/today'|'/insights'|'/library'|'/simulator';
+export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction,menuActions}:{
+ route:'/today'|'/insights'|'/library'|'/simulator'|'/more';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
- contextAction?:{label:string;onPress:()=>void};
+ contextAction?:{label:string;onPress:()=>void};menuActions?:HeaderMenuAction[];
 }){
  const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
  useEffect(()=>{
   if(!registerHeader)return;
-  return registerHeader(route,{onEdit,onClose,onCompact:contextAction?.onPress,shareText});
- },[registerHeader,route,onEdit,onClose,contextAction,shareText]);
+  return registerHeader(route,{onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions});
+ },[registerHeader,route,onEdit,onClose,contextAction,shareText,menuActions]);
 
  const motionState=headerTransition((progress??0)*170);
  const {titleShiftY,taglineOpacity,taglineShiftY}=headerTitlePresentation(motionState.title);
@@ -343,7 +330,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
     style={{fontSize:12.5,lineHeight:18,color:colors.muted,
      opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
   </View>
-  {actions.length>0&&<View pointerEvents="none" style={{width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT}}/>}
+  {actions.length>0&&<View pointerEvents="none" style={{width:actions.length===2?110:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
 function DesktopSidebar({active}:{active:string}){
@@ -352,13 +339,13 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.map(item=><Pressable key={item.route} accessibilityRole="button"
+   {nav.filter(item=>item.route!=='/log').map(item=><Pressable key={item.route} accessibilityRole="button"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
      backgroundColor:active===item.route?flatSelectionColor:'transparent'}}>
-    <item.Icon size={20} strokeWidth={2} color={active===item.route?colors.accent:colors.ink}/>
+    <item.Icon size={20} strokeWidth={2} color={colors.ink}/>
     <Text style={{fontSize:15,fontWeight:active===item.route?'600':'500',
-     color:active===item.route?colors.accent:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
+     color:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
    </Pressable>)}
   </View>
   <Pressable accessibilityRole="button" accessibilityLabel="Log food" onPress={()=>logging.open()}
