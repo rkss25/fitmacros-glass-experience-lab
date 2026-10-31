@@ -1,4 +1,6 @@
-# Native iOS — Detached Plus and aligned modal controls (31 October 2026)
+# Historical — Detached-above Plus and aligned modal controls (31 October 2026)
+
+**SUPERSEDED for Plus placement:** The user clarified the Plus must share the *same bottom navigation row*, visually separated by a horizontal gap. The current owner is the dedicated UIKit module in `docs/IOS_UKIT_SAME_ROW_BOTTOM_CHROME_2026-10-31.md`. This file remains history for the 52pt modal alignment correction.
 
 ## User screenshot and decision
 The installed iPhone screenshots showed a cramped five-element native bottom bar with a green Plus inside the tab navigator and a FixedModal header whose full-native X/Check optical controls sat visibly higher than the centered title. The user requested **a genuinely floating Plus detached from bottom tabs**, corrected floating-control alignment, and larger modal controls. This **supersedes** the earlier SDK 58 disabled `prominent` fifth-tab decision and the native-button-in-FixedModal rollout. Do not restore either.

@@ -8,7 +8,7 @@ test('SDK 58 owns four UIKit tabs while Plus floats independently with true Appl
  const fab=source('src/ui/NativeDetachedLogAction.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
  for(const name of ['today','insights','library','simulator'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);

@@ -16,9 +16,13 @@ test('Plus is independent native green Liquid Glass, visible only on main tabs',
  const plus=source('src/ui/NativeDetachedLogAction.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  const nativeButton=source('src/ui/LiquidPlusAction.ios.tsx');
- assert.match(plus,/destinations=new Set\(\['\/today','\/insights','\/library','\/simulator'\]\)/);
+ assert.match(plus,/destinations=\['\/today','\/insights','\/library','\/simulator'\] as const/);
  assert.match(plus,/BUTTON_SIZE=64/);
  assert.match(plus,/BAR_CLEARANCE=82/);
+ assert.match(plus,/requireOptionalNativeModule\('FitmacrosBottomChrome'\)/);
+ assert.match(plus,/<NativeBottomChrome style=\{\{width:'100%',height:112\}\}/);
+ assert.match(plus,/if\(hasNativeCompactBottomChrome&&width<600&&NativeBottomChrome\)/);
+ assert.match(tabs,/hidden=\{nativeChrome\}/);
  assert.match(plus,/pointerEvents="box-none"/);
  assert.match(plus,/logging\.isOpen\|\|keyboardVisible/);
  assert.match(plus,/<LiquidPlusAction label="Log food" testID="today-log-food"/);

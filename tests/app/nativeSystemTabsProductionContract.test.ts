@@ -7,7 +7,7 @@ const src=(p:string)=>readFileSync(p,'utf8');
 test('real iOS home destinations use system-native tabs, not a custom lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never" hidden=\{nativeChrome\}>/);
  for(const key of ['today','insights','library','simulator'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
  assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,4); // Four real UIKit routes; Plus is independently floating.

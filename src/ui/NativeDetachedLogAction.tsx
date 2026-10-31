@@ -1,4 +1,3 @@
-/** The iOS floating Plus is intentionally absent on web/PWA/Android:
- * those platforms retain the existing Shell-owned bottom navigation.
- */
+/** Web/PWA/Android keep their existing shared Shell-owned bottom bar. */
+export const hasNativeCompactBottomChrome=false;
 export function NativeDetachedLogAction(){return null;}

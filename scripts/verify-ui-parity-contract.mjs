@@ -54,7 +54,19 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  for(const suffix of ['', '@2x','@3x']){
   if(existsSync('assets/nav/plus-accent'+suffix+'.png'))errors.push('obsolete green Plus raster still in repo: '+suffix);
  }
- must('src/ui/Shell.tsx',/<PersistentBottomNav\/><NativeDetachedLogAction\/>/,
+ must('app/(main)/_layout.ios.tsx',/hidden=\{nativeChrome\}/,
+  'compact iPhone native tab bar should be hidden only when full UIKit chrome is linked');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/requireOptionalNativeModule\('FitmacrosBottomChrome'\)/,
+  'native module availability must gate hiding system NativeTabs');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/<NativeBottomChrome style=\{\{width:'100%',height:112\}\}/,
+  'compact iOS navigation must use native UIKit tab-and-button view');
+ must('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/UIButton.Configuration.prominentGlass\(\)/,
+  'Plus must use Apple UIKit accent glass, not a tab bitmap');
+ must('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/private let tabBar = UITabBar\(\)/,
+  'four items must render through genuine public UIKit tab bar');
+ mustNot('modules/fitmacros-bottom-chrome/ios/FitmacrosBottomChromeModule.swift',/object_setClass|method_exchangeImplementations|swizzle/,
+  'no private UIKit mutation or runtime swizzling');
+  must('src/ui/Shell.tsx',/<PersistentBottomNav\/><NativeDetachedLogAction\/>/,
   'the independent native Plus must mount in the existing persistent chrome layer');
  must('src/ui/NativeDetachedLogAction.ios.tsx',/<LiquidPlusAction label="Log food" testID="today-log-food"/,
   'native Plus must be a standalone labeled action, not a tab');
