@@ -1,4 +1,4 @@
-import React,{useEffect,useRef} from 'react';
+import {useEffect,useRef} from 'react';
 import {useIsFocused,useRouter} from 'expo-router';
 import {useLogging} from '../../src/ui/LoggingModal';
 import {useLastMainRoute} from '../../src/ui/Shell';
