@@ -1,4 +1,4 @@
-import React,{useCallback,useRef} from 'react';
+import React from 'react';
 import {View} from 'react-native';
 import {Button,Host,RNHostView} from '@expo/ui/swift-ui';
 import {
@@ -18,17 +18,12 @@ type Props={
  * RNHostView keeps the exact app glyph; no JS scale, Animated.spring or
  * hand-created optical layer is involved. Requires Xcode 26 native build.
  */
+const nativeHoldOnly=()=>{};
 export function NativeLiquidButton({label,onPress,children,size=44,accent=false,disabled=false,
  testID,suppressLongPress=false}:Props){
- const longPressedAt=useRef(0);
- const onNativeAction=()=>{
-  // SwiftUI's gesture and Button action may both fire on a long hold.
-  // Ignore a trailing activation; no haptic/visual animation is fabricated.
-  const held=longPressedAt.current>0&&Date.now()-longPressedAt.current<800;
-  longPressedAt.current=0;
-  if(!held&&!disabled)onPress();
- };
- const markLongPressed=useCallback(()=>{longPressedAt.current=Date.now();},[]);
+ // SwiftUI Button and its native LongPressGesture own gesture arbitration.
+ // Do not capture React refs or synthesize touch timings for native buttons.
+ const onNativeAction=()=>{if(!disabled)onPress();};
  const iconSize=size>=60?30:23;
  return <View testID={testID} accessibilityElementsHidden={false}
   style={{width:size,height:size,justifyContent:'center',alignItems:'center'}}>
@@ -39,7 +34,7 @@ export function NativeLiquidButton({label,onPress,children,size=44,accent=false,
      buttonBorderShape('circle'),
      controlSize(size>=60?'extraLarge':'regular'),
      accessibilityLabel(label),
-     ...(suppressLongPress?[accessibilityHint('Hold without activating'),onLongPressGesture(markLongPressed,0.32)]:[]),
+     ...(suppressLongPress?[accessibilityHint('Hold without activating'),onLongPressGesture(nativeHoldOnly,0.32)]:[]),
      ...(accent?[tint(colors.accent)]:[]),
      ...(disabled?[nativeDisabled(true)]:[])
     ]}>

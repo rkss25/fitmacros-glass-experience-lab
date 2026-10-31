@@ -54,9 +54,9 @@ test('web and Android preserve previous primitive and all four application route
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });
 
-test('SwiftUI modifier long-press handlers are declared outside the render expression',()=>{
+test('native SwiftUI modifier owns hold gestures without JS timers or React refs',()=>{
  const native=src('src/ui/NativeLiquidButton.ios.tsx');
- assert.match(native,/const markLongPressed=useCallback\(\(\)=>\{/);
- assert.match(native,/onLongPressGesture\(markLongPressed,0\.32\)/);
- assert.doesNotMatch(native,/onLongPressGesture\(\(\)=>\{/);
+ assert.match(native,/const nativeHoldOnly=\(\)=>\{\};/);
+ assert.match(native,/onLongPressGesture\(nativeHoldOnly,0\.32\)/);
+ assert.doesNotMatch(native,/useRef|useCallback|Date\.now|setTimeout|Animated\.spring/);
 });
