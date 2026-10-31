@@ -5,7 +5,10 @@ const source=(path:string)=>readFileSync(path,'utf8');
 
 test('iOS More uses Expo-native sheet presentation rather than a second RN animated sheet',()=>{
  const native=source('src/ui/MoreSheet.ios.tsx');
- assert.match(native,/import \{BottomSheet,Host\} from '@expo\/ui'/);
+ assert.match(native,/import \{BottomSheet,Host,RNHostView\} from '@expo\/ui'/);
+ assert.match(native,/<RNHostView>[\s\S]*?<MoreSheetContent onNavigate=\{onNavigate\}\/\>[\s\S]*?<\/RNHostView>/);
+ assert.match(native,/if\(dismissed\.current\)return/);
+ assert.match(native,/dismissed\.current=true/);
  assert.match(native,/<Host style=\{\{position:'absolute',width:1,height:1\}\}><BottomSheet isPresented=\{visible\}/);
  assert.match(native,/snapPoints=\{\[\{fraction:0\.90\}\]\}/);
  assert.match(native,/showDragIndicator=\{false\}/);

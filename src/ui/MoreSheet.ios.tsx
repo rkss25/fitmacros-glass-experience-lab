@@ -1,6 +1,6 @@
-import React,{useCallback} from 'react';
+import React,{useCallback,useEffect,useRef} from 'react';
 import {ScrollView,Text,View} from 'react-native';
-import {BottomSheet,Host} from '@expo/ui';
+import {BottomSheet,Host,RNHostView} from '@expo/ui';
 import {X} from 'lucide-react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {MoreSheetContent,type MoreDestination} from './MoreSheetContent';
@@ -18,7 +18,13 @@ export type {MoreDestination} from './MoreSheetContent';
 export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visible:boolean;onClose:()=>void;onDismissComplete?:()=>void;onNavigate:(route:MoreDestination)=>void}){
  useAppearance();
  const insets=useSafeAreaInsets();
+ // SwiftUI can send multiple dismissal signals during interrupted gestures.
+ // Forward only one completion for each actual presentation.
+ const dismissed=useRef(false);
+ useEffect(()=>{if(visible)dismissed.current=false;},[visible]);
  const finish=useCallback(()=>{
+  if(dismissed.current)return;
+  dismissed.current=true;
   // A swipe dismissal must clear the parent's open state. Intentional closes
   // already did so; in either case forward the native onDismiss only AFTER
   // the sheet has detached, so More -> detail navigation cannot race UIKit.
@@ -27,6 +33,7 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
  },[visible,onClose,onDismissComplete]);
  return <Host style={{position:'absolute',width:1,height:1}}><BottomSheet isPresented={visible} onDismiss={finish} showDragIndicator={false}
   snapPoints={[{fraction:0.90}]} containerColor={fixedModalFill} testID="more-fixed-modal">
+  <RNHostView>
   <View style={{flex:1,backgroundColor:fixedModalFill,paddingBottom:Math.max(insets.bottom,8)}}>
    <View style={{height:IOS_FIXED_MODAL_HEADER_HEIGHT,flexDirection:'row',
     alignItems:'center',justifyContent:'space-between',paddingHorizontal:spacing.screen,gap:10}}>
@@ -43,5 +50,6 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
     <MoreSheetContent onNavigate={onNavigate}/>
    </ScrollView>
   </View>
+ </RNHostView>
  </BottomSheet></Host>;
 }

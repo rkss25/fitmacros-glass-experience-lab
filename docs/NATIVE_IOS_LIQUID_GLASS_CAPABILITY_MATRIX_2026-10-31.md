@@ -3,6 +3,16 @@ Date: 2026-10-31
 Repository: `rkss25/fitmacros-glass-experience-lab`
 Verified starting main: `abc7df9d505e8abd79a5d6258d8808b4e3bdacc4`
 
+## Current native-liquid-glass corrective checkpoint — 31 October 2026
+
+The latest explicitly authorized iOS-native source migration introduces `src/ui/LiquidAccentAction.ios.tsx`: the FixedModal green Check now selects the complete Expo UI `glassProminent` button via the existing `SystemGlassAction -> NativeLiquidButton.ios`, retaining the same outer 44pt slot, white Check glyph, label, disabled state, and onPress callback. This replaces the iOS Check's prior RN Pressable + native GlassView **material-only** implementation. `LiquidAccentAction.tsx` continues unchanged for web/PWA/Android. The corresponding modal X remains `GlassControl` with authentic native glass *material*, not a complete SwiftUI Button: previous full-native X/Check combinations misaligned this row. **The new Check must not be described as visually accepted until a physical iPhone confirms alignment, glyph placement, touch, hold and accessibility with its X sibling.**
+
+The native More sheet's prior hosting bug is corrected: `@expo/ui` `Host` now contains a single `RNHostView` bridging the existing React Native content into the actual SwiftUI `BottomSheet`. A per-presentation guard prevents duplicate `onDismissComplete` deliveries. This repairs a documented Expo UI integration issue while retaining the existing 90% detent, matte content, all seven destinations, native glass Close, and web/Android fallback. SwiftUI programmatic `onDismiss` timing and repeated close → detail navigation remain **NOT TESTED** on physical iPhone, even after static verification.
+
+**Full-native outcome:** Apple-native system tab navigation and segmented period selection are present; supported isolated buttons and the Check use complete system-native glass controls; date selection uses native-tinted glass material with approved React Native week navigation; More uses native system sheet presentation. The following remaining differences are **actual public API/UX parity blockers, not unfinished helper wiring**: the prominent Plus's glass background has no independent public tint API; its disabled-tab action semantics need device proof; `Stack.Toolbar` cannot be inserted into the currently hidden scrolling main header while preserving one unified three-button pill; editor `FixedModal` dirty/persist/camera/voice lifecycle and embedded popover positioning do not yet have proven parity with native sheets. Do not replace these with fake optical layers, a second tab row, or a speculative host layout.
+
+Device build prerequisite remains important: SDK 58 dependency declarations are newer than the committed SDK 57 CocoaPods lockfile, which must be regenerated with a compatible local Xcode 27 native build. Do not modify the lockfile by hand or report installed-iOS QA as passed.
+
 ## User-defined end state
 
 - **Native iOS first:** Use real Apple Liquid Glass and *complete Apple-native controls* through supported Expo/React Native APIs wherever available. Prefer system-owned shape, material, gesture, selection, animation and settling. No authored SwiftUI application or wholesale framework migration.
