@@ -16,7 +16,6 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
-import {NativeScrubTabs} from './NativeScrubTabs';
 import {LiquidPlusAction} from './LiquidPlusAction';
 export {GlassSurface} from './GlassSurface';
 
@@ -95,11 +94,6 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const move=useCallback((slot:number)=>{
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
-  if(Platform.OS==='ios'){
-   // NativeScrubTabs owns UI-thread animation; never animate the unused JS indicator.
-   position.stopAnimation();position.setValue(slot);setMoving(false);
-   return;
-  }
   setMoving(true);
   Animated.timing(position,{toValue:slot,duration:285,
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
@@ -115,8 +109,8 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // NativeTabs in app/(main)/_layout.ios.tsx owns iOS navigation and its
- // own bottom accessory Plus. Only other platforms render the legacy bar.
+ // NativeTabs in app/(main)/_layout.ios.tsx owns iOS navigation and prominent Plus.
+ // Only web/PWA/Android render this fallback bar.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
@@ -132,11 +126,6 @@ function NavBar({active}:{active:string}){
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(480,Math.max(210,width-92));
- // Lower the iOS assembly without changing its approved full-width proportions.
- // Vertical safe-area clearance must not be reused as a horizontal side inset.
- // Restore the previously accepted full-size assembly. Lower it independently
- // of the horizontal margins so moving the nav cannot shrink its width again.
- const nativeBottom=Math.max(insets.bottom-10,10);
  const itemWidth=((measured||mainWidth)-6)/4;
  const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  // Web/PWA/Android move the unchanged silver fill; no simulated glass deformation.
@@ -144,23 +133,16 @@ function NavBar({active}:{active:string}){
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
   outputRange:[1,1.018],extrapolate:'clamp'});
- return <View pointerEvents="box-none" style={{position:'absolute',bottom:Platform.OS==='ios'?nativeBottom:Math.max(insets.bottom,8)+8,
+ return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View style={{width:'100%',maxWidth:560,flexDirection:'row',alignItems:'center',gap:9}}>
    <Animated.View testID="bottom-nav-grown-surface"
-    style={{flex:1,height:65,transform:Platform.OS==='ios'?undefined:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+    style={{flex:1,height:65,transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
    <GlassSurface radius={35} variant="navigation" interactive
-    style={{flex:1,height:65,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}>
+    style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
-     style={{flex:1,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:Platform.OS==='ios'?'visible':'hidden'}}>
-    {Platform.OS==='ios'?
-     <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
-      <NativeScrubTabs mode="bottom" height={62} material="clear"
-       items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
-       selectedIndex={selected<0?0:selected}
-       onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
-     </View>:
-     <>    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
+     style={{flex:1,borderRadius:35,overflow:'hidden'}}>
+    <Animated.View testID="bottom-active-indicator" pointerEvents="none" style={{position:'absolute',left:3,top:4,width:itemWidth,
      height:57,borderRadius:29,transform:[{translateX}]}}>
      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
       style={{flex:1,borderRadius:29}}/>
@@ -178,7 +160,6 @@ function NavBar({active}:{active:string}){
      </Pressable>)}
     </View>
 
-     </>}
     </View>
    </GlassSurface>
    </Animated.View>

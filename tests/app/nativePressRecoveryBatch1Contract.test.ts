@@ -45,5 +45,5 @@ test('Batch 1 leaves navigation, period design and native dependency boundaries 
  assert.match(tabs,/name="today"/);
  assert.match(period,/ExpoSegmentedControl/);
  assert.match(tabs,/assets\/nav\/notebook-pen\.png/);
- assert.match(source('package.json'),/"expo": "~57\.0\.31"/);
+ assert.match(source('package.json'),/"expo": "~58\.0\.21"/);
 });

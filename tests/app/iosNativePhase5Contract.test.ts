@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
 test('iOS system tab and period controls own animation, not synthetic springs',()=>{
@@ -19,5 +19,7 @@ test('the one-pass gate inherits iOS-only ownership and the four prior phase che
  const shell=src('src/ui/Shell.tsx'),modal=src('src/ui/ModalPresentation.tsx');
  assert.ok(shell.includes('duration:285'));
  assert.ok(modal.includes("usable*(Platform.OS==='ios' ? 0.90 : 0.95)"));
- assert.ok(src('src/ui/NativeScrubTabs.tsx').includes('return null'));
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
+ assert.doesNotMatch(shell,/NativeScrubTabs|nativeBottom/);
 });

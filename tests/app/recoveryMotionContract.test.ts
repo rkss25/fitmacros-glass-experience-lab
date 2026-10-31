@@ -11,7 +11,8 @@ test('fallback glass grows and shines instead of moving vertically',()=>{
  assert.match(hook,/shine/);
  assert.doesNotMatch(hook,/translateY|\blift\b/);
  assert.match(glass,/shine=\{shine\}/);
- assert.match(glass,/transform:\[\{scale:Platform\.OS==='ios'\?subtleScale:wide\?subtleScale:scale\}\]/);
+ assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
+ assert.match(glass,/scale:Platform\.OS==='ios'\?subtleScale:wide\?subtleScale:scale/);
  assert.doesNotMatch(shell,/translateY:plusLift|translateY:lift/);
 });
 test('matte content and period navigator share the same bright card surface',()=>{

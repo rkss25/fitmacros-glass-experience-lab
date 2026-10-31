@@ -41,7 +41,7 @@ test('native speech uses the dedicated iOS adapter and correct permission declar
  assert.match(native,/ExpoSpeechRecognitionModule\.requestPermissionsAsync/);
  assert.match(native,/ExpoSpeechRecognitionModule\.addListener\('result'/);
  assert.match(s('ios/fitmacrosLab/Info.plist'),/NSSpeechRecognitionUsageDescription/);
- assert.equal(JSON.parse(s('package.json')).dependencies['expo-speech-recognition'],'57.0.0');
+ assert.equal(JSON.parse(s('package.json')).dependencies['expo-speech-recognition'],'58.0.1');
 });
 test('camera waits for the sheet to detach before presenting iOS fullscreen preview',()=>{
  const log=s('src/ui/LoggingModal.tsx');

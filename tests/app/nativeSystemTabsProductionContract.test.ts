@@ -10,7 +10,7 @@ test('real iOS home destinations use system-native tabs, not a custom lens',()=>
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
  for(const key of ['today','insights','library','simulator'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
- assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,4);
+ assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,5); // Four routes + nonselectable Plus.
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
  assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
