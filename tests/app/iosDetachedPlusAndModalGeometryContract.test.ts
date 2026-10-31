@@ -13,6 +13,7 @@ test('iOS native tabs own exactly four real destinations, no fifth Plus route or
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('Plus is independent native green Liquid Glass, visible only on main tabs',()=>{
+ const tabs=source('app/(main)/_layout.ios.tsx');
  const plus=source('src/ui/NativeDetachedLogAction.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  const nativeButton=source('src/ui/LiquidPlusAction.ios.tsx');
