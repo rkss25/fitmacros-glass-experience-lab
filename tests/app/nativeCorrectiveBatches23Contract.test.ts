@@ -51,7 +51,7 @@ test('native interaction has bounded cancellation, Reduce Motion, and no duplica
  assert.match(select,/if\(reduceMotion\)\{x.set\(destination\);commit\(index\);\}/);
  assert.match(select,/onFinalize\(\(_event,success\)=>\{/);
  assert.match(select,/onTouchCancel=\{\(\)=>\{if\(panActive.get\(\)\|\|didPan.get\(\)\)return;/);
- assert.match(select,/if\(committed.current\)return/);
+ assert.match(select,/if\(committed\.get\(\)\)return/);
  assert.match(select,/accessibilityState=\{\{selected:active\}\}/);
  assert.match(select,/failOffsetY\(\[-18,18\]\)/);
 });

@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useState} from 'react';
 import {AccessibilityInfo,Pressable,Text,View} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
 import Animated,{cancelAnimation,useAnimatedReaction,useAnimatedStyle,useSharedValue,withSpring,withTiming} from 'react-native-reanimated';
@@ -24,7 +24,7 @@ export function NativeGlassTabs({items,selectedIndex,onSelect,height,mode,testID
  const [pressing,setPressing]=useState(false);
  const [preview,setPreview]=useState<number|null>(null);
  const [reduceMotion,setReduceMotion]=useState(false);
- const held=useRef(false),committed=useRef(false);
+ const held=useSharedValue(false),committed=useSharedValue(false);
  const count=items.length,step=count>0?width/count:0;
  const x=useSharedValue(0),cell=useSharedValue(0),dragOrigin=useSharedValue(0);
  const panActive=useSharedValue(false),didPan=useSharedValue(false);
@@ -39,11 +39,11 @@ export function NativeGlassTabs({items,selectedIndex,onSelect,height,mode,testID
   // Keep the actual router/period state authoritative after an external switch.
   if(!panActive.get()&&!moving)x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:180}));
  },[selectedIndex,step,reduceMotion,x,panActive,moving]);
- const finish=()=>{setMoving(false);setPressing(false);held.current=false;};
+ const finish=()=>{setMoving(false);setPressing(false);held.set(false);};
  const commit=(index:number)=>{
   if(index<0||index>=count)return;
-  if(committed.current)return;
-  committed.current=true;
+  if(committed.get())return;
+  committed.set(true);
   setPreview(index);
   onSelect(index);
   finish();
@@ -61,8 +61,8 @@ export function NativeGlassTabs({items,selectedIndex,onSelect,height,mode,testID
  const previewSlot=(index:number)=>setPreview(index);
  const panStart=()=>{setMoving(true);setPressing(true);};
  const panCancel=()=>{
-  setPressing(false);setMoving(false);held.current=false;
-  committed.current=false;setPreview(null);
+  setPressing(false);setMoving(false);held.set(false);
+  committed.set(false);setPreview(null);
  };
  const gesture=Gesture.Pan().activeOffsetX([-6,6]).failOffsetY([-18,18]).maxPointers(1)
   .onStart(()=>{
@@ -125,16 +125,16 @@ export function NativeGlassTabs({items,selectedIndex,onSelect,height,mode,testID
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
       accessibilityState={{selected:active}}
       accessibilityHint={mode==='bottom'?'Select or swipe between destinations':'Select or swipe between periods'}
-      onPressIn={()=>{committed.current=false;held.current=false;didPan.set(false);setPressing(true);}}
-      onLongPress={()=>{held.current=true;setMoving(true);}}
+      onPressIn={()=>{committed.set(false);held.set(false);didPan.set(false);setPressing(true);}}
+      onLongPress={()=>{held.set(true);setMoving(true);}}
       delayLongPress={330}
       onPressOut={()=>{
        setPressing(false);
-       if(held.current&&!didPan.get()){move(index);}
+       if(held.get()&&!didPan.get()){move(index);}
       }}
       onTouchCancel={()=>{if(panActive.get()||didPan.get())return;
        panCancel();cancelAnimation(x);x.set(selectedIndex*step);}}
-      onPress={()=>{if(held.current||didPan.get()||committed.current)return;move(index);}}
+      onPress={()=>{if(held.get()||didPan.get()||committed.get())return;move(index);}}
       style={{flex:1,minWidth:0,minHeight:44,alignItems:'center',justifyContent:'center',
        gap:mode==='bottom'?1:0}}>
       {mode==='bottom'&&Icon&&<Icon size={24} strokeWidth={2.55} color={active?colors.accent:colors.ink}/>}

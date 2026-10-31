@@ -30,3 +30,12 @@ test('navigation correction retains four destination semantics and Plus ownershi
  assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
  assert.equal((shell.match(/route:'\/(?:today|insights|library|simulator)' as const/g)||[]).length,4);
 });
+
+test('native glass selection gesture callbacks never capture React refs during render',()=>{
+ const selection=src('src/ui/NativeGlassTabs.ios.tsx');
+ assert.match(selection,/const held=useSharedValue\(false\),committed=useSharedValue\(false\)/);
+ assert.match(selection,/if\(committed.get\(\)\)return/);
+ assert.doesNotMatch(selection,/useRef\(|held.current|committed.current/);
+ assert.match(selection,/\.onEnd\(\(\)=>\{/);
+ assert.match(selection,/\.onFinalize\(\(_event,success\)=>\{/);
+});

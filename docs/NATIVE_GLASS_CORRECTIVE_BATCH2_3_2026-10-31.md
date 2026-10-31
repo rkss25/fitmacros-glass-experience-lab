@@ -27,3 +27,6 @@ Delivery: Workflow A, one pinned-source candidate and one guarded non-force main
 - Native crash recovery cannot be classified PASS without an Xcode/device crash log and an actual iPhone run. If exact UIKit `UITabBar` optical animation differs from the new native-material capsule, user optical approval is required before calling that criterion passed.
 
 Source changes do NOT modify `fitmacros-prod`, native dependency manifests, Firebase, data persistence, Simulator calculations, chart styling or the approved header scroll motion.
+
+## Post-publication lint corrective
+The first Batches 2/3 deployment failed under `react-hooks/refs`: two `Gesture.Pan` callbacks indirectly captured React `useRef` hold/commit guards. Updated these guards to Reanimated `useSharedValue` with `.get()/.set()`, matching existing UI-thread ownership while retaining the same tap/hold/one-commit semantics. Added a focused negative regression test. Verify the next exact Vercel SHA separately; native crash and optics remain untested.
