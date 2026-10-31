@@ -4,12 +4,10 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
-import {GlassSurface} from './GlassSurface';
-import {SystemGlassAction} from './SystemGlassAction';
+import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
-import {LiquidAccentAction} from './LiquidAccentAction';
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
@@ -249,6 +247,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  }),[drag,scrollAtTop,dismiss]);
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
+ const headerActionSize=Platform.OS==='ios'?52:44;
  const contentInset=headerHeight+16;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
  return <>
@@ -288,19 +287,19 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
-       <SystemGlassAction label={dismissLabel} onPress={dismiss} size={44}>
+       <GlassControl label={dismissLabel} onPress={dismiss} style={{width:headerActionSize,height:headerActionSize}}>
         <X color={colors.ink} size={21}/>
-       </SystemGlassAction>
+       </GlassControl>
        <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?<LiquidAccentAction
+       {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
-        disabled={confirmDisabled} size={44}>
+        disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}>
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-       </LiquidAccentAction>:action==='share'&&onShare?<SystemGlassAction label="Share Nutrient Totals" onPress={onShare}
-        size={44}><ShareIcon size={21} color={colors.ink}/></SystemGlassAction>:
-        action==='erase'&&onErase?<SystemGlassAction label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} size={44}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></SystemGlassAction>:
-        <View style={{width:44,height:44}}/>}
+       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
+        style={{width:headerActionSize,height:headerActionSize}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
+        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:headerActionSize,height:headerActionSize}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
+        <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>
       {Platform.OS==='ios'&&discard&&visible&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal

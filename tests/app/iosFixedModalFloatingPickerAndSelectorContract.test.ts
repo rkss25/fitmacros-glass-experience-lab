@@ -11,8 +11,8 @@ test('FixedModal glass spans the centered control row and tapers softly below',(
  const chrome=src('src/ui/HeaderChrome.tsx');
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}/);
- assert.match(modal,/<LiquidAccentAction[\s\S]*?size=\{44\}/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/paddingTop:contentInset/);
  assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
  assert.match(geometry,/FIXED_MODAL_HEADER_HEIGHT=68/);
@@ -43,7 +43,7 @@ test('native main tabs and metric period selectors use system-owned optics',()=>
  const metric=src('app/metric.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.doesNotMatch(layout,/SlidingSelectionFill|Gesture\.Pan|withSpring/);

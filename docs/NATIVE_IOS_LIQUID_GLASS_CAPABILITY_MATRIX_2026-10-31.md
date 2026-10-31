@@ -3,7 +3,13 @@ Date: 2026-10-31
 Repository: `rkss25/fitmacros-glass-experience-lab`
 Verified starting main: `abc7df9d505e8abd79a5d6258d8808b4e3bdacc4`
 
-## Current native-liquid-glass corrective checkpoint — 31 October 2026
+## Current source-of-truth: detached Plus and centered native-material modal controls — 31 October 2026
+
+The user supplied real iPhone screenshots rejecting the cramped prominent fifth tab and vertically misplaced native-Host X/Check. Newest-approved corrective implementation keeps **four system UIKit tabs**, removes the nonselectable fifth route and original-color Plus raster, and mounts one separate green `glassProminent` native 64pt `LiquidPlusAction.ios` button above the tab bar (only on four main screens, hidden during logging/keyboard). The FixModal X/Check/Share/Erase and More Close return to the **same RN-controlled `GlassControl` geometry backed by native interactive Apple `GlassView` material**, with iOS-only 52pt circles and equal-size left/right slots. Non-iOS retains its 44pt modal actions and existing navigation. This **supersedes** the previous modal full-native-button source batches and the prominent-tab workaround. `MoreSheet.ios` remains a native `BottomSheet` with an RNHostView bridge; only its Close button returns to aligned native material.
+
+The main three-action header, native period control, date carousel, editable sheets, nested menus, data and app functionality are unchanged. Exact native layout/interaction/accessibility verification of the new source is **NOT TESTED** until an installed iPhone build; cross-platform rendered QA is also pending. Full owner/gate details: `docs/IOS_DETACHED_PLUS_MODAL_ALIGNMENT_2026-10-31.md`.
+
+## Historical source checkpoint — 31 October 2026 (superseded by above)
 
 The latest explicitly authorized iOS-native source migration introduces `src/ui/LiquidAccentAction.ios.tsx`: the FixedModal green Check now selects the complete Expo UI `glassProminent` button via the existing `SystemGlassAction -> NativeLiquidButton.ios`, retaining the same outer 44pt slot, white Check glyph, label, disabled state, and onPress callback. This replaces the iOS Check's prior RN Pressable + native GlassView **material-only** implementation. `LiquidAccentAction.tsx` continues unchanged for web/PWA/Android. The corresponding modal X remains `GlassControl` with authentic native glass *material*, not a complete SwiftUI Button: previous full-native X/Check combinations misaligned this row. **The new Check must not be described as visually accepted until a physical iPhone confirms alignment, glyph placement, touch, hold and accessibility with its X sibling.**
 

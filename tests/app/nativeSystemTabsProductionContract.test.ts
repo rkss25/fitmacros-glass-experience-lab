@@ -10,20 +10,20 @@ test('real iOS home destinations use system-native tabs, not a custom lens',()=>
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
  for(const key of ['today','insights','library','simulator'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
- assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,5); // Four routes + nonselectable Plus.
+ assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,4); // Four real UIKit routes; Plus is independently floating.
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
  assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
-test('native prominent Plus is a non-navigating action without the old accessory bar',()=>{
+test('detached native Plus stays outside UIKit navigation, with no accessory row or fake tab',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
- assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
- assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
- assert.doesNotMatch(layout,/role="search"/);
- assert.match(src('app/(main)/log-food-action.tsx'),/return <Redirect href="\/today"\/>/);
- assert.match(layout,/prominent disabled/);
+ const fab=src('src/ui/NativeDetachedLogAction.ios.tsx');
+ const shell=src('src/ui/Shell.tsx');
+ assert.doesNotMatch(layout,/prominent disabled|log-food-action|BottomAccessory|plus-accent/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(fab,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
+ assert.match(fab,/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(shell,/<PersistentBottomNav\/><NativeDetachedLogAction\/>/);
+ assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('period tabs use system segmented control and retain neutral semantic selections',()=>{
  const native=src('src/ui/NativePeriodTabs.ios.tsx');

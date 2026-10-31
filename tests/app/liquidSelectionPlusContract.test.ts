@@ -9,15 +9,15 @@ test('native Plus is separate as a non-selectable system prominent action with o
  const fallback=src('src/ui/LiquidPlusAction.tsx');
  const modal=src('src/ui/ModalPresentation.tsx');
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.match(tabs,/if\(event.data.isPrevented\)logging.open\(\)/);
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
+ assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/onPress=\{\(\)=>logging.open\(\)\}/);
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
  assert.match(plus,/onLongPress=\{\(\)=>\{consumedHold.current=true;\}\}/);
  assert.match(plus,/if\(!consumedHold.current\)runAction\(onPress\)/);
  assert.doesNotMatch(plus,/Gesture\.Pan|react-native-reanimated/);
  assert.match(fallback,/LiquidAccentAction as LiquidPlusAction/);
- assert.match(modal,/<LiquidAccentAction/);
+ assert.match(modal,/<GlassControl variant="solidAccent"/);
 });
 test('native bottom and period selections use system owners without manual lenses',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');

@@ -27,7 +27,7 @@ test('lint hotfix leaves actual system tabs and Plus accessory intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.match(tabs,/if\(event.data.isPrevented\)logging.open\(\)/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four destinations + one non-selectable action.
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
+ assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4); // Four destinations + one non-selectable action.
 });

@@ -41,7 +41,7 @@ test('Batch 1 leaves navigation, period design and native dependency boundaries 
  const tabs=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.match(tabs,/name="today"/);
  assert.match(period,/ExpoSegmentedControl/);
  assert.match(tabs,/assets\/nav\/notebook-pen\.png/);

@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 
 /** Bounded governance/source invariant audit.
@@ -45,24 +45,25 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'iOS bottom navigation must retain SDK58 genuine Expo Router NativeTabs');
  mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
   'the extra UIKit bottom accessory glass row must be removed');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="log-food-action" prominent disabled/,
-  'Log Food must be a prominent native action, not a selectable destination');
- must('app\/(main)\/_layout.ios.tsx',/if\(event.data.isPrevented\)logging.open\(\)/,
-  'prominent disabled native tab must invoke the existing Log Food modal on prevented selection');
- must('app\/(main)\/_layout.ios.tsx',/testID="today-log-food" accessibilityLabel="Log food"/,
-  'prominent action must be accessible and testable without unsupported props');
- mustNot('app\/(main)\/_layout.ios.tsx',/iconColor=\{\{default:/,
-  'SDK58 NativeTabs.Trigger must not receive unsupported iconColor prop');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Icon src=\{require\("\.\.\/\.\.\/assets\/nav\/plus-accent\.png"\)\} renderingMode="original"\/>/,
-  'prominent Plus must use its accent-green fill with plain white Plus artwork');
- mustNot('app\/(main)\/_layout.ios.tsx',/sf="plus.circle.fill"/,
-  'the old white circled SF Plus must not return');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Label hidden>Log food<\/NativeTabs.Trigger.Label>/,
-  'prominent Plus must remain icon-only, with its Log food label');
- must('app\/(main)\/log-food-action.tsx',/return <Redirect href="\/today"\/>/,
-  'the non-selectable action route must never mount product content');
- must('app\/(main)\/_layout.ios.tsx',/listeners=\{\{tabPress:event=>\{/,
-  'the system prominent action must handle the native tabPress event');
+ const nativeTabSource=src('app/(main)/_layout.ios.tsx');
+ if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==4)
+  errors.push('iOS native tabs must own exactly four selectable routes');
+ mustNot('app\/(main)\/_layout.ios.tsx',/prominent disabled|log-food-action|plus-accent|BottomAccessory|LogFoodAccessory|usePlacement\(/,
+  'the old fifth tab, green raster artwork and second accessory row must not return');
+ if(existsSync('app/(main)/log-food-action.tsx'))errors.push('obsolete fifth-tab route must be removed');
+ for(const suffix of ['', '@2x','@3x']){
+  if(existsSync('assets/nav/plus-accent'+suffix+'.png'))errors.push('obsolete green Plus raster still in repo: '+suffix);
+ }
+ must('src/ui/Shell.tsx',/<PersistentBottomNav\/><NativeDetachedLogAction\/>/,
+  'the independent native Plus must mount in the existing persistent chrome layer');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/<LiquidPlusAction label="Log food" testID="today-log-food"/,
+  'native Plus must be a standalone labeled action, not a tab');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/onPress=\{\(\)=>logging.open\(\)\}/,
+  'detached Plus must invoke the existing logging action once');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/BUTTON_SIZE=64/,
+  'detached Plus must use the approved 64pt native control');
+ must('src/ui/NativeDetachedLogAction.tsx',/return null/,
+  'web/PWA/Android must not render duplicate detached Plus');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="today">/,
   'Logs must remain a real native-tab destination');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="simulator">/,
@@ -98,8 +99,12 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'SwiftUI Host must not replace shared React Native button geometry');
  must('src/ui/ModalPresentation.tsx',/height:headerHeight,flexDirection:'row',alignItems:'center'/,
   'FixedModal must preserve vertically centered symmetric action row');
- must('src/ui/ModalPresentation.tsx',/disabled=\{confirmDisabled\} size=\{44\}/,
-  'FixedModal Check must keep exact 44pt geometry');
+ must('src/ui/ModalPresentation.tsx',/headerActionSize=Platform.OS==='ios'\?52:44/,
+  'iOS modal actions must use 52pt while web/PWA/Android stay at 44pt');
+ must('src/ui/ModalPresentation.tsx',/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/,
+  'FixedModal Check must retain centered symmetric platform-sized glass geometry');
+ must('src/ui/ModalPresentation.tsx',/<GlassControl variant="solidAccent"/,
+  'green Check must use native-tinted interactive glass without the misaligned SwiftUI Host');
 
  must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
   'native Plus must mount a real SwiftUI glass button');

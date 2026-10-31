@@ -24,8 +24,8 @@ test('native bottom tabs own iOS navigation and preserve standalone Plus action'
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
+ assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
+ assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/onPress=\{\(\)=>logging.open\(\)\}/);
  assert.match(layout,/<NativeTabs.Trigger name="today">/);
  assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
@@ -71,7 +71,7 @@ test('Check keeps accepted native green interactive glass, Plus remains separate
  const plus=source('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(accent,/<GlassControl label=\{label\}/);
  assert.match(accent,/variant="solidAccent"/);
- assert.match(modal,/<LiquidAccentAction/);
+ assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.match(glass,/isInteractive=\{interactive\}/);
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);

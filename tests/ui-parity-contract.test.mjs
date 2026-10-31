@@ -30,17 +30,20 @@ expectRejected('cannot replace native iOS tabs with synthetic tab UI','app/(main
  s=>s.replace("from 'expo-router/native-tabs'","from 'expo-router'"),
  'genuine Expo Router NativeTabs');
 expectRejected('cannot bring back a second system glass accessory row','app/(main)/_layout.ios.tsx',
- s=>s.replace('<NativeTabs.Trigger name="log-food-action" prominent disabled','<NativeTabs.BottomAccessory><NativeTabs.Trigger name="log-food-action" prominent disabled'),
- 'extra UIKit bottom accessory glass row must be removed');
-expectRejected('cannot restore the white circled Plus','app/(main)/_layout.ios.tsx',
- s=>s.replace('src={require("../../assets/nav/plus-accent.png")} renderingMode="original"','sf="plus.circle.fill"'),
- 'prominent Plus must use its accent-green fill');
-expectRejected('cannot turn Plus into a selectable fifth destination','app/(main)/_layout.ios.tsx',
- s=>s.replace('name="log-food-action" prominent disabled','name="log-food-action" prominent'),
- 'prominent native action, not a selectable destination');
-expectRejected('cannot silently drop Plus modal dispatch','app/(main)/_layout.ios.tsx',
- s=>s.replace('if(event.data.isPrevented)logging.open();','if(false)logging.open();'),
- 'prominent disabled native tab must invoke the existing Log Food modal');
+ s=>s.replace('<NativeTabs.Trigger name="today">','<NativeTabs.BottomAccessory><NativeTabs.Trigger name="today">'),
+ 'the old fifth tab, green raster artwork and second accessory row must not return');
+expectRejected('cannot restore the rejected fifth native tab','app/(main)/_layout.ios.tsx',
+ s=>s.replace('<NativeTabs.Trigger name="today">','<NativeTabs.Trigger name="log-food-action" prominent disabled><NativeTabs.Trigger name="today">'),
+ 'the old fifth tab, green raster artwork and second accessory row must not return');
+expectRejected('cannot silently drop independent Plus modal dispatch','src/ui/NativeDetachedLogAction.ios.tsx',
+ s=>s.replace('onPress={()=>logging.open()}','onPress={()=>{}}'),
+ 'detached Plus must invoke the existing logging action once');
+expectRejected('cannot shrink floating Plus below 64pt','src/ui/NativeDetachedLogAction.ios.tsx',
+ s=>s.replace('BUTTON_SIZE=64','BUTTON_SIZE=40'),
+ 'detached Plus must use the approved 64pt native control');
+expectRejected('cannot unmount the floating Plus','src/ui/Shell.tsx',
+ s=>s.replace('<PersistentBottomNav/><NativeDetachedLogAction/>','<PersistentBottomNav/>'),
+ 'the independent native Plus must mount');
 expectRejected('cannot return custom iOS tab indicator','app/(main)/_layout.ios.tsx',
  s=>s.replace('return <NativeTabs tintColor=',"const unused=withSpring(1);return <NativeTabs tintColor="),
  'native tab optics must not be implemented');
@@ -53,9 +56,12 @@ expectRejected('cannot bring back old tab bar over native','src/ui/Shell.tsx',
 expectRejected('cannot replace a shared React Native modal glass control with SwiftUI Host','src/ui/GlassSurface.tsx',
  s=>s.replace('const material=<GlassSurface', 'const material=<NativeLiquidButton'),
  'SwiftUI Host must not replace shared React Native button geometry');
-expectRejected('cannot break symmetric modal Check width','src/ui/ModalPresentation.tsx',
- s=>s.replace('disabled={confirmDisabled} size={44}', 'disabled={confirmDisabled} size={60}'),
- 'FixedModal Check must keep exact 44pt geometry');
+expectRejected('cannot break iOS 52pt/other-platform 44pt modal sizing','src/ui/ModalPresentation.tsx',
+ s=>s.replace("headerActionSize=Platform.OS==='ios'?52:44","headerActionSize=Platform.OS==='ios'?32:32"),
+ 'iOS modal actions must use 52pt');
+expectRejected('cannot replace the native-tinted modal Check with a fake material','src/ui/ModalPresentation.tsx',
+ s=>s.replace('<GlassControl variant="solidAccent"','<GlassControl variant="floating"'),
+ 'green Check must use native-tinted interactive glass');
 expectRejected('cannot replace system glass button with custom motion','src/ui/NativeLiquidButton.ios.tsx',
  s=>s.replace("buttonStyle(accent?'glassProminent':'glass')","buttonStyle('bordered')"),
  'native SwiftUI button must own');

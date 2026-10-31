@@ -17,7 +17,7 @@ test('iOS More uses Expo-native sheet presentation rather than a second RN anima
  assert.match(native,/onDismiss=\{finish\}/);
  assert.match(native,/if\(visible\)onClose\(\)/);
  assert.match(native,/onDismissComplete\?\.\(\)/);
- assert.match(native,/<SystemGlassAction label="Close More" onPress=\{onClose\} size=\{44\}>/);
+ assert.match(native,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:52,height:52\}\}>/);
  assert.doesNotMatch(native,/PanResponder|Animated\.timing|<FixedModal|setTimeout|<Modal /);
 });
 
@@ -45,10 +45,10 @@ test('native More sheet is isolated from editable FixedModal and the one-row UIK
  const modal=source('src/ui/ModalPresentation.tsx');
  const day=source('src/ui/DayCarousel.tsx');
  assert.doesNotMatch(more,/<NativeTabs|<NativeTabs\.BottomAccessory|NativeScrubTabs/);
- assert.match(native,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.equal((native.match(/<NativeTabs\.Trigger name=/g)||[]).length,5);
+ assert.doesNotMatch(native,/log-food-action|prominent disabled|plus-accent/);
+ assert.equal((native.match(/<NativeTabs\.Trigger name=/g)||[]).length,4);
  assert.match(modal,/usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)/);
- assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}>/);
- assert.match(modal,/<LiquidAccentAction/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
 });

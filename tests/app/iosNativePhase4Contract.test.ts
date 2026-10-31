@@ -18,5 +18,5 @@ test('system-native tabs expose complete labels while retaining four destination
  const tabs=src('app/(main)/_layout.ios.tsx');
  for(const label of ['Logs','Insights','Library','Simulator'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger.Label>'+label+'</NativeTabs\\.Trigger.Label>'));
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
 });

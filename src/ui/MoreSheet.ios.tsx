@@ -4,7 +4,7 @@ import {BottomSheet,Host,RNHostView} from '@expo/ui';
 import {X} from 'lucide-react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {MoreSheetContent,type MoreDestination} from './MoreSheetContent';
-import {SystemGlassAction} from './SystemGlassAction';
+import {GlassControl} from './GlassSurface';
 import {colors,fixedModalFill,spacing} from './tokens';
 import {IOS_FIXED_MODAL_HEADER_HEIGHT} from './headerMaterialMath';
 import {useAppearance} from './appearance';
@@ -37,12 +37,12 @@ export function MoreSheet({visible,onClose,onDismissComplete,onNavigate}:{visibl
   <View style={{flex:1,backgroundColor:fixedModalFill,paddingBottom:Math.max(insets.bottom,8)}}>
    <View style={{height:IOS_FIXED_MODAL_HEADER_HEIGHT,flexDirection:'row',
     alignItems:'center',justifyContent:'space-between',paddingHorizontal:spacing.screen,gap:10}}>
-    <SystemGlassAction label="Close More" onPress={onClose} size={44}>
+    <GlassControl label="Close More" onPress={onClose} style={{width:52,height:52}}>
      <X color={colors.ink} size={21}/>
-    </SystemGlassAction>
+    </GlassControl>
     <Text accessibilityRole="header" numberOfLines={1} style={{
      flex:1,textAlign:'center',fontSize:19,fontWeight:'600',color:colors.ink}}>More</Text>
-    <View style={{width:44,height:44}}/>
+    <View style={{width:52,height:52}}/>
    </View>
    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:16,

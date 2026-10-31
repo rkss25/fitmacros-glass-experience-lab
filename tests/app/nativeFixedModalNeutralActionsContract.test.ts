@@ -3,20 +3,21 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('native iOS FixedModal X, Share and Erase share the full native glass-button owner with Check',()=>{
+test('FixedModal X, Share, Erase and Check share one aligned native glass-material presentation path',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const owner=source('src/ui/SystemGlassAction.tsx');
  const native=source('src/ui/NativeLiquidButton.ios.tsx');
- const check=source('src/ui/LiquidAccentAction.ios.tsx');
- assert.equal((modal.match(/<SystemGlassAction/g)||[]).length,3);
- assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}>/);
- assert.match(modal,/<SystemGlassAction label="Share Nutrient Totals" onPress=\{onShare\}/);
- assert.match(modal,/<SystemGlassAction label="Clear Notifications" onPress=\{onErase\} disabled=\{eraseDisabled\} size=\{44\}>/);
- assert.match(check,/<SystemGlassAction label=\{label\} onPress=\{onPress\} accent/);
- assert.match(owner,/if\(nativeSystemGlass\)return <NativeLiquidButton/);
- assert.match(native,/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(native,/tint\(colors.accent\)/);
- assert.doesNotMatch(modal,/<GlassControl|<NativeLiquidButton|<Host/);
+ const surface=source('src/ui/GlassSurface.tsx');
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,4);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl label="Share Nutrient Totals" onPress=\{onShare\}/);
+ assert.match(modal,/<GlassControl label="Clear Notifications" onPress=\{onErase\} disabled=\{eraseDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl variant="solidAccent"/);
+ assert.match(surface,/<GlassView/);
+ assert.match(surface,/isInteractive=\{interactive\}/);
+ assert.match(surface,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
+ assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.doesNotMatch(modal,/<SystemGlassAction|<NativeLiquidButton|<Host/);
 });
 test('non-iOS glass fallback and protected FixedModal behavior remain unchanged',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
@@ -34,6 +35,6 @@ test('non-iOS glass fallback and protected FixedModal behavior remain unchanged'
  assert.match(modal,/\{floatingOverlay\}/);
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
  assert.match(root,/<Stack screenOptions=\{\{headerShown:false/);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
 });

@@ -1,4 +1,6 @@
-# SDK 58 / iOS 27 Prominent Log Food Action — Corrective Handoff
+# Historical SDK 58 Prominent Log Food Action — superseded
+
+> **Superseded 31 October 2026 by real iPhone screenshots and user approval.** This five-tab implementation was rejected. The current design has four `NativeTabs` destinations plus one separately floating 64pt native green `glassProminent` button, and alignment-safe 52pt modal controls on iOS. Do not restore a disabled prominent fifth tab, `log-food-action` route, or raster Plus. See `docs/IOS_DETACHED_PLUS_MODAL_ALIGNMENT_2026-10-31.md` for the current implementation and validation gates. The rest of this file is historical audit evidence.
 Date: 2026-10-31
 Repository: rkss25/fitmacros-glass-experience-lab
 Workflow: A (one pinned source tree, detached candidate, guarded non-force main update)

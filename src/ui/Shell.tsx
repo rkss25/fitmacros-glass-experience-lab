@@ -17,6 +17,7 @@ import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {LiquidPlusAction} from './LiquidPlusAction';
+import {NativeDetachedLogAction} from './NativeDetachedLogAction';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -100,7 +101,7 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/><NativeDetachedLogAction/>
    <MoreSheet visible={moreOpen} onClose={()=>setMoreOpen(false)} onDismissComplete={onMoreDismiss} onNavigate={openDestination}/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
@@ -109,7 +110,7 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // NativeTabs in app/(main)/_layout.ios.tsx owns iOS navigation and prominent Plus.
+ // NativeTabs owns four iOS destinations; NativeDetachedLogAction owns the separate iOS Plus.
  // Only web/PWA/Android render this fallback bar.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
@@ -402,7 +403,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
     }}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,
-    paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+126,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+    paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+(Platform.OS==='ios'?180:126),flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}

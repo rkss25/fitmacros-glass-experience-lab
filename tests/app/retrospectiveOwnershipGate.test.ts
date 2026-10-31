@@ -48,6 +48,6 @@ test('preserve unique actions and one Check per editable FixedModal',()=>{
  assert.match(source('app/profile.tsx'),/<Button title="Save Profile Changes"/);
  assert.match(source('app/settings.tsx'),/Confirm Reset Demo Data/);
  const modal=source('src/ui/ModalPresentation.tsx');
- assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
+ assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\}/);
 });

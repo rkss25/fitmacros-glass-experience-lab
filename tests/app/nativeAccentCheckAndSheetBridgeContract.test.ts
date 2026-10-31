@@ -1,37 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS accent Check delegates the complete button, tint and press to one system-native control',()=>{
- const ios=src('src/ui/LiquidAccentAction.ios.tsx');
- const owner=src('src/ui/SystemGlassAction.tsx');
- const native=src('src/ui/NativeLiquidButton.ios.tsx');
- assert.match(ios,/export function LiquidAccentAction\(/);
- assert.match(ios,/<SystemGlassAction label=\{label\} onPress=\{onPress\} accent/);
- assert.match(ios,/size=\{size\} disabled=\{disabled\} testID=\{testID\}/);
- assert.match(owner,/if\(nativeSystemGlass\)return <NativeLiquidButton/);
- assert.match(native,/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(native,/tint\(colors.accent\)/);
- assert.match(native,/disabled as nativeDisabled/);
- assert.doesNotMatch(ios,/GlassControl|GlassSurface|Animated|PanResponder|ReflectiveRim|backgroundColor/);
-});
-
-test('44pt FixedModal Check is native only on iOS; X alignment and all other platforms stay unchanged',()=>{
- const ios=src('src/ui/LiquidAccentAction.ios.tsx');
- const fallback=src('src/ui/LiquidAccentAction.tsx');
+test('green FixedModal Check uses authentic native tint material in one measured RN geometry',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
- assert.match(ios,/size=62,disabled=false/);
+ const glass=src('src/ui/GlassSurface.tsx');
+ assert.match(modal,/<GlassControl variant="solidAccent"/);
+ assert.match(modal,/testID="fixed-modal-confirm" label=\{confirmLabel\} onPress=\{onConfirm\}/);
+ assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(glass,/<GlassView/);
+ assert.match(glass,/isInteractive=\{interactive\}/);
+ assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
+ assert.doesNotMatch(modal,/<NativeLiquidButton|<SystemGlassAction|<Host/);
+});
+test('X/Check share 52pt iOS alignment, other platforms remain 44pt',()=>{
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const fallback=src('src/ui/LiquidAccentAction.tsx');
+ assert.match(modal,/headerActionSize=Platform.OS==='ios'\?52:44/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
+ assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(fallback,/variant="solidAccent"/);
  assert.match(fallback,/style=\{\{width:size,height:size,borderRadius:size\/2\}\}/);
- assert.match(modal,/testID="fixed-modal-confirm" label=\{confirmLabel\} onPress=\{onConfirm\}/);
- assert.match(modal,/disabled=\{confirmDisabled\} size=\{44\}/);
- assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}>/);
- assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.doesNotMatch(modal,/<Host|<NativeLiquidButton|BottomSheet/);
 });
-
 test('native More sheet properly bridges its single RN root, guards completion and retains all destinations',()=>{
  const more=src('src/ui/MoreSheet.ios.tsx');
  const rows=src('src/ui/MoreSheetContent.tsx');
@@ -41,6 +34,7 @@ test('native More sheet properly bridges its single RN root, guards completion a
  assert.match(more,/dismissed\.current=true/);
  assert.match(more,/onDismiss=\{finish\}/);
  assert.match(more,/onDismissComplete\?\.\(\)/);
+ assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:52,height:52\}\}>/);
  for(const route of ['/profile','/goals','/appearance','/pages','/resources','/about','/settings'])
   assert.ok(rows.includes("route:'"+route+"'"),route+' not retained');
 });

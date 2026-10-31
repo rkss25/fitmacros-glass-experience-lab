@@ -10,8 +10,8 @@ test('UIKit exclusively owns iOS bottom navigation, with no archived scrub selec
  assert.match(tabs,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
  for(const name of ['today','insights','library','simulator'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
- assert.equal((tabs.match(/<NativeTabs\.Trigger name=/g)||[]).length,5);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.equal((tabs.match(/<NativeTabs\.Trigger name=/g)||[]).length,4);
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.doesNotMatch(tabs,/NativeScrubTabs|GlassContainer|SlidingSelectionFill|withSpring|Gesture\.Pan/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(shell,/NativeScrubTabs|nativeBottom/);

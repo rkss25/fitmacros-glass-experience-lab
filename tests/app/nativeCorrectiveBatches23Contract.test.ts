@@ -11,8 +11,8 @@ test('native iOS owns both approved optical transitions, not a custom spring len
  assert.match(layout,/from 'expo-router\/native-tabs'/);
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four destinations + one non-selectable action.
+ assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4); // Exactly four selectable destinations.
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(period,/<ExpoSegmentedControl testID=\{testID\}/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
@@ -26,7 +26,7 @@ test('all original Lucide identities are mounted as native template icons',()=>{
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
   assert.match(layout,/renderingMode="template"/);
  }
- assert.match(layout,/<NativeTabs.Trigger.Icon src=\{require\("\.\.\/\.\.\/assets\/nav\/plus-accent\.png"\)\} renderingMode="original"\/>/);
+ assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
 });
 test('native glass buttons own fluid deformation; no hand-spring on native path',()=>{
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
@@ -51,9 +51,9 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  const accent=src('src/ui/LiquidAccentAction.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<SystemGlassAction label={dismissLabel} onPress={dismiss} size={44}>/);
+ assert.match(modal,/<GlassControl label={dismissLabel} onPress={dismiss} style={{width:headerActionSize,height:headerActionSize}}>/);
  assert.match(modal,/testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}/);
- assert.match(modal,/disabled={confirmDisabled} size={44}/);
+ assert.match(modal,/disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}/);
  assert.match(accent,/style={{width:size,height:size,borderRadius:size\/2}}/);
  assert.match(glass,/<Pressable testID={testID} accessibilityRole="button"/);
  assert.match(glass,/style=\[\{minWidth:44,minHeight:44/);

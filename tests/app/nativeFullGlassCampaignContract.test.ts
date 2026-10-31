@@ -50,18 +50,20 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/cameraPhase==='waiting'/);
  assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
- assert.equal((modal.match(/<SystemGlassAction/g)||[]).length,3);
- assert.doesNotMatch(modal,/<NativeLiquidButton|<Host/);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,4);
+ assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
 
-test('prominent Plus stays one-row UIKit and is not falsely declared native green glass tint',()=>{
+test('detached native Plus is not a fifth tab and uses native accent tint',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
- assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
- assert.match(layout,/if\(event\.data\.isPrevented\)logging\.open\(\)/);
- assert.match(layout,/assets\/nav\/plus-accent\.png/);
- assert.match(layout,/renderingMode="original"/);
- assert.doesNotMatch(layout,/<NativeTabs\.BottomAccessory|<NativeLiquidButton|position:'absolute'/);
- assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,5);
+ const fab=source('src/ui/NativeDetachedLogAction.ios.tsx');
+ const plus=source('src/ui/LiquidPlusAction.ios.tsx');
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.doesNotMatch(layout,/prominent disabled|log-food-action|plus-accent|BottomAccessory/);
+ assert.match(fab,/<LiquidPlusAction label="Log food" testID="today-log-food"/);
+ assert.match(fab,/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(plus,/<NativeLiquidButton testID=\{testID\} label=\{label\}/);
+ assert.match(source('src/ui/NativeLiquidButton.ios.tsx'),/tint\(colors.accent\)/);
 });
 
 test('date selection retains native tinted material and React Native navigation by explicit user choice',()=>{

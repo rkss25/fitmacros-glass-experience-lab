@@ -11,8 +11,8 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(math,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
  assert.match(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight\+16:headerHeight\+28\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}/);
- assert.match(modal,/<LiquidAccentAction[\s\S]*?size=\{44\}/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(chrome,/stopOpacity=\{0\}/);
  assert.doesNotMatch(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight:headerHeight\+28\}/);
@@ -23,9 +23,9 @@ test('iOS tabs use system geometry and native motion for all four destinations',
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(tabs,/withSpring|withTiming|SlidingSelectionFill|Gesture\.Pan/);
 });

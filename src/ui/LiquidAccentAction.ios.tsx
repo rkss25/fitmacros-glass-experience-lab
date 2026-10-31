@@ -3,14 +3,12 @@ import {SystemGlassAction} from './SystemGlassAction';
 
 type Props={label:string;onPress:()=>void;children:React.ReactNode;size?:number;disabled?:boolean;testID?:string};
 
-/**
- * Native iOS counterpart of LiquidAccentAction.
- * SwiftUI glassProminent owns the accent material, touch, hold suppression and
- * settling, while a bounded React Native slot preserves FixedModal header
- * alignment. Other platforms retain LiquidAccentAction.tsx -> GlassControl.
- *
- * No custom rim, image-backed green circle, animated scale or additional Host.
- * Real-device validation of the 44pt X/Check optical pairing is still required.
+/** Available native-accent standalone action adapter.
+ * FixedModal no longer uses this SwiftUI Host path: real iPhone screenshots
+ * showed X/Check misalignment. The modal uses one React Native GlassControl
+ * geometry backed by genuine native GlassView tint instead.
+ * Do not substitute this adapter back into FixedModal without fresh device
+ * evidence, or use it to implement the independent Plus.
  */
 export function LiquidAccentAction({label,onPress,children,size=62,disabled=false,testID}:Props){
  return <SystemGlassAction label={label} onPress={onPress} accent
