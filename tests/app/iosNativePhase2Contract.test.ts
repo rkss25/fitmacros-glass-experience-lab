@@ -8,7 +8,7 @@ test('one iOS selection owner handles tabs without a competing navigator',()=>{
  const shell=src('src/ui/Shell.tsx');
  const native=src('src/ui/NativeGlassTabs.ios.tsx');
  assert.match(tabs,/return <Slot\/>/);
- assert.doesNotMatch(tabs,/NativeTabs|Gesture.Pan|withSpring/);
+ assert.doesNotMatch(tabs,/<NativeTabs|Gesture\.Pan\(|withSpring\(/);
  assert.match(shell,/<NativeGlassTabs mode="bottom"/);
  assert.match(native,/const gesture=Gesture.Pan\(\)/);
  assert.doesNotMatch(shell,/<NativeScrubTabs/);

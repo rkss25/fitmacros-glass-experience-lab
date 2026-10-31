@@ -30,3 +30,6 @@ Source changes do NOT modify `fitmacros-prod`, native dependency manifests, Fire
 
 ## Post-publication lint corrective
 The first Batches 2/3 deployment failed under `react-hooks/refs`: two `Gesture.Pan` callbacks indirectly captured React `useRef` hold/commit guards. Updated these guards to Reanimated `useSharedValue` with `.get()/.set()`, matching existing UI-thread ownership while retaining the same tap/hold/one-commit semantics. Added a focused negative regression test. Verify the next exact Vercel SHA separately; native crash and optics remain untested.
+
+## Test-hardening correction
+Negative regression assertions now match mounted JSX native-tab constructs (e.g. `<NativeTabs`), rather than matching explanatory documentation/comments containing the word. This preserves the prohibition on reintroducing the rejected navigator without making source tests fail on harmless comments. No UI/source behavior changed in this correction.

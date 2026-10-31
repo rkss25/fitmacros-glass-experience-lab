@@ -42,5 +42,5 @@ test('retired pilots and Expo NativeTabs no longer own selection',()=>{
  assert.match(layout,/return <Slot\/>/);
  assert.match(period,/NativeGlassTabs/);
  assert.match(native,/nativeMaterial="clear"/);
- assert.doesNotMatch(layout,/NativeTabs|BottomAccessory|Gesture.Pan|SlidingSelectionFill|withSpring/);
+ assert.doesNotMatch(layout,/<NativeTabs|NativeTabs\.BottomAccessory|Gesture\.Pan\(|<SlidingSelectionFill|withSpring\(/);
 });

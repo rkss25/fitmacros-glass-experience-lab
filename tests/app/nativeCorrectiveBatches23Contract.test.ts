@@ -7,7 +7,7 @@ test('approved four-destination geometry and Lucide identities are preserved on 
  const layout=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(layout,/return <Slot\/>/);
- assert.doesNotMatch(layout,/NativeTabs|BottomAccessory/);
+ assert.doesNotMatch(layout,/<NativeTabs|NativeTabs\.BottomAccessory/);
  assert.equal((shell.match(/route:'\/(?:today|insights|library|simulator)' as const/g)||[]).length,4);
  for(const icon of ['NotebookPen','BarChart3','BookOpen','FileSliders'])assert.ok(shell.includes(icon));
  assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);

@@ -9,7 +9,7 @@ test('iOS preserves approved four-destination capsule and native GlassView mater
  const shell=src('src/ui/Shell.tsx');
  const glass=src('src/ui/NativeGlassTabs.ios.tsx');
  assert.match(layout,/return <Slot\/>/);
- assert.doesNotMatch(layout,/NativeTabs|BottomAccessory/);
+ assert.doesNotMatch(layout,/<NativeTabs|NativeTabs\.BottomAccessory/);
  for(const icon of ['NotebookPen','BarChart3','BookOpen','FileSliders'])assert.ok(shell.includes(icon));
  assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
  assert.match(shell,/height:65/);assert.match(shell,/gap:9/);
