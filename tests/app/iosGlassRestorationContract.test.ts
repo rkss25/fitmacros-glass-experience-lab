@@ -20,26 +20,24 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('restored iOS bottom capsule keeps four Lucide icons beside independent Plus',()=>{
+test('native bottom tabs own iOS navigation and preserve standalone Plus action',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(layout,/return <Slot\/>/);
- for(const icon of ['NotebookPen','BarChart3','BookOpen','FileSliders'])assert.ok(shell.includes(icon));
- assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
- assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
- assert.match(shell,/height:65/);
- assert.match(shell,/gap:9/);
- assert.match(shell,/const visible=nav.some/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(layout,/<NativeTabs.Trigger name="today">/);
+ assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
 });
 
-test('iOS metric periods retain compact neutral design with native material',()=>{
+test('native iOS metric periods are controlled by system segments',()=>{
  const metric=source('app/metric.tsx');
  const native=source('src/ui/NativePeriodTabs.ios.tsx');
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(native,/selectedIndex=\{selectedIndex\}/);
- assert.match(native,/<NativeGlassTabs testID=\{testID\} mode="period" height=\{44\}/);
- assert.doesNotMatch(native,/segmented-control|ExpoSegmentedControl/);
+ assert.match(native,/onChange=\{event=>\{/);
+ assert.doesNotMatch(native,/Gesture\.Pan|SlidingSelectionFill|withSpring/);
 });
 
 test('date selection reuses existing native accent material and iOS surfaces have continuous corners',()=>{
@@ -75,6 +73,6 @@ test('Check keeps accepted native green interactive glass, Plus remains separate
  assert.match(modal,/<LiquidAccentAction/);
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.match(glass,/isInteractive=\{interactive\}/);
- assert.match(plus,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
+ assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.doesNotMatch(plus,/GestureDetector|Gesture\.Pan/);
 });

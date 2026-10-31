@@ -127,3 +127,14 @@ Earlier entries in this register describing custom iOS `NativeScrubTabs` as acti
 | Four main destinations | Shell, (main) Slot | Original Lucide icon identities, labels and accent semantics; 65pt/62pt capsule, adjacent Plus, 9pt gap, 12pt gutters | NativeGlassTabs uses Apple real GlassView selection under glyphs; no NativeTabs/BottomAccessory | Source contracts updated; device geometry/optics NOT TESTED |
 | Metric periods | NativePeriodTabs and app/metric | 44pt neutral Weekly/Monthly/Yearly; chart/date math untouched | NativeGlassTabs shares native refractive material, translational motion only | Source contracts updated; iPhone period motion NOT TESTED |
 | Native stability | Root Stack, logging provider and secondary routes | No new route or domain work | Remove rejected native navigation/period mounts and competing accessory lifecycle | Crash stack unavailable; native runtime NOT TESTED |
+
+## 31 October newest user-locked native optics corrective (supersedes earlier custom-selector entries)
+| Role | Canonical consumer | iOS true native owner | Web/PWA/Android | Evidence |
+| --- | --- | --- | --- | --- |
+| Bottom nav optical motion | Main NativeTabs and four unchanged routes | UIKit NativeTabs with original Lucide icon template PNGs | Existing Shell capsule/Plus and silver slide | Exact code and Vercel gates; optical/device QA NOT TESTED |
+| Independent Plus | NativeTabs.BottomAccessory | SwiftUI glassProminent Button and native spring, hold-release suppression | Existing LiquidAccentAction | Native placement above/inline may differ; device QA NOT TESTED |
+| Metric periods | NativePeriodTabs and app/metric | SwiftUI native Expo segmented control 44pt | Existing neutral 44pt silver track | No chart or date math change; device QA NOT TESTED |
+| Compact accent/Check | GlassControl solidAccent | Native SwiftUI glassProminent Button, no manual native scale | Existing RN feedback unchanged | Native device/bounce NOT TESTED |
+| Header glass | Shell persistent header | Native interactive GlassView, no manual parent scale | Existing bounded custom motion | Device native QA NOT TESTED |
+
+The previous 31 October custom Slot/NativeGlassTabs rows were a rejected source checkpoint, not accepted UI; never cite them as the current implemented owner. Exact UIKit optical fidelity takes precedence over unsupported adjacent iOS accessory geometry.

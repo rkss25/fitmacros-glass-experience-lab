@@ -4,34 +4,32 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('iOS preserves approved four-destination capsule and native GlassView material',()=>{
+test('real iOS home destinations use system-native tabs, not a custom lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- const shell=src('src/ui/Shell.tsx');
- const glass=src('src/ui/NativeGlassTabs.ios.tsx');
- assert.match(layout,/return <Slot\/>/);
- assert.doesNotMatch(layout,/<NativeTabs|NativeTabs\.BottomAccessory/);
- for(const icon of ['NotebookPen','BarChart3','BookOpen','FileSliders'])assert.ok(shell.includes(icon));
- assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
- assert.match(shell,/height:65/);assert.match(shell,/gap:9/);
- assert.match(glass,/<SlidingSelectionFill moving=\{moving\|\|pressing\} nativeMaterial="clear"/);
- assert.doesNotMatch(glass,/lensScaleX|lensScaleY|scaleX|scaleY/);
+ assert.match(layout,/import \{NativeTabs\} from 'expo-router\/unstable-native-tabs'/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
+ for(const key of ['today','insights','library','simulator'])
+  assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
+ assert.equal((layout.match(/<NativeTabs\.Trigger name=/g)||[]).length,4);
+ assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
+ assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
-test('Plus remains independently placed beside navigation, not a fifth destination',()=>{
+test('native tab accessory preserves Plus action, not a fifth destination',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- const shell=src('src/ui/Shell.tsx');
- assert.match(layout,/return <Slot\/>/);
- assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
- assert.match(shell,/onPress=\{\(\)=>logging.open\(\)\} size=\{62\}/);
- assert.match(shell,/gap:9/);assert.match(shell,/left:12,right:12/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/NativeTabs.BottomAccessory.usePlacement\(\)/);
+ assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(layout,/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.doesNotMatch(layout,/role="search"/);
  assert.match(src('src/ui/LiquidPlusAction.ios.tsx'),/consumedHold.current=true/);
- assert.match(src('src/ui/LiquidPlusAction.ios.tsx'),/outputRange:\[1,1\.04\]/);
+ assert.match(src('src/ui/LiquidPlusAction.ios.tsx'),/<NativeLiquidButton testID=\{testID\}/);
 });
-test('period tabs retain compact neutral presentation and controlled semantics',()=>{
+test('period tabs use system segmented control and retain neutral semantic selections',()=>{
  const native=src('src/ui/NativePeriodTabs.ios.tsx');
  const detail=src('app/metric.tsx');
- assert.match(native,/mode="period" height=\{44\}/);
+ assert.match(native,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(native,/selectedIndex=\{selectedIndex\}/);
- assert.match(native,/onSelect=\{onSelect\}/);
+ assert.match(native,/onChange=\{event=>\{/);
  assert.match(detail,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(detail,/fontWeight:selected\?'600':'500',color:colors.ink/);
@@ -61,7 +59,7 @@ test('native glass uses small press growth, without changing web fallback materi
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(glass,/nativeGrowth:true/);
  assert.match(glass,/outputRange:\[1,1\.03\]/);
- assert.match(plus,/transform:\[\{scale:smallNativeGrowth\}\]/);
- assert.match(plus,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
+ assert.doesNotMatch(plus,/smallNativeGrowth/);
+ assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
  assert.match(src('src/ui/LiquidPlusAction.tsx'),/LiquidAccentAction as LiquidPlusAction/);
 });

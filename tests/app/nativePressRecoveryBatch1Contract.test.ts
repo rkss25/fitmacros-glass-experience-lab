@@ -29,11 +29,11 @@ test('glass actions retain native material, bounded growth and interruption reco
  assert.match(glass,/nativeGrowth:true,onRest:/);
  assert.match(glass,/onTouchCancel=\{\(\)=>\{cancel\(\);grow\(false\);/);
  assert.match(glass,/outputRange:\[1,1\.03\]/);
- assert.match(plus,/outputRange:\[1,1\.04\]/);
+ assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.match(plus,/onTouchCancel=\{\(\)=>\{cancel\(\);consumedHold\.current=false;/);
- assert.match(plus,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
- assert.match(shell,/transform:showNativeActionGlass\?\[\{scaleX:scale\.interpolate/);
- assert.match(shell,/outputRange:\[1,1\.025\]/);
+ assert.match(source('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
+ assert.match(shell,/transform:showNativeActionGlass\?undefined:/);
+ assert.doesNotMatch(plus,/smallNativeGrowth/);
  assert.match(shell,/onTouchCancel=\{\(\)=>\{consumedHeaderHold\.current=null;cancel\(\);\}\}/);
  assert.doesNotMatch(shell,/opacity:showNativeActionGlass\?0/);
 });
@@ -43,6 +43,6 @@ test('Batch 1 leaves navigation, period design and native dependency boundaries 
  assert.match(tabs,/<NativeTabs.BottomAccessory>/);
  assert.match(tabs,/name="today"/);
  assert.match(period,/ExpoSegmentedControl/);
- assert.match(tabs,/sf="square.and.pencil"/);
+ assert.match(tabs,/assets\/nav\/notebook-pen\.png/);
  assert.match(source('package.json'),/"expo": "~57\.0\.31"/);
 });

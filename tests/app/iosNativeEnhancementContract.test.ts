@@ -48,22 +48,20 @@ test('native material obeys the actual glass versus solid-accent semantic bounda
  assert.match(glass,/backgroundColor:colors\.accent/);
  assert.match(glass,/export function useReduceTransparency/);
  assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
- assert.match(shell,/transform:showNativeActionGlass\?\[\{scaleX:scale\.interpolate/);
- assert.match(shell,/outputRange:\[1,1\.025\]/);
+ assert.match(shell,/transform:showNativeActionGlass\?undefined:/);
+ assert.doesNotMatch(shell,/transform:showNativeActionGlass\?\[\{scaleX/);
  assert.match(shell,/transform:Platform.OS==='ios'\?undefined:/);
  assert.match(chrome,/colorScheme=\{isDark\?'dark':'light'\}/);
  assert.doesNotMatch(chrome,/tintColor=\{fixedSheet\?fixedModalFill:colors.canvas\}/);
 });
 
-test('approved native iOS glass selection and non-iOS glide remain independent',()=>{
+test('native tab bar owns iOS selection while non-iOS retains the existing glide',()=>{
  const shell=source('src/ui/Shell.tsx');
- const layout=source('app/(main)/_layout.ios.tsx');
- const tabs=source('src/ui/NativeGlassTabs.ios.tsx');
- assert.match(shell,/const visible=nav.some/);
+ const native=source('app/(main)/_layout.ios.tsx');
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
- assert.match(layout,/return <Slot\/>/);
- assert.match(tabs,/SlidingSelectionFill/);
- assert.doesNotMatch(layout,/NativeTabs|BottomAccessory/);
+ assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.doesNotMatch(native,/Gesture\.Pan|withSpring|SlidingSelectionFill/);
 });
 
 test('compact widget and chart typography is shared across platforms',()=>{

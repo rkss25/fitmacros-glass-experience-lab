@@ -26,27 +26,27 @@ expectRejected('cannot round internal widget rows','src/ui/WidgetManager.tsx',
 expectRejected('cannot square temporary widget highlight','src/ui/WidgetManager.tsx',
  s=>s.replace('borderRadius:12,backgroundColor:fill','borderRadius:0,backgroundColor:fill'),
  'moving-row feedback must');
-expectRejected('cannot restore NativeTabs accessory that rejects approved geometry','app/(main)/_layout.ios.tsx',
- s=>s.replace('return <Slot/>','return <NativeTabs/>'),
- 'iOS main routes must remain');
-expectRejected('cannot remove the shared iOS capsule','src/ui/Shell.tsx',
- s=>s.replace('<NativeGlassTabs mode="bottom"','<NativeScrubTabs mode="bottom"'),
- 'corrected shared glass selection');
-expectRejected('cannot remove the independent Plus','src/ui/Shell.tsx',
- s=>s.replace('<LiquidPlusAction testID="today-log-food"','<Button testID="today-log-food"'),
- 'Plus must remain separate');
-expectRejected('cannot fake refractive lens stretching','src/ui/NativeGlassTabs.ios.tsx',
- s=>s.replace('const SETTLE=', 'const lensScaleX=1;const SETTLE='),
- 'must not reintroduce synthetic lens stretching');
-expectRejected('cannot replace native 44pt glass period control','src/ui/NativePeriodTabs.ios.tsx',
- s=>s.replace('mode="period" height={44}', 'mode="period" height={58}'),
- '44pt glass control');
-expectRejected('cannot remove the iOS period selection owner','app/metric.tsx',
+expectRejected('cannot replace native iOS tabs with synthetic tab UI','app/(main)/_layout.ios.tsx',
+ s=>s.replace("from 'expo-router/unstable-native-tabs'","from 'expo-router'"),
+ 'genuine Expo Router NativeTabs');
+expectRejected('cannot remove the native accessory Plus','app/(main)/_layout.ios.tsx',
+ s=>s.replace('<NativeTabs.BottomAccessory>','<NativeTabs.Accessory>'),
+ 'standalone Plus must remain');
+expectRejected('cannot return custom iOS tab indicator','app/(main)/_layout.ios.tsx',
+ s=>s.replace('return <NativeTabs tintColor=',"const unused=withSpring(1);return <NativeTabs tintColor="),
+ 'native tab optics must not be implemented');
+expectRejected('cannot restore custom iOS period scrub','app/metric.tsx',
  s=>s.replace('<NativePeriodTabs items={horizons}', '<NativeScrubTabs items={horizons}'),
- 'approved period owner');
-expectRejected('cannot exaggerate native Plus growth','src/ui/LiquidPlusAction.ios.tsx',
- s=>s.replace('outputRange:[1,1.04]','outputRange:[1,1.28]'),
- 'native Plus growth must stay small');
+ 'metric iOS selector must be system-owned');
+expectRejected('cannot bring back old tab bar over native','src/ui/Shell.tsx',
+ s=>s.replace("const visible=Platform.OS!=='ios'&&nav.some","const visible=nav.some"),
+ 'legacy bottom navigation must not render');
+expectRejected('cannot replace system glass button with custom motion','src/ui/NativeLiquidButton.ios.tsx',
+ s=>s.replace("buttonStyle(accent?'glassProminent':'glass')","buttonStyle('bordered')"),
+ 'native SwiftUI button must own');
+expectRejected('cannot restore artificial native header scaling','src/ui/Shell.tsx',
+ s=>s.replace('transform:showNativeActionGlass?undefined:', 'transform:showNativeActionGlass?[{scaleX:scale}]:'),
+ 'native shared header glass must not be manually scaled');
 expectRejected('cannot reintroduce old experiment links','app/pages.tsx',
  s=>s.replace('<SettingsCard title="Explore fitmacros">','<SettingsCard title="Explore fitmacros">native-tabs-pilot'),
  'retired native experiments must not remain');

@@ -6,6 +6,7 @@ import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTin
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
+import {NativeLiquidButton} from './NativeLiquidButton';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -218,6 +219,16 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const nativeLabel=Platform.OS==='ios'?
   (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
+ // iOS 26 primary/check controls use a genuine SwiftUI glassProminent Button.
+ // Its internal spring/deformation is native; never wrap it in Animated scale.
+ if(canNativeGlass&&!reducedTransparency&&variant==='solidAccent'&&
+  typeof controlWidth==='number'&&controlWidth<=64&&typeof style?.height==='number'&&style.height<=64){
+  return <NativeLiquidButton testID={testID} label={label} onPress={onPress}
+   accent disabled={disabled} size={Math.max(44,controlWidth)}>
+   {children}
+  </NativeLiquidButton>;
+ }
+
  const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
@@ -240,7 +251,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
   {canNativeGlass&&!reducedTransparency?
    <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,
-    transform:[{scale:subtleScale}]}}>{material}</Animated.View>:
-   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:[{scale:Platform.OS==='ios'?subtleScale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
+    transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:subtleScale}]}}>{material}</Animated.View>:
+   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:Platform.OS==='ios'?subtleScale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
  </Pressable>;
 }

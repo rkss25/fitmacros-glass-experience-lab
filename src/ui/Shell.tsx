@@ -16,7 +16,7 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {MoreSheet,type MoreDestination} from './MoreSheet';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
-import {NativeGlassTabs} from './NativeGlassTabs';
+import {NativeScrubTabs} from './NativeScrubTabs';
 import {LiquidPlusAction} from './LiquidPlusAction';
 export {GlassSurface} from './GlassSurface';
 
@@ -96,7 +96,7 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
   if(lastNavTarget.current===slot)return;
   lastNavTarget.current=slot;
   if(Platform.OS==='ios'){
-   // NativeGlassTabs owns UI-thread animation; never animate the unused JS indicator.
+   // NativeScrubTabs owns UI-thread animation; never animate the unused JS indicator.
    position.stopAnimation();position.setValue(slot);setMoving(false);
    return;
   }
@@ -115,9 +115,9 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // The approved capsule and adjacent Plus are now shared on iOS too.
- // iOS selection is rendered with genuine native GlassView material.
- const visible=nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
+ // NativeTabs in app/(main)/_layout.ios.tsx owns iOS navigation and its
+ // own bottom accessory Plus. Only other platforms render the legacy bar.
+ const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
 }
@@ -155,7 +155,7 @@ function NavBar({active}:{active:string}){
      style={{flex:1,borderRadius:35,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:Platform.OS==='ios'?'visible':'hidden'}}>
     {Platform.OS==='ios'?
      <View style={{flex:1,paddingHorizontal:3,justifyContent:'center'}}>
-      <NativeGlassTabs mode="bottom" height={62}
+      <NativeScrubTabs mode="bottom" height={62} material="clear"
        items={nav.map(item=>({key:item.route,label:item.label,Icon:item.Icon}))}
        selectedIndex={selected<0?0:selected}
        onSelect={index=>{const destination=nav[index];if(destination&&destination.route!==active)router.replace(destination.route);}}/>
@@ -278,7 +278,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
    onTouchCancel={()=>{consumedHeaderHold.current=null;cancel();}}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
    style={buttonStyle}>
-   {activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
+   {!showNativeActionGlass&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
@@ -287,9 +287,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
-   transform:showNativeActionGlass?[{scaleX:scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'})},
-    {scaleY:scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.025],extrapolate:'clamp'})}]:
-    [{scaleX:headerScaleX},{scaleY:headerScaleY}]},
+   transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}

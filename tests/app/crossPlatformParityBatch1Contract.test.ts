@@ -3,22 +3,20 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('native destination tint and neutral iOS period text remain separate',()=>{
- const shell=src('src/ui/Shell.tsx');
+test('native tab tint and neutral system segmented periods remain separate',()=>{
+ const native=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
- const selector=src('src/ui/NativeGlassTabs.ios.tsx');
  const metric=src('app/metric.tsx');
- assert.match(shell,/color:active===item.route\?colors.accent:colors.ink/);
- assert.match(selector,/color:mode==='bottom'&&active\?colors.accent:colors.ink/);
- assert.match(period,/mode="period" height=\{44\}/);
+ assert.match(native,/<NativeTabs tintColor=\{colors.accent\}/);
+ assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(metric,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });
 
-test('native 44pt period tabs and non-iOS selector retain equal geometry',()=>{
+test('native iOS system period selector and non-iOS 44pt fallback remain bounded',()=>{
  const metric=src('app/metric.tsx');
  const native=src('src/ui/NativePeriodTabs.ios.tsx');
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
- assert.match(native,/height=\{44\}/);
+ assert.match(native,/height:44/);
  assert.match(native,/selectedIndex=\{selectedIndex\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
  assert.match(metric,/<SlidingSelectionFill radius=\{20\} moving=\{indicatorMoving\}/);

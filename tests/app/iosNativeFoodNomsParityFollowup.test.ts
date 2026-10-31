@@ -19,29 +19,26 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
 });
 
-test('iOS tabs restore product geometry with real UIKit glass material',()=>{
+test('iOS tabs use system geometry and native motion for all four destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- const native=source('src/ui/NativeGlassTabs.ios.tsx');
- assert.match(tabs,/return <Slot\/>/);
- assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
- assert.match(shell,/height:65/);
- assert.match(shell,/size=\{62\}/);
- assert.match(shell,/gap:9/);
- assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|pressing\} nativeMaterial="clear"/);
- assert.doesNotMatch(native,/lensScaleX|lensScaleY/);
+ assert.match(tabs,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ assert.doesNotMatch(tabs,/withSpring|withTiming|SlidingSelectionFill|Gesture\.Pan/);
 });
-test('metric periods use compact neutral controls with native glass',()=>{
+test('metric period uses system segmented movement; non-iOS surface stays neutral',()=>{
  const metric=source('app/metric.tsx');
  const native=source('src/ui/NativePeriodTabs.ios.tsx');
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
- assert.match(native,/<NativeGlassTabs testID=\{testID\} mode="period" height=\{44\}/);
+ assert.match(native,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(metric,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });
 test('native button feedback remains restrained, preserving hold action suppression',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const plus=source('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(glass,/outputRange:\[1,1\.03\]/);
- assert.match(plus,/outputRange:\[1,1\.04\]/);
+ assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.match(plus,/if\(!consumedHold.current\)runAction\(onPress\)/);
 });

@@ -1,3 +1,5 @@
+**CURRENT 31 October user lock:** Restore the actual UIKit NativeTabs glass/tab transitions and Expo UI native segmented period transition, original Lucide icon glyphs as template PNGs, and native SwiftUI glass Button physics for eligible Plus/compact accent actions. The previous custom JS lens/Slot is rejected. UIKit accessory adjacency cannot be guaranteed; native optical authenticity is paramount. iPhone acceptance and crash-free runtime pending. See docs/NATIVE_GLASS_EXACT_NATIVE_RECOVERY_2026-10-31.md.
+
 # Glass Lab — Durable Current Decisions
 
 **31 October final source corrective (Batches 1–3):** Restores user-approved bottom capsule/Plus geometry and period control while keeping true iOS GlassView material. UIKit's private system UITabBar transition is not promised as identical. Real iPhone optical and crash QA remain pending. See `docs/NATIVE_GLASS_CORRECTIVE_BATCH2_3_2026-10-31.md`.
@@ -12,9 +14,9 @@
 | UI decisions | User selects **1–3** visual/functional issues, agent discusses understanding/proposal, user approves, then implementation | 30 October approval-first continuation |
 | Cross-platform parity | Same visual/semantic content and canonical roles across iOS, Android, desktop/mobile web, PWA; allow **justified** platform-adaptive layout and genuine native Liquid Glass | `SHARED_UI_EXPERIENCE_CONTRACT.md` |
 | Typography | Purpose-specific reading/form/widget/log/chart roles; no blanket global font enlargement; compact widgets stay compact | Approved rollback and 30 October parity |
-| Selection | Real iOS GlassView refraction under selected main destination/compact neutral period; movement by one iOS-only owner with no lens stretch. Only active bottom icon/label uses accent. Non-iOS fallback remains unchanged. | 31 October corrective Batches 2/3; iPhone optics pending |
-| Native iOS tab/Plus layout | Main Slot + shared Shell 65pt capsule/62pt controls, 9pt gap, 12pt gutters, four Lucide destinations and separate 62pt accent Plus. No mounted NativeTabs accessory or fifth tab. | 31 October corrective Batches 2/3; native QA pending |
-| Native period and actions | 44pt neutral period tabs use the one iOS GlassView selection owner; metric math/date untouched. Native glass actions keep 3–4% growth and feedback recovery. | 31 October corrective Batches 1–3; motion acceptance pending |
+| Selection | UIKit NativeTabs owns iOS bottom glass/transition/settling; native segmented period owns its transition, no JS glass lens. Only selected bottom icon/label uses accent, periods neutral. | 31 Oct recovery, native acceptance pending |
+| Native iOS tab/Plus layout | Four UIKit NativeTabs with original Lucide template PNG icons and separate native SwiftUI glassProminent Plus in BottomAccessory. System placement may be above/inline; no claim of custom adjacent capsule. | 31 Oct recovery, iPhone review pending |
+| Native period and actions | Original 44pt SwiftUI segmented control restored. Plus and compact accent actions use real native SwiftUI button physics, no JS native scale; other glass surfaces retain native interactive GlassView. | 31 Oct recovery, real-device review pending |
 | List geometry | Widget Manager uses one rounded outer card, **straight internal row separators**, and separately rounded 12pt temporary moving-row fill | 30 October user corrective approval |
 | Compact chart/widget | Role-specific tokens, widget dimensions 174/180, daily 112; chart labels 11–12; charts may adapt density by context but share data semantics | 30 October parity batch 2 |
 | Date labels | Consistent `en-US` metric selection date; UTC-safe calendar-day interpretation; no arbitrary environment-order drift | 30 October parity batch 3 |

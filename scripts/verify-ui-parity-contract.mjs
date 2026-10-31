@@ -33,38 +33,46 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   errors.push('Constitution still activates superseded opacity-only selector motion');
  if(active.includes('native text Share')||active.includes('only shares a plain-text'))
   errors.push('Constitution still treats superseded Simulator text export as current');
- must('src/ui/NativePeriodTabs.ios.tsx',/mode="period" height=\{44\}/,
-  'iOS period navigation must preserve the 44pt glass control');
+ must('src/ui/NativePeriodTabs.ios.tsx',/from '@expo\/ui\/community\/segmented-control'/,
+  'iOS period navigation must use the system segmented control');
  must('app/metric.tsx',/<NativePeriodTabs items=\{horizons\}/,
-  'metric iOS selector must retain the approved period owner');
+  'metric iOS selector must be system-owned');
  must('app/metric.tsx',/fontWeight:selected\?'600':'500',color:colors\.ink/,
   'non-iOS period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
   'non-iOS compact period hit geometry must remain intact');
- must('app\/(main)\/_layout.ios.tsx',/return <Slot\/>/,
-  'iOS main routes must remain mounted through Slot');
- mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs|BottomAccessory|NativeTabs.Trigger/,
-  'rejected native tab/accessory structure must not reappear');
- must('src/ui/Shell.tsx',/const visible=nav.some/,
-  'iOS persistent bottom navigation must be present for main routes');
- must('src/ui/Shell.tsx',/<NativeGlassTabs mode="bottom" height=\{62\}/,
-  'iOS navigation must use the corrected shared glass selection owner');
- must('src/ui/Shell.tsx',/<LiquidPlusAction testID="today-log-food"/,
-  'Plus must remain separate and adjacent to the capsule');
- must('src/ui/Shell.tsx',/height:65/,
-  'approved bottom capsule must remain 65pt');
- must('src/ui/Shell.tsx',/gap:9/,
-  'approved Plus gap must remain 9pt');
- must('src/ui/Shell.tsx',/left:12,right:12/,
-  'approved horizontal nav gutters must remain 12pt');
- must('src/ui/NativeGlassTabs.ios.tsx',/nativeMaterial="clear"/,
-  'iOS selector must use actual native GlassView material');
- mustNot('src/ui/NativeGlassTabs.ios.tsx',/lensScaleX|lensScaleY|scaleX|scaleY/,
-  'iOS glass selector must not reintroduce synthetic lens stretching');
- must('src/ui/GlassSurface.tsx',/nativeGrowth:true/,
-  'native glass action feedback must retain subtle growth');
- must('src/ui/LiquidPlusAction.ios.tsx',/outputRange:\[1,1\.04\]/,
-  'native Plus growth must stay small while using system glass');
+ must('app\/(main)\/_layout.ios.tsx',/from 'expo-router\/unstable-native-tabs'/,
+  'iOS bottom navigation must be genuine Expo Router NativeTabs');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory>/,
+  'standalone Plus must remain a native-tab accessory');
+ must('app\/(main)\/_layout.ios.tsx',/<LiquidPlusAction testID="today-log-food"/,
+  'Plus functionality must remain accessible from the native tab bar');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="today">/,
+  'Logs must remain a real native-tab destination');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="simulator">/,
+  'Simulator must remain a real native-tab destination');
+ must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/notebook-pen\.png"\)\}/,
+  'native tab must preserve original notebook-pen Lucide image');
+ must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/bar-chart-3\.png"\)\}/,
+  'native tab must preserve original bar-chart-3 Lucide image');
+ must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/book-open\.png"\)\}/,
+  'native tab must preserve original book-open Lucide image');
+ must('app\/(main)\/_layout.ios.tsx',/src=\{require\("\.\.\/\.\.\/assets\/nav\/file-sliders\.png"\)\}/,
+  'native tab must preserve original file-sliders Lucide image');
+ mustNot('app\/(main)\/_layout.ios.tsx',/SlidingSelectionFill|Gesture\.Pan|withSpring|withTiming|<GlassView/,
+  'native tab optics must not be implemented by another moving overlay');
+ must('src/ui/Shell.tsx',/const visible=Platform.OS!=='ios'&&nav.some/,
+  'legacy bottom navigation must not render over native iOS tabs');
+ must('src/ui/GlassSurface.tsx',/<NativeLiquidButton testID=\{testID\}/,
+  'supported accent glass actions must use native SwiftUI button');
+ must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
+  'native Plus must mount a real SwiftUI glass button');
+ must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,
+  'native SwiftUI button must own its system glass motion');
+ mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring|smallNativeGrowth|withSpring/,
+  'native SwiftUI button must not synthesize bounce');
+ must('src/ui/Shell.tsx',/transform:showNativeActionGlass\?undefined:/,
+  'native shared header glass must not be manually scaled');
  mustNot('app/pages.tsx',/native-glass-pilot|native-tabs-pilot/,
   'retired native experiments must not remain in Pages');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,

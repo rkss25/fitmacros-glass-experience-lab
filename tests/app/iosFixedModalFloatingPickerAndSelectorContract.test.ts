@@ -37,15 +37,13 @@ test('Copy and Move host one shared FloatingModal within the existing iOS FixedM
  assert.match(modal,/return <Modal visible=\{visible\} transparent animationType="none"/);
 });
 
-test('main tabs and periods share real iOS glass without changing modal controls',()=>{
+test('native main tabs and metric period selectors use system-owned optics',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
- const selector=src('src/ui/NativeGlassTabs.ios.tsx');
- assert.match(layout,/return <Slot\/>/);
- assert.match(shell,/const visible=nav.some/);
- assert.match(shell,/<NativeGlassTabs mode="bottom"/);
+ assert.match(layout,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
- assert.match(selector,/<SlidingSelectionFill moving=\{moving\|\|pressing\} nativeMaterial="clear"/);
- assert.doesNotMatch(selector,/lensScaleX|lensScaleY|scaleX|scaleY/);
+ assert.doesNotMatch(layout,/SlidingSelectionFill|Gesture\.Pan|withSpring/);
 });

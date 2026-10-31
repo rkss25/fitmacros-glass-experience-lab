@@ -35,12 +35,10 @@ test('native speech serializes retries using a real native end signal',()=>{
  assert.match(speech,/if\(phase.current==='idle'\|\|phase.current==='permission'\)return/);
  assert.match(speech,/if\(next==='background'&&phase.current!=='idle'\)stop\(\)/);
 });
-test('retired pilots and Expo NativeTabs no longer own selection',()=>{
- const layout=source('app/(main)/_layout.ios.tsx');
- const period=source('src/ui/NativePeriodTabs.ios.tsx');
- const native=source('src/ui/NativeGlassTabs.ios.tsx');
- assert.match(layout,/return <Slot\/>/);
- assert.match(period,/NativeGlassTabs/);
- assert.match(native,/nativeMaterial="clear"/);
- assert.doesNotMatch(layout,/<NativeTabs|NativeTabs\.BottomAccessory|Gesture\.Pan\(|<SlidingSelectionFill|withSpring\(/);
+test('retired pilots cannot own native selection or a competing gesture',()=>{
+ const native=source('app/(main)/_layout.ios.tsx');
+ const metric=source('src/ui/NativePeriodTabs.ios.tsx');
+ assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(metric,/community\/segmented-control/);
+ assert.doesNotMatch(native,/Gesture.Pan|SlidingSelectionFill|withSpring/);
 });

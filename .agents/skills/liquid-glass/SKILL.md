@@ -5,6 +5,9 @@ description: "Mandatory native-iOS-first Liquid Glass, fluid motion and appropri
 
 # Canonical liquid-glass skill
 
+**31 October 2026 USER LOCK — CURRENT NATIVE OWNER, overrides historical experiments below:** Never replace the finally-approved Expo Router UIKit `NativeTabs` Liquid Glass selection/transition/settling with `Slot` and a hand-translated `GlassView`. Preserve native Expo UI segmented-control period interaction. Original Lucide icons render as UIKit template images in the system tabs. Where eligible, native SwiftUI `Button` with glass/glassProminent styles owns bounce, deformation and release—do not manually scale its native surface. UIKit `BottomAccessory` may appear above the tab bar; do not misrepresent its system-controlled placement as approved adjacent custom geometry. Preserve all web/PWA/Android behavior. Native QA and exact optical equivalence must be verified on iPhone, not asserted from source. See `docs/NATIVE_GLASS_EXACT_NATIVE_RECOVERY_2026-10-31.md`.
+
+
 **Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger

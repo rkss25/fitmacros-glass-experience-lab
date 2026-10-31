@@ -1,3 +1,5 @@
+**31 October 2026 CURRENT USER-LOCKED NATIVE OPTICS RECOVERY: The previous custom Slot + NativeGlassTabs change is rejected because it removed the approved UIKit NativeTabs tab-bar glass animation and SwiftUI segmented period movement. Restore those exact native owners, using template PNGs of the four original Lucide icons, plus actual SwiftUI glass/glassProminent buttons for eligible iOS actions instead of artificial scale animation. The system BottomAccessory may sit above the bar; side-by-side geometry cannot be guaranteed without losing system optics. iPhone runtime/visual acceptance remains NOT TESTED. See docs/NATIVE_GLASS_EXACT_NATIVE_RECOVERY_2026-10-31.md.**
+
 **SUPERSEDED BY USER CORRECTIVE APPROVAL — 31 October:** The NativeTabs/BottomAccessory and SwiftUI segmented-control implementation described below was rejected after device feedback and replaced in source by `Slot` + approved Shell capsule + genuine Apple GlassView selection. This file is historical implementation evidence only. Current owner and gates: `docs/NATIVE_GLASS_CORRECTIVE_BATCH2_3_2026-10-31.md`.
 
 # Native iOS navigation and glass action integration — 31 October 2026
