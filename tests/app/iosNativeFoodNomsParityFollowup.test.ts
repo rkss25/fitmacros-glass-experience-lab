@@ -11,7 +11,7 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(math,/IOS_FIXED_MODAL_HEADER_HEIGHT=72/);
  assert.match(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight\+16:headerHeight\+28\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:44,height:44\}\}/);
+ assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?size=\{44\}/);
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(chrome,/stopOpacity=\{0\}/);

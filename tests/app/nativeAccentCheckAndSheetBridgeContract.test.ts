@@ -27,7 +27,7 @@ test('44pt FixedModal Check is native only on iOS; X alignment and all other pla
  assert.match(fallback,/style=\{\{width:size,height:size,borderRadius:size\/2\}\}/);
  assert.match(modal,/testID="fixed-modal-confirm" label=\{confirmLabel\} onPress=\{onConfirm\}/);
  assert.match(modal,/disabled=\{confirmDisabled\} size=\{44\}/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:44,height:44\}\}>/);
+ assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}>/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.doesNotMatch(modal,/<Host|<NativeLiquidButton|BottomSheet/);
 });

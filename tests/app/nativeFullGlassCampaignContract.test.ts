@@ -50,7 +50,8 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/cameraPhase==='waiting'/);
  assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
- assert.doesNotMatch(modal,/SystemGlassAction|<NativeLiquidButton/);
+ assert.equal((modal.match(/<SystemGlassAction/g)||[]).length,3);
+ assert.doesNotMatch(modal,/<NativeLiquidButton|<Host/);
 });
 
 test('prominent Plus stays one-row UIKit and is not falsely declared native green glass tint',()=>{

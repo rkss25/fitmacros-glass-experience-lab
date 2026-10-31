@@ -7,8 +7,9 @@ import {NativeLiquidButton} from './NativeLiquidButton';
 /**
  * Complete native system button on supported iOS, exact-size established
  * GlassControl elsewhere. Opt in only for independent circular actions.
- * This is NOT a replacement for the approved FixedModal header slots or
- * the native tab bar's separate prominent Plus trigger.
+ * FixedModal neutral X/Share/Erase now opt in at the exact same 44pt
+ * outer slot used by the already-native green Check; modal body/gestures
+ * remain React Native. Never substitute for the native tab bar's Plus.
  */
 const nativeSystemGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 type Props={

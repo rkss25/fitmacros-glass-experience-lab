@@ -51,7 +51,7 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  const accent=src('src/ui/LiquidAccentAction.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>/);
+ assert.match(modal,/<SystemGlassAction label={dismissLabel} onPress={dismiss} size={44}>/);
  assert.match(modal,/testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}/);
  assert.match(modal,/disabled={confirmDisabled} size={44}/);
  assert.match(accent,/style={{width:size,height:size,borderRadius:size\/2}}/);

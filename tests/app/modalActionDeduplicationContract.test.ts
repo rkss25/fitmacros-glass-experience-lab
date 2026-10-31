@@ -40,7 +40,7 @@ test('original FixedModal Check, X and dirty-discard behavior remains authoritat
  assert.match(s,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm" label=\{confirmLabel\}/);
  assert.match(src('src/ui/LiquidAccentAction.tsx'),/variant="solidAccent"/);
  assert.match(s,/onPress=\{onConfirm\}/);
- assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\}/);
+ assert.match(s,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\}/);
  assert.match(s,/const dismiss=useCallback\(\(\)=>\{if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);\}/);
 });
 test('browser regressions exercise single header Check for both save flows',()=>{

@@ -4,7 +4,8 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
-import {GlassControl,GlassSurface} from './GlassSurface';
+import {GlassSurface} from './GlassSurface';
+import {SystemGlassAction} from './SystemGlassAction';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
@@ -287,18 +288,18 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
        paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
-       <GlassControl label={dismissLabel} onPress={dismiss} style={{width:44,height:44}}>
+       <SystemGlassAction label={dismissLabel} onPress={dismiss} size={44}>
         <X color={colors.ink} size={21}/>
-       </GlassControl>
+       </SystemGlassAction>
        <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<LiquidAccentAction
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
         disabled={confirmDisabled} size={44}>
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-       </LiquidAccentAction>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
-        style={{width:44,height:44}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
-        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:44,height:44}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
+       </LiquidAccentAction>:action==='share'&&onShare?<SystemGlassAction label="Share Nutrient Totals" onPress={onShare}
+        size={44}><ShareIcon size={21} color={colors.ink}/></SystemGlassAction>:
+        action==='erase'&&onErase?<SystemGlassAction label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} size={44}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></SystemGlassAction>:
         <View style={{width:44,height:44}}/>}
       </View>
      </View>

@@ -48,7 +48,7 @@ test('native More sheet is isolated from editable FixedModal and the one-row UIK
  assert.match(native,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.equal((native.match(/<NativeTabs\.Trigger name=/g)||[]).length,5);
  assert.match(modal,/usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:44,height:44\}\}>/);
+ assert.match(modal,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\} size=\{44\}>/);
  assert.match(modal,/<LiquidAccentAction/);
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
 });
