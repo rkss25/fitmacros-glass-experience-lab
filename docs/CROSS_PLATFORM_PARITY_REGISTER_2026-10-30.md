@@ -91,3 +91,13 @@ The user rejected the reduced 58pt/54pt/58pt navigation and the apparent pointed
 | `GlassSurface.SlidingSelectionFill` | Resting silver was unmounted immediately when motion began, creating a discontinuity | Keep flat silver layer mounted in clear mode and animate **only that separate layer** from opacity 1 to 0.14 while native clear material transitions; no animated-opacity ancestor of GlassView | Non-clear period and other selectors continue prior behavior | iOS device NOT TESTED |
 
 This supersedes historical directions above that call for glass *over* the tab artwork. The intended refraction is naturally concentrated on the glass boundary and underlying capsule background, **not** the icon glyphs; native Apple optics still require actual iPhone review. Full-size nav, Plus, light-silver palette, accepted tap/hold shapes, existing access semantics, other platforms and business logic are preserved.
+
+## 31 October 2026 — isolated native system-tabs optics pilot
+
+| Owner | Consumers / baseline | Platform-specific reason | Tests/evidence | Status |
+| --- | --- | --- | --- | --- |
+| `app/native-tabs-pilot/_layout.tsx` | Four **sample-only** Logs/Insights/Library/Simulator destinations, using SDK 57 `NativeTabs` and SF Symbols; opened from iOS Pages | Real UIKit tab selection/lens and animation instead of a fake stretched `GlassView`; goal is pill shape in **tap AND hold** | Source static contract test; iOS executable build, actual pill/hold/scrub, dark/accessibility **NOT TESTED** | Pilot source only, not production migration |
+| `src/ui/Shell.tsx` and `NativeScrubTabs.ios.tsx` | Four existing real destinations + independent Plus, metric period control; exactly unchanged | System native bar does not offer the same arbitrary 65pt capsule/adjacent Plus geometry; must not change functionality until explicit integration approval | Negative test protects production nav and Plus | Production unchanged |
+| Android/web/PWA native pilot fallback | Existing navigation and content remain unchanged; experimental pilot entry iOS-only | Genuine iOS Liquid Glass is native-specific | Native pilot route has safe Stack fallback on other platforms, hidden entry in Pages | Runtime NOT TESTED |
+
+Reference: `docs/NATIVE_SYSTEM_TABS_PILOT_2026-10-31.md`. No plus behavior or domain calculation changes. Static checks are not user visual acceptance.

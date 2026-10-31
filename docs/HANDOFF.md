@@ -3,6 +3,7 @@
 **Updated 30 October 2026.** This is a continuity index, never an implementation order or a substitute for live GitHub verification.
 
 ## Start here
+**Next iOS verification:** In Pages, open **Native System Tabs Pilot** (an isolated SDK 57 system-native four-tab lens experiment). Check that **both** quick tap and tap-and-hold form a horizontal pill; check move/release and contrast. Do not confuse it with the earlier custom `native-glass-pilot`. Live bottom nav/Plus were deliberately not replaced, because native bar width and separate Plus geometry need a verified integration path. Native build and iPhone evidence remain NOT TESTED. See `docs/NATIVE_SYSTEM_TABS_PILOT_2026-10-31.md`.
 1. Verify live `rkss25/fitmacros-glass-experience-lab` `main` HEAD/tree (last previously published product source checkpoint `3a442b144fa736bc1cabef51b285a4ed5d735e01`; later governance commits may supersede it).
 2. Read `AGENTS.md`, `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`, `docs/CURRENT_STATE.md`, and the selected Workflow A/B prerequisite skills.
 3. Check the latest **iOS bottom-nav width/position and Widget Manager divider/highlight corrective** against user device evidence before claiming visual acceptance. Chart exploration is a separate approval-first topic and should resume only when requested.
