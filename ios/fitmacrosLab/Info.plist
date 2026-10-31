@@ -49,10 +49,10 @@
     <string>Allow fitmacros to scan food barcodes and take food photos</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>Allow fitmacros to record what you say when voice logging foods</string>
-    <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Allow fitmacros to transcribe spoken food logs</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Allow fitmacros to select food photos</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Allow fitmacros to transcribe spoken food logs</string>
     <key>NSUserActivityTypes</key>
     <array>
       <string>$(PRODUCT_BUNDLE_IDENTIFIER).expo.index_route</string>

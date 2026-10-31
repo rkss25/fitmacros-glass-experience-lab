@@ -119,7 +119,7 @@ public class FitmacrosBottomChromeModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FitmacrosBottomChrome")
     View(FitmacrosBottomChromeView.self) {
-      Name("BottomChrome")
+      ViewName("BottomChrome")
       Events("onSelect", "onLogFood")
       Prop("selectedIndex") { (view: FitmacrosBottomChromeView, value: Int) in
         view.selectedIndex = value
