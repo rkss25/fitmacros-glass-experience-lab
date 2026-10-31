@@ -164,8 +164,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const pillWidth=actions.length===2?110:PILL_WIDTH;
- const [menuOpen,setMenuOpen]=useState(false);
- useEffect(()=>setMenuOpen(false),[pathname]);
+ const [menuState,setMenuState]=useState({route:pathname,open:false});
+ const menuOpen=menuState.route===pathname&&menuState.open;
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
  // Specialized pill geometry stays here; shared glass motion owns its recovery.
@@ -189,7 +189,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
-  if(action==='more')setMenuOpen(value=>!value);
+  if(action==='more')setMenuState({route:pathname,open:!menuOpen});
   if(action==='close')header?.onClose?.();
   if(action==='notifications')setNotice('notifications');
   if(action==='share'){
@@ -262,7 +262,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   {menuOpen&&getHeader(pathname)?.menuActions?.length?<View
    testID="header-context-menu" pointerEvents="box-none"
    style={{position:'absolute',top:0,left:0,right:0,height,zIndex:45}}>
-   <Pressable onPress={()=>setMenuOpen(false)} accessibilityLabel="Dismiss page actions"
+   <Pressable onPress={()=>setMenuState({route:pathname,open:false})} accessibilityLabel="Dismiss page actions"
     style={{position:'absolute',top:0,left:0,right:0,bottom:0}}/>
    <GlassSurface radius={18} variant="popup" style={{position:'absolute',
     top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
@@ -271,7 +271,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
      {getHeader(pathname)?.menuActions?.map(action=><Pressable
       key={action.label} accessibilityRole="button" accessibilityLabel={action.label}
       testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
-      onPress={()=>{setMenuOpen(false);action.onPress();}}
+      onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
       style={{minHeight:49,paddingHorizontal:14,borderRadius:12,justifyContent:'center'}}>
       <Text style={{fontSize:15,fontWeight:'500',color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
      </Pressable>)}
