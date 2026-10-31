@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 const src=(file:string)=>readFileSync(file,'utf8');
 
 test('native iOS owns both approved optical transitions, not a custom spring lens',()=>{
@@ -78,12 +79,20 @@ test('native SwiftUI modifier owns hold gestures without JS timers or React refs
 });
 
 test('iOS template PNGs use 24pt logical geometry at all device scales',()=>{
+ const approved={
+  'notebook-pen':['ba05b22e23754310d7b335d4ac4c43e82f7c585a','43efa9772aee1198ad2e2e308f516541d37cd995','a6cbb986730e59e67275634de86039662b09cb18'],
+  'bar-chart-3':['d877940fe448d8eef7c1a7eade07d90bbb53290c','3acde21d6a89bb8ba77789feb633afaa3a8c0247','6a28afa18def02453c169110cd021a0983f5a06d'],
+  'book-open':['78b82ad3d3dc06cda8e61ec4af0f67da795a7892','8a6e04f70a0b607f84aaec83526b32f1a19e3ed1','e928a5aa976f2da1b22e722778460022ec453943'],
+  'file-sliders':['ba4ec8dfff8add638ba8bceeb265fbce97ac4015','95125d435b588f46f8d27dd8a7f871fd047ba9ea','b187cb54355c028991e005c1a099c31448375236']
+ } as const;
  for(const name of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
-  for(const [suffix,px] of [['',24],['@2x',48],['@3x',72]] as const){
+  for(const [index,[suffix,px]] of ([['',24],['@2x',48],['@3x',72]] as const).entries()){
    const img=readFileSync('assets/nav/'+name+suffix+'.png');
    assert.equal(img.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
    assert.equal(img.readUInt32BE(16),px,name+suffix+' width');
    assert.equal(img.readUInt32BE(20),px,name+suffix+' height');
+   const gitBlobSha=createHash('sha1').update('blob '+img.length+'\0').update(img).digest('hex');
+   assert.equal(gitBlobSha,approved[name as keyof typeof approved][index],name+suffix+' exact approved glyph bytes');
   }
  }
 });
