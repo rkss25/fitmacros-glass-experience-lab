@@ -27,3 +27,6 @@ Native bottom: tap/hold/scrub the four destinations and compare with the previou
 ## Architecture tradeoff still open
 
 The user wants both exact UIKit glass motion and original adjacent bottom capsule geometry. Public Expo Router NativeTabs cannot guarantee its system tab bar shape or BottomAccessory position. A custom visual replacement cannot satisfy exact native motion. Do not claim the geometric requirement is solved; only a validated platform-native approach (or revised iOS placement acceptance) can close it without violating optical fidelity. Preserve native effects while this stays open.
+
+## Build corrective evidence
+The initial exact-native recovery web deployment failed two `react-hooks/refs` / `react-hooks/purity` lint checks because `onLongPressGesture` directly received an inline closure capturing `useRef` and `Date.now` inside render. The focused follow-up declares a `useCallback` handler outside the JSX modifier construction and passes the handler identity to `onLongPressGesture`; adds regression assertion. The initial deployment is ERROR. The corrected commit's TypeScript/lint/web build must independently prove READY before it is marked successful. No changes to UIKit tab optics or native period owners were made by this lint corrective.

@@ -53,3 +53,10 @@ test('web and Android preserve previous primitive and all four application route
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });
+
+test('SwiftUI modifier long-press handlers are declared outside the render expression',()=>{
+ const native=src('src/ui/NativeLiquidButton.ios.tsx');
+ assert.match(native,/const markLongPressed=useCallback\(\(\)=>\{/);
+ assert.match(native,/onLongPressGesture\(markLongPressed,0\.32\)/);
+ assert.doesNotMatch(native,/onLongPressGesture\(\(\)=>\{/);
+});

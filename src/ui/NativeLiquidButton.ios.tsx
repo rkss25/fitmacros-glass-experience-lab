@@ -1,4 +1,4 @@
-import React,{useRef} from 'react';
+import React,{useCallback,useRef} from 'react';
 import {View} from 'react-native';
 import {Button,Host,RNHostView} from '@expo/ui/swift-ui';
 import {
@@ -28,6 +28,7 @@ export function NativeLiquidButton({label,onPress,children,size=44,accent=false,
   longPressedAt.current=0;
   if(!held&&!disabled)onPress();
  };
+ const markLongPressed=useCallback(()=>{longPressedAt.current=Date.now();},[]);
  const iconSize=size>=60?30:23;
  return <View testID={testID} accessibilityElementsHidden={false}
   style={{width:size,height:size,justifyContent:'center',alignItems:'center'}}>
@@ -38,9 +39,7 @@ export function NativeLiquidButton({label,onPress,children,size=44,accent=false,
      buttonBorderShape('circle'),
      controlSize(size>=60?'extraLarge':'regular'),
      accessibilityLabel(label),
-     ...(suppressLongPress?[accessibilityHint('Hold without activating'),onLongPressGesture(()=>{
-      longPressedAt.current=Date.now();
-     },0.32)]:[]),
+     ...(suppressLongPress?[accessibilityHint('Hold without activating'),onLongPressGesture(markLongPressed,0.32)]:[]),
      ...(accent?[tint(colors.accent)]:[]),
      ...(disabled?[nativeDisabled(true)]:[])
     ]}>
