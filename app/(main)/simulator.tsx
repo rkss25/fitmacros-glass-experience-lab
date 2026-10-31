@@ -1,18 +1,18 @@
 import React,{useMemo,useRef,useState} from 'react';
 import {Alert,Platform,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
-import {useAppearance} from '../src/ui/appearance';
-import {useDemo} from '../src/data/demo';
-import type {Activity as ActivityLevel} from '../src/domain/types';
-import {dateKey,targetsForDay} from '../src/domain/logic';
-import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../src/domain/scenarioProjection';
-import {Shell,ScreenHeader} from '../src/ui/Shell';
-import {ProjectionPathChart} from '../src/ui/ProjectionPathChart';
-import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
-import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
-import {ChoiceOptions,Field} from '../src/ui/kit';
-import {MatteAction} from '../src/ui/MatteAction';
-import {colors,flatCardSurface,spacing,radii} from '../src/ui/tokens';
+import {useAppearance} from '../../src/ui/appearance';
+import {useDemo} from '../../src/data/demo';
+import type {Activity as ActivityLevel} from '../../src/domain/types';
+import {dateKey,targetsForDay} from '../../src/domain/logic';
+import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../../src/domain/scenarioProjection';
+import {Shell,ScreenHeader} from '../../src/ui/Shell';
+import {ProjectionPathChart} from '../../src/ui/ProjectionPathChart';
+import {exportSimulatorPdf} from '../../src/ui/simulatorPdfExport';
+import {FixedModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
+import {ChoiceOptions,Field} from '../../src/ui/kit';
+import {MatteAction} from '../../src/ui/MatteAction';
+import {colors,flatCardSurface,spacing,radii} from '../../src/ui/tokens';
 
 const activityOptions=[
  {value:'sedentary',label:'Sedentary'},{value:'light',label:'Light'},

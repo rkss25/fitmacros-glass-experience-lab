@@ -115,7 +115,9 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- const visible=nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
+ // NativeTabs in app/(main)/_layout.ios.tsx owns iOS navigation and its
+ // own bottom accessory Plus. Only other platforms render the legacy bar.
+ const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
 }

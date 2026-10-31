@@ -1,5 +1,9 @@
 # Glass Lab — Current State
 
+**Current native navigation checkpoint (31 October 2026):** Real iOS `NativeTabs` now own four live top-level routes; `NativeTabs.BottomAccessory` preserves the logging Plus, and the metric period uses Expo UI's native segmented control. The old custom iOS bottom selector and both experiment pages are no longer mounted/available. iOS system accessory placement may be above the tab row, not the previous adjacent Plus; native runtime, optical quality, interaction, and Plus placement remain **NOT TESTED**. Web/PWA/Android fallback navigation remains unchanged. See `docs/NATIVE_SYSTEM_NAVIGATION_INTEGRATION_2026-10-31.md`.
+
+Older 30 October selector narratives below are retained as *rejected historical source observations*, not active instructions.
+
 **Status as of 30 October 2026.** This is a **status index, not design authority**. Always verify live GitHub `main` HEAD and actual source before starting a task. Governance correction baseline: `3a442b144fa736bc1cabef51b285a4ed5d735e01`; the live HEAD supersedes this historical checkpoint.
 
 ## Product and engineering state

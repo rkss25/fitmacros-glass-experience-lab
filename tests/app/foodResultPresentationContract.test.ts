@@ -19,7 +19,7 @@ test('a canonical result-body owner is shared by all three result presentations'
  assert.match(shared,/useAppearance\(\)/);
  assert.match(shared,/<NutrientStrip nutrients=\{nutrients\} compact\/>/);
  for(const [path,presentation] of [
-  ['app/food-log.tsx','choose'],['app/library.tsx','browse'],['src/ui/LoggingModal.tsx','compact']
+  ['app/food-log.tsx','choose'],['app/(main)/library.tsx','browse'],['src/ui/LoggingModal.tsx','compact']
  ] as const){
   const content=src(path);
   assert.match(content,new RegExp('<FoodResultContent presentation="'+presentation+'"'),path);
@@ -37,7 +37,7 @@ test('original light typography is preserved; dark titles and subtitles have leg
  }finally{applyAppearancePalette(false);}
 });
 test('nutrient basis and callbacks are owned by unchanged callers',()=>{
- const a=src('app/food-log.tsx'),b=src('app/library.tsx'),m=src('src/ui/LoggingModal.tsx');
+ const a=src('app/food-log.tsx'),b=src('app/(main)/library.tsx'),m=src('src/ui/LoggingModal.tsx');
  assert.match(a,/nutrients=\{makeNutrients\(food,measuredToGrams\(/);
  assert.match(b,/nutrients=\{food\.per100\}/);
  assert.match(m,/nutrients=\{makeNutrients\(food,measuredToGrams\(/);

@@ -38,7 +38,7 @@ test('all anchored selection rows use one nested floating radius',()=>{
 });
 
 test('same-role cards, panels and fields reuse semantic tokens without flattening special shapes',()=>{
- const lib=src('app/library.tsx'),metric=src('app/metric.tsx'),settings=src('src/ui/SettingsPage.tsx');
+ const lib=src('app/(main)/library.tsx'),metric=src('app/metric.tsx'),settings=src('src/ui/SettingsPage.tsx');
  assert.match(lib,/borderRadius:radii\.panel/);
  assert.match(lib,/borderRadius:radii\.card/);
  assert.match(metric,/borderRadius:radii\.panel/);

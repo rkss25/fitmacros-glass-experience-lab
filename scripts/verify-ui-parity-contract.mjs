@@ -33,27 +33,34 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   errors.push('Constitution still activates superseded opacity-only selector motion');
  if(active.includes('native text Share')||active.includes('only shares a plain-text'))
   errors.push('Constitution still treats superseded Simulator text export as current');
- must('src/ui/NativeScrubTabs.ios.tsx',
-  /fontWeight:active\?'600':'500',color:mode==='bottom'&&active\?colors\.accent:colors\.ink/,
-  'period selected label must remain neutral; bottom active destination retains accent');
+ must('src/ui/NativePeriodTabs.ios.tsx',/from '@expo\/ui\/community\/segmented-control'/,
+  'iOS period navigation must use the system segmented control');
+ must('app/metric.tsx',/<NativePeriodTabs items=\{horizons\}/,
+  'metric iOS selector must be system-owned');
  must('app/metric.tsx',/fontWeight:selected\?'600':'500',color:colors\.ink/,
-  'non-native period selected label must remain neutral');
+  'non-iOS period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
-  'shared compact period surface/hit geometry changed without contract update');
- must('src/ui/NativeScrubTabs.ios.tsx',/const pillHeight=height-4/,
-  'bottom selector must rest at full proportional tab height');
- must('src/ui/NativeScrubTabs.ios.tsx',/const tall=mode==='bottom'&&\(holding\|\|dragging\)&&!reduceMotion/,
-  'native taller lens must be hold/scrub only, not quick tap');
- must('src/ui/NativeScrubTabs.ios.tsx',/const WATER_SLIDE=\{damping:19,stiffness:155,mass:1,overshootClamping:false\}/,
-  'native quick-tap motion must use watery spring, not rushed timing');
- must('src/ui/NativeScrubTabs.ios.tsx',/onLongPress=\{mode==='bottom'\?\(\)=>\{/,
-  'native selector must distinguish hold from tap');
- must('src/ui/NativeScrubTabs.ios.tsx',/if\(mode==='bottom'&&heldWithoutDrag.current&&!fromHeldRelease\)return/,
-  'native long press must not commit twice');
- must('src/ui/NativeScrubTabs.ios.tsx',/transitionDuration=\{mode==='bottom'\?0\.28:0\.12\}/,
-  'native bottom glass material transition must be smooth without changing period tabs');
- must('src/ui/GlassSurface.tsx',/\{!moving&&<FlatSelectionFill/,
-  'native selector must retain flat resting fill');
+  'non-iOS compact period hit geometry must remain intact');
+ must('app\/(main)\/_layout.ios.tsx',/from 'expo-router\/unstable-native-tabs'/,
+  'iOS bottom navigation must be genuine Expo Router NativeTabs');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory>/,
+  'standalone Plus must remain a native-tab accessory');
+ must('app\/(main)\/_layout.ios.tsx',/<LiquidPlusAction testID="today-log-food"/,
+  'Plus functionality must remain accessible from the native tab bar');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="today">/,
+  'Logs must remain a real native-tab destination');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="simulator">/,
+  'Simulator must remain a real native-tab destination');
+ mustNot('app\/(main)\/_layout.ios.tsx',/SlidingSelectionFill|Gesture\.Pan|withSpring|withTiming|<GlassView/,
+  'native tab optics must not be implemented by another moving overlay');
+ must('src/ui/Shell.tsx',/const visible=Platform.OS!=='ios'&&nav.some/,
+  'legacy bottom navigation must not render over native iOS tabs');
+ must('src/ui/GlassSurface.tsx',/nativeGrowth:true/,
+  'native glass action feedback must retain subtle growth');
+ must('src/ui/LiquidPlusAction.ios.tsx',/outputRange:\[1,1\.04\]/,
+  'native Plus growth must stay small while using system glass');
+ mustNot('app/pages.tsx',/native-glass-pilot|native-tabs-pilot/,
+  'retired native experiments must not remain in Pages');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'internal reorder row must remain rectangular; outer card owns rounding');
  must('src/ui/WidgetManager.tsx',/borderTopWidth:index>0\?1:0,borderTopColor:colors\.line/,
@@ -64,33 +71,9 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
   'moving-row feedback must retain rounded corners independently of dividers');
  must('src/ui/Shell.tsx',/style=\{\{flex:1,height:65,transform:Platform.OS==='ios'\?undefined/,
-  'native nav must retain its approved full-size capsule');
- must('src/ui/Shell.tsx',/const nativeBottom=Math.max\(insets.bottom-10,10\)/,
-  'native nav lower placement must not change side width');
- must('src/ui/Shell.tsx',/<NativeScrubTabs mode="bottom" height=\{62\} material="clear"/,
-  'native tab selector must retain full-size geometry and clear glass');
- must('src/ui/NativeScrubTabs.ios.tsx',/const actualWidth=restWidth\*lensScaleX\.get\(\)/,
-  'iOS lens must animate physical width instead of squashing rounded ends');
- must('src/ui/GlassSurface.tsx',/animationDuration:transitionDuration/,
-  'native bottom glass transition must accept role-specific duration');
- must('src/ui/NativeScrubTabs.ios.tsx',/borderRadius:actualHeight\/2/,
-  'iOS lens must keep circular pill end caps');
- must('src/ui/NativeScrubTabs.ios.tsx',/\{selection\}\s*<View style=\{\{flexDirection:'row',height:'100%'\}\}>/,
-  'native glass lens must sit behind crisp, readable tab glyphs');
- mustNot('src/ui/NativeScrubTabs.ios.tsx',/\{mode==='bottom'&&selection\}/,
-  'do not return the refractive lens above icons and labels');
- must('src/ui/NativeScrubTabs.ios.tsx',/useAnimatedReaction\(/,
-  'active accent must track lens location instead of changing early');
- must('src/ui/NativeScrubTabs.ios.tsx',/awaitingRoute\.current!==selectedIndex\)return/,
-  'navigation must wait for the lens without snapping to old route');
- must('src/ui/NativeScrubTabs.ios.tsx',/if\(done\)scheduleOnRN\(finishBottomSelection,index\)/,
-  'bottom navigation must commit after spring settles');
- must('src/ui/NativeScrubTabs.ios.tsx',/dragStartX\.get\(\)\+event\.translationX/,
-  'scrub must not teleport to touch coordinate on activation');
- must('src/ui/GlassSurface.tsx',/toValue:moving\?0\.14:1/,
-  'native clear glass must crossfade the silver resting underlay');
- must('src/ui/GlassSurface.tsx',/opacity:baseOpacity/,
-  'native clear glass underlay must remain mounted through transition');
+  'non-iOS existing bottom assembly must remain its approved size');
+ must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
+  'moving-row feedback must stay independently rounded');
  for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){
   if(!new RegExp('export const '+part+'=\\{').test(src('src/ui/tokens.ts')))
    errors.push('src/ui/tokens.ts: missing '+name);
@@ -107,7 +90,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'selected metric date is not shared across platforms');
  must('src/ui/simulatorPdfExport.ts',/const html=simulatorPrintHtml\(report\)/,
   'Simulator web and native must use one A4 report source');
- mustNot('app/simulator.tsx',/Share Outlook|Share\.share\(/,
+ mustNot('app/(main)/simulator.tsx',/Share Outlook|Share\.share\(/,
   'retired Simulator text sharing or divergent label reintroduced');
  return errors;
 }

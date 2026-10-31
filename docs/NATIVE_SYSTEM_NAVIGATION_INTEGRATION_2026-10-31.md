@@ -1,0 +1,43 @@
+# Native iOS navigation and glass action integration — 31 October 2026
+
+**Starting checkpoint:** `ed7067fce9e63a194b45936aba997b4867007c77`.  
+**Status:** SOURCE DELIVERED, ACTUAL iOS BUILD/DEVICE/UI **NOT TESTED**. No user visual acceptance is implied by static checks or a Vercel build.
+
+## User-authorized scope
+Directly migrate the actual main iOS bottom bar and metric period selector to system-native controls, preserve Apple-owned selection/settling instead of manual optical scaling, modestly grow interactive glass buttons without losing native bounce, and remove unnecessary pilot pages. Protect four functional main routes, separate log-food Plus, camera/modal lifecycle, data/math, web/mobile web/PWA and Android. Do not touch `fitmacros-prod`.
+
+## Native implementation
+- Four actual screen files move into `app/(main)/` with their same public URLs (`/today`, `/insights`, `/library`, `/simulator`) and unchanged application content. Their imports gain one relative level. Root `app/_layout.tsx` continues to own the Stack for secondary screens, dismissals and providers.
+- `app/(main)/_layout.ios.tsx` renders `NativeTabs` from `expo-router/unstable-native-tabs` (Expo SDK 57) with four Apple SF Symbol triggers, accent-selected icon/label, `minimizeBehavior="never"`. UIKit owns tab geometry, glass, swipe/press behavior and animation; **no custom selector material, Pan, spring or refraction layer** lives in this native layout. This is the actual user-visible navigation, not a pilot.
+- `NativeTabs.BottomAccessory` contains the same `LiquidPlusAction`, calling `useLogging().open()` as before, with tap-versus-hold suppression. The system accessory may render **above** the tab bar in regular placement or inline if iOS chooses compact placement. **This differs from the previously approved adjacent 62pt Plus geometry and is a platform constraint.** Never silently claim it is identical to the old custom assembly. Plus must not masquerade as an extra destination or Search tab.
+- `app/(main)/_layout.tsx` renders `Slot` for web/PWA/Android, where existing Shell navigation and independent Plus still operate. `Shell.PersistentBottomNav` skips rendering entirely on iOS to prevent duplicate bars. The older `NativeScrubTabs.ios.tsx` is no longer a mounted production selector, though legacy code is retained temporarily to protect other historical references.
+- `app/metric.tsx` now uses `src/ui/NativePeriodTabs.ios.tsx` with `@expo/ui/community/segmented-control` (Expo UI SDK 57) on iOS. All period calculations, dates, selection semantics and web/Android/PWA fallback are unchanged. The control is genuinely SwiftUI-native, but Expo's SwiftUI Picker segmented style has a known report of **missing the new Liquid Glass treatment on iOS 26**. If an iPhone still displays old segmented material, do not add manual refraction; investigate current native Expo/SwiftUI versions or a native UIKit adapter separately.
+- `GlassControl` retains native interactive `GlassView` and applies restrained 1.03× outside growth when pressed; `LiquidPlusAction.ios.tsx` grows 1.04×. Its existing native glass internal touch physics and long-hold semantics remain, with Reduce Motion honored through `usePressPop`. This is a small explicit animated scale, **not** a fabricated glass optical effect.
+
+## Removed dead pages
+- `app/native-glass-pilot.tsx` and `app/native-tabs-pilot/*`
+- `src/ui/native/NativeGlassPilot.ios.tsx`, `src/ui/native/NativeGlassPilot.tsx` and `src/ui/native/NativeSystemTabsPilotScreen.tsx`
+- Their links in `app/pages.tsx`, retired pilot-specific test suites and the obsolete proof-only document.
+
+The real `Pages` menu, navigation destinations, metric detail and secondary screens remain. No demo records or domain calculations are intentionally deleted.
+
+## Native build and manual acceptance
+A fresh dependency install and native rebuild are required because `@expo/ui` is new. Use the project's existing iOS preparation/build workflow; verify Xcode 26+ / iOS 26+ capabilities for Apple glass. These commands were **NOT RUN** through Workflow A.
+
+On device verify:
+1. Four main tabs show actual content and navigate correctly from onboarding/Pages and back; selected tint only, no duplicate custom bar.
+2. Quick tap and long hold show Apple-native horizontal capsule motion. Scrub, release and repeated taps should not select twice.
+3. Plus remains a distinct clickable action in the Apple-accessory position; tap opens logging, hold-and-release never logs. Test Log Food photo/barcode/voice/manual, modal dismissal, and when logger is open.
+4. Metric detail Weekly/Monthly/Yearly changes chart calculations/labels without a custom fake glass overlay. Record whether native segmented optical material matches the tabs; known Expo limitation may prevent matching.
+5. Standard floating controls and Plus exhibit modest growth with soft native bounce; long-hold X/Back/header previews, action dispatch and accessibility still work.
+6. iOS light/dark, Reduce Motion, Reduce Transparency, VoiceOver, larger text and iPad placement; web/mobile web/PWA/Android original nav, Plus and period selectors.
+7. Scroll behind tab bar under transparent content; test native safe-area and footer overlap, especially native accessory's regular placement above the bar.
+
+## Official references and risk
+- https://docs.expo.dev/router/advanced/native-tabs/ (SDK 57 import path; native accessory and layout constraints)
+- https://docs.expo.dev/versions/v57.0.0/sdk/ui/drop-in-replacements/segmentedcontrol/ (SwiftUI segmented selection)
+- https://github.com/expo/expo/issues/44739 (native segmented Picker Liquid Glass rendering limitation)
+- https://docs.expo.dev/versions/v57.0.0/sdk/ui/swift-ui/button/ (native button style alternative if needed)
+- https://youtu.be/L5f8Gy91Gv4 (user's motion reference)
+
+**Release gates:** Workflow A single guarded GitHub `main` fast-forward, source-level negative tests, Vercel linkage and native execution are independently reported. There are no GitHub Actions workflows and `fitmacros-prod` remains untouched.

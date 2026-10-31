@@ -59,10 +59,10 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
 });
 test('only explicitly approved screen consumers opt into fills',()=>{
  for(const p of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
-  'app/library.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
+  'app/(main)/library.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx'])
   assert.match(src(p),/feedback="darken"/,p);
- for(const p of ['app/today.tsx','app/food-log.tsx','src/ui/ModalPresentation.tsx'])
+ for(const p of ['app/(main)/today.tsx','app/food-log.tsx','src/ui/ModalPresentation.tsx'])
   assert.match(src(p),/kind="confirmation" feedback="lighten"/,p);
  for(const p of ['src/ui/PeriodNavPill.tsx','src/ui/NutritionFacts.tsx',
   'app/appearance.tsx','app/profile.tsx','src/ui/WidgetManager.tsx'])
@@ -81,7 +81,7 @@ test('existing glass/nav and new camera/Voice corrections stay separate',()=>{
  assert.match(src('src/ui/GlassSurface.tsx'),/backgroundColor:pressOverlayFill/);
  assert.match(src('src/ui/Shell.tsx'),/<SlidingSelectionFill radius=\{29\} moving=\{sliding\}/);
  assert.match(src('src/ui/MetricTile.tsx'),/useMattePress\(/);
- assert.doesNotMatch(src('app/insights.tsx'),/Add your first Insight|insight-add/);
+ assert.doesNotMatch(src('app/(main)/insights.tsx'),/Add your first Insight|insight-add/);
  assert.match(src('src/ui/widgetPresets.ts'),/lockedInsightMetrics:WidgetMetric\[\]=\['streak','calories'\]/);
  const voice=src('src/ui/VoiceRecorderModal.tsx');
  assert.match(voice,/label="Close voice recording"/);

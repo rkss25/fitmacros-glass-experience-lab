@@ -20,36 +20,24 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('iOS bottom nav restores original capsule and Plus geometry with lower positioning',()=>{
+test('native bottom tabs own iOS navigation and preserve standalone Plus action',()=>{
+ const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- const native=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.ok(shell.includes('const nativeBottom=Math.max(insets.bottom-10,10)'));
- assert.ok(shell.includes("left:12,right:12,alignItems:'center',zIndex:15"));
- assert.ok(shell.includes('<GlassSurface radius={35} variant="navigation" interactive'));
- assert.ok(shell.includes('<NativeScrubTabs mode="bottom" height={62} material="clear"'));
- assert.ok(shell.includes('onPress={()=>logging.open()} size={62}'));
- assert.match(native,/Gesture\.Pan\(\)/);
- assert.match(native,/scheduleOnRN\(choose,index\)/);
- assert.match(native,/onPressOut=\{\(\)=>\{/);
- assert.match(native,/onLongPress=\{mode==='bottom'\?\(\)=>\{/);
- assert.doesNotMatch(native,/<GlassContainer|glassOpacity/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(layout,/<NativeTabs.Trigger name="today">/);
+ assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
 });
 
-test('shared selector stays flat at rest and uses the supported native GlassView style transition only when active',()=>{
- const glass=source('src/ui/GlassSurface.tsx');
- const native=source('src/ui/NativeScrubTabs.ios.tsx');
+test('native iOS metric periods are controlled by system segments',()=>{
  const metric=source('app/metric.tsx');
- assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true,/);
- assert.match(glass,/animationDuration:transitionDuration/);
- assert.match(glass,/transitionDuration=0\.12/);
- assert.match(glass,/<FlatSelectionFill radius=\{radius\}/);
- assert.doesNotMatch(native,/glassOpacity|opacity:glassOpacity|scaleX:stretch/);
- assert.match(native,/backgroundColor:contrastBackdrop\?'transparent':mode==='period'\?cardFill:'transparent'/);
- assert.match(metric,/<NativeScrubTabs mode="period" height=\{44\}/);
- assert.match(native,/minHeight:44/);
- assert.match(native,/isReduceMotionEnabled\(\)/);
- assert.match(glass,/const reduced=useReduceTransparency\(\)/);
+ const native=source('src/ui/NativePeriodTabs.ios.tsx');
+ assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
+ assert.match(native,/selectedIndex=\{selectedIndex\}/);
+ assert.match(native,/onChange=\{event=>\{/);
+ assert.doesNotMatch(native,/Gesture\.Pan|SlidingSelectionFill|withSpring/);
 });
 
 test('date selection reuses existing native accent material and iOS surfaces have continuous corners',()=>{

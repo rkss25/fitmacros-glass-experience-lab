@@ -14,10 +14,9 @@ test('iOS fixed modal clamps only React blur updates, never animated title offse
  assert.match(modal,/setBlurOffset\(previous=>previous===nativeBlur\?previous:nativeBlur\)/);
  assert.match(modal,/scrollY.setValue\(y\)/);
 });
-test('native selector keeps full tab labels in accessibility while fitting visual text',()=>{
- const tabs=src('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(tabs,/adjustsFontSizeToFit minimumFontScale=\{\.85\}/);
- assert.match(tabs,/accessibilityRole="tab"/);
- assert.match(tabs,/accessibilityState=\{\{selected:active\}\}/);
- assert.match(tabs,/accessibilityHint=\{mode==='bottom'/);
+test('system-native tabs expose complete labels while retaining four destinations',()=>{
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ for(const label of ['Logs','Insights','Library','Simulator'])
+  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger.Label>'+label+'</NativeTabs\\.Trigger.Label>'));
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
 });

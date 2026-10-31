@@ -39,7 +39,7 @@ test('header material begins above the title and continues below the full 74pt r
  assert.match(shell,/const fadeBottom=headerBottom\+28/);
  assert.match(shell,/paddingTop:Math\.max\(insets\.top,8\)/);
  assert.doesNotMatch(shell,/nativeHeader&&scrollY>8&&nativeActionGlass/);
- const insights=readFileSync('app/insights.tsx','utf8');
+ const insights=readFileSync('app/(main)/insights.tsx','utf8');
  assert.doesNotMatch(insights,/useShellScrollProgress/);
  assert.match(insights,/contextAction=\{\{label:'Edit widgets'/);
  // The title still shrinks, but the three-action pill no longer morphs into a contextual action.

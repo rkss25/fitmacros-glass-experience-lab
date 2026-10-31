@@ -35,14 +35,10 @@ test('native speech serializes retries using a real native end signal',()=>{
  assert.match(speech,/if\(phase.current==='idle'\|\|phase.current==='permission'\)return/);
  assert.match(speech,/if\(next==='background'&&phase.current!=='idle'\)stop\(\)/);
 });
-test('diagnostic native pilot does not own a second Pan recognizer or selected material',()=>{
- const pilot=source('src/ui/native/NativeGlassPilot.ios.tsx');
- const native=source('src/ui/NativeScrubTabs.ios.tsx');
- const glass=source('src/ui/GlassSurface.tsx');
- assert.doesNotMatch(pilot,/function ScrubSelector|Gesture.Pan\(\)/);
- assert.match(pilot,/<NativeScrubTabs items=\{navigation\}/);
- assert.match(pilot,/<NativeScrubTabs items=\{periods\}/);
- assert.doesNotMatch(native,/<GlassView/);
- assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
- assert.match(glass,/glassEffectStyle=\{nativeMaterial\}/);
+test('retired pilots cannot own native selection or a competing gesture',()=>{
+ const native=source('app/(main)/_layout.ios.tsx');
+ const metric=source('src/ui/NativePeriodTabs.ios.tsx');
+ assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(metric,/community\/segmented-control/);
+ assert.doesNotMatch(native,/Gesture.Pan|SlidingSelectionFill|withSpring/);
 });

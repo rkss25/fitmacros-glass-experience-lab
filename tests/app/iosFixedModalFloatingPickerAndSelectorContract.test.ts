@@ -37,20 +37,13 @@ test('Copy and Move host one shared FloatingModal within the existing iOS FixedM
  assert.match(modal,/return <Modal visible=\{visible\} transparent animationType="none"/);
 });
 
-test('native selectors are unoccluded regular glass only while moving, flat silver at rest',()=>{
- const material=src('src/ui/GlassSurface.tsx');
- const scrub=src('src/ui/NativeScrubTabs.ios.tsx');
+test('native main tabs and metric period selectors use system-owned optics',()=>{
+ const layout=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
- assert.match(material,/\{!moving&&<FlatSelectionFill radius=\{radius\}/);
- assert.match(material,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
- assert.doesNotMatch(material,/<FlatSelectionFill radius=\{radius\} style=\{\{position:'absolute'/);
- assert.match(scrub,/<SlidingSelectionFill moving=\{engaged\}/);
- assert.match(scrub,/onPressIn=\{\(\)=>\{/);
- assert.match(scrub,/onLongPress=\{mode==='bottom'\?\(\)=>\{/);
- assert.match(scrub,/onPressOut=\{\(\)=>\{/);
- assert.doesNotMatch(scrub,/glassOpacity|<GlassContainer|lensHeight=/);
- assert.match(shell,/<NativeScrubTabs mode="bottom" height=\{62\}/);
- assert.match(metric,/<NativeScrubTabs mode="period" height=\{44\}/);
- assert.match(scrub,/mode==='period'\?cardFill:'transparent'/);
+ assert.match(layout,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
+ assert.doesNotMatch(layout,/SlidingSelectionFill|Gesture\.Pan|withSpring/);
 });

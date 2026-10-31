@@ -3,25 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const code=(path:string)=>readFileSync(path,'utf8');
 
-test('native Plus trusts Apple interactive material; Check keeps shared glass feedback',()=>{
+test('native Plus remains a separate action with Apple glass and subtle bounce',()=>{
  const ios=code('src/ui/LiquidPlusAction.ios.tsx');
- const fallback=code('src/ui/LiquidPlusAction.tsx');
+ const native=code('app/(main)/_layout.ios.tsx');
  const accent=code('src/ui/LiquidAccentAction.tsx');
- const shell=code('src/ui/Shell.tsx');
  const modal=code('src/ui/ModalPresentation.tsx');
- assert.match(ios,/isInteractive=\{!disabled\}/);
  assert.match(ios,/glassEffectStyle="regular"/);
- assert.match(ios,/tintColor=\{colors\.accent\}/);
- assert.match(ios,/onPressIn=\{\(\)=>\{consumedHold\.current=false;trigger\(\);\}\}/);
- assert.match(ios,/onPressOut=\{release\}/);
- assert.match(ios,/onAccessibilityAction=/);
- assert.doesNotMatch(ios,/Gesture\.Race|activateAfterLongPress|useSharedValue|withSpring\(/);
- assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(ios,/isInteractive=\{!disabled\}/);
+ assert.match(ios,/outputRange:\[1,1\.04\]/);
+ assert.match(ios,/if\(!consumedHold.current\)runAction\(onPress\)/);
+ assert.match(native,/<LiquidPlusAction testID="today-log-food"/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(accent,/<GlassControl label=\{label\}/);
- assert.match(fallback,/export \{LiquidAccentAction as LiquidPlusAction\} from '\.\/LiquidAccentAction'/);
- assert.doesNotMatch(fallback,/plusDeformation|Gesture|onTouchMove|onLongPress/);
- assert.doesNotMatch(shell,/plusHold&&<View|consumedPlusHold/);
 });
 
 test('secondary GlassControl hold labels remain, but the persistent main header never morphs',()=>{
@@ -50,25 +43,19 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.match(fixed,/FloatingModal visible=\{Platform.OS!=='ios'&&discard&&visible\}/);
 });
 
-test('bottom and period selectors are flat at rest and glass only in motion',()=>{
- const ios=code('src/ui/NativeScrubTabs.ios.tsx');
- const glass=code('src/ui/GlassSurface.tsx');
+test('native system tabs own the iOS bottom selection and period tabs use native controls',()=>{
+ const layout=code('app/(main)/_layout.ios.tsx');
  const shell=code('src/ui/Shell.tsx');
- const app=code('app/metric.tsx');
- assert.match(ios,/previewIndex\?\?selectedIndex/);
- assert.match(ios,/scheduleOnRN\(showPreview,slot\)/);
- assert.match(ios,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
- assert.doesNotMatch(ios,/glassOpacity/);
- assert.match(glass,/persistent:_persistent=false/);
- assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
- assert.match(glass,/return <FlatSelectionFill/);
- assert.match(shell,/NativeScrubTabs mode="bottom"/);
- assert.match(app,/NativeScrubTabs mode="period"/);
- assert.match(shell,/duration:285/);
+ const period=code('app/metric.tsx');
+ assert.match(layout,/<NativeTabs tintColor=\{colors.accent\}/);
+ assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ assert.match(period,/<NativePeriodTabs items=\{horizons\}/);
+ assert.match(code('src/ui/NativePeriodTabs.ios.tsx'),/community\/segmented-control/);
 });
 
 test('Library is user curated and ingredient search remains inside one FixedModal',()=>{
- const library=code('app/library.tsx');
+ const library=code('app/(main)/library.tsx');
  const editor=code('src/ui/PersonalLibraryEditor.tsx');
  const state=code('src/data/demo.tsx');
  const log=code('src/ui/LoggingModal.tsx');

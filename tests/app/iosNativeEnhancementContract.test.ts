@@ -54,13 +54,13 @@ test('native material obeys the actual glass versus solid-accent semantic bounda
  assert.doesNotMatch(chrome,/tintColor=\{fixedSheet\?fixedModalFill:colors.canvas\}/);
 });
 
-test('native motion belongs to NativeScrubTabs while other platforms keep the 285ms glide',()=>{
- const shell=source('src/ui/Shell.tsx'),selector=source('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(selector,/AccessibilityInfo\.isReduceMotionEnabled\(\)/);
- assert.match(selector,/reduceMotionChanged/);
- assert.match(shell,/if\(Platform.OS==='ios'\)\{/);
- assert.match(shell,/position\.stopAnimation\(\);position\.setValue\(slot\)/);
+test('native tab bar owns iOS selection while non-iOS retains the existing glide',()=>{
+ const shell=source('src/ui/Shell.tsx');
+ const native=source('app/(main)/_layout.ios.tsx');
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
+ assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.doesNotMatch(native,/Gesture\.Pan|withSpring|SlidingSelectionFill/);
 });
 
 test('compact widget and chart typography is shared across platforms',()=>{

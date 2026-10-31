@@ -66,7 +66,7 @@ test('flat glyph owner covers utility icons while disclosure and selectors never
  const meal=file('src/ui/MealSection.tsx');
  assert.match(meal,/useFlatIconMotion\(\)/);
  assert.doesNotMatch(meal,/usePressPop\(/);
- for(const path of ['app/food-log.tsx','app/library.tsx']){
+ for(const path of ['app/food-log.tsx','app/(main)/library.tsx']){
   assert.match(file(path),/<FlatIconAction label="Clear [\s\S]*?<\/FlatIconAction>/,path);
  }
  assert.doesNotMatch(file('app/metric.tsx'),/usePressPop|small=scale\.interpolate/);
@@ -84,5 +84,5 @@ test('only the measured moving widget row rounds and paints during reorder',()=>
  assert.doesNotMatch(manager,/\(from-index\)\*62/);
  assert.doesNotMatch(manager,/feedback="darken"|feedback="lighten"/);
  assert.match(file('src/ui/widgetPresets.ts'),/lockedInsightMetrics:WidgetMetric\[\]=\['streak','calories'\]/);
- assert.doesNotMatch(file('app/insights.tsx'),/Add your first Insight|insight-add/);
+ assert.doesNotMatch(file('app/(main)/insights.tsx'),/Add your first Insight|insight-add/);
 });

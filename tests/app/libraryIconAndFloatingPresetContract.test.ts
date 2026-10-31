@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
 test('Library uses the approved Foods, Recipes and Meals icons without duplicating mappings',()=>{
- const library=src('app/library.tsx');
+ const library=src('app/(main)/library.tsx');
  assert.match(library,/import \{Apple,ChevronRight,CookingPot,Plus,UtensilsCrossed\} from 'lucide-react-native'/);
  assert.match(library,/const categoryIcon=\{Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed\}/);
  assert.doesNotMatch(library,/BookOpen|NotebookPen|Foods:Carrot/);

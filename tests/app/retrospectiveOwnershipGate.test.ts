@@ -23,7 +23,7 @@ test('keep genuinely reused shared owners, instead of replacing them with anothe
  assert.match(kit,/export function FormGroupLabel/);
  assert.match(kit,/export function ChoiceOptions/);
  for(const [path,role] of [
-  ['app/food-log.tsx','choose'],['app/library.tsx','browse'],['src/ui/LoggingModal.tsx','compact']
+  ['app/food-log.tsx','choose'],['app/(main)/library.tsx','browse'],['src/ui/LoggingModal.tsx','compact']
  ] as const){
   assert.ok(source(path).includes('<FoodResultContent presentation="'+role+'"'),path);
  }

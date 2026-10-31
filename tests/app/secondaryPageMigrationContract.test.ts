@@ -25,7 +25,7 @@ test('unfinished static pages retain their product contract and adopt existing a
  }
  assert.match(src('app/resources.tsx'),/No support service or documentation link is implied/);
  assert.match(src('app/about.tsx'),/not your production account/);
- const simulator=src('app/simulator.tsx');
+ const simulator=src('app/(main)/simulator.tsx');
  assert.match(simulator,/\.\.\.flatCardSurface,borderRadius:26,padding:spacing\.xl/);
  assert.doesNotMatch(simulator,/backgroundColor:cardFill/);
  assert.match(simulator,/Scenario editing and projections are not connected in this demo/);

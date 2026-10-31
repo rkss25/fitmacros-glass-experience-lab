@@ -8,7 +8,7 @@ import {nutrientDisplayLabel} from '../src/domain/nutrientLabels';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
 import {SlidingSelectionFill} from '../src/ui/GlassSurface';
-import {NativeScrubTabs} from '../src/ui/NativeScrubTabs';
+import {NativePeriodTabs} from '../src/ui/NativePeriodTabs';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
@@ -143,9 +143,7 @@ export default function MetricDetail(){
   onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
   {Platform.OS==='ios'?
    <View testID="metric-period-tabs" style={{marginBottom:spacing.base}}>
-    <NativeScrubTabs mode="period" height={44}
-     items={horizons.map(name=>({key:name,label:name}))}
-     selectedIndex={horizons.indexOf(period)}
+    <NativePeriodTabs items={horizons} selectedIndex={horizons.indexOf(period)}
      onSelect={index=>{
       const name=horizons[index];
       if(!name||period===name)return;

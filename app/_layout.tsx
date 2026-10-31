@@ -15,6 +15,7 @@ function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
   <Stack screenOptions={{headerShown:false,animation:Platform.OS==='ios'?'none':'fade'}}>
+   <Stack.Screen name="(main)" options={{headerShown:false}}/>
    <Stack.Screen name="metric" options={transitions.detailPage}/>
    <Stack.Screen name="food-log" options={transitions.detailPage}/>
    <Stack.Screen name="manual" options={transitions.detailPage}/>
@@ -26,7 +27,6 @@ function Routes(){
    <Stack.Screen name="pages" options={transitions.detailPage}/>
    <Stack.Screen name="resources" options={transitions.detailPage}/>
    <Stack.Screen name="about" options={transitions.detailPage}/>
-   <Stack.Screen name="native-glass-pilot" options={transitions.detailPage}/>
   </Stack>
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }

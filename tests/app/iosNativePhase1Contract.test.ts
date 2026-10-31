@@ -14,7 +14,7 @@ test('native fixed sheet consumers retain content through UIKit dismissal',()=>{
   assert.match(consumer,/useFixedModalRetention/);
   assert.match(consumer,/onDismissComplete=/);
  }
- const today=src('app/today.tsx'),copy=src('src/ui/MealDestinationSheet.tsx');
+ const today=src('app/(main)/today.tsx'),copy=src('src/ui/MealDestinationSheet.tsx');
  assert.match(today,/useFixedModalRetention\(copyMealChoice\)/);
  assert.match(today,/useFixedModalRetention\(moveChoice\)/);
  assert.match(copy,/<FixedModal visible=\{visible\} onDismissComplete=\{onDismissComplete\}/);

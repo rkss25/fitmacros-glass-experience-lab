@@ -31,8 +31,8 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
 test('no explicitly shaded matte control silently bypasses the common dwell',()=>{
  for(const path of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx',
-  'app/food-log.tsx','app/library.tsx','src/ui/LoggingModal.tsx',
-  'app/today.tsx','src/ui/ModalPresentation.tsx']){
+  'app/food-log.tsx','app/(main)/library.tsx','src/ui/LoggingModal.tsx',
+  'app/(main)/today.tsx','src/ui/ModalPresentation.tsx']){
   const tags=[...source(path).matchAll(/<MatteAction\b[\s\S]*?>/g)].map(hit=>hit[0]);
   for(const tag of tags){
    if(/feedback="(?:darken|lighten)"/.test(tag))

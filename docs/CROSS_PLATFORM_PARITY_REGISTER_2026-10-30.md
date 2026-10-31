@@ -101,3 +101,15 @@ This supersedes historical directions above that call for glass *over* the tab a
 | Android/web/PWA native pilot fallback | Existing navigation and content remain unchanged; experimental pilot entry iOS-only | Genuine iOS Liquid Glass is native-specific | Native pilot route has safe Stack fallback on other platforms, hidden entry in Pages | Runtime NOT TESTED |
 
 Reference: `docs/NATIVE_SYSTEM_TABS_PILOT_2026-10-31.md`. No plus behavior or domain calculation changes. Static checks are not user visual acceptance.
+
+## 31 October 2026 — live native system navigation supersession
+
+| Ownership | Current implementation | Platform difference and guard | Evidence |
+| --- | --- | --- | --- |
+| iOS bottom tabs | `app/(main)/_layout.ios.tsx`: four real Expo Router SDK 57 `NativeTabs.Trigger` routes | UIKit owns optical selection and motion. No JS spring/GlassView simulated selector. System native tab bar geometry differs from former manually sized capsule. | Source only; device NOT TESTED |
+| Plus | `NativeTabs.BottomAccessory` + `LiquidPlusAction.ios.tsx` | Same logging callback/hold suppression, separate from tab destinations; native regular placement is above tab bar; slight press scale (1.04×). | Device geometry/feedback NOT TESTED |
+| Period | `NativePeriodTabs.ios.tsx` `@expo/ui/community/segmented-control` | Native SwiftUI control, 44pt; known Expo segmented-glass limitation means exact tab-bar optics cannot be promised. Non-iOS neutral fallback unchanged. | Device glass/animation NOT TESTED |
+| Web/PWA/Android | `app/(main)/_layout.tsx` + previous `Shell` | Current four routes and Plus remain available; original JS navigation/metric period track stays. | Regression runtime NOT TESTED |
+| Removed | Both iOS native pilot routes, shared pilot visual components and their Pages links | No user data, app screens or domain logic removed | Source deletion verified |
+
+Earlier entries in this register describing custom iOS `NativeScrubTabs` as active are superseded; do not use their old numeric lens acceptance rules as current. See `docs/NATIVE_SYSTEM_NAVIGATION_INTEGRATION_2026-10-31.md`.

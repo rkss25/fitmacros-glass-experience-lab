@@ -1,54 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-const src=(path:string)=>readFileSync(path,'utf8');
+const src=(p:string)=>readFileSync(p,'utf8');
 
-test('Plus defers to native iOS interactive glass and keeps one exclusive hold action',()=>{
- const shell=src('src/ui/Shell.tsx');
- const modal=src('src/ui/ModalPresentation.tsx');
- const ios=src('src/ui/LiquidPlusAction.ios.tsx');
+test('native Plus remains separate with a small native-glass interaction and no held dispatch',()=>{
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ const plus=src('src/ui/LiquidPlusAction.ios.tsx');
  const fallback=src('src/ui/LiquidPlusAction.tsx');
- const standard=src('src/ui/LiquidAccentAction.tsx');
- assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
- assert.doesNotMatch(shell,/LiquidAccentAction|plusScale|plusLift/);
- assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
- assert.doesNotMatch(modal,/<LiquidPlusAction/);
- assert.match(standard,/<GlassControl label=\{label\}/);
- assert.match(ios,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
- assert.match(ios,/tintColor=\{colors\.accent\}/);
- assert.match(ios,/usePressPop\(\{nativeGrowth:!useSystemGlass\}\)/);
- assert.match(ios,/onLongPress=\{\(\)=>\{consumedHold\.current=true;\}\}/);
- assert.match(ios,/if\(!consumedHold\.current\)runAction\(onPress\)/);
- assert.doesNotMatch(ios,/GestureDetector|Gesture\.Pan|react-native-reanimated|scaleX|stretchX|offsetX/);
- assert.match(fallback,/export \{LiquidAccentAction as LiquidPlusAction\} from '\.\/LiquidAccentAction'/);
- assert.doesNotMatch(fallback,/Gesture|onLongPress|onTouchMove|onPointerMove|plusDeformation|Animated|Pressable/);
- assert.match(standard,/variant="solidAccent"/);
- const control=src('src/ui/GlassSurface.tsx');
- assert.match(control,/const \{scale,shine,trigger,release,runAction\}=usePressPop/);
- assert.match(control,/shine=\{shine\}/);
- assert.match(control,/onPress=\{\(\)=>\{if\(Platform\.OS==='ios'&&consumedHold\.current\)return;runAction\(onPress\);\}\}/);
- assert.match(control,/accessibilityLabel=\{label\}/);
- assert.doesNotMatch(fallback,/Math\.min|scaleX|scaleY|offsetX|offsetY/);
+ const modal=src('src/ui/ModalPresentation.tsx');
+ assert.match(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(plus,/<GlassView glassEffectStyle="regular" isInteractive=\{!disabled\}/);
+ assert.match(plus,/outputRange:\[1,1\.04\]/);
+ assert.match(plus,/onLongPress=\{\(\)=>\{consumedHold.current=true;\}\}/);
+ assert.match(plus,/if\(!consumedHold.current\)runAction\(onPress\)/);
+ assert.doesNotMatch(plus,/Gesture\.Pan|react-native-reanimated/);
+ assert.match(fallback,/LiquidAccentAction as LiquidPlusAction/);
+ assert.match(modal,/<LiquidAccentAction/);
 });
-
-test('both selectors settle to flat silver and switch to glass only while moving',()=>{
- const glass=src('src/ui/GlassSurface.tsx');
- const native=src('src/ui/NativeScrubTabs.ios.tsx');
- const shell=src('src/ui/Shell.tsx');
+test('native bottom and period selections use system owners without manual lenses',()=>{
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const metric=src('app/metric.tsx');
- assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
- assert.match(glass,/glassEffectStyle=\{\{style:moving\?nativeMaterial:'none',animate:true/);
- assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
- assert.match(glass,/return <FlatSelectionFill/);
- assert.doesNotMatch(glass,/if\(canNativeGlass&&!reduced&&\(moving\|\|persistent\)\)/);
- assert.doesNotMatch(native,/glassOpacity/);
- assert.doesNotMatch(native,/<FlatSelectionFill/);
- assert.match(native,/<SlidingSelectionFill moving=\{moving\|\|dragging\|\|pressing\} nativeMaterial=\{material\}/);
- assert.doesNotMatch(native,/scaleX:stretch\.get\(\)|withTiming\(1\.24/);
- assert.doesNotMatch(native,/moving=\{moving&&!reduceMotion\} persistent/);
- assert.match(shell,/duration:285/);
- assert.doesNotMatch(shell,/scaleX:stretch|const stretch=position\.interpolate/);
- assert.doesNotMatch(metric,/scaleX:segmentStretch|const segmentStretch=/);
- assert.match(shell,/height:57,borderRadius:29,transform:\[\{translateX\}\]/);
+ const shell=src('src/ui/Shell.tsx');
+ assert.match(tabs,/<NativeTabs.Trigger name="today">/);
+ assert.match(tabs,/<NativeTabs.Trigger name="simulator">/);
+ assert.doesNotMatch(tabs,/SlidingSelectionFill|withSpring|Gesture\.Pan/);
+ assert.match(period,/community\/segmented-control/);
+ assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(metric,/transform:\[\{translateX:slide\.interpolate/);
 });

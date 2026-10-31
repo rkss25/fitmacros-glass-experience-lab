@@ -19,7 +19,8 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
  const reduceTransparency=useReduceTransparency();
  const useSystemGlass=nativeGlass&&!reduceTransparency;
  const consumedHold=useRef(false);
- const {scale,shine,trigger,release,runAction}=usePressPop({nativeGrowth:!useSystemGlass});
+ const {scale,shine,trigger,release,runAction}=usePressPop({nativeGrowth:true});
+ const smallNativeGrowth=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.04],extrapolate:'clamp'});
 
  return <Pressable testID={testID} accessible accessibilityRole="button"
   accessibilityLabel={label} accessibilityState={{disabled}} disabled={disabled}
@@ -36,12 +37,15 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
   onPress={()=>{if(!consumedHold.current)runAction(onPress);}}
   style={{width:size,height:size,borderRadius:size/2,opacity:disabled?0.4:1}}>
   {useSystemGlass?
-   <GlassView glassEffectStyle="regular" isInteractive={!disabled}
-    colorScheme={isDark?'dark':'light'} tintColor={colors.accent}
-    style={{width:size,height:size,borderRadius:size/2,
-     alignItems:'center',justifyContent:'center'}}>
-    {children}
-   </GlassView>:
+   <Animated.View style={{width:size,height:size,borderRadius:size/2,
+    transform:[{scale:smallNativeGrowth}]}}>
+    <GlassView glassEffectStyle="regular" isInteractive={!disabled}
+     colorScheme={isDark?'dark':'light'} tintColor={colors.accent}
+     style={{width:size,height:size,borderRadius:size/2,
+      alignItems:'center',justifyContent:'center'}}>
+     {children}
+    </GlassView>
+   </Animated.View>:
    <Animated.View style={{width:size,height:size,transform:[{scale}]}}>
     <GlassSurface variant="solidAccent" radius={size/2} interactive={!disabled}
      shine={shine} style={{width:size,height:size,borderRadius:size/2,

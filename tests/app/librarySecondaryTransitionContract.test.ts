@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
 test('Library category tiles navigate to actual pages rather than swapping content in place',()=>{
- const home=source('app/library.tsx');
+ const home=source('app/(main)/library.tsx');
  const detail=source('app/library/[category].tsx');
  const listing=source('src/ui/personalLibraryListing.ts');
  assert.match(home,/router\.push\(\{pathname:'\/library\/\[category\]'/);
@@ -32,7 +32,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
 });
 
 test('category and home share listing/editor ownership and preserve creation and edits',()=>{
- const home=source('app/library.tsx'),detail=source('app/library/[category].tsx');
+ const home=source('app/(main)/library.tsx'),detail=source('app/library/[category].tsx');
  const items=source('src/ui/personalLibraryListing.ts'),host=source('src/ui/PersonalLibraryEditorHost.tsx');
  assert.match(home,/usePersonalLibraryItems\(\)/);
  assert.match(detail,/usePersonalLibraryItems\(\)/);

@@ -70,7 +70,7 @@ test('flat-rest and moving-glass selectors share one authority',()=>{
  assert.match(diary,/variant="solidAccent"/);
 });
 test('meal menu is anchored and delete confirmations only occur on explicit buttons',()=>{
- const meal=source('src/ui/MealSection.tsx'),today=source('app/today.tsx');
+ const meal=source('src/ui/MealSection.tsx'),today=source('app/(main)/today.tsx');
  assert.match(meal,/placement="anchored"/);
  assert.match(meal,/anchorRect=\{entryMenu\?entryAnchor:menuAnchor\}/);
  assert.match(meal,/'Copy All':'Copy'/);

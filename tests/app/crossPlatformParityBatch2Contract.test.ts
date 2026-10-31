@@ -46,7 +46,7 @@ test('chart axis labels share readable sizes while retaining axis/data geometry 
 });
 
 test('insights responsive widths and other UI stay owned by existing components',()=>{
- const insights=src('app/insights.tsx');
+ const insights=src('app/(main)/insights.tsx');
  const metric=src('src/ui/MetricTile.tsx');
  assert.match(insights,/const usableWidth=wide\?/);
  assert.match(insights,/const widgetWidth=\(usableWidth-spacing.widgetGap\)\/2/);

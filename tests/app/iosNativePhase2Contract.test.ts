@@ -3,13 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('a failed unactivated Pan cannot override a native tap',()=>{
- const s=src('src/ui/NativeScrubTabs.ios.tsx');
- assert.match(s,/const panActive=useSharedValue\(false\),didPan=useSharedValue\(false\)/);
- assert.match(s,/if\(success\|\|!activated\)return/);
- assert.match(s,/if\(didPan\.get\(\)\|\|panActive\.get\(\)\)return/);
- assert.match(s,/onPressIn=\{\(\)=>\{if\(!panActive\.get\(\)\)didPan\.set\(false\);setPressing\(true\);\}\}/);
- assert.doesNotMatch(s,/suppressTap|setSuppressTap|Date\.now/);
+test('native tab selection uses iOS and not a competing Pan recognizer',()=>{
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ assert.match(tabs,/NativeTabs.Trigger name="today"/);
+ assert.match(tabs,/NativeTabs.Trigger name="insights"/);
+ assert.doesNotMatch(tabs,/Gesture.Pan|PanResponder|withSpring/);
 });
 
 test('glass optics honor native Reduce Transparency and keep light palette',()=>{
