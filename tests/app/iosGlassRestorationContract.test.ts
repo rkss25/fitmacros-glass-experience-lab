@@ -23,8 +23,9 @@ test('header capsule is compact, vertically offset with the shared title, and ke
 test('native bottom tabs own iOS navigation and preserve standalone Plus action',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
+ assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
  assert.match(layout,/<NativeTabs.Trigger name="today">/);
  assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

@@ -41,8 +41,9 @@ test('native main tabs and metric period selectors use system-owned optics',()=>
  const layout=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
- assert.match(layout,/from 'expo-router\/unstable-native-tabs'/);
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/from 'expo-router\/native-tabs'/);
+ assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.doesNotMatch(layout,/SlidingSelectionFill|Gesture\.Pan|withSpring/);

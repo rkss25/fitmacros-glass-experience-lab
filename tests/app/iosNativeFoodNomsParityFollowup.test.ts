@@ -23,8 +23,9 @@ test('iOS tabs use system geometry and native motion for all four destinations',
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.match(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(tabs,/withSpring|withTiming|SlidingSelectionFill|Gesture\.Pan/);
 });

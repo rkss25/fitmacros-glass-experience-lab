@@ -60,7 +60,7 @@ test('native tab bar owns iOS selection while non-iOS retains the existing glide
  const native=source('app/(main)/_layout.ios.tsx');
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
- assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(native,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(native,/Gesture\.Pan|withSpring|SlidingSelectionFill/);
 });
 

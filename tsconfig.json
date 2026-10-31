@@ -10,6 +10,10 @@
     "noUncheckedIndexedAccess": true,
     "types": [
       "node"
+    ],
+    "customConditions": [
+      "react-native",
+      "react-native-legacy-deep-imports"
     ]
   },
   "include": [

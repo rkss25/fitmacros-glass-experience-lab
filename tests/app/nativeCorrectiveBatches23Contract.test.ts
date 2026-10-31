@@ -8,10 +8,11 @@ test('native iOS owns both approved optical transitions, not a custom spring len
  const layout=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.match(layout,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(layout,/from 'expo-router\/native-tabs'/);
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four destinations + one non-selectable action.
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(period,/<ExpoSegmentedControl testID=\{testID\}/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
@@ -25,7 +26,7 @@ test('all original Lucide identities are mounted as native template icons',()=>{
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
   assert.match(layout,/renderingMode="template"/);
  }
- assert.doesNotMatch(layout,/<NativeTabs.Trigger.Icon sf=/);
+ assert.match(layout,/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/);
 });
 test('native glass buttons own fluid deformation; no hand-spring on native path',()=>{
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');

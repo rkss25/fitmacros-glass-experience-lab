@@ -6,7 +6,7 @@ const src=(p:string)=>readFileSync(p,'utf8');
 
 test('real iOS home destinations use system-native tabs, not a custom lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- assert.match(layout,/import \{NativeTabs\} from 'expo-router\/unstable-native-tabs'/);
+ assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
  for(const key of ['today','insights','library','simulator'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
@@ -14,15 +14,16 @@ test('real iOS home destinations use system-native tabs, not a custom lens',()=>
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
  assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
-test('native tab accessory preserves Plus action, not a fifth destination',()=>{
+test('native prominent Plus is a non-navigating action without the old accessory bar',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/NativeTabs.BottomAccessory.usePlacement\(\)/);
- assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
- assert.match(layout,/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
+ assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
+ assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
  assert.doesNotMatch(layout,/role="search"/);
- assert.match(src('src/ui/LiquidPlusAction.ios.tsx'),/consumedHold.current=true/);
- assert.match(src('src/ui/LiquidPlusAction.ios.tsx'),/<NativeLiquidButton testID=\{testID\}/);
+ assert.match(src('app/(main)/log-food-action.tsx'),/return <Redirect href="\/today"\/>/);
+ assert.match(layout,/prominent disabled/);
 });
 test('period tabs use system segmented control and retain neutral semantic selections',()=>{
  const native=src('src/ui/NativePeriodTabs.ios.tsx');
@@ -42,7 +43,7 @@ test('routes keep real application content on every platform',()=>{
  }
  assert.match(src('app/(main)/_layout.tsx'),/return <Slot\/>/);
  assert.match(src('app/_layout.tsx'),/<Stack.Screen name="\(main\)"/);
- assert.equal(JSON.parse(src('package.json')).dependencies['@expo/ui'],'~57.0.21');
+ assert.equal(JSON.parse(src('package.json')).dependencies['@expo/ui'],'~58.0.25');
 });
 test('obsolete pilot pages and links are completely gone',()=>{
  const pages=['app/native-glass-pilot.tsx','app/native-tabs-pilot/_layout.tsx',

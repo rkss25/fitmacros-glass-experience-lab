@@ -1,4 +1,6 @@
-# Exact native Liquid Glass recovery — 31 October 2026
+# Exact native Liquid Glass recovery — 31 October 2026 (historical before SDK58 prominent Plus)
+
+**SUPERSEDED for Plus placement by `docs/SDK58_PROMINENT_LOG_FOOD_ACTION_2026-10-31.md`:** The earlier `BottomAccessory` Plus caused the screenshot-confirmed extra bar and has now been removed in the SDK58 implementation. UIKit system selection remains. Do not use the old accessory recommendation below as current source authority.
 
 ## User-locked requirements and regression finding
 

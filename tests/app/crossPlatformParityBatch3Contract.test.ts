@@ -62,6 +62,6 @@ test('Simulator native and browser use the exact same canonical A4 report source
  assert.match(adapter,/mimeType:'application\/pdf'/);
  assert.match(adapter,/file\.numberOfPages<1/);
  assert.match(report,/@page\{size:A4/);
- assert.equal(deps['expo-print'],'~57.0.2');
- assert.equal(deps['expo-sharing'],'~57.0.24');
+ assert.equal(deps['expo-print'],'~58.0.8');
+ assert.equal(deps['expo-sharing'],'~58.0.21');
 });

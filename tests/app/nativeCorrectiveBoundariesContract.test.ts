@@ -38,7 +38,7 @@ test('native speech serializes retries using a real native end signal',()=>{
 test('retired pilots cannot own native selection or a competing gesture',()=>{
  const native=source('app/(main)/_layout.ios.tsx');
  const metric=source('src/ui/NativePeriodTabs.ios.tsx');
- assert.match(native,/from 'expo-router\/unstable-native-tabs'/);
+ assert.match(native,/from 'expo-router\/native-tabs'/);
  assert.match(metric,/community\/segmented-control/);
  assert.doesNotMatch(native,/Gesture.Pan|SlidingSelectionFill|withSpring/);
 });

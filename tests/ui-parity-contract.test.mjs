@@ -27,11 +27,17 @@ expectRejected('cannot square temporary widget highlight','src/ui/WidgetManager.
  s=>s.replace('borderRadius:12,backgroundColor:fill','borderRadius:0,backgroundColor:fill'),
  'moving-row feedback must');
 expectRejected('cannot replace native iOS tabs with synthetic tab UI','app/(main)/_layout.ios.tsx',
- s=>s.replace("from 'expo-router/unstable-native-tabs'","from 'expo-router'"),
+ s=>s.replace("from 'expo-router/native-tabs'","from 'expo-router'"),
  'genuine Expo Router NativeTabs');
-expectRejected('cannot remove the native accessory Plus','app/(main)/_layout.ios.tsx',
- s=>s.replace('<NativeTabs.BottomAccessory>','<NativeTabs.Accessory>'),
- 'standalone Plus must remain');
+expectRejected('cannot bring back a second system glass accessory row','app/(main)/_layout.ios.tsx',
+ s=>s.replace('<NativeTabs.Trigger name="log-food-action" prominent disabled','<NativeTabs.BottomAccessory><NativeTabs.Trigger name="log-food-action" prominent disabled'),
+ 'extra UIKit bottom accessory glass row must be removed');
+expectRejected('cannot turn Plus into a selectable fifth destination','app/(main)/_layout.ios.tsx',
+ s=>s.replace('name="log-food-action" prominent disabled','name="log-food-action" prominent'),
+ 'prominent native action, not a selectable destination');
+expectRejected('cannot silently drop Plus modal dispatch','app/(main)/_layout.ios.tsx',
+ s=>s.replace('if(event.data.isPrevented)logging.open();','if(false)logging.open();'),
+ 'prominent disabled native tab must invoke the existing Log Food modal');
 expectRejected('cannot return custom iOS tab indicator','app/(main)/_layout.ios.tsx',
  s=>s.replace('return <NativeTabs tintColor=',"const unused=withSpring(1);return <NativeTabs tintColor="),
  'native tab optics must not be implemented');

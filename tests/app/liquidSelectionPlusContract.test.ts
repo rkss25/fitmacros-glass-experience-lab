@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('native Plus remains separate with a small native-glass interaction and no held dispatch',()=>{
+test('native Plus is separate as a non-selectable system prominent action with one modal dispatch',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
  const fallback=src('src/ui/LiquidPlusAction.tsx');
  const modal=src('src/ui/ModalPresentation.tsx');
- assert.match(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<LiquidPlusAction testID="today-log-food"/);
+ assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.match(tabs,/if\(event.data.isPrevented\)logging.open\(\)/);
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
  assert.match(plus,/onLongPress=\{\(\)=>\{consumedHold.current=true;\}\}/);

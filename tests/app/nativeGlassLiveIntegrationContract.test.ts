@@ -5,8 +5,9 @@ const src=(path:string)=>readFileSync(path,'utf8');
 test('native bottom route ownership is exclusively Expo Router NativeTabs',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.match(tabs,/NativeTabs.BottomAccessory/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four destinations + one non-selectable action.
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(tabs,/Gesture\.Pan|withSpring|<GlassView/);
 });
@@ -21,9 +22,9 @@ test('Plus and header glass remain independent actions with native fallback',()=
  const tabs=src('app/(main)/_layout.ios.tsx');
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.match(tabs,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(tabs,/if\(event.data.isPrevented\)logging.open\(\)/);
  assert.match(plus,/onLongPress=\{\(\)=>\{consumedHold.current=true;\}\}/);
- assert.match(plus,/isInteractive=\{!disabled\}/);
+ assert.match(plus,/interactive=\{!disabled\}/);
  assert.match(shell,/consumedHeaderHold.current===action/);
  assert.match(src('src/ui/GlassSurface.tsx'),/useReduceTransparency/);
 });

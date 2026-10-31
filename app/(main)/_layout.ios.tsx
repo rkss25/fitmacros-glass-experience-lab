@@ -1,36 +1,16 @@
 import React from 'react';
-import {View} from 'react-native';
-import {NativeTabs} from 'expo-router/unstable-native-tabs';
-import {Plus} from 'lucide-react-native';
+import {NativeTabs} from 'expo-router/native-tabs';
 import {useLogging} from '../../src/ui/LoggingModal';
-import {LiquidPlusAction} from '../../src/ui/LiquidPlusAction';
 import {colors} from '../../src/ui/tokens';
 
-/** UIKit owns the iOS selection glass, shape, refraction and movement.
- * Never add a custom moving GlassView or JS spring above this native bar.
- * Lucide template-image glyphs preserve the four original icon identities.
- * The four existing URLs and the independent log-food action are preserved.
+/** iOS 27 SDK 58: UIKit owns both the four-destination Liquid Glass selection
+ * and the independent prominent Log Food action's glass surface. Disabled
+ * selection still emits tabPress with isPrevented=true; the action never
+ * enters navigation history or creates a second BottomAccessory row.
  */
-function LogFoodAccessory(){
- const logging=useLogging();
- const placement=NativeTabs.BottomAccessory.usePlacement();
- return <View pointerEvents="box-none" style={{
-  height:placement==='inline'?66:68,
-  width:'100%',justifyContent:'center',alignItems:'flex-end',
-  paddingRight:12,backgroundColor:'transparent'
- }}>
-  <LiquidPlusAction testID="today-log-food" label="Log food" size={62}
-   onPress={()=>logging.open()}>
-   <Plus size={30} strokeWidth={2.8} color="#FFFFFF"/>
-  </LiquidPlusAction>
- </View>;
-}
-
 export default function NativeMainTabLayout(){
+ const logging=useLogging();
  return <NativeTabs tintColor={colors.accent} minimizeBehavior="never">
-  <NativeTabs.BottomAccessory>
-   <LogFoodAccessory/>
-  </NativeTabs.BottomAccessory>
   <NativeTabs.Trigger name="today">
    <NativeTabs.Trigger.Icon src={require("../../assets/nav/notebook-pen.png")} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Logs</NativeTabs.Trigger.Label>
@@ -46,6 +26,14 @@ export default function NativeMainTabLayout(){
   <NativeTabs.Trigger name="simulator">
    <NativeTabs.Trigger.Icon src={require("../../assets/nav/file-sliders.png")} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Simulator</NativeTabs.Trigger.Label>
+  </NativeTabs.Trigger>
+  <NativeTabs.Trigger name="log-food-action" prominent disabled
+   iconColor={{default:colors.accent,selected:colors.accent}}
+   listeners={{tabPress:event=>{
+    if(event.data.isPrevented)logging.open();
+   }}}>
+   <NativeTabs.Trigger.Icon sf="plus.circle.fill"/>
+   <NativeTabs.Trigger.Label hidden>Log food</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
  </NativeTabs>;
 }

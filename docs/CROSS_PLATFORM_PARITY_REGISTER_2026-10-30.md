@@ -138,3 +138,11 @@ Earlier entries in this register describing custom iOS `NativeScrubTabs` as acti
 | Header glass | Shell persistent header | Native interactive GlassView, no manual parent scale | Existing bounded custom motion | Device native QA NOT TESTED |
 
 The previous 31 October custom Slot/NativeGlassTabs rows were a rejected source checkpoint, not accepted UI; never cite them as the current implemented owner. Exact UIKit optical fidelity takes precedence over unsupported adjacent iOS accessory geometry.
+
+## 31 October 2026 — Current SDK58 prominent native Plus recovery
+| Role | iOS SDK58 canonical implementation | Web/PWA/Android | Evidence |
+| --- | --- | --- | --- |
+| Four destinations | Actual UIKit NativeTabs with original Lucide template icons and labels; native selection glass unchanged | Existing Shell assembly unchanged | Source asserted; iPhone visual QA pending |
+| Plus / Log Food | **One iOS27 prominent disabled native trigger**, SF plus.circle.fill tint accent, prevents selection; tabPress prevented event opens existing logging modal. **No BottomAccessory** and no additional full-width glass row | Existing independent accent Plus remains | SDK58 native code + source contracts; Xcode27/device event, tint/geometry acceptance pending |
+| Metric period | Existing native SwiftUI Expo UI segmented control unchanged | Neutral 44pt fallback unchanged | Native device pending |
+| iOS build | SDK58 matching Expo dependencies + tracked SceneDelegate Swift and scene manifest | Aligned SDK58 shared dependencies; no screen redesign | TypeScript/web build separately; Xcode native, Pods and device NOT TESTED |

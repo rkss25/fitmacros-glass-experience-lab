@@ -32,7 +32,9 @@
       ],
       [
         "expo-build-properties",
-        { "ios": { "enableSceneSupport": true } }
+        {
+          "ios": {}
+        }
       ],
       "./plugins/with-ios-build-fixes.cjs"
     ],

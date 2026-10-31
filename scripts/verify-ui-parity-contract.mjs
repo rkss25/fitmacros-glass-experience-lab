@@ -41,12 +41,22 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'non-iOS period selected label must remain neutral');
  must('app/metric.tsx',/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/,
   'non-iOS compact period hit geometry must remain intact');
- must('app\/(main)\/_layout.ios.tsx',/from 'expo-router\/unstable-native-tabs'/,
-  'iOS bottom navigation must be genuine Expo Router NativeTabs');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory>/,
-  'standalone Plus must remain a native-tab accessory');
- must('app\/(main)\/_layout.ios.tsx',/<LiquidPlusAction testID="today-log-food"/,
-  'Plus functionality must remain accessible from the native tab bar');
+ must('app\/(main)\/_layout.ios.tsx',/from 'expo-router\/native-tabs'/,
+  'iOS bottom navigation must retain SDK58 genuine Expo Router NativeTabs');
+ mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
+  'the extra UIKit bottom accessory glass row must be removed');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="log-food-action" prominent disabled/,
+  'Log Food must be a prominent native action, not a selectable destination');
+ must('app\/(main)\/_layout.ios.tsx',/if\(event.data.isPrevented\)logging.open\(\)/,
+  'prominent disabled native tab must invoke the existing Log Food modal on prevented selection');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/,
+  'the prominent action must use a system Plus icon');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Label hidden>Log food<\/NativeTabs.Trigger.Label>/,
+  'prominent Plus must remain icon-only, with its Log food label');
+ must('app\/(main)\/log-food-action.tsx',/return <Redirect href="\/today"\/>/,
+  'the non-selectable action route must never mount product content');
+ must('app\/(main)\/_layout.ios.tsx',/listeners=\{\{tabPress:event=>\{/,
+  'the system prominent action must handle the native tabPress event');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="today">/,
   'Logs must remain a real native-tab destination');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger name="simulator">/,

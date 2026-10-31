@@ -40,7 +40,8 @@ test('glass actions retain native material, bounded growth and interruption reco
 test('Batch 1 leaves navigation, period design and native dependency boundaries intact',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
- assert.match(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.match(tabs,/name="today"/);
  assert.match(period,/ExpoSegmentedControl/);
  assert.match(tabs,/assets\/nav\/notebook-pen\.png/);

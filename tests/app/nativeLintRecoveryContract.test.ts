@@ -24,8 +24,9 @@ test('native segmented control has a lint-safe official default import alias',()
 
 test('lint hotfix leaves actual system tabs and Plus accessory intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
- assert.match(tabs,/from 'expo-router\/unstable-native-tabs'/);
- assert.match(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<LiquidPlusAction testID="today-log-food"/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(tabs,/from 'expo-router\/native-tabs'/);
+ assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.match(tabs,/if\(event.data.isPrevented\)logging.open\(\)/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four destinations + one non-selectable action.
 });

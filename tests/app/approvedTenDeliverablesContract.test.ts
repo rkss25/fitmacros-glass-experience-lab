@@ -12,7 +12,7 @@ test('native Plus remains a separate action with Apple glass and subtle bounce',
  assert.match(code('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
  assert.doesNotMatch(ios,/smallNativeGrowth/);
  assert.match(ios,/if\(!consumedHold.current\)runAction\(onPress\)/);
- assert.match(native,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(native,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(accent,/<GlassControl label=\{label\}/);
 });
@@ -48,7 +48,8 @@ test('native system tabs own the iOS bottom selection and period tabs use native
  const shell=code('src/ui/Shell.tsx');
  const period=code('app/metric.tsx');
  assert.match(layout,/<NativeTabs tintColor=\{colors.accent\}/);
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
+ assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
+ assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(period,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(code('src/ui/NativePeriodTabs.ios.tsx'),/community\/segmented-control/);
