@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('retired iOS scrub source no longer sets preview synchronously in a React effect',()=>{
- const s=src('src/ui/NativeScrubTabs.ios.tsx');
- assert.doesNotMatch(s,/useEffect\(\(\)=>\{\s*if\(mode==='bottom'&&!moving&&!dragging&&previewIndex/);
- assert.match(s,/const safePreview=mode==='bottom'/);
- assert.doesNotMatch(s,/awaitingRoute\.current/);
- assert.match(s,/const awaitingRoute=useSharedValue<number\|null>\(null\)/);
- assert.match(s,/awaitingRoute\.set\(index\)/);
+test('retired iOS scrub selector is absent and native UIKit tabs are the sole owner',()=>{
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ const shell=src('src/ui/Shell.tsx');
+ assert.match(tabs,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
+ assert.doesNotMatch(tabs,/NativeScrubTabs|Gesture\.Pan|SlidingSelectionFill/);
+ assert.doesNotMatch(shell,/NativeScrubTabs|awaitingRoute|nativeBottom/);
 });
 
 test('native segmented control has a lint-safe official default import alias',()=>{

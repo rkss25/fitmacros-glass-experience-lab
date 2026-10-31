@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {radii} from '../../src/ui/tokens';
 
 const src=(path:string)=>readFileSync(path,'utf8');
@@ -53,7 +53,7 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  const glass=src('src/ui/GlassSurface.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
- const native=src('src/ui/NativeScrubTabs.ios.tsx');
+ const native=src('app/(main)/_layout.ios.tsx');
  assert.match(glass,/if\(canNativeGlass&&!reduced\)\{/);
  assert.match(glass,/return <FlatSelectionFill/);
  assert.doesNotMatch(glass,/return <GlassSurface \{\.\.\.props\} variant="tabHighlight"/);
@@ -62,8 +62,8 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.doesNotMatch(native,/glassOpacity/);
- assert.doesNotMatch(native,/glassOpacity/);
- assert.match(native,/<SlidingSelectionFill moving=\{engaged\} nativeMaterial=\{material\}/);
- assert.doesNotMatch(native,/withTiming\(1\.24|scaleX:stretch\.get/);
+ assert.match(native,/<NativeTabs tintColor=\{colors.accent\} minimizeBehavior="never">/);
+ assert.doesNotMatch(native,/glassOpacity|SlidingSelectionFill|withSpring|NativeScrubTabs/);
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
+ assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
 });

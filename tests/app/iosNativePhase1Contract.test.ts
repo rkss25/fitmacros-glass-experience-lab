@@ -30,7 +30,8 @@ test('native More presentation and destination routing do not overlap',()=>{
 });
 test('iOS never starts invisible legacy tab glide while non-iOS retains it',()=>{
  const shell=src('src/ui/Shell.tsx'),metric=src('app/metric.tsx');
- assert.match(shell,/position\.stopAnimation\(\);position\.setValue\(slot\)/);
+ assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ assert.doesNotMatch(shell,/NativeScrubTabs|position\.stopAnimation\(\)/);
  assert.match(shell,/duration:285/);
  assert.match(metric,/if\(Platform.OS==='ios'\)return;/);
  assert.match(metric,/Animated\.spring\(slide/);

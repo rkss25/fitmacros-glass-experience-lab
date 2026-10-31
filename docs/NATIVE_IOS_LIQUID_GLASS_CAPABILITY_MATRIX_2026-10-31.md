@@ -75,6 +75,14 @@ The next Expo-native migration consolidates the formerly camera-local `CameraGla
 
 **Protected non-migrations:** `FixedModal` X/Check, the single three-icon top capsule, one-row prominent Plus, iOS diary date navigation, `FloatingModal`/Copy/Move nested sheets, and the 90% custom sheet are not modified. The Plus still uses green image artwork because Expo does **not** expose an independently tinted prominent-glass tab background, and native `glassProminent` Button cannot be injected into that row through a supported API. Continue to require the iOS 27 physical build/VoiceOver/resize/hold/rotation/foreground and non-iOS platform parity gates before another invasive migration.
 
+### Native More sheet source implementation (31 October)
+
+The first safe, focused native modal migration targets the *non-editable* More menu. `src/ui/MoreSheet.ios.tsx` uses the supported Expo UI universal `BottomSheet` (native SwiftUI presentation internally), with `Host`, `snapPoints={[{fraction:0.90}]}`, `showDragIndicator={false}`, `containerColor={fixedModalFill}`, and a native Expo `SystemGlassAction` 44pt Close button. The sheet's matte content and navigation routes are now owned by one shared `MoreSheetContent.tsx`, with the existing `MoreSheet.tsx` FixedModal wrapper preserved on web/PWA/Android. Native onDismiss is passed through to the existing `NavMotionProvider.onMoreDismiss` so the More -> detail route transition *intends* to wait for native detachment.
+
+**Not yet proven:** universal `BottomSheet` RN content sizing inside `Host`, physical 90% geometry, programmatic onDismiss callback timing and repeated More → detail/reopen lifecycle, native focus/VoiceOver, dark mode, rendered appearance. These require a real iOS 27/Xcode 27 build before a production sign-off. Any lifecycle failure must be fixed at the shared presentation owner before promoting this pattern to other modals.
+
+Editing `FixedModal` and `FloatingModal` retain their existing implementation and remain specifically **BLOCKED on runtime parity**, due to dirty-discard interception, Copy/Move's embedded picker, camera/voice transition ordering and required 44pt header layout. Native `Stack.Toolbar` likewise cannot directly replace the hidden main header without changing shrinking-title and three-icon capsule semantics. The green-background prominent Plus is still unavailable as a standalone public Expo native-tint API; do not fake it.
+
 ## Remaining migration work (separate evidence gates)
 
 1. **Button system control ownership:** Evaluate Expo UI glass Button on an isolated, unchanged-size native X/Back/Check sample while preserving RN parent slots, labels and hold semantics. Compare screenshots and tap lifecycle on a physical iPhone; never repeat the prior modal reflow mistake.
