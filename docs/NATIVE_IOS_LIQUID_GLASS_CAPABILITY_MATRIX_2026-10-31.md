@@ -1,3 +1,5 @@
+> **Navigation override (31 October 2026):** Four genuine native tab destinations and an independent untinted SwiftUI glass Plus (blue glyph only). The older tinted custom UIKit assembly below is historical and unmounted. See [current navigation contract](FOUR_TAB_DETACHED_PLUS_2026-10-31.md). Native device evidence pending.
+
 # Native iOS Liquid Glass — Expo-native capability and retirement ledger
 Date: 2026-10-31
 Repository: `rkss25/fitmacros-glass-experience-lab`

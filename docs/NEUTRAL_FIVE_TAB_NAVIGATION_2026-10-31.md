@@ -1,3 +1,5 @@
+> **SUPERSEDED:** See [Four tabs + detached glass Plus](FOUR_TAB_DETACHED_PLUS_2026-10-31.md). The following is historical.
+
 # Neutral native navigation and contextual actions — 2026-10-31
 
 Status: APPROVED DESIGN; SOURCE STAGED / NATIVE iOS and user visual acceptance pending.

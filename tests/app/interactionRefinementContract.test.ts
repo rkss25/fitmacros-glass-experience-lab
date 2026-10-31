@@ -35,7 +35,7 @@ test('entire bottom navigation grows within its gap, green plus stays independen
  assert.match(shell,/bottom-nav-grown-surface/);
  assert.match(shell,/scaleX:navGrowthX/);
  assert.match(shell,/scaleY:navGrowthY/);
- assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.match(src('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(shell,/transform:\[\{translateX\}\]/);
 });

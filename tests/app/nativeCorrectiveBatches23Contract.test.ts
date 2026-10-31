@@ -4,21 +4,21 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const src=(file:string)=>readFileSync(file,'utf8');
 
-test('native iOS owns five system destinations without custom tab lens',()=>{
+test('native iOS owns four system destinations without custom tab lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.match(layout,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.doesNotMatch(layout,/Gesture\.Pan|NativeGlassTabs|withSpring|SlidingSelectionFill/);
 });
-test('five original Lucide-style template glyphs are mounted as native icons',()=>{
+test('four original Lucide-style template glyphs are mounted as native icons',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- for(const name of ['notebook-pen','bar-chart-3','plus','book-open','menu'])
+ for(const name of ['notebook-pen','bar-chart-3','book-open','menu'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
  assert.match(layout,/renderingMode="template"/);
  assert.doesNotMatch(layout,/prominent|FitmacrosBottomChrome/);
@@ -55,14 +55,14 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  assert.match(glass,/<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}/);
  assert.doesNotMatch(glass,/<NativeLiquidButton|<Host|RNHostView/);
 });
-test('web and Android use the shared five-position bar and preserve metric periods',()=>{
+test('web and Android use the shared four-position bar and preserve metric periods',()=>{
  const fallback=src('app/(main)/_layout.tsx');
  const shell=src('src/ui/Shell.tsx');
  const metric=src('app/metric.tsx');
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/Icon:Menu/);
- assert.match(shell,/if\(item.route==='\/log'\)\{logging.open\(\);return;\}/);
+ assert.match(shell,/accessibilityLabel="Log food" onPress=\{\(\)=>logging.open\(\)\}/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });

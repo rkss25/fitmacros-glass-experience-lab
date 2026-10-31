@@ -4,25 +4,25 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('real iOS native tab bar contains five system-managed destinations',()=>{
+test('real iOS native tab bar contains four system-managed destinations',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- for(const key of ['today','insights','log','library','more'])
+ assert.match(layout,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ for(const key of ['today','insights','library','more'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'">'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
  assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
 });
 test('Log Food and More are routed without a second native tab bar',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- const log=src('app/(main)/log.tsx');
+ const log=src('src/ui/NativeDetachedLogAction.ios.tsx');
  const more=src('app/(main)/more.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.match(log,/router.replace\(returnRoute\)/);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ assert.match(log,/onPress=\{\(\)=>logging.open\(\)\}/);
  assert.match(more,/MoreSheetContent onNavigate/);
- assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
+ assert.match(shell,/<NativeDetachedLogAction\//);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('period tabs use system segmented control and retain neutral semantic selections',()=>{

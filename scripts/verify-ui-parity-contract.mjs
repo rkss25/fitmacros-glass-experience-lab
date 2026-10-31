@@ -46,27 +46,27 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
   'the extra UIKit bottom accessory glass row must be removed');
  const nativeTabSource=src('app/(main)/_layout.ios.tsx');
- if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==5)
-  errors.push('iOS must own exactly five system-native tab positions');
- for(const name of ['today','insights','log','library','more'])
+ if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==4)
+  errors.push('iOS must own exactly four system-native destinations');
+ for(const name of ['today','insights','library','more'])
   if(!nativeTabSource.includes('<NativeTabs.Trigger name="'+name+'">'))
    errors.push('missing native tab '+name);
  if(/prominent|nativeChrome|BottomAccessory|FitmacrosBottomChrome/.test(nativeTabSource))
   errors.push('no custom tab bar, prominent action or separate accessory');
  must('app/(main)/_layout.ios.tsx',/hidden=\{logging.isOpen\}/,
   'native tab bar must hide while Log Food modal is open');
- must('app/(main)/log.tsx',/logging.open\(\)/,'center native Log route opens existing Log Food modal');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/onPress=\{\(\)=>logging.open\(\)\}/,'detached Plus opens the existing Log Food modal');
  must('app/(main)/more.tsx',/MoreSheetContent onNavigate/,'More must be a real destination');
  must('src/ui/Shell.tsx',/Icon:Menu/,'More must use Lucide Menu');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
- mustNot('src/ui/Shell.tsx',/<NativeDetachedLogAction\//,'no duplicate iOS bottom bar');
+ must('src/ui/Shell.tsx',/<NativeDetachedLogAction\//,'independent iOS Plus must mount');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');
  must('app/(main)/insights.tsx',/label:'Edit Widgets'/,'Insights menu edits existing widgets');
  must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="tabHighlight"/,
   'selected day must use neutral native glass');
  must('app/simulator.tsx',/exportSimulatorPdf/,'Simulator must remain accessible under More');
- for(const icon of ['notebook-pen','bar-chart-3','plus','book-open','menu']){
+ for(const icon of ['notebook-pen','bar-chart-3','book-open','menu']){
   if(!nativeTabSource.includes('assets/nav/'+icon+'.png'))
    errors.push('missing original navigation icon '+icon);
   for(const [suffix,expected] of [['',24],['@2x',48],['@3x',72]]){
@@ -100,6 +100,12 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
 
  must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
   'native Plus must mount a real SwiftUI glass button');
+ mustNot('src/ui/LiquidPlusAction.ios.tsx',/size=\{size\} accent/,
+  'detached Plus glass must remain untinted');
+ must('src/ui/NativeDetachedLogAction.ios.tsx',/<Plus color=\{navBlue\}/,
+  'detached Plus glyph should use blue');
+ must('src/ui/Shell.tsx',/testID="floating-log-food-button"/,
+  'web PWA Android need their own detached Plus');
  must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,
   'native SwiftUI button must own its system glass motion');
  mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring|smallNativeGrowth|withSpring/,
@@ -117,8 +123,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'rounded per-row Widget Manager clips reintroduced');
  must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
   'moving-row feedback must retain rounded corners independently of dividers');
- must('src/ui/Shell.tsx',/style=\{\{flex:1,height:65,transform:Platform.OS==='ios'\?undefined/,
-  'non-iOS existing bottom assembly must remain its approved size');
+ must('src/ui/Shell.tsx',/testID="bottom-nav-grown-surface"/,
+  'non-iOS capsule must retain its shared animation owner');
  must('src/ui/WidgetManager.tsx',/borderRadius:12,backgroundColor:fill/,
   'moving-row feedback must stay independently rounded');
  for(const [part,name] of [['widgetText','widget roles'],['chartText','chart text roles'],['widgetHeight','compact widget height roles']]){

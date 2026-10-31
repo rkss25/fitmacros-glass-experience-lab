@@ -1,28 +1,8 @@
 # Glass Lab — Quality Gates
 
-## Current approved neutral five-position navigation — 31 October 2026
+## Current four-tab navigation with independent neutral-glass Plus — 31 October 2026
 
-**Supersedes the older four-tab plus separately tinted Plus and bespoke UIKit bottom-chrome sections below.** The latest user-approved Lab design uses a single native **Expo Router `NativeTabs` five-position system bar** (Logs, Insights, **Log/Plus in the center**, Library, More), with a neutral native material and neutral selected icon, no separate tinted action or second tab-bar/overlay. `Menu` is the canonical Lucide glyph for bottom More. Log is a real route that opens the existing Log Food modal, hides the native bar while presented and returns to the previous main destination on dismissal; it is not a disabled tab or side-effect interception. More is a full native destination and houses Simulator and prior More tools. Simulator lives at `app/simulator.tsx`, accessible from More as a secondary screen, not a main native tab.
-
-The main header's old Settings glyph becomes Lucide `Ellipsis` for contextual page actions: Logs has Edit Widgets, Go to Date and **confirmation-gated** Clear Day (existing diary deletion), Insights has Edit Widgets, Library currently has **no ellipsis** until a meaningful action exists; Share and Notifications remain as before. The scroll-shrinking main title/header, ordinary reading typography, chart logic, and non-navigation domains are protected. The seven-day Logs date strip remains structurally unchanged, but its selection indicator uses the neutral `tabHighlight` native Liquid Glass material instead of accent green. On web, PWA and Android the shared bottom nav follows the same five-position navigation and retains the established cross-platform fallback materials; simulator retains full functionality. The bespoke `FitmacrosBottomChrome` implementation remains historical unmounted source and must not render. All earlier dated instructions describing its mounting as CURRENT are superseded. Native Xcode/iPhone appearance, tap/selection transitions, Log modal lifecycle, calendar accessibility and web/browser visual QA are **NOT TESTED** by source validation. See `docs/NEUTRAL_FIVE_TAB_NAVIGATION_2026-10-31.md`.
-
-
-Default delivery mode: Workflow A (ChatGPT Direct GitHub). Workflow B (Local GitHub-Connected Repo) is available only when explicitly selected by the user. Exactly one canonical workflow per implementation; no automatic fallback.
-
-Governing instructions: [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md). This is a **gate registry**, not a new UI specification or authorization.
-
-## Before every governance release
-- Pin GitHub `main` SHA and exact base tree; ensure scope is Lab only.
-- Inspect the 8 canonical roles and 20 skills under `.agents/`, including BOTH exact-copied upstream workflow skills and their shared three resolved prerequisite paths. Confirm `.claude/` and the obsolete sync generator are absent.
-- Use available executable governance checks (`npm run workflow:verify`, `npm run agents:verify`, `npm test`, `npm run audit`), and classify any unavailable runner as NOT TESTED. Verify exact upstream Git blob hashes for Workflow A (`e263f21eb5a1d83814d8f521f7df4a473f70558b`) and Workflow B (`fbb513f43b0c3e73fa2c28b9d0978a5efcb4c9b2`); a connector source check is not an executed npm test.
-- Confirm ACTIVE documents contain no competing scope/workflow instructions. Archived dated notes have no executable authority.
-- Review changed path list, additions/deletions and exact candidate tree; recheck concurrent GitHub `main`.
-- One authorized commit: A uses its guarded non-force `main` ref fast-forward; B uses its safe normal non-force Git push. Then verify exact GitHub SHA and the existing Git-linked Vercel deployment. Report GitHub Actions DISABLED rather than falsely claiming CI PASS.
-
-## Free-tier guard
-- There must be NO `.github/workflows/` directory or tracked GitHub Actions YAML. Do not restore automatic validation, browser QA, Android APK builds, artifact uploads or chained deployment checks. This rule protects the limited private-repository GitHub Actions minutes and is enforced by the existing governance validator and negative test.
-- Keep local npm test/build commands as useful tools; running them from an authorized local Workflow B checkout does not consume GitHub Actions minutes. The absence of hosted CI does not certify the application; explicitly mark unavailable executable/runtime/device evidence NOT TESTED.
-- The existing Git-linked Vercel deployment is independent of GitHub Actions, has separate usage allowances, and remains in place.
+**Supersedes the five-position Log-tab design.** The four native iOS Expo Router `NativeTabs` destinations are **Logs, Insights, Library, More**. A separately mounted untinted SwiftUI Liquid Glass Plus opens the original Log Food modal; only its glyph uses blue (`#007AFF`). The shared web/PWA/Android capsule likewise has four routes and an independent neutral-glass Plus. The legacy `FitmacrosBottomChrome` custom UIKit tab bar is unmounted: no second bar, no `BottomAccessory`, no fifth `/log` route. More retains Simulator as a secondary page. Contextual header ellipsis, date selector and unrelated app functionality remain. Device tests are pending. See [navigation contract](FOUR_TAB_DETACHED_PLUS_2026-10-31.md).
 
 ## Historical superseded same-row UIKit bottom-chrome (not active)
 

@@ -3,16 +3,16 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('neutral five-position bottom nav is system native with a real Log route',()=>{
+test('four native tabs plus a distinct neutral glass Log action',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.match(tabs,/hidden=\{logging.isOpen\}/);
- assert.match(tabs,/colors.ink/);
+ assert.match(tabs,/navBlue/);
  assert.doesNotMatch(tabs,/nativeChrome|FitmacrosBottomChrome|BottomAccessory|prominent/);
- assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
- assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
- assert.match(src('app/(main)/log.tsx'),/router.replace\(returnRoute\)/);
+ assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.match(src('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
+ assert.match(src('src/ui/NativeDetachedLogAction.ios.tsx'),/onPress=\{\(\)=>logging.open\(\)\}/);
  assert.match(src('app/(main)/more.tsx'),/MoreSheetContent onNavigate/);
  assert.match(src('app/simulator.tsx'),/onBack/);
 });
@@ -34,8 +34,8 @@ test('date indicator reuses neutral interactive glass without changing week gest
  assert.match(day,/PanResponder.create/);
  assert.match(day,/Animated.spring\(highlight/);
 });
-test('the former duplicate UIKit module is no longer mounted by any active navigator',()=>{
+test('the historical UIKit duplicate stays unmounted; detached SwiftUI Plus mounts',()=>{
  assert.ok(existsSync('modules/fitmacros-bottom-chrome/expo-module.config.json'));
- assert.doesNotMatch(src('src/ui/Shell.tsx'),/<NativeDetachedLogAction\//);
+ assert.match(src('src/ui/Shell.tsx'),/<NativeDetachedLogAction\//);
  assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/hasNativeCompactBottomChrome/);
 });

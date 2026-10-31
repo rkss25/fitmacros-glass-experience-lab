@@ -25,7 +25,7 @@ test('native bottom tabs own iOS navigation and preserve standalone Plus action'
  const shell=source('src/ui/Shell.tsx');
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
- assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.open\(\)/);
+ assert.match(readFileSync('src/ui/NativeDetachedLogAction.ios.tsx','utf8'),/logging.open\(\)/);
  assert.match(layout,/<NativeTabs.Trigger name="today">/);
  assert.match(layout,/<NativeTabs.Trigger name="more">/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

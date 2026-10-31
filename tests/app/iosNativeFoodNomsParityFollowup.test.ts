@@ -19,11 +19,11 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(modal,/usable\*\(Platform.OS==='ios' \? 0.90 : 0.95\)/);
 });
 
-test('iOS tabs use system geometry for all five positions',()=>{
+test('iOS tabs use system geometry for all four positions',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(tabs,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(tabs,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

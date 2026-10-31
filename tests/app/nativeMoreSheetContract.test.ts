@@ -36,7 +36,7 @@ test('More navigation is system-native, not another bottom overlay',()=>{
  const page=source('app/(main)/more.tsx');
  const day=source('src/ui/DayCarousel.tsx');
  assert.match(native,/<NativeTabs.Trigger name="more">/);
- assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.match(page,/title="More"/);
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
 });

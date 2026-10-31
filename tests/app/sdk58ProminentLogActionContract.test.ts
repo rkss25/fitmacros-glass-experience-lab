@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
-test('SDK 58 native five-position navigation has no detached overlaid Plus',()=>{
+test('SDK 58 native four-position navigation has a separate untinted glass Plus',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors.ink\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- for(const name of ['today','insights','log','library','more'])
+ assert.match(layout,/<NativeTabs tintColor=\{navBlue\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ for(const name of ['today','insights','library','more'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'">'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
  assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|NativeGlassTabs/);
- assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
- assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.match(shell,/<NativeDetachedLogAction\//);
+ assert.match(source('src/ui/NativeDetachedLogAction.ios.tsx'),/logging.open\(\)/);
  assert.match(source('app/(main)/_layout.tsx'),/return <Slot\/>/);
 });
 test('SDK 58 versions match the official bundled module map',()=>{
@@ -48,19 +48,19 @@ test('tracked iOS native target supports iOS 27 scene lifecycle',()=>{
  assert.match(app,/ExpoReactNativeFactoryProvider/);
  assert.doesNotMatch(source('app.json'),/enableSceneSupport/);
 });
-test('native metric periods, modal header geometry and five original navigation glyphs are preserved',()=>{
+test('native metric periods, modal header geometry and four original navigation glyphs are preserved',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- for(const name of ['notebook-pen','bar-chart-3','plus','book-open','menu'])
+ for(const name of ['notebook-pen','bar-chart-3','book-open','menu'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
 });
-test('legacy accent Plus implementation is not mounted on native or shared bottom bars',()=>{
+test('separate neutral glass Plus is mounted without background tint',()=>{
  const shell=source('src/ui/Shell.tsx');
  const tabs=source('app/(main)/_layout.ios.tsx');
- assert.doesNotMatch(shell,/<NativeDetachedLogAction|<LiquidPlusAction/);
+ assert.match(shell,/<NativeDetachedLogAction\//);
  assert.doesNotMatch(tabs,/prominent|FitmacrosBottomChrome/);
- assert.match(tabs,/colors.ink/);
+ assert.match(tabs,/navBlue/);
 });

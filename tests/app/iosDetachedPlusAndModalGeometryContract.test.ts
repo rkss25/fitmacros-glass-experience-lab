@@ -3,25 +3,25 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS bottom navigation is system-owned and uses five neutral destinations',()=>{
+test('iOS bottom navigation is system-owned and uses four neutral destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- for(const route of ['today','insights','log','library','more'])
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+ for(const route of ['today','insights','library','more'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'">'));
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
 test('center Log is a proper modal-launching route and restores the last screen',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
- const log=source('app/(main)/log.tsx');
+ const log=source('src/ui/NativeDetachedLogAction.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/hidden=\{logging.isOpen\}/);
  assert.match(log,/logging.open\(\)/);
- assert.match(log,/router.replace\(returnRoute\)/);
- assert.match(shell,/useLastMainRoute\(\)/);
+ assert.match(log,/onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(shell,/<NativeDetachedLogAction\//);
  assert.match(shell,/<PersistentBottomNav\/>/);
- assert.doesNotMatch(shell,/<NativeDetachedLogAction\//);
+ assert.match(shell,/<NativeDetachedLogAction\//);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
 });
 test('FixedModal/More circular actions are large, aligned, and have real native glass material',()=>{
