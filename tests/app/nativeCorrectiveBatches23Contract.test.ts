@@ -26,7 +26,7 @@ test('all original Lucide identities are mounted as native template icons',()=>{
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
   assert.match(layout,/renderingMode="template"/);
  }
- assert.match(layout,/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/);
+ assert.match(layout,/<NativeTabs.Trigger.Icon src=\{require\("\.\.\/\.\.\/assets\/nav\/plus-accent\.png"\)\} renderingMode="original"\/>/);
 });
 test('native glass buttons own fluid deformation; no hand-spring on native path',()=>{
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');

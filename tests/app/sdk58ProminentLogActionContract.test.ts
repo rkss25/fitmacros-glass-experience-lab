@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 test('SDK 58 owns true UIKit prominent Plus, no separate accessory and no extra glass row',()=>{
@@ -16,7 +17,8 @@ test('SDK 58 owns true UIKit prominent Plus, no separate accessory and no extra 
  assert.doesNotMatch(layout,/iconColor=\{\{default:/);
  assert.match(layout,/listeners=\{\{tabPress:event=>\{/);
  assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
- assert.match(layout,/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/);
+ assert.match(layout,/<NativeTabs.Trigger.Icon src=\{require\("\.\.\/\.\.\/assets\/nav\/plus-accent\.png"\)\} renderingMode="original"\/>/);
+ assert.doesNotMatch(layout,/sf="plus.circle.fill"/);
  assert.match(layout,/<NativeTabs.Trigger.Label hidden>Log food<\/NativeTabs.Trigger.Label>/);
  assert.doesNotMatch(layout,/NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/);
  assert.doesNotMatch(layout,/SlidingSelectionFill|Gesture\.Pan|NativeGlassTabs|withSpring/);
@@ -68,5 +70,20 @@ test('native metric periods, modal header geometry, and four Lucide glyphs are p
  assert.match(modal,/disabled=\{confirmDisabled\} size=\{44\}/);
  for(const name of ['notebook-pen','bar-chart-3','book-open','file-sliders']){
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
+ }
+});
+
+test('native prominent Plus has a green fill and a plain white plus at 1x/2x/3x',()=>{
+ const expected={
+  '':{size:60,sha:'4ac6c732df353908f962a4eb7a2667447272c3c9'},
+  '@2x':{size:120,sha:'9ddd686b08d5f4869d8e4c012856c548d5676115'},
+  '@3x':{size:180,sha:'d2287e95d06becf7695d22642af681b73ad908db'},
+ };
+ for(const [suffix,{size,sha}] of Object.entries(expected)){
+  const asset=readFileSync('assets/nav/plus-accent'+suffix+'.png');
+  assert.equal(asset.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(asset.readUInt32BE(16),size);
+  assert.equal(asset.readUInt32BE(20),size);
+  assert.equal(createHash('sha1').update('blob '+asset.length+'\0').update(asset).digest('hex'),sha);
  }
 });

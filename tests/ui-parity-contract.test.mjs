@@ -32,6 +32,9 @@ expectRejected('cannot replace native iOS tabs with synthetic tab UI','app/(main
 expectRejected('cannot bring back a second system glass accessory row','app/(main)/_layout.ios.tsx',
  s=>s.replace('<NativeTabs.Trigger name="log-food-action" prominent disabled','<NativeTabs.BottomAccessory><NativeTabs.Trigger name="log-food-action" prominent disabled'),
  'extra UIKit bottom accessory glass row must be removed');
+expectRejected('cannot restore the white circled Plus','app/(main)/_layout.ios.tsx',
+ s=>s.replace('src={require("../../assets/nav/plus-accent.png")} renderingMode="original"','sf="plus.circle.fill"'),
+ 'prominent Plus must use its accent-green fill');
 expectRejected('cannot turn Plus into a selectable fifth destination','app/(main)/_layout.ios.tsx',
  s=>s.replace('name="log-food-action" prominent disabled','name="log-food-action" prominent'),
  'prominent native action, not a selectable destination');

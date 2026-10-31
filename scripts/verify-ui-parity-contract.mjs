@@ -53,8 +53,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'prominent action must be accessible and testable without unsupported props');
  mustNot('app\/(main)\/_layout.ios.tsx',/iconColor=\{\{default:/,
   'SDK58 NativeTabs.Trigger must not receive unsupported iconColor prop');
- must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/,
-  'the prominent action must use a system Plus icon');
+ must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Icon src=\{require\("\.\.\/\.\.\/assets\/nav\/plus-accent\.png"\)\} renderingMode="original"\/>/,
+  'prominent Plus must use its accent-green fill with plain white Plus artwork');
+ mustNot('app\/(main)\/_layout.ios.tsx',/sf="plus.circle.fill"/,
+  'the old white circled SF Plus must not return');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Label hidden>Log food<\/NativeTabs.Trigger.Label>/,
   'prominent Plus must remain icon-only, with its Log food label');
  must('app\/(main)\/log-food-action.tsx',/return <Redirect href="\/today"\/>/,

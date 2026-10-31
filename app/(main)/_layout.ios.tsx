@@ -32,7 +32,7 @@ export default function NativeMainTabLayout(){
    listeners={{tabPress:event=>{
     if(event.data.isPrevented)logging.open();
    }}}>
-   <NativeTabs.Trigger.Icon sf="plus.circle.fill"/>
+   <NativeTabs.Trigger.Icon src={require("../../assets/nav/plus-accent.png")} renderingMode="original"/>
    <NativeTabs.Trigger.Label hidden>Log food</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
  </NativeTabs>;
