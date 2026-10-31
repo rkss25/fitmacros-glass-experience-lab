@@ -31,7 +31,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
  const [pressing,setPressing]=useState(false);
  const [holding,setHolding]=useState(false);
  const heldWithoutDrag=useRef(false);
- const awaitingRoute=useRef<number|null>(null);
+ const awaitingRoute=useSharedValue<number|null>(null);
  const [previewIndex,setPreviewIndex]=useState<number|null>(null);
  const count=items.length,step=width/count;
  const x=useSharedValue(0),cell=useSharedValue(0),lastCommitted=useSharedValue(selectedIndex);
@@ -56,8 +56,8 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   if(width<=0||dragging||moving)return;
   // Router state can lag a completed optical transition. Never spring
   // backwards to the old route while the newly selected screen mounts.
-  if(mode==='bottom'&&awaitingRoute.current!==null&&awaitingRoute.current!==selectedIndex)return;
-  if(awaitingRoute.current===selectedIndex)awaitingRoute.current=null;
+  if(mode==='bottom'&&awaitingRoute.get()!==null&&awaitingRoute.get()!==selectedIndex)return;
+  if(awaitingRoute.get()===selectedIndex)awaitingRoute.set(null);
   lastCommitted.set(selectedIndex);
   previewSlot.set(selectedIndex);
   if(mode==='bottom'&&!reduceMotion){
@@ -65,7 +65,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   }else{
    x.set(withTiming(selectedIndex*step,{duration:reduceMotion?0:200}));
   }
- },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x,mode]);
+ },[selectedIndex,step,width,dragging,moving,reduceMotion,lastCommitted,previewSlot,x,mode,awaitingRoute]);
  const beginDrag=()=>{
   setDragging(true);
   setMoving(!reduceMotion);
@@ -78,10 +78,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   setDragging(false);setMoving(false);setPressing(false);setHolding(false);
   if(mode==='period')setPreviewIndex(null);
  };
- useEffect(()=>{
-  if(mode==='bottom'&&!moving&&!dragging&&previewIndex!==null&&previewIndex===selectedIndex)
-   setPreviewIndex(null);
- },[mode,moving,dragging,previewIndex,selectedIndex]);
+
  const choose=(index:number)=>{
   if(index<0||index>=count)return;
   onSelect(index);
@@ -90,7 +87,7 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
   // Cancelled springs do not call this; a later touch owns the destination.
   if(index<0||index>=count)return;
   lastCommitted.set(index);
-  awaitingRoute.current=index;
+  awaitingRoute.set(index);
   setPreviewIndex(index);
   endMotion();
   choose(index);
@@ -235,7 +232,9 @@ export function NativeScrubTabs({items,selectedIndex,onSelect,height,mode,testID
    {selection}
    <View style={{flexDirection:'row',height:'100%'}}>
     {items.map((item,index)=>{
-     const Icon=item.Icon,active=index===(previewIndex??selectedIndex);
+     const Icon=item.Icon;
+     const safePreview=mode==='bottom'&&!moving&&!dragging&&previewIndex===selectedIndex?null:previewIndex;
+     const active=index===(safePreview??selectedIndex);
      return <Pressable key={item.key} testID={'native-scrub-'+item.key.replace(/[^a-z0-9]/gi,'-')}
       accessibilityRole="tab" accessibilityLabel={mode==='bottom'&&item.key==='/today'?'Food Log':item.label}
       accessibilityHint={mode==='bottom'?'Drag across tabs or double-tap to open':'Drag or double-tap to select a period'}

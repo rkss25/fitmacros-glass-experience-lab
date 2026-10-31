@@ -41,3 +41,7 @@ On device verify:
 - https://youtu.be/L5f8Gy91Gv4 (user's motion reference)
 
 **Release gates:** Workflow A single guarded GitHub `main` fast-forward, source-level negative tests, Vercel linkage and native execution are independently reported. There are no GitHub Actions workflows and `fitmacros-prod` remains untouched.
+
+## Build-lint recovery after native migration
+
+Four consecutive Vercel deployments after `96dd727f` reported `ERROR`, all during `eslint app src --max-warnings 0` after passing typecheck: `aad8515e` (React effect dependency warning), `d6415d25` (React effect synchronous `setState`, ref-read-in-render errors), `ed7067fc` (same errors plus an apostrophe in the later-deleted pilot), and `8530d17c` (same errors plus two new period-control warnings). Source-corrective hotfix: remove the synchronous preview `setState` effect and derive the preview instead, convert legacy gesture route synchronization ref to a UI-thread shared value, alias the official `@expo/ui/community/segmented-control` default import to avoid `import/no-named-as-default`, remove unused fallback React import. Do not suppress ESLint. A dedicated regression test checks the fixes. Current native-tabs route architecture is unchanged. **Vercel READY remains a separate acceptance gate**; subsequent web-export or dependency blockers, if any, must be reported and fixed based on the new build log.

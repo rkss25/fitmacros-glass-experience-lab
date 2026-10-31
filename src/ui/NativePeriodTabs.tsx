@@ -1,5 +1,3 @@
-import React from 'react';
-
 /** Only iOS imports NativePeriodTabs. Other platforms retain their existing
  * period selection UI in MetricDetail.
  */
