@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('native tab selection uses iOS and not a competing Pan recognizer',()=>{
+test('one iOS selection owner handles tabs without a competing navigator',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
- assert.match(tabs,/NativeTabs.Trigger name="today"/);
- assert.match(tabs,/NativeTabs.Trigger name="insights"/);
- assert.doesNotMatch(tabs,/Gesture.Pan|PanResponder|withSpring/);
+ const shell=src('src/ui/Shell.tsx');
+ const native=src('src/ui/NativeGlassTabs.ios.tsx');
+ assert.match(tabs,/return <Slot\/>/);
+ assert.doesNotMatch(tabs,/NativeTabs|Gesture.Pan|withSpring/);
+ assert.match(shell,/<NativeGlassTabs mode="bottom"/);
+ assert.match(native,/const gesture=Gesture.Pan\(\)/);
+ assert.doesNotMatch(shell,/<NativeScrubTabs/);
 });
 
 test('glass optics honor native Reduce Transparency and keep light palette',()=>{

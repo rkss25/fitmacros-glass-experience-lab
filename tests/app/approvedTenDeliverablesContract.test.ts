@@ -3,16 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const code=(path:string)=>readFileSync(path,'utf8');
 
-test('native Plus remains a separate action with Apple glass and subtle bounce',()=>{
+test('native Plus remains adjacent to the capsule with genuine Apple glass and subtle growth',()=>{
  const ios=code('src/ui/LiquidPlusAction.ios.tsx');
- const native=code('app/(main)/_layout.ios.tsx');
+ const shell=code('src/ui/Shell.tsx');
  const accent=code('src/ui/LiquidAccentAction.tsx');
  const modal=code('src/ui/ModalPresentation.tsx');
  assert.match(ios,/glassEffectStyle="regular"/);
  assert.match(ios,/isInteractive=\{!disabled\}/);
  assert.match(ios,/outputRange:\[1,1\.04\]/);
  assert.match(ios,/if\(!consumedHold.current\)runAction\(onPress\)/);
- assert.match(native,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(shell,/size=\{62\}/);
  assert.match(modal,/<LiquidAccentAction[\s\S]*?testID="fixed-modal-confirm"/);
  assert.match(accent,/<GlassControl label=\{label\}/);
 });
@@ -43,15 +44,19 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.match(fixed,/FloatingModal visible=\{Platform.OS!=='ios'&&discard&&visible\}/);
 });
 
-test('native system tabs own the iOS bottom selection and period tabs use native controls',()=>{
+test('approved iOS geometry and native material share one selection owner',()=>{
  const layout=code('app/(main)/_layout.ios.tsx');
  const shell=code('src/ui/Shell.tsx');
  const period=code('app/metric.tsx');
- assert.match(layout,/<NativeTabs tintColor=\{colors.accent\}/);
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ const native=code('src/ui/NativePeriodTabs.ios.tsx');
+ assert.match(layout,/return <Slot\/>/);
+ assert.doesNotMatch(layout,/NativeTabs|BottomAccessory/);
+ assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
+ assert.match(shell,/height:65/);
+ assert.match(shell,/gap:9/);
+ assert.match(shell,/left:12,right:12/);
  assert.match(period,/<NativePeriodTabs items=\{horizons\}/);
- assert.match(code('src/ui/NativePeriodTabs.ios.tsx'),/community\/segmented-control/);
+ assert.match(native,/<NativeGlassTabs testID=\{testID\} mode="period" height=\{44\}/);
 });
 
 test('Library is user curated and ingredient search remains inside one FixedModal',()=>{

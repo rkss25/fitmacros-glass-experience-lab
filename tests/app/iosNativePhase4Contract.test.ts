@@ -14,9 +14,10 @@ test('iOS fixed modal clamps only React blur updates, never animated title offse
  assert.match(modal,/setBlurOffset\(previous=>previous===nativeBlur\?previous:nativeBlur\)/);
  assert.match(modal,/scrollY.setValue\(y\)/);
 });
-test('system-native tabs expose complete labels while retaining four destinations',()=>{
- const tabs=src('app/(main)/_layout.ios.tsx');
+test('approved Lucide tab labels remain complete and exactly four',()=>{
+ const shell=src('src/ui/Shell.tsx');
  for(const label of ['Logs','Insights','Library','Simulator'])
-  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger.Label>'+label+'</NativeTabs\\.Trigger.Label>'));
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+  assert.match(shell,new RegExp("label:'"+label+"'"));
+ assert.equal((shell.match(/route:'\/(?:today|insights|library|simulator)' as const/g)||[]).length,4);
+ assert.match(shell,/<NativeGlassTabs mode="bottom"/);
 });

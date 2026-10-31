@@ -1,3 +1,5 @@
+**SUPERSEDED BY USER CORRECTIVE APPROVAL — 31 October:** The NativeTabs/BottomAccessory and SwiftUI segmented-control implementation described below was rejected after device feedback and replaced in source by `Slot` + approved Shell capsule + genuine Apple GlassView selection. This file is historical implementation evidence only. Current owner and gates: `docs/NATIVE_GLASS_CORRECTIVE_BATCH2_3_2026-10-31.md`.
+
 # Native iOS navigation and glass action integration — 31 October 2026
 
 **Starting checkpoint:** `ed7067fce9e63a194b45936aba997b4867007c77`.  

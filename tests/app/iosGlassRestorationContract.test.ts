@@ -20,24 +20,26 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('native bottom tabs own iOS navigation and preserve standalone Plus action',()=>{
+test('restored iOS bottom capsule keeps four Lucide icons beside independent Plus',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(layout,/<NativeTabs.BottomAccessory>/);
- assert.match(layout,/<LiquidPlusAction testID="today-log-food"/);
- assert.match(layout,/<NativeTabs.Trigger name="today">/);
- assert.match(layout,/<NativeTabs.Trigger name="simulator">/);
- assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
+ assert.match(layout,/return <Slot\/>/);
+ for(const icon of ['NotebookPen','BarChart3','BookOpen','FileSliders'])assert.ok(shell.includes(icon));
+ assert.match(shell,/<NativeGlassTabs mode="bottom" height=\{62\}/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
+ assert.match(shell,/height:65/);
+ assert.match(shell,/gap:9/);
+ assert.match(shell,/const visible=nav.some/);
  assert.match(shell,/duration:285/);
 });
 
-test('native iOS metric periods are controlled by system segments',()=>{
+test('iOS metric periods retain compact neutral design with native material',()=>{
  const metric=source('app/metric.tsx');
  const native=source('src/ui/NativePeriodTabs.ios.tsx');
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(native,/selectedIndex=\{selectedIndex\}/);
- assert.match(native,/onChange=\{event=>\{/);
- assert.doesNotMatch(native,/Gesture\.Pan|SlidingSelectionFill|withSpring/);
+ assert.match(native,/<NativeGlassTabs testID=\{testID\} mode="period" height=\{44\}/);
+ assert.doesNotMatch(native,/segmented-control|ExpoSegmentedControl/);
 });
 
 test('date selection reuses existing native accent material and iOS surfaces have continuous corners',()=>{

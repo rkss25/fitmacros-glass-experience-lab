@@ -13,19 +13,20 @@ test('retired iOS scrub source no longer sets preview synchronously in a React e
  assert.match(s,/awaitingRoute\.set\(index\)/);
 });
 
-test('native segmented control has a lint-safe official default import alias',()=>{
+test('native period wrapper imports only the shared glass selector',()=>{
  const native=src('src/ui/NativePeriodTabs.ios.tsx');
  const fallback=src('src/ui/NativePeriodTabs.tsx');
- assert.match(native,/import ExpoSegmentedControl from '@expo\/ui\/community\/segmented-control'/);
- assert.match(native,/<ExpoSegmentedControl testID=\{testID\}/);
- assert.doesNotMatch(native,/import SegmentedControl from/);
+ assert.match(native,/import \{NativeGlassTabs\} from '\.\/NativeGlassTabs'/);
+ assert.match(native,/<NativeGlassTabs testID=\{testID\}/);
+ assert.doesNotMatch(native,/ExpoSegmentedControl|segmented-control/);
  assert.doesNotMatch(fallback,/import React from 'react'/);
 });
 
-test('lint hotfix leaves actual system tabs and Plus accessory intact',()=>{
- const tabs=src('app/(main)/_layout.ios.tsx');
- assert.match(tabs,/from 'expo-router\/unstable-native-tabs'/);
- assert.match(tabs,/<NativeTabs.BottomAccessory>/);
- assert.match(tabs,/<LiquidPlusAction testID="today-log-food"/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
+test('navigation correction retains four destination semantics and Plus ownership',()=>{
+ const layout=src('app/(main)/_layout.ios.tsx');
+ const shell=src('src/ui/Shell.tsx');
+ assert.match(layout,/return <Slot\/>/);
+ assert.match(shell,/<NativeGlassTabs mode="bottom"/);
+ assert.match(shell,/<LiquidPlusAction testID="today-log-food"/);
+ assert.equal((shell.match(/route:'\/(?:today|insights|library|simulator)' as const/g)||[]).length,4);
 });

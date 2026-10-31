@@ -120,3 +120,10 @@ Earlier entries in this register describing custom iOS `NativeScrubTabs` as acti
 | Matte press, `useMattePress` | `MetricTile` daily/Insights + `MatteAction` opt-in rows/options | Same approved one-plane silver darkening, iOS 60ms and other-platform 150ms minimum; reset on touch cancel, lost press-out, app background/focus loss | Persistent selections remain intentional; no new fills, fonts or transforms | Scoped source assertions; actual iOS/web/Android/PWA interaction NOT TESTED |
 | Glass press, `usePressPop` | `GlassControl`, Plus, header actions, flat icon owner | iOS native `GlassView` preserved; 1.03x glass action and subtle 1.03x/1.025x persistent header parent growth, Plus 1.04x; AppState/touch recovery | Existing non-iOS material/animation and Reduce Motion; no opacity animation over native glass | Scoped source assertions; true motion and on-device cancellation NOT TESTED |
 | Navigation/period controls | Same live NativeTabs/Expo segmented components | **No code changes in Batch 1**; user rejected replacement UI | Recovery requires separate approval, do not claim acceptance | Source boundary checked, visual FAIL by user report, native crash unknown |
+
+## 31 October — corrective Batches 2/3 (current source)
+| Role | Consumer | Baseline restored | iOS exception | Evidence |
+| --- | --- | --- | --- | --- |
+| Four main destinations | Shell, (main) Slot | Original Lucide icon identities, labels and accent semantics; 65pt/62pt capsule, adjacent Plus, 9pt gap, 12pt gutters | NativeGlassTabs uses Apple real GlassView selection under glyphs; no NativeTabs/BottomAccessory | Source contracts updated; device geometry/optics NOT TESTED |
+| Metric periods | NativePeriodTabs and app/metric | 44pt neutral Weekly/Monthly/Yearly; chart/date math untouched | NativeGlassTabs shares native refractive material, translational motion only | Source contracts updated; iPhone period motion NOT TESTED |
+| Native stability | Root Stack, logging provider and secondary routes | No new route or domain work | Remove rejected native navigation/period mounts and competing accessory lifecycle | Crash stack unavailable; native runtime NOT TESTED |
