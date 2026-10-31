@@ -28,7 +28,7 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Label>Simulator</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
   <NativeTabs.Trigger name="log-food-action" prominent disabled
-   iconColor={{default:colors.accent,selected:colors.accent}}
+   testID="today-log-food" accessibilityLabel="Log food"
    listeners={{tabPress:event=>{
     if(event.data.isPrevented)logging.open();
    }}}>

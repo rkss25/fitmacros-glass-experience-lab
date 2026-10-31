@@ -49,6 +49,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Log Food must be a prominent native action, not a selectable destination');
  must('app\/(main)\/_layout.ios.tsx',/if\(event.data.isPrevented\)logging.open\(\)/,
   'prominent disabled native tab must invoke the existing Log Food modal on prevented selection');
+ must('app\/(main)\/_layout.ios.tsx',/testID="today-log-food" accessibilityLabel="Log food"/,
+  'prominent action must be accessible and testable without unsupported props');
+ mustNot('app\/(main)\/_layout.ios.tsx',/iconColor=\{\{default:/,
+  'SDK58 NativeTabs.Trigger must not receive unsupported iconColor prop');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/,
   'the prominent action must use a system Plus icon');
  must('app\/(main)\/_layout.ios.tsx',/<NativeTabs.Trigger.Label hidden>Log food<\/NativeTabs.Trigger.Label>/,

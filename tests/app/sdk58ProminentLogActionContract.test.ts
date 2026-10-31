@@ -12,6 +12,8 @@ test('SDK 58 owns true UIKit prominent Plus, no separate accessory and no extra 
  }
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(layout,/<NativeTabs.Trigger name="log-food-action" prominent disabled/);
+ assert.match(layout,/testID="today-log-food" accessibilityLabel="Log food"/);
+ assert.doesNotMatch(layout,/iconColor=\{\{default:/);
  assert.match(layout,/listeners=\{\{tabPress:event=>\{/);
  assert.match(layout,/if\(event.data.isPrevented\)logging.open\(\)/);
  assert.match(layout,/<NativeTabs.Trigger.Icon sf="plus.circle.fill"\/>/);
