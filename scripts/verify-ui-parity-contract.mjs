@@ -74,10 +74,18 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
   'iOS meal actions must not open a duplicate React Native popup');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover isPresented=\{visible&&open\}/,
-  'destination meal picker must use a controlled SwiftUI Popover');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/<RNHostView matchContents>/,
-  'native destination picker must preserve Copy multi-select content');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Menu label=\{selectedTitle\}/,
+  'destination selection on iOS must use native SwiftUI Menu');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/menuActionDismissBehavior\('disabled'\)/,
+  'multi-select Copy must use native Toggle without dismissing on each tap');
+ mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/Popover|RNHostView/,
+  'native meal selection must not host custom React Native popover content');
+ must('src/ui/NativeAdaptiveHeader.ios.tsx',/<GlassEffectContainer spacing=\{12\}/,
+  'native header must use real SwiftUI Liquid Glass grouping');
+ must('src/ui/NativeAdaptiveHeader.ios.tsx',/buttonStyle\('glass'\)/,
+  'native header controls must own iOS glass press and recovery');
+ must('src/ui/Shell.tsx',/width:showNativeActionGlass\?209:glassWidth/,
+  'native SwiftUI header host must not be animated by React Native');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
   'iOS ellipsis must use native system Menu presentation');
  must('src/ui/NativeActionMenu.tsx',/from '@expo\/ui\/community\/menu'/,
@@ -99,6 +107,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Library menu must create recipes');
  must('app/(main)/library.tsx',/label:'New Meal'/,
   'Library menu must create meals');
+ must('app/simulator.tsx',/subtitle="Scenarios & Projections"/,
+  'Outlook must restore its shared scrolling subtitle');
  must('app/simulator.tsx',/actions=\{\['configure'\]\}/,
   'Outlook must expose direct scenario configuration');
  must('app/(main)/insights.tsx',/subtitle="Analytics"/,

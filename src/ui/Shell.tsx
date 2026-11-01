@@ -15,7 +15,8 @@ import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
 import {NativeHeaderMenu} from './NativeHeaderMenu';
-import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
+import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
@@ -196,8 +197,8 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  const [renderedActions,setRenderedActions]=useState<HeaderAction[]>(actions);
  const previousWidth=useRef(pillWidth);
  useEffect(()=>{
-  if(!actions.length)return;
-  // Collapse removes surplus glyphs before the surface narrows; expansion reveals
+  if(!actions.length||showNativeActionGlass)return;
+  // Fallback only: collapse removes glyphs before the surface narrows; expansion reveals
   // them once the surface has settled. No glyph can outrun the native glass.
   if(pillWidth<=previousWidth.current)setRenderedActions(actions);
   previousWidth.current=pillWidth;
@@ -205,7 +206,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
    overshootClamping:false,useNativeDriver:false});
   animation.start(({finished})=>{if(finished)setRenderedActions(actions);});
   return ()=>animation.stop();
- },[glassWidth,pillWidth,pathname,actions]);
+ },[glassWidth,pillWidth,pathname,actions,showNativeActionGlass]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
@@ -296,19 +297,17 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
-   right,width:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden',
+   right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
+    borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
+    overflow:showNativeActionGlass?'visible':'hidden',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
-    <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
-     tintColor={isDark?'rgba(255,255,255,.06)':'rgba(255,255,255,.18)'}
-     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,borderCurve:'continuous'}}>
-     <View style={{flex:1,flexDirection:'row',gap:actions.length===1?0:7,
-      paddingHorizontal:actions.length===1?0:6,
-      alignItems:'center',justifyContent:'center'}}>
-      {buttons.map(renderButton)}
-     </View>
-    </GlassView>:
+    <NativeAdaptiveHeader
+     items={allButtons.filter(button=>actions.includes(button.action)).map(button=>({
+      id:button.action,label:button.label,Icon:button.Icon
+     }))}
+     menuItems={menuItems} onAction={id=>handle(id as HeaderAction)}/>:
     <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>

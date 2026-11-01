@@ -170,7 +170,7 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
   }
  };
  return <Shell active={asTab?'/outlook':'/simulator'} stickyHeader={progress=>
-  asTab?<ScreenHeader route="/outlook" title="Outlook" progress={progress}
+  asTab?<ScreenHeader route="/outlook" title="Outlook" subtitle="Scenarios & Projections" progress={progress}
    actions={['configure']} contextAction={{label:'Configure Outlook',onPress:()=>setEditing(true)}}/>:
    <PageHeader title="Simulator" progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/settings-hub')} backPreviewLabel="Settings"/>}>
   <View style={{gap:spacing.lg}}>

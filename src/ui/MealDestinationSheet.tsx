@@ -140,7 +140,6 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      </Text>
      {Platform.OS==='ios'?
       <NativeDestinationMealPicker
-       visible={visible} open={mealPickerOpen} onOpenChange={setMealPickerOpen}
        selectedTitle={selectedTitle??'Choose Meals'} selectedMeals={selectedMeals}
        options={mealOptions} multiple={copy} onSelect={toggleMeal}/>:
       <View ref={anchorRef} collapsable={false}>

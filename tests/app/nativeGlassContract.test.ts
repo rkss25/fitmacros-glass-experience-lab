@@ -11,7 +11,8 @@ test('native iOS Liquid Glass remains guarded and navigation glide stays native'
  assert.match(glass,/Platform\.OS==='ios'&&isGlassEffectAPIAvailable\(\)&&isLiquidGlassAvailable\(\)/);
  assert.match(glass,/<GlassView/);
  assert.match(glass,/isInteractive=\{interactive\}/);
- assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+ assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.match(source('src/ui/NativeAdaptiveHeader.ios.tsx'),/buttonStyle\('glass'\)/);
  assert.doesNotMatch(shell,/<GlassContainer spacing=/);
  assert.match(shell,/Animated\.timing\(position/);
 });

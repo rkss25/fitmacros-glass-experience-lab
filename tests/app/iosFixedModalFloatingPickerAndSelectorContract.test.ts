@@ -18,25 +18,17 @@ test('FixedModal glass spans the centered control row and tapers softly below',(
  assert.match(geometry,/FIXED_MODAL_HEADER_HEIGHT=68/);
 });
 
-test('Copy and Move host one shared FloatingModal within the existing iOS FixedModal presentation',()=>{
- const picker=src('src/ui/MealDestinationSheet.tsx');
- const modal=src('src/ui/ModalPresentation.tsx');
- assert.match(picker,/const picker=<FloatingModal embedded=\{Platform.OS==='ios'\} visible=\{visible&&mealPickerOpen\}/);
- assert.match(picker,/floatingOverlay=\{Platform.OS==='ios'\?picker:undefined\}/);
- assert.match(picker,/\{Platform.OS!=='ios'&&picker\}/);
- assert.match(picker,/placement="anchored" anchorRef=\{anchorRef\}/);
- assert.match(picker,/onPress=\{\(\)=>setMealPickerOpen\(true\)\}/);
- assert.match(picker,/onClose=\{\(\)=>setMealPickerOpen\(false\)\}/);
- assert.match(picker,/pressMode=\{copy\?'selection':'tap'\}/);
- assert.match(picker,/if\(copy\)setSelectedMeals\(previous=>previous.includes\(value\)\?/);
- assert.match(picker,/else\{setSelectedMeals\(\[value\]\);setMealPickerOpen\(false\);\}/);
- assert.match(modal,/floatingOverlay\?:React.ReactNode/);
- assert.match(modal,/\{floatingOverlay\}\s*<\/KeyboardAvoidingView>/);
- assert.match(modal,/if\(embedded\)return visible\?<View/);
- assert.match(modal,/const body=<View style=/);
- assert.match(modal,/return <Modal visible=\{visible\} transparent animationType="none"/);
+test('Copy and Move use native SwiftUI Menu with system checkmarks on iOS',()=>{
+ const sheet=src('src/ui/MealDestinationSheet.tsx');
+ const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
+ assert.match(sheet,/<NativeDestinationMealPicker/);
+ assert.match(native,/<Menu label=\{selectedTitle\}/);
+ assert.match(native,/<Toggle key=\{meal\}/);
+ assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
+ assert.doesNotMatch(native,/Popover|RNHostView/);
+ assert.match(sheet,/\{Platform.OS!=='ios'&&picker\}/);
+ assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);
 });
-
 test('native main tabs and metric period selectors use system-owned optics',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');

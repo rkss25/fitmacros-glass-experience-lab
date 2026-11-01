@@ -1,5 +1,8 @@
 # Native Glass and Library System — Corrective Delivery, 2026-11-01
 
+> **NATIVE-FIRST GLASS OWNER (1 November 2026 — supersedes prior header/Pover mechanics):** [Native-first header and menus](NATIVE_FIRST_HEADER_AND_MENUS_2026-11-01.md). Header uses ONE SwiftUI Host/GlassEffectContainer with native glass Buttons/Menu and system spring, not a manually stretched RN GlassView or delayed glyph slots. Destination Meals is SwiftUI Menu with native Copy Toggle and Move Button items, not a React Native Popover. Outlook subtitle: Scenarios & Projections. Source implementation does NOT prove native device rendering. Older contradictory header/dropdown paragraphs in this file are historical.
+
+
 Status: source implementation. A successful web build does NOT validate real iOS animations, modal/navigation integration, or accessibility; iOS and Android device testing pending.
 
 ## Locked scope

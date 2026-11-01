@@ -12,7 +12,8 @@ test('native ellipsis is a SwiftUI-backed Menu with a bounded trigger inside exi
  assert.doesNotMatch(native,/<GlassSurface|<Modal|<Animated.View|glassEffect/);
  assert.match(shell,/action==='more'&&Platform.OS==='ios'\?/);
  assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
- assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+ assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/GlassEffectContainer/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
  const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');

@@ -3,17 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('one persistent Liquid Glass header morphs between 44pt circle and four-action capsule',()=>{
- const header=src('src/ui/Shell.tsx');
- assert.match(header,/const headerPillWidth=\(count:number\)=>count===1\?44/);
- assert.match(header,/const \[glassWidth\]=useState\(\(\)=>new Animated.Value\(headerPillWidth/);
- assert.match(header,/Animated.spring\(glassWidth,\{toValue:pillWidth/);
- assert.match(header,/overshootClamping:false,useNativeDriver:false/);
- assert.match(header,/right,width:glassWidth,height:HEADER_ACTION_PILL_HEIGHT/);
- assert.match(header,/gap:actions.length===1\?0:7/);
- assert.match(header,/paddingHorizontal:actions.length===1\?0:6/);
- assert.match(header,/<GlassView glassEffectStyle="regular" isInteractive/);
- assert.doesNotMatch(header,/width:pillWidth,height:HEADER_ACTION_PILL_HEIGHT/);
+test('iOS header uses one SwiftUI glass group, never a React Native width spring',()=>{
+ const shell=src('src/ui/Shell.tsx');
+ const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
+ assert.match(shell,/width:showNativeActionGlass\?209:glassWidth/);
+ assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.match(shell,/if\(!actions.length\|\|showNativeActionGlass\)return/);
+ assert.doesNotMatch(shell,/<GlassView glassEffectStyle/);
+ assert.match(native,/<GlassEffectContainer spacing=\{12\}/);
+ assert.match(native,/buttonStyle\('glass'\)/);
+ assert.match(native,/glassEffectId\(glassId,namespace\)/);
+ assert.match(native,/animation\(Animation.spring/);
+ assert.doesNotMatch(native,/Animated\.|Pressable|setTimeout|onPressIn/);
 });
 test('iOS meal bulk and long-press entry menus use actual native Menu and ContextMenu',()=>{
  const meal=src('src/ui/MealSection.tsx');
@@ -29,18 +30,17 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);
  assert.doesNotMatch(fallback,/MenuView|Modal/);
 });
-test('destination selection uses a native anchored Popover, retaining Copy multi-select',()=>{
+test('destination meal choices are native Menu rows, with persistent Copy toggles',()=>{
  const sheet=src('src/ui/MealDestinationSheet.tsx');
  const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
  assert.match(sheet,/<NativeDestinationMealPicker/);
  assert.match(sheet,/multiple=\{copy\} onSelect=\{toggleMeal\}/);
- assert.match(native,/Host,Popover,Button,RNHostView/);
- assert.match(native,/attachmentAnchor="bottom" arrowEdge="top"/);
- assert.match(native,/onIsPresentedChange=\{onOpenChange\}/);
- assert.match(native,/selectedMeals.includes\(value\)/);
- assert.match(native,/multiple\?'selection':'tap'/);
+ assert.match(native,/<Menu label=\{selectedTitle\}/);
+ assert.match(native,/<Toggle key=\{meal\}/);
+ assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
+ assert.match(native,/<Button key=\{meal\} label=\{meal\}/);
+ assert.doesNotMatch(native,/Popover|RNHostView|Animated\.|setTimeout/);
  assert.match(sheet,/if\(copy\)setSelectedMeals\(previous=>previous.includes\(value\)\?/);
  assert.match(sheet,/else\{setSelectedMeals\(\[value\]\);setMealPickerOpen\(false\);\}/);
  assert.match(sheet,/visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
- assert.doesNotMatch(sheet,/floatingOverlay=\{Platform.OS==='ios'\?picker/);
 });

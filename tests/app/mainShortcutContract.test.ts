@@ -43,6 +43,7 @@ test('Insights Pen, Outlook Settings-2 and Library Create all route to the exist
  assert.doesNotMatch(insights,/<InsightsEdit|>Widgets<\/Text>/);
  assert.match(insights,/<WidgetManager kind="insights"/);
  assert.match(sim,/actions=\{\['configure'\]\}/);
+ assert.match(sim,/subtitle="Scenarios & Projections"/);
  assert.match(sim,/onPress:\(\)=>setEditing\(true\)/);
  assert.match(sim,/<ScenarioEditor/);
  assert.match(lib,/actions=\{\['create'\]\}/);

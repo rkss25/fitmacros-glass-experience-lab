@@ -39,9 +39,9 @@ test('Copy/Move destination actions, selection and anchored meal picker are pres
  assert.match(s,/<NativeDestinationMealPicker/);
  const native=source('src/ui/NativeDestinationMealPicker.ios.tsx');
  assert.match(native,/from '@expo\/ui\/swift-ui'/);
- assert.match(native,/<Popover isPresented=\{visible&&open\}/);
- assert.match(native,/<RNHostView matchContents>/);
- assert.match(native,/multiple\?'selection':'tap'/);
+ assert.match(native,/<Menu label=\{selectedTitle\}/);
+ assert.match(native,/<Toggle key=\{meal\}/);
+ assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
  assert.match(s,/<FloatingModal visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
  assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.match(s,/accessibilityState=\{\{selected\}\}/);

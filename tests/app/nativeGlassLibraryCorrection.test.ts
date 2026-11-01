@@ -40,13 +40,17 @@ test('Plus modal cannot hide native tab bar, and modal opens only after route re
  assert.match(route,/router.replace\(lastRoute\)/);
  assert.match(provider,/if\(!returnPending\|\|pathname==='\/log'\)return/);
 });
-test('header never displays four icons before its one glass surface has expanded',()=>{
- const s=src('src/ui/Shell.tsx');
- assert.match(s,/const \[renderedActions,setRenderedActions\]=useState/);
- assert.match(s,/if\(pillWidth<=previousWidth.current\)setRenderedActions\(actions\)/);
- assert.match(s,/if\(finished\)setRenderedActions\(actions\)/);
- assert.match(s,/overshootClamping:false/);
- assert.match(s,/const buttons=allButtons.filter\(button=>renderedActions.includes\(button.action\)\)/);
+test('native header uses system glass morph and direct system-managed button feedback',()=>{
+ const shell=src('src/ui/Shell.tsx');
+ const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
+ assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.match(shell,/if\(!actions.length\|\|showNativeActionGlass\)return/);
+ assert.match(native,/<Host style=\{\{width:HOST_WIDTH,height:SIZE\}\}/);
+ assert.match(native,/<Namespace id=\{namespace\}>/);
+ assert.match(native,/GlassEffectContainer spacing=\{12\}/);
+ assert.match(native,/buttonStyle\('glass'\)/);
+ assert.match(native,/<Menu key=\{item.id\}/);
+ assert.doesNotMatch(native,/usePressPop|Animated|Pressable|onPressIn/);
 });
 test('FixedModal has a full-height ScrollView with bottom-safe-area padding inside content',()=>{
  const s=src('src/ui/ModalPresentation.tsx');
