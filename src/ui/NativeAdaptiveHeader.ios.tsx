@@ -22,12 +22,12 @@ const SIZE=44;
  */
 export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
  const namespace=useId();
- const signature=items.map(item=>item.id).join('|');
+ const grouped=items.length>1;
  return <View testID="native-adaptive-header" style={{width:HOST_WIDTH,height:SIZE}}>
   <Host style={{width:HOST_WIDTH,height:SIZE}}>
    <Namespace id={namespace}>
     <GlassEffectContainer spacing={12} modifiers={[
-     animation(Animation.spring({duration:0.42}),signature)
+     animation(Animation.spring({duration:0.42}),grouped)
     ]}>
      <HStack spacing={7} modifiers={[frame({width:HOST_WIDTH,height:SIZE,alignment:'trailing'})]}>
       {items.map((item,index)=>{
