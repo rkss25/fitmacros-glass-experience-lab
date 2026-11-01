@@ -12,6 +12,7 @@ import type {Rect} from './modalGeometry';
 import {useMattePress} from './useMattePress';
 import {MatteAction} from './MatteAction';
 import {useFlatIconMotion} from './FlatIconAction';
+import {NativeMealActionMenu,type NativeMealAction} from './NativeMealActionMenu';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
@@ -33,7 +34,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
    trigger();didHold.current=false;
    const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
    if(holdTimer.current)clearTimeout(holdTimer.current);
-   holdTimer.current=setTimeout(()=>{didHold.current=true;onHold(x,y);},400);
+   if(Platform.OS!=='ios')holdTimer.current=setTimeout(()=>{didHold.current=true;onHold(x,y);},400);
   }}
   onPressOut={()=>{if(holdTimer.current)clearTimeout(holdTimer.current);release();}}
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
@@ -72,6 +73,14 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   }else{setMenuAnchor({x:x-22,y:y-22,width:44,height:44});setMenuOpen(true);}
  };
  const bulk=entryMenu===null;
+ const nativeItems=(entry?:LogEntry):NativeMealAction[]=>[
+  {id:'copy',title:entry?'Copy':'Copy All',image:'doc.on.doc',onPress:()=>{
+   if(entry)onCopyEntry(entry);else onCopy();}},
+  {id:'move',title:entry?'Move':'Move All',image:'arrow.left.arrow.right',onPress:()=>{
+   if(entry)onMoveEntry(entry);else onMove();}},
+  {id:'delete',title:entry?'Delete':'Delete All',image:'trash',destructive:true,onPress:()=>{
+   if(entry)onDelete(entry);else onDeleteAll();}}
+ ];
  const menuItems=[
   {label:bulk?'Copy All':'Copy',accessibilityLabel:bulk?'Copy '+meal+' entries':'Copy selected food entry',
    Icon:Copy,color:colors.ink,action:()=>{const chosen=entryMenu;closeMenus();if(chosen)onCopyEntry(chosen);else onCopy();}},
@@ -93,7 +102,16 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
     <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
-     {foods.length>0&&<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
+     {foods.length>0&&(Platform.OS==='ios'?
+      <View style={{position:'absolute',right:0,top:-9,width:44,height:44}}>
+       <NativeMealActionMenu items={nativeItems()}>
+        <View testID={'meal-ellipsis-'+meal} accessible accessibilityRole="button"
+         accessibilityLabel={'More '+meal+' entry actions'}
+         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+         <Ellipsis size={21} color={colors.ink}/>
+        </View>
+       </NativeMealActionMenu>
+      </View>:<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
       onPressIn={moreDown} onPressOut={moreUp}
       onPress={e=>{const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
@@ -104,7 +122,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
        transform:[{scale:smallMore}]}}>
        <Ellipsis size={21} color={colors.ink}/>
       </Animated.View>
-     </Pressable>}
+     </Pressable>)}
     </View>
     <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
     <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
@@ -120,13 +138,15 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
-     <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
-      onHold={(x,y)=>{setMenuOpen(false);
-       setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>
+     <NativeMealActionMenu shouldOpenOnLongPress items={nativeItems(entry)}>
+      <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
+       onHold={(x,y)=>{setMenuOpen(false);
+        setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>
+     </NativeMealActionMenu>
     </View>)}
    </View></CollapsibleContent>}
   </View>
-  <FloatingModal visible={menuOpen||entryMenu!==null} placement="anchored"
+  <FloatingModal visible={Platform.OS!=='ios'&&(menuOpen||entryMenu!==null)} placement="anchored"
    anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
    estimatedHeight={178} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
    <View style={{gap:2}}>

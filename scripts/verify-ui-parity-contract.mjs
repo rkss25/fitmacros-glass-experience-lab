@@ -63,6 +63,18 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('app/settings-hub.tsx',/MoreSheetContent onNavigate/,'Settings must preserve the former More destinations');
  must('src/ui/Shell.tsx',/Icon:SlidersHorizontal/,'Outlook must use Lucide SlidersHorizontal');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
+ must('src/ui/Shell.tsx',/const headerPillWidth=\(count:number\)=>count===1\?44/,
+  'one-action header must be a 44pt glass circle');
+ must('src/ui/Shell.tsx',/Animated.spring\(glassWidth,\{toValue:pillWidth/,
+  'the same mounted header glass must morph fluidly');
+ must('src/ui/NativeMealActionMenu.ios.tsx',/shouldOpenOnLongPress=\{shouldOpenOnLongPress\}/,
+  'native meal actions must support both tap Menu and hold ContextMenu');
+ must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
+  'iOS meal actions must not open a duplicate React Native popup');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover isPresented=\{visible&&open\}/,
+  'destination meal picker must use a controlled SwiftUI Popover');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/<RNHostView matchContents>/,
+  'native destination picker must preserve Copy multi-select content');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
   'iOS ellipsis must use native system Menu presentation');
  must('src/ui/NativeHeaderMenu.tsx',/from '@expo\/ui\/community\/menu'/,

@@ -36,8 +36,13 @@ test('Copy/Move destination actions, selection and anchored meal picker are pres
  assert.match(s,/const valid=count>0&&\(copy\?copies>0/);
  assert.match(s,/if\(!valid\|\|gate\.current\.locked\)return;/);
  assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\|\|saving\}/);
- assert.match(s,/<FloatingModal embedded=\{Platform.OS==='ios'\} visible=\{visible&&mealPickerOpen\}/);
- assert.doesNotMatch(s,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
+ assert.match(s,/<NativeDestinationMealPicker/);
+ const native=source('src/ui/NativeDestinationMealPicker.ios.tsx');
+ assert.match(native,/from '@expo\/ui\/swift-ui'/);
+ assert.match(native,/<Popover isPresented=\{visible&&open\}/);
+ assert.match(native,/<RNHostView matchContents>/);
+ assert.match(native,/multiple\?'selection':'tap'/);
+ assert.match(s,/<FloatingModal visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
  assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
  assert.match(s,/accessibilityState=\{\{selected\}\}/);
 });

@@ -8,6 +8,7 @@ import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import {createSubmissionGate} from './submissionGate';
+import {NativeDestinationMealPicker} from './NativeDestinationMealPicker';
 
 const defaultMeals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 type Props={
@@ -68,9 +69,9 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
   selectedMeals.length===1?selectedMeals[0]:
   selectedMeals.length===mealOptions.length?'All Meals':
   selectedMeals.join(', ');
- // Reuse the shared FloatingModal without asking iOS to stack a second
- // React Native Modal over an already-presented FixedModal.
- const picker=<FloatingModal embedded={Platform.OS==='ios'} visible={visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
+ // Web/Android retain the existing anchored FloatingModal. iOS presents
+ // its picker natively from the field, not a nested React Native Modal.
+ const picker=<FloatingModal visible={Platform.OS!=='ios'&&visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
    placement="anchored" anchorRef={anchorRef} title={copy?'Select Meals':'Select a Meal'}
    estimatedHeight={Math.min(310,65+mealOptions.length*46)} scrollContent={mealOptions.length>5}
    testID="destination-meal-floating-picker">
@@ -91,7 +92,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
   </FloatingModal>;
  return <>
   <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title}
-   floatingOverlay={Platform.OS==='ios'?picker:undefined} onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
+   onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
@@ -137,20 +138,25 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
       {copy?'Destination Meals':'Destination Meal'}
      </Text>
-     <View ref={anchorRef} collapsable={false}>
-      <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
-       label="Choose destination meals"
-       accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
-       style={{...fixedModalCardSurface,borderRadius:radii.field,paddingHorizontal:spacing.md,
-        height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-       <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
-        fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
-       {copy&&selectedMeals.length>1&&<Text style={{fontSize:12,color:colors.muted}}>
-        {selectedMeals.length} selected
-       </Text>}
-       <ChevronDown size={19} color={colors.muted}/>
-      </MatteAction>
-     </View>
+     {Platform.OS==='ios'?
+      <NativeDestinationMealPicker
+       visible={visible} open={mealPickerOpen} onOpenChange={setMealPickerOpen}
+       selectedTitle={selectedTitle} selectedMeals={selectedMeals}
+       options={mealOptions} multiple={copy} onSelect={toggleMeal}/>:
+      <View ref={anchorRef} collapsable={false}>
+       <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
+        label="Choose destination meals"
+        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
+        style={{...fixedModalCardSurface,borderRadius:radii.field,paddingHorizontal:spacing.md,
+         height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+        <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
+         fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
+        {copy&&selectedMeals.length>1&&<Text style={{fontSize:12,color:colors.muted}}>
+         {selectedMeals.length} selected
+        </Text>}
+        <ChevronDown size={19} color={colors.muted}/>
+       </MatteAction>
+      </View>}
      <Text testID="destination-count" numberOfLines={2}
       style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>

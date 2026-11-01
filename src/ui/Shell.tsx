@@ -174,7 +174,8 @@ const routeActions:Record<string,HeaderAction[]>={
  '/library':['create']
 };
 const PILL_WIDTH=158;
-const headerPillWidth=(count:number)=>count===3?PILL_WIDTH:count*44+Math.max(0,count-1)*7+12;
+// One slot is a true 44pt circle; grouped slots share 6pt end padding and 7pt gaps.
+const headerPillWidth=(count:number)=>count===1?44:count===3?PILL_WIDTH:count*44+Math.max(0,count-1)*7+12;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -189,6 +190,16 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
  const pillWidth=headerPillWidth(actions.length);
+ // Keep this Animated.Value and the GlassView mounted while the active route changes.
+ // This animates the geometry of ONE right-anchored glass object, not independent pills.
+ const [glassWidth]=useState(()=>new Animated.Value(headerPillWidth(actions.length||1)));
+ useEffect(()=>{
+  if(!actions.length)return;
+  const animation=Animated.spring(glassWidth,{toValue:pillWidth,stiffness:210,damping:25,mass:1,
+   overshootClamping:true,useNativeDriver:false});
+  animation.start();
+  return ()=>animation.stop();
+ },[glassWidth,pillWidth,actions.length]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
@@ -279,14 +290,15 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
-   right,width:pillWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
+   right,width:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <GlassView glassEffectStyle="regular" isInteractive colorScheme={isDark?'dark':'light'}
      tintColor={isDark?'rgba(255,255,255,.06)':'rgba(255,255,255,.18)'}
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,borderCurve:'continuous'}}>
-     <View style={{flex:1,flexDirection:'row',gap:7,paddingHorizontal:6,
+     <View style={{flex:1,flexDirection:'row',gap:actions.length===1?0:7,
+      paddingHorizontal:actions.length===1?0:6,
       alignItems:'center',justifyContent:'center'}}>
       {buttons.map(renderButton)}
      </View>
@@ -294,8 +306,9 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
     <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:7,paddingHorizontal:6,height:HEADER_ACTION_PILL_HEIGHT,
-       width:Platform.OS==='ios'?'100%':pillWidth,
+      <View style={{flexDirection:'row',gap:actions.length===1?0:7,
+       paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
+       width:'100%',
        alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
       </View>
