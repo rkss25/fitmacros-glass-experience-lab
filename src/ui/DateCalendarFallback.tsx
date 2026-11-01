@@ -3,52 +3,58 @@ import {Text,View} from 'react-native';
 import {ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
 import {MatteAction} from './MatteAction';
-import {colors,flatSelectionColor,spacing} from './tokens';
+import {colors,spacing} from './tokens';
 
 export type DateCalendarProps={
  multiple:boolean;selectedDays:string[];initialDay:string;onChange:(days:string[])=>void;
 };
-/** Shared web/Android and unlinked-native fallback only.
- * Dates and multi-selection semantics match the native SwiftUI calendar.
+/** The same 42-cell grid, accent-blue circles, and month navigation for single
+ * and multiple dates on web/Android and native binaries without the module.
  */
 export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}:DateCalendarProps){
  const [month,setMonth]=useState(initialDay.slice(0,7));
  const title=new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
   month:'long',year:'numeric',timeZone:'UTC'});
- const choose=(date:string)=>{
-  if(!multiple){onChange([date]);return;}
-  onChange(selectedDays.includes(date)?
-   selectedDays.filter(value=>value!==date):[...selectedDays,date].sort());
+ const choose=(day:string)=>{
+  if(!multiple){onChange([day]);return;}
+  onChange(selectedDays.includes(day)?
+   selectedDays.filter(value=>value!==day):[...selectedDays,day].sort());
  };
- return <View testID="shared-date-calendar" style={{width:'100%',gap:spacing.sm}}>
-  <View style={{minHeight:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <MatteAction kind="row" immediate label="Previous month" onPress={()=>setMonth(v=>shiftMonth(v,-1))}
-    style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-    <ChevronLeft size={22} color={colors.ink}/>
-   </MatteAction>
-   <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>{title}</Text>
-   <MatteAction kind="row" immediate label="Next month" onPress={()=>setMonth(v=>shiftMonth(v,1))}
-    style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-    <ChevronRight size={22} color={colors.ink}/>
-   </MatteAction>
+ return <View testID="shared-date-calendar" style={{width:'100%',height:350,gap:spacing.xs}}>
+  <View style={{height:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+   <Text style={{color:colors.ink,fontSize:18,fontWeight:'600',paddingHorizontal:6}}>{title}</Text>
+   <View style={{flexDirection:'row',alignItems:'center'}}>
+    <MatteAction kind="row" immediate label="Previous month"
+     onPress={()=>setMonth(value=>shiftMonth(value,-1))}
+     style={{width:42,height:44,alignItems:'center',justifyContent:'center'}}>
+     <ChevronLeft size={21} color={colors.ink}/>
+    </MatteAction>
+    <MatteAction kind="row" immediate label="Next month"
+     onPress={()=>setMonth(value=>shiftMonth(value,1))}
+     style={{width:42,height:44,alignItems:'center',justifyContent:'center'}}>
+     <ChevronRight size={21} color={colors.ink}/>
+    </MatteAction>
+   </View>
   </View>
-  <View style={{flexDirection:'row',alignItems:'center',minHeight:27}}>
-   {calendarWeekdays.map(day=><Text key={day} style={{width:'14.2857%',textAlign:'center',
-    color:colors.muted,fontSize:12,fontWeight:'600'}}>{day}</Text>)}
+  <View style={{flexDirection:'row',height:25,alignItems:'center'}}>
+   {calendarWeekdays.map(label=><Text key={label} style={{
+    width:'14.2857%',textAlign:'center',fontSize:11,fontWeight:'500',
+    color:colors.muted}}>{label.toUpperCase()}</Text>)}
   </View>
   <View style={{flexDirection:'row',flexWrap:'wrap'}}>
    {monthCells(month).map(day=>{
-    const active=selectedDays.includes(day),outside=day.slice(0,7)!==month;
-    return <View key={day} style={{width:'14.2857%',height:47,
+    const chosen=selectedDays.includes(day);
+    const outside=day.slice(0,7)!==month;
+    return <View key={day} style={{width:'14.2857%',height:44,
      alignItems:'center',justifyContent:'center'}}>
      <MatteAction kind="selection" surface="modal-card" immediate
-      label={'Select '+day} accessibilityState={{selected:active}}
-      onPress={()=>choose(day)}
+      selectionTone="accent" label={'Select '+day}
+      accessibilityState={{selected:chosen}} onPress={()=>choose(day)}
       style={{width:40,height:40,borderRadius:20,
-       backgroundColor:active?flatSelectionColor:'transparent',
-       alignItems:'center',justifyContent:'center'}}>
-      <Text style={{fontSize:15,fontWeight:active?'700':'500',
-       color:outside?colors.quiet:colors.ink}}>{Number(day.slice(8))}</Text>
+       backgroundColor:chosen?colors.accent:'transparent',
+       justifyContent:'center',alignItems:'center'}}>
+      <Text style={{color:chosen?'#FFFFFF':outside?colors.quiet:colors.ink,
+       fontSize:16,fontWeight:chosen?'600':'400'}}>{Number(day.slice(8))}</Text>
      </MatteAction>
     </View>;
    })}

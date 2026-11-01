@@ -129,27 +129,27 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- // The overlay completely occludes the underlying native tab bar without
- // toggling NativeTabs.hidden (which remounts the navigator in Expo Router).
- // Every bottom-task has the SAME device-adaptive panel size, regardless of
- // calendar month or source-day food count. Only the content region scrolls.
- const taskHeight=Math.min(650,Math.max(260,height-insets.top-insets.bottom-24));
+ // Content-measured bottom task: one 350pt calendar and 104pt accessory.
+ // No internal scroll or oversized 650pt reserved height.
  const taskWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
+ const taskRadius=34;
  const taskBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
    accessibilityLabel="Dismiss dialog" onPress={requestClose}
    style={{position:'absolute',top:0,left:0,right:0,bottom:0,
-    backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.42)'}}/>
+    backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
+  {/* Leave NativeTabs mounted; occlude its visual region without tab resets. */}
   <View pointerEvents="none" testID="bottom-task-tab-occlusion"
    style={{position:'absolute',left:0,right:0,bottom:0,
     height:Math.max(105,insets.bottom+80),backgroundColor:fixedModalFill}}/>
   <Animated.View testID={testID??'floating-bottom-task'} style={{
-   width:taskWidth,height:taskHeight,borderRadius:radii.floating,overflow:'hidden',
+   width:taskWidth,maxHeight:height-insets.top-12,
+   borderRadius:taskRadius,borderCurve:'continuous',overflow:'hidden',
    transform:[{translateY:entrance}]}}>
-   <GlassSurface variant="popup" radius={radii.floating}
-    style={{width:'100%',height:'100%',borderRadius:radii.floating}}>
-    <View style={{flex:1,paddingTop:12,paddingHorizontal:spacing.md,
+   <GlassSurface variant="popup" radius={taskRadius}
+    style={{width:'100%',borderRadius:taskRadius,borderCurve:'continuous'}}>
+    <View style={{paddingTop:12,paddingHorizontal:spacing.md,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
      <View testID="bottom-task-header" style={{height:56,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
@@ -163,10 +163,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
        <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
       </GlassControl>:<View style={{width:44,height:44}}/>}
      </View>
-     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-      style={{flex:1}} contentContainerStyle={{paddingBottom:spacing.md}}>
+     <View testID="bottom-task-unscrolled-content" style={{width:'100%'}}>
       {children}
-     </ScrollView>
+     </View>
     </View>
    </GlassSurface>
   </Animated.View>

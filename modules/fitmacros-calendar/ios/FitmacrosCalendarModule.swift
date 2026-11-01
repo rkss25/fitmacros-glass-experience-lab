@@ -2,97 +2,189 @@ import ExpoModulesCore
 import SwiftUI
 import UIKit
 
-/** Narrow native bridge for Apple's MultiDatePicker (not exposed by Expo UI).
- * The calendar retains native month/year navigation and native multi-selection.
- * Dates cross the JS boundary as ISO calendar days, never as local timestamps.
+/** One native calendar surface for single and multiple dates.
+ * The model stores calendar days, never local-time timestamps. Both modes use
+ * exactly the same month header, 42 day cells, and selected-day circle.
  */
 public final class FitmacrosCalendarModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FitmacrosCalendar")
-    View(FitmacrosMultiDatePickerView.self) {
+    View(FitmacrosCalendarView.self) {
       Events("onDatesChange")
-      Prop("dates") { (view: FitmacrosMultiDatePickerView, dates: [String]) in
-        view.setDates(dates)
+      Prop("multiple") { (view: FitmacrosCalendarView, value: Bool) in
+        view.model.multiple = value
+      }
+      Prop("initialDay") { (view: FitmacrosCalendarView, value: String) in
+        view.model.setInitialDay(value)
+      }
+      Prop("dates") { (view: FitmacrosCalendarView, values: [String]) in
+        view.model.setDates(values)
       }
     }
   }
 }
 
-private final class CalendarSelectionModel: ObservableObject {
-  @Published var selection: Set<DateComponents> = []
-  var onUserChange: (([String]) -> Void)?
+private let stableTimeZone = TimeZone(secondsFromGMT: 0)!
+private func stableCalendar() -> Calendar {
+  var calendar = Calendar(identifier: .gregorian)
+  calendar.timeZone = stableTimeZone
+  calendar.firstWeekday = 2
+  return calendar
+}
+private func components(for day: String) -> DateComponents? {
+  let parts = day.split(separator: "-")
+  guard parts.count == 3, let y = Int(parts[0]), let m = Int(parts[1]),
+    let d = Int(parts[2]) else { return nil }
+  let calendar = stableCalendar()
+  let c = DateComponents(year: y, month: m, day: d)
+  guard let date = calendar.date(from: c) else { return nil }
+  let checked = calendar.dateComponents([.year, .month, .day], from: date)
+  return checked == c ? c : nil
+}
+private func date(for components: DateComponents) -> Date? {
+  stableCalendar().date(from: components)
+}
+private func key(_ components: DateComponents) -> String? {
+  guard let year = components.year, let month = components.month,
+    let day = components.day else { return nil }
+  return String(format: "%04d-%02d-%02d", year, month, day)
+}
 
-  static func strings(_ components: Set<DateComponents>) -> [String] {
-    components.compactMap { value in
-      guard let year = value.year, let month = value.month, let day = value.day,
-        (1...12).contains(month), (1...31).contains(day) else { return nil }
-      return String(format: "%04d-%02d-%02d", year, month, day)
-    }.sorted()
+final class CalendarState: ObservableObject {
+  @Published var selected: Set<DateComponents> = []
+  @Published var month: Date = stableCalendar().startOfDay(for: Date())
+  @Published var multiple = false
+  var onChange: (([String]) -> Void)?
+  private var initialized = false
+
+  func setInitialDay(_ day: String) {
+    guard !initialized, let c = components(for: day), let d = date(for: c) else { return }
+    initialized = true
+    month = d
   }
-
-  func setFromReact(_ values: [String]) {
-    if Set(values) == Set(Self.strings(selection)) { return }
-    var next = Set<DateComponents>()
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(secondsFromGMT: 0)!
-    for text in values {
-      let parts = text.split(separator: "-")
-      guard parts.count == 3, let year = Int(parts[0]),
-        let month = Int(parts[1]), let day = Int(parts[2]) else { continue }
-      let value = DateComponents(year: year, month: month, day: day)
-      guard let date = calendar.date(from: value),
-        calendar.component(.year, from: date) == year,
-        calendar.component(.month, from: date) == month,
-        calendar.component(.day, from: date) == day else { continue }
-      next.insert(value)
+  func setDates(_ days: [String]) {
+    let next = Set(days.compactMap { components(for: $0) })
+    if selected != next { selected = next }
+  }
+  func select(_ c: DateComponents) {
+    if multiple {
+      if selected.contains(c) { selected.remove(c) } else { selected.insert(c) }
+    } else {
+      selected = [c]
     }
-    selection = next
+    onChange?(selected.compactMap(key).sorted())
   }
-
-  func changedByUser(_ value: Set<DateComponents>) {
-    selection = value
-    onUserChange?(Self.strings(value))
+  func navigate(_ delta: Int) {
+    if let next = stableCalendar().date(byAdding: .month, value: delta, to: month) {
+      month = next
+    }
   }
 }
 
-private struct NativeMultiDateCalendar: View {
-  @ObservedObject var model: CalendarSelectionModel
+private struct SharedCalendar: View {
+  @ObservedObject var model: CalendarState
+  private var calendar: Calendar { stableCalendar() }
+  private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
+  private let blue = Color(red: 0.04, green: 0.52, blue: 1.0)
+
+  private var monthStart: Date {
+    let c = calendar.dateComponents([.year, .month], from: model.month)
+    return calendar.date(from: c) ?? model.month
+  }
+  private var visibleDates: [Date] {
+    let offset = (calendar.component(.weekday, from: monthStart) + 5) % 7
+    let start = calendar.date(byAdding: .day, value: -offset, to: monthStart) ?? monthStart
+    return (0..<42).compactMap { calendar.date(byAdding: .day, value: $0, to: start) }
+  }
+  private var monthTitle: String {
+    let formatter = DateFormatter()
+    formatter.locale = .current
+    formatter.timeZone = stableTimeZone
+    formatter.dateFormat = "LLLL yyyy"
+    return formatter.string(from: monthStart)
+  }
+  private func dayParts(_ date: Date) -> DateComponents {
+    calendar.dateComponents([.year, .month, .day], from: date)
+  }
 
   var body: some View {
-    MultiDatePicker("Destination dates", selection: Binding(
-      get: { model.selection },
-      set: { model.changedByUser($0) }
-    ))
-    .labelsHidden()
-    .environment(\.calendar, Calendar(identifier: .gregorian))
-    .environment(\.timeZone, TimeZone(secondsFromGMT: 0)!)
-    .tint(.blue)
-    .padding(.horizontal, 4)
+    VStack(spacing: 8) {
+      HStack {
+        Menu {
+          Button("Previous year") { model.navigate(-12) }
+          Button("Next year") { model.navigate(12) }
+          Button("Current month") {
+            model.month = Date()
+          }
+        } label: {
+          HStack(spacing: 5) {
+            Text(monthTitle).font(.system(size: 19, weight: .semibold))
+            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold))
+              .foregroundStyle(blue)
+          }
+        }.accessibilityLabel("Choose month and year")
+        Spacer(minLength: 8)
+        Button { model.navigate(-1) } label: {
+          Image(systemName: "chevron.left").frame(width: 42, height: 42)
+        }.accessibilityLabel("Previous month")
+        Button { model.navigate(1) } label: {
+          Image(systemName: "chevron.right").frame(width: 42, height: 42)
+        }.accessibilityLabel("Next month")
+      }
+      .buttonStyle(.plain)
+      .padding(.horizontal, 8)
+      HStack(spacing: 0) {
+        ForEach(["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"], id: \.self) { value in
+          Text(value).font(.system(size: 11, weight: .medium))
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, minHeight: 24)
+        }
+      }
+      LazyVGrid(columns: columns, spacing: 2) {
+        ForEach(Array(visibleDates.enumerated()), id: \.offset) { _, date in
+          let c = dayParts(date)
+          let chosen = model.selected.contains(c)
+          let outside = calendar.component(.month, from: date) !=
+            calendar.component(.month, from: model.month) ||
+            calendar.component(.year, from: date) != calendar.component(.year, from: model.month)
+          Button { model.select(c) } label: {
+            Text("\(calendar.component(.day, from: date))")
+              .font(.system(size: 16, weight: chosen ? .semibold : .regular))
+              .foregroundStyle(chosen ? Color.white : outside ? Color.secondary : Color.primary)
+              .frame(maxWidth: .infinity, minHeight: 42)
+              .background {
+                if chosen {
+                  Circle().fill(blue).frame(width: 38, height: 38)
+                }
+              }
+          }
+          .buttonStyle(.plain)
+          .accessibilityLabel(date.formatted(date: .complete, time: .omitted))
+          .accessibilityAddTraits(chosen ? .isSelected : [])
+        }
+      }
+    }
+    .padding(.horizontal, 2)
   }
 }
 
-public final class FitmacrosMultiDatePickerView: ExpoView {
+public final class FitmacrosCalendarView: ExpoView {
   let onDatesChange = EventDispatcher()
-  private let model = CalendarSelectionModel()
-  private var controller: UIHostingController<NativeMultiDateCalendar>?
+  let model = CalendarState()
+  private var controller: UIHostingController<SharedCalendar>?
 
   public required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext)
-    model.onUserChange = { [weak self] dates in
-      self?.onDatesChange(["dates": dates])
+    model.onChange = { [weak self] days in
+      self?.onDatesChange(["dates": days])
     }
-    let host = UIHostingController(rootView: NativeMultiDateCalendar(model: model))
+    let host = UIHostingController(rootView: SharedCalendar(model: model))
     host.view.backgroundColor = .clear
     host.view.isOpaque = false
     host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     addSubview(host.view)
     controller = host
   }
-
-  func setDates(_ dates: [String]) {
-    model.setFromReact(dates)
-  }
-
   public override func layoutSubviews() {
     super.layoutSubviews()
     controller?.view.frame = bounds

@@ -1,3 +1,5 @@
+> **PRESENTATION SUPERSEDED (1 November 2026):** See [current canonical date/task contract](CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md). Old 650pt scroll, dual picker presentation, Copy All destination field, and unlimited inline Copy Day food preview are historical. FixedModal 90% and top-nav concealment remain binding.
+
 # Shared bottom-task modal, canonical selection fields and FixedModal chrome
 
 **Authority:** explicit user approval, 1 November 2026. **State:** source candidate; native build/device approval pending.

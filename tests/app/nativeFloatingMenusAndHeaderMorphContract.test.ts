@@ -47,5 +47,5 @@ test('destination meal choices are native Menu rows, with persistent Copy toggle
  assert.doesNotMatch(native,/<Popover|<MatteAction|Animated\.|setTimeout/);
  assert.match(sheet,/if\(copy\)setSelectedMeals\(previous=>previous.includes\(value\)\?/);
  assert.match(sheet,/else\{setSelectedMeals\(\[value\]\);setMealPickerOpen\(false\);\}/);
- assert.match(sheet,/visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
+ assert.match(sheet,/visible=\{Platform.OS!=='ios'&&visible&&!showDetails&&mealPickerOpen\}/);
 });

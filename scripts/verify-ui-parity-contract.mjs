@@ -128,6 +128,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'FloatingModal must own bottom-task variant');
   for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/CopyDaySheet.tsx'])
    must(file,/FloatingModal variant="bottom-task"/,'calendar actions share the new modal');
+  must('src/ui/FormDropdowns.tsx',/<DateCalendar multiple=\{false\}/,
+   'other form date pickers must use canonical calendar');
   must('src/ui/FormDropdowns.tsx',/<SelectionField label=\{label\}/,
    'ordinary selects must share the one card component');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');

@@ -1,9 +1,9 @@
 import {useState} from 'react';
 import {Text,View} from 'react-native';
 import {FloatingModal} from './ModalPresentation';
-import {MatteAction} from './MatteAction';
+import {GlassControl} from './GlassSurface';
 import {DateCalendar} from './DateCalendar';
-import {colors,spacing} from './tokens';
+import {spacing} from './tokens';
 
 const localToday=()=>new Date(new Date().getTime()-
  new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -20,15 +20,16 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
   onClose={cancel} onConfirm={()=>{onSelect(draft);onClose();}}
   confirmLabel="Go to selected date" dismissLabel="Cancel date selection"
   testID="logs-go-to-date-sheet">
-  <View style={{gap:spacing.md}}>
+  <View style={{width:'100%',gap:spacing.sm}}>
    <DateCalendar multiple={false} initialDay={selected} selectedDays={[draft]}
     onChange={dates=>{if(dates[0])setDraft(dates[0]);}}/>
-   <MatteAction kind="row" label="Select today" immediate
-    onPress={()=>setDraft(localToday())}
-    style={{alignSelf:'center',minHeight:48,paddingHorizontal:24,
-     borderRadius:24,alignItems:'center',justifyContent:'center'}}>
-    <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Today</Text>
-   </MatteAction>
+   <View testID="go-to-date-today-action" style={{height:104,alignItems:'center',
+    justifyContent:'center'}}>
+    <GlassControl variant="solidAccent" label="Today" onPress={()=>setDraft(localToday())}
+     style={{width:112,height:44,borderRadius:22}}>
+     <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Today</Text>
+    </GlassControl>
+   </View>
   </View>
  </FloatingModal>;
 }

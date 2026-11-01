@@ -7,7 +7,7 @@ export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:
  */
 export const radii={
  button:22,card:22,sheet:30,
- fixedModalTop:28,floating:23,floatingInset:6,floatingOption:17,
+ fixedModalTop:34,floating:23,floatingInset:6,floatingOption:17,
  field:16,innerCard:20,row:13,listRow:17,panel:24
 } as const;
 export const widgetHeight={daily:112,insights:174,combined:180} as const;

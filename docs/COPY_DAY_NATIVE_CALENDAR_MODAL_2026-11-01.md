@@ -1,3 +1,5 @@
+> **PRESENTATION SUPERSEDED (1 November 2026):** See [current canonical date/task contract](CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md). Old 650pt scroll, dual picker presentation, Copy All destination field, and unlimited inline Copy Day food preview are historical. FixedModal 90% and top-nav concealment remain binding.
+
 # Historical Copy Day source — superseded modal presentation 1 November 2026
 
 > **Superseded presentation:** See [current approved bottom-task modal and selection-field contract](SHARED_BOTTOM_TASK_AND_MODAL_CHROME_2026-11-01.md). Original Copy Day snapshot semantics remain binding, but its FixedModal/96%-height and old separate Destination trigger instructions below are retired.

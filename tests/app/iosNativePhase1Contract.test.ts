@@ -17,7 +17,7 @@ test('native fixed sheet consumers retain content through UIKit dismissal',()=>{
  const today=src('app/(main)/today.tsx'),copy=src('src/ui/MealDestinationSheet.tsx');
  assert.match(today,/useFixedModalRetention\(copyMealChoice\)/);
  assert.match(today,/useFixedModalRetention\(moveChoice\)/);
- assert.match(copy,/<FloatingModal variant="bottom-task" visible=\{visible\} onDismissComplete=\{onDismissComplete\}/);
+ assert.match(copy,/variant=\{showDetails\?'default':'bottom-task'\}/);
 });
 test('native More presentation and destination routing do not overlap',()=>{
  const shell=src('src/ui/Shell.tsx');

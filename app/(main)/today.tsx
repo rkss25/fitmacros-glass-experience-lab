@@ -18,7 +18,7 @@ import {displayNumber} from '../../src/ui/metricMath';
 import {NutrientTotalsSheet} from '../../src/ui/NutritionFacts';
 import {FoodDetailsSheet} from '../../src/ui/FoodDetailsSheet';
 import {MatteAction} from '../../src/ui/MatteAction';
-import {FixedModal,FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
+import {FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
 import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
@@ -74,13 +74,14 @@ function Diary({initialDay}:{initialDay:string}){
   mealEntries(choice.meal).filter(entry=>!choice.entryId||entry.id===choice.entryId);
  const performCopy=(choice:{meal:Meal;entryId?:string},days:string[],destMeals:Meal[])=>{
   const selectedFoods=chosenEntries(choice);
-  const copies=copyMealEntriesForDestinations(selectedFoods,days,destMeals,selected);
+  const destinationMeals=choice.entryId?destMeals:[choice.meal];
+   const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,selected);
   if(copies.length){
    addEntries(copies);
    const destinations=new Set(copies.map(entry=>entry.date)).size;
    setCopyFeedback(copies.length+' new '+(copies.length===1?'entry':'entries')+
     ' copied to '+destinations+' '+(destinations===1?'date':'dates')+
-    ' and '+destMeals.length+' '+(destMeals.length===1?'meal':'meals'));
+    ' and '+destinationMeals.length+' '+(destinationMeals.length===1?'meal':'meals'));
   }
   setCopyMealChoice(null);
  };
@@ -166,7 +167,7 @@ function Diary({initialDay}:{initialDay:string}){
   <CopyDaySheet key={'copy-day-'+selected+'-'+copyDayEpoch} visible={copyDayOpen}
    sourceDay={selected} entries={entries} onClose={()=>setCopyDayOpen(false)}
    onCopy={performCopyDay}/>
-  <FixedModal visible={clearDayOpen} title="Clear Day" rightAction="none"
+  <FloatingModal visible={clearDayOpen} title="Clear Day" titleAlign="left" maxWidth={390}
    onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
    <View style={{gap:16}}>
     <Text style={{fontSize:16,lineHeight:23,color:colors.ink}}>
@@ -183,19 +184,21 @@ function Diary({initialDay}:{initialDay:string}){
      <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Clear Day</Text>
     </MatteAction>}
    </View>
-  </FixedModal>
+  </FloatingModal>
   {copySheet.value!==null&&<MealDestinationSheet
     key={'copy-'+copySheet.value.meal+'-'+(copySheet.value.entryId??'all')+'-'+selected}
     visible={copySheet.visible} onDismissComplete={copySheet.onDismissComplete}
     mode="copy" sourceMeal={copySheet.value.meal} sourceDay={selected}
-    count={chosenEntries(copySheet.value).length} single={Boolean(copySheet.value.entryId)}
+    count={chosenEntries(copySheet.value).length} sourceEntries={chosenEntries(copySheet.value)}
+     single={Boolean(copySheet.value.entryId)}
     onClose={()=>setCopyMealChoice(null)}
     onCopy={(days,meals)=>{if(copySheet.value)performCopy(copySheet.value,days,meals);}}/>}
   {moveSheet.value!==null&&<MealDestinationSheet
     key={'move-'+moveSheet.value.meal+'-'+(moveSheet.value.entryId??'all')+'-'+selected}
     visible={moveSheet.visible} onDismissComplete={moveSheet.onDismissComplete}
     mode="move" sourceMeal={moveSheet.value.meal} sourceDay={selected}
-    count={chosenEntries(moveSheet.value).length} single={Boolean(moveSheet.value.entryId)}
+    count={chosenEntries(moveSheet.value).length} sourceEntries={chosenEntries(moveSheet.value)}
+     single={Boolean(moveSheet.value.entryId)}
     onClose={()=>setMoveChoice(null)}
     onMove={(date,meal)=>moveSheet.value?performMove(moveSheet.value,date,meal):Promise.resolve()}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>

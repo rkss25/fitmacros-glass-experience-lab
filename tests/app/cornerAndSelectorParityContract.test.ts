@@ -46,7 +46,7 @@ test('same-role cards, panels and fields reuse semantic tokens without flattenin
  assert.match(settings,/borderRadius:radii\.panel/);
  assert.match(src('src/ui/PersonalLibraryEditor.tsx'),/borderRadius:radii\.innerCard/);
  assert.match(src('src/ui/LoggingModal.tsx'),/borderRadius:radii\.innerCard/);
- assert.match(src('src/ui/FormDropdowns.tsx'),/selectionTone="accent"/);
+ assert.match(src('src/ui/FormDropdowns.tsx'),/<DateCalendar multiple=\{false\}/);
  assert.match(src('src/ui/Shell.tsx'),/<GlassSurface radius=\{35\} variant="navigation" interactive/);
 });
 

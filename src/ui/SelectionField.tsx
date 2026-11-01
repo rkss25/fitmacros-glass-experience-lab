@@ -6,11 +6,13 @@ import {colors,flatCardSurface,spacing,radii} from './tokens';
  * One complete card, one static label, one independently interactive trailing
  * value target. Never put a fixed-width SwiftUI Host around the entire card.
  */
-export function SelectionField({label,children,testID,compact=false,style}:{
- label:string;children:ReactNode;testID?:string;compact?:boolean;style?:StyleProp<ViewStyle>;
+export function SelectionField({label,children,testID,compact=false,variant='filled',style}:{
+ label:string;children:ReactNode;testID?:string;compact?:boolean;
+ variant?:'filled'|'outline';style?:StyleProp<ViewStyle>;
 }){
- return <View testID={testID} style={[{...flatCardSurface,borderRadius:radii.field,
-  minHeight:compact?52:54,paddingHorizontal:spacing.md,
+ return <View testID={testID} style={[{...(variant==='filled'?flatCardSurface:{
+  backgroundColor:'transparent',borderWidth:1,borderColor:colors.line}),
+  borderRadius:radii.field,minHeight:compact?52:54,paddingHorizontal:spacing.md,
   flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm},style]}>
   <Text numberOfLines={1} style={{fontSize:15,fontWeight:'500',
    color:colors.ink,flexShrink:1}}>{label}</Text>

@@ -1,7 +1,6 @@
 import {test,expect} from './support/fixtures';
 import type {Page} from '@playwright/test';
 
-/** Browser verifies layout/behavior only, never native iOS SwiftUI or UIKit. */
 async function enter(page:Page){
  await page.goto('/');
  await page.getByTestId('demo-enter').click();
@@ -13,37 +12,38 @@ async function openMealTask(page:Page,label:'Copy Breakfast entries'|'Move all B
  await expect(task).toBeVisible();
  return task;
 }
-async function geometry(page:Page){
+async function bounds(page:Page){
  return page.getByTestId('meal-destination-fixed-modal').evaluate(el=>{
-  const rect=el.getBoundingClientRect();
-  return {top:rect.top,bottom:rect.bottom,height:rect.height,viewport:window.innerHeight};
+  const box=el.getBoundingClientRect();
+  return {top:box.top,height:box.height,bottom:box.bottom,screen:innerHeight};
  });
 }
-test('Copy uses fixed-height bottom-task with one Destination card in changing months',async({page})=>{
+test('Copy All preserves meal, uses Total, and calendar stays same height across months',async({page})=>{
  await enter(page);
  const task=await openMealTask(page,'Copy Breakfast entries');
- const card=task.getByTestId('destination-selection-field');
- await expect(card.getByText('Destination',{exact:true})).toBeVisible();
+ await expect(task.getByTestId('task-source-total')).toBeVisible();
+ await expect(task.getByText('View Details')).toBeVisible();
  await expect(task.getByTestId('shared-date-calendar')).toBeVisible();
- const first=await geometry(page);
- expect(first.height).toBeLessThan(first.viewport);
- expect(first.bottom).toBeGreaterThan(first.viewport-40);
+ await expect(task.getByTestId('destination-selection-field')).toHaveCount(0);
+ const first=await bounds(page);
+ expect(first.bottom).toBeGreaterThan(first.screen-40);
  for(let i=0;i<3;i++){
   await task.getByRole('button',{name:'Next month'}).click();
-  const now=await geometry(page);
-  expect(Math.abs(now.height-first.height)).toBeLessThanOrEqual(3);
-  expect(Math.abs(now.top-first.top)).toBeLessThanOrEqual(3);
+  const next=await bounds(page);
+  expect(Math.abs(next.height-first.height)).toBeLessThanOrEqual(3);
+  expect(Math.abs(next.top-first.top)).toBeLessThanOrEqual(3);
  }
- await expect(task.getByRole('button',{name:'Confirm copy'})).toBeDisabled();
- await task.getByRole('button',{name:'Close destinations'}).click();
+ await task.getByRole('button',{name:'Cancel'}).click();
  await expect(task).toHaveCount(0);
 });
-test('Move remains single-date and cannot submit unchanged destination',async({page})=>{
+test('Move has an outlined Destination field and exactly same compact calendar',async({page})=>{
  await enter(page);
  const task=await openMealTask(page,'Move all Breakfast entries');
  await expect(task.getByTestId('shared-date-calendar')).toBeVisible();
- await expect(task.getByText('Destination',{exact:true})).toBeVisible();
+ const field=task.getByTestId('destination-selection-field');
+ await expect(field).toBeVisible();
+ await expect(field.getByText('Destination',{exact:true})).toBeVisible();
  await expect(task.getByRole('button',{name:'Confirm move'})).toBeDisabled();
- await task.getByRole('button',{name:'Close destinations'}).click();
+ await task.getByRole('button',{name:'Cancel'}).click();
  await expect(task).toHaveCount(0);
 });
