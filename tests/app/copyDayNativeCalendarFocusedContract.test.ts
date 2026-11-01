@@ -10,7 +10,8 @@ test('Copy Day is second Logs action and preserves original meal snapshot',()=>{
  assert.match(today,/label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc'/);
  assert.ok(today.indexOf("label:'Go to Date'")<today.indexOf("label:'Copy Day'"));
  assert.ok(today.indexOf("label:'Copy Day'")<today.indexOf("label:'Clear Day'"));
- assert.match(today,/<CopyDaySheet key=\{'copy-day-'\+selected\}/);
+ assert.match(today,/<CopyDaySheet key=\{'copy-day-'\+selected\+'-'\+copyDayEpoch\}/);
+ assert.match(today,/setCopyDayEpoch\(v=>v\+1\)/);
  assert.match(today,/copyDayEntriesForDates\(entries,days,selected\)/);
  assert.match(copy,/FloatingModal variant="bottom-task"/);
  assert.match(copy,/<DateCalendar multiple initialDay=\{sourceDay\}/);
@@ -35,6 +36,7 @@ test('native calendar adapter remains shared for single/multi date tasks',()=>{
 test('Go to Date changes draft before Check and X cancels it',()=>{
  const go=src('src/ui/GoToDateSheet.tsx');
  assert.match(go,/const \[draft,setDraft\]=useState\(selected\)/);
+ assert.match(go,/const cancel=\(\)=>\{setDraft\(selected\);onClose\(\);\}/);
  assert.match(go,/onConfirm=\{\(\)=>\{onSelect\(draft\);onClose\(\);\}\}/);
  assert.match(go,/onChange=\{dates=>\{if\(dates\[0\]\)setDraft\(dates\[0\]\);\}\}/);
  assert.match(go,/variant="bottom-task"/);

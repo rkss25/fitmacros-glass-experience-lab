@@ -54,6 +54,7 @@ function Diary({initialDay}:{initialDay:string}){
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [datePickerOpen,setDatePickerOpen]=useState(false),[clearDayOpen,setClearDayOpen]=useState(false);
  const [copyDayOpen,setCopyDayOpen]=useState(false);
+ const [copyDayEpoch,setCopyDayEpoch]=useState(0);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
  const copySheet=useFixedModalRetention(copyMealChoice);
  const moveSheet=useFixedModalRetention(moveChoice);
@@ -110,7 +111,7 @@ function Diary({initialDay}:{initialDay:string}){
   actions={['share','notifications','settings','more']}
   menuActions={[
    {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
-   {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>setCopyDayOpen(true)},
+   {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
    {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
@@ -162,7 +163,7 @@ function Diary({initialDay}:{initialDay:string}){
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   <GoToDateSheet key={selected} visible={datePickerOpen} selected={selected}
    onClose={()=>setDatePickerOpen(false)} onSelect={setSelected}/>
-  <CopyDaySheet key={'copy-day-'+selected} visible={copyDayOpen}
+  <CopyDaySheet key={'copy-day-'+selected+'-'+copyDayEpoch} visible={copyDayOpen}
    sourceDay={selected} entries={entries} onClose={()=>setCopyDayOpen(false)}
    onCopy={performCopyDay}/>
   <FixedModal visible={clearDayOpen} title="Clear Day" rightAction="none"

@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {Text,View} from 'react-native';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
@@ -15,9 +15,9 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  visible:boolean;selected:string;onClose:()=>void;onSelect:(day:string)=>void;
 }){
  const [draft,setDraft]=useState(selected);
- useEffect(()=>{if(visible)setDraft(selected);},[visible,selected]);
+ const cancel=()=>{setDraft(selected);onClose();};
  return <FloatingModal variant="bottom-task" visible={visible} title="Go to Date"
-  onClose={onClose} onConfirm={()=>{onSelect(draft);onClose();}}
+  onClose={cancel} onConfirm={()=>{onSelect(draft);onClose();}}
   confirmLabel="Go to selected date" dismissLabel="Cancel date selection"
   testID="logs-go-to-date-sheet">
   <View style={{gap:spacing.md}}>

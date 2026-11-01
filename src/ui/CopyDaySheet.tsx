@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
 import {FloatingModal} from './ModalPresentation';
@@ -24,11 +24,6 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
  const gate=useRef(createSubmissionGate());
- useEffect(()=>{
-  if(!visible)return;
-  setSelectedDays([]);setError('');setSaving(false);
-  gate.current=createSubmissionGate();
- },[visible]);
  const sorted=[...entries].sort((a,b)=>a.createdAt-b.createdAt);
  const count=selectedDays.length*entries.length;
  const dateLabel=new Date(sourceDay+'T12:00:00Z').toLocaleDateString(undefined,{
