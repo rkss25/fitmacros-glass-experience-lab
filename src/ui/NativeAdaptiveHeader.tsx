@@ -1,4 +1,3 @@
-import React from 'react';
 import type {LucideIcon} from 'lucide-react-native';
 import type {HeaderMenuAction} from './Shell';
 export type NativeHeaderItem={id:string;label:string;Icon:LucideIcon};

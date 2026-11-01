@@ -185,7 +185,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const router=useRouter();
- const {isDark}=useAppearance();
+ useAppearance();
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
