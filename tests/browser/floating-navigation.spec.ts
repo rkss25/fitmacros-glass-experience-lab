@@ -5,6 +5,7 @@ test('unified five-item capsule and in-bar Plus open/close shared modal',async({
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
  await page.getByRole('button',{name:'Insights',exact:true}).click();
  await expect(page.getByRole('button',{name:'Insights',exact:true})).toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('button',{name:'Insights',exact:true}).getByText('Insights')).toHaveCSS('color','rgb(0, 122, 255)');
  await page.getByRole('button',{name:'Library',exact:true}).click();
  await expect(page.getByTestId('personal-library-foods')).toBeVisible();
  await page.getByRole('button',{name:'More',exact:true}).click();
@@ -50,14 +51,14 @@ test('bottom nav floats with no separate blur; selected capsule stays silver-gra
  expect(actual.filter).toContain('blur(');
 });
 
-test('Food Logs widgets stay flat and date selection remains solid green',async({page},testInfo)=>{
+test('Food Logs widgets stay flat and date selection becomes system blue',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile diary layout');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const widget=page.getByTestId('metric-daily-calories');
  await expect(widget).toHaveCSS('background-color','rgb(251, 252, 253)');
  await expect(widget).toHaveCSS('box-shadow',/^(?:none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)$/);
  const fill=page.getByTestId('date-selection-fill').nth(1);
- await expect(fill).not.toHaveCSS('background-color','rgb(22, 163, 74)');
+ await expect(fill).toHaveCSS('background-color','rgb(0, 122, 255)');
  await expect(fill).toHaveCSS('border-width','0px');
 });
 

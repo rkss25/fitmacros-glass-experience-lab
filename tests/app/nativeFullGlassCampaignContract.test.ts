@@ -63,10 +63,10 @@ test('native bottom Plus is a separate native glass button beside four routed ta
  assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
 });
-test('selected date uses neutral interactive system glass material',()=>{
+test('selected date uses accent-blue interactive system glass material',()=>{
  const day=source('src/ui/DayCarousel.tsx');
  const glass=source('src/ui/GlassSurface.tsx');
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
  assert.match(day,/PanResponder\.create/);
  assert.match(day,/Animated\.spring\(highlight/);
  assert.match(glass,/isInteractive=\{interactive\}/);

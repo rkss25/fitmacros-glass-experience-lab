@@ -47,7 +47,7 @@ test('native system tabs own the iOS bottom selection and period tabs use native
  const layout=code('app/(main)/_layout.ios.tsx');
  const shell=code('src/ui/Shell.tsx');
  const period=code('app/metric.tsx');
- assert.match(layout,/<NativeTabs tintColor=\{neutralTint\}/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\}/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);

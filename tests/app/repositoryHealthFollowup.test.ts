@@ -65,13 +65,13 @@ test('theme press tones change but approved resting surface materials never chan
   applyAppearancePalette(false);
   assert.equal(cardFill,'#FBFCFD');
   assert.equal(flatSelectionColor,'rgba(100,108,117,.24)');
-  assert.equal(colors.accent,'#16A34A');
-  assert.equal(colors.accentPressed,'#13883E');
+  assert.equal(colors.accent,'#007AFF');
+  assert.equal(colors.accentPressed,'#0066D6');
   assert.equal(colors.modalCardPressed,'#E0E2E5');
   applyAppearancePalette(true);
   assert.equal(cardFill,'#202023');
   assert.equal(fixedModalCardFill,'#2C2C2F');
-  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.accent,'#0A84FF');
   assert.equal(colors.selectionPressed,'rgba(5,5,7,.62)');
   assert.equal(colors.modalCardPressed,'#242427');
  }finally{applyAppearancePalette(false);}

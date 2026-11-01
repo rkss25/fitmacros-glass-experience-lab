@@ -7,7 +7,7 @@ test('native tab tint and neutral system segmented periods remain separate',()=>
  const native=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const metric=src('app/metric.tsx');
- assert.match(native,/<NativeTabs tintColor=\{neutralTint\}/);
+ assert.match(native,/<NativeTabs tintColor=\{colors\.accent\}/);
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(metric,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });

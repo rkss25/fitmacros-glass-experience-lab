@@ -130,8 +130,10 @@ function NavBar({active}:{active:string}){
          if(active!==item.route)router.replace(item.route);
         }}
         style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
-        <item.Icon size={isAction?27:24} strokeWidth={isAction?2.7:2.55} color={colors.ink}/>
-        {!isAction&&<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',color:colors.ink}}>
+        <item.Icon size={isAction?27:24} strokeWidth={isAction?2.7:2.55}
+         color={!isAction&&active===item.route?colors.accent:colors.ink}/>
+        {!isAction&&<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
+         color:active===item.route?colors.accent:colors.ink}}>
          {item.label}
         </Text>}
        </Pressable>;

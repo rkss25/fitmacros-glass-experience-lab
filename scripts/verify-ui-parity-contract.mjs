@@ -46,6 +46,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  mustNot('app\/(main)\/_layout.ios.tsx',/<NativeTabs.BottomAccessory|LogFoodAccessory|usePlacement\(/,
   'the extra UIKit bottom accessory glass row must be removed');
  const nativeTabSource=src('app/(main)/_layout.ios.tsx');
+ if(!nativeTabSource.includes('tintColor={colors.accent}'))
+  errors.push('native selected tabs must use shared blue accent');
  if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==5)
   errors.push('iOS must own exactly five system-native destinations');
  for(const name of ['today','insights','log','library','more'])
@@ -65,8 +67,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');
  must('app/(main)/insights.tsx',/label:'Edit Widgets'/,'Insights menu edits existing widgets');
- must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="tabHighlight"/,
-  'selected day must use neutral native glass');
+ must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="solidAccent"/,
+  'selected day must use blue-tinted native Liquid Glass');
  must('app/simulator.tsx',/exportSimulatorPdf/,'Simulator must remain accessible under More');
  for(const icon of ['notebook-pen','bar-chart-3','plus','book-open','menu']){
   if(!nativeTabSource.includes('assets/nav/'+icon+'.png'))
@@ -84,7 +86,11 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  mustNot('app\/(main)\/_layout.ios.tsx',/SlidingSelectionFill|Gesture\.Pan|withSpring|withTiming|<GlassView/,
   'native tab optics must not be implemented by another moving overlay');
  must('src/ui/Shell.tsx',/const visible=Platform.OS!=='ios'&&nav.some/,
-  'legacy bottom navigation must not render over native iOS tabs');
+  'fallback bottom navigation must not render over native iOS tabs');
+ must('src/ui/Shell.tsx',/color:!isAction&&active===item.route\?colors\.accent:colors\.ink/,
+  'fallback selected tab icon must use blue accent while Plus stays neutral');
+ must('src/ui/Shell.tsx',/color:active===item.route\?colors\.accent:colors\.ink/,
+  'fallback selected tab label must use blue accent');
  must('src/ui/GlassSurface.tsx',/nativeGrowth:!canNativeGlass\|\|reducedTransparency/,
   'native glass press effects must be owned by the real GlassView material');
  must('src/ui/GlassSurface.tsx',/<Pressable testID=\{testID\} accessibilityRole="button"/,
@@ -97,7 +103,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/ModalPresentation.tsx',/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/,
   'FixedModal Check must retain centered symmetric platform-sized glass geometry');
  must('src/ui/ModalPresentation.tsx',/<GlassControl variant="solidAccent"/,
-  'green Check must use native-tinted interactive glass without the misaligned SwiftUI Host');
+  'blue Check must use native-tinted interactive glass without the misaligned SwiftUI Host');
 
  must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
   'native Plus must mount a real SwiftUI glass button');

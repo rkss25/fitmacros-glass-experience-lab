@@ -33,7 +33,7 @@ test('non-iOS glass fallback and protected FixedModal behavior remain unchanged'
  assert.match(modal,/onDismiss=\{Platform.OS==='ios'\?reportDismiss:undefined\}/);
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(modal,/\{floatingOverlay\}/);
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
  assert.match(root,/<Stack screenOptions=\{\{headerShown:false/);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);

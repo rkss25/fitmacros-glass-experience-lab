@@ -46,7 +46,7 @@ test('date selection reuses existing native accent material and iOS surfaces hav
  const glass=source('src/ui/GlassSurface.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  const tokens=source('src/ui/tokens.ts');
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
  assert.match(glass,/variant==='solidAccent'&&\(!canNativeGlass\|\|reduced\)/);
  assert.match(glass,/borderCurve:'continuous'/);
  assert.match(day,/borderCurve:'continuous'/);
@@ -64,13 +64,13 @@ test('scrolling glass header avoids opacity-zero native material and keeps fixed
  assert.match(modal,/onPress=\{onConfirm\}/);
 });
 
-test('Check keeps accepted native green interactive glass, Plus remains separate',()=>{
+test('Check keeps native accent-blue interactive glass, Plus remains separate',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const accent=source('src/ui/LiquidAccentAction.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  const plus=source('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(accent,/<GlassControl label=\{label\}/);
- assert.match(accent,/variant="tabHighlight"/);
+ assert.match(accent,/variant="solidAccent"/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.match(glass,/isInteractive=\{interactive\}/);

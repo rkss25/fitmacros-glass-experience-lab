@@ -38,5 +38,5 @@ test('More navigation is system-native, not another bottom overlay',()=>{
  assert.match(native,/<NativeTabs.Trigger name="more">/);
  assert.equal((native.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(page,/title="More"/);
- assert.match(day,/<GlassSurface testID="date-selection-fill" variant="tabHighlight"/);
+ assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
 });

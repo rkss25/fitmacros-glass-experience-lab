@@ -1,6 +1,9 @@
 # Unified neutral Liquid Glass navigation and modal corrective (2026-10-31)
 
-Status: SOURCE IMPLEMENTED ON REVIEW BRANCH; native Xcode/device and web runtime acceptance pending.
+> **CURRENT ACCENT POLICY (1 November 2026):** System blue is the only non-semantic application accent: light `#007AFF`, dark `#0A84FF`. Accent-colored text and actions follow the shared `colors.accent` token. The selected Logs/Insights/Library/More native tab icon and label use blue, with the existing native Liquid Glass selector still system-owned; unselected tabs and the center Plus stay neutral. On web/PWA/Android, the selected icon/label is blue with the unchanged neutral-glass sliding indicator. The selected day in Logs uses accent-tinted native glass (blue fallback) with **white text**; the shared floating glass Check uses accent blue without changing its 44pt geometry, touch handling or animation. Nutrient, meal, destructive and neutral selection materials are not converted to blue. See [Blue Accent Policy](BLUE_ACCENT_2026-11-01.md). All conflicting dated paragraphs below are historical.
+
+
+Status: SOURCE IMPLEMENTED ON MAIN; native Xcode/device and browser runtime acceptance pending.
 
 - Bottom bar: five native Expo Router system tabs in exact order Logs, Insights, Plus (action), Library, More. The Plus is a fifth in-bar system tab. Its focused /log route opens the existing LoggingProvider and immediately replaces back to the previous destination; native tabs mount screens eagerly, so the action is focus-gated to avoid launching on startup. SDK 58 tab selection is non-cancellable, so any fleeting native selection during the transition requires iPhone review. The same order is used in the web/Android floating navigation, with a single surface and neutral monochrome icons. The native system owns its Liquid Glass material and selector; no custom detached Plus, UIKit overlay, additional bar, green fill, or userland spring overlay.
 - Only the historical `FitmacrosBottomChrome` custom UIKit module is removed, not platform UIKit or the native iOS system tab bar. Simulator remains accessible through More.

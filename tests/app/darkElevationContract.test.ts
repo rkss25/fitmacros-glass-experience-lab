@@ -5,7 +5,7 @@ import {applyAppearancePalette,colors,nutrientColors,macroColors,nutrientTracks,
  cardFill,flatCardSurface,fixedModalFill,fixedModalCardFill,fixedModalCardSurface,
  fixedModalElevation} from '../../src/ui/tokens';
 
-test('previous sharp nutrient colors and selected-date green return exactly',()=>{
+test('sharp nutrient colors stay distinct from the new system-blue accent',()=>{
  const original={
   colors:{...colors},nutrients:{...nutrientColors},macros:{...macroColors},
   tracks:{...nutrientTracks},cardFill,
@@ -13,7 +13,7 @@ test('previous sharp nutrient colors and selected-date green return exactly',()=
  try{
   applyAppearancePalette(true);
   assert.equal(colors.canvas,'#101012');
-  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.accent,'#0A84FF');
   assert.equal(colors.cardPressed,'#17171A');
   assert.equal(colors.rose,'#FB3C43');
   assert.equal(colors.orange,'#FF8725');
@@ -30,7 +30,7 @@ test('previous sharp nutrient colors and selected-date green return exactly',()=
   assert.deepEqual(nutrientTracks,original.tracks);
   assert.equal(cardFill,original.cardFill);
   applyAppearancePalette(true);
-  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.accent,'#0A84FF');
   assert.deepEqual(nutrientColors,original.nutrients);
  }finally{
   applyAppearancePalette(false);

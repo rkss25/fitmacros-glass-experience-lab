@@ -8,7 +8,7 @@ test('four native tabs plus a distinct neutral glass Log action',()=>{
  const shell=src('src/ui/Shell.tsx');
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(tabs,/hidden=\{logging.isOpen\}/);
- assert.match(tabs,/neutralTint/);
+ assert.match(tabs,/colors\.accent/);
  assert.doesNotMatch(tabs,/nativeChrome|FitmacrosBottomChrome|BottomAccessory|prominent/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
@@ -28,9 +28,9 @@ test('contextual header actions map to the existing real behavior',()=>{
  assert.match(insights,/label:'Edit Widgets'/);
  assert.doesNotMatch(src('app/(main)/library.tsx'),/menuActions=/);
 });
-test('date indicator reuses neutral interactive glass without changing week gestures',()=>{
+test('date indicator uses accent-blue Liquid Glass without changing week gestures',()=>{
  const day=src('src/ui/DayCarousel.tsx');
- assert.match(day,/date-selection-fill" variant="tabHighlight"/);
+ assert.match(day,/date-selection-fill" variant="solidAccent"/);
  assert.match(day,/PanResponder.create/);
  assert.match(day,/Animated.spring\(highlight/);
 });

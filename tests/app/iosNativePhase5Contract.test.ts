@@ -6,7 +6,7 @@ const src=(path:string)=>readFileSync(path,'utf8');
 test('iOS system tab and period controls own animation, not synthetic springs',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
- assert.match(tabs,/<NativeTabs tintColor=\{neutralTint\}/);
+ assert.match(tabs,/<NativeTabs tintColor=\{colors\.accent\}/);
  assert.match(period,/SegmentedControl/);
  assert.doesNotMatch(tabs,/withSpring|Gesture.Pan/);
  assert.doesNotMatch(period,/withSpring|Gesture.Pan/);

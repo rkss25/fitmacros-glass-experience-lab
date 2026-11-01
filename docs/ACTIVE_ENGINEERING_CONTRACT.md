@@ -1,5 +1,8 @@
 # Glass Lab — Active Engineering Constitution
 
+> **CURRENT ACCENT POLICY (1 November 2026):** System blue is the only non-semantic application accent: light `#007AFF`, dark `#0A84FF`. Accent-colored text and actions follow the shared `colors.accent` token. The selected Logs/Insights/Library/More native tab icon and label use blue, with the existing native Liquid Glass selector still system-owned; unselected tabs and the center Plus stay neutral. On web/PWA/Android, the selected icon/label is blue with the unchanged neutral-glass sliding indicator. The selected day in Logs uses accent-tinted native glass (blue fallback) with **white text**; the shared floating glass Check uses accent blue without changing its 44pt geometry, touch handling or animation. Nutrient, meal, destructive and neutral selection materials are not converted to blue. See [Blue Accent Policy](BLUE_ACCENT_2026-11-01.md). All conflicting dated paragraphs below are historical.
+
+
 > **CURRENT AUTHORITY (31 October 2026):** [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md). The single native iOS system bar is **Logs · Insights · + · Library · More**. Plus is a neutral center in-bar logging action, not a separate bar/button or permanent destination. The native Apple Liquid Glass material/selector is retained. Web/PWA/Android use one five-item fallback bar. Modal X/Check/Share/Erase use 44pt circular glass hosts with symmetric top/side inset. More is a working page with direct navigable rows. Previous four-tab/split-UIKit/blue or green Plus/52pt geometry instructions below are historical and **MUST NOT be implemented**.
 
 

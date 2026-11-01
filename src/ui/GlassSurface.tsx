@@ -22,7 +22,7 @@ const surface={
  selection:{fill:'rgba(157,162,171,.19)',solid:'#E3E5E7',tint:'#D1D4D8',blur:0},
  tabHighlight:{fill:'rgba(255,255,255,.64)',solid:'#F8F9FA',tint:'#F8F9FA',blur:14},
  popup:{fill:'rgba(251,252,253,.73)',solid:'#FBFCFD',tint:'#FFFFFF',blur:18},
- accent:{fill:'rgba(229,247,235,.91)',solid:'#E5F7EB',tint:'#E5F7EB',blur:8},
+ accent:{fill:'rgba(230,242,255,.91)',solid:'#E6F2FF',tint:'#E6F2FF',blur:8},
  solidAccent:{fill:colors.accent,solid:colors.accent,tint:colors.accent,blur:0},
  destructive:{fill:'rgba(253,237,238,.95)',solid:'#FDEDEE',tint:'#FDEDEE',blur:8},
 } as const;
@@ -56,8 +56,8 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
  const unique=useId().replace(/[^a-zA-Z0-9_-]/g,'');
  const topId='glass-rim-top-'+unique,bottomId='glass-rim-bottom-'+unique;
  const paths=glassRimPaths(size.width,size.height,radius);
- const highlight=tone==='accent'?'#C8F8D7':'#FFFFFF';
- const contrast=tone==='accent'?'#086D30':'#4D5B67';
+ const highlight=tone==='accent'?'#C7E4FF':'#FFFFFF';
+ const contrast=tone==='accent'?'#0056B8':'#4D5B67';
  return <View pointerEvents="none" testID="glass-specular-rim"
   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
   onLayout={e=>{
@@ -98,7 +98,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
 }){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
- const base=surface[variant];
+ const base=variant==='solidAccent'?{...surface.solidAccent,fill:colors.accent,solid:colors.accent,tint:colors.accent}:surface[variant];
  const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
   ...base,fill:variant==='selection'||variant==='tabHighlight'?flatSelectionColor:'rgba(38,38,41,.91)',
   solid:variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:colors.paper,

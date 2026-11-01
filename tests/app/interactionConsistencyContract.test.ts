@@ -24,7 +24,7 @@ function brightness(hex:string):number{
  return parts[0]!*.2126+parts[1]!*.7152+parts[2]!*.0722;
 }
 
-test('a single canonical accent replaces forest greens in all application UI sources',()=>{
+test('canonical system-blue accent replaces the old green while nutrient colors remain intact',()=>{
  const files=[...tsFiles('app'),...tsFiles('src/ui')];
  for(const f of files)assert.doesNotMatch(source(f),/colors\.forest(?:Deep|Light)?\b|\bforestDeep\b|\bforestLight\b/,f);
  assert.equal(Object.prototype.hasOwnProperty.call(colors,'forest'),false);
@@ -33,9 +33,9 @@ test('a single canonical accent replaces forest greens in all application UI sou
  const originalNutrients={...nutrientColors},originalMacros={...macroColors};
  try{
   applyAppearancePalette(false);
-  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.accent,'#007AFF');
   applyAppearancePalette(true);
-  assert.equal(colors.accent,'#16A34A');
+  assert.equal(colors.accent,'#0A84FF');
   assert.deepEqual(nutrientColors,originalNutrients);
   assert.deepEqual(macroColors,originalMacros);
  }finally{applyAppearancePalette(false);}
