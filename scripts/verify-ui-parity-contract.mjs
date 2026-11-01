@@ -63,6 +63,14 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('app/(main)/more.tsx',/MoreSheetContent onNavigate/,'More must be a real destination');
  must('src/ui/Shell.tsx',/Icon:Menu/,'More must use Lucide Menu');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
+ must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
+  'iOS ellipsis must use native system Menu presentation');
+ must('src/ui/NativeHeaderMenu.tsx',/from '@expo\/ui\/community\/menu'/,
+  'iOS contextual menu must be SwiftUI-backed via SDK58');
+ must('src/ui/NativeHeaderMenu.tsx',/items\[index\]\.onPress\(\)/,
+  'iOS contextual actions must retain original callbacks');
+ must('src/ui/Shell.tsx',/const menuOpen=Platform.OS!=='ios'&&/,
+  'the RN popup may only mount outside native iOS');
  mustNot('src/ui/Shell.tsx',/NativeDetachedLogAction/,'no detached Plus may mount');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');

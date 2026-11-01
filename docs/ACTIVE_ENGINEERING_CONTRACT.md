@@ -1,5 +1,8 @@
 # Glass Lab — Active Engineering Constitution
 
+> **NATIVE FLOATING MENU PHASE 1 (1 November 2026):** The Logs and Insights header ellipsis on iOS uses Expo SDK58 `MenuView` backed by native SwiftUI Menu for system-managed anchoring, opening and dismissal, from the same 44pt glyph inside the approved three-action Liquid Glass header pill. Existing handlers, including destructive Clear Day confirmation, remain intact. The React Native menu overlay continues on web/PWA/Android only. The shared `FloatingModal` and editing `FixedModal` have NOT been migrated; their native lifecycle, content and interaction requirements need separate verification and approval. See [phase 1](NATIVE_FLOATING_MENU_PHASE1_2026-11-01.md). Real-device acceptance pending.
+
+
 > **CURRENT ACCENT POLICY (1 November 2026):** System blue is the only non-semantic application accent: light `#007AFF`, dark `#0A84FF`. Accent-colored text and actions follow the shared `colors.accent` token. The selected Logs/Insights/Library/More native tab icon and label use blue, with the existing native Liquid Glass selector still system-owned; unselected tabs and the center Plus stay neutral. On web/PWA/Android, the selected icon/label is blue with the unchanged neutral-glass sliding indicator. The selected day in Logs uses accent-tinted native glass (blue fallback) with **white text**; the shared floating glass Check uses accent blue without changing its 44pt geometry, touch handling or animation. Nutrient, meal, destructive and neutral selection materials are not converted to blue. See [Blue Accent Policy](BLUE_ACCENT_2026-11-01.md). All conflicting dated paragraphs below are historical.
 
 

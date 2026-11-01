@@ -22,6 +22,8 @@ test('contextual header actions map to the existing real behavior',()=>{
  const insights=src('app/(main)/insights.tsx');
  assert.match(shell,/Icon:Ellipsis/);
  assert.match(shell,/header-context-menu/);
+ assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\}\/>/);
+ assert.match(src('src/ui/NativeHeaderMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
  for(const label of ['Edit Widgets','Go to Date','Clear Day'])assert.ok(logs.includes("label:'"+label+"'"));
  assert.match(logs,/logs-clear-day-confirmation/);
  assert.match(logs,/deleteEntries\(entries.map\(entry=>entry.id\)\)/);

@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const src=(path:string)=>readFileSync(path,'utf8');
+
+test('native ellipsis is a SwiftUI-backed Menu with a bounded trigger inside existing glass',()=>{
+ const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
+ assert.match(native,/import \{MenuView\} from '@expo\/ui\/community\/menu'/);
+ assert.match(native,/<MenuView/);
+ assert.match(native,/testID="native-header-context-menu-trigger"/);
+ assert.match(native,/style=\{\{width:44,height:44,/);
+ assert.doesNotMatch(native,/<GlassSurface|<Modal|<Animated.View|glassEffect/);
+ assert.match(shell,/action==='more'&&Platform.OS==='ios'\?/);
+ assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\}\/>/);
+ assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+});
+test('native action list follows header registration and retains original behavior',()=>{
+ const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
+ const logs=src('app/(main)/today.tsx'),insights=src('app/(main)/insights.tsx');
+ assert.match(native,/id:String\(index\),title:item\.label/);
+ assert.match(native,/item\.destructive\?\{attributes:\{destructive:true\}\}/);
+ assert.match(native,/event\.nativeEvent\.event/);
+ assert.match(native,/items\[index\]\.onPress\(\)/);
+ assert.match(shell,/headerSubscribers\.current\.forEach\(listener=>listener\(\)\)/);
+ assert.match(shell,/subscribeHeader=\{subscribeHeader\}/);
+ for(const item of ["Edit Widgets","Go to Date","Clear Day"])assert.ok(logs.includes("label:'"+item+"'"));
+ assert.match(logs,/label:'Clear Day',onPress:[^\n]+destructive:true/);
+ assert.match(insights,/label:'Edit Widgets'/);
+});
+test('non-iOS keeps the existing React Native contextual popup',()=>{
+ const shell=src('src/ui/Shell.tsx');
+ assert.match(shell,/const menuOpen=Platform.OS!=='ios'&&/);
+ assert.match(shell,/testID="header-context-menu"/);
+ assert.match(shell,/<GlassSurface radius=\{18\} variant="popup"/);
+ assert.match(shell,/menuItems\.map\(action=><Pressable/);
+ assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\);action\.onPress\(\)/);
+});

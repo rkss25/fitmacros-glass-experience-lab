@@ -14,6 +14,7 @@ import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
+import {NativeHeaderMenu} from './NativeHeaderMenu';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
@@ -59,9 +60,22 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const [moving,setMoving]=useState(false);
  const lastNavTarget=useRef(0);
  const handlers=useRef(new Map<string,HeaderConfig>());
+ // The system menu must receive actions registered after the header mounts.
+ // Notify only the menu host; do not refresh the entire page on registration.
+ const headerSubscribers=useRef(new Set<()=>void>());
+ const subscribeHeader=useCallback((listener:()=>void)=>{
+  headerSubscribers.current.add(listener);
+  return ()=>{headerSubscribers.current.delete(listener);};
+ },[]);
  const registerHeader=useCallback((route:string,config:HeaderConfig)=>{
   handlers.current.set(route,config);
-  return ()=>{if(handlers.current.get(route)===config)handlers.current.delete(route);};
+  headerSubscribers.current.forEach(listener=>listener());
+  return ()=>{
+   if(handlers.current.get(route)===config){
+    handlers.current.delete(route);
+    headerSubscribers.current.forEach(listener=>listener());
+   }
+  };
  },[]);
  const getHeader=useCallback((route:string)=>handlers.current.get(route),[]);
  const move=useCallback((slot:number)=>{
@@ -73,7 +87,7 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} subscribeHeader={subscribeHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
 }
@@ -160,8 +174,9 @@ const routeActions:Record<string,HeaderAction[]>={
 };
 const PILL_WIDTH=158;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
+function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
+ subscribeHeader:(listener:()=>void)=>(()=>void);
  registerDismissRecovery:(recover:()=>void)=>void;
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
@@ -172,7 +187,16 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
  const actions=routeActions[pathname]??[];
  const pillWidth=actions.length===2?110:PILL_WIDTH;
  const [menuState,setMenuState]=useState({route:pathname,open:false});
- const menuOpen=menuState.route===pathname&&menuState.open;
+ const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
+ const [,refreshHeaderActions]=useState(0);
+ useEffect(()=>{
+  const notify=()=>refreshHeaderActions(value=>value+1);
+  const unsubscribe=subscribeHeader(notify);
+  // The screen may register before this sibling installs its listener.
+  notify();
+  return unsubscribe;
+ },[subscribeHeader]);
+ const menuItems=getHeader(pathname)?.menuActions??[];
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
  // Specialized pill geometry stays here; shared glass motion owns its recovery.
@@ -226,6 +250,8 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
   {action:'more' as const,label:'More actions',Icon:Ellipsis}
  ].filter(button=>actions.includes(button.action));
  const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'more';label:string;Icon:typeof ShareIcon})=>
+  action==='more'&&Platform.OS==='ios'?
+   <NativeHeaderMenu key={action} items={menuItems}/>:
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
    onPressIn={()=>{consumedHeaderHold.current=null;setActiveHeaderAction(action);trigger();}}
    onLongPress={Platform.OS==='ios'?()=>{consumedHeaderHold.current=action;}:undefined}
@@ -266,7 +292,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
      </View>
     </GlassSurface>}
   </Animated.View>
-  {menuOpen&&getHeader(pathname)?.menuActions?.length?<View
+  {menuOpen&&menuItems.length?<View
    testID="header-context-menu" pointerEvents="box-none"
    style={{position:'absolute',top:0,left:0,right:0,height,zIndex:45}}>
    <Pressable onPress={()=>setMenuState({route:pathname,open:false})} accessibilityLabel="Dismiss page actions"
@@ -275,7 +301,7 @@ function PersistentHeaderActions({getHeader,registerDismissRecovery}:{
     top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
     right,width:224,borderRadius:18}}>
     <View style={{padding:6}}>
-     {getHeader(pathname)?.menuActions?.map(action=><Pressable
+     {menuItems.map(action=><Pressable
       key={action.label} accessibilityRole="button" accessibilityLabel={action.label}
       testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
       onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
