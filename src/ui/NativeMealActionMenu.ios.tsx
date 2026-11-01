@@ -2,7 +2,7 @@ import React from 'react';
 import {MenuView} from '@expo/ui/community/menu';
 
 export type NativeMealAction={
- id:'copy'|'move'|'delete';title:string;image:string;destructive?:boolean;onPress:()=>void;
+ id:'copy'|'move'|'delete';title:string;image:'doc.on.doc'|'arrow.left.arrow.right'|'trash';destructive?:boolean;onPress:()=>void;
 };
 
 /** Native iOS Menu for the Total ellipsis, ContextMenu for a held food row.

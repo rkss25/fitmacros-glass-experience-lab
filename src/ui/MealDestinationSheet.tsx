@@ -141,7 +141,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
      {Platform.OS==='ios'?
       <NativeDestinationMealPicker
        visible={visible} open={mealPickerOpen} onOpenChange={setMealPickerOpen}
-       selectedTitle={selectedTitle} selectedMeals={selectedMeals}
+       selectedTitle={selectedTitle??'Choose Meals'} selectedMeals={selectedMeals}
        options={mealOptions} multiple={copy} onSelect={toggleMeal}/>:
       <View ref={anchorRef} collapsable={false}>
        <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
