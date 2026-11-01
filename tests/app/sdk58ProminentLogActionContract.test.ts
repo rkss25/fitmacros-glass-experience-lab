@@ -8,7 +8,7 @@ test('SDK 58 native four-position navigation has a separate untinted glass Plus'
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
  assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- for(const name of ['today','insights','log','library','more'])
+ for(const name of ['today','insights','log','outlook','library'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|NativeGlassTabs/);
@@ -54,7 +54,7 @@ test('native metric periods, modal header geometry and four original navigation 
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- for(const name of ['notebook-pen','bar-chart-3','book-open','menu'])
+ for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
 });
 test('separate neutral glass Plus is mounted without background tint',()=>{

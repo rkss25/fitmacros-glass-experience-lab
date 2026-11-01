@@ -8,7 +8,7 @@ test('UIKit system tab bar exclusively owns four native destinations',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- for(const name of ['today','insights','log','library','more'])
+ for(const name of ['today','insights','log','outlook','library'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent|nativeChrome/);

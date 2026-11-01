@@ -11,7 +11,7 @@ test('native ellipsis is a SwiftUI-backed Menu with a bounded trigger inside exi
  assert.match(native,/style=\{\{width:44,height:44,/);
  assert.doesNotMatch(native,/<GlassSurface|<Modal|<Animated.View|glassEffect/);
  assert.match(shell,/action==='more'&&Platform.OS==='ios'\?/);
- assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\}\/>/);
+ assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
  assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
@@ -23,9 +23,12 @@ test('native action list follows header registration and retains original behavi
  assert.match(native,/items\[index\]\?\.onPress\(\)/);
  assert.match(shell,/headerSubscribers\.current\.forEach\(listener=>listener\(\)\)/);
  assert.match(shell,/subscribeHeader=\{subscribeHeader\}/);
- for(const item of ["Edit Widgets","Go to Date","Clear Day"])assert.ok(logs.includes("label:'"+item+"'"));
+ for(const item of ["Go to Date","Clear Day"])assert.ok(logs.includes("label:'"+item+"'"));
+ assert.doesNotMatch(logs,/label:'Edit Widgets'/);
+ const library=src('app/(main)/library.tsx');
+ for(const item of ["New Food","New Recipe","New Meal"])assert.ok(library.includes("label:'"+item+"'"));
  assert.match(logs,/label:'Clear Day',onPress:[^\n]+destructive:true/);
- assert.match(insights,/label:'Edit Widgets'/);
+ assert.match(insights,/actions=\{\['edit'\]\}/);
 });
 test('non-iOS keeps the existing React Native contextual popup',()=>{
  const shell=src('src/ui/Shell.tsx');

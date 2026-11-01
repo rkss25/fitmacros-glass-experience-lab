@@ -12,7 +12,6 @@ const account:MoreRow[]=[
  {title:'Appearance',subtitle:'Light, Dark & System Themes',route:'/appearance',Icon:Palette},
 ];
 const resources:MoreRow[]=[
- {title:'Simulator',subtitle:'Scenarios & Projections',route:'/simulator',Icon:LayoutGrid},
  {title:'Pages',subtitle:'Explore Available Screens',route:'/pages',Icon:LayoutGrid},
  {title:'Help & Resources',subtitle:'Guides & Support',route:'/resources',Icon:BookOpen},
  {title:'About fitmacros',subtitle:'Application Information',route:'/about',Icon:Info},

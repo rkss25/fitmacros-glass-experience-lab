@@ -50,7 +50,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   errors.push('native selected tabs must use shared blue accent');
  if((nativeTabSource.match(/<NativeTabs.Trigger name=/g)||[]).length!==5)
   errors.push('iOS must own exactly five system-native destinations');
- for(const name of ['today','insights','log','library','more'])
+ for(const name of ['today','insights','log','outlook','library'])
   if(!nativeTabSource.includes('<NativeTabs.Trigger name="'+name+'"'))
    errors.push('missing native tab '+name);
  if(/prominent|nativeChrome|BottomAccessory|FitmacrosBottomChrome/.test(nativeTabSource))
@@ -60,8 +60,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('app/(main)/log.tsx',/isFocused/,'Plus must wait for native tab focus');
  must('app/(main)/log.tsx',/router.replace\(lastRoute\)/,'Plus must restore previous destination');
  must('app/(main)/log.tsx',/logging.open\(\)/,'Plus must open existing modal');
- must('app/(main)/more.tsx',/MoreSheetContent onNavigate/,'More must be a real destination');
- must('src/ui/Shell.tsx',/Icon:Menu/,'More must use Lucide Menu');
+ must('app/settings-hub.tsx',/MoreSheetContent onNavigate/,'Settings must preserve the former More destinations');
+ must('src/ui/Shell.tsx',/Icon:SlidersHorizontal/,'Outlook must use Lucide SlidersHorizontal');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
   'iOS ellipsis must use native system Menu presentation');
@@ -73,12 +73,27 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'the RN popup may only mount outside native iOS');
  mustNot('src/ui/Shell.tsx',/NativeDetachedLogAction/,'no detached Plus may mount');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
+ must('app/(main)/today.tsx',/actions=\{\['share','notifications','settings','more'\]\}/,
+  'Logs must retain four header shortcuts');
+ mustNot('app/(main)/today.tsx',/label:'Edit Widgets'/,'Logs ellipsis must not contain Edit Widgets');
+ must('app/(main)/library.tsx',/actions=\{\['create'\]\}/,
+  'Library must expose its dedicated create-menu shortcut');
+ must('app/(main)/library.tsx',/label:'New Food'/,
+  'Library menu must create foods');
+ must('app/(main)/library.tsx',/label:'New Recipe'/,
+  'Library menu must create recipes');
+ must('app/(main)/library.tsx',/label:'New Meal'/,
+  'Library menu must create meals');
+ must('app/simulator.tsx',/actions=\{\['configure'\]\}/,
+  'Outlook must expose direct scenario configuration');
+ must('app/(main)/insights.tsx',/subtitle="Analytics"/,
+  'Insights must use Analytics on scroll');
  must('app/(main)/today.tsx',/logs-clear-day-confirmation/,'Clear Day needs confirmation');
- must('app/(main)/insights.tsx',/label:'Edit Widgets'/,'Insights menu edits existing widgets');
+ must('app/(main)/insights.tsx',/actions=\{\['edit'\]\}/,'Insights pen must open existing widget editing');
  must('src/ui/DayCarousel.tsx',/date-selection-fill" variant="solidAccent"/,
   'selected day must use blue-tinted native Liquid Glass');
  must('app/simulator.tsx',/exportSimulatorPdf/,'Simulator must remain accessible under More');
- for(const icon of ['notebook-pen','bar-chart-3','plus','book-open','menu']){
+ for(const icon of ['notebook-pen','bar-chart-3','plus','sliders-horizontal','book-open']){
   if(!nativeTabSource.includes('assets/nav/'+icon+'.png'))
    errors.push('missing original navigation icon '+icon);
   for(const [suffix,expected] of [['',24],['@2x',48],['@3x',72]]){

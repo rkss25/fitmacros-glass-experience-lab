@@ -2,7 +2,7 @@ import {useAppearance} from '../../src/ui/appearance';
 import React,{useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
-import {FileText} from 'lucide-react-native';
+import {CalendarDays,FileText,Trash2} from 'lucide-react-native';
 import {useDemo} from '../../src/data/demo';
 import {normalizeGoalMetrics} from '../../src/ui/widgetPresets';
 import {dateKey,sumNutrient,targetsForDay} from '../../src/domain/logic';
@@ -94,11 +94,10 @@ function Diary({initialDay}:{initialDay:string}){
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
-  actions={['share','notifications','more']}
+  actions={['share','notifications','settings','more']}
   menuActions={[
-   {label:'Edit Widgets',onPress:()=>setManage(true)},
-   {label:'Go to Date',onPress:()=>setDatePickerOpen(true)},
-   {label:'Clear Day',onPress:()=>setClearDayOpen(true),destructive:true}
+   {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
+   {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>

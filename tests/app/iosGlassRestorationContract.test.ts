@@ -27,7 +27,7 @@ test('native bottom tabs own iOS navigation and preserve standalone Plus action'
  assert.doesNotMatch(layout,/log-food-action|prominent disabled|plus-accent/);
  assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.open\(\)/);
  assert.match(layout,/<NativeTabs.Trigger name="today">/);
- assert.match(layout,/<NativeTabs.Trigger name="more">/);
+ assert.match(layout,/<NativeTabs.Trigger name="outlook">/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/duration:285/);
 });

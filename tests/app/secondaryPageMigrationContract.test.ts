@@ -33,7 +33,7 @@ test('unfinished static pages retain their product contract and adopt existing a
 test('protected navigation/modal/glass contracts remain distinct from secondary-page link semantics',()=>{
  const settings=src('src/ui/SettingsPage.tsx');
  const more=src('src/ui/MoreSheetContent.tsx');
- const route=src('app/(main)/more.tsx');
+ const route=src('app/settings-hub.tsx');
  assert.match(settings,/kind="row" immediate label=\{title\}/);
  assert.match(more,/<MatteAction key=\{route\} label=\{'Open '\+label\} kind="row" feedback="darken" immediate/);
  assert.match(route,/<MoreSheetContent onNavigate=\{route=>router\.push\(route\)\}\/>/);

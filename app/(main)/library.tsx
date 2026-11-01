@@ -1,7 +1,7 @@
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Text,View} from 'react-native';
-import {Apple,ChevronRight,CookingPot,Plus,UtensilsCrossed} from 'lucide-react-native';
+import {Apple,ChevronRight,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {useAppearance} from '../../src/ui/appearance';
 import {Shell,ScreenHeader} from '../../src/ui/Shell';
 import type {PersonalKind,PersonalSelection} from '../../src/ui/PersonalLibraryEditor';
@@ -16,18 +16,20 @@ export default function Library(){
  useAppearance();
  const router=useRouter();
  const items=usePersonalLibraryItems();
- const [creating,setCreating]=useState(false);
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
  const visibleItems=[...items].sort((a,b)=>b.updatedAt-a.updatedAt).slice(0,5);
  const countFor=(kind:PersonalKind)=>items.filter(item=>item.kind===kind).length;
- const create=(kind:PersonalKind)=>{setCreating(false);setEditing({kind});};
- const add=()=>setCreating(v=>!v);
+ const create=(kind:PersonalKind)=>setEditing({kind});
  const recentLabel=(item:{kind:PersonalKind;name:string;subtitle:string})=>
   item.name+' · '+item.kind.slice(0,-1);
  return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
-  actions={['share','notifications']}
-  contextAction={{label:'Create',onPress:add}}/>}>
+  actions={['create']}
+  menuActions={[
+   {label:'New Food',Icon:Apple,systemImage:'carrot',onPress:()=>create('Foods')},
+   {label:'New Recipe',Icon:CookingPot,systemImage:'fork.knife',onPress:()=>create('Recipes')},
+   {label:'New Meal',Icon:UtensilsCrossed,systemImage:'plus',onPress:()=>create('Meals')}
+  ]}/>}>
   <View style={{gap:spacing.lg}}>
    <View style={{gap:6,marginBottom:spacing.xs}}>
     <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>Your Library</Text>
@@ -38,7 +40,7 @@ export default function Library(){
      const Icon=categoryIcon[kind];
      return <MatteAction key={kind} kind="row" feedback="darken"
       label={'Open '+kind} testID={'personal-library-'+kind.toLowerCase()}
-      onPress={()=>{setCreating(false);router.push({pathname:'/library/[category]',params:{category:kind.toLowerCase()}});}}
+      onPress={()=>{router.push({pathname:'/library/[category]',params:{category:kind.toLowerCase()}});}}
       style={{height:74,borderRadius:radii.listRow,overflow:'hidden',paddingHorizontal:12,marginVertical:2,
        flexDirection:'row',alignItems:'center',gap:13}}>
       <Icon size={23} color={colors.accent}/>
@@ -48,15 +50,6 @@ export default function Library(){
      </MatteAction>;
     })}
    </View>
-   {creating&&<View testID="library-create-choices" style={{...flatCardSurface,borderRadius:radii.card,padding:spacing.md,gap:4}}>
-    <Text style={{fontSize:16,fontWeight:'600',color:colors.ink,marginBottom:5}}>Create in Library</Text>
-    {sections.map(kind=><MatteAction kind="row" feedback="darken" key={kind}
-     label={'Create '+kind.slice(0,-1)} onPress={()=>create(kind)}
-     style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{fontSize:14.5,color:colors.ink}}>{'New '+kind.slice(0,-1)}</Text>
-     <Plus size={20} color={colors.accent}/>
-    </MatteAction>)}
-   </View>}
    <View style={{gap:spacing.sm}}>
     <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Recently Modified</Text>
     <View style={{...flatCardSurface,borderRadius:radii.card,paddingHorizontal:6,paddingVertical:6}}>

@@ -7,7 +7,7 @@ test('iOS bottom navigation is system-owned and uses four neutral destinations',
  const tabs=source('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- for(const route of ['today','insights','log','library','more'])
+ for(const route of ['today','insights','log','outlook','library'])
   assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'"'));
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));

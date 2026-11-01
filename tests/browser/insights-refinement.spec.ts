@@ -35,18 +35,17 @@ test('Widget Manager only offers available categories and uses arrow controls, n
  await expect(page.getByRole('button',{name:'Remove Fiber'})).toBeVisible();
 });
 
-test('Insights section Edit stays accessible at 16pt and hands off under the collapsed title',async({page},testInfo)=>{
+test('Insights Pen shortcut stays visible and scrolling reveals Analytics subtitle',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile header motion');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await page.getByTestId('floating-bottom-nav').getByRole('button',{name:'Insights',exact:true}).click();
- const section=page.getByTestId('insights-section-edit');
- await expect(section).toBeVisible();
- await expect(section.getByText('Edit')).toHaveCSS('font-size','16px');
+ const pen=page.getByRole('button',{name:'Edit widgets'});
+ await expect(pen).toBeVisible();
+ await expect(page.getByTestId('insights-section-edit')).toHaveCount(0);
  const scroller=page.getByTestId('screen-scroll');
  await scroller.evaluate(el=>{el.scrollTop=170;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
- const sticky=page.getByTestId('compact-insights-edit');
- await expect(sticky).toBeVisible();
- await sticky.click();
+ await expect(page.getByTestId('compact-header-date')).toContainText('Analytics');
+ await pen.click();
  await expect(page.getByRole('button',{name:'Save changes'})).toBeVisible();
 });
 test('Macro Split has legend above chart and left-side Y reference values',async({page},testInfo)=>{

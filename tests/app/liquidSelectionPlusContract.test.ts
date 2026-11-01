@@ -18,7 +18,7 @@ test('system bottom and metric period selections retain native ownership',()=>{
  const metric=src('app/metric.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(tabs,/<NativeTabs.Trigger name="today">/);
- assert.match(tabs,/<NativeTabs.Trigger name="more">/);
+ assert.match(tabs,/<NativeTabs.Trigger name="outlook">/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(tabs,/SlidingSelectionFill|withSpring|Gesture\.Pan/);
  assert.match(period,/community\/segmented-control/);

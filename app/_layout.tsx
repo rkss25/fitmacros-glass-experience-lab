@@ -21,6 +21,7 @@ function Routes(){
    <Stack.Screen name="manual" options={transitions.detailPage}/>
    <Stack.Screen name="simulator" options={transitions.detailPage}/>
    <Stack.Screen name="settings" options={transitions.detailPage}/>
+   <Stack.Screen name="settings-hub" options={transitions.detailPage}/>
    <Stack.Screen name="profile" options={transitions.detailPage}/>
    <Stack.Screen name="library/[category]" options={transitions.detailPage}/>
    <Stack.Screen name="goals" options={transitions.detailPage}/>

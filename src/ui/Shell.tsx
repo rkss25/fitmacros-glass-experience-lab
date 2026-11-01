@@ -2,7 +2,7 @@ import React,{createContext,useCallback,useContext,useEffect,useRef,useState} fr
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,Menu,NotebookPen,Plus,Share as ShareIcon} from 'lucide-react-native';
+import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
@@ -22,16 +22,16 @@ const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
  {route:'/log' as const,label:'',Icon:Plus},
+ {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
- {route:'/more' as const,label:'More',Icon:Menu},
 ];
-export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
  getHeader:(route:string)=>HeaderConfig|undefined;
- lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/library'|'/more'>};
+ lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/outlook'|'/library'>};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
@@ -50,11 +50,11 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const pathname=usePathname();
- const lastMainRoute=useRef<'/today'|'/insights'|'/library'|'/more'>('/today');
- useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/library'||pathname==='/more')lastMainRoute.current=pathname;},[pathname]);
- const openMore=useCallback(()=>router.replace('/more'),[router]);
+ const lastMainRoute=useRef<'/today'|'/insights'|'/outlook'|'/library'>('/today');
+ useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/outlook'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
+ const openMore=useCallback(()=>router.push('/settings-hub'),[router]);
  const returnToMore=useCallback(()=>{
-  if(router.canGoBack())router.back();else router.replace('/more');
+  if(router.canGoBack())router.back();else router.replace('/settings-hub');
  },[router]);
  const [position]=useState(()=>new Animated.Value(0));
  const [moving,setMoving]=useState(false);
@@ -165,14 +165,16 @@ export function Logo({small=false}:{small?:boolean}){
   {!small&&<Text style={{fontSize:19,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
  </View>;
 }
-type HeaderAction='share'|'notifications'|'more'|'close';
-// The action pill stays mounted in NavMotionProvider while the screen routes change.
-const standardActions:HeaderAction[]=['share','notifications','more'];
+type HeaderAction='share'|'notifications'|'settings'|'more'|'edit'|'configure'|'create'|'close';
+// The action pill stays mounted in NavMotionProvider while screen routes change.
 const routeActions:Record<string,HeaderAction[]>={
- '/today':standardActions,'/insights':standardActions,
- '/library':['share','notifications'],'/simulator':['share','notifications']
+ '/today':['share','notifications','settings','more'],
+ '/insights':['edit'],
+ '/outlook':['configure'],
+ '/library':['create']
 };
 const PILL_WIDTH=158;
+const headerPillWidth=(count:number)=>count===3?PILL_WIDTH:count*44+Math.max(0,count-1)*7+12;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -180,12 +182,13 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  registerDismissRecovery:(recover:()=>void)=>void;
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
+ const router=useRouter();
  const {isDark}=useAppearance();
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=routeActions[pathname]??[];
- const pillWidth=actions.length===2?110:PILL_WIDTH;
+ const pillWidth=headerPillWidth(actions.length);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
@@ -220,7 +223,9 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
-  if(action==='more')setMenuState({route:pathname,open:!menuOpen});
+  if(action==='more'||action==='create')setMenuState({route:pathname,open:!menuOpen});
+  if(action==='settings')router.push('/settings-hub');
+  if(action==='edit'||action==='configure')header?.onCompact?.();
   if(action==='close')header?.onClose?.();
   if(action==='notifications')setNotice('notifications');
   if(action==='share'){
@@ -244,14 +249,18 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
 
  const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
  const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
- const buttons=[
-  {action:'share' as const,label:'Share',Icon:ShareIcon},
-  {action:'notifications' as const,label:'Notifications',Icon:Bell},
-  {action:'more' as const,label:'More actions',Icon:Ellipsis}
+ const buttons:{action:HeaderAction;label:string;Icon:LucideIcon}[]=[
+  {action:'share',label:'Share',Icon:ShareIcon},
+  {action:'notifications',label:'Notifications',Icon:Bell},
+  {action:'settings',label:'Settings',Icon:Settings},
+  {action:'more',label:'More actions',Icon:Ellipsis},
+  {action:'edit',label:'Edit widgets',Icon:Pen},
+  {action:'configure',label:'Configure Outlook',Icon:Settings2},
+  {action:'create',label:'Create in Library',Icon:SquarePen}
  ].filter(button=>actions.includes(button.action));
- const renderButton=({action,label,Icon}:{action:'share'|'notifications'|'more';label:string;Icon:typeof ShareIcon})=>
-  action==='more'&&Platform.OS==='ios'?
-   <NativeHeaderMenu key={action} items={menuItems}/>:
+ const renderButton=({action,label,Icon}:{action:HeaderAction;label:string;Icon:LucideIcon})=>
+  (action==='more'||action==='create')&&Platform.OS==='ios'?
+   <NativeHeaderMenu key={action} items={menuItems} trigger={action==='create'?'create':'more'}/>:
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
    onPressIn={()=>{consumedHeaderHold.current=null;setActiveHeaderAction(action);trigger();}}
    onLongPress={Platform.OS==='ios'?()=>{consumedHeaderHold.current=action;}:undefined}
@@ -305,7 +314,8 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
       key={action.label} accessibilityRole="button" accessibilityLabel={action.label}
       testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
       onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
-      style={{minHeight:49,paddingHorizontal:14,borderRadius:12,justifyContent:'center'}}>
+      style={{minHeight:49,paddingHorizontal:14,borderRadius:12,justifyContent:'center',flexDirection:'row',alignItems:'center',gap:12}}>
+      {action.Icon&&<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>}
       <Text style={{fontSize:15,fontWeight:'500',color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
      </Pressable>)}
     </View>
@@ -334,7 +344,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  </View>;
 }
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction,menuActions}:{
- route:'/today'|'/insights'|'/library'|'/simulator'|'/more';
+ route:'/today'|'/insights'|'/library'|'/outlook';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
  contextAction?:{label:string;onPress:()=>void};menuActions?:HeaderMenuAction[];
@@ -363,7 +373,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
     style={{fontSize:12.5,lineHeight:18,color:colors.muted,
      opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
   </View>
-  {actions.length>0&&<View pointerEvents="none" style={{width:actions.length===2?110:PILL_WIDTH,height:HEADER_ACTION_PILL_HEIGHT}}/>}
+  {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
 function DesktopSidebar({active}:{active:string}){

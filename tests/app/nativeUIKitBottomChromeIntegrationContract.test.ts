@@ -13,7 +13,7 @@ test('four native tabs plus a distinct neutral glass Log action',()=>{
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
  assert.match(src('app/(main)/log.tsx'),/router.replace\(lastRoute\)/);
- assert.match(src('app/(main)/more.tsx'),/MoreSheetContent onNavigate/);
+ assert.match(src('app/settings-hub.tsx'),/MoreSheetContent onNavigate/);
  assert.match(src('app/simulator.tsx'),/onBack/);
 });
 test('contextual header actions map to the existing real behavior',()=>{
@@ -22,12 +22,12 @@ test('contextual header actions map to the existing real behavior',()=>{
  const insights=src('app/(main)/insights.tsx');
  assert.match(shell,/Icon:Ellipsis/);
  assert.match(shell,/header-context-menu/);
- assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\}\/>/);
+ assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
  assert.match(src('src/ui/NativeHeaderMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
- for(const label of ['Edit Widgets','Go to Date','Clear Day'])assert.ok(logs.includes("label:'"+label+"'"));
+ for(const label of ['Go to Date','Clear Day'])assert.ok(logs.includes("label:'"+label+"'"));
  assert.match(logs,/logs-clear-day-confirmation/);
  assert.match(logs,/deleteEntries\(entries.map\(entry=>entry.id\)\)/);
- assert.match(insights,/label:'Edit Widgets'/);
+ assert.match(insights,/actions=\{\['edit'\]\}/);
  assert.doesNotMatch(src('app/(main)/library.tsx'),/menuActions=/);
 });
 test('date indicator uses accent-blue Liquid Glass without changing week gestures',()=>{

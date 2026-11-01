@@ -18,7 +18,7 @@ test('native iOS owns four system destinations without custom tab lens',()=>{
 });
 test('four original Lucide-style template glyphs are mounted as native icons',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
- for(const name of ['notebook-pen','bar-chart-3','book-open','menu'])
+ for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
  assert.match(layout,/renderingMode="template"/);
  assert.doesNotMatch(layout,/prominent|FitmacrosBottomChrome/);
@@ -61,8 +61,8 @@ test('web and Android use the shared four-position bar and preserve metric perio
  const metric=src('app/metric.tsx');
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
- assert.match(shell,/Icon:Menu/);
- assert.match(shell,/accessibilityLabel="Log food" onPress=\{\(\)=>logging.open\(\)\}/);
+ assert.match(shell,/Icon:SlidersHorizontal/);
+ assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });

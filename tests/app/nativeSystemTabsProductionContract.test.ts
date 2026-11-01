@@ -8,7 +8,7 @@ test('real iOS native tab bar contains four system-managed destinations',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
  assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
- for(const key of ['today','insights','log','library','more'])
+ for(const key of ['today','insights','log','outlook','library'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'"'));
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
@@ -17,7 +17,7 @@ test('real iOS native tab bar contains four system-managed destinations',()=>{
 test('Log Food and More are routed without a second native tab bar',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const log=src('app/(main)/log.tsx');
- const more=src('app/(main)/more.tsx');
+ const more=src('app/settings-hub.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(log,/router.replace\(lastRoute\)/);
@@ -35,9 +35,10 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(detail,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });
-test('routes keep application content; Simulator lives under More as a detail route',()=>{
- for(const key of ['today','insights','log','library','more'])
+test('routes keep application content; Outlook is a main tab while legacy Simulator remains a detail route',()=>{
+ for(const key of ['today','insights','log','library'])
   assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
+ assert.match(src('app/(main)/outlook.tsx'),/Simulator asTab/);
  assert.match(src('app/simulator.tsx'),/from '..\/src\//);
  assert.match(src('app/(main)/_layout.tsx'),/return <Slot\/>/);
  assert.match(src('app/_layout.tsx'),/<Stack.Screen name="simulator"/);

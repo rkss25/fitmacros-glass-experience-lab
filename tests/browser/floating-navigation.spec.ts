@@ -8,19 +8,19 @@ test('unified five-item capsule and in-bar Plus open/close shared modal',async({
  await expect(page.getByRole('button',{name:'Insights',exact:true}).getByText('Insights')).toHaveCSS('color','rgb(0, 122, 255)');
  await page.getByRole('button',{name:'Library',exact:true}).click();
  await expect(page.getByTestId('personal-library-foods')).toBeVisible();
- await page.getByRole('button',{name:'More',exact:true}).click();
- await expect(page.getByText('Account & Preferences')).toBeVisible();
- await page.getByRole('button',{name:'Food Log',exact:true}).click();
- await page.getByRole('button',{name:'Food Log',exact:true}).click();
+ await page.getByRole('button',{name:'Outlook',exact:true}).click();
+ await expect(page.getByText('SIMULATION OUTLOOK')).toBeVisible();
+ await page.getByRole('button',{name:'Logs',exact:true}).click();
  await page.getByRole('button',{name:'Log food',exact:true}).click();
  await expect(page.getByRole('button',{name:'Cancel changes'})).toBeVisible();
  await expect(page.getByTestId('floating-bottom-nav').filter({visible:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Cancel changes'}).click();
  await expect(page.getByTestId('floating-bottom-nav')).toBeVisible();
 });
-test('More destination rows navigate to settings details',async({page})=>{
+test('Logs Settings shortcut opens former More destinations',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
- await page.getByRole('button',{name:'More',exact:true}).click();
+ await page.getByRole('button',{name:'Logs',exact:true}).click();
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
  await page.getByRole('button',{name:'Open Demo Tools'}).click();
  await expect(page.getByText('DEMO ACCOUNT')).toBeVisible();
 });
@@ -70,6 +70,7 @@ test('top actions stay grouped in one shared animated pill',async({page},testInf
  await expect(pill.getByRole('button',{name:'Share'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'More actions'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Settings'})).toBeVisible();
 });
 
 test('desktop sidebar navigates and opens real logging',async({page},info)=>{

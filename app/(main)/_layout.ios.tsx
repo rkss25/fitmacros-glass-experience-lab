@@ -21,13 +21,13 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/plus.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label hidden>Log Food</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
+  <NativeTabs.Trigger name="outlook">
+   <NativeTabs.Trigger.Icon src={require('../../assets/nav/sliders-horizontal.png')} renderingMode="template"/>
+   <NativeTabs.Trigger.Label>Outlook</NativeTabs.Trigger.Label>
+  </NativeTabs.Trigger>
   <NativeTabs.Trigger name="library">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/book-open.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
-  </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="more">
-   <NativeTabs.Trigger.Icon src={require('../../assets/nav/menu.png')} renderingMode="template"/>
-   <NativeTabs.Trigger.Label>More</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
  </NativeTabs>;
 }

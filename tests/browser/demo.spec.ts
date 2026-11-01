@@ -39,14 +39,14 @@ test('custom food is saved in My Library and can be logged again',async({page})=
 test('Insights manager adds and removes widgets with persistence',async({page})=>{
  await page.goto('/');await page.getByTestId('demo-enter').click();
  await navigate(page,'Insights');
- await page.getByTestId('insights-section-edit').click();
+ await page.getByRole('button',{name:'Edit widgets'}).click();
  await page.getByRole('button',{name:'Expand Carbs'}).click();
  await page.getByRole('button',{name:'Add Fiber'}).click();
  await page.getByTestId('fixed-modal-confirm').click();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
  await page.reload();
  await expect(page.getByTestId('metric-insights-fiber')).toBeVisible();
- await page.getByTestId('insights-section-edit').click();
+ await page.getByRole('button',{name:'Edit widgets'}).click();
  await page.getByRole('button',{name:'Remove Fiber'}).click();
  await page.getByTestId('fixed-modal-confirm').click();
  await expect(page.getByTestId('metric-insights-fiber')).toHaveCount(0);

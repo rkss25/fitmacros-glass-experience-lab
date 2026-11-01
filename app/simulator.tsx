@@ -7,7 +7,7 @@ import {useDemo} from '../src/data/demo';
 import type {Activity as ActivityLevel} from '../src/domain/types';
 import {dateKey,targetsForDay} from '../src/domain/logic';
 import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../src/domain/scenarioProjection';
-import {Shell} from '../src/ui/Shell';
+import {Shell,ScreenHeader} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {ProjectionPathChart} from '../src/ui/ProjectionPathChart';
 import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
@@ -114,7 +114,7 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
   </View>
  </FixedModal>;
 }
-export default function Simulator(){
+export default function Simulator({asTab=false}:{asTab?:boolean}={}){
  const router=useRouter();
  useAppearance();
  const {state}=useDemo();
@@ -169,8 +169,10 @@ export default function Simulator(){
    setExporting(false);
   }
  };
- return <Shell active="/simulator" stickyHeader={progress=>
-  <PageHeader title="Simulator" progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/more')} backPreviewLabel="More"/>}>
+ return <Shell active={asTab?'/outlook':'/simulator'} stickyHeader={progress=>
+  asTab?<ScreenHeader route="/outlook" title="Outlook" progress={progress}
+   actions={['configure']} contextAction={{label:'Configure Outlook',onPress:()=>setEditing(true)}}/>:
+   <PageHeader title="Simulator" progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/settings-hub')} backPreviewLabel="Settings"/>}>
   <View style={{gap:spacing.lg}}>
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
