@@ -24,7 +24,7 @@ export function MealChoiceField({label,options,selected,multiple,
  const [open,setOpen]=useState(false);
  const allSelected=options.length>0&&options.every(meal=>selected.includes(meal));
  const valueLabel=selected.length===0?'Choose Meals':
-  allowAll&&allSelected?'All Meals':selected.length===1?selected[0]:
+  allowAll&&allSelected?'All Meals':selected.length===1?(selected[0]??'Choose Meals'):
   selected.length+' meals';
  const choices:{value:Choice;label:string}[]=[
   ...(allowAll?[{value:'__all' as const,label:'All Meals'}]:[]),
