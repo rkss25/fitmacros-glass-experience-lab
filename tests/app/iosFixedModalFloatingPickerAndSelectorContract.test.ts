@@ -20,15 +20,15 @@ test('FixedModal glass spans the centered control row and tapers softly below',(
 
 test('Copy and Move use native SwiftUI Menu with system checkmarks on iOS',()=>{
  const sheet=src('src/ui/MealDestinationSheet.tsx');
- const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
- assert.match(sheet,/<NativeDestinationMealPicker/);
- assert.match(native,/<NativeValueMenu/);
+ const picker=src('src/ui/MealChoiceField.tsx');
+ assert.match(sheet,/<MealChoiceField label="Destination"/);
+ assert.match(picker,/<NativeValueMenu<Choice>/);
  const menu=src('src/ui/NativeValueMenu.ios.tsx');
  assert.match(menu,/<Menu label=\{<HStack/);
  assert.match(menu,/menuActionDismissBehavior\('disabled'\)/);
- assert.doesNotMatch(native,/<Popover|<FloatingModal|<MatteAction/);
- assert.match(sheet,/\{Platform.OS!=='ios'&&picker\}/);
- assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);
+ assert.match(picker,/Platform.OS==='ios'/);
+ assert.match(picker,/Platform.OS!=='ios'/);
+ assert.match(picker,/placement="anchored" anchorRef=\{anchor\}/);
 });
 test('native main tabs and metric period selectors use system-owned optics',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');

@@ -9,7 +9,7 @@ test('native iOS owns four system destinations without custom tab lens',()=>{
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);

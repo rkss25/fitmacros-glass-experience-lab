@@ -11,7 +11,7 @@ import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens'
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
-import {setFixedModalHeaderHidden} from './modalChromeVisibility';
+import {setBottomTaskTabHidden,setFixedModalHeaderHidden} from './modalChromeVisibility';
 
 function useReducedMotion(){
  const [reduced,setReduced]=useState(false);
@@ -70,6 +70,19 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   };
  },[visible,anchorRef]);
  const task=variant==='bottom-task';
+ const bottomTaskToken=useRef(Symbol('bottom-task-tab-visibility'));
+ useLayoutEffect(()=>{
+  if(task&&visible)setBottomTaskTabHidden(bottomTaskToken.current,true);
+  else if(Platform.OS!=='ios')setBottomTaskTabHidden(bottomTaskToken.current,false);
+ },[task,visible]);
+ useEffect(()=>{
+  const token=bottomTaskToken.current;
+  return ()=>setBottomTaskTabHidden(token,false);
+ },[]);
+ const completeDismiss=()=>{
+  if(task)setBottomTaskTabHidden(bottomTaskToken.current,false);
+  onDismissComplete?.();
+ };
  const open=!task&&placement==='anchored';
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
   open?transitions.floating.anchored:transitions.floating.centered;
@@ -129,27 +142,25 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- // Content-measured bottom task: one 350pt calendar and 104pt accessory.
- // No internal scroll or oversized 650pt reserved height.
+ // Content-driven task: the calendar remains compact, while large previews
+ // scroll inside the same glass surface beneath an always-visible header.
  const taskWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const taskRadius=34;
+ const taskRadius=radii.floating;
+ const taskMaxHeight=Math.max(240,height-insets.top-insets.bottom-16);
+ const taskContentMaxHeight=Math.max(140,taskMaxHeight-88);
  const taskBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
    accessibilityLabel="Dismiss dialog" onPress={requestClose}
    style={{position:'absolute',top:0,left:0,right:0,bottom:0,
     backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
-  {/* Leave NativeTabs mounted; occlude its visual region without tab resets. */}
-  <View pointerEvents="none" testID="bottom-task-tab-occlusion"
-   style={{position:'absolute',left:0,right:0,bottom:0,
-    height:Math.max(105,insets.bottom+80),backgroundColor:fixedModalFill}}/>
   <Animated.View testID={testID??'floating-bottom-task'} style={{
-   width:taskWidth,maxHeight:height-insets.top-12,
+   width:taskWidth,maxHeight:taskMaxHeight,
    borderRadius:taskRadius,borderCurve:'continuous',overflow:'hidden',
    transform:[{translateY:entrance}]}}>
    <GlassSurface variant="popup" radius={taskRadius}
-    style={{width:'100%',borderRadius:taskRadius,borderCurve:'continuous'}}>
-    <View style={{paddingTop:12,paddingHorizontal:spacing.md,
+    style={{width:'100%',maxHeight:taskMaxHeight,borderRadius:taskRadius,borderCurve:'continuous'}}>
+    <View style={{maxHeight:taskMaxHeight,paddingTop:12,paddingHorizontal:spacing.md,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
      <View testID="bottom-task-header" style={{height:56,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
@@ -163,9 +174,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
        <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
       </GlassControl>:<View style={{width:44,height:44}}/>}
      </View>
-     <View testID="bottom-task-unscrolled-content" style={{width:'100%'}}>
+     <ScrollView testID="bottom-task-scroll-content" keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false} style={{flexShrink:1,maxHeight:taskContentMaxHeight}}
+      contentContainerStyle={{paddingBottom:spacing.sm}}>
       {children}
-     </View>
+     </ScrollView>
     </View>
    </GlassSurface>
   </Animated.View>
@@ -201,7 +214,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   {body}
  </View>:null;
  return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
-  onShow={onShow} onDismiss={onDismissComplete}
+  onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {task?taskBody:body}
  </Modal>;

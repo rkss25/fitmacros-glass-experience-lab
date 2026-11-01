@@ -20,7 +20,7 @@ test('system-blue accents respect light and dark appearances without changing se
 });
 test('Apple native bottom selector uses blue system tint with a neutral unselected Plus',()=>{
  const native=source('app/(main)/_layout.ios.tsx');
- assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging\.isOpen\}>/);
+ assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
  assert.match(native,/<NativeTabs.Trigger name="log"/);
  assert.match(native,/renderingMode="template"/);
  assert.doesNotMatch(native,/navBlue|neutralTint|prominentGlass|BottomAccessory/);

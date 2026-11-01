@@ -74,7 +74,7 @@ function Diary({initialDay}:{initialDay:string}){
   mealEntries(choice.meal).filter(entry=>!choice.entryId||entry.id===choice.entryId);
  const performCopy=(choice:{meal:Meal;entryId?:string},days:string[],destMeals:Meal[])=>{
   const selectedFoods=chosenEntries(choice);
-  const destinationMeals=choice.entryId?destMeals:[choice.meal];
+  const destinationMeals=destMeals;
    const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,selected);
   if(copies.length){
    addEntries(copies);
@@ -85,8 +85,9 @@ function Diary({initialDay}:{initialDay:string}){
   }
   setCopyMealChoice(null);
  };
- const performCopyDay=(days:string[])=>{
-  const copies=copyDayEntriesForDates(entries,days,selected);
+ const performCopyDay=(days:string[],sourceMeals:Meal[])=>{
+  const selectedSource=entries.filter(entry=>sourceMeals.includes(entry.meal));
+  const copies=copyDayEntriesForDates(selectedSource,days,selected);
   if(copies.length){
    addEntries(copies);
    const count=new Set(copies.map(entry=>entry.date)).size;
@@ -173,16 +174,19 @@ function Diary({initialDay}:{initialDay:string}){
     <Text style={{fontSize:16,lineHeight:23,color:colors.ink}}>
      {entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
     </Text>
-    <MatteAction kind="row" immediate label="Cancel Clear Day"
-     onPress={()=>setClearDayOpen(false)} style={{minHeight:48,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{fontSize:16,color:colors.ink}}>Cancel</Text>
-    </MatteAction>
-    {entries.length>0&&<MatteAction kind="row" immediate label="Confirm Clear Day"
-     onPress={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}
-     style={{minHeight:50,alignItems:'center',justifyContent:'center',borderRadius:14,
-      backgroundColor:colors.danger}}>
-     <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Clear Day</Text>
-    </MatteAction>}
+    <View style={{flexDirection:'row',gap:9}}>
+     <MatteAction kind="confirmation" feedback="lighten" label="Cancel Clear Day"
+      onPress={()=>setClearDayOpen(false)} style={{flex:1,minHeight:44,
+       borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
+     </MatteAction>
+     {entries.length>0&&<MatteAction kind="confirmation" feedback="lighten"
+      label="Confirm Clear Day"
+      onPress={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}
+      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
+      <Text style={{fontWeight:'700',color:colors.danger}}>Clear Day</Text>
+     </MatteAction>}
+    </View>
    </View>
   </FloatingModal>
   {copySheet.value!==null&&<MealDestinationSheet

@@ -1,3 +1,5 @@
+> **1 November 2026 task recovery:** Removed the opaque bottom-task tab-bar cover, divergent bulk-Copy Destination suppression, alternate View Details presentation, bespoke red Clear Day action and no-scroll task constraint. Consolidated meal selection into one shared field for Copy Food/Meal/Day and Move; retained canonical Expo NativeTabs owner and date bridge. Updated the conflicting contract assertions. Older entries below are history; actual runtime device verification is outstanding.
+
 # Phase 0 cleanup ledger (preflight 20 October 2026)
 
 Baseline: Lab `17940615e2425f2c60b471639e983308f608667b`; original Git commit remains recoverable (no force push / no production change).

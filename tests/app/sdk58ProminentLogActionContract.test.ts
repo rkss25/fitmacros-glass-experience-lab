@@ -7,7 +7,7 @@ test('SDK 58 native four-position navigation has a separate untinted glass Plus'
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
  for(const name of ['today','insights','log','outlook','library'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);

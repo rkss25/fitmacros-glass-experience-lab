@@ -1,3 +1,5 @@
+> **CURRENT APPROVED TASK RECOVERY (1 November 2026):** [Canonical task recovery + Copy Day meal selection](CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md) supersedes ALL older conflicting assertions of no-scroll task, tab occlusion rectangle, Copy All without Destination, and alternate View Details modal. Copy Day defaults to all available source meals, optional source-meal filtering, and preserves original meal categories; native iOS device QA is still open.
+
 > **LATEST APPROVED COMPACT DATE/TASK CORRECTION (1 November 2026):** [Canonical contract](CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md) supersedes scrolling 650pt bottom-task, divergent native calendars, Copy All Destination, and old Copy Day preview requirements. Clear Day compact confirmation, all task geometry shared, source/native evidence separate.
 
 # Glass Lab — Active Engineering Constitution

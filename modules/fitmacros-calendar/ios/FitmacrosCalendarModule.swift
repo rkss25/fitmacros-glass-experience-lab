@@ -79,6 +79,12 @@ final class CalendarState: ObservableObject {
       month = next
     }
   }
+  func selectMonth(year: Int, month number: Int) {
+    guard (1900...2100).contains(year), (1...12).contains(number),
+      let next = stableCalendar().date(from: DateComponents(year: year, month: number, day: 1))
+    else { return }
+    month = next
+  }
 }
 
 private struct SharedCalendar: View {
@@ -106,16 +112,32 @@ private struct SharedCalendar: View {
   private func dayParts(_ date: Date) -> DateComponents {
     calendar.dateComponents([.year, .month, .day], from: date)
   }
+  private var yearBinding: Binding<Int> {
+    Binding(get: { calendar.component(.year, from: model.month) }, set: { value in
+      model.selectMonth(year: value, month: calendar.component(.month, from: model.month))
+    })
+  }
+  private var monthBinding: Binding<Int> {
+    Binding(get: { calendar.component(.month, from: model.month) }, set: { value in
+      model.selectMonth(year: calendar.component(.year, from: model.month), month: value)
+    })
+  }
 
   var body: some View {
     VStack(spacing: 8) {
       HStack {
         Menu {
-          Button("Previous year") { model.navigate(-12) }
-          Button("Next year") { model.navigate(12) }
-          Button("Current month") {
-            model.month = Date()
+          Picker("Year", selection: yearBinding) {
+            ForEach(1900...2100, id: \.self) { year in
+              Text(String(year)).tag(year)
+            }
           }
+          Picker("Month", selection: monthBinding) {
+            ForEach(1...12, id: \.self) { number in
+              Text(DateFormatter().monthSymbols[number - 1]).tag(number)
+            }
+          }
+          Button("Current month") { model.month = Date() }
         } label: {
           HStack(spacing: 5) {
             Text(monthTitle).font(.system(size: 19, weight: .semibold))

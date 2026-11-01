@@ -9,7 +9,7 @@ test('semantic corner geometry is shared and nested popup corners follow the 6pt
  assert.equal(radii.floating,23);
  assert.equal(radii.floatingInset,6);
  assert.equal(radii.floatingOption,radii.floating-radii.floatingInset);
- assert.equal(radii.fixedModalTop,28);
+ assert.equal(radii.fixedModalTop,34);
  assert.equal(radii.card,22);
  assert.equal(radii.field,16);
  const modal=src('src/ui/ModalPresentation.tsx');
@@ -30,10 +30,11 @@ test('all anchored selection rows use one nested floating radius',()=>{
   assert.match(source,/borderRadius:radii\.floatingOption/,file);
  }
  const sheet=src('src/ui/MealDestinationSheet.tsx');
- assert.match(sheet,/<FloatingModal visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
- assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);
- assert.doesNotMatch(sheet,/destination-meal-inline-picker/);
- assert.match(sheet,/pressMode=\{copy\?'selection':'tap'\}/);
+ const field=src('src/ui/MealChoiceField.tsx');
+ assert.match(sheet,/<MealChoiceField label="Destination"/);
+ assert.match(field,/placement="anchored" anchorRef=\{anchor\}/);
+ assert.match(field,/borderRadius:radii\.floatingOption/);
+ assert.match(field,/pressMode=\{multiple\?'selection':'tap'\}/);
  assert.match(sheet,/onCopy\?\./);
  assert.match(sheet,/onMove\?\./);
 });
@@ -63,7 +64,7 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
+ assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
  assert.doesNotMatch(native,/hidden=\{logging.isOpen\}/);
  assert.doesNotMatch(native,/glassOpacity|SlidingSelectionFill|withSpring|NativeScrubTabs/);
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));

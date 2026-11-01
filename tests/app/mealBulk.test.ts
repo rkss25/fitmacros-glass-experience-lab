@@ -85,3 +85,19 @@ test('Copy Day preserves original meal categories, serving metadata and nutrient
  assert.equal(copied[1]?.foodName,lunch.foodName);
  assert.deepEqual(copyDayEntries([],['2026-10-23'],'2026-10-22','empty',0),[]);
 });
+
+
+test('Copy Day selection filters source meals before duplicating, preserving originals',()=>{
+ const dinner={...breakfast,id:'dinner',meal:'Dinner' as const,nutrients:{calories:null,protein:12}} as LogEntry;
+ const originals=[breakfast,lunch,dinner];
+ const selected=new Set(['Breakfast','Dinner']);
+ const copied=copyDayEntries(originals.filter(entry=>selected.has(entry.meal)),
+  ['2026-10-23','2026-10-24'],'2026-10-22','selected-meals',100);
+ assert.equal(copied.length,4);
+ assert.deepEqual(copied.map(entry=>entry.meal),
+  ['Breakfast','Dinner','Breakfast','Dinner']);
+ assert.ok(copied.every(entry=>entry.meal!=='Lunch'));
+ assert.equal(copied[1]?.nutrients.calories,null);
+ assert.notEqual(copied[1]?.nutrients,dinner.nutrients);
+ assert.deepEqual(originals,[breakfast,lunch,dinner]);
+});

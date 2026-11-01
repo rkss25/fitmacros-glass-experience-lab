@@ -18,13 +18,13 @@ async function bounds(page:Page){
   return {top:box.top,height:box.height,bottom:box.bottom,screen:innerHeight};
  });
 }
-test('Copy All preserves meal, uses Total, and calendar stays same height across months',async({page})=>{
+test('Copy Meal exposes Destination, inline Total and stable calendar across months',async({page})=>{
  await enter(page);
  const task=await openMealTask(page,'Copy Breakfast entries');
  await expect(task.getByTestId('task-source-total')).toBeVisible();
- await expect(task.getByText('View Details')).toBeVisible();
+ await expect(task.getByRole('button',{name:'Expand Total'})).toBeVisible();
  await expect(task.getByTestId('shared-date-calendar')).toBeVisible();
- await expect(task.getByTestId('destination-selection-field')).toHaveCount(0);
+ await expect(task.getByTestId('destination-selection-field')).toBeVisible();
  const first=await bounds(page);
  expect(first.bottom).toBeGreaterThan(first.screen-40);
  for(let i=0;i<3;i++){

@@ -32,20 +32,19 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);
  assert.doesNotMatch(fallback,/MenuView|Modal/);
 });
-test('destination meal choices are native Menu rows, with persistent Copy toggles',()=>{
+test('Destination choices share native Menu with source meal filter',()=>{
  const sheet=src('src/ui/MealDestinationSheet.tsx');
- const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
- assert.match(sheet,/<NativeDestinationMealPicker/);
- assert.match(sheet,/multiple=\{copy\} onSelect=\{toggleMeal\}/);
- assert.match(native,/<NativeValueMenu/);
+ const copy=src('src/ui/CopyDaySheet.tsx');
+ const field=src('src/ui/MealChoiceField.tsx');
+ assert.match(sheet,/<MealChoiceField label="Destination"/);
+ assert.match(copy,/<MealChoiceField label="Source Meals"/);
+ assert.match(field,/<NativeValueMenu<Choice>/);
+ assert.match(field,/multiple={multiple}/);
  const valueMenu=src('src/ui/NativeValueMenu.ios.tsx');
- assert.match(valueMenu,/<Menu label=\{<HStack/);
+ assert.match(valueMenu,/<Menu label={\s*<HStack/);
  assert.match(valueMenu,/chevron.up.chevron.down/);
- assert.match(valueMenu,/<Toggle key=\{option.value\}/);
+ assert.match(valueMenu,/<Toggle key={option.value}/);
  assert.match(valueMenu,/menuActionDismissBehavior\('disabled'\)/);
- assert.match(valueMenu,/<Button key=\{option.value\} label=\{option.label\}/);
- assert.doesNotMatch(native,/<Popover|<MatteAction|Animated\.|setTimeout/);
- assert.match(sheet,/if\(copy\)setSelectedMeals\(previous=>previous.includes\(value\)\?/);
- assert.match(sheet,/else\{setSelectedMeals\(\[value\]\);setMealPickerOpen\(false\);\}/);
- assert.match(sheet,/visible=\{Platform.OS!=='ios'&&visible&&!showDetails&&mealPickerOpen\}/);
+ assert.match(valueMenu,/<Button key={option.value} label={option.label}/);
+ assert.doesNotMatch(field,/setTimeout|Animated\./);
 });

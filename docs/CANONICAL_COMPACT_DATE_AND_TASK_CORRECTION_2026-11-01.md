@@ -1,20 +1,23 @@
-# Canonical compact date/task correction — 1 November 2026
+# Canonical task recovery and Copy Day selection — 1 November 2026
 
-**Authority:** User-approved corrections following physical iPhone screenshots. **Status:** source candidate; native build/device acceptance are separate.
+**Authority:** Explicit user approval, superseding the earlier compact task contract. **Evidence:** source-level until rebuilt and checked on real devices.
 
-## Locks
-- Clear Day uses a compact centered FloatingModal confirmation, never FixedModal. Existing destructive behavior preserved.
-- Copy, Move, Copy Day, Go to Date use the existing bottom-task FloatingModal. One measured content-driven panel: 350pt calendar, 104pt accessory, shared X/title/blue Check. **No internal task scrolling or reserved 650pt height**. All four tasks have aligned geometry at a given device size.
-- One canonical DateCalendar for Copy, Move, Copy Day, Go to Date, and form DatePickerField. Both modes share exactly the same 42-cell calendar and accent-blue circular selection. The updated FitmacrosCalendar SwiftUI Expo module owns iOS single/multiple date presentation, differentiated only by selection semantics; web/Android/older unlinked iOS binaries use matching DateCalendarFallback.
-- Copy All keeps the source meal (Breakfast to Breakfast) on each selected date. No Destination selector on Copy All. The main copying callback enforces this. Copy **single food** retains selectable destination meals and multi-selection. Move retains selectable destination meal.
-- Copy All and Copy Day reuse Logs NutrientStrip in a compact Total card with a View Details text button. Full source-day/meal foods display grouped by meal in the FloatingModal's separate details presentation, which may scroll, rather than stretching the four task panels. No nested UIKit Modal presentation.
-- Destination on Move and single-food Copy uses one outline-only SelectionField with native value menu and no explanatory text.
-- Go to Date Today is a blue accent floating GlassControl button, changing the draft until Check is pressed.
-- Bottom-task outer glass and silhouette use continuous 34pt corners. FixedModal top corner token is also continuous 34pt. Standard centered/anchored menus retain existing corner treatment; no changes to native Liquid Glass tab bar or header pill.
-- Keep FixedModal at 90% and hide its underlying top navigation with the existing shared registry.
+## Copy Day semantics
+- Copy Day defaults to **All Meals**, defined as every meal category with at least one logged food on the source day. Empty categories are not shown.
+- Source Meals is a multi-select field using the common selection card and platform menu. All Meals is an action for toggling the available selection, not a stored meal or destination category.
+- One or more source meal selections filter entries before copying. Copying duplicates each selected entry exactly once per selected destination date and preserves the original meal category, quantity/serving metadata, nutrient snapshot including nulls, and original source record. Unique copy IDs are created by the existing domain helper.
+- Total and its inline expanded food list always reflect the currently selected source entries. Confirm requires at least one selected source entry and a destination date; submission gate prevents duplicate taps.
+- Copy Day never remaps destination meal categories.
 
-## Ownership and tests
-DateCalendar.ios.tsx, DateCalendarFallback.tsx and modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift own calendars. ModalPresentation.tsx owns task geometry. LogTaskSummary.tsx reuses NutrientStrip. MealDestinationSheet.tsx owns Copy/Move logic; CopyDaySheet.tsx and GoToDateSheet.tsx compose their content. SelectionField.tsx owns outline/filled variants. app/(main)/today.tsx owns Clear Day confirmation and copy callbacks. Remove stale tests enforcing old dual calendars or fixed-height scrolling.
+## Other date-task locks
+- Copy Food and Copy Meal always show Destination and allow one or more target meals. Move shows one destination. This behavior is different from Copy Day filtering.
+- The native iOS date bridge and web/Android fallback use a single 42-day grid with direct month/year navigation. Selecting a displayed month or year changes the visible month but does not commit a date.
+- Copy, Move, Copy Day, and Go to Date use the same bottom-task FloatingModal, shared floating radius, X/Check and **bounded internal scroll** for expanded content. Header remains visible. Total details expand inline in the same surface; there is no alternate modal.
+- Do not add an opaque rectangle over iOS NativeTabs. The NativeTabs owner receives the shared bottom-task visibility state via its supported `hidden` property, with modal dismissal cleanup. Native dynamic hide/show and tab retention require real-device verification.
+- Clear Day uses the same paired neutral confirmation controls as existing food/meal delete dialogs, without the former filled-red bespoke button.
+- FixedModal stays 90% of usable height, with its existing shared main-header visibility and UIKit onDismiss ownership.
 
-## Evidence gates
-Source checks, TypeScript, zero-warning ESLint, web export, full regression and browser tests, native SwiftUI Xcode build, real iPhone interaction and user visual acceptance MUST be reported separately. An older iOS app without the bridge will show a fallback; that is not native validation.
+## Validation gates
+- Source contract checks are distinct from real tests, native import/Swift compiler, React Native runtime, real iPhone/Android acceptance, accessibility, dark mode, and responsive browser/PWA rendering.
+- Do not call device tab preservation verified until the Expo NativeTabs dynamic hiding lifecycle is tested on an actual current iOS build.
+- Unrelated app routes, data persistence, auth, premium, SDK dependencies, and navigation item order are protected.
