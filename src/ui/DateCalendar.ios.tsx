@@ -19,7 +19,9 @@ const NativeMultiCalendar=nativeAvailable?
 // A date-only selection is always represented at local noon. Avoid UTC/local
 // midnight drift across time zones when bridging Expo UI DatePicker Date values.
 const dateAtNoon=(key:string)=>{
- const [year,month,day]=key.split('-').map(Number);
+ const year=Number(key.slice(0,4));
+ const month=Number(key.slice(5,7));
+ const day=Number(key.slice(8,10));
  return new Date(year,month-1,day,12,0,0);
 };
 const keyForDate=(date:Date)=>{
