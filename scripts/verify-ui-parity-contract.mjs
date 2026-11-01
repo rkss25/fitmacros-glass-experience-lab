@@ -74,16 +74,26 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
   'iOS meal actions must not open a duplicate React Native popup');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Menu label=\{selectedTitle\}/,
-  'destination selection on iOS must use native SwiftUI Menu');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Menu label=\{<RNHostView matchContents=\{\{horizontal:false,vertical:true\}\}>/,
+  'iOS destination selection must use a native Menu with shared field label');
  must('src/ui/NativeDestinationMealPicker.ios.tsx',/menuActionDismissBehavior\('disabled'\)/,
   'multi-select Copy must use native Toggle without dismissing on each tap');
- mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/Popover|RNHostView/,
-  'native meal selection must not host custom React Native popover content');
- must('src/ui/NativeAdaptiveHeader.ios.tsx',/<GlassEffectContainer spacing=\{12\}/,
-  'native header must use real SwiftUI Liquid Glass grouping');
- must('src/ui/NativeAdaptiveHeader.ios.tsx',/buttonStyle\('glass'\)/,
-  'native header controls must own iOS glass press and recovery');
+ mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover|<FloatingModal|<MatteAction/,
+  'iOS destination selection must not render custom rows or a second modal');
+ if((src('src/ui/NativeAdaptiveHeader.ios.tsx').match(/glassEffect\(/g)||[]).length!==1)
+  errors.push('native header must expose exactly ONE glassEffect surface');
+ must('src/ui/NativeAdaptiveHeader.ios.tsx',/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/,
+  'iOS header must use one interactive Liquid Glass parent capsule');
+ must('src/ui/NativeAdaptiveHeader.ios.tsx',/frame\(\{width:capsuleWidth,height:SIZE\}\)/,
+  'iOS header must resize a single capsule rather than merge glass buttons');
+ must('src/ui/NativeAdaptiveHeader.ios.tsx',/buttonStyle\('plain'\)/,
+  'iOS header actions must be plain targets inside the shared glass');
+ mustNot('src/ui/NativeAdaptiveHeader.ios.tsx',/GlassEffectContainer|glassEffectId|buttonStyle\('glass'\)|buttonBorderShape/,
+  'individual glass buttons and merging workarounds are rejected');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/menuStyle\('button'\),buttonStyle\('plain'\),menuIndicator\('hidden'\)/,
+  'native destination picker must use shared field trigger with system menu');
+ mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/buttonStyle\('bordered'\)/,
+  'native destination field must not regress to bordered button');
  must('src/ui/Shell.tsx',/width:showNativeActionGlass\?209:glassWidth/,
   'native SwiftUI header host must not be animated by React Native');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,

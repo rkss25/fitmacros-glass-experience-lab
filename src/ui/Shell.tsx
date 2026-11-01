@@ -191,8 +191,8 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=useMemo(()=>routeActions[pathname]??[],[pathname]);
  const pillWidth=headerPillWidth(actions.length);
- // Keep this Animated.Value and the GlassView mounted while the active route changes.
- // This animates the geometry of ONE right-anchored glass object, not independent pills.
+ // Fallback ONLY: RN animates the one glass capsule on web, PWA, Android
+ // and reduced-transparency iOS. Normal iOS owns its capsule in SwiftUI.
  const [glassWidth]=useState(()=>new Animated.Value(headerPillWidth(actions.length||1)));
  const [renderedActions,setRenderedActions]=useState<HeaderAction[]>(actions);
  const previousWidth=useRef(pillWidth);
