@@ -1,4 +1,6 @@
-# Focused Copy Day, native dates, inline Destination and FixedModal — 1 November 2026
+# Historical Copy Day source — superseded modal presentation 1 November 2026
+
+> **Superseded presentation:** See [current approved bottom-task modal and selection-field contract](SHARED_BOTTOM_TASK_AND_MODAL_CHROME_2026-11-01.md). Original Copy Day snapshot semantics remain binding, but its FixedModal/96%-height and old separate Destination trigger instructions below are retired.
 
 **Authority:** Explicit user approval in current conversation, limited to these four related corrections. **Status:** SOURCE CANDIDATE. Xcode build, physical-iPhone interaction, dark/light/VoiceOver and user visual acceptance remain independent evidence gates.
 

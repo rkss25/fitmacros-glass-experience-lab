@@ -37,11 +37,13 @@ test('destination meal choices are native Menu rows, with persistent Copy toggle
  const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
  assert.match(sheet,/<NativeDestinationMealPicker/);
  assert.match(sheet,/multiple=\{copy\} onSelect=\{toggleMeal\}/);
- assert.match(native,/<Menu label=\{<RNHostView/);
- assert.match(native,/ChevronsUpDown/);
- assert.match(native,/<Toggle key=\{meal\}/);
- assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
- assert.match(native,/<Button key=\{meal\} label=\{meal\}/);
+ assert.match(native,/<NativeValueMenu/);
+ const valueMenu=src('src/ui/NativeValueMenu.ios.tsx');
+ assert.match(valueMenu,/<Menu label=\{<HStack/);
+ assert.match(valueMenu,/chevron.up.chevron.down/);
+ assert.match(valueMenu,/<Toggle key=\{option.value\}/);
+ assert.match(valueMenu,/menuActionDismissBehavior\('disabled'\)/);
+ assert.match(valueMenu,/<Button key=\{option.value\} label=\{option.label\}/);
  assert.doesNotMatch(native,/<Popover|<MatteAction|Animated\.|setTimeout/);
  assert.match(sheet,/if\(copy\)setSelectedMeals\(previous=>previous.includes\(value\)\?/);
  assert.match(sheet,/else\{setSelectedMeals\(\[value\]\);setMealPickerOpen\(false\);\}/);

@@ -1,4 +1,4 @@
-import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
@@ -11,6 +11,7 @@ import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens'
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
+import {setFixedModalHeaderHidden} from './modalChromeVisibility';
 
 function useReducedMotion(){
  const [reduced,setReduced]=useState(false);
@@ -38,13 +39,19 @@ function useKeyboardHeight(enabled:boolean){
 }
 type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
+ /** Four calendar-driven tasks share this bottom-anchored fixed-height variant. */
+ variant?:'default'|'bottom-task';
+ onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
  /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
  embedded?:boolean;
 };
-export function FloatingModal({visible,title,onClose,children,placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
+export function FloatingModal({visible,title,onClose,children,variant='default',
+ onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
+ placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
+ titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
@@ -62,7 +69,8 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     if(node)AccessibilityInfo.setAccessibilityFocus(node);}
   };
  },[visible,anchorRef]);
- const open=placement==='anchored';
+ const task=variant==='bottom-task';
+ const open=!task&&placement==='anchored';
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
   open?transitions.floating.anchored:transitions.floating.centered;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
@@ -121,6 +129,48 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
+ // The overlay completely occludes the underlying native tab bar without
+ // toggling NativeTabs.hidden (which remounts the navigator in Expo Router).
+ // Every bottom-task has the SAME device-adaptive panel size, regardless of
+ // calendar month or source-day food count. Only the content region scrolls.
+ const taskHeight=Math.min(650,Math.max(260,height-insets.top-insets.bottom-24));
+ const taskWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
+ const taskBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
+  paddingTop:insets.top+8,paddingBottom:8}}>
+  <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
+   accessibilityLabel="Dismiss dialog" onPress={requestClose}
+   style={{position:'absolute',top:0,left:0,right:0,bottom:0,
+    backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.42)'}}/>
+  <View pointerEvents="none" testID="bottom-task-tab-occlusion"
+   style={{position:'absolute',left:0,right:0,bottom:0,
+    height:Math.max(105,insets.bottom+80),backgroundColor:fixedModalFill}}/>
+  <Animated.View testID={testID??'floating-bottom-task'} style={{
+   width:taskWidth,height:taskHeight,borderRadius:radii.floating,overflow:'hidden',
+   transform:[{translateY:entrance}]}}>
+   <GlassSurface variant="popup" radius={radii.floating}
+    style={{width:'100%',height:'100%',borderRadius:radii.floating}}>
+    <View style={{flex:1,paddingTop:12,paddingHorizontal:spacing.md,
+     paddingBottom:Math.max(insets.bottom,12),gap:10}}>
+     <View testID="bottom-task-header" style={{height:56,flexDirection:'row',
+      alignItems:'center',justifyContent:'space-between',gap:10}}>
+      <GlassControl label={dismissLabel} onPress={requestClose}
+       style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
+      <Text accessibilityRole="header" numberOfLines={1}
+       style={{flex:1,textAlign:'center',fontSize:18,fontWeight:'600',color:colors.ink}}>{title}</Text>
+      {onConfirm?<GlassControl variant="solidAccent" testID="bottom-task-confirm"
+       label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm}
+       style={{width:44,height:44}}>
+       <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
+      </GlassControl>:<View style={{width:44,height:44}}/>}
+     </View>
+     <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      style={{flex:1}} contentContainerStyle={{paddingBottom:spacing.md}}>
+      {children}
+     </ScrollView>
+    </View>
+   </GlassSurface>
+  </Animated.View>
+ </View>;
  const body=<View style={{flex:1,alignItems:'center',justifyContent:'center',
    paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
@@ -144,8 +194,8 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
     </GlassSurface>
    </Animated.View>
   </View>;
- // Copy/Move reuses this FloatingModal inside the existing native FixedModal.
- // Avoid presenting a second UIKit modal above the already-presented sheet.
+ // Embedded presentation is retained for existing short-lived overlays
+ // inside a FixedModal; bottom-task is always a standalone FloatingModal.
  if(embedded)return visible?<View testID={testID?testID+'-host':undefined}
   accessibilityViewIsModal
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
@@ -154,7 +204,7 @@ export function FloatingModal({visible,title,onClose,children,placement='center'
  return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
   onShow={onShow} onDismiss={onDismissComplete}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
-  {body}
+  {task?taskBody:body}
  </Modal>;
 }
 type FixedProps={
@@ -177,8 +227,9 @@ export function useFixedModalRetention<T>(current:T|null){
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
  confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
- const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
+ const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
+ const chromeToken=useRef(Symbol('fixed-modal-chrome'));
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
  const [lastVisible,setLastVisible]=useState(visible);
@@ -196,6 +247,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   if(!dismissalPending.current||dismissalNotified.current)return;
   dismissalPending.current=false;
   dismissalNotified.current=true;
+  setFixedModalHeaderHidden(chromeToken.current,false);
   onDismissComplete?.();
  },[onDismissComplete]);
  useEffect(()=>{
@@ -209,10 +261,20 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const usable=Math.max(320,height-keyboardHeight);
  // All FixedModal consumers share a viewport-derived height, never content-derived.
- // iOS sheet starts above the persistent header glass, covering its whole
- // surface. Keep room for status-bar content and preserve vertical scrolling.
- const sheetHeight=Math.round(usable*(Platform.OS==='ios'?0.96:0.95));
- const topRadius=Platform.OS==='ios'?Math.max(38,Math.min(48,Math.round(width*0.108))):radii.fixedModalTop;
+ // Keep the approved 90% sheet; the shared modal visibility owner conceals
+ // the underlying top navigation instead of stretching toward the status bar.
+ const sheetHeight=Math.round(usable*0.90);
+ const topRadius=radii.fixedModalTop;
+ // Hide the existing main-screen header title AND persistent glass pill while
+ // a FixedModal is present. Keep them mounted and restore after UIKit dismiss.
+ useLayoutEffect(()=>{
+  if(visible&&mounted)setFixedModalHeaderHidden(chromeToken.current,true);
+  else if(!mounted)setFixedModalHeaderHidden(chromeToken.current,false);
+ },[visible,mounted]);
+ useEffect(()=>{
+  const token=chromeToken.current;
+  return ()=>setFixedModalHeaderHidden(token,false);
+ },[]);
  useEffect(()=>{
   if(!mounted)return;
   if(visible){

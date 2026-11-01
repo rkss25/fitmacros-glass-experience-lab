@@ -25,8 +25,9 @@ test('neutral native iOS glass uses system material without opaque white tint',(
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone.tint:undefined\}/);
  assert.match(glass,/canNativeGlass&&!reduced/);
 });
-test('native iOS gets a 90% fixed sheet while web/Android stay at their approved 95%',()=>{
- assert.match(s('src/ui/ModalPresentation.tsx'),/usable\*\(Platform.OS==='ios' \? 0\.90 : 0\.95\)/);
+test('all FixedModal platforms keep 90% height and native header hides centrally',()=>{
+ assert.match(s('src/ui/ModalPresentation.tsx'),/sheetHeight=Math.round\(usable\*0\.90\)/);
+ assert.match(s('src/ui/ModalPresentation.tsx'),/setFixedModalHeaderHidden/);
 });
 test('iOS Widget Manager avoids mixed-driver animated row relocation',()=>{
  const manager=s('src/ui/WidgetManager.tsx');

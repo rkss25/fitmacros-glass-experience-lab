@@ -1,7 +1,7 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
-import {FixedModal} from './ModalPresentation';
+import {FloatingModal} from './ModalPresentation';
 import {DateCalendar} from './DateCalendar';
 import {createSubmissionGate} from './submissionGate';
 import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
@@ -24,6 +24,11 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
  const gate=useRef(createSubmissionGate());
+ useEffect(()=>{
+  if(!visible)return;
+  setSelectedDays([]);setError('');setSaving(false);
+  gate.current=createSubmissionGate();
+ },[visible]);
  const sorted=[...entries].sort((a,b)=>a.createdAt-b.createdAt);
  const count=selectedDays.length*entries.length;
  const dateLabel=new Date(sourceDay+'T12:00:00Z').toLocaleDateString(undefined,{
@@ -35,7 +40,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   catch{setError('Could not copy this day. Try again.');}
   finally{setSaving(false);}
  };
- return <FixedModal visible={visible} title="Copy Day" onClose={()=>{
+ return <FloatingModal variant="bottom-task" visible={visible} title="Copy Day" onClose={()=>{
    if(!gate.current.locked)onClose();
   }} onDismissComplete={onDismissComplete}
   onConfirm={confirm} confirmDisabled={!count||saving}
@@ -89,5 +94,5 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
      ' · '+count+' new '+(count===1?'entry':'entries'))}
    </Text>
   </View>
- </FixedModal>;
+ </FloatingModal>;
 }

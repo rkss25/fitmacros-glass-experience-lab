@@ -14,6 +14,7 @@ import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
+import {useFixedModalHeaderHidden} from './modalChromeVisibility';
 import {NativeHeaderMenu} from './NativeHeaderMenu';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
@@ -184,6 +185,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  registerDismissRecovery:(recover:()=>void)=>void;
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
+ const fixedModalHeaderHidden=useFixedModalHeaderHidden();
  const router=useRouter();
  useAppearance();
  const reduceTransparency=useReduceTransparency();
@@ -296,7 +298,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
+  <Animated.View testID="header-action-pill" pointerEvents={fixedModalHeaderHidden?'none':'auto'} style={[{opacity:fixedModalHeaderHidden?0:1,position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
     borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
     overflow:showNativeActionGlass?'visible':'hidden',
@@ -369,6 +371,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  contextAction?:{label:string;onPress:()=>void};menuActions?:HeaderMenuAction[];
 }){
  const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
+ const fixedModalHeaderHidden=useFixedModalHeaderHidden();
  useEffect(()=>{
   if(!registerHeader)return;
   return registerHeader(route,{onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions});
@@ -379,7 +382,10 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  // Keep reserved subtitle space stable; at rest show only the centered title.
  // Shrinking and tagline reveal use the existing shared scroll progress.
  return <View testID={Platform.OS==='ios'?'native-main-header':'main-screen-header'}
-  style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm,
+  pointerEvents={fixedModalHeaderHidden?'none':'auto'}
+  accessibilityElementsHidden={fixedModalHeaderHidden}
+  importantForAccessibility={fixedModalHeaderHidden?'no-hide-descendants':'auto'}
+  style={{opacity:fixedModalHeaderHidden?0:1,height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm,
     transform:Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
   <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}

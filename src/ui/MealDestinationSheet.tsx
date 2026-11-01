@@ -2,7 +2,8 @@ import React,{useRef,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
 import {Check,ChevronsUpDown} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
-import {FixedModal,FloatingModal} from './ModalPresentation';
+import {FloatingModal} from './ModalPresentation';
+import {SelectionField} from './SelectionField';
 import {DateCalendar} from './DateCalendar';
 import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
@@ -16,8 +17,8 @@ type Props={
  mealOptions?:readonly Meal[];
  onClose:()=>void;onCopy?:(days:string[],meals:Meal[])=>void|Promise<void>;onMove?:(day:string,meal:Meal)=>void|Promise<void>;
 };
-/** One viewport-fixed destination sheet for Copy/Move. Month length changes
- * calendar content only; meal choices use the existing anchored FloatingModal. */
+/** Shared bottom-task FloatingModal for Copy/Move. Native calendar and
+ * selection field share fixed outer geometry and scroll only within the panel. */
 export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,visible=true,onDismissComplete,
  mealOptions=defaultMeals,onClose,onCopy,onMove}:Props){
  const [days,setDays]=useState<string[]>(mode==='move'?[sourceDay]:[]);
@@ -83,7 +84,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
    </View>
   </FloatingModal>;
  return <>
-  <FixedModal visible={visible} onDismissComplete={onDismissComplete} title={title}
+  <FloatingModal variant="bottom-task" visible={visible} onDismissComplete={onDismissComplete} title={title}
    onClose={()=>{if(gate.current.locked)return;setMealPickerOpen(false);onClose();}}
    onConfirm={confirm} confirmDisabled={!valid||saving}
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
@@ -95,9 +96,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
       onChange={nextDays=>{setError('');setDays(nextDays);}}/>
     </View>
     <View testID="destination-meal-group" style={{gap:spacing.xs}}>
-     <View style={{minHeight:48,flexDirection:'row',
-      alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
-      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Destination</Text>
+     <SelectionField label="Destination" testID="destination-selection-field">
       {Platform.OS==='ios'?
        <NativeDestinationMealPicker selectedTitle={selectedTitle??'Choose Meals'}
         selectedMeals={selectedMeals} options={mealOptions}
@@ -113,13 +112,13 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
          <ChevronsUpDown size={17} color={colors.muted}/>
         </MatteAction>
        </View>}
-     </View>
+     </SelectionField>
      <Text testID="destination-count" numberOfLines={2}
       style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>
     </View>
    </View>
-  </FixedModal>
+  </FloatingModal>
   {Platform.OS!=='ios'&&picker}
 
  </>;

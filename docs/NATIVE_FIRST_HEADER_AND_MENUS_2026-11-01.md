@@ -1,3 +1,5 @@
+> **CURRENT SELECTION FIELD OWNER:** [Shared bottom-task and canonical selection menu](SHARED_BOTTOM_TASK_AND_MODAL_CHROME_2026-11-01.md) supersedes old Destination RNHostView trigger mechanics below. One SelectionField card and one native SwiftUI NativeValueMenu owner; former header glass capsule requirements remain unchanged.
+
 # Native-first Liquid Glass — Header, Buttons and Menus (1 November 2026)
 
 **Corrective implementation authority** for iOS header glass and destination dropdown only. The former GlassEffectContainer of separate glass buttons was user-rejected. Status: **SOURCE CANDIDATE / NATIVE BUILD AND DEVICE QA PENDING**.

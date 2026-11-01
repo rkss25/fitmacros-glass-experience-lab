@@ -22,9 +22,10 @@ test('Copy and Move use native SwiftUI Menu with system checkmarks on iOS',()=>{
  const sheet=src('src/ui/MealDestinationSheet.tsx');
  const native=src('src/ui/NativeDestinationMealPicker.ios.tsx');
  assert.match(sheet,/<NativeDestinationMealPicker/);
- assert.match(native,/<Menu label=\{<RNHostView/);
- assert.match(native,/<Toggle key=\{meal\}/);
- assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
+ assert.match(native,/<NativeValueMenu/);
+ const menu=src('src/ui/NativeValueMenu.ios.tsx');
+ assert.match(menu,/<Menu label=\{<HStack/);
+ assert.match(menu,/menuActionDismissBehavior\('disabled'\)/);
  assert.doesNotMatch(native,/<Popover|<FloatingModal|<MatteAction/);
  assert.match(sheet,/\{Platform.OS!=='ios'&&picker\}/);
  assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);

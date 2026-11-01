@@ -18,7 +18,7 @@ test('semantic corner geometry is shared and nested popup corners follow the 6pt
  assert.match(modal,/padding:open\?radii\.floatingInset:spacing\.base/);
  assert.match(modal,/borderTopLeftRadius:topRadius/);
  assert.match(modal,/borderTopRightRadius:topRadius/);
- assert.match(modal,/width\*0\.108/);
+ assert.match(modal,/const topRadius=radii.fixedModalTop/);
  const matte=src('src/ui/MatteAction.tsx');
  assert.match(matte,/surface==='floating'&&indicatorSize===undefined/);
  assert.match(matte,/borderRadius:radii\.floatingOption/);
@@ -63,7 +63,8 @@ test('web, mobile web, PWA and Android glide without fake glass or elastic shape
  assert.doesNotMatch(shell,/scaleX:stretch/);
  assert.match(metric,/Animated\.spring\(slide/);
  assert.doesNotMatch(metric,/segmentStretch/);
- assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
+ assert.doesNotMatch(native,/hidden=\{logging.isOpen\}/);
  assert.doesNotMatch(native,/glassOpacity|SlidingSelectionFill|withSpring|NativeScrubTabs/);
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));

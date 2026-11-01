@@ -87,11 +87,12 @@ test('iOS reordering no longer uses native layout animation alongside animated r
  assert.match(widget,/Animated\.sequence\(\[/);
 });
 
-test('iOS covers header with 96% sheet and web/Android retain 95% height',()=>{
+test('FixedModal is 90% across platforms while header visuals are hidden',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const layout=source('app/_layout.tsx');
  const log=source('src/ui/LoggingModal.tsx');
- assert.match(modal,/Platform.OS==='ios'\?0\.96:0\.95/);
+ assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
+ assert.match(modal,/setFixedModalHeaderHidden/);
  assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
  assert.match(log,/Platform.OS!=='web'\|\|typeof window==='undefined'/);
  assert.match(source('src/ui/GlassSurface.tsx'),/ReflectiveRim/);

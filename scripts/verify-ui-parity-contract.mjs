@@ -74,10 +74,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
   'iOS meal actions must not open a duplicate React Native popup');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Menu label=\{<RNHostView matchContents=\{\{horizontal:false,vertical:true\}\}>/,
-  'iOS destination selection must use a native Menu with shared field label');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/menuActionDismissBehavior\('disabled'\)/,
-  'multi-select Copy must use native Toggle without dismissing on each tap');
+  must('src/ui/NativeDestinationMealPicker.ios.tsx',/<NativeValueMenu/,
+   'Destination must use the canonical native selection menu');
+  must('src/ui/NativeValueMenu.ios.tsx',/menuActionDismissBehavior\('disabled'\)/,
+   'native Copy multiple selection must keep menu open');
  mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover|<FloatingModal|<MatteAction/,
   'iOS destination selection must not render custom rows or a second modal');
  if((src('src/ui/NativeAdaptiveHeader.ios.tsx').match(/glassEffect\(/g)||[]).length!==1)
@@ -90,7 +90,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'iOS header actions must be plain targets inside the shared glass');
  mustNot('src/ui/NativeAdaptiveHeader.ios.tsx',/GlassEffectContainer|glassEffectId|buttonStyle\('glass'\)|buttonBorderShape/,
   'individual glass buttons and merging workarounds are rejected');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/menuStyle\('button'\),buttonStyle\('plain'\),menuIndicator\('hidden'\)/,
+ must('src/ui/NativeValueMenu.ios.tsx',/menuStyle\('button'\),buttonStyle\('plain'\),menuIndicator\('hidden'\)/,
   'native destination picker must use shared field trigger with system menu');
  mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/buttonStyle\('bordered'\)/,
   'native destination field must not regress to bordered button');
@@ -116,12 +116,20 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Go to Date/Move must use native iOS graphical calendar');
  must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/MultiDatePicker\("Destination dates"/,
   'Copy Day/Copy Meal must use native multi-date calendar when linked');
- must('src/ui/MealDestinationSheet.tsx',/>Destination<\/Text>/,
-  'Destination caption must be static beside native value trigger');
- must('src/ui/NativeDestinationMealPicker.ios.tsx',/ChevronsUpDown/,
-  'native Destination value needs compact up/down disclosure');
- must('src/ui/ModalPresentation.tsx',/Platform.OS==='ios'\?0\.96:0\.95/,
-  'native FixedModal must cover underlying persistent header');
+  must('src/ui/MealDestinationSheet.tsx',/<SelectionField label="Destination"/,
+   'Destination must render one canonical card with static label');
+  must('src/ui/NativeValueMenu.ios.tsx',/chevron.up.chevron.down/,
+   'native selection target must include up/down disclosure');
+  must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.round\(usable\*0\.90\)/,
+   'FixedModal must be 90 percent of viewport');
+  must('src/ui/Shell.tsx',/opacity:fixedModalHeaderHidden\?0:1/,
+   'top title and native header pill must hide during FixedModal');
+  must('src/ui/ModalPresentation.tsx',/variant\?:'default'\|'bottom-task'/,
+   'FloatingModal must own bottom-task variant');
+  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/CopyDaySheet.tsx'])
+   must(file,/FloatingModal variant="bottom-task"/,'calendar actions share the new modal');
+  must('src/ui/FormDropdowns.tsx',/<SelectionField label=\{label\}/,
+   'ordinary selects must share the one card component');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/actions=\{\['share','notifications','settings','more'\]\}/,
   'Logs must retain four header shortcuts');

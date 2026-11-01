@@ -16,7 +16,7 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(chrome,/stopOpacity=\{0\}/);
  assert.doesNotMatch(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight:headerHeight\+28\}/);
- assert.match(modal,/usable\*\(Platform\.OS==='ios'\?0\.96:0\.95\)/);
+ assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
 });
 
 test('iOS tabs use system geometry for all four positions',()=>{

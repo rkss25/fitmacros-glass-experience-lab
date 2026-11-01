@@ -1,8 +1,10 @@
 import React,{useRef,useState} from 'react';
-import {Text,View} from 'react-native';
-import {CalendarDays,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
+import {Platform,Text,View} from 'react-native';
+import {ChevronsUpDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
 import {FloatingModal} from './ModalPresentation';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {SelectionField} from './SelectionField';
+import {NativeValueMenu} from './NativeValueMenu';
+import {colors,radii} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FlatIconAction} from './FlatIconAction';
 import type {Rect} from './modalGeometry';
@@ -16,29 +18,34 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
 }){
  const [open,setOpen]=useState(false),[anchor,setAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
+ const displayValue=options.find(option=>option.value===value)?.label??value;
  const show=()=>{
   if(trigger.current?.measureInWindow)trigger.current.measureInWindow((x,y,width,height)=>{
    setAnchor({x,y,width,height});setOpen(true);
   });
   else setOpen(true);
  };
- return <View style={{gap:compact?0:spacing.sm}}>
-  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>{label}</Text>}
-  <View ref={trigger} collapsable={false}>
-  <MatteAction kind="card" immediate testID={testID}
-   label={label+': '+(options.find(x=>x.value===value)?.label??value)}
-   accessibilityState={{expanded:open}} onPress={show}
-   style={{...flatCardSurface,minHeight:compact?52:49,paddingHorizontal:compact?0:14,
-    flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
-   {compact&&<Text style={{fontSize:14,fontWeight:'500',color:colors.ink}}>{label}</Text>}
-   <View style={{flexDirection:'row',alignItems:'center',gap:8}}>
-    <Text style={{fontSize:14,color:colors.muted}}>{options.find(x=>x.value===value)?.label??value}</Text>
-    <ChevronDown size={18} color={colors.muted}/>
-   </View>
-  </MatteAction>
-  </View>
-  <FloatingModal visible={open} onClose={()=>setOpen(false)} placement="anchored"
-   anchorRef={trigger} anchorRect={anchor} estimatedHeight={options.length*49+12}
+ return <View>
+  <SelectionField label={label} compact={compact} testID={testID}>
+   {Platform.OS==='ios'?
+    <NativeValueMenu valueLabel={displayValue} selected={[value]}
+     options={options} onSelect={onChange} accessibilityName={label+': '+displayValue}/>:
+    <View ref={trigger} collapsable={false}>
+     <MatteAction kind="row" immediate
+      label={label+': '+displayValue} accessibilityState={{expanded:open}}
+      onPress={show}
+      style={{minWidth:148,minHeight:44,flexDirection:'row',alignItems:'center',
+       justifyContent:'flex-end',gap:8}}>
+      <Text numberOfLines={1} style={{fontSize:14,color:colors.muted,flexShrink:1}}>
+       {displayValue}
+      </Text>
+      <ChevronsUpDown size={17} color={colors.muted}/>
+     </MatteAction>
+    </View>}
+  </SelectionField>
+  <FloatingModal visible={Platform.OS!=='ios'&&open} onClose={()=>setOpen(false)}
+   placement="anchored" anchorRef={trigger} anchorRect={anchor}
+   estimatedHeight={options.length*49+12}
    testID={testID?testID+'-options':undefined}>
    <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken" pressMode="tap"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
@@ -52,20 +59,19 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
 export function DatePickerField({value,onChange,compact=false}:{value:string;onChange:(date:string)=>void;compact?:boolean}){
  const [open,setOpen]=useState(false),[month,setMonth]=useState(value.slice(0,7));
  const dates=monthCells(month);
- return <View style={{gap:compact?0:spacing.sm}}>
-  {!compact&&<Text style={{fontSize:13,fontWeight:'600',color:colors.ink}}>Date</Text>}
-  <MatteAction testID="food-details-date" kind="card" immediate
-   label={'Choose date, currently '+value}
-   onPress={()=>{setMonth(value.slice(0,7));setOpen(true);}}
-   style={{...flatCardSurface,minHeight:compact?52:49,flexDirection:'row',
-    alignItems:'center',gap:10,paddingHorizontal:compact?0:14}}>
-   {compact?<Text style={{fontSize:14,fontWeight:'500',color:colors.ink,flex:1}}>Date</Text>:
-    <CalendarDays size={18} color={colors.muted}/>}
-   <Text style={{fontSize:14,color:compact?colors.muted:colors.ink,
-    flex:compact?undefined:1}}>{new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
-    month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</Text>
-   <ChevronDown size={18} color={colors.muted}/>
-  </MatteAction>
+ return <View>
+  <SelectionField label="Date" compact={compact} testID="food-details-date">
+   <MatteAction kind="row" immediate label={'Choose date, currently '+value}
+    onPress={()=>{setMonth(value.slice(0,7));setOpen(true);}}
+    style={{minHeight:44,minWidth:148,flexDirection:'row',
+     alignItems:'center',justifyContent:'flex-end',gap:8}}>
+    <Text numberOfLines={1} style={{fontSize:14,color:colors.muted}}>
+     {new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
+      month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
+    </Text>
+    <ChevronsUpDown size={17} color={colors.muted}/>
+   </MatteAction>
+  </SelectionField>
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={360}>
    <View style={{gap:12}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
