@@ -67,7 +67,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'iOS ellipsis must use native system Menu presentation');
  must('src/ui/NativeHeaderMenu.tsx',/from '@expo\/ui\/community\/menu'/,
   'iOS contextual menu must be SwiftUI-backed via SDK58');
- must('src/ui/NativeHeaderMenu.tsx',/items\[index\]\.onPress\(\)/,
+ must('src/ui/NativeHeaderMenu.tsx',/items\[index\]\?\.onPress\(\)/,
   'iOS contextual actions must retain original callbacks');
  must('src/ui/Shell.tsx',/const menuOpen=Platform.OS!=='ios'&&/,
   'the RN popup may only mount outside native iOS');

@@ -20,7 +20,7 @@ test('native action list follows header registration and retains original behavi
  assert.match(native,/id:String\(index\),title:item\.label/);
  assert.match(native,/item\.destructive\?\{attributes:\{destructive:true\}\}/);
  assert.match(native,/event\.nativeEvent\.event/);
- assert.match(native,/items\[index\]\.onPress\(\)/);
+ assert.match(native,/items\[index\]\?\.onPress\(\)/);
  assert.match(shell,/headerSubscribers\.current\.forEach\(listener=>listener\(\)\)/);
  assert.match(shell,/subscribeHeader=\{subscribeHeader\}/);
  for(const item of ["Edit Widgets","Go to Date","Clear Day"])assert.ok(logs.includes("label:'"+item+"'"));

@@ -16,7 +16,7 @@ export function NativeHeaderMenu({items}:{items:HeaderMenuAction[]}){
   onPressAction={event=>{
    const index=Number(event.nativeEvent.event);
    if(Number.isInteger(index)&&index>=0&&index<items.length)
-    items[index].onPress();
+    items[index]?.onPress();
   }}>
   <View testID="native-header-context-menu-trigger" accessibilityRole="button"
    accessibilityLabel="More actions" style={{width:44,height:44,
