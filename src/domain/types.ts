@@ -19,6 +19,8 @@ export type Food = {
   servingGrams?: number;
   /** Personal library update time; reference USDA data does not use this. */
   updatedAt?: number;
+  /** Original creation instant, absent for legacy personal foods. */
+  createdAt?: number;
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
 export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number;

@@ -7,11 +7,11 @@ test('four native tabs plus a distinct neutral glass Log action',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.match(tabs,/hidden=\{logging.isOpen\}/);
+ assert.match(tabs,/minimizeBehavior="never"/);
  assert.match(tabs,/colors\.accent/);
  assert.doesNotMatch(tabs,/nativeChrome|FitmacrosBottomChrome|BottomAccessory|prominent/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.match(src('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.match(src('app/(main)/log.tsx'),/logging.openAfterTabReturn\(\)/);
  assert.match(src('app/(main)/log.tsx'),/router.replace\(lastRoute\)/);
  assert.match(src('app/settings-hub.tsx'),/MoreSheetContent onNavigate/);
  assert.match(src('app/simulator.tsx'),/onBack/);
@@ -23,7 +23,7 @@ test('contextual header actions map to the existing real behavior',()=>{
  assert.match(shell,/Icon:Ellipsis/);
  assert.match(shell,/header-context-menu/);
  assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
- assert.match(src('src/ui/NativeHeaderMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
  for(const label of ['Go to Date','Clear Day'])assert.ok(logs.includes("label:'"+label+"'"));
  assert.match(logs,/logs-clear-day-confirmation/);
  assert.match(logs,/deleteEntries\(entries.map\(entry=>entry.id\)\)/);

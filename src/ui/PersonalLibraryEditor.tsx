@@ -49,7 +49,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   [...recipeOptions,...searchFoods(rawSources,query,40)].slice(0,40):
   searchFoods(sources,query,40),[type,query,recipeOptions,rawSources,sources]);
  const draft:LibraryCollection={id:id??'',name,kind:type,ingredients:parts,
-  updatedAt:currentCollection?.updatedAt??0};
+  updatedAt:currentCollection?.updatedAt??0,createdAt:currentCollection?.createdAt};
  const computed=useMemo(()=>collectionAsFood({
   id:id??'',name,kind:type,ingredients:parts,updatedAt:0
  },rawSources,collections),[name,parts,rawSources,collections,type,id]);
@@ -81,11 +81,13 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    const updated:Food={...(currentFood??{id:'personal-food-'+Date.now()+'-'+Math.random().toString(36).slice(2),
     name:'',subtitle:'Custom food',source:'Personal food',sourceUrl:'',barcode:null,per100:{}}),
     name:name.trim(),per100:{...currentFood?.per100,...per100},defaultLogAmount:amount,
-    source:'Personal food',subtitle:'Your food',curated:true,updatedAt:Date.now()};
+    source:'Personal food',subtitle:'Your food',curated:true,
+     createdAt:currentFood?.createdAt??(!currentFood?Date.now():undefined),updatedAt:Date.now()};
    onSaveFood(updated);
   }else{
    onSaveCollection({...draft,id:id??'personal-'+type+'-'+Date.now()+'-'+Math.random().toString(36).slice(2),
-    name:name.trim(),updatedAt:Date.now()});
+    name:name.trim(),createdAt:currentCollection?.createdAt??(!currentCollection?Date.now():undefined),
+     updatedAt:Date.now()});
   }
   onClose();
  };

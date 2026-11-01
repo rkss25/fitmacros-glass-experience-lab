@@ -1,6 +1,6 @@
 import React from 'react';
 import {Pressable,Text,View} from 'react-native';
-import {ArrowLeft} from 'lucide-react-native';
+import {ArrowLeft,Plus} from 'lucide-react-native';
 import {GlassControl} from './GlassSurface';
 import {colors,spacing} from './tokens';
 import {pressFeedback} from './interactionMotion';
@@ -8,7 +8,7 @@ import {pressFeedback} from './interactionMotion';
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
 export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
  title:string;onBack:()=>void;progress?:number;backPreviewLabel?:string;
- action?:{label:string;onPress:()=>void;testID?:string};
+ action?:{label:string;onPress:()=>void;testID?:string;icon?:'plus'};
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
@@ -22,7 +22,10 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
     fontSize:23-5*p,fontWeight:'600',color:colors.ink,textAlign:'center',
     transform:[{translateY:-5*p}]}}>{title}</Text>
   </View>
-  {action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
+  {action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
+   onPress={action.onPress} style={{width:44,height:44}}>
+   <Plus size={23} color={colors.ink}/>
+  </GlassControl>:action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
    onPress={action.onPress} style={({pressed})=>[{minWidth:44,minHeight:44,
     paddingHorizontal:spacing.xs,alignItems:'center',justifyContent:'center'},
     pressFeedback(pressed,'control')]}>

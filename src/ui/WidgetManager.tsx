@@ -8,6 +8,7 @@ import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardFill,fixedModalCardSurface} from './tokens';
 import {MatteAction} from './MatteAction';
+import {sharedListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
@@ -192,7 +193,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}
-       style={{minHeight:54,flexDirection:'row',alignItems:'center',gap:spacing.sm,borderTopWidth:index?1:0,borderTopColor:colors.line}}>
+       style={{...sharedListRowStyle(index,'compact'),minHeight:54,paddingHorizontal:0,gap:spacing.sm}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>

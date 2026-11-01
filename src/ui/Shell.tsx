@@ -193,13 +193,19 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  // Keep this Animated.Value and the GlassView mounted while the active route changes.
  // This animates the geometry of ONE right-anchored glass object, not independent pills.
  const [glassWidth]=useState(()=>new Animated.Value(headerPillWidth(actions.length||1)));
+ const [renderedActions,setRenderedActions]=useState<HeaderAction[]>(actions);
+ const previousWidth=useRef(pillWidth);
  useEffect(()=>{
   if(!actions.length)return;
-  const animation=Animated.spring(glassWidth,{toValue:pillWidth,stiffness:210,damping:25,mass:1,
-   overshootClamping:true,useNativeDriver:false});
-  animation.start();
+  // Collapse removes surplus glyphs before the surface narrows; expansion reveals
+  // them once the surface has settled. No glyph can outrun the native glass.
+  if(pillWidth<=previousWidth.current)setRenderedActions(actions);
+  previousWidth.current=pillWidth;
+  const animation=Animated.spring(glassWidth,{toValue:pillWidth,stiffness:300,damping:19,mass:1,
+   overshootClamping:false,useNativeDriver:false});
+  animation.start(({finished})=>{if(finished)setRenderedActions(actions);});
   return ()=>animation.stop();
- },[glassWidth,pillWidth,actions.length]);
+ },[glassWidth,pillWidth,pathname]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
@@ -269,7 +275,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   {action:'configure',label:'Configure Outlook',Icon:Settings2},
   {action:'create',label:'Create in Library',Icon:SquarePen}
  ];
- const buttons=allButtons.filter(button=>actions.includes(button.action));
+ const buttons=allButtons.filter(button=>renderedActions.includes(button.action));
  const renderButton=({action,label,Icon}:{action:HeaderAction;label:string;Icon:LucideIcon})=>
   (action==='more'||action==='create')&&Platform.OS==='ios'?
    <NativeHeaderMenu key={action} items={menuItems} trigger={action==='create'?'create':'more'}/>:
@@ -290,7 +296,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
-   right,width:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
+   right,width:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden',
    transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?

@@ -16,8 +16,8 @@ test('center Log is a proper modal-launching route and restores the last screen'
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('app/(main)/log.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(tabs,/hidden=\{logging.isOpen\}/);
- assert.match(log,/logging.open\(\)/);
+ assert.match(tabs,/minimizeBehavior="never"/);
+ assert.match(log,/logging.openAfterTabReturn\(\)/);
  assert.match(log,/router.replace\(lastRoute\)/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(shell,/<PersistentBottomNav\/>/);

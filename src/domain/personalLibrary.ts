@@ -14,6 +14,7 @@ export type LibraryKind='recipe'|'meal';
 export type LibraryIngredient={foodId:string;grams:number;recipeId?:never}|{recipeId:string;grams:number;foodId?:never};
 export type LibraryCollection={
  id:string;name:string;kind:LibraryKind;ingredients:LibraryIngredient[];updatedAt:number;
+ createdAt?:number;
 };
 
 /** Composition is derived from referenced definitions. A recipe is never a meal's

@@ -35,7 +35,7 @@ test('protected navigation/modal/glass contracts remain distinct from secondary-
  const more=src('src/ui/MoreSheetContent.tsx');
  const route=src('app/settings-hub.tsx');
  assert.match(settings,/kind="row" immediate label=\{title\}/);
- assert.match(more,/<MatteAction key=\{route\} label=\{'Open '\+label\} kind="row" feedback="darken" immediate/);
+ assert.match(more,/<ListRow/);
  assert.match(route,/<MoreSheetContent onNavigate=\{route=>router\.push\(route\)\}\/>/);
  assert.doesNotMatch(settings,/useMattePress|usePressPop|<GlassSurface/);
 });

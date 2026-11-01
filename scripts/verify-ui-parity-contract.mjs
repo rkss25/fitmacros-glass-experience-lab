@@ -55,11 +55,12 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    errors.push('missing native tab '+name);
  if(/prominent|nativeChrome|BottomAccessory|FitmacrosBottomChrome/.test(nativeTabSource))
   errors.push('no custom tab bar, prominent action or separate accessory');
- must('app/(main)/_layout.ios.tsx',/hidden=\{logging.isOpen\}/,
-  'native tab bar must hide while Log Food modal is open');
+ mustNot('app/(main)/_layout.ios.tsx',/hidden=\{logging.isOpen\}/,
+  'native tabs must not disappear when Log Food opens');
  must('app/(main)/log.tsx',/isFocused/,'Plus must wait for native tab focus');
  must('app/(main)/log.tsx',/router.replace\(lastRoute\)/,'Plus must restore previous destination');
- must('app/(main)/log.tsx',/logging.open\(\)/,'Plus must open existing modal');
+ must('app/(main)/log.tsx',/logging.openAfterTabReturn\(\)/,
+  'Plus must present Log Food after restoring the previous tab');
  must('app/settings-hub.tsx',/MoreSheetContent onNavigate/,'Settings must preserve the former More destinations');
  must('src/ui/Shell.tsx',/Icon:SlidersHorizontal/,'Outlook must use Lucide SlidersHorizontal');
  must('src/ui/Shell.tsx',/Icon:Ellipsis/,'header menu must use Lucide Ellipsis');
@@ -67,8 +68,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'one-action header must be a 44pt glass circle');
  must('src/ui/Shell.tsx',/Animated.spring\(glassWidth,\{toValue:pillWidth/,
   'the same mounted header glass must morph fluidly');
- must('src/ui/NativeMealActionMenu.ios.tsx',/shouldOpenOnLongPress=\{shouldOpenOnLongPress\}/,
-  'native meal actions must support both tap Menu and hold ContextMenu');
+ must('src/ui/Shell.tsx',/overshootClamping:false,useNativeDriver:false/,
+  'header spring must retain an unclamped settling response');
+ must('src/ui/NativeMealActionMenu.ios.tsx',/longPress=\{shouldOpenOnLongPress\}/,
+  'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
   'iOS meal actions must not open a duplicate React Native popup');
  must('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover isPresented=\{visible&&open\}/,
@@ -77,10 +80,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native destination picker must preserve Copy multi-select content');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
   'iOS ellipsis must use native system Menu presentation');
- must('src/ui/NativeHeaderMenu.tsx',/from '@expo\/ui\/community\/menu'/,
-  'iOS contextual menu must be SwiftUI-backed via SDK58');
- must('src/ui/NativeHeaderMenu.tsx',/items\[index\]\?\.onPress\(\)/,
-  'iOS contextual actions must retain original callbacks');
+ must('src/ui/NativeActionMenu.tsx',/from '@expo\/ui\/community\/menu'/,
+  'all native action menus must share SDK58 SwiftUI presentation');
+ must('src/ui/NativeActionMenu.tsx',/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/,
+  'native menu actions must call the original callbacks exactly once');
  must('src/ui/Shell.tsx',/const menuOpen=Platform.OS!=='ios'&&/,
   'the RN popup may only mount outside native iOS');
  mustNot('src/ui/Shell.tsx',/NativeDetachedLogAction/,'no detached Plus may mount');
@@ -126,6 +129,9 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'fallback selected tab icon must use blue accent while Plus stays neutral');
  must('src/ui/Shell.tsx',/color:active===item.route\?colors\.accent:colors\.ink/,
   'fallback selected tab label must use blue accent');
+ must('src/ui/SharedList.tsx',/export function ListRow/,'Library and Settings must use shared row design');
+ must('src/ui/ModalPresentation.tsx',/paddingTop:contentInset,flexGrow:1/,
+  'FixedModal content must extend through its full viewport');
  must('src/ui/GlassSurface.tsx',/nativeGrowth:!canNativeGlass\|\|reducedTransparency/,
   'native glass press effects must be owned by the real GlassView material');
  must('src/ui/GlassSurface.tsx',/<Pressable testID=\{testID\} accessibilityRole="button"/,
@@ -156,8 +162,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'retired native experiments must not remain in Pages');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'internal reorder row must remain rectangular; outer card owns rounding');
- must('src/ui/WidgetManager.tsx',/borderTopWidth:index>0\?1:0,borderTopColor:colors\.line/,
-  'inner item dividers must be straight');
+ must('src/ui/WidgetManager.tsx',/sharedListRowStyle\(index,'compact'\)/,
+  'manager rows must reuse the canonical list density and straight dividers');
  mustNot('src/ui/WidgetManager.tsx',
   /style=\{\[style,\{borderRadius:\d+,overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'rounded per-row Widget Manager clips reintroduced');

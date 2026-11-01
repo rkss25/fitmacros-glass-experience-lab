@@ -6,11 +6,12 @@ const src=(path:string)=>readFileSync(path,'utf8');
 
 test('Library uses the approved Foods, Recipes and Meals icons without duplicating mappings',()=>{
  const library=src('app/(main)/library.tsx');
- assert.match(library,/import \{Apple,ChevronRight,CookingPot,Plus,UtensilsCrossed\} from 'lucide-react-native'/);
+ assert.match(library,/import \{Apple,CookingPot,UtensilsCrossed\} from 'lucide-react-native'/);
  assert.match(library,/const categoryIcon=\{Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed\}/);
  assert.doesNotMatch(library,/BookOpen|NotebookPen|Foods:Carrot/);
  assert.match(library,/const Icon=categoryIcon\[kind\]/);
- assert.match(library,/<Icon size=\{23\} color=\{colors\.accent\}\/>/);
+ assert.match(library,/<ListRow key=\{kind\} index=\{index\}/);
+ assert.match(src('src/ui/SharedList.tsx'),/size=\{23\} color=\{iconColor\?\?colors.accent\}/);
 });
 
 test('all vitamin and mineral metric glyph consumers share the approved Pill and Atom roles',()=>{

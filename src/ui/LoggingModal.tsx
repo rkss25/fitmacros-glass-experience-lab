@@ -1,7 +1,7 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
 import {Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
-import {useRouter} from 'expo-router';
+import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
 import {collectionAsFood} from '../domain/personalLibrary';
@@ -28,13 +28,14 @@ type SpeechRecognizer={
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type LibraryTab='fitmacros'|'mine';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;close:()=>void;isOpen:boolean};
+type LoggingContextType={open:(start?:Start)=>void;openAfterTabReturn:()=>void;close:()=>void;isOpen:boolean};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 export function LoggingProvider({children}:{children:React.ReactNode}){
- const router=useRouter(),{state,addEntry}=useDemo();
+ const router=useRouter(),pathname=usePathname(),{state,addEntry}=useDemo();
+ const [returnPending,setReturnPending]=useState(false);
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -74,6 +75,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
   setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setOpen(true);
  };
+ // NativeTabs tabPress cannot prevent selection in SDK 58. Restore the previous
+ // tab FIRST and present the sheet only after its route is active. This avoids
+ // opening a Modal while the tab navigator is switching screens.
+ React.useEffect(()=>{
+  if(!returnPending||pathname==='/log')return;
+  setReturnPending(false);
+  start();
+ },[returnPending,pathname]);
  const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
   if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
   setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);if(fromCamera)closeCameraTo('review');else setScreen('review');setMessage('');};
@@ -131,7 +140,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   items.forEach((part,i)=>addEntry(makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i)));
   hide();router.replace({pathname:'/today',params:{day}});
  };
- return <Context.Provider value={{open:start,close:hide,isOpen:open}}>{children}
+ return <Context.Provider value={{open:start,openAfterTabReturn:()=>setReturnPending(true),close:hide,isOpen:open}}>{children}
   <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'&&(!nativeIos||voicePhase==='idle')}
     onDismissComplete={()=>{
      if(nativeIos&&cameraPhase==='waiting')setCameraPhase('presented');

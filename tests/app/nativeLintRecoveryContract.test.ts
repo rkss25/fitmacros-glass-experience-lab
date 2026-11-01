@@ -28,6 +28,6 @@ test('lint hotfix retains one five-position native glass bar with an in-bar Plus
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
- assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.open\(\)/);
+ assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.openAfterTabReturn\(\)/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four navigable destinations and one in-bar Log action.
 });

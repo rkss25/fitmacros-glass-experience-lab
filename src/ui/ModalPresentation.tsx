@@ -267,8 +267,9 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      elevation:isDark?10:0,
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:radii.fixedModalTop,
-      borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden',paddingBottom:Math.max(insets.bottom,8)}}>
+      borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      style={{flex:1}} contentInsetAdjustmentBehavior="never"
       scrollEventThrottle={16}
       onScroll={e=>{
        const y=e.nativeEvent.contentOffset.y;
@@ -278,9 +279,10 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
        setBlurOffset(previous=>previous===nativeBlur?previous:nativeBlur);
        setScrollAtTop(y<=1);
       }}
-      contentContainerStyle={{paddingHorizontal:spacing.screen,paddingBottom:spacing.lg,
-       paddingTop:contentInset}}>{children}</ScrollView>:
-      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:spacing.sm,paddingTop:contentInset}}>{children}</View>}
+      contentContainerStyle={{paddingHorizontal:spacing.screen,
+       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
+       paddingTop:contentInset,flexGrow:1}}>{children}</ScrollView>:
+      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:Math.max(insets.bottom,8)+spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
       <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight+16:headerHeight+28}
         strength={scrollBlurStrength(blurOffset,0,24)}/>

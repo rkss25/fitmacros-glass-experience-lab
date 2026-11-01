@@ -9,7 +9,7 @@ test('native iOS owns four system destinations without custom tab lens',()=>{
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
@@ -62,7 +62,7 @@ test('web and Android use the shared four-position bar and preserve metric perio
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/Icon:SlidersHorizontal/);
- assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
+ assert.match(shell,/if\(isAction\)\{logging.openAfterTabReturn\(\);return;\}/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });

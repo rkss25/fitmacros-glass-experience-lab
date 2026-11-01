@@ -1,8 +1,8 @@
 import React from 'react';
 import {Text,View} from 'react-native';
-import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical,ChevronRight} from 'lucide-react-native';
-import {MatteAction} from './MatteAction';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
+import {ListGroup,ListRow} from './SharedList';
+import {colors,spacing} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
 type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
@@ -20,19 +20,11 @@ const resources:MoreRow[]=[
 export function MoreSheetContent({onNavigate}:{onNavigate:(route:MoreDestination)=>void}){
  const group=(title:string,rows:MoreRow[])=><View style={{gap:11}} key={title}>
   <Text style={{fontSize:13,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
-  <View style={{...flatCardSurface,borderRadius:radii.card,overflow:'hidden'}}>
-   {rows.map(({title:label,subtitle,route,Icon},i)=><MatteAction key={route} label={'Open '+label} kind="row" feedback="darken" immediate
-    testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}
-    style={{minHeight:68,paddingHorizontal:16,paddingVertical:12,flexDirection:'row',
-     alignItems:'center',gap:13,borderTopWidth:i?1:0,borderTopColor:colors.line}}>
-    <Icon size={22} color={colors.ink}/>
-    <View style={{flex:1,gap:3}}>
-     <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
-     <Text style={{fontSize:13,color:colors.muted,lineHeight:18}}>{subtitle}</Text>
-    </View>
-    <ChevronRight size={18} color={colors.quiet}/>
-   </MatteAction>)}
-  </View>
+  <ListGroup>
+   {rows.map(({title:label,subtitle,route,Icon},index)=><ListRow
+    key={route} label={label} subtitle={subtitle} Icon={Icon} iconColor={colors.ink}
+    index={index} testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}/>)}
+  </ListGroup>
  </View>;
  return <View style={{gap:spacing.lg,paddingBottom:spacing.lg}}>
   {group('Account & Preferences',account)}

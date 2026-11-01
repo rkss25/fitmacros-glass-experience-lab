@@ -7,7 +7,7 @@ const src=(p:string)=>readFileSync(p,'utf8');
 test('real iOS native tab bar contains four system-managed destinations',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{logging.isOpen\}>/);
+ assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never">/);
  for(const key of ['today','insights','log','outlook','library'])
   assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'"'));
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);

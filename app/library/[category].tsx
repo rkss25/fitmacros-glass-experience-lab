@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
 import {ChevronRight} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';

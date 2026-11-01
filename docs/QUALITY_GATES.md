@@ -1,5 +1,8 @@
 # Glass Lab — Quality Gates
 
+> **CURRENT CORRECTIVE AUTHORITY (1 November 2026):** [Native Glass and Library System](NATIVE_GLASS_LIBRARY_CORRECTIVE_2026-11-01.md). One persistent coordinated header, one native action menu owner, reliable press feedback, improved Plus navigation/modal sequencing, canonical Library lists and createdAt recents, and full-height FixedModal scrolling. Older contradictory directives below are historical; preserve approved 5-tab navigation, blue accent and functional parity. Native device QA is still pending.
+
+
 > **CURRENT FLOATING LIQUID GLASS CORRECTIVE (1 November 2026):** The shared header is ONE right-anchored native-glass object that morphs from a 44×44 circle (one action) to a 209×44 four-action capsule using the existing native material and animated geometry. Meal bulk actions use native SwiftUI Menu on iOS, held-entry actions use native ContextMenu, and destination meal selection uses an anchored native Popover preserving Copy multi-select and Move single-select. Android/web/PWA retain current fallback menus. Do not infer physical-device validation from these source changes. See [native floating menu corrective](NATIVE_FLOATING_MENU_AND_HEADER_MORPH_2026-11-01.md).
 
 

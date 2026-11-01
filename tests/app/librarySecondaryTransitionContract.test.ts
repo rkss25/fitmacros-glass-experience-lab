@@ -22,7 +22,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  const shell=source('src/ui/Shell.tsx');
  assert.match(detail,/<Shell active="\/library" stickyHeader=\{progress=><PageHeader/);
  assert.match(detail,/title=\{kind\} onBack=\{back\} backPreviewLabel="Library"/);
- assert.match(detail,/action=\{\{label:'Create',onPress:create,testID:'library-create'\}\}/);
+ assert.match(detail,/action=\{\{label:'Create',onPress:create,testID:'library-create',icon:'plus'\}\}/);
  assert.match(page,/testID=\{action.testID\}/);
  assert.doesNotMatch(detail,/<ScreenHeader|contextAction=|<PersistentBottomNav/);
  assert.match(page,/justifyContent:'center',alignItems:'center'/);
@@ -46,7 +46,7 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onSaveCollection=\{saveUserCollection\}/);
  assert.match(host,/onDeleteFood=\{deleteUserFood\}/);
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
- assert.match(detail,/No \{kind\.toLowerCase\(\)\} yet/);
+ assert.match(detail,/<ListEmptyState title=\{'No '\+kind\}/);
 });
 
 test('all secondary page routes consume the same transition preset, including Library',()=>{

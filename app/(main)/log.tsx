@@ -16,8 +16,8 @@ export default function LogActionRoute(){
   if(!isFocused){handledThisFocus.current=false;return;}
   if(handledThisFocus.current)return;
   handledThisFocus.current=true;
+  logging.openAfterTabReturn();
   router.replace(lastRoute);
-  if(!logging.isOpen)logging.open();
  },[isFocused,router,lastRoute,logging]);
  return null;
 }
