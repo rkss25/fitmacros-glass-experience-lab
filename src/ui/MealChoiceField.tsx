@@ -14,9 +14,11 @@ type Props={
  multiple:boolean;allowAll?:boolean;visible:boolean;
  onSelect:(value:Choice)=>void;testID?:string;
 };
-/** Single field/menu owner for Copy Food, Copy Meal, Move and Copy Day.
- * The All Meals command selects or clears the available source meals; it
- * is never itself a destination meal or a persisted meal category.
+/** Canonical meal chooser for Copy Food/Meal, Move Food/Meal and Copy Day.
+ * One SelectionField, one option list, one iOS NativeValueMenu renderer,
+ * and one web/Android anchored FloatingModal renderer. Only the caller's
+ * options and selection mode differ. All Meals is a source-filter shortcut,
+ * never a destination or stored meal category.
  */
 export function MealChoiceField({label,options,selected,multiple,
  allowAll=false,visible,onSelect,testID}:Props){
@@ -27,7 +29,7 @@ export function MealChoiceField({label,options,selected,multiple,
   allowAll&&allSelected?'All Meals':selected.length===1?(selected[0]??'Choose Meals'):
   selected.length+' meals';
  const choices:{value:Choice;label:string}[]=[
-  ...(allowAll?[{value:'__all' as const,label:'All Meals'}]:[]),
+  ...(allowAll&&options.length>0?[{value:'__all' as const,label:'All Meals'}]:[]),
   ...options.map(value=>({value,label:value}))
  ];
  const chosen:Choice[]=[...selected,...(allowAll&&allSelected?['__all' as const]:[])];

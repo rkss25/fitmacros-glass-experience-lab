@@ -1,5 +1,5 @@
 import {useWindowDimensions} from 'react-native';
-import {Button,HStack,Host,Image,Menu,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
+import {Button,HStack,Host,Image,Menu,Text as SwiftText} from '@expo/ui/swift-ui';
 import {accessibilityLabel,buttonStyle,frame,menuActionDismissBehavior,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 
@@ -8,9 +8,9 @@ type Props<T extends string>={
  valueLabel:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
  multiple?:boolean;onSelect:(value:T)=>void;accessibilityName:string;
 };
-/** Canonical native iOS trailing value menu. Pure SwiftUI label prevents
- * an independently measured React Native label from leaving its card.
- * Parent SelectionField draws the one unified card and static field title.
+/** Canonical native value menu. Single and multi use identical Button rows
+ * and system checkmarks. Selection mode changes dismissal, not presentation.
+ * Parent SelectionField owns the single outline card and field title.
  */
 export function NativeValueMenu<T extends string>({valueLabel,selected,options,
  multiple=false,onSelect,accessibilityName}:Props<T>){
@@ -23,13 +23,10 @@ export function NativeValueMenu<T extends string>({valueLabel,selected,options,
    </HStack>}
    modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden'),
     frame({width:controlWidth,height:44,alignment:'trailing'}),accessibilityLabel(accessibilityName)]}>
-   {options.map(option=>multiple?
-    <Toggle key={option.value} label={option.label} isOn={selected.includes(option.value)}
-     onIsOnChange={()=>onSelect(option.value)}
-     modifiers={[menuActionDismissBehavior('disabled')]}/>:
-    <Button key={option.value} label={option.label}
-     systemImage={selected.includes(option.value)?'checkmark':undefined}
-     onPress={()=>onSelect(option.value)}/>)}
+   {options.map(option=><Button key={option.value} label={option.label}
+    systemImage={selected.includes(option.value)?'checkmark':undefined}
+    modifiers={[menuActionDismissBehavior(multiple?'disabled':'enabled')]}
+    onPress={()=>onSelect(option.value)}/>)}
   </Menu>
  </Host>;
 }

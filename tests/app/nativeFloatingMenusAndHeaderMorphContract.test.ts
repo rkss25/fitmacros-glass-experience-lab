@@ -43,8 +43,8 @@ test('Destination choices share native Menu with source meal filter',()=>{
  const valueMenu=src('src/ui/NativeValueMenu.ios.tsx');
  assert.match(valueMenu,/<Menu label={\s*<HStack/);
  assert.match(valueMenu,/chevron.up.chevron.down/);
- assert.match(valueMenu,/<Toggle key={option.value}/);
- assert.match(valueMenu,/menuActionDismissBehavior\('disabled'\)/);
+ assert.doesNotMatch(valueMenu,/<Toggle|onIsOnChange/);
+ assert.match(valueMenu,/menuActionDismissBehavior\(multiple\?'disabled':'enabled'\)/);
  assert.match(valueMenu,/<Button key={option.value} label={option.label}/);
  assert.doesNotMatch(field,/setTimeout|Animated\./);
 });

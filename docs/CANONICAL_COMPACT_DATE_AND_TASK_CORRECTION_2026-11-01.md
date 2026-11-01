@@ -9,6 +9,12 @@
 - Total and its inline expanded food list always reflect the currently selected source entries. Confirm requires at least one selected source entry and a destination date; submission gate prevents duplicate taps.
 - Copy Day never remaps destination meal categories.
 
+## Canonical meal-selection owner (approved follow-up)
+- `MealChoiceField` is the single meal-specific selector used by Copy Food, Copy Meal, Move Food, Move Meal and Copy Day. It owns one `SelectionField`, the options, selected state, and web/Android anchored fallback.
+- On iOS all meal selectors reuse the generic `NativeValueMenu`. All menu options render the same SwiftUI `Button` row and optional native checkmark. Single selection closes; multiple selection stays open through the supported system dismissal modifier. No alternate Toggle menu style for Copy Day or Copy Meal.
+- Source Meals intentionally offers All Meals plus **only meals actually logged** on the source day. Destination deliberately offers all four valid target categories. This data difference never justifies different row styling, card geometry, checkmarks or feedback.
+- Delete unused `NativeDestinationMealPicker` native/fallback adapters; do not introduce another dropdown or alter the calendar/modal sizing as part of this approved focused change.
+
 ## Other date-task locks
 - Copy Food and Copy Meal always show Destination and allow one or more target meals. Move shows one destination. This behavior is different from Copy Day filtering.
 - The native iOS date bridge and web/Android fallback use a single 42-day grid with direct month/year navigation. Selecting a displayed month or year changes the visible month but does not commit a date.

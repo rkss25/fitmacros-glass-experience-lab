@@ -1,3 +1,5 @@
+> **1 November 2026 — canonical meal selector follow-up:** Retired unused `NativeDestinationMealPicker.ios.tsx` and `.tsx` adapters. All Copy/Move/Copy Day meal choices now use one `MealChoiceField` plus `NativeValueMenu` with identical Button/checkmark rows for single/multi on iOS; only native dismissal and caller options vary. Existing web/Android anchored fallback retained; tests guard against duplicated owners. Calendar and modal geometry are not changed by this follow-up.
+
 > **1 November 2026 task recovery:** Removed the opaque bottom-task tab-bar cover, divergent bulk-Copy Destination suppression, alternate View Details presentation, bespoke red Clear Day action and no-scroll task constraint. Consolidated meal selection into one shared field for Copy Food/Meal/Day and Move; retained canonical Expo NativeTabs owner and date bridge. Updated the conflicting contract assertions. Older entries below are history; actual runtime device verification is outstanding.
 
 # Phase 0 cleanup ledger (preflight 20 October 2026)
