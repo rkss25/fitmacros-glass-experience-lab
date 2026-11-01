@@ -27,10 +27,10 @@ test('all four tasks share the calendar and direct month/year selection',()=>{
  const ios=src('src/ui/DateCalendar.ios.tsx');
  const fallback=src('src/ui/DateCalendarFallback.tsx');
  assert.match(ios,/requireNativeViewManager<CalendarViewProps>\('FitmacrosCalendar'\)/);
- assert.match(swift,/ForEach\(Array\(visibleDates.enumerated\(\)\)/);
- assert.match(swift,/Picker\("Year", selection: yearBinding\)/);
- assert.match(swift,/Picker\("Month", selection: monthBinding\)/);
- assert.match(swift,/Circle\(\)\.fill\(blue\)/);
+ assert.match(swift,/MultiDatePicker/);
+ assert.match(swift,/DatePicker/);
+ assert.match(swift,/datePickerStyle/);
+ assert.doesNotMatch(swift,/LazyVGrid|visibleDates|yearBinding/);
  assert.match(fallback,/monthCells\(month\)/);
  assert.match(fallback,/calendar-direct-month-year-chooser/);
  for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx',
@@ -40,7 +40,7 @@ test('Total expands inline and source data is untouched',()=>{
  const copy=src('src/ui/CopyDaySheet.tsx');
  const bulk=src('src/domain/mealBulk.ts');
  const summary=src('src/ui/LogTaskSummary.tsx');
- assert.match(copy,/<LogTaskTotal entries=\{source\}/);
+ assert.match(copy,/<LogTaskTotal entries=/);
  assert.match(summary,/testID="task-source-total"/);
  assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
  assert.match(summary,/accessibilityState=\{\{expanded\}\}/);

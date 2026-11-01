@@ -43,20 +43,22 @@ type FloatingProps={
  variant?:'default'|'bottom-task';
  onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
- maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
+ maxWidth?:number;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
  /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
  embedded?:boolean;
 };
 export function FloatingModal({visible,title,onClose,children,variant='default',
  onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
- placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
+ placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,scrollToEndSignal=0,testID,
  titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
  const [appearScale]=useState(()=>new Animated.Value(1));
  const [scrollAtTop,setScrollAtTop]=useState(true);
+ const taskScrollRef=useRef<ScrollView>(null);
+ const lastScrollRequest=useRef(0);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const [closing,setClosing]=useState(false);
  useEffect(()=>{
@@ -142,12 +144,17 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- // Content-driven task: the calendar remains compact, while large previews
- // scroll inside the same glass surface beneath an always-visible header.
+ // Fixed-geometry calendar task: expansion changes scroll content, not frame.
  const taskWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const taskRadius=radii.floating;
- const taskMaxHeight=Math.max(240,height-insets.top-insets.bottom-16);
- const taskContentMaxHeight=Math.max(140,taskMaxHeight-88);
+ const taskRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
+ const taskHeight=Math.min(height-insets.top-insets.bottom-16,
+  Math.max(450,Math.round(height*0.76)));
+ const handleTaskContentSize=()=>{
+  if(scrollToEndSignal>lastScrollRequest.current){
+   lastScrollRequest.current=scrollToEndSignal;
+   taskScrollRef.current?.scrollToEnd({animated:true});
+  }
+ };
  const taskBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
@@ -155,12 +162,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    style={{position:'absolute',top:0,left:0,right:0,bottom:0,
     backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
   <Animated.View testID={testID??'floating-bottom-task'} style={{
-   width:taskWidth,maxHeight:taskMaxHeight,
+   width:taskWidth,height:taskHeight,
    borderRadius:taskRadius,borderCurve:'continuous',overflow:'hidden',
    transform:[{translateY:entrance}]}}>
    <GlassSurface variant="popup" radius={taskRadius}
-    style={{width:'100%',maxHeight:taskMaxHeight,borderRadius:taskRadius,borderCurve:'continuous'}}>
-    <View style={{maxHeight:taskMaxHeight,paddingTop:12,paddingHorizontal:spacing.md,
+    style={{width:'100%',height:taskHeight,borderRadius:taskRadius,borderCurve:'continuous'}}>
+    <View style={{height:taskHeight,paddingTop:12,paddingHorizontal:spacing.md,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
      <View testID="bottom-task-header" style={{height:56,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
@@ -174,8 +181,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
        <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
       </GlassControl>:<View style={{width:44,height:44}}/>}
      </View>
-     <ScrollView testID="bottom-task-scroll-content" keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false} style={{flexShrink:1,maxHeight:taskContentMaxHeight}}
+     <ScrollView ref={taskScrollRef} testID="bottom-task-scroll-content"
+      keyboardShouldPersistTaps="handled" onContentSizeChange={handleTaskContentSize}
+      showsVerticalScrollIndicator={false} style={{flex:1,minHeight:0}}
       contentContainerStyle={{paddingBottom:spacing.sm}}>
       {children}
      </ScrollView>

@@ -74,12 +74,6 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
   'iOS meal actions must not open a duplicate React Native popup');
-  must('src/ui/NativeDestinationMealPicker.ios.tsx',/<NativeValueMenu/,
-   'Destination must use the canonical native selection menu');
-  must('src/ui/NativeValueMenu.ios.tsx',/menuActionDismissBehavior\('disabled'\)/,
-   'native Copy multiple selection must keep menu open');
- mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/<Popover|<FloatingModal|<MatteAction/,
-  'iOS destination selection must not render custom rows or a second modal');
  if((src('src/ui/NativeAdaptiveHeader.ios.tsx').match(/glassEffect\(/g)||[]).length!==1)
   errors.push('native header must expose exactly ONE glassEffect surface');
  must('src/ui/NativeAdaptiveHeader.ios.tsx',/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/,
@@ -92,8 +86,6 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'individual glass buttons and merging workarounds are rejected');
  must('src/ui/NativeValueMenu.ios.tsx',/menuStyle\('button'\),buttonStyle\('plain'\),menuIndicator\('hidden'\)/,
   'native destination picker must use shared field trigger with system menu');
- mustNot('src/ui/NativeDestinationMealPicker.ios.tsx',/buttonStyle\('bordered'\)/,
-  'native destination field must not regress to bordered button');
  must('src/ui/Shell.tsx',/width:showNativeActionGlass\?209:glassWidth/,
   'native SwiftUI header host must not be animated by React Native');
  must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
@@ -112,12 +104,13 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Copy Day must preview all original foods');
  must('src/domain/mealBulk.ts',/copyDayEntriesForDates/,
   'Copy Day must duplicate original meal snapshots');
- must('src/ui/DateCalendar.ios.tsx',/datePickerStyle\('graphical'\)/,
-  'Go to Date/Move must use native iOS graphical calendar');
+  must('src/ui/MealChoiceField.tsx',/<NativeValueMenu<Choice>/,'shared meal field');
+  must('src/ui/NativeValueMenu.ios.tsx',/onIsOnChange/,'native compact system checks');
+  mustNot('src/ui/NativeValueMenu.ios.tsx',/systemImage=\{selected.includes/,'no oversized check icon');
+  must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/datePickerStyle\(\.graphical\)/,'system native single picker');
+  must('src/ui/MealDestinationSheet.tsx',/<MealChoiceField label="Destination"/,'shared destination field');
  must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/MultiDatePicker\("Destination dates"/,
   'Copy Day/Copy Meal must use native multi-date calendar when linked');
-  must('src/ui/MealDestinationSheet.tsx',/<SelectionField label="Destination"/,
-   'Destination must render one canonical card with static label');
   must('src/ui/NativeValueMenu.ios.tsx',/chevron.up.chevron.down/,
    'native selection target must include up/down disclosure');
   must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.round\(usable\*0\.90\)/,

@@ -1,46 +1,23 @@
 # fitmacros Glass Experience Lab — Agent Entry Point
 
-**Canonical workflows:** [Workflow A — ChatGPT Direct GitHub](.agents/skills/github-direct-main-delivery/SKILL.md) is the default; [Workflow B — Local GitHub-Connected Repo](.agents/skills/github-connected-local-delivery/SKILL.md) is used only when the user explicitly selects it. Both skills are byte-for-byte copies from `rkss25/fitmacros-prod`. [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md) governs Lab-specific boundaries; the user's current explicit scope comes first. `WORKFLOW_A_STRICT_DIRECT_MAIN` is a legacy alias for the default Workflow A, not a third workflow. Never automatically switch to Workflow B when A has a tooling problem. Do not follow older "LATEST"/"ACTIVE" banners or conflicting task instructions in dated documents.
+**Source of truth:** GitHub `rkss25/fitmacros-glass-experience-lab` `main`. This repository is an isolated cross-platform local-demo Lab, **not production**. Never modify `fitmacros-prod` or real customer data.
 
-## Mandatory startup
-1. Identify the user-selected workflow (A by default; B only by explicit selection). For A, pin live GitHub `main` commit and tree; for B, inspect the user's real local checkout, branch, status and live `origin/main`. Inspect actual source at the verified revision.
-2. Read [the constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [shared UI experience contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [workflow](docs/DEVELOPMENT_WORKFLOWS.md), and current user ticket. The current UI contract overrides contradictory dated historical visual directions; read only compatible topic-specific locked contracts.
-3. Route through `.agents/agents/01-orchestrator.md`; activate focused canonical skills. Read exactly the selected workflow skill (`github-direct-main-delivery` for A or `github-connected-local-delivery` for B) and its shared three prerequisites. Identify shared owner, affected consumers, permitted files and protected boundaries before modification.
-4. Keep `fitmacros-prod` read-only. Do not create Vercel Sandbox, branch, PR, unapproved cloud development environment or multiple updates to `main`. An explicitly user-selected Workflow B local checkout is not an unapproved environment. A detached candidate commit (not a published commit) is required only by canonical Workflow A; Workflow B uses its own non-force local Git push.
-5. For every UI change, first discuss **1–3 issues**, explain the proposed correction and await explicit approval. Audit canonical shared owner, equivalent consumers and **every touched platform-specific visual fork**; document justified exceptions and focused positive/negative parity checks. Then implement only that scope using the selected canonical workflow: A builds full pinned-SHA blobs, candidate tree and detached commit before one guarded non-force main update; B preserves local work, runs applicable local tests and uses one safe non-force push. Never run both workflows for one delivery. Report unrun tests honestly. GitHub Actions workflows are deliberately absent to protect free-tier minutes; never trigger hosted CI/build/browser/native runners automatically. Check the existing Git-linked Vercel deployment separately, and preserve independent user review.
+## Mandatory startup and authority
+1. Pin latest `main` SHA and tree; read actual relevant source from that exact revision. Read [Active Engineering Constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md), [Shared UI Experience Contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [Quality Gates](docs/QUALITY_GATES.md), the current user ticket, then relevant focused skills. No older dated “CURRENT” or “LATEST” note supersedes these.
+2. Select exactly one workflow: **Workflow A is default** using [`.agents/skills/github-direct-main-delivery/SKILL.md`](.agents/skills/github-direct-main-delivery/SKILL.md), a pinned Git-object detached candidate and ONE guarded non-force `main` update; **Workflow B requires explicit user selection** and uses [`.agents/skills/github-connected-local-delivery/SKILL.md`](.agents/skills/github-connected-local-delivery/SKILL.md), the real local checkout and safe push. Never switch automatically; preserve both upstream skills byte-for-byte.
+3. Read [Development Workflows](docs/DEVELOPMENT_WORKFLOWS.md), [Lab engineering prerequisite](docs/dev-rule/engineering-constitution.md), and focused 20-skill canonical registry under `.agents/skills/`. Orchestrate via `.agents/agents/01-orchestrator.md`; independent QA is `07-independent-qa`, release reviewer is `08-repository-release`.
+4. Normally discuss 1–3 UI issues, propose clearly and obtain approval. When the user explicitly approves a consolidated recovery ticket and says proceed now, implement that *named* scope without adding unrelated changes. Map canonical owner, consumers and all platform visual forks before writing new code.
+5. Source candidate validation, npm tests, Vercel web deployment, native iOS/Android device, browser/PWA, accessibility and user visual acceptance are **separate**. Unrun tests are NOT TESTED. Build PASS is not visual approval.
 
-## Canonical role routing
-- `01-orchestrator`: scope, precedence and sequencing
-- `02-experience`: user tasks, content and ergonomics
-- `03-design-system`: shared visual and touch behavior, tokens, typography
-- `04-cross-platform`: web/PWA/native boundaries and rendering
-- `05-domain-data`: nutrition truth and data semantics, advisory unless authorized
-- `06-backend-security`: protected integrations/security, advisory unless authorized
-- `07-independent-qa`: negative cases, honest validation and regressions
-- `08-repository-release`: exact tree, guarded `main` publication and deployment truth
+## Current locked navigation and task UI
+- One real UIKit Expo Router `NativeTabs` bar on iOS: Logs · Insights · + · Outlook · Library, retaining native Liquid Glass and current adaptive header. Never add a second bar or opaque tab-cover.
+- One calendar-task bottom `FloatingModal` owner for Copy, Move, Copy Day, Go to Date. Fixed opening height throughout “Show Foods” expansion; scroll to last food. `FixedModal` remains 90% usable height.
+- Actual SwiftUI graphical `DatePicker` / `MultiDatePicker` on linked iOS with system month/year navigation, web/Android accessible fallback. No custom SwiftUI day grid.
+- One `MealChoiceField` with native `NativeValueMenu` compact **system Toggle checked rows**, not rejected oversized leading Button checkmark. Copy Day source filter defaults all populated meals; Copy target may be multiple; Move target one.
+- Transparent Total outline matching Destination; meal divider separators and vertically stacked food name, quantity, macro strip. Preserve snapshot/nutrition semantics.
+- [Canonical date/task implementation contract](docs/CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md). Historic rejected attempts remain only in `docs/archive/` and dated evidence, not active instructions.
 
-The 20 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agent skills. The retired competing release skill stays removed; the original upstream A and B delivery skills share the two existing Lab-specific prerequisites. The 8 roles remain under `.agents/agents`. There is NO `.claude` mirror or sync command. Run `npm run agents:verify` when executable.
-
-## Active topic references (only when relevant)
-- [Canonical compact date/task correction](docs/CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md) — current shared calendar/task and Copy All semantics; device QA pending
-- [Shared bottom-task + modal visibility + canonical field correction](docs/SHARED_BOTTOM_TASK_AND_MODAL_CHROME_2026-11-01.md) — CURRENT authority superseding old FixedModal 96%, Copy/Move FixedModal, and floating no-X rule only for bottom-task
-- [Copy Day / Native Calendar / FixedModal focused correction](docs/COPY_DAY_NATIVE_CALENDAR_MODAL_2026-11-01.md) — Copy Day snapshot duplication, native date pickers, inline Destination menu, responsive iOS modal, device evidence pending
-- [Native-first Header and Menus](docs/NATIVE_FIRST_HEADER_AND_MENUS_2026-11-01.md) — CURRENT one-surface adaptive SwiftUI glass capsule and system selection menus; native QA pending
-- [Native Glass and Library System Corrective](docs/NATIVE_GLASS_LIBRARY_CORRECTIVE_2026-11-01.md) — CURRENT source, QA limitations and native-first boundaries
-- [Current Native Glass Header and Floating Menu Corrective](docs/NATIVE_FLOATING_MENU_AND_HEADER_MORPH_2026-11-01.md) — single adaptive header, native meal menus and anchored selection, device QA
-- [Current Main Navigation and Shortcuts](docs/MAIN_SHORTCUTS_OUTLOOK_2026-11-01.md) — Logs/Insights/Outlook/Library controls, native menus and Settings
-- [Native Floating Menu Phase 1](docs/NATIVE_FLOATING_MENU_PHASE1_2026-11-01.md) — native iOS header menu, fallback and real-device evidence gates
-- [Current Blue Accent Policy](docs/BLUE_ACCENT_2026-11-01.md) — shared accent roles, nav selection and date/check tint; keep Plus neutral and nutrient/meal colors semantic
-- [Canonical Shared UI Experience Contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md) — shared semantics, purposeful typography/density, justified platform exceptions and parity acceptance
-- [Current parity source/evidence register](docs/CROSS_PLATFORM_PARITY_REGISTER_2026-10-30.md) — not standalone design authority
-- [Current approved opt-in interaction reset](docs/APPROVED_INTERACTION_RESET_2026-10-26.md)
-- [Interaction and theme background/historical RH-A](docs/GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md)
-- [24 October bounded correction scope](docs/OCT24_CONTROLLED_CORRECTIONS.md)
-- [Compatible approved glass and meal behaviors](docs/LOCKED_2026-10-23_FINAL_GLASS_MOTION_AND_MEAL_ACTIONS.md)
-- [Modal presentation taxonomy](docs/MODAL_PRESENTATION_CONTRACT_2026-10-22.md)
-- [Product specification](docs/PRODUCT_CONTRACT.md)
-
-The existing dated documents, session learnings, rejected attempts, prior statuses and handoffs remain historical evidence. They cannot independently authorize implementation, override the constitution or claim user visual acceptance.
-
-## Release rule
-Use only the user-selected canonical procedure: default A builds one pinned Git-object candidate and performs ONE guarded non-force main fast-forward; explicitly selected B validates in the real local checkout and uses a safe non-force push. Verify source and concurrency; report GitHub Actions as DISABLED (no workflows), verify existing Vercel status separately. Unexecuted tests are NOT TESTED. Never replace the user visual decision with build success.
+## Release, costs and protected areas
+- No branch/PR, force push, Vercel Sandbox, new cloud environment, Actions workflow or local clone for Workflow A. `.github/workflows/` intentionally absent. Vercel is existing Git-linked post-commit web build, not native QA.
+- No unexpected package, backend, domain, app navigation, nutrition, auth, billing or production modifications. Preserve web/PWA/Android semantics, justified native visual forks and no new console/accessibility noise.
+- Maintain current [State](docs/CURRENT_STATE.md), [Decisions](docs/DECISIONS.md), [Handoff](docs/HANDOFF.md), and [Cleanup Ledger](docs/CLEANUP_LEDGER.md); do not stack contradictory banners. Historical prior AGENTS is [archived](docs/archive/AGENTS_PRE_RECOVERY_2026-11-01.md).

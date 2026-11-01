@@ -12,9 +12,9 @@ const linked=Boolean(requireOptionalNativeModule('FitmacrosCalendar'));
 const NativeCalendar=linked?
  requireNativeViewManager<CalendarViewProps>('FitmacrosCalendar'):null;
 
-/** One selection UI for Copy, Move, Copy Day, Go to Date (and other date
- * consumers). A new native build links the custom SwiftUI calendar; old
- * binaries use the SAME compact fallback for either selection mode.
+/** New iOS builds use Apple's native graphical DatePicker / MultiDatePicker
+ * for month/year wheels, instead of the earlier bespoke 42-cell calendar.
+ * Previously installed builds require a native rebuild to see this bridge.
  */
 export function DateCalendar({multiple,selectedDays,initialDay,onChange}:DateCalendarProps){
  if(!NativeCalendar)return <DateCalendarFallback multiple={multiple}

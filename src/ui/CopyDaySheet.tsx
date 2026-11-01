@@ -22,6 +22,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>(()=>available);
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
+ const [scrollRequest,setScrollRequest]=useState(0);
  const gate=useRef(createSubmissionGate());
  const source=entries.filter(entry=>selectedMeals.includes(entry.meal));
  const count=selectedDays.length*source.length;
@@ -44,7 +45,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  };
  const description=selectedMeals.length===available.length?'All available meals':
   selectedMeals.length?selectedMeals.join(' · '):'No meals selected';
- return <FloatingModal variant="bottom-task" visible={visible} title="Copy Day"
+ return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
   onDismissComplete={onDismissComplete} onConfirm={confirm}
   confirmDisabled={!count||saving} confirmLabel="Confirm Copy Day"
@@ -56,7 +57,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
     visible={visible} multiple allowAll onSelect={selectMeal}
     testID="copy-day-source-meal-selection"/>
    <View testID="copy-day-food-preview" style={{width:'100%'}}>
-    <LogTaskTotal entries={source} subtitle={description}/>
+    <LogTaskTotal entries={source} subtitle={description} onExpand={()=>setScrollRequest(n=>n+1)}/>
     {error?<Text accessibilityRole="alert"
      style={{color:colors.danger,fontSize:12}}>{error}</Text>:null}
    </View>

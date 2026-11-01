@@ -1,29 +1,19 @@
-# Canonical task recovery and Copy Day selection — 1 November 2026
+# Canonical Copy / Move / Copy Day / Date task UI (1 November 2026)
 
-**Authority:** Explicit user approval, superseding the earlier compact task contract. **Evidence:** source-level until rebuilt and checked on real devices.
+**User-approved recovery:** Prior oversized native menu check, custom iOS calendar, expanding modal, unwrapped Total and large food headings are rejected. This is the sole active task UI contract. Old conflicting dated task instructions remain only historical.
 
-## Copy Day semantics
-- Copy Day defaults to **All Meals**, defined as every meal category with at least one logged food on the source day. Empty categories are not shown.
-- Source Meals is a multi-select field using the common selection card and platform menu. All Meals is an action for toggling the available selection, not a stored meal or destination category.
-- One or more source meal selections filter entries before copying. Copying duplicates each selected entry exactly once per selected destination date and preserves the original meal category, quantity/serving metadata, nutrient snapshot including nulls, and original source record. Unique copy IDs are created by the existing domain helper.
-- Total and its inline expanded food list always reflect the currently selected source entries. Confirm requires at least one selected source entry and a destination date; submission gate prevents duplicate taps.
-- Copy Day never remaps destination meal categories.
+## Source and destination semantics
+- Copy Day defaults to **All Meals** selected, lists only meal categories with logged source entries, and permits filtering to one or several. Copies preserve original categories and nutrient/serving snapshots, create unique IDs per selected destination date, and never edit the original source log.
+- Copy Food/Meal chooses one or more destination dates and target meal categories. Move Food/Meal uses exactly one target date and one meal. Copy and Move must render the exact same sheet/chrome, calendar/field/Total layout, except selection multiplicity.
+- All Meals is only a Copy Day source-filter shortcut, not a destination category. No food or no chosen date disables confirmation. Duplicate-submit/error recovery and original domain helpers remain.
 
-## Canonical meal-selection owner (approved follow-up)
-- `MealChoiceField` is the single meal-specific selector used by Copy Food, Copy Meal, Move Food, Move Meal and Copy Day. It owns one `SelectionField`, the options, selected state, and web/Android anchored fallback.
-- On iOS all meal selectors reuse the generic `NativeValueMenu`. All menu options render the same SwiftUI `Button` row and optional native checkmark. Single selection closes; multiple selection stays open through the supported system dismissal modifier. No alternate Toggle menu style for Copy Day or Copy Meal.
-- Source Meals intentionally offers All Meals plus **only meals actually logged** on the source day. Destination deliberately offers all four valid target categories. This data difference never justifies different row styling, card geometry, checkmarks or feedback.
-- Delete unused `NativeDestinationMealPicker` native/fallback adapters; do not introduce another dropdown or alter the calendar/modal sizing as part of this approved focused change.
+## One shared visual system
+- `FloatingModal` bottom-task has **fixed** height and responsive native iPhone top corners from opening to dismissal, even with hundreds of food rows. Fixed internal scroll with X/title/Check always visible; Show Foods expansion scrolls to last food without resizing.
+- iOS linked native module uses **real system graphical `DatePicker`** (single) and **`MultiDatePicker`** (multi), including Apple's month/year navigation. Do not recreate calendar grid or month/year menu in SwiftUI. Web/PWA/Android/unlinked native use accessible 42-day fallback.
+- `MealChoiceField` owns one outline `SelectionField` and one `NativeValueMenu` native menu. All Source Meals and Destination rows are identical native compact `Toggle` checkmarks, not a large `Button systemImage` check. Only data options and single/multi dismissal differ.
+- `LogTaskTotal` uses the same neutral transparent outline, radius, inset and label role as Destination. “Show Foods” expands inside the same sheet. Meals render as delicate centered separators (`— Breakfast —`) and food name / weight / macro strip stack vertically.
+- `FixedModal` remains 90% height and retains its own top header hiding lifecycle. iOS NativeTabs remain real UIKit system tabs; no fake opaque covering.
 
-## Other date-task locks
-- Copy Food and Copy Meal always show Destination and allow one or more target meals. Move shows one destination. This behavior is different from Copy Day filtering.
-- The native iOS date bridge and web/Android fallback use a single 42-day grid with direct month/year navigation. Selecting a displayed month or year changes the visible month but does not commit a date.
-- Copy, Move, Copy Day, and Go to Date use the same bottom-task FloatingModal, shared floating radius, X/Check and **bounded internal scroll** for expanded content. Header remains visible. Total details expand inline in the same surface; there is no alternate modal.
-- Do not add an opaque rectangle over iOS NativeTabs. The NativeTabs owner receives the shared bottom-task visibility state via its supported `hidden` property, with modal dismissal cleanup. Native dynamic hide/show and tab retention require real-device verification.
-- Clear Day uses the same paired neutral confirmation controls as existing food/meal delete dialogs, without the former filled-red bespoke button.
-- FixedModal stays 90% of usable height, with its existing shared main-header visibility and UIKit onDismiss ownership.
-
-## Validation gates
-- Source contract checks are distinct from real tests, native import/Swift compiler, React Native runtime, real iPhone/Android acceptance, accessibility, dark mode, and responsive browser/PWA rendering.
-- Do not call device tab preservation verified until the Expo NativeTabs dynamic hiding lifecycle is tested on an actual current iOS build.
-- Unrelated app routes, data persistence, auth, premium, SDK dependencies, and navigation item order are protected.
+## Evidence
+- Real native rebuild required to verify Swift bridge and Apple month/year wheel. Web Vercel READY is not Swift compilation.
+- TypeScript/lint/browser tests, source-level checks, Vercel deployment, physical iOS/Android and user visual acceptance each have independent PASS/FAIL/NOT TESTED state.

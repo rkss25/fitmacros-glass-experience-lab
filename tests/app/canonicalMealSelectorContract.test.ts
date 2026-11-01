@@ -18,13 +18,13 @@ test('every meal task uses the one canonical field and native menu owner',()=>{
  assert.ok(!existsSync('src/ui/NativeDestinationMealPicker.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeDestinationMealPicker.tsx'));
 });
-test('single/multiple native menu rows are identical Buttons and checkmarks',()=>{
+test('single and multiple native menu rows share compact native checkmarks',()=>{
  const native=code('src/ui/NativeValueMenu.ios.tsx');
- assert.ok(native.includes('options.map(option=><Button key={option.value} label={option.label}'));
- assert.ok(native.includes("systemImage={selected.includes(option.value)?'checkmark':undefined}"));
+ assert.ok(native.includes('options.map(option=><Toggle key={option.value} label={option.label}'));
+ assert.ok(native.includes('isOn={selected.includes(option.value)}'));
+ assert.ok(native.includes('onIsOnChange'));
  assert.ok(native.includes("menuActionDismissBehavior(multiple?'disabled':'enabled')"));
- assert.ok(!native.includes('<Toggle'));
- assert.ok(!native.includes('onIsOnChange'));
+ assert.ok(!native.includes('systemImage={selected.includes'));
  assert.ok(!native.includes('options.map(option=>multiple?'));
 });
 test('both iOS and fallback receive one option list and selection state',()=>{

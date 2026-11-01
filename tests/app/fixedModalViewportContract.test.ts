@@ -18,10 +18,12 @@ test('bottom tasks use canonical glass, real native tab hiding and bounded scrol
  const nativeTabs=src('app/(main)/_layout.ios.tsx');
  const chrome=src('src/ui/modalChromeVisibility.ts');
  assert.match(modal,/variant\?:'default'\|'bottom-task'/);
- assert.match(modal,/const taskRadius=radii.floating/);
+ assert.match(modal,/const taskRadius=Math.min/);
  assert.match(modal,/testID="bottom-task-header"/);
  assert.match(modal,/testID="bottom-task-scroll-content"/);
- assert.match(modal,/maxHeight:taskContentMaxHeight/);
+ assert.match(modal,/height:taskHeight/);
+ assert.match(modal,/onContentSizeChange={handleTaskContentSize}/);
+ assert.match(modal,/scrollToEnd/);
  assert.doesNotMatch(modal,/bottom-task-tab-occlusion|bottom-task-unscrolled-content/);
  assert.match(nativeTabs,/hidden=\{taskPresented\}/);
  assert.match(chrome,/useBottomTaskTabHidden/);
@@ -37,6 +39,6 @@ test('Total is inline and uses the same Logs nutrient strip',()=>{
  assert.match(sum,/<NutrientStrip nutrients=\{logTaskNutrients\(entries\)\}/);
  assert.match(sum,/<LogTaskSourceDetails entries=\{entries\}/);
  assert.match(sum,/const \[expanded,setExpanded\]=useState\(false\)/);
- assert.match(src('src/ui/MealDestinationSheet.tsx'),/<LogTaskTotal entries=\{sourceEntries\}/);
- assert.match(src('src/ui/CopyDaySheet.tsx'),/<LogTaskTotal entries=\{source\}/);
+ assert.match(sum,/borderColor:colors.line,borderRadius:radii.field/);
+ assert.match(sum,/onExpand\?:\(\)=>void/);
 });

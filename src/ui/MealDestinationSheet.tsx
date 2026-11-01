@@ -25,6 +25,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
  const [days,setDays]=useState<string[]>(copy?[]:[sourceDay]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [saving,setSaving]=useState(false),[error,setError]=useState('');
+ const [scrollRequest,setScrollRequest]=useState(0);
  const gate=useRef(createSubmissionGate());
  const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
@@ -48,7 +49,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
     previous.includes(value)||value===meal));
   else setSelectedMeals([meal]);
  };
- return <FloatingModal variant="bottom-task" visible={visible}
+ return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible}
   onDismissComplete={onDismissComplete} title={title}
   onClose={close} onConfirm={confirm} confirmDisabled={!valid||saving}
   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Cancel"
@@ -60,7 +61,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
     visible={visible} multiple={copy} onSelect={selectMeal}
     testID="destination-selection-field"/>
    <View testID="task-accessory" style={{width:'100%'}}>
-    <LogTaskTotal entries={sourceEntries}/>
+    <LogTaskTotal entries={sourceEntries} onExpand={()=>setScrollRequest(n=>n+1)}/>
     {error?<Text accessibilityRole="alert" style={{fontSize:12,color:colors.danger}}>
      {error}</Text>:null}
    </View>
