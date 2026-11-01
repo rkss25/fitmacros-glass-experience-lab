@@ -12,11 +12,13 @@ test('native tab navigation is immediate while all other platforms retain their 
  assert.match(presets,/animation:'simple_push' as const,animationDuration:290/);
  assert.match(s('src/ui/Shell.tsx'),/duration:285/);
 });
-test('three header actions are contained within exactly one native glass capsule',()=>{
+test('four Logs actions share exactly one native glass capsule',()=>{
  const shell=s('src/ui/Shell.tsx');
- assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
- assert.match(shell,/buttons\.map\(renderButton\)/);
- assert.doesNotMatch(shell,/<GlassContainer/);
+ const native=s('src/ui/NativeAdaptiveHeader.ios.tsx');
+ assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.match(native,/glassEffect\(\{shape:'capsule'/);
+ assert.equal((native.match(/glassEffect\(/g)||[]).length,1);
+ assert.doesNotMatch(native,/GlassEffectContainer|glassEffectId|buttonStyle\('glass'\)/);
 });
 test('neutral native iOS glass uses system material without opaque white tint',()=>{
  const glass=s('src/ui/GlassSurface.tsx');

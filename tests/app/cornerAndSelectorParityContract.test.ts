@@ -16,22 +16,23 @@ test('semantic corner geometry is shared and nested popup corners follow the 6pt
  assert.match(modal,/variant="popup" radius=\{radii\.floating\}/);
  assert.match(modal,/borderRadius:radii\.floating/);
  assert.match(modal,/padding:open\?radii\.floatingInset:spacing\.base/);
- assert.match(modal,/borderTopLeftRadius:radii\.fixedModalTop/);
- assert.match(modal,/borderTopRightRadius:radii\.fixedModalTop/);
+ assert.match(modal,/borderTopLeftRadius:topRadius/);
+ assert.match(modal,/borderTopRightRadius:topRadius/);
+ assert.match(modal,/width\*0\.108/);
  const matte=src('src/ui/MatteAction.tsx');
  assert.match(matte,/surface==='floating'&&indicatorSize===undefined/);
  assert.match(matte,/borderRadius:radii\.floatingOption/);
 });
 
 test('all anchored selection rows use one nested floating radius',()=>{
- for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/FormDropdowns.tsx','src/ui/MealSection.tsx']){
+ for(const file of ['src/ui/FormDropdowns.tsx','src/ui/MealSection.tsx']){
   const source=src(file);
   assert.match(source,/borderRadius:radii\.floatingOption/,file);
  }
  const sheet=src('src/ui/MealDestinationSheet.tsx');
- assert.match(sheet,/<FloatingModal embedded=\{Platform.OS==='ios'\} visible=\{visible&&mealPickerOpen\}/);
+ assert.match(sheet,/<FloatingModal visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);
  assert.match(sheet,/placement="anchored" anchorRef=\{anchorRef\}/);
- assert.doesNotMatch(sheet,/destination-meal-inline-picker|Platform\.OS!=='ios'&&mealPickerOpen/);
+ assert.doesNotMatch(sheet,/destination-meal-inline-picker/);
  assert.match(sheet,/pressMode=\{copy\?'selection':'tap'\}/);
  assert.match(sheet,/onCopy\?\./);
  assert.match(sheet,/onMove\?\./);

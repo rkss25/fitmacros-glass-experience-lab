@@ -5,14 +5,15 @@ import {monthCells} from '../../src/ui/monthCalendarMath';
 
 const source=(file:string)=>readFileSync(file,'utf8');
 
-test('FixedModal uses 90% native iOS and keeps 95% web/Android viewport geometry',()=>{
+test('FixedModal covers header with 96% native iOS height and keeps 95% fallback',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
- assert.match(modal,/const sheetHeight=Math\.round\(usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)\)/);
+ assert.match(modal,/const sheetHeight=Math\.round\(usable\*\(Platform\.OS==='ios'\?0\.96:0\.95\)\)/);
+ assert.match(modal,/const topRadius=Platform.OS==='ios'\?Math.max\(38,Math.min\(48,Math.round\(width\*0.108\)\)\):radii.fixedModalTop/);
  assert.match(modal,/const usable=Math\.max\(320,height-keyboardHeight\)/);
  assert.doesNotMatch(modal,/compactHeight/);
  assert.match(modal,/height:sheetHeight,width:'100%'/);
  assert.match(modal,/justifyContent:'flex-end'/);
- assert.match(modal,/borderTopLeftRadius:radii\.fixedModalTop,borderTopRightRadius:radii\.fixedModalTop/);
+ assert.match(modal,/borderTopLeftRadius:topRadius,borderTopRightRadius:topRadius/);
  assert.match(modal,/backgroundColor:fixedModalFill/);
  assert.match(modal,/paddingBottom:Math\.max\(insets\.bottom,8\)/);
  assert.match(modal,/onRequestClose=\{dismiss\}/);
@@ -23,9 +24,8 @@ test('Copy and Move delegate all outer geometry to FixedModal in every month',()
  assert.match(c,/<FixedModal visible=\{visible\} onDismissComplete=\{onDismissComplete\} title=\{title\}/);
  assert.match(c,/testID="meal-destination-fixed-modal"/);
  assert.doesNotMatch(c,/compactHeight|weekCount|sheetHeight|scrollContent=\{height<680\}/);
- assert.match(c,/const dates=monthCells\(month\)/);
- assert.match(c,/onPress=\{\(\)=>setMonth\(v=>shiftMonth\(v,1\)\)\}/);
- assert.match(c,/onPress=\{\(\)=>setMonth\(v=>shiftMonth\(v,-1\)\)\}/);
+ assert.match(c,/<DateCalendar multiple=\{copy\} selectedDays=\{days\}/);
+ assert.doesNotMatch(c,/const dates=monthCells\(month\)|onPress=\{\(\)=>setMonth/);
  for(const month of ['2021-02','2026-10','2026-11','2026-12']){
   assert.equal(monthCells(month).length,42,month);
  }
@@ -39,7 +39,8 @@ test('Copy/Move destination actions, selection and anchored meal picker are pres
  assert.match(s,/<NativeDestinationMealPicker/);
  const native=source('src/ui/NativeDestinationMealPicker.ios.tsx');
  assert.match(native,/from '@expo\/ui\/swift-ui'/);
- assert.match(native,/<Menu label=\{selectedTitle\}/);
+ assert.match(native,/<Menu label=\{<RNHostView/);
+ assert.match(native,/ChevronsUpDown/);
  assert.match(native,/<Toggle key=\{meal\}/);
  assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
  assert.match(s,/<FloatingModal visible=\{Platform.OS!=='ios'&&visible&&mealPickerOpen\}/);

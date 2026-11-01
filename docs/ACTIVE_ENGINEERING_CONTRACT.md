@@ -1,5 +1,7 @@
 # Glass Lab — Active Engineering Constitution
 
+> **APPROVED FOCUSED CORRECTION (1 November 2026):** Logs ellipsis adds **Copy Day** between Go to Date and Clear Day, duplicating all logged foods to each selected date without changing meal categories or nutrient/serving snapshots. The modal previews all source foods compactly by meal. Shared iOS FixedModal rises to 96% of usable height with device-width-derived top corners, covering persistent header glass while retaining actions/scroll. Destination Meals uses a compact inline `Destination | value + chevrons-up-down` with only the value a native SwiftUI Menu trigger. Single-date selection uses Expo graphical SwiftUI DatePicker; multi-date uses a narrowly scoped local SwiftUI MultiDatePicker Expo bridge and a safe unlinked-module fallback. Source is not native device validation. See [focused contract](COPY_DAY_NATIVE_CALENDAR_MODAL_2026-11-01.md).
+
 > **NATIVE-FIRST GLASS OWNER (1 November 2026 — supersedes prior header/Pover mechanics):** [Native-first header and menus](NATIVE_FIRST_HEADER_AND_MENUS_2026-11-01.md). Header uses ONE SwiftUI interactive glassEffect capsule around plain native Button/Menu targets, resizing one native surface rather than merging separate glass circles or staging React Native icons. Destination Meals is SwiftUI Menu with native Copy Toggle and Move Button items, not a React Native Popover. Outlook subtitle: Scenarios & Projections. Source implementation does NOT prove native device rendering. Older contradictory header/dropdown paragraphs in this file are historical.
 
 

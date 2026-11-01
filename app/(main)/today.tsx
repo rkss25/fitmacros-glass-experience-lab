@@ -2,7 +2,7 @@ import {useAppearance} from '../../src/ui/appearance';
 import React,{useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
-import {CalendarDays,FileText,Trash2} from 'lucide-react-native';
+import {CalendarDays,Copy,FileText,Trash2} from 'lucide-react-native';
 import {useDemo} from '../../src/data/demo';
 import {normalizeGoalMetrics} from '../../src/ui/widgetPresets';
 import {dateKey,sumNutrient,targetsForDay} from '../../src/domain/logic';
@@ -10,7 +10,8 @@ import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} fr
 import {Shell,ScreenHeader} from '../../src/ui/Shell';
 import {MealSection} from '../../src/ui/MealSection';
 import {MealDestinationSheet} from '../../src/ui/MealDestinationSheet';
-import {copyMealEntriesForDestinations,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
+import {CopyDaySheet} from '../../src/ui/CopyDaySheet';
+import {copyDayEntriesForDates,copyMealEntriesForDestinations,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
 import {DayCarousel} from '../../src/ui/DayCarousel';
 import {MetricTile} from '../../src/ui/MetricTile';
 import {displayNumber} from '../../src/ui/metricMath';
@@ -52,6 +53,7 @@ function Diary({initialDay}:{initialDay:string}){
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [datePickerOpen,setDatePickerOpen]=useState(false),[clearDayOpen,setClearDayOpen]=useState(false);
+ const [copyDayOpen,setCopyDayOpen]=useState(false);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
  const copySheet=useFixedModalRetention(copyMealChoice);
  const moveSheet=useFixedModalRetention(moveChoice);
@@ -81,6 +83,17 @@ function Diary({initialDay}:{initialDay:string}){
   }
   setCopyMealChoice(null);
  };
+ const performCopyDay=(days:string[])=>{
+  const copies=copyDayEntriesForDates(entries,days,selected);
+  if(copies.length){
+   addEntries(copies);
+   const count=new Set(copies.map(entry=>entry.date)).size;
+   setCopyFeedback(copies.length+' '+(copies.length===1?'food entry':'food entries')+
+    ' copied to '+count+' '+(count===1?'day':'days')+
+    ' with original meal categories');
+  }
+  setCopyDayOpen(false);
+ };
  const performMove=async(choice:{meal:Meal;entryId?:string},date:string,meal:Meal)=>{
   if(date===selected&&meal===choice.meal)return;
   const source=moveMealEntries(chosenEntries(choice),date,meal);
@@ -97,6 +110,7 @@ function Diary({initialDay}:{initialDay:string}){
   actions={['share','notifications','settings','more']}
   menuActions={[
    {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
+   {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>setCopyDayOpen(true)},
    {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
@@ -148,6 +162,9 @@ function Diary({initialDay}:{initialDay:string}){
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   <GoToDateSheet key={selected} visible={datePickerOpen} selected={selected}
    onClose={()=>setDatePickerOpen(false)} onSelect={setSelected}/>
+  <CopyDaySheet key={'copy-day-'+selected} visible={copyDayOpen}
+   sourceDay={selected} entries={entries} onClose={()=>setCopyDayOpen(false)}
+   onCopy={performCopyDay}/>
   <FixedModal visible={clearDayOpen} title="Clear Day" rightAction="none"
    onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
    <View style={{gap:16}}>

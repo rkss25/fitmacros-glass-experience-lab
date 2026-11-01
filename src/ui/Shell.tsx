@@ -26,7 +26,7 @@ const nav=[
  {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
 ];
-export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;

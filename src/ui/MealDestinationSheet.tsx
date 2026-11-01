@@ -1,12 +1,11 @@
 import React,{useRef,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
-import {Check,ChevronDown,ChevronLeft,ChevronRight} from 'lucide-react-native';
+import {Check,ChevronsUpDown} from 'lucide-react-native';
 import type {Meal} from '../domain/types';
 import {FixedModal,FloatingModal} from './ModalPresentation';
-import {calendarWeekdays,monthCells,shiftMonth} from './monthCalendarMath';
+import {DateCalendar} from './DateCalendar';
 import {colors,fixedModalCardSurface,spacing,radii} from './tokens';
 import {MatteAction} from './MatteAction';
-import {FlatIconAction} from './FlatIconAction';
 import {createSubmissionGate} from './submissionGate';
 import {NativeDestinationMealPicker} from './NativeDestinationMealPicker';
 
@@ -21,7 +20,6 @@ type Props={
  * calendar content only; meal choices use the existing anchored FloatingModal. */
 export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,visible=true,onDismissComplete,
  mealOptions=defaultMeals,onClose,onCopy,onMove}:Props){
- const [month,setMonth]=useState(sourceDay.slice(0,7));
  const [days,setDays]=useState<string[]>(mode==='move'?[sourceDay]:[]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [mealPickerOpen,setMealPickerOpen]=useState(false);
@@ -29,7 +27,6 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
  const gate=useRef(createSubmissionGate());
  const anchorRef=useRef<View>(null);
  const copy=mode==='copy';
- const dates=monthCells(month);
  const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
@@ -68,7 +65,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
  const selectedTitle=selectedMeals.length===0?'Choose Meals':
   selectedMeals.length===1?selectedMeals[0]:
   selectedMeals.length===mealOptions.length?'All Meals':
-  selectedMeals.join(', ');
+  selectedMeals.length+' meals';
  // Web/Android retain the existing anchored FloatingModal. iOS presents
  // its picker natively from the field, not a nested React Native Modal.
  const picker=<FloatingModal visible={Platform.OS!=='ios'&&visible&&mealPickerOpen} onClose={()=>setMealPickerOpen(false)}
@@ -97,65 +94,31 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
    confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Close destinations"
    testID="meal-destination-fixed-modal">
    <View style={{width:'100%',maxWidth:480,alignSelf:'center',gap:spacing.md}}>
-    <View testID="destination-calendar-card" style={{...fixedModalCardSurface,borderRadius:radii.card,paddingHorizontal:spacing.sm,
-     paddingTop:spacing.xs,paddingBottom:spacing.sm,gap:spacing.xs}}>
-     <View style={{height:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-      <FlatIconAction label="Previous destination month"
-       onPress={()=>setMonth(v=>shiftMonth(v,-1))}
-       style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
-       <ChevronLeft color={colors.ink} size={22}/>
-      </FlatIconAction>
-      <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
-       {new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
-        month:'long',year:'numeric',timeZone:'UTC'})}
-      </Text>
-      <FlatIconAction label="Next destination month"
-       onPress={()=>setMonth(v=>shiftMonth(v,1))}
-       style={{width:42,height:42,alignItems:'center',justifyContent:'center'}}>
-       <ChevronRight color={colors.ink} size={22}/>
-      </FlatIconAction>
-     </View>
-     <View style={{height:22,flexDirection:'row',alignItems:'center'}}>
-      {calendarWeekdays.map(value=><Text key={value} style={{flex:1,textAlign:'center',
-       fontSize:11.5,fontWeight:'500',color:colors.muted}}>{value}</Text>)}
-     </View>
-     <View style={{flexDirection:'row',flexWrap:'wrap'}}>
-      {dates.map(value=>{
-       const selected=days.includes(value),inMonth=value.slice(0,7)===month;
-       return <MatteAction kind="selection" surface="modal-card" indicatorSize={35} immediate key={value} testID={'destination-date-'+value}
-        accessibilityRole="button" label={(copy?'Copy to ':'Move to ')+value}
-        accessibilityState={{selected}} onPress={()=>toggleDay(value)}
-        style={{width:'14.2857%',height:39,alignItems:'center',justifyContent:'center'}}>
-        <View style={{width:35,height:35,alignItems:'center',justifyContent:'center'}}>
-         <Text style={{fontSize:13.5,fontWeight:selected?'700':'500',
-          color:inMonth?colors.ink:colors.quiet}}>{Number(value.slice(8))}</Text>
-        </View>
-       </MatteAction>;
-      })}
-     </View>
+    <View testID="destination-calendar-card" style={{...fixedModalCardSurface,
+     borderRadius:radii.card,padding:spacing.sm}}>
+     <DateCalendar multiple={copy} selectedDays={days} initialDay={sourceDay}
+      onChange={nextDays=>{setError('');setDays(nextDays);}}/>
     </View>
     <View testID="destination-meal-group" style={{gap:spacing.xs}}>
-     <Text style={{fontSize:13.5,fontWeight:'600',color:colors.ink}}>
-      {copy?'Destination Meals':'Destination Meal'}
-     </Text>
-     {Platform.OS==='ios'?
-      <NativeDestinationMealPicker
-       selectedTitle={selectedTitle??'Choose Meals'} selectedMeals={selectedMeals}
-       options={mealOptions} multiple={copy} onSelect={toggleMeal}/>:
-      <View ref={anchorRef} collapsable={false}>
-       <MatteAction kind="card" surface="modal-card" immediate testID="destination-meal-picker" accessibilityRole="button"
-        label="Choose destination meals"
-        accessibilityState={{expanded:mealPickerOpen}} onPress={()=>setMealPickerOpen(true)}
-        style={{...fixedModalCardSurface,borderRadius:radii.field,paddingHorizontal:spacing.md,
-         height:47,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-        <Text numberOfLines={1} style={{flex:1,fontSize:14.5,
-         fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
-        {copy&&selectedMeals.length>1&&<Text style={{fontSize:12,color:colors.muted}}>
-         {selectedMeals.length} selected
-        </Text>}
-        <ChevronDown size={19} color={colors.muted}/>
-       </MatteAction>
-      </View>}
+     <View style={{minHeight:48,flexDirection:'row',
+      alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
+      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Destination</Text>
+      {Platform.OS==='ios'?
+       <NativeDestinationMealPicker selectedTitle={selectedTitle}
+        selectedMeals={selectedMeals} options={mealOptions}
+        multiple={copy} onSelect={toggleMeal}/>:
+       <View ref={anchorRef} collapsable={false}>
+        <MatteAction kind="row" immediate label="Select destination meal"
+         accessibilityState={{expanded:mealPickerOpen}}
+         onPress={()=>setMealPickerOpen(true)}
+         style={{minWidth:158,height:44,flexDirection:'row',gap:8,
+          alignItems:'center',justifyContent:'flex-end'}}>
+         <Text numberOfLines={1} style={{maxWidth:135,fontSize:15.5,
+          fontWeight:'500',color:colors.ink}}>{selectedTitle}</Text>
+         <ChevronsUpDown size={17} color={colors.muted}/>
+        </MatteAction>
+       </View>}
+     </View>
      <Text testID="destination-count" numberOfLines={2}
       style={{fontSize:12.5,color:error?colors.danger:colors.muted,minHeight:18,marginTop:spacing.xs}}
        accessibilityRole={error?'alert':undefined}>{error||summary}</Text>

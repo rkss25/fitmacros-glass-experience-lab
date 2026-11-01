@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {LogEntry} from '../../src/domain/types';
-import {copyMealEntries,copyMealEntriesCartesian,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
+import {copyDayEntries,copyMealEntries,copyMealEntriesCartesian,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
 
 const breakfast={
  id:'source-breakfast',foodId:'food',foodName:'Oatmeal',date:'2026-10-22',
@@ -60,4 +60,28 @@ test('Move preserves original IDs, snapshot values and null semantics without mu
  assert.equal(original[0]!.date,'2026-10-22');
  assert.equal(original[0]!.meal,'Breakfast');
  assert.deepEqual(moveMealEntries([breakfast],'2026-02-30','Dinner'),[]);
+});
+
+
+test('Copy Day preserves original meal categories, serving metadata and nutrient snapshots across dates',()=>{
+ const snacks={...breakfast,id:'source-snack',meal:'Snack' as const,
+  grams:42,measureUnit:'mL' as const,gramsPerMl:1.2,
+  nutrients:{calories:80,protein:null}} as LogEntry;
+ const source=[breakfast,lunch,snacks,{...breakfast,id:'elsewhere',date:'2026-10-21'}];
+ const copied=copyDayEntries(source,['2026-10-24','2026-10-23','2026-10-24','invalid'],
+  '2026-10-22','snapshot',1000);
+ assert.equal(copied.length,6);
+ assert.deepEqual(copied.map(e=>e.meal),['Breakfast','Lunch','Snack','Breakfast','Lunch','Snack']);
+ assert.deepEqual(copied.map(e=>e.date),[
+  '2026-10-23','2026-10-23','2026-10-23','2026-10-24','2026-10-24','2026-10-24'
+ ]);
+ assert.equal(new Set(copied.map(e=>e.id)).size,6);
+ assert.notEqual(copied[0]?.id,breakfast.id);
+ assert.deepEqual(copied[2]?.nutrients,snacks.nutrients);
+ assert.notEqual(copied[2]?.nutrients,snacks.nutrients);
+ assert.equal(copied[2]?.gramsPerMl,1.2);
+ assert.equal(copied[2]?.measureUnit,'mL');
+ assert.equal(source.length,4);
+ assert.equal(copied[1]?.foodName,lunch.foodName);
+ assert.deepEqual(copyDayEntries([],['2026-10-23'],'2026-10-22','empty',0),[]);
 });

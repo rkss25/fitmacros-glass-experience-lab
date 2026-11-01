@@ -21,11 +21,15 @@ test('main tab geometry, order, neutral Plus and Outlook Lucide icon are preserv
   assert.equal(data.readUInt32BE(20),size);
  }
 });
-test('Logs header has exactly four shortcuts and a native two-action menu',()=>{
+test('Logs header keeps four shortcuts with three ordered native menu actions',()=>{
  const logs=src('app/(main)/today.tsx'),shell=src('src/ui/Shell.tsx');
  assert.match(logs,/actions=\{\['share','notifications','settings','more'\]\}/);
  assert.match(logs,/label:'Go to Date',Icon:CalendarDays,systemImage:'calendar'/);
+ assert.match(logs,/label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc'/);
+ assert.ok(logs.indexOf("label:'Go to Date'")<logs.indexOf("label:'Copy Day'"));
+ assert.ok(logs.indexOf("label:'Copy Day'")<logs.indexOf("label:'Clear Day'"));
  assert.match(logs,/label:'Clear Day',Icon:Trash2,systemImage:'trash'/);
+ assert.match(logs,/<CopyDaySheet/);
  assert.doesNotMatch(logs,/label:'Edit Widgets'/);
  assert.match(logs,/<WidgetManager kind="goals"/);
  assert.match(logs,/logs-clear-day-confirmation/);

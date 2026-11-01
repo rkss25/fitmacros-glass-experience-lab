@@ -42,6 +42,27 @@ export function copyMealEntriesForDays(foods:LogEntry[],destinationDays:string[]
  return copyMealEntries(foods,destinationDays,sourceDay,
   now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
 }
+/** Copy an entire source day without moving any entry between meal categories.
+ * Each destination receives each source entry once, in source order. This is
+ * deliberately NOT the Copy Meal Cartesian-product helper.
+ */
+export function copyDayEntries(foods:LogEntry[],destinationDays:string[],sourceDay:string,
+ salt:string,timestamp:number):LogEntry[]{
+ const days=[...new Set(destinationDays)].filter(isISODate).sort();
+ const source=foods.filter(entry=>entry.date===sourceDay);
+ let ordinal=0;
+ return days.flatMap(day=>source.map(entry=>{
+  const id='log-day-copy-'+salt+'-'+ordinal;
+  const createdAt=timestamp+ordinal++;
+  return {...entry,id,date:day,meal:entry.meal,nutrients:{...entry.nutrients},createdAt};
+ }));
+}
+export function copyDayEntriesForDates(foods:LogEntry[],destinationDays:string[],sourceDay:string):LogEntry[]{
+ const now=Date.now();
+ return copyDayEntries(foods,destinationDays,sourceDay,
+  now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+}
+
 /** Move original logged snapshots, retaining stable IDs and all reported/null nutrients. */
 export function moveMealEntries(entries:LogEntry[],destinationDay:string,destinationMeal:Meal):LogEntry[]{
  if(!isISODate(destinationDay)||!MEALS.includes(destinationMeal))return [];

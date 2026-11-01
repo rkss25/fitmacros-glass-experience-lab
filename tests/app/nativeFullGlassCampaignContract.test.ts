@@ -59,7 +59,7 @@ test('native bottom Plus is a separate native glass button beside four routed ta
  const shell=source('src/ui/Shell.tsx');
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(layout,/<NativeTabs.Trigger name="log"/);
- assert.match(layout,/hidden=\{logging.isOpen\}/);
+ assert.doesNotMatch(layout,/hidden=\{logging.isOpen\}/);
  assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
 });
@@ -76,7 +76,7 @@ test('native sheet/header migration blockers remain protected until physical-dev
  const modal=source('src/ui/ModalPresentation.tsx');
  const root=source('app/_layout.tsx');
  assert.match(root,/<Stack screenOptions=\{\{headerShown:false/);
- assert.match(shell,/<GlassView glassEffectStyle="regular" isInteractive/);
+ assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(shell,/const PILL_WIDTH=158/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/usable\*\(Platform\.OS==='ios' \? 0\.90 : 0\.95\)/);

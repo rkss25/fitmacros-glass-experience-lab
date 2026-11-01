@@ -177,7 +177,7 @@ export function useFixedModalRetention<T>(current:T|null){
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
  confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
- const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
+ const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
@@ -209,8 +209,10 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const usable=Math.max(320,height-keyboardHeight);
  // All FixedModal consumers share a viewport-derived height, never content-derived.
- // Native iOS gets the newly approved 90% sheet; non-iOS keeps accepted 95% geometry.
-  const sheetHeight=Math.round(usable*(Platform.OS==='ios' ? 0.90 : 0.95));
+ // iOS sheet starts above the persistent header glass, covering its whole
+ // surface. Keep room for status-bar content and preserve vertical scrolling.
+ const sheetHeight=Math.round(usable*(Platform.OS==='ios'?0.96:0.95));
+ const topRadius=Platform.OS==='ios'?Math.max(38,Math.min(48,Math.round(width*0.108))):radii.fixedModalTop;
  useEffect(()=>{
   if(!mounted)return;
   if(visible){
@@ -259,15 +261,15 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
       backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
     <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
-     borderTopLeftRadius:radii.fixedModalTop,borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
+     borderTopLeftRadius:topRadius,borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
      backgroundColor:fixedModalFill,
      shadowColor:'#000000',shadowOffset:{width:0,height:-5},
      shadowOpacity:isDark?fixedModalElevation.darkShadowOpacity:0,
      shadowRadius:isDark?fixedModalElevation.darkShadowRadius:0,
      elevation:isDark?10:0,
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
-     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:radii.fixedModalTop,
-      borderTopRightRadius:radii.fixedModalTop,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
+     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:topRadius,
+      borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
      {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       style={{flex:1}} contentInsetAdjustmentBehavior="never"
       scrollEventThrottle={16}

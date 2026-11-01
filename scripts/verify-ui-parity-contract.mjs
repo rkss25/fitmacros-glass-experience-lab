@@ -105,6 +105,23 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/Shell.tsx',/const menuOpen=Platform.OS!=='ios'&&/,
   'the RN popup may only mount outside native iOS');
  mustNot('src/ui/Shell.tsx',/NativeDetachedLogAction/,'no detached Plus may mount');
+ must('app/(main)/today.tsx',/label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc'/,
+  'Logs ellipsis must expose Copy Day as second option');
+ must('app/(main)/today.tsx',/<CopyDaySheet /,'Copy Day modal must be available');
+ must('src/ui/CopyDaySheet.tsx',/testID="copy-day-food-preview"/,
+  'Copy Day must preview all original foods');
+ must('src/domain/mealBulk.ts',/copyDayEntriesForDates/,
+  'Copy Day must duplicate original meal snapshots');
+ must('src/ui/DateCalendar.ios.tsx',/datePickerStyle\('graphical'\)/,
+  'Go to Date/Move must use native iOS graphical calendar');
+ must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/MultiDatePicker\("Destination dates"/,
+  'Copy Day/Copy Meal must use native multi-date calendar when linked');
+ must('src/ui/MealDestinationSheet.tsx',/>Destination<\/Text>/,
+  'Destination caption must be static beside native value trigger');
+ must('src/ui/NativeDestinationMealPicker.ios.tsx',/ChevronsUpDown/,
+  'native Destination value needs compact up/down disclosure');
+ must('src/ui/ModalPresentation.tsx',/Platform.OS==='ios'\?0\.96:0\.95/,
+  'native FixedModal must cover underlying persistent header');
  must('app/(main)/today.tsx',/label:'Clear Day'/,'Logs must expose Clear Day');
  must('app/(main)/today.tsx',/actions=\{\['share','notifications','settings','more'\]\}/,
   'Logs must retain four header shortcuts');

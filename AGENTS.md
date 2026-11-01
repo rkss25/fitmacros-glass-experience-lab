@@ -22,6 +22,7 @@
 The 20 focused skills under `.agents/skills` are the ONLY canonical ChatGPT agent skills. The retired competing release skill stays removed; the original upstream A and B delivery skills share the two existing Lab-specific prerequisites. The 8 roles remain under `.agents/agents`. There is NO `.claude` mirror or sync command. Run `npm run agents:verify` when executable.
 
 ## Active topic references (only when relevant)
+- [Copy Day / Native Calendar / FixedModal focused correction](docs/COPY_DAY_NATIVE_CALENDAR_MODAL_2026-11-01.md) — Copy Day snapshot duplication, native date pickers, inline Destination menu, responsive iOS modal, device evidence pending
 - [Native-first Header and Menus](docs/NATIVE_FIRST_HEADER_AND_MENUS_2026-11-01.md) — CURRENT one-surface adaptive SwiftUI glass capsule and system selection menus; native QA pending
 - [Native Glass and Library System Corrective](docs/NATIVE_GLASS_LIBRARY_CORRECTIVE_2026-11-01.md) — CURRENT source, QA limitations and native-first boundaries
 - [Current Native Glass Header and Floating Menu Corrective](docs/NATIVE_FLOATING_MENU_AND_HEADER_MORPH_2026-11-01.md) — single adaptive header, native meal menus and anchored selection, device QA
