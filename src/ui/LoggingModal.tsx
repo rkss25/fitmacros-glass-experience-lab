@@ -70,19 +70,24 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setVoiceOpen(false);
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
- const start=(input:Start={})=>{
+ const start=useCallback((input:Start={})=>{
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
   setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setOpen(true);
- };
+ },[]);
  // NativeTabs tabPress cannot prevent selection in SDK 58. Restore the previous
  // tab FIRST and present the sheet only after its route is active. This avoids
  // opening a Modal while the tab navigator is switching screens.
  React.useEffect(()=>{
   if(!returnPending||pathname==='/log')return;
-  setReturnPending(false);
-  start();
- },[returnPending,pathname]);
+  // The route has returned to its real tab; present on the next render frame,
+  // not during the same native navigation transaction.
+  const frame=requestAnimationFrame(()=>{
+   setReturnPending(false);
+   start();
+  });
+  return ()=>cancelAnimationFrame(frame);
+ },[returnPending,pathname,start]);
  const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
   if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
   setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);if(fromCamera)closeCameraTo('review');else setScreen('review');setMessage('');};

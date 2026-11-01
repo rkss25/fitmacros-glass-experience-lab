@@ -188,7 +188,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
- const actions=routeActions[pathname]??[];
+ const actions=useMemo(()=>routeActions[pathname]??[],[pathname]);
  const pillWidth=headerPillWidth(actions.length);
  // Keep this Animated.Value and the GlassView mounted while the active route changes.
  // This animates the geometry of ONE right-anchored glass object, not independent pills.
@@ -205,7 +205,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
    overshootClamping:false,useNativeDriver:false});
   animation.start(({finished})=>{if(finished)setRenderedActions(actions);});
   return ()=>animation.stop();
- },[glassWidth,pillWidth,pathname]);
+ },[glassWidth,pillWidth,pathname,actions]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
