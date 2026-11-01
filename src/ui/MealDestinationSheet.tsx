@@ -43,11 +43,6 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
   }catch{setError(copy?'Could not copy entries. Try again.':'Could not move entries. Try again.');}
   finally{setSaving(false);}
  };
- const toggleDay=(value:string)=>{
-  setError('');
-  if(copy)setDays(previous=>previous.includes(value)?previous.filter(d=>d!==value):[...previous,value]);
-  else setDays([value]);
- };
  const toggleMeal=(value:Meal)=>{
   setError('');
   if(copy)setSelectedMeals(previous=>previous.includes(value)?
