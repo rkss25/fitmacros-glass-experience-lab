@@ -14,7 +14,7 @@ export function SelectionField({label,children,testID,compact=false,variant='fil
   backgroundColor:'transparent',borderWidth:1,borderColor:colors.line}),
   borderRadius:radii.field,minHeight:compact?52:54,paddingHorizontal:spacing.md,
   flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:spacing.sm},style]}>
-  <Text numberOfLines={1} style={{fontSize:15,fontWeight:'500',
+  <Text numberOfLines={1} style={{fontSize:compact?14:15,fontWeight:'500',
    color:colors.ink,flexShrink:1}}>{label}</Text>
   <View style={{flexShrink:0,alignItems:'flex-end',justifyContent:'center'}}>
    {children}

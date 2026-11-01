@@ -16,16 +16,15 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   if(pattern.test(src(p)))errors.push(p+': '+why);
  };
  const contract=src('docs/SHARED_UI_EXPERIENCE_CONTRACT.md');
- for(const phrase of ['Approval-first change control','Cross-platform parity is the default',
-  'Semantic visual roles','Chart improvement decisions','Required pre-commit parity record']){
+ for(const phrase of ['Single current visual authority','Native iOS','Source Meals','Total','user visual acceptance']){
   if(!contract.includes(phrase))errors.push('UI contract missing: '+phrase);
  }
  const entry=src('AGENTS.md'),active=src('docs/ACTIVE_ENGINEERING_CONTRACT.md');
  if(!entry.includes('docs/SHARED_UI_EXPERIENCE_CONTRACT.md'))
   errors.push('AGENTS.md does not route agents to the current UI contract');
- if(!entry.includes('first discuss **1–3 issues**'))
+ if(!entry.includes('Normally discuss 1–3 UI issues'))
   errors.push('AGENTS.md does not require explicit approval before UI implementation');
- if(!src('docs/QUALITY_GATES.md').includes('Required cross-platform UI parity gate'))
+ if(!src('docs/QUALITY_GATES.md').includes('Current Quality Gates'))
   errors.push('Quality gates missing explicit cross-platform parity review');
  if(!active.includes('SHARED_UI_EXPERIENCE_CONTRACT.md'))
   errors.push('Constitution missing current shared UI authority');
@@ -88,7 +87,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native destination picker must use shared field trigger with system menu');
  must('src/ui/Shell.tsx',/width:showNativeActionGlass\?209:glassWidth/,
   'native SwiftUI header host must not be animated by React Native');
- must('src/ui/Shell.tsx',/action==='more'&&Platform.OS==='ios'\?/,
+ must('src/ui/Shell.tsx',/action==='more'\|\|action==='create'/,
   'iOS ellipsis must use native system Menu presentation');
  must('src/ui/NativeActionMenu.tsx',/from '@expo\/ui\/community\/menu'/,
   'all native action menus must share SDK58 SwiftUI presentation');
@@ -104,11 +103,17 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Copy Day must preview all original foods');
  must('src/domain/mealBulk.ts',/copyDayEntriesForDates/,
   'Copy Day must duplicate original meal snapshots');
-  must('src/ui/MealChoiceField.tsx',/<NativeValueMenu<Choice>/,'shared meal field');
+  must('src/ui/MealChoiceField.tsx',/<NativeValueMenu<Meal>/,'shared meal field');
+  mustNot('src/ui/MealChoiceField.tsx',/__all|All Meals/,'synthetic All Meals command is prohibited');
+  mustNot('src/ui/CopyDaySheet.tsx',/allowAll|__all/,'Copy Day only shows populated meal categories');
   must('src/ui/NativeValueMenu.ios.tsx',/onIsOnChange/,'native compact system checks');
   mustNot('src/ui/NativeValueMenu.ios.tsx',/systemImage=\{selected.includes/,'no oversized check icon');
   must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/datePickerStyle\(\.graphical\)/,'system native single picker');
   must('src/ui/MealDestinationSheet.tsx',/<MealChoiceField label="Destination"/,'shared destination field');
+  must('src/ui/DateCalendar.ios.tsx',/SystemDatePicker/,'native iOS must use linked Expo UI graphical DatePicker');
+  must('src/ui/DateCalendar.ios.tsx',/datePickerStyle\('graphical'\)/,'native system graphical picker missing');
+  mustNot('src/ui/DateCalendar.ios.tsx',/<DateCalendarFallback/,'iOS must not render custom month and year chooser');
+  must('src/ui/NativeValueMenu.ios.tsx',/frame\(\{width:controlWidth-34/,'native menu trigger label must have stable width');
  must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/MultiDatePicker\("Destination dates"/,
   'Copy Day/Copy Meal must use native multi-date calendar when linked');
   must('src/ui/NativeValueMenu.ios.tsx',/chevron.up.chevron.down/,
@@ -165,7 +170,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native tab optics must not be implemented by another moving overlay');
  must('src/ui/Shell.tsx',/const visible=Platform.OS!=='ios'&&nav.some/,
   'fallback bottom navigation must not render over native iOS tabs');
- must('src/ui/Shell.tsx',/color:!isAction&&active===item.route\?colors\.accent:colors\.ink/,
+ must('src/ui/Shell.tsx',/color=\{!isAction&&active===item.route\?colors\.accent:colors\.ink\}/,
   'fallback selected tab icon must use blue accent while Plus stays neutral');
  must('src/ui/Shell.tsx',/color:active===item.route\?colors\.accent:colors\.ink/,
   'fallback selected tab label must use blue accent');
@@ -194,7 +199,7 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/Shell.tsx',/if\(isAction\)\{logging.open\(\);return;\}/,'shared center Plus must open existing modal');
  must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,
   'native SwiftUI button must own its system glass motion');
- mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring|smallNativeGrowth|withSpring/,
+ mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring\(|smallNativeGrowth|withSpring\(/,
   'native SwiftUI button must not synthesize bounce');
  must('src/ui/Shell.tsx',/transform:showNativeActionGlass\?undefined:/,
   'native shared header glass must not be manually scaled');

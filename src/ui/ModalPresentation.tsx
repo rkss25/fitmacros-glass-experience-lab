@@ -174,7 +174,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
       <GlassControl label={dismissLabel} onPress={requestClose}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
       <Text accessibilityRole="header" numberOfLines={1}
-       style={{flex:1,textAlign:'center',fontSize:18,fontWeight:'600',color:colors.ink}}>{title}</Text>
+       style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
       {onConfirm?<GlassControl variant="solidAccent" testID="bottom-task-confirm"
        label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm}
        style={{width:44,height:44}}>

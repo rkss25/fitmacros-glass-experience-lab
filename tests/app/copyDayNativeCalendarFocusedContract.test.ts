@@ -15,11 +15,11 @@ test('Copy Meal restores Destination; Copy Day filters available source meals',(
  assert.match(copy,/const available=meals.filter\(meal=>entries.some/);
  assert.match(copy,/useState<Meal\[\]>\(\(\)=>available\)/);
  assert.match(copy,/label="Source Meals"/);
- assert.match(copy,/allowAll onSelect=\{selectMeal\}/);
+ assert.doesNotMatch(copy,/allowAll|__all/);
  assert.match(copy,/selectedMeals.includes\(entry.meal\)/);
  assert.match(copy,/onCopy\(\[\.\.\.selectedDays\].sort\(\),\[\.\.\.selectedMeals\]\)/);
- assert.match(field,/value:'__all'/);
- assert.match(field,/<NativeValueMenu<Choice>/);
+ assert.doesNotMatch(field,/value:'__all'|All Meals/);
+ assert.match(field,/<NativeValueMenu<Meal>/);
  assert.match(field,/placement="anchored"/);
 });
 test('all four tasks share the calendar and direct month/year selection',()=>{
@@ -27,6 +27,9 @@ test('all four tasks share the calendar and direct month/year selection',()=>{
  const ios=src('src/ui/DateCalendar.ios.tsx');
  const fallback=src('src/ui/DateCalendarFallback.tsx');
  assert.match(ios,/requireNativeViewManager<CalendarViewProps>\('FitmacrosCalendar'\)/);
+ assert.match(ios,/datePickerStyle\('graphical'\)/);
+ assert.match(ios,/SystemDatePicker/);
+ assert.doesNotMatch(ios,/<DateCalendarFallback/);
  assert.match(swift,/MultiDatePicker/);
  assert.match(swift,/DatePicker/);
  assert.match(swift,/datePickerStyle/);

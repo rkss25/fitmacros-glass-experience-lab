@@ -38,7 +38,7 @@ test('Destination choices share native Menu with source meal filter',()=>{
  const field=src('src/ui/MealChoiceField.tsx');
  assert.match(sheet,/<MealChoiceField label="Destination"/);
  assert.match(copy,/<MealChoiceField label="Source Meals"/);
- assert.match(field,/<NativeValueMenu<Choice>/);
+ assert.match(field,/<NativeValueMenu<Meal>/);
  assert.match(field,/multiple={multiple}/);
  const valueMenu=src('src/ui/NativeValueMenu.ios.tsx');
  assert.match(valueMenu,/<Menu label={\s*<HStack/);

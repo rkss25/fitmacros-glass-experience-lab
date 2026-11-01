@@ -10,8 +10,14 @@ The old 26 KB contradictory document is archived at [QUALITY_GATES_PRE_RECOVERY_
 
 ## Current native/task checks
 - Native SwiftUI graphical `DatePicker` for single and `MultiDatePicker` for multiple days; built-in month/year navigation. No hand-built 42-cell SwiftUI calendar/year-menu.
-- Source Meals and Destination share `MealChoiceField` + system iOS `NativeValueMenu` **Toggle checks**, not oversized leading `Button` image. Copy Day only populated source categories, all selected by default; Copy destination multi; Move destination single.
+- Source Meals and Destination share `MealChoiceField` + system iOS `NativeValueMenu` **Toggle checks**, not oversized leading `Button` image. Copy Day only populated source categories, all selected by default, with no synthetic All Meals item; Copy destination multi; Move destination single.
 - Copy/Move/Copy Day/Go to Date share identical bottom-task frame; expanding Total never changes frame height. Auto-scroll reaches last food. Total wrapper matches Destination field; divider headings are compact; name, quantity, nutrient strip are stacked.
 - Preserve fixed 90% `FixedModal`, genuine native `NativeTabs` with no fake mask, bottom tabs state, safe-area geometry, Clear Day confirmation and native header lifecycle.
 - Preserve nutrients including nulls, exact source records on Copy, unique destination IDs, calendar dates without time-zone drift, fast/repeated taps, disabled/failed write recovery, screen-reader labels and scroll under many food entries.
 - Browser date fixture uses `tests/browser/support/fixtures.ts`, not the CI wall clock. Run paired viewports/dark mode/contrast checks where possible.
+
+## Screenshot regression gates — 1 November
+- Native date selection must not render `DateCalendarFallback` when `FitmacrosCalendar` is missing; Expo UI's system graphical DatePicker is the supported fallback. Multi-date chips on an unlinked binary must remain removable; a native rebuild is required to verify MultiDatePicker.
+- Copy Day must never insert an `All Meals` row. All available source categories should be selected initially, with each checked independently. The value label reports a count rather than a synthetic category.
+- The native menu trigger text has fixed-width layout to avoid reanchoring when its count changes during selection; compare screenshots before/after toggles and require real iPhone confirmation.
+- Compact modal headers, source/destination field labels and Today actions use purpose-specific smaller type, without global font changes or fixed accessibility font settings.

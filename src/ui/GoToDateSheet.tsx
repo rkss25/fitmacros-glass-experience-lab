@@ -23,11 +23,11 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
   <View style={{width:'100%',gap:spacing.sm}}>
    <DateCalendar multiple={false} initialDay={selected} selectedDays={[draft]}
     onChange={dates=>{if(dates[0])setDraft(dates[0]);}}/>
-   <View testID="go-to-date-today-action" style={{height:104,alignItems:'center',
+   <View testID="go-to-date-today-action" style={{height:60,alignItems:'center',
     justifyContent:'center'}}>
     <GlassControl variant="solidAccent" label="Today" onPress={()=>setDraft(localToday())}
      style={{width:112,height:44,borderRadius:22}}>
-     <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Today</Text>
+     <Text style={{fontSize:14,fontWeight:'600',color:'#FFFFFF'}}>Today</Text>
     </GlassControl>
    </View>
   </View>

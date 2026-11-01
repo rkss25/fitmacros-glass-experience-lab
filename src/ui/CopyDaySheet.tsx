@@ -33,18 +33,12 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   catch{setError('Could not copy the selected meals. Try again.');}
   finally{setSaving(false);}
  };
- const selectMeal=(meal:Meal|'__all')=>{
+ const selectMeal=(meal:Meal)=>{
   setError('');
-  if(meal==='__all'){
-   setSelectedMeals(current=>current.length===available.length?[]:[...available]);
-  }else{
-   setSelectedMeals(current=>current.includes(meal)?
-    current.filter(value=>value!==meal):available.filter(value=>
-     current.includes(value)||value===meal));
-  }
+  setSelectedMeals(current=>current.includes(meal)?
+   current.filter(value=>value!==meal):available.filter(value=>
+    current.includes(value)||value===meal));
  };
- const description=selectedMeals.length===available.length?'All available meals':
-  selectedMeals.length?selectedMeals.join(' · '):'No meals selected';
  return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
   onDismissComplete={onDismissComplete} onConfirm={confirm}
@@ -54,10 +48,10 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
    <DateCalendar multiple initialDay={sourceDay} selectedDays={selectedDays}
     onChange={days=>{setError('');setSelectedDays(days);}}/>
    <MealChoiceField label="Source Meals" options={available} selected={selectedMeals}
-    visible={visible} multiple allowAll onSelect={selectMeal}
+    visible={visible} multiple onSelect={selectMeal}
     testID="copy-day-source-meal-selection"/>
    <View testID="copy-day-food-preview" style={{width:'100%'}}>
-    <LogTaskTotal entries={source} subtitle={description} onExpand={()=>setScrollRequest(n=>n+1)}/>
+    <LogTaskTotal entries={source} onExpand={()=>setScrollRequest(n=>n+1)}/>
     {error?<Text accessibilityRole="alert"
      style={{color:colors.danger,fontSize:12}}>{error}</Text>:null}
    </View>

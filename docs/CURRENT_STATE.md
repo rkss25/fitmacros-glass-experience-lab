@@ -8,3 +8,5 @@
 - Repository governance: one active engineering contract, one active shared UI contract, current quality gates and 20 canonical skills. Previous contradictory 25–31 October history archived, not active instructions.
 - Status: source candidate must be audited against exact final GitHub SHA. Vercel builds establish web build only. Native Swift compilation, actual iPhone picker/scroll/menu appearance, Android, PWA and user acceptance are **NOT TESTED** unless separately evidenced.
 - Historical pre-recovery state: [archive](archive/CURRENT_STATE_PRE_RECOVERY_2026-11-01.md).
+
+**Current screenshot corrective:** Expo UI graphical native DatePicker is used even when the custom calendar module isn't linked; linked builds use MultiDatePicker for multiple dates, unlinked multi-date flows use selected-date chips. Copy Day no longer offers an All Meals command, and the native menu trigger has stable text bounds. Build/test/device QA must still be separately recorded.

@@ -41,8 +41,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
   }catch{setError(copy?'Could not copy entries. Try again.':'Could not move entries. Try again.');}
   finally{setSaving(false);}
  };
- const selectMeal=(meal:Meal|'__all')=>{
-  if(meal==='__all')return;
+ const selectMeal=(meal:Meal)=>{
   setError('');
   if(copy)setSelectedMeals(previous=>previous.includes(meal)?
    previous.filter(value=>value!==meal):mealOptions.filter(value=>
