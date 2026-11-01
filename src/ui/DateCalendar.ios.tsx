@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {Pressable,ScrollView,Text,View} from 'react-native';
 import {Host,DatePicker as SystemDatePicker} from '@expo/ui/swift-ui';
 import {datePickerStyle} from '@expo/ui/swift-ui/modifiers';
@@ -39,11 +39,9 @@ const shortDate=(day:string)=>dateAtNoon(day).toLocaleDateString(undefined,{mont
  */
 export function DateCalendar({multiple,selectedDays,initialDay,onChange}:DateCalendarProps){
  const [cursor,setCursor]=useState(()=>dateAtNoon(initialDay));
- const selectedOne=selectedDays[0];
- useEffect(()=>setCursor(dateAtNoon(initialDay)),[initialDay]);
- useEffect(()=>{
-  if(!multiple&&selectedOne)setCursor(dateAtNoon(selectedOne));
- },[multiple,selectedOne]);
+ // Single-date picker is controlled by the parent, including the Today action.
+ // The multi-date fallback retains only its current browsing cursor locally.
+ const displayDate=multiple?cursor:dateAtNoon(selectedDays[0]??initialDay);
  const choose=(date:Date)=>{
   const day=keyForDate(date);
   setCursor(dateAtNoon(day));
@@ -61,7 +59,7 @@ export function DateCalendar({multiple,selectedDays,initialDay,onChange}:DateCal
  return <View testID={multiple?'native-graphical-multi-fallback':'native-graphical-date-calendar'}
   style={{width:'100%',height:multiple?396:350}}>
   <Host style={{width:'100%',height:350}}>
-   <SystemDatePicker title="Date" selection={cursor} displayedComponents={['date']}
+   <SystemDatePicker title="Date" selection={displayDate} displayedComponents={['date']}
     modifiers={[datePickerStyle('graphical')]} onDateChange={choose}/>
   </Host>
   {multiple?<View testID="native-multi-date-selected-days"
