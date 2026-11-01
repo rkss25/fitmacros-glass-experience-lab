@@ -249,7 +249,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
 
  const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
  const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
- const buttons:{action:HeaderAction;label:string;Icon:LucideIcon}[]=[
+ const allButtons:{action:HeaderAction;label:string;Icon:LucideIcon}[]=[
   {action:'share',label:'Share',Icon:ShareIcon},
   {action:'notifications',label:'Notifications',Icon:Bell},
   {action:'settings',label:'Settings',Icon:Settings},
@@ -257,7 +257,8 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   {action:'edit',label:'Edit widgets',Icon:Pen},
   {action:'configure',label:'Configure Outlook',Icon:Settings2},
   {action:'create',label:'Create in Library',Icon:SquarePen}
- ].filter(button=>actions.includes(button.action));
+ ];
+ const buttons=allButtons.filter(button=>actions.includes(button.action));
  const renderButton=({action,label,Icon}:{action:HeaderAction;label:string;Icon:LucideIcon})=>
   (action==='more'||action==='create')&&Platform.OS==='ios'?
    <NativeHeaderMenu key={action} items={menuItems} trigger={action==='create'?'create':'more'}/>:
