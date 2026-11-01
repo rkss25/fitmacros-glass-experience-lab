@@ -104,7 +104,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,vis
       alignItems:'center',justifyContent:'space-between',gap:spacing.sm}}>
       <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Destination</Text>
       {Platform.OS==='ios'?
-       <NativeDestinationMealPicker selectedTitle={selectedTitle}
+       <NativeDestinationMealPicker selectedTitle={selectedTitle??'Choose Meals'}
         selectedMeals={selectedMeals} options={mealOptions}
         multiple={copy} onSelect={toggleMeal}/>:
        <View ref={anchorRef} collapsable={false}>
