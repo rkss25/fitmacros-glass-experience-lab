@@ -1,33 +1,27 @@
-# Glass Lab — Current State (1 November 2026)
+# Glass Lab — Current verified source state
 
-**Historical source baseline for the 1 November recovery:** `f9a6d7fdc18adfab47a762eedf52e90a8b6472f6`. **Verified Batch 1 starting GitHub HEAD (2 November):** `13f67addb488a32822165c41e1d32a65f1b8c07d`. The latest published SHA is GitHub `main`; record that exact SHA and every separate validation gate in the delivery report.
+**Status date:** 2 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab`, `main`. The exact latest GitHub HEAD is always authoritative; source baseline for the Batch 3 audit was `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`.
 
-- App: Expo SDK58 / RN0.88 cross-platform demo Lab, no live fitmacros-prod writes.
-- Navigation: native iOS system `NativeTabs` with Logs, Insights, +, Outlook, Library; retain original header capsule/selector.
-- Canonical task owner: `FloatingModal` bottom-task / `DateCalendar` / `MealChoiceField` / `LogTaskTotal`. Current changes replace custom iOS grid with system graphical DatePicker/MultiDatePicker, keep sheet height fixed through expansion, add auto-scroll, neutral Total field and compact food details. Copy Day source filtering and other domain semantics protected.
-- Repository governance: one active engineering contract, one active shared UI contract, current quality gates and 20 canonical skills. Previous contradictory 25–31 October history archived, not active instructions.
-- Status: source candidate must be audited against exact final GitHub SHA. Vercel builds establish web build only. Native Swift compilation, actual iPhone picker/scroll/menu appearance, Android, PWA and user acceptance are **NOT TESTED** unless separately evidenced.
-- Historical pre-recovery state: [archive](archive/CURRENT_STATE_PRE_RECOVERY_2026-11-01.md).
+## Architecture preserved
 
-**Current screenshot corrective:** Expo UI graphical native DatePicker is used even when the custom calendar module isn't linked; linked builds use MultiDatePicker for multiple dates, unlinked multi-date flows use selected-date chips. Copy Day no longer offers an All Meals command, and the native menu trigger has stable text bounds. Build/test/device QA must still be separately recorded.
+- Expo SDK 58 / React Native 0.88 demo Lab only; `fitmacros-prod`, user data, Firebase, billing, product/domain calculations and unrelated routes are protected.
+- Native iOS owns one genuine five-position `NativeTabs` bar: Logs, Insights, +, Outlook, Library. + is an action route, not a detached button. The separate native period selector uses the system segmented control.
+- `NativeAdaptiveHeader.ios.tsx` owns the single real SwiftUI glass capsule. `Shell.tsx` owns the persistent shared header and the distinct fallback capsule/action popup. Header menu callback registration stays stable while scrolling.
+- `ModalPresentation.tsx` owns `FloatingModal` (including fixed-height bottom tasks) and `FixedModal` (90% usable height). `MealChoiceField` / `NativeValueMenu` own compact native Toggle selection, and `DateCalendar.ios.tsx` uses real graphical system date controls, with the already-documented unlinked-binary multiple-date chips.
+- `MatteAction`, `useMattePress`, `GlassSurface`, `usePressPop`, `FlatIconAction`, `SelectionField` and `SharedList` remain distinct canonical responsibility owners. Fallthrough web/PWA/Android keep consistent content/action semantics while using fallback visuals.
 
-## 2 November — Native interaction Batch 1 corrective source
+## Recovery delivery checkpoints
 
-- Native `NativeValueMenu` now forwards SwiftUI Toggle's actual desired Bool, rather than discarding it and blindly toggling the React selection. `MealChoiceField`, Copy Day, Copy/Move share an idempotent selection helper, retaining original meal and submission semantics; native appearance unchanged.
-- The mounted Go to Date task now takes the current Logs selected day when reopened; its in-progress draft remains independent until Confirm/Cancel.
-- An isolated pure selection red/green test exercise passed 4/4 in the existing execution container. **Full app tests, typecheck, ESLint, web export, native Swift compilation, physical iPhone gesture/tap QA, Android, PWA, accessibility and user visual acceptance are NOT TESTED** for this delivery.
-- Remaining native tap hypotheses: SwiftUI Host hit-testing, native menu gestures, modal-dismiss transitions and `NativeTabs hidden` remount behavior. No app-wide single-tap fix is claimed from this source change alone.
+1. **Batch 1, native selection/date:** `c9e347f0cd97f5c735521ef239df7a86f59ea46b` — idempotent SwiftUI menu selection and Go to Date draft restoration.
+2. **Batch 1, header lifecycle:** `120a5fa7b972bb5a579111cec6cb471d0de39094` — avoid redundant header menu registrations during scroll, preserving latest callbacks.
+3. **Batch 2, fallback header:** `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3` — icon-only press, aligned fallback popup rows, shared matte feedback, route-state recovery.
+4. **Batch 3, repository recovery:** modernize outdated test contracts, replace obsolete parity mutations, reconcile active documentation and record exact ownership/deletion manifest. See [recovery audit](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md).
 
-## 2 November — Batch 1 native header action registration hardening
+## Validation state
 
-- Confirmed source-level lifecycle churn: the scrolling Logs/Library/Insights `ScreenHeader` re-created inline menu handlers and arrays during render; its effect unregisters and re-registers the persistent header on every changed function/array identity, producing redundant native header host notifications while the user may be interacting.
-- The existing `ScreenHeader` now publishes a new registration only when the actual menu descriptor or share payload changes. Stable menu delegates always read the latest screen callback, so Copy Day, Go to Date, Clear Day, Library Create and compact actions cannot become stale. No header glass shape, press motion, modal structure or navigation changes.
-- Local isolated tests for registration identity were exercised red (3 expected failures) then green (4/4 passing). New repository app source-contract test is present; full repo `npm run test:app`, typecheck, lint, browser, native compile and device/visual checks remain **NOT TESTED** pending the agreed consolidated campaign.
-- Expo's SDK 58 docs support dynamically hiding the **whole** `NativeTabs` bar. Their navigator-remount warning concerns dynamically hiding/removing individual **tab triggers**, which this source does not do; do not modify native tab visibility speculatively. Native hit-testing and any surviving missed taps remain device-verification questions, not resolved claims.
+- Source review, exact commit comparison and isolated source assertions are **source evidence**, never proof of native or web interaction.
+- Full repository `npm run agents:verify`, `npm run workflow:verify`, `npm run parity:verify`, `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm test`, `npm run build:web` and browser tests require execution and recording; do **not** infer PASS.
+- Native Swift build, physical iPhone, Android, web/PWA light/dark rendered tests, safe-area/accessibility/console reviews and user visual acceptance are **NOT TESTED** for the consolidated recovery campaign.
+- Per user direction, perform the **one consolidated cross-phase validation campaign** after recovery implementation. Newly found failures require bounded corrective work; never silently declare deferred gates passed.
 
-## 2 November — Batch 2 fallback header and popup source correction
-
-- Baseline: `120a5fa7b972bb5a579111cec6cb471d0de39094`. Shared `Shell.tsx` was examined against the current UI contract, `MatteAction`, `GlassSurface`, and canonical floating radius tokens.
-- Confirmed source issues: fallback press growth transformed the entire header capsule via independent X/Y scaling (unlike icon-only `FlatIconAction`), fallback menu labels were centered relative to variable-length icon/label groups, popup corners bypassed canonical floating tokens, bare `Pressable` rows bypassed the shared matte feedback dwell, and menu state could reopen upon returning to a previous route.
-- Source correction: preserve the existing fixed-right fallback menu placement and pill-width spring, grow only the active glyph, use canonical popup radii/insets, fixed 20pt icon columns and left-aligned labels, shared `MatteAction` row feedback, and route-transition menu closure. iOS `NativeAdaptiveHeader`, native `NativeTabs`, native menus, typography outside the fallback popup, copy/move data logic and app navigation destinations are unchanged.
-- Focused six-before / ten-after source assertions were checked, and five source-contract regression tests were added. **Full npm test:app, agents:verify, parity:verify, typecheck, lint, build:web, browser/PWA, Android/native-device, a11y/console and user visual acceptance are NOT TESTED** in this Workflow A source-only execution; run as one consolidated campaign after all batches, per user direction.
+**Authority:** [engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](SHARED_UI_EXPERIENCE_CONTRACT.md), [quality gates](QUALITY_GATES.md), [decisions](DECISIONS.md), [cleanup ledger](CLEANUP_LEDGER.md) and [handoff](HANDOFF.md). Earlier recovery wording is preserved in Git history and [historical archive](archive/CURRENT_STATE_PRE_RECOVERY_2026-11-01.md), not as current instructions.

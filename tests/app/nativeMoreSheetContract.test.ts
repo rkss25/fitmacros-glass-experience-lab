@@ -21,7 +21,7 @@ test('iOS More uses Expo-native sheet presentation rather than a second RN anima
  assert.doesNotMatch(native,/PanResponder|Animated\.timing|<FixedModal|setTimeout|<Modal /);
 });
 
-test('Settings inherits the former More destinations without duplicate Simulator navigation',()=>{
+test('Settings retains the former More destinations without duplicate Simulator navigation',()=>{
  const content=source('src/ui/MoreSheetContent.tsx');
  const shell=source('src/ui/Shell.tsx');
  const page=source('app/settings-hub.tsx');

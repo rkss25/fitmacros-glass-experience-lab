@@ -54,13 +54,14 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
 
-test('native bottom Plus is a separate native glass button beside four routed tabs',()=>{
+test('native bottom Plus is the fifth native tab action and restores its previous destination',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
  assert.match(layout,/<NativeTabs.Trigger name="log"/);
  assert.doesNotMatch(layout,/hidden=\{logging.isOpen\}/);
- assert.match(source('app/(main)/log.tsx'),/logging.open\(\)/);
+ assert.match(source('app/(main)/log.tsx'),/logging.openAfterTabReturn\(\)/);
+ assert.match(source('app/(main)/log.tsx'),/router.replace\(lastRoute\)/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
 });
 test('selected date uses accent-blue interactive system glass material',()=>{

@@ -10,10 +10,11 @@ test('native ellipsis is a SwiftUI-backed Menu with a bounded trigger inside exi
  assert.match(native,/testID="native-header-context-menu-trigger"/);
  assert.match(native,/style=\{\{width:44,height:44,/);
  assert.doesNotMatch(native,/<GlassSurface|<Modal|<Animated.View|glassEffect/);
- assert.match(shell,/action==='more'&&Platform.OS==='ios'\?/);
+ assert.match(shell,/\(action==='more'\|\|action==='create'\)&&Platform.OS==='ios'\?/);
  assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/GlassEffectContainer/);
+ assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/glassEffect\(\{shape:'capsule'/);
+ assert.doesNotMatch(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/GlassEffectContainer/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
  const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
@@ -35,7 +36,8 @@ test('non-iOS keeps the existing React Native contextual popup',()=>{
  const shell=src('src/ui/Shell.tsx');
  assert.match(shell,/const menuOpen=Platform.OS!=='ios'&&/);
  assert.match(shell,/testID="header-context-menu"/);
- assert.match(shell,/<GlassSurface radius=\{18\} variant="popup"/);
- assert.match(shell,/menuItems\.map\(action=><Pressable/);
+ assert.match(shell,/<GlassSurface radius=\{radii.floating\} variant="popup"/);
+ assert.match(shell,/menuItems\.map\(action=><MatteAction/);
+ assert.match(shell,/kind="row" surface="floating" feedback="darken"/);
  assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\);action\.onPress\(\)/);
 });

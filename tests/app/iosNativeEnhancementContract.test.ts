@@ -48,7 +48,8 @@ test('native material obeys the actual glass versus solid-accent semantic bounda
  assert.match(glass,/backgroundColor:colors\.accent/);
  assert.match(glass,/export function useReduceTransparency/);
  assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
- assert.match(shell,/transform:showNativeActionGlass\?undefined:/);
+ assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/);
+ assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
  assert.doesNotMatch(shell,/transform:showNativeActionGlass\?\[\{scaleX/);
  assert.doesNotMatch(shell,/<NativeScrubTabs|nativeBottom/);
  assert.match(chrome,/colorScheme=\{isDark\?'dark':'light'\}/);

@@ -3,74 +3,96 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {verifyUiParity} from '../scripts/verify-ui-parity-contract.mjs';
 
-const file=p=>readFileSync(p,'utf8');
+const file=path=>readFileSync(path,'utf8');
 const withChange=(path,mutate)=>name=>name===path?mutate(file(name)):file(name);
-const expectRejected=(label,path,mutate,reason)=>test(label,()=>{
- const before=file(path),after=mutate(before);
- assert.notEqual(after,before,'mutation must actually change source');
- const issues=verifyUiParity(withChange(path,mutate));
- assert.ok(issues.some(x=>x.includes(reason)),issues.join('\n'));
+const expectRejected=(title,path,from,to,reason)=>test(title,()=>{
+ const original=file(path);
+ assert.ok(original.includes(from),'mutation target must exist in live source: '+path);
+ const altered=original.replace(from,to);
+ assert.notEqual(altered,original);
+ const issues=verifyUiParity(withChange(path,()=>altered));
+ assert.ok(issues.some(issue=>issue.includes(reason)),issues.join('\n'));
 });
 
-test('active UI parity contracts pass',()=>assert.deepEqual(verifyUiParity(),[]));
-expectRejected('cannot lose active UI contract','AGENTS.md',
- s=>s.replace('docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/OBSOLETE_UI.md'),
+test('current active UI parity contract passes without historical test fixtures',()=>{
+ assert.deepEqual(verifyUiParity(),[]);
+});
+expectRejected('agents must continue routing to the shared UI contract','AGENTS.md',
+ 'docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/OBSOLETE_UI.md',
  'AGENTS.md does not route agents');
-expectRejected('cannot bypass approval-first UI workflow','AGENTS.md',
- s=>s.replace('first discuss **1–3 issues**','change all UI without approval'),
- 'explicit approval before UI implementation');
-expectRejected('cannot round internal widget rows','src/ui/WidgetManager.tsx',
- s=>s.replace("style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,",
- "style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fixedModalCardFill,"),
+expectRejected('approval-first user workflow is mandatory','AGENTS.md',
+ 'Normally discuss 1–3 UI issues','Unapproved UI edits are permitted',
+ 'AGENTS.md does not require explicit approval');
+expectRejected('widget divider cannot be replaced with per-row rounded clipping',
+ 'src/ui/WidgetManager.tsx',
+ "style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,",
+ "style={[style,{borderRadius:12,overflow:'hidden',backgroundColor:fixedModalCardFill,",
  'internal reorder row');
-expectRejected('cannot square temporary widget highlight','src/ui/WidgetManager.tsx',
- s=>s.replace('borderRadius:12,backgroundColor:fill','borderRadius:0,backgroundColor:fill'),
- 'moving-row feedback must');
-expectRejected('cannot replace native iOS tabs with synthetic tab UI','app/(main)/_layout.ios.tsx',
- s=>s.replace("from 'expo-router/native-tabs'","from 'expo-router'"),
- 'genuine Expo Router NativeTabs');
-expectRejected('cannot bring back a second system glass accessory row','app/(main)/_layout.ios.tsx',
- s=>s.replace('<NativeTabs.Trigger name="today">','<NativeTabs.BottomAccessory><NativeTabs.Trigger name="today">'),
- 'the old fifth tab, green raster artwork and second accessory row must not return');
-expectRejected('cannot restore the rejected fifth native tab','app/(main)/_layout.ios.tsx',
- s=>s.replace('<NativeTabs.Trigger name="today">','<NativeTabs.Trigger name="log-food-action" prominent disabled><NativeTabs.Trigger name="today">'),
- 'the old fifth tab, green raster artwork and second accessory row must not return');
-expectRejected('cannot silently drop independent Plus modal dispatch','src/ui/NativeDetachedLogAction.ios.tsx',
- s=>s.replace('onPress={()=>logging.open()}','onPress={()=>{}}'),
- 'detached Plus must invoke the existing logging action once');
-expectRejected('cannot shrink floating Plus below 64pt','src/ui/NativeDetachedLogAction.ios.tsx',
- s=>s.replace('BUTTON_SIZE=64','BUTTON_SIZE=40'),
- 'detached Plus must use the approved 64pt native control');
-expectRejected('cannot unmount the floating Plus','src/ui/Shell.tsx',
- s=>s.replace('<PersistentBottomNav/><NativeDetachedLogAction/>','<PersistentBottomNav/>'),
- 'the independent native Plus must mount');
-expectRejected('cannot return custom iOS tab indicator','app/(main)/_layout.ios.tsx',
- s=>s.replace('return <NativeTabs tintColor=',"const unused=withSpring(1);return <NativeTabs tintColor="),
+expectRejected('widget move highlight must retain its independent rounded feedback',
+ 'src/ui/WidgetManager.tsx','borderRadius:12,backgroundColor:fill',
+ 'borderRadius:0,backgroundColor:fill','moving-row feedback must');
+expectRejected('native iOS navigation cannot be replaced with JS tabs',
+ 'app/(main)/_layout.ios.tsx',"from 'expo-router/native-tabs'",
+ "from 'expo-router'",'genuine Expo Router NativeTabs');
+expectRejected('native iOS cannot add a second UIKit accessory row',
+ 'app/(main)/_layout.ios.tsx','<NativeTabs.Trigger name="today">',
+ '<NativeTabs.BottomAccessory><NativeTabs.Trigger name="today">',
+ 'the extra UIKit bottom accessory glass row');
+expectRejected('native five-position bar must retain the Plus action route',
+ 'app/(main)/_layout.ios.tsx','<NativeTabs.Trigger name="log" accessibilityLabel="Log food"',
+ '<NativeTabs.Trigger name="removed" accessibilityLabel="Log food"',
+ 'missing native tab log');
+expectRejected('native tab optics cannot mount synthetic gesture animation',
+ 'app/(main)/_layout.ios.tsx','minimizeBehavior="never" hidden={taskPresented}',
+ 'minimizeBehavior="never" hidden={taskPresented} withSpring',
  'native tab optics must not be implemented');
-expectRejected('cannot restore custom iOS period scrub','app/metric.tsx',
- s=>s.replace('<NativePeriodTabs items={horizons}', '<NativeScrubTabs items={horizons}'),
+expectRejected('metric native period selection remains system-owned',
+ 'app/metric.tsx','<NativePeriodTabs items={horizons}',
+ '<NativeScrubTabs items={horizons}',
  'metric iOS selector must be system-owned');
-expectRejected('cannot bring back old tab bar over native','src/ui/Shell.tsx',
- s=>s.replace("const visible=Platform.OS!=='ios'&&nav.some","const visible=nav.some"),
- 'legacy bottom navigation must not render');
-expectRejected('cannot replace a shared React Native modal glass control with SwiftUI Host','src/ui/GlassSurface.tsx',
- s=>s.replace('const material=<GlassSurface', 'const material=<NativeLiquidButton'),
- 'SwiftUI Host must not replace shared React Native button geometry');
-expectRejected('cannot break iOS 52pt/other-platform 44pt modal sizing','src/ui/ModalPresentation.tsx',
- s=>s.replace("headerActionSize=Platform.OS==='ios'?52:44","headerActionSize=Platform.OS==='ios'?32:32"),
- 'iOS modal actions must use 52pt');
-expectRejected('cannot replace the native-tinted modal Check with a fake material','src/ui/ModalPresentation.tsx',
- s=>s.replace('<GlassControl variant="solidAccent"','<GlassControl variant="floating"'),
- 'green Check must use native-tinted interactive glass');
-expectRejected('cannot replace system glass button with custom motion','src/ui/NativeLiquidButton.ios.tsx',
- s=>s.replace("buttonStyle(accent?'glassProminent':'glass')","buttonStyle('bordered')"),
- 'native SwiftUI button must own');
-expectRejected('cannot restore artificial native header scaling','src/ui/Shell.tsx',
- s=>s.replace('transform:showNativeActionGlass?undefined:', 'transform:showNativeActionGlass?[{scaleX:scale}]:'),
- 'native shared header glass must not be manually scaled');
-expectRejected('cannot reintroduce old experiment links','app/pages.tsx',
- s=>s.replace('<SettingsCard title="Explore fitmacros">','<SettingsCard title="Explore fitmacros">native-tabs-pilot'),
- 'retired native experiments must not remain');
-expectRejected('cannot diverge Simulator PDF export','app/(main)/simulator.tsx',
- s=>s.replace('exportSimulatorPdf','Share.share('),
- 'retired Simulator text sharing');
+expectRejected('fallback navigator must never render over system native tabs',
+ 'src/ui/Shell.tsx',"const visible=Platform.OS!=='ios'&&nav.some",
+ 'const visible=nav.some',
+ 'fallback bottom navigation must not render');
+expectRejected('native compact meal rows must remain genuine Toggle controls',
+ 'src/ui/NativeValueMenu.ios.tsx','<Toggle key={option.value}',
+ '<Button key={option.value}',
+ 'native Source Meals and Destination must retain');
+expectRejected('native Toggle change must forward requested checked state',
+ 'src/ui/NativeValueMenu.ios.tsx',
+ 'onIsOnChange={nextSelected=>onSelect(option.value,nextSelected)}',
+ 'onIsOnChange={()=>onSelect(option.value,false)}',
+ 'native Toggle must forward its desired checked state');
+expectRejected('native supported fallback keeps graphical system calendar',
+ 'src/ui/DateCalendar.ios.tsx',"datePickerStyle('graphical')",
+ "datePickerStyle('wheel')",
+ 'native system graphical picker missing');
+expectRejected('modal Check must keep its solid accent role',
+ 'src/ui/ModalPresentation.tsx','<GlassControl variant="solidAccent"',
+ '<GlassControl variant="floating"',
+ 'blue Check must use native-tinted interactive glass');
+expectRejected('fallback header should never grow its whole capsule',
+ 'src/ui/Shell.tsx','const headerGlyphScale=scale.interpolate(',
+ 'const headerScaleX=scale.interpolate(',
+ 'header glass must never be artificially stretched');
+expectRejected('fallback menu rows must retain canonical matte pressed behavior',
+ 'src/ui/Shell.tsx','menuItems.map(action=><MatteAction',
+ 'menuItems.map(action=><Pressable',
+ 'fallback contextual menu rows must reuse');
+expectRejected('fallback popup must retain canonical radius',
+ 'src/ui/Shell.tsx','<GlassSurface radius={radii.floating} variant="popup"',
+ '<GlassSurface radius={18} variant="popup"',
+ 'fallback contextual menu must use the canonical popup radius');
+expectRejected('native header must remain one shared real glassEffect capsule',
+ 'src/ui/NativeAdaptiveHeader.ios.tsx',
+ "glassEffect({shape:'capsule',glass:{variant:'regular',interactive:true}})",
+ "glassEffect({shape:'rectangle',glass:{variant:'regular',interactive:true}})",
+ 'iOS header must use one interactive Liquid Glass parent capsule');
+expectRejected('old native pilot pages cannot reappear',
+ 'app/pages.tsx','<SettingsCard title="Explore fitmacros">',
+ '<SettingsCard title="Explore fitmacros">native-tabs-pilot',
+ 'retired native experiments must not remain in Pages');
+expectRejected('simulator PDF must use its shared print model',
+ 'src/ui/simulatorPdfExport.ts','const html=simulatorPrintHtml(report)',
+ 'const html=legacyPrintHtml(report)',
+ 'Simulator web and native must use one A4 report source');

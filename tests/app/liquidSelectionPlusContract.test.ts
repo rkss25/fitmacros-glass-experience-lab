@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('native Log Food Plus is not a tab destination',()=>{
+test('native Log Food Plus is a fifth system tab action that restores the previous tab',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const log=src('app/(main)/log.tsx');
  assert.match(tabs,/<NativeTabs.Trigger name="log"/);
- assert.match(tabs,/hidden=\{logging.isOpen\}/);
+ assert.match(tabs,/hidden=\{taskPresented\}/);
+ assert.doesNotMatch(tabs,/hidden=\{logging.isOpen\}/);
  assert.doesNotMatch(tabs,/prominent|BottomAccessory|FitmacrosBottomChrome/);
- assert.match(log,/logging.open\(\)/);
+ assert.match(log,/logging.openAfterTabReturn\(\)/);
  assert.match(log,/router.replace\(lastRoute\)/);
 });
 test('system bottom and metric period selections retain native ownership',()=>{

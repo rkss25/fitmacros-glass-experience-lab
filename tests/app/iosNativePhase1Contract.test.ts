@@ -17,16 +17,16 @@ test('native fixed sheet consumers retain content through UIKit dismissal',()=>{
  const today=src('app/(main)/today.tsx'),copy=src('src/ui/MealDestinationSheet.tsx');
  assert.match(today,/useFixedModalRetention\(copyMealChoice\)/);
  assert.match(today,/useFixedModalRetention\(moveChoice\)/);
- assert.match(copy,/variant=\{showDetails\?'default':'bottom-task'\}/);
+ assert.match(copy,/FloatingModal variant="bottom-task"/);
 });
-test('native More presentation and destination routing do not overlap',()=>{
+test('Settings shortcut routes to the shared former More destinations without an overlapping native modal',()=>{
+ const settings=src('app/settings-hub.tsx');
  const shell=src('src/ui/Shell.tsx');
- assert.match(shell,/destinationAfterDismiss\.current=route/);
- assert.match(shell,/if\(destination\)router\.push\(destination\)/);
- assert.match(shell,/onDismissComplete=\{onMoreDismiss\}/);
- assert.match(shell,/returnAfterPop\.current=true/);
- assert.match(shell,/\},230\)/);
- assert.match(shell,/else\{setMoreOpen\(false\);router\.push\(route\);\}/);
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ assert.match(settings,/MoreSheetContent onNavigate/);
+ assert.match(shell,/router\.push\('\/settings-hub'\)/);
+ assert.match(tabs,/<NativeTabs.Trigger name="outlook">/);
+ assert.doesNotMatch(shell,/destinationAfterDismiss|setMoreOpen|onMoreDismiss/);
 });
 test('iOS never starts invisible legacy tab glide while non-iOS retains it',()=>{
  const shell=src('src/ui/Shell.tsx'),metric=src('app/metric.tsx');

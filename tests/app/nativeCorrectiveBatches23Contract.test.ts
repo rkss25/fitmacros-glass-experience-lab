@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const src=(file:string)=>readFileSync(file,'utf8');
 
-test('native iOS owns four system destinations without custom tab lens',()=>{
+test('native iOS owns five native positions without custom tab lens',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  const period=src('src/ui/NativePeriodTabs.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
@@ -39,7 +39,8 @@ test('native glass buttons own fluid deformation; no hand-spring on native path'
  assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
  assert.doesNotMatch(glass,/<NativeLiquidButton/);
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
- assert.match(shell,/transform:showNativeActionGlass\?undefined:/);
+ assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/);
+ assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
 });
 test('modal header Check stays within the same React Native 44pt geometry as X',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');

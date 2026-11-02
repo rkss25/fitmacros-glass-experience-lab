@@ -4,14 +4,16 @@ import {readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('header capsule is compact, vertically offset with the shared title, and keeps three actions',()=>{
+test('header capsule is compact, vertically offset with the shared title, and keeps the approved four Logs actions',()=>{
  const shell=source('src/ui/Shell.tsx');
  const math=source('src/ui/headerMaterialMath.ts');
  assert.match(math,/HEADER_ACTION_PILL_HEIGHT=44/);
  assert.match(shell,/const PILL_WIDTH=158/);
- assert.match(shell,/gap:7,paddingHorizontal:6/);
+ assert.match(shell,/gap:actions.length===1\?0:7/);
+ assert.match(shell,/paddingHorizontal:actions.length===1\?0:6/);
  assert.match(shell,/width:44,height:44,borderRadius:22/);
- assert.match(shell,/tintColor=\{isDark\?'rgba\(255,255,255,\.06\)':'rgba\(255,255,255,\.18\)'\}/);
+ assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
+ assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/glassEffect\(\{shape:'capsule'/);
  assert.match(shell,/centeredHeaderOffset\(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT\)-\(Platform.OS==='ios'\?6:0\)/);
  assert.match(shell,/transform:Platform.OS==='ios'\?\[\{translateY:-6\}\]:undefined/);
  assert.match(shell,/buttons\.map\(renderButton\)/);
@@ -20,7 +22,7 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/consumedHeaderHold\.current===action/);
 });
 
-test('native bottom tabs own iOS navigation and preserve standalone Plus action',()=>{
+test('native bottom tabs own iOS navigation and preserve system-owned Plus action',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
@@ -64,7 +66,7 @@ test('scrolling glass header avoids opacity-zero native material and keeps fixed
  assert.match(modal,/onPress=\{onConfirm\}/);
 });
 
-test('Check keeps native accent-blue interactive glass, Plus remains separate',()=>{
+test('Check keeps native accent-blue interactive glass, native Plus remains the system tab action',()=>{
  const glass=source('src/ui/GlassSurface.tsx');
  const accent=source('src/ui/LiquidAccentAction.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');

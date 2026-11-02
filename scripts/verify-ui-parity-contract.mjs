@@ -107,6 +107,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   mustNot('src/ui/MealChoiceField.tsx',/__all|All Meals/,'synthetic All Meals command is prohibited');
   mustNot('src/ui/CopyDaySheet.tsx',/allowAll|__all/,'Copy Day only shows populated meal categories');
   must('src/ui/NativeValueMenu.ios.tsx',/onIsOnChange/,'native compact system checks');
+  must('src/ui/NativeValueMenu.ios.tsx',/<Toggle key=\{option.value\}/,
+   'native Source Meals and Destination must retain genuine compact system Toggle rows');
+  must('src/ui/NativeValueMenu.ios.tsx',/onIsOnChange=\{nextSelected=>onSelect\(option.value,nextSelected\)\}/,
+   'native Toggle must forward its desired checked state rather than reverse stored state');
   mustNot('src/ui/NativeValueMenu.ios.tsx',/systemImage=\{selected.includes/,'no oversized check icon');
   must('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift',/datePickerStyle\(\.graphical\)/,'system native single picker');
   must('src/ui/MealDestinationSheet.tsx',/<MealChoiceField label="Destination"/,'shared destination field');
@@ -191,18 +195,24 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/ModalPresentation.tsx',/<GlassControl variant="solidAccent"/,
   'blue Check must use native-tinted interactive glass without the misaligned SwiftUI Host');
 
- must('src/ui/LiquidPlusAction.ios.tsx',/<NativeLiquidButton testID=\{testID\}/,
-  'native Plus must mount a real SwiftUI glass button');
- mustNot('src/ui/LiquidPlusAction.ios.tsx',/size=\{size\} accent/,
-  'detached Plus glass must remain untinted');
+ must('app/(main)/_layout.ios.tsx',/<NativeTabs.Trigger name="log" accessibilityLabel="Log food"/,
+  'native Plus must remain the fifth real NativeTabs action route');
+ must('app/(main)/_layout.ios.tsx',/<NativeTabs.Trigger.Label hidden>Log Food<\/NativeTabs.Trigger.Label>/,
+  'native Plus keeps its accessible label without a separate visible caption');
  mustNot('app/(main)/_layout.ios.tsx',/navBlue|prominent/,'native Plus must be neutral');
  must('src/ui/Shell.tsx',/if\(isAction\)\{logging.open\(\);return;\}/,'shared center Plus must open existing modal');
  must('src/ui/NativeLiquidButton.ios.tsx',/buttonStyle\(accent\?'glassProminent':'glass'\)/,
   'native SwiftUI button must own its system glass motion');
  mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring\(|smallNativeGrowth|withSpring\(/,
   'native SwiftUI button must not synthesize bounce');
- must('src/ui/Shell.tsx',/transform:showNativeActionGlass\?undefined:/,
-  'native shared header glass must not be manually scaled');
+ must('src/ui/Shell.tsx',/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/,
+  'fallback header press must grow only the selected glyph, not its glass capsule');
+ mustNot('src/ui/Shell.tsx',/headerScaleX|headerScaleY|transform:showNativeActionGlass\?undefined:\[\{scaleX:/,
+  'header glass must never be artificially stretched as press feedback');
+ must('src/ui/Shell.tsx',/menuItems\.map\(action=><MatteAction/,
+  'fallback contextual menu rows must reuse one shared matte press owner');
+ must('src/ui/Shell.tsx',/GlassSurface radius=\{radii\.floating\} variant="popup"/,
+  'fallback contextual menu must use the canonical popup radius');
  mustNot('app/pages.tsx',/native-glass-pilot|native-tabs-pilot/,
   'retired native experiments must not remain in Pages');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,

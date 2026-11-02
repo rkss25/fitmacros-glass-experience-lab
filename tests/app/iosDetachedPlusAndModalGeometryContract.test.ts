@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS bottom navigation is system-owned and uses four neutral destinations',()=>{
+test('iOS bottom navigation is system-owned and uses five native positions',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
@@ -12,7 +12,7 @@ test('iOS bottom navigation is system-owned and uses four neutral destinations',
  assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
  assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
 });
-test('center Log is a proper modal-launching route and restores the last screen',()=>{
+test('center Log is a system tab action returning before presenting its modal and restores the last screen',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('app/(main)/log.tsx');
  const shell=source('src/ui/Shell.tsx');

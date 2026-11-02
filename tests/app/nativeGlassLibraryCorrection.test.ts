@@ -31,7 +31,7 @@ test('Library rows and empty states have one visual foundation reused by Setting
  assert.match(detail,/icon:'plus'/);
  assert.match(primitives,/>Create<\/Text>/);
 });
-test('Plus modal cannot hide native tab bar, and modal opens only after route restore',()=>{
+test('Plus modal is not driven by logging.isOpen tab visibility and opens after route restore',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const route=src('app/(main)/log.tsx');
  const provider=src('src/ui/LoggingModal.tsx');
@@ -46,9 +46,9 @@ test('native header uses system glass morph and direct system-managed button fee
  assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(shell,/if\(!actions.length\|\|showNativeActionGlass\)return/);
  assert.match(native,/<Host style=\{\{width:HOST_WIDTH,height:SIZE\}\}/);
- assert.match(native,/<Namespace id=\{namespace\}>/);
- assert.match(native,/GlassEffectContainer spacing=\{12\}/);
- assert.match(native,/buttonStyle\('glass'\)/);
+ assert.match(native,/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/);
+ assert.match(native,/buttonStyle\('plain'\)/);
+ assert.doesNotMatch(native,/Namespace|GlassEffectContainer|glassEffectId/);
  assert.match(native,/<Menu key=\{item.id\}/);
  assert.doesNotMatch(native,/usePressPop|Animated|Pressable|onPressIn/);
 });

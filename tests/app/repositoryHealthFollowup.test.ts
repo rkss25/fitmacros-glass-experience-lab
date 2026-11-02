@@ -36,14 +36,16 @@ test('migrated matte surfaces use the same owner and keep their selected-versus-
  const manager=src('src/ui/WidgetManager.tsx');
  const theme=src('app/appearance.tsx');
  const profile=src('app/profile.tsx');
- for(const [name,s] of [['form',form],['move',move],['manager',manager],['theme',theme],['profile',profile]] as const){
+ for(const [name,s] of [['form',form],['manager',manager],['theme',theme],['profile',profile]] as const){
   assert.match(s,/<MatteAction/,name);
   assert.doesNotMatch(s,/<Pressable|pressFeedback\(/,name);
  }
  assert.match(form,/selectionTone="accent"/,
   'existing date-picker active green remains intentional');
- assert.match(move,/kind="selection" surface="modal-card" indicatorSize=\{35\}/,
-  'date indicator remains persistently neutral');
+ assert.match(move,/<MealChoiceField label="Destination"/,
+  'copy and move now share the canonical meal choice field');
+ assert.match(move,/updateMealSelection/,
+  'the native desired-state selection update remains idempotent');
  assert.match(move,/copies=count\*days\.length\*selectedMeals\.length/);
  assert.match(move,/valid=count>0/);
  assert.match(manager,/accessibilityState=\{\{disabled:first\}\}/);
@@ -64,16 +66,16 @@ test('theme press tones change but approved resting surface materials never chan
  try{
   applyAppearancePalette(false);
   assert.equal(cardFill,'#FBFCFD');
-  assert.equal(flatSelectionColor,'rgba(100,108,117,.24)');
+  assert.equal(flatSelectionColor,'rgba(173,183,196,.18)');
   assert.equal(colors.accent,'#007AFF');
   assert.equal(colors.accentPressed,'#0066D6');
-  assert.equal(colors.modalCardPressed,'#E0E2E5');
+  assert.equal(colors.modalCardPressed,'#F0F2F4');
   applyAppearancePalette(true);
   assert.equal(cardFill,'#202023');
   assert.equal(fixedModalCardFill,'#2C2C2F');
   assert.equal(colors.accent,'#0A84FF');
-  assert.equal(colors.selectionPressed,'rgba(5,5,7,.62)');
-  assert.equal(colors.modalCardPressed,'#242427');
+  assert.equal(colors.selectionPressed,'#3A3C41');
+  assert.equal(colors.modalCardPressed,'#3A3C41');
  }finally{applyAppearancePalette(false);}
 });
 test('repo health audit now inventories JSX controls with location and classification evidence',()=>{

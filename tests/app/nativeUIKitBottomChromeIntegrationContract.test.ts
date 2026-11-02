@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('four native tabs plus a distinct neutral glass Log action',()=>{
+test('five native tab positions including the neutral center Log action',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
@@ -28,7 +28,7 @@ test('contextual header actions map to the existing real behavior',()=>{
  assert.match(logs,/logs-clear-day-confirmation/);
  assert.match(logs,/deleteEntries\(entries.map\(entry=>entry.id\)\)/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
- assert.doesNotMatch(src('app/(main)/library.tsx'),/menuActions=/);
+ assert.match(src('app/(main)/library.tsx'),/menuActions=/);
 });
 test('date indicator uses accent-blue Liquid Glass without changing week gestures',()=>{
  const day=src('src/ui/DayCarousel.tsx');
@@ -36,7 +36,7 @@ test('date indicator uses accent-blue Liquid Glass without changing week gesture
  assert.match(day,/PanResponder.create/);
  assert.match(day,/Animated.spring\(highlight/);
 });
-test('the historical UIKit duplicate stays unmounted; detached SwiftUI Plus mounts',()=>{
+test('the historical UIKit duplicate stays unmounted; Plus remains a native tab action',()=>{
  assert.ok(!existsSync('modules/fitmacros-bottom-chrome/expo-module.config.json'));
  assert.doesNotMatch(src('src/ui/Shell.tsx'),/NativeDetachedLogAction/);
  assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/hasNativeCompactBottomChrome/);

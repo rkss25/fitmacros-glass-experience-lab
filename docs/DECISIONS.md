@@ -1,28 +1,21 @@
-# Glass Lab — Durable Decisions (1 November 2026)
+# Glass Lab — Durable current recovery decisions
 
-- **One canonical owner:** iOS Apple system components for calendar and meal menus; shared RN layout with platform fallbacks. No custom competing native calendar/selection menu.
-- **No oversized checks:** iOS Source Meals and Destination both use compact native `Toggle` selection marks in the same `NativeValueMenu`; menu dismissal differs only for single/multiple.
-- **Dates:** system graphical single DatePicker and MultiDatePicker for true iOS month/year behavior; accessible web/Android fallback is not misrepresented as native.
-- **Copy vs Move:** same sheet, one date/meal selection only for Move, multiple destinations for Copy. Copy Day defaults to every populated source category selected (no All Meals command), original category preserved.
-- **Modal:** one fixed-height bottom-task for Copy/Move/Copy Day/Go to Date, bounded scroll to last food on “Show Foods”; Total outlined like Destination, small separators and vertical name/quantity/macros. FixedModal remains 90%.
-- **Navigation:** keep UIKit NativeTabs five positions, natural Liquid Glass behavior and single header capsule, no dummy strip or new Plus bar.
-- **Workflow:** GitHub A direct-main default, B explicit only; prod read-only and Actions disabled. Tests/native/user acceptance are separately reported.
-- Prior superseded decisions: [archived](archive/DECISIONS_PRE_RECOVERY_2026-11-01.md).
+**Authority:** current explicit user direction, [engineering constitution](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md), and live pinned source. Prior dated experiments are not active approvals; historical document: [archive](archive/DECISIONS_PRE_RECOVERY_2026-11-01.md).
 
-## 2 November — Batch 1 interaction policy
+## Locked product/UI decisions
 
-- Native Toggle change events are applied as `(meal, nextSelected)`, not inverted blindly. Duplicate desired-state notifications are idempotent; Move remains single selection; Copy and Copy Day remain multiple; source filtering never introduces an All Meals command.
-- A mounted Go to Date sheet adopts the latest Logs date **on opening**, but does not overwrite a user-edited draft while still visible. The native Apple calendar and approved modal behavior are retained.
-- No changes to native glass styling, tab navigation, or gesture recognizers without real device event evidence; actual tap reliability remains an independent acceptance gate.
+- Preserve actual system-owned native iOS Liquid Glass. One five-position `NativeTabs` bar (Logs / Insights / + / Outlook / Library), single native adaptive glass header, genuine system metric-period selector, original icons and app routes. Never introduce a separate Plus, fake tab occlusion or new glass surface for every button.
+- Native Source Meals/Destination use compact SwiftUI `Toggle` rows in `NativeValueMenu`. The selected Boolean must drive an idempotent update. Copy may select multiple meals; Move is single; Copy Day offers only populated original source meal categories, all initially selected, no synthetic All Meals.
+- Native calendar uses OS graphical DatePicker / MultiDatePicker with system month/year controls; the unlinked-binary multiple-date fallback uses Expo UI graphical picker and removable chips; web/PWA/Android use accessible fallback.
+- `FloatingModal` bottom-task presentations retain constant sheet height while food details expand internally; Copy/Move/Copy Day/Go to Date share a stable frame. `FixedModal` retains 90% usable height and header lifecycle. Preserve compact typography *by role*, neutral Total outline, safe areas and original nutrition/record identity.
+- Press material and animation are role-owned: fallback header press grows the active glyph, **not** glass bounds; floating menu rows use the existing `MatteAction` feedback. Selection state is independent from transient pressed state. No global typography/scale/opacity replacements.
 
-## 2 November — Batch 1: stable header subscription identity
+## Recovery and ownership decisions
 
-- Header action registration is owned once by `ScreenHeader` and `NavMotionProvider`. Scroll-only prop identity churn must not unregister/reregister the persistent native menu.
-- A revision key includes displayed menu label, destructive role, system icon and share payload. Current callbacks are forwarded from a layout-synchronized ref so a stable registered action always runs the latest source handler.
-- Preserve the approved single SwiftUI capsule, button roles, + route, animation and accessible menu entries. Expo's native tab bar-level dynamic `hidden` is supported; do not confuse it with changing individual `NativeTabs.Trigger hidden`, which may remount the navigator.
+- `Shell.tsx` is the persistent header/fallback popup owner; `NativeAdaptiveHeader.ios.tsx` owns the actual native glass capsule and system-native contextual menu. `NativeActionMenu` remains an intentional native bridge for other menus. `ModalPresentation.tsx` owns task and anchored modal presentations. These differ in interaction/lifecycle; **do not collapse them speculatively** without rendered/input evidence.
+- Header registration key tracks menu presentation semantics and share text, not temporary inline callback identities. Stable delegates read latest callbacks.
+- Keep historical regression coverage where still valid; update **obsolete assertions to current approved behavior**, and replace obsolete mutation fixtures with active invariants. Never alter application source merely to appease superseded source-text assertions.
+- Preserve Workflow A guarded direct `main` as default; Workflow B is explicit opt-in only. Upstream workflow skills are immutable. No GitHub Actions, new cloud development sandbox, production changes, package churn or unapproved branches/PRs.
+- No source test substitutes for device, browser, accessibility or user visual acceptance. Execute the consolidated cross-phase validation only after implementation, per user direction; source assertions may run during phases.
 
-## 2 November — Batch 2 fallback-only visual behavior
-
-- Pressing the web/PWA/Android header pill grows the **active icon only**; its single glass material remains dimensionally stable. The existing width spring still adjusts between one and multiple actions. Native iOS keeps its true system-drawn capsule unchanged.
-- Fallback menu items are consistently left aligned in fixed icon/label columns; use existing `MatteAction` 150ms-equivalent feedback semantics and the `radii.floating / floatingInset / floatingOption` roles. No second bespoke press controller or global typography change.
-- A header popup must close on navigation and stay closed when the prior route is revisited. Retain the current fixed popup anchor until actual browser evidence supports changing its presentation owner.
+See [audit and deletion manifest](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md), [current state](CURRENT_STATE.md) and [handoff](HANDOFF.md).

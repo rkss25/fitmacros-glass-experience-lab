@@ -4,7 +4,7 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('UIKit system tab bar exclusively owns four native destinations',()=>{
+test('UIKit system tab bar exclusively owns five native positions',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
@@ -18,7 +18,7 @@ test('UIKit system tab bar exclusively owns four native destinations',()=>{
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
 });
-test('web/PWA/Android preserve a shared four-position capsule and separate Log action',()=>{
+test('web/PWA/Android preserve a shared five-position capsule with center Log action',()=>{
  const shell=source('src/ui/Shell.tsx');
  const fallback=source('app/(main)/_layout.tsx');
  assert.match(fallback,/return <Slot\/>/);
