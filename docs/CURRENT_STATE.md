@@ -17,3 +17,10 @@
 - The mounted Go to Date task now takes the current Logs selected day when reopened; its in-progress draft remains independent until Confirm/Cancel.
 - An isolated pure selection red/green test exercise passed 4/4 in the existing execution container. **Full app tests, typecheck, ESLint, web export, native Swift compilation, physical iPhone gesture/tap QA, Android, PWA, accessibility and user visual acceptance are NOT TESTED** for this delivery.
 - Remaining native tap hypotheses: SwiftUI Host hit-testing, native menu gestures, modal-dismiss transitions and `NativeTabs hidden` remount behavior. No app-wide single-tap fix is claimed from this source change alone.
+
+## 2 November — Batch 1 native header action registration hardening
+
+- Confirmed source-level lifecycle churn: the scrolling Logs/Library/Insights `ScreenHeader` re-created inline menu handlers and arrays during render; its effect unregisters and re-registers the persistent header on every changed function/array identity, producing redundant native header host notifications while the user may be interacting.
+- The existing `ScreenHeader` now publishes a new registration only when the actual menu descriptor or share payload changes. Stable menu delegates always read the latest screen callback, so Copy Day, Go to Date, Clear Day, Library Create and compact actions cannot become stale. No header glass shape, press motion, modal structure or navigation changes.
+- Local isolated tests for registration identity were exercised red (3 expected failures) then green (4/4 passing). New repository app source-contract test is present; full repo `npm run test:app`, typecheck, lint, browser, native compile and device/visual checks remain **NOT TESTED** pending the agreed consolidated campaign.
+- Expo's SDK 58 docs support dynamically hiding the **whole** `NativeTabs` bar. Their navigator-remount warning concerns dynamically hiding/removing individual **tab triggers**, which this source does not do; do not modify native tab visibility speculatively. Native hit-testing and any surviving missed taps remain device-verification questions, not resolved claims.

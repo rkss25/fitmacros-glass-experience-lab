@@ -14,3 +14,9 @@
 - Native Toggle change events are applied as `(meal, nextSelected)`, not inverted blindly. Duplicate desired-state notifications are idempotent; Move remains single selection; Copy and Copy Day remain multiple; source filtering never introduces an All Meals command.
 - A mounted Go to Date sheet adopts the latest Logs date **on opening**, but does not overwrite a user-edited draft while still visible. The native Apple calendar and approved modal behavior are retained.
 - No changes to native glass styling, tab navigation, or gesture recognizers without real device event evidence; actual tap reliability remains an independent acceptance gate.
+
+## 2 November — Batch 1: stable header subscription identity
+
+- Header action registration is owned once by `ScreenHeader` and `NavMotionProvider`. Scroll-only prop identity churn must not unregister/reregister the persistent native menu.
+- A revision key includes displayed menu label, destructive role, system icon and share payload. Current callbacks are forwarded from a layout-synchronized ref so a stable registered action always runs the latest source handler.
+- Preserve the approved single SwiftUI capsule, button roles, + route, animation and accessible menu entries. Expo's native tab bar-level dynamic `hidden` is supported; do not confuse it with changing individual `NativeTabs.Trigger hidden`, which may remount the navigator.

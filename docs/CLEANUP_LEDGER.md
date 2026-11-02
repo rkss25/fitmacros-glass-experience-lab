@@ -30,3 +30,12 @@
 | `GoToDateSheet.tsx` | FIX | Mounted sheet could retain the prior date between openings; guarded visible transition refreshes draft without an effect-driven visible reset. |
 | `NativeAdaptiveHeader.ios.tsx`, `NativeTabs`, `MoreSheet.ios.tsx`, `ModalPresentation.tsx` | KEEP / INVESTIGATE | Native hit geometry, dynamic tab hidden remount, menu ownership, overlays and gesture conflicts require device reproduction. No speculative replacement. |
 | Existing stale UI source-text tests and contradictory dated skills | CONSOLIDATE / FIX (deferred Batch 3) | Verify failures/approval before modifying historical expectations. Scope-limited Batch 1 test added, existing invalid assumptions not falsely marked PASS. |
+
+## 2 November — Batch 1 header registration ownership
+
+| Owner | Classification | Source evidence and retained risk |
+| --- | --- | --- |
+| `Shell.tsx` `ScreenHeader`, `headerRegistration.ts` | FIX / KEEP | Previously registered inline `menuActions` and `contextAction` functions anew during scroll-render. Registration now keys visible menu/sharing semantics, while stable delegates read the latest callback. Avoid native SwiftUI host churn from registration notifications. |
+| `NavMotionProvider`, `NativeAdaptiveHeader.ios.tsx`, `NativeHeaderMenu.tsx` | KEEP | Existing canonical subscriber, single SwiftUI capsule and fallback remain; no new header renderer or gesture engine. |
+| `NativeTabs hidden`, `setBottomTaskTabHidden` | KEEP | SDK 58 supports dynamic top-level bar visibility. Earlier remount concern applied to individual trigger hiding; there is no source evidence of that here. |
+| Device hit testing / interrupted gestures / menu-to-modal navigation | INVESTIGATE LATER | Physical iPhone checks deferred until after all phases. Source tests cannot certify actual touch delivery. |

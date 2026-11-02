@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from 'react';
+import React,{createContext,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
@@ -9,6 +9,7 @@ import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} 
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
+import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
@@ -372,10 +373,27 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
 }){
  const motion=useContext(NavContext),registerHeader=motion?.registerHeader;
  const fixedModalHeaderHidden=useFixedModalHeaderHidden();
+ // Scroll changes title presentation every frame, not the header menu's
+ // content. Keep current actions available without tearing down the SwiftUI
+ // menu every time an inline callback/array is recreated by the screen.
+ const latestHeader=useRef<HeaderConfig>({});
+ useLayoutEffect(()=>{
+  latestHeader.current={onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions};
+ });
+ const registrationKey=headerRegistrationKey(shareText,menuActions);
  useEffect(()=>{
   if(!registerHeader)return;
-  return registerHeader(route,{onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions});
- },[registerHeader,route,onEdit,onClose,contextAction,shareText,menuActions]);
+  const snapshot=latestHeader.current;
+  return registerHeader(route,{
+   shareText:snapshot.shareText,
+   onEdit:()=>latestHeader.current.onEdit?.(),
+   onClose:()=>latestHeader.current.onClose?.(),
+   onCompact:()=>latestHeader.current.onCompact?.(),
+   menuActions:snapshot.menuActions?.map((action,index)=>({
+    ...action,onPress:()=>latestHeader.current.menuActions?.[index]?.onPress()
+   }))
+  });
+ },[registerHeader,route,registrationKey]);
 
  const motionState=headerTransition((progress??0)*170);
  const {titleShiftY,taglineOpacity,taglineShiftY}=headerTitlePresentation(motionState.title);
