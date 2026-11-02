@@ -27,8 +27,9 @@ test('fallback popup rows share canonical matte dwell and fixed icon/label align
  assert.match(matte,/runAction\(onPress\)/);
 });
 test('route transitions close fallback menu without restoring stale popup on return',()=>{
- assert.match(shell,/setMenuState\(current=>current\.route===pathname\?current:\{route:pathname,open:false\}\)/);
- assert.match(shell,/\},\[pathname\]\)/);
+ assert.match(shell,/if\(menuState\.route!==pathname\)\{/);
+ assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\)/);
+ assert.doesNotMatch(shell,/useEffect\(\(\)=>\{\s*setMenuState\(/);
 });
 test('fallback menu keeps original actions and test IDs while native header stays unchanged',()=>{
  assert.match(shell,/testID=\{'header-menu-'\+action\.label\.toLowerCase\(\)\.replace\(\/ \/g,'-'\)\}/);

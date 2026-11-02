@@ -13,7 +13,7 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/paddingHorizontal:actions.length===1\?0:6/);
  assert.match(shell,/width:44,height:44,borderRadius:22/);
  assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
- assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/glassEffect\(\{shape:'capsule'/);
+ assert.match(source('src/ui/NativeAdaptiveHeader.ios.tsx'),/glassEffect\(\{shape:'capsule'/);
  assert.match(shell,/centeredHeaderOffset\(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT\)-\(Platform.OS==='ios'\?6:0\)/);
  assert.match(shell,/transform:Platform.OS==='ios'\?\[\{translateY:-6\}\]:undefined/);
  assert.match(shell,/buttons\.map\(renderButton\)/);

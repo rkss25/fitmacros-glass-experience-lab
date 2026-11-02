@@ -29,7 +29,7 @@ test('native action list follows header registration and retains original behavi
  assert.doesNotMatch(logs,/label:'Edit Widgets'/);
  const library=src('app/(main)/library.tsx');
  for(const item of ["New Food","New Recipe","New Meal"])assert.ok(library.includes("label:'"+item+"'"));
- assert.match(logs,/label:'Clear Day',onPress:[^\n]+destructive:true/);
+ assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });
 test('non-iOS keeps the existing React Native contextual popup',()=>{

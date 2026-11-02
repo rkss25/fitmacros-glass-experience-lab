@@ -31,3 +31,7 @@ SwiftUI hit-testing, UIKit interruptions/overlay ownership and any remaining fir
 If a final gate fails: reproduce on the same platform, identify the concrete owner, fix with a bounded regression test, publish via the selected safe workflow and repeat the failed gate. No unapproved visual drift, no changes to `fitmacros-prod`.
 
 Historical sequence remains in Git history and [archived handoff](archive/HANDOFF_PRE_RECOVERY_2026-11-01.md), not this active handoff.
+
+## Consolidated campaign build recovery finding
+
+Vercel `dpl_ASSqrqRJAR16Swho2gwhQuCtMf1p` (Batch 3 `89fa1c8`) failed TypeScript compilation because a historical-source-test correction used undeclared `src`; Batch 2 deployment `dpl_6PeGfMp3pnCCmyHBqMv4cjdbUfsd` (`1a4f8c4`) failed ESLint's `react-hooks/set-state-in-effect` in persistent fallback popup route cleanup. Both error lines were verified in actual Vercel logs, and both are corrected in the current validation follow-up. Check the next exact SHA's build separately; do not relabel native/device/browser/actual test suite PASS without evidence.

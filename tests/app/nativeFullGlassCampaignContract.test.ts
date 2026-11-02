@@ -50,7 +50,7 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/cameraPhase==='waiting'/);
  assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
- assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,6);
  assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
 

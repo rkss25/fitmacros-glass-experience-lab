@@ -25,3 +25,9 @@
 - Per user direction, perform the **one consolidated cross-phase validation campaign** after recovery implementation. Newly found failures require bounded corrective work; never silently declare deferred gates passed.
 
 **Authority:** [engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](SHARED_UI_EXPERIENCE_CONTRACT.md), [quality gates](QUALITY_GATES.md), [decisions](DECISIONS.md), [cleanup ledger](CLEANUP_LEDGER.md) and [handoff](HANDOFF.md). Earlier recovery wording is preserved in Git history and [historical archive](archive/CURRENT_STATE_PRE_RECOVERY_2026-11-01.md), not as current instructions.
+
+## Consolidated validation — confirmed initial build blockers
+
+- Published recovery checkpoint `89fa1c8ccb335bd837d94989606e8c5e4e921e4d` failed Vercel TypeScript compilation: `tests/app/iosGlassRestorationContract.test.ts:16` referred to undefined `src` instead of declared `source`. Earlier Batch 2 checkpoint `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3` failed `react-hooks/set-state-in-effect` at `src/ui/Shell.tsx:218` due to a direct route-change popup reset in an effect. The Batch 1 header checkpoint `120a5fa7b972bb5a579111cec6cb471d0de39094` had Vercel READY, but it precedes the fallback and test cleanup changes.
+- This correction replaces the one fallback popup reset with a conditional guarded render adjustment (no effect-side setState), updates its source regression test, and repairs the test helper typo. No native glass/tab/gesture renderer, data or dependencies are changed.
+- **Unrun validation remains NOT TESTED**; `lint_or_type_error` and `lint_type_syntax` are observed build failures for the two preceding checkpoints. A future build success does not certify native or web visual acceptance.

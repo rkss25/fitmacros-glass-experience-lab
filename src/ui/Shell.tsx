@@ -212,11 +212,12 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   return ()=>animation.stop();
  },[glassWidth,pillWidth,pathname,actions,showNativeActionGlass]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
+ // A guarded adjustment during render closes an old route's popup before its
+ // next paint. Effects must not synchronously set state (React hooks lint).
+ if(menuState.route!==pathname){
+  setMenuState({route:pathname,open:false});
+ }
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
- // An unopened route must not recover a stale popup when navigating back.
- useEffect(()=>{
-  setMenuState(current=>current.route===pathname?current:{route:pathname,open:false});
- },[pathname]);
  const [,refreshHeaderActions]=useState(0);
  useEffect(()=>{
   const notify=()=>refreshHeaderActions(value=>value+1);
