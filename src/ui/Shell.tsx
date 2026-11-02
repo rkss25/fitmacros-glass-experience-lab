@@ -3,7 +3,7 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing,flatSelectionColor,pressOverlayFill} from './tokens';
+import {fixedModalCardFill,colors,spacing,radii,flatSelectionColor,pressOverlayFill} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
 import {useDemo} from '../data/demo';
@@ -15,6 +15,7 @@ import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
+import {MatteAction} from './MatteAction';
 import {useFixedModalHeaderHidden} from './modalChromeVisibility';
 import {NativeHeaderMenu} from './NativeHeaderMenu';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
@@ -212,6 +213,10 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  },[glassWidth,pillWidth,pathname,actions,showNativeActionGlass]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  const menuOpen=Platform.OS!=='ios'&&menuState.route===pathname&&menuState.open;
+ // An unopened route must not recover a stale popup when navigating back.
+ useEffect(()=>{
+  setMenuState(current=>current.route===pathname?current:{route:pathname,open:false});
+ },[pathname]);
  const [,refreshHeaderActions]=useState(0);
  useEffect(()=>{
   const notify=()=>refreshHeaderActions(value=>value+1);
@@ -223,7 +228,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  const menuItems=getHeader(pathname)?.menuActions??[];
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
- // Specialized pill geometry stays here; shared glass motion owns its recovery.
+ // Shared press lifecycle grows the active glyph only. Glass geometry remains fixed.
  const {scale,shine,trigger,release,cancel}=usePressPop({
   nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
  });
@@ -233,8 +238,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const headerScaleX=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1+16/pillWidth],extrapolate:'clamp'});
- const headerScaleY=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.018],extrapolate:'clamp'});
+ const headerGlyphScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.18],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
   {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
@@ -295,15 +299,16 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
    {!showNativeActionGlass&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
     style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
      backgroundColor:pressOverlayFill,opacity:shine}}/>}
-   <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
+   <Animated.View pointerEvents="none" style={{transform:activeHeaderAction===action?[{scale:headerGlyphScale}]:undefined}}>
+    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
+   </Animated.View>
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" pointerEvents={fixedModalHeaderHidden?'none':'auto'} style={[{opacity:fixedModalHeaderHidden?0:1,position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
     borderRadius:HEADER_ACTION_PILL_HEIGHT/2,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
-    overflow:showNativeActionGlass?'visible':'hidden',
-   transform:showNativeActionGlass?undefined:[{scaleX:headerScaleX},{scaleY:headerScaleY}]},
+    overflow:showNativeActionGlass?'visible':'hidden'},
    !showNativeActionGlass?glassHaloStyle():null]}>
    {showNativeActionGlass?
     <NativeAdaptiveHeader
@@ -328,18 +333,22 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
    style={{position:'absolute',top:0,left:0,right:0,height,zIndex:45}}>
    <Pressable onPress={()=>setMenuState({route:pathname,open:false})} accessibilityLabel="Dismiss page actions"
     style={{position:'absolute',top:0,left:0,right:0,bottom:0}}/>
-   <GlassSurface radius={18} variant="popup" style={{position:'absolute',
+   <GlassSurface radius={radii.floating} variant="popup" style={{position:'absolute',
     top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
-    right,width:224,borderRadius:18}}>
-    <View style={{padding:6}}>
-     {menuItems.map(action=><Pressable
-      key={action.label} accessibilityRole="button" accessibilityLabel={action.label}
+    right,width:224,borderRadius:radii.floating}}>
+    <View style={{padding:radii.floatingInset}}>
+     {menuItems.map(action=><MatteAction
+      key={action.label} label={action.label} kind="row" surface="floating" feedback="darken"
       testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
       onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
-      style={{minHeight:49,paddingHorizontal:14,borderRadius:12,justifyContent:'center',flexDirection:'row',alignItems:'center',gap:12}}>
-      {action.Icon&&<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>}
-      <Text style={{fontSize:15,fontWeight:'500',color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
-     </Pressable>)}
+      style={{minHeight:50,paddingHorizontal:11,borderRadius:radii.floatingOption,
+       justifyContent:'flex-start',flexDirection:'row',alignItems:'center',gap:11}}>
+      <View style={{width:20,alignItems:'center',justifyContent:'center'}}>
+       {action.Icon?<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>:null}
+      </View>
+      <Text numberOfLines={1} style={{flex:1,fontSize:14.5,fontWeight:'500',
+       color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
+     </MatteAction>)}
     </View>
    </GlassSurface>
   </View>:null}

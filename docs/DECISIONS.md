@@ -20,3 +20,9 @@
 - Header action registration is owned once by `ScreenHeader` and `NavMotionProvider`. Scroll-only prop identity churn must not unregister/reregister the persistent native menu.
 - A revision key includes displayed menu label, destructive role, system icon and share payload. Current callbacks are forwarded from a layout-synchronized ref so a stable registered action always runs the latest source handler.
 - Preserve the approved single SwiftUI capsule, button roles, + route, animation and accessible menu entries. Expo's native tab bar-level dynamic `hidden` is supported; do not confuse it with changing individual `NativeTabs.Trigger hidden`, which may remount the navigator.
+
+## 2 November — Batch 2 fallback-only visual behavior
+
+- Pressing the web/PWA/Android header pill grows the **active icon only**; its single glass material remains dimensionally stable. The existing width spring still adjusts between one and multiple actions. Native iOS keeps its true system-drawn capsule unchanged.
+- Fallback menu items are consistently left aligned in fixed icon/label columns; use existing `MatteAction` 150ms-equivalent feedback semantics and the `radii.floating / floatingInset / floatingOption` roles. No second bespoke press controller or global typography change.
+- A header popup must close on navigation and stay closed when the prior route is revisited. Retain the current fixed popup anchor until actual browser evidence supports changing its presentation owner.

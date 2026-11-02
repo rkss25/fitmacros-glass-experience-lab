@@ -39,3 +39,14 @@
 | `NavMotionProvider`, `NativeAdaptiveHeader.ios.tsx`, `NativeHeaderMenu.tsx` | KEEP | Existing canonical subscriber, single SwiftUI capsule and fallback remain; no new header renderer or gesture engine. |
 | `NativeTabs hidden`, `setBottomTaskTabHidden` | KEEP | SDK 58 supports dynamic top-level bar visibility. Earlier remount concern applied to individual trigger hiding; there is no source evidence of that here. |
 | Device hit testing / interrupted gestures / menu-to-modal navigation | INVESTIGATE LATER | Physical iPhone checks deferred until after all phases. Source tests cannot certify actual touch delivery. |
+
+## 2 November — Batch 2 fallback owner audit
+
+| Path or role | Decision | Evidence and protected boundary |
+| --- | --- | --- |
+| `src/ui/Shell.tsx` fallback header pill and menu rows | FIX / KEEP | Whole-capsule `scaleX/scaleY` distorted the fallback glass shape; move spring transform to active glyph, preserve width transition and fixed anchor. Fixed icon columns/left-aligned labels correct variable-length popup alignment. |
+| `MatteAction.tsx`, `useMattePress.ts` | REUSE / KEEP | Header menu rows previously bare Pressables with no shared matte dwell; now consume existing `MatteAction` feedback role without creating another hook. |
+| `tokens.ts` floating radii `23/6/17` | REUSE / KEEP | Header popup previously used independent radii `18/12`; now consumes canonical parent/inset/child roles. |
+| `NativeAdaptiveHeader.ios.tsx`, `NativeActionMenu.tsx`, native `NativeTabs` | KEEP / NO CHANGE | Device native system materials, menu presentation, tab behavior remain source-identical. |
+| Header manual popup versus `FloatingModal` anchored popup | INVESTIGATE IN BATCH 3 | Duplicate presentation composition remains; do not migrate speculatively until anchor stability, keyboard and scroll clipping are repro-tested. |
+| Fallback and accessibility visual acceptance | PENDING | Source assertions only. Deferred consolidated device/browser campaign; do not label visual PASS. |
