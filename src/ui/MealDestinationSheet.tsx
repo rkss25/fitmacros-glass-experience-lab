@@ -5,6 +5,7 @@ import {FloatingModal} from './ModalPresentation';
 import {DateCalendar} from './DateCalendar';
 import {LogTaskTotal} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
+import {updateMealSelection} from './mealSelection';
 import {colors,spacing} from './tokens';
 import {createSubmissionGate} from './submissionGate';
 
@@ -41,12 +42,9 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
   }catch{setError(copy?'Could not copy entries. Try again.':'Could not move entries. Try again.');}
   finally{setSaving(false);}
  };
- const selectMeal=(meal:Meal)=>{
+ const selectMeal=(meal:Meal,nextSelected:boolean)=>{
   setError('');
-  if(copy)setSelectedMeals(previous=>previous.includes(meal)?
-   previous.filter(value=>value!==meal):mealOptions.filter(value=>
-    previous.includes(value)||value===meal));
-  else setSelectedMeals([meal]);
+  setSelectedMeals(previous=>updateMealSelection(previous,mealOptions,meal,nextSelected,copy));
  };
  return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible}
   onDismissComplete={onDismissComplete} title={title}

@@ -6,7 +6,7 @@ import {colors} from './tokens';
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
  valueLabel:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
- multiple?:boolean;onSelect:(value:T)=>void;accessibilityName:string;
+ multiple?:boolean;onSelect:(value:T,nextSelected:boolean)=>void;accessibilityName:string;
 };
 /** Apple-native Menu Toggle rows use the system's compact checked state.
  * Never draw a leading checkmark SF Symbol as an oversized Button image.
@@ -28,7 +28,7 @@ export function NativeValueMenu<T extends string>({valueLabel,selected,options,
     frame({width:controlWidth,height:44,alignment:'trailing'}),accessibilityLabel(accessibilityName)]}>
    {options.map(option=><Toggle key={option.value} label={option.label}
     isOn={selected.includes(option.value)}
-    onIsOnChange={()=>onSelect(option.value)}
+    onIsOnChange={nextSelected=>onSelect(option.value,nextSelected)}
     modifiers={[menuActionDismissBehavior(multiple?'disabled':'enabled')]}/>)}
   </Menu>
  </Host>;

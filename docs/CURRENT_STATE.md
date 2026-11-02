@@ -1,6 +1,6 @@
 # Glass Lab — Current State (1 November 2026)
 
-**Source baseline before this recovery:** `f9a6d7fdc18adfab47a762eedf52e90a8b6472f6`. This current-state document accompanies the approved full recovery candidate; commit and validation evidence belong in the actual delivery report.
+**Historical source baseline for the 1 November recovery:** `f9a6d7fdc18adfab47a762eedf52e90a8b6472f6`. **Verified Batch 1 starting GitHub HEAD (2 November):** `13f67addb488a32822165c41e1d32a65f1b8c07d`. The latest published SHA is GitHub `main`; record that exact SHA and every separate validation gate in the delivery report.
 
 - App: Expo SDK58 / RN0.88 cross-platform demo Lab, no live fitmacros-prod writes.
 - Navigation: native iOS system `NativeTabs` with Logs, Insights, +, Outlook, Library; retain original header capsule/selector.
@@ -10,3 +10,10 @@
 - Historical pre-recovery state: [archive](archive/CURRENT_STATE_PRE_RECOVERY_2026-11-01.md).
 
 **Current screenshot corrective:** Expo UI graphical native DatePicker is used even when the custom calendar module isn't linked; linked builds use MultiDatePicker for multiple dates, unlinked multi-date flows use selected-date chips. Copy Day no longer offers an All Meals command, and the native menu trigger has stable text bounds. Build/test/device QA must still be separately recorded.
+
+## 2 November — Native interaction Batch 1 corrective source
+
+- Native `NativeValueMenu` now forwards SwiftUI Toggle's actual desired Bool, rather than discarding it and blindly toggling the React selection. `MealChoiceField`, Copy Day, Copy/Move share an idempotent selection helper, retaining original meal and submission semantics; native appearance unchanged.
+- The mounted Go to Date task now takes the current Logs selected day when reopened; its in-progress draft remains independent until Confirm/Cancel.
+- An isolated pure selection red/green test exercise passed 4/4 in the existing execution container. **Full app tests, typecheck, ESLint, web export, native Swift compilation, physical iPhone gesture/tap QA, Android, PWA, accessibility and user visual acceptance are NOT TESTED** for this delivery.
+- Remaining native tap hypotheses: SwiftUI Host hit-testing, native menu gestures, modal-dismiss transitions and `NativeTabs hidden` remount behavior. No app-wide single-tap fix is claimed from this source change alone.

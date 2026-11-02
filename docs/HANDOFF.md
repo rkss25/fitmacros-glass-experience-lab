@@ -11,3 +11,11 @@
 **QA:** Native `MultiDatePicker` in the custom local Swift module requires a newly compiled and installed iOS binary. The Expo UI graphical DatePicker path uses the already-linked `@expo/ui` native component, but it too requires iPhone verification. Vercel web status cannot prove either native path; device/browser/user acceptance is **NOT TESTED** until observed. Verify full source diff and all pending gates before claiming resolution.
 
 Previous handoff: [historical archive](archive/HANDOFF_PRE_RECOVERY_2026-11-01.md).
+
+## 2 November — Batch 1 corrective handoff (native device gate open)
+
+Starting SHA: `13f67addb488a32822165c41e1d32a65f1b8c07d`. GitHub `main` and the separate release report identify the published SHA; a commit cannot contain its own hash. Only two source-level corrections were authorized/implemented in this increment: selected-state idempotence through the genuine SwiftUI native menu, and refreshing the existing Go to Date draft upon reopening. No glass/header/tab geometry, modal style, or production data was changed.
+
+Physical iPhone QA remains required: single deliberate taps and repeated toggles on Copy Day Source Meals, Copy/Move Destination, menus, 44pt modal actions; reopen Go to Date after externally changing Logs date; navigate during animations, modal open/close, menu selection, scrolling, cancellation and error recovery. If a tap is missed, collect event/hit-test trace at the native host, Pressable, callback and state boundary before changing gesture architecture. Do not claim single-tap reliability fixed without that evidence. Batch 2 fallback polish and Batch 3 cleanup remain separate.
+
+Evidence: isolated pure selection tests 4/4 red→green in the built-in execution container; full repo npm/typecheck/lint/browser/Swift/device tests **NOT TESTED**. Existing stale suite assertions are tracked for Batch 3.

@@ -11,7 +11,7 @@ import {colors,radii} from './tokens';
 type Props={
  label:string;options:readonly Meal[];selected:readonly Meal[];
  multiple:boolean;visible:boolean;
- onSelect:(value:Meal)=>void;testID?:string;
+ onSelect:(value:Meal,nextSelected:boolean)=>void;testID?:string;
 };
 /** One menu renderer for Copy/Move/Copy Day. Only real meal categories
  * appear as options; Copy Day defaults to all available source categories.
@@ -23,7 +23,10 @@ export function MealChoiceField({label,options,selected,multiple,
  const valueLabel=selected.length===0?'Select meals':
   selected.length===1?(selected[0]??'Select meals'):selected.length+' selected';
  const choices=options.map(value=>({value,label:value}));
- const pick=(value:Meal)=>{onSelect(value);if(!multiple)setOpen(false);};
+ const pick=(value:Meal,nextSelected:boolean)=>{
+  onSelect(value,multiple?nextSelected:true);
+  if(!multiple)setOpen(false);
+ };
  return <>
   <SelectionField label={label} variant="outline" compact testID={testID}>
    {Platform.OS==='ios'?
@@ -51,7 +54,7 @@ export function MealChoiceField({label,options,selected,multiple,
      return <MatteAction key={item.value} kind="selection" surface="floating"
       feedback="darken" pressMode={multiple?'selection':'tap'}
       label={item.label} accessibilityState={{selected:isSelected}}
-      testID={'meal-choice-'+item.value} onPress={()=>pick(item.value)}
+      testID={'meal-choice-'+item.value} onPress={()=>pick(item.value,multiple?!isSelected:true)}
       style={{minHeight:46,borderRadius:radii.floatingOption,
        paddingHorizontal:11,flexDirection:'row',alignItems:'center',
        justifyContent:'space-between',gap:8}}>

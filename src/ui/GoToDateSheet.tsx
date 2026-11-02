@@ -15,6 +15,13 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  visible:boolean;selected:string;onClose:()=>void;onSelect:(day:string)=>void;
 }){
  const [draft,setDraft]=useState(selected);
+ // The sheet stays mounted after closing. Refresh only on a new opening,
+ // not while the user edits a date; no effect-driven visual reset.
+ const [wasVisible,setWasVisible]=useState(visible);
+ if(wasVisible!==visible){
+  setWasVisible(visible);
+  if(visible)setDraft(selected);
+ }
  const cancel=()=>{setDraft(selected);onClose();};
  return <FloatingModal variant="bottom-task" visible={visible} title="Go to Date"
   onClose={cancel} onConfirm={()=>{onSelect(draft);onClose();}}

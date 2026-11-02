@@ -20,3 +20,13 @@
 - **Problem confirmed:** `DateCalendar.ios.tsx` quietly rendered `DateCalendarFallback` when local `FitmacrosCalendar` wasn't in the installed binary; Swift source updates alone could not fix that screenshot. Current iOS fallback is the built-in `@expo/ui/swift-ui` graphical `DatePicker` instead of a JS grid. Multiple dates on older binaries use selectable dates plus removable chips; rebuilt app uses linked native `MultiDatePicker`.
 - **Problem confirmed:** `MealChoiceField` injected a synthetic `All Meals` option and changed the value string while its SwiftUI native menu remained open. Only actual meal categories are offered; all populated source categories are selected initially. `NativeValueMenu` uses a fixed-width text frame/compact role to stabilize the popup anchor, still requiring device verification.
 - **Typography:** compact task title/field value/Today action refined without changing reading pages or global typography. `verify-ui-parity-contract.mjs` updated to reject the old iOS fallback/sentinel and check the present contracts, not archived headings. Native visual validation remains pending.
+
+## 2 November — Batch 1 scoped cleanup decisions
+
+| Owner | Classification | Evidence, consumers and regression risk |
+| --- | --- | --- |
+| `NativeValueMenu.ios.tsx`, `NativeValueMenu.tsx`, `MealChoiceField.tsx`, `mealSelection.ts` | FIX / KEEP | Native Toggle supplies requested Bool; old bridge discarded it. One idempotent selection policy now protects Copy Day/Copy/Move and does not alter menu appearance. |
+| `CopyDaySheet.tsx`, `MealDestinationSheet.tsx` | FIX | Consumers apply explicit native next state rather than reverse the last selected state. Exactly-once submission gate and original food categories remain. |
+| `GoToDateSheet.tsx` | FIX | Mounted sheet could retain the prior date between openings; guarded visible transition refreshes draft without an effect-driven visible reset. |
+| `NativeAdaptiveHeader.ios.tsx`, `NativeTabs`, `MoreSheet.ios.tsx`, `ModalPresentation.tsx` | KEEP / INVESTIGATE | Native hit geometry, dynamic tab hidden remount, menu ownership, overlays and gesture conflicts require device reproduction. No speculative replacement. |
+| Existing stale UI source-text tests and contradictory dated skills | CONSOLIDATE / FIX (deferred Batch 3) | Verify failures/approval before modifying historical expectations. Scope-limited Batch 1 test added, existing invalid assumptions not falsely marked PASS. |

@@ -8,3 +8,9 @@
 - **Navigation:** keep UIKit NativeTabs five positions, natural Liquid Glass behavior and single header capsule, no dummy strip or new Plus bar.
 - **Workflow:** GitHub A direct-main default, B explicit only; prod read-only and Actions disabled. Tests/native/user acceptance are separately reported.
 - Prior superseded decisions: [archived](archive/DECISIONS_PRE_RECOVERY_2026-11-01.md).
+
+## 2 November — Batch 1 interaction policy
+
+- Native Toggle change events are applied as `(meal, nextSelected)`, not inverted blindly. Duplicate desired-state notifications are idempotent; Move remains single selection; Copy and Copy Day remain multiple; source filtering never introduces an All Meals command.
+- A mounted Go to Date sheet adopts the latest Logs date **on opening**, but does not overwrite a user-edited draft while still visible. The native Apple calendar and approved modal behavior are retained.
+- No changes to native glass styling, tab navigation, or gesture recognizers without real device event evidence; actual tap reliability remains an independent acceptance gate.

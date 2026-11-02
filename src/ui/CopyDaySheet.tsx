@@ -5,6 +5,7 @@ import {FloatingModal} from './ModalPresentation';
 import {DateCalendar} from './DateCalendar';
 import {LogTaskTotal} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
+import {updateMealSelection} from './mealSelection';
 import {createSubmissionGate} from './submissionGate';
 import {colors,spacing} from './tokens';
 
@@ -33,11 +34,9 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   catch{setError('Could not copy the selected meals. Try again.');}
   finally{setSaving(false);}
  };
- const selectMeal=(meal:Meal)=>{
+ const selectMeal=(meal:Meal,nextSelected:boolean)=>{
   setError('');
-  setSelectedMeals(current=>current.includes(meal)?
-   current.filter(value=>value!==meal):available.filter(value=>
-    current.includes(value)||value===meal));
+  setSelectedMeals(current=>updateMealSelection(current,available,meal,nextSelected,true));
  };
  return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
