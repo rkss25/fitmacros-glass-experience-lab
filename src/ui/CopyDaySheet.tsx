@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
-import {FloatingModal} from './ModalPresentation';
+import {FixedModal} from './ModalPresentation';
 import {DateCalendar} from './DateCalendar';
 import {LogTaskTotal} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
@@ -38,7 +38,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   setError('');
   setSelectedMeals(current=>updateMealSelection(current,available,meal,nextSelected,true));
  };
- return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
+ return <FixedModal scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
   onDismissComplete={onDismissComplete} onConfirm={confirm}
   confirmDisabled={!count||saving} confirmLabel="Confirm Copy Day"
@@ -55,5 +55,5 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
      style={{color:colors.danger,fontSize:12}}>{error}</Text>:null}
    </View>
   </View>
- </FloatingModal>;
+ </FixedModal>;
 }

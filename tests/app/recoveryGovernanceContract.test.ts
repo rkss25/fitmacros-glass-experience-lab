@@ -33,8 +33,9 @@ test('current contracts reject oversized checks, fake tabs and resizing modal',(
  const swift=src('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
  assert.match(menu,/onIsOnChange/);
  assert.doesNotMatch(menu,/systemImage=\{selected.includes/);
- assert.match(modal,/height:taskHeight/);
- assert.match(modal,/onContentSizeChange=\{handleTaskContentSize\}/);
+ assert.match(modal,/maxHeight:calendarMaxHeight/);
+ assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
+ assert.match(modal,/<View testID="go-to-date-calendar-content">\{children\}<\/View>/);
  assert.doesNotMatch(modal,/bottom-task-tab-occlusion/);
  assert.match(detail,/borderColor:colors.line,borderRadius:radii.field/);
  assert.match(detail,/fontSize:12,fontWeight:'500',color:colors.muted/);

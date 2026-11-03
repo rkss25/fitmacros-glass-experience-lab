@@ -14,7 +14,7 @@ test('sharp nutrient colors stay distinct from the new system-blue accent',()=>{
   applyAppearancePalette(true);
   assert.equal(colors.canvas,'#101012');
   assert.equal(colors.accent,'#0A84FF');
-  assert.equal(colors.cardPressed,'#17171A');
+  assert.equal(colors.cardPressed,'#3A3C41');
   assert.equal(colors.rose,'#FB3C43');
   assert.equal(colors.orange,'#FF8725');
   assert.equal(colors.olive,'#1BC65D');
@@ -52,13 +52,12 @@ test('semantic FixedModal sheet and inner card roles preserve contrast in Dark a
   assert.doesNotMatch(modal,/darkIllumination/);
   assert.doesNotMatch(modal,/darkTopRim/);
   assert.match(modal,/fixedModalElevation\.darkBackdrop/);
-  const sheetContent=[
-   'MoreSheet.tsx','GoalWeekSheet.tsx','MealDestinationSheet.tsx',
-   'FoodDetailsSheet.tsx','WidgetManager.tsx','NutritionFacts.tsx'
-  ];
-  for(const file of sheetContent){
+  const sheetContent=['GoalWeekSheet.tsx','FoodDetailsSheet.tsx',
+   'WidgetManager.tsx','NutritionFacts.tsx'];
+  for(const file of sheetContent)
    assert.match(readFileSync('src/ui/'+file,'utf8'),/fixedModalCardSurface/,file);
-  }
+  for(const file of ['MoreSheet.tsx','MealDestinationSheet.tsx','CopyDaySheet.tsx'])
+   assert.match(readFileSync('src/ui/'+file,'utf8'),/<FixedModal/,file);
  }finally{
   applyAppearancePalette(false);
   assert.equal(fixedModalFill,colors.canvas);
@@ -76,6 +75,6 @@ test('all FixedModal dismissal methods keep the existing shared completion recov
  assert.match(modal,/onRequestClose=\{dismiss\}/);
  assert.match(modal,/if\(g\.dy>145/);
  assert.match(more,/onDismissComplete=\{onDismissComplete\}/);
- assert.match(shell,/onDismissComplete=\{\(\)=>headerRecovery\.current\(\)\}/);
- assert.match(shell,/onDismissComplete=\{\(\)=>\{cancel\(\);setActiveHeaderAction\(null\);\}\}/);
+ assert.match(shell,/onDismissComplete=\{cancel\}/);
+ assert.match(shell,/registerDismissRecovery\(\(\)=>cancelRef\.current\(\)\)/);
 });

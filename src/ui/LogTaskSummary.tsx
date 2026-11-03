@@ -19,7 +19,7 @@ export function logTaskNutrients(entries:LogEntry[]):Nutrients{
  return totals;
 }
 /** Total uses the same neutral outline field as Destination. Its contents
- * expand inside the fixed-geometry bottom-task scroll, never a second modal.
+ * expand inside the existing FixedModal scroll area, never a second modal.
  */
 export function LogTaskTotal({entries,subtitle,onExpand}:{entries:LogEntry[];subtitle?:string;onExpand?:()=>void}){
  const [expanded,setExpanded]=useState(false);

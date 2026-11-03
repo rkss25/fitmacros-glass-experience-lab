@@ -16,7 +16,7 @@ Read current engineer/UI contracts and the current pinned GitHub source. Inspect
 ## Procedure
 1. Native iOS uses one UIKit Expo Router `NativeTabs` owner for Logs · Insights · + · Outlook · Library. Preserve native Liquid Glass motion, original icons and approved period tabs. Never add fake `Slot` glass, detached Plus, second bar or opaque mask; preserve the existing route/action behavior.
 2. Preserve ONE adaptive native header capsule, with subtle glyph centered growth on tap, without distorting glass frame; preserve scroll-triggered title shrinking/tagline reveal.
-3. Copy/Move/Copy Day/Go to Date use the same `FloatingModal` bottom-task presentation, with fixed height, safe-area responsive corners, internal scroll and X/title/Check. Total expands inside the frame and auto-scrolls to the last food; `FixedModal` remains 90% viewport with its own header lifecycle.
+3. Copy Food/Meal, Move Food/Meal and Copy Day use the existing 90% viewport `FixedModal` with canonical X/title/Check and scrollable Total; its disclosure scroll-to-end remains functional. Only Go to Date uses a **content-height, non-scrollable** large bottom-floating `FloatingModal` `calendar` variant with X/Check, Today and the native system graphical calendar. Preserve safe areas and the existing header lifecycle.
 4. Native iOS calendar is the actual system SwiftUI graphical `DatePicker` or `MultiDatePicker`, including native month/year selection, never a manually coded native 42-day grid. Web/PWA/Android retain an accessible date fallback. Unlinked iOS uses native Expo UI DatePicker with selected-date chips for multiple dates.
 5. Native meal dropdowns use ONE `MealChoiceField` + `NativeValueMenu` with compact system `Toggle` checked items in both single and multi modes; only dismissal policy changes. No oversized leading Button checkmark glyph. Preserve Copy Day source filters, Copy destination multi and Move single.
 6. Total has a neutral translucent-outline field role matching Destination. Meal divider text stays compact and food data stacks name → quantity → macros. Preserve exact source data semantics, nutrition and duplicate-submit protection.
@@ -32,7 +32,7 @@ Native supported controls are genuine system UI; no duplicate renderer or reject
 Reinspect pinned source and actual screenshots, correct the canonical owner rather than adding competing exceptions, use the selected guarded workflow and maintain active docs/cleanup ledger.
 
 ## Anti-pattern
-No native custom glass imitation, extra tab row, opaque modal occlusion rectangle, oversized menu check, duplicate calendar, content-sized bottom-task sheet, automatic local workflow fallback or unapproved production changes.
+No native custom glass imitation, extra tab row, opaque modal occlusion rectangle, oversized menu check, duplicate calendar, Copy/Move floating task sheet, viewport-percentage-sized Go to Date calendar, automatic local workflow fallback or unapproved production changes.
 
 ## Example
 When Copy and Move menus differ, repair `NativeValueMenu` once; maintain the same native Toggle row style for both and test only single/multiple selection semantics.

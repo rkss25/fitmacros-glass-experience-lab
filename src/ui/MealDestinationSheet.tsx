@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
-import {FloatingModal} from './ModalPresentation';
+import {FixedModal} from './ModalPresentation';
 import {DateCalendar} from './DateCalendar';
 import {LogTaskTotal} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
@@ -46,7 +46,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
   setError('');
   setSelectedMeals(previous=>updateMealSelection(previous,mealOptions,meal,nextSelected,copy));
  };
- return <FloatingModal variant="bottom-task" scrollToEndSignal={scrollRequest} visible={visible}
+ return <FixedModal scrollToEndSignal={scrollRequest} visible={visible}
   onDismissComplete={onDismissComplete} title={title}
   onClose={close} onConfirm={confirm} confirmDisabled={!valid||saving}
   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Cancel"
@@ -63,5 +63,5 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
      {error}</Text>:null}
    </View>
   </View>
- </FloatingModal>;
+ </FixedModal>;
 }

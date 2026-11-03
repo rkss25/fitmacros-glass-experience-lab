@@ -60,7 +60,7 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
 test('only explicitly approved screen consumers opt into fills',()=>{
  for(const p of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
   'app/(main)/library.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
-  'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx'])
+  'src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx'])
   assert.match(src(p),/feedback="darken"/,p);
  for(const p of ['app/(main)/today.tsx','app/food-log.tsx','src/ui/ModalPresentation.tsx'])
   assert.match(src(p),/kind="confirmation" feedback="lighten"/,p);

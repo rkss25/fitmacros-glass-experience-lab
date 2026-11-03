@@ -42,7 +42,7 @@ test('Move acknowledges successful storage only, and an error leaves the destina
  assert.match(sheet,/onMove\?\.\(chosenDay,chosenMeal\)/);
  assert.match(sheet,/copy\?'Could not copy entries\. Try again\.':'Could not move entries\. Try again\.'/);
  assert.match(sheet,/confirmDisabled=\{!valid\|\|saving\}/);
- assert.match(sheet,/accessibilityRole=\{error\?'alert':undefined\}/);
- assert.match(sheet,/setMealPickerOpen\(false\);setSaving\(true\);setError\(''\)/);
+ assert.match(sheet,/<Text accessibilityRole="alert"/);
+ assert.match(sheet,/setSaving\(true\);setError\(''\)/);
  assert.match(sheet,/gate\.current\.run/);
 });

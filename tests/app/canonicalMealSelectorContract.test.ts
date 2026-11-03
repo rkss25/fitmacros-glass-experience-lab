@@ -47,8 +47,8 @@ test('Copy Day filters available source meals; Copy and Move retain destinations
  assert.ok(!day.includes('allowAll'));
  assert.ok(bulk.includes('mealOptions=defaultMeals'));
  assert.ok(bulk.includes("const copy=mode==='copy'"));
- assert.ok(bulk.includes('if(copy)setSelectedMeals'));
- assert.ok(bulk.includes('else setSelectedMeals([meal])'));
+ assert.ok(bulk.includes('setSelectedMeals(previous=>updateMealSelection(previous,mealOptions,meal,nextSelected,copy))'));
+ assert.ok(bulk.includes('const gate=useRef(createSubmissionGate())'));
 });
 
 test('Copy Day has only populated meal options and no select-all menu command',()=>{

@@ -7,7 +7,7 @@
 - Expo SDK 58 / React Native 0.88 demo Lab only; `fitmacros-prod`, user data, Firebase, billing, product/domain calculations and unrelated routes are protected.
 - Native iOS owns one genuine five-position `NativeTabs` bar: Logs, Insights, +, Outlook, Library. + is an action route, not a detached button. The separate native period selector uses the system segmented control.
 - `NativeAdaptiveHeader.ios.tsx` owns the single real SwiftUI glass capsule. `Shell.tsx` owns the persistent shared header and the distinct fallback capsule/action popup. Header menu callback registration stays stable while scrolling.
-- `ModalPresentation.tsx` owns `FloatingModal` (including fixed-height bottom tasks) and `FixedModal` (90% usable height). `MealChoiceField` / `NativeValueMenu` own compact native Toggle selection, and `DateCalendar.ios.tsx` uses real graphical system date controls, with the already-documented unlinked-binary multiple-date chips.
+- **3 November correction:** All Copy Food/Meal, Move Food/Meal, and Copy Day operations now use the existing scrollable 90%-height `FixedModal`, with retained X/title/Check and Total expansion scroll-to-end. Only Go to Date uses a large content-sized and non-scrollable `FloatingModal variant="calendar"`. The shared native graphical DatePicker/MultiDatePicker, compact Toggle menus, persistent native tabs and app data are preserved.
 - `MatteAction`, `useMattePress`, `GlassSurface`, `usePressPop`, `FlatIconAction`, `SelectionField` and `SharedList` remain distinct canonical responsibility owners. Fallthrough web/PWA/Android keep consistent content/action semantics while using fallback visuals.
 
 ## Recovery delivery checkpoints

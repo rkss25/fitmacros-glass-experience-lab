@@ -40,5 +40,8 @@ test('compact modal roles are changed locally instead of resizing global typogra
  assert.match(modal,/textAlign:'center',fontSize:16,fontWeight:'600'/);
  assert.match(go,/height:60,alignItems:'center'/);
  assert.match(field,/fontSize:compact\?14:15/);
- assert.match(modal,/height:taskHeight/);
+ assert.match(modal,/maxHeight:calendarMaxHeight/);
+ assert.match(modal,/<View testID="go-to-date-calendar-content">\{children\}<\/View>/);
+ assert.match(go,/variant="calendar" scrollContent=\{false\}/);
+ assert.doesNotMatch(modal,/bottom-task-scroll-content|height:taskHeight/);
 });

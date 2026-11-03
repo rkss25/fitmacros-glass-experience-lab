@@ -126,10 +126,19 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'FixedModal must be 90 percent of viewport');
   must('src/ui/Shell.tsx',/opacity:fixedModalHeaderHidden\?0:1/,
    'top title and native header pill must hide during FixedModal');
-  must('src/ui/ModalPresentation.tsx',/variant\?:'default'\|'bottom-task'/,
-   'FloatingModal must own bottom-task variant');
-  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/CopyDaySheet.tsx'])
-   must(file,/FloatingModal variant="bottom-task"/,'calendar actions share the new modal');
+  must('src/ui/ModalPresentation.tsx',/variant\?:'default'\|'calendar'/,
+   'FloatingModal must reserve a content-sized calendar variant for Go to Date');
+  must('src/ui/GoToDateSheet.tsx',/<FloatingModal variant="calendar" scrollContent=\{false\}/,
+   'Go to Date alone must keep the large non-scrollable floating calendar');
+  must('src/ui/ModalPresentation.tsx',/<View testID="go-to-date-calendar-content">\{children\}<\/View>/,
+   'Go to Date must not wrap its calendar in a ScrollView');
+  must('src/ui/ModalPresentation.tsx',/maxHeight:calendarMaxHeight/,
+   'Go to Date floating height must follow its contents, not a viewport percentage');
+  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx'])
+   must(file,/<FixedModal scrollToEndSignal=\{scrollRequest\} visible=\{visible\}/,
+    'all Copy and Move operations must use the canonical FixedModal');
+  must('src/ui/ModalPresentation.tsx',/onContentSizeChange=\{onFixedContentSizeChange\}/,
+   'FixedModal must scroll expanded food details into view');
   must('src/ui/FormDropdowns.tsx',/<DateCalendar multiple=\{false\}/,
    'other form date pickers must use canonical calendar');
   must('src/ui/FormDropdowns.tsx',/<SelectionField label=\{label\}/,

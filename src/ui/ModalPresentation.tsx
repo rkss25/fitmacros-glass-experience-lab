@@ -39,26 +39,24 @@ function useKeyboardHeight(enabled:boolean){
 }
 type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
- /** Four calendar-driven tasks share this bottom-anchored fixed-height variant. */
- variant?:'default'|'bottom-task';
+ /** Go to Date is the only content-sized, non-scrollable large floating calendar. */
+ variant?:'default'|'calendar';
  onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
- maxWidth?:number;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
+ maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
  /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
  embedded?:boolean;
 };
 export function FloatingModal({visible,title,onClose,children,variant='default',
  onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
- placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,scrollToEndSignal=0,testID,
+ placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
  titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
  const [appearScale]=useState(()=>new Animated.Value(1));
  const [scrollAtTop,setScrollAtTop]=useState(true);
- const taskScrollRef=useRef<ScrollView>(null);
- const lastScrollRequest=useRef(0);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  const [closing,setClosing]=useState(false);
  useEffect(()=>{
@@ -71,21 +69,21 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     if(node)AccessibilityInfo.setAccessibilityFocus(node);}
   };
  },[visible,anchorRef]);
- const task=variant==='bottom-task';
- const bottomTaskToken=useRef(Symbol('bottom-task-tab-visibility'));
+ const isCalendar=variant==='calendar';
+ const calendarTabToken=useRef(Symbol('calendar-tab-visibility'));
  useLayoutEffect(()=>{
-  if(task&&visible)setBottomTaskTabHidden(bottomTaskToken.current,true);
-  else if(Platform.OS!=='ios')setBottomTaskTabHidden(bottomTaskToken.current,false);
- },[task,visible]);
+  if(isCalendar&&visible)setBottomTaskTabHidden(calendarTabToken.current,true);
+  else if(Platform.OS!=='ios')setBottomTaskTabHidden(calendarTabToken.current,false);
+ },[isCalendar,visible]);
  useEffect(()=>{
-  const token=bottomTaskToken.current;
+  const token=calendarTabToken.current;
   return ()=>setBottomTaskTabHidden(token,false);
  },[]);
  const completeDismiss=()=>{
-  if(task)setBottomTaskTabHidden(bottomTaskToken.current,false);
+  if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
   onDismissComplete?.();
  };
- const open=!task&&placement==='anchored';
+ const open=!isCalendar&&placement==='anchored';
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
   open?transitions.floating.anchored:transitions.floating.centered;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
@@ -144,49 +142,37 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{width:contentWidth,maxHeight};
- // Fixed-geometry calendar task: expansion changes scroll content, not frame.
- const taskWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const taskRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
- const taskHeight=Math.min(height-insets.top-insets.bottom-16,
-  Math.max(450,Math.round(height*0.76)));
- const handleTaskContentSize=()=>{
-  if(scrollToEndSignal>lastScrollRequest.current){
-   lastScrollRequest.current=scrollToEndSignal;
-   taskScrollRef.current?.scrollToEnd({animated:true});
-  }
- };
- const taskBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
+ // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
+ const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
+ const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
+ const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
+ const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
    accessibilityLabel="Dismiss dialog" onPress={requestClose}
    style={{position:'absolute',top:0,left:0,right:0,bottom:0,
     backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
-  <Animated.View testID={testID??'floating-bottom-task'} style={{
-   width:taskWidth,height:taskHeight,
-   borderRadius:taskRadius,borderCurve:'continuous',overflow:'hidden',
+  <Animated.View testID={testID??'floating-calendar'} style={{
+   width:calendarWidth,maxHeight:calendarMaxHeight,
+   borderRadius:calendarRadius,borderCurve:'continuous',overflow:'hidden',
    transform:[{translateY:entrance}]}}>
-   <GlassSurface variant="popup" radius={taskRadius}
-    style={{width:'100%',height:taskHeight,borderRadius:taskRadius,borderCurve:'continuous'}}>
-    <View style={{height:taskHeight,paddingTop:12,paddingHorizontal:spacing.md,
+   <GlassSurface variant="popup" radius={calendarRadius}
+    style={{width:'100%',borderRadius:calendarRadius,borderCurve:'continuous'}}>
+    <View style={{paddingTop:12,paddingHorizontal:spacing.md,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
-     <View testID="bottom-task-header" style={{height:56,flexDirection:'row',
+     <View testID="floating-calendar-header" style={{height:56,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
       <GlassControl label={dismissLabel} onPress={requestClose}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
       <Text accessibilityRole="header" numberOfLines={1}
        style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
-      {onConfirm?<GlassControl variant="solidAccent" testID="bottom-task-confirm"
+      {onConfirm?<GlassControl variant="solidAccent" testID="floating-calendar-confirm"
        label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm}
        style={{width:44,height:44}}>
        <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
       </GlassControl>:<View style={{width:44,height:44}}/>}
      </View>
-     <ScrollView ref={taskScrollRef} testID="bottom-task-scroll-content"
-      keyboardShouldPersistTaps="handled" onContentSizeChange={handleTaskContentSize}
-      showsVerticalScrollIndicator={false} style={{flex:1,minHeight:0}}
-      contentContainerStyle={{paddingBottom:spacing.sm}}>
-      {children}
-     </ScrollView>
+     <View testID="go-to-date-calendar-content">{children}</View>
     </View>
    </GlassSurface>
   </Animated.View>
@@ -215,7 +201,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    </Animated.View>
   </View>;
  // Embedded presentation is retained for existing short-lived overlays
- // inside a FixedModal; bottom-task is always a standalone FloatingModal.
+ // inside a FixedModal; the large calendar is always a standalone FloatingModal.
  if(embedded)return visible?<View testID={testID?testID+'-host':undefined}
   accessibilityViewIsModal
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
@@ -224,12 +210,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
-  {task?taskBody:body}
+  {isCalendar?calendarBody:body}
  </Modal>;
 }
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
- dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;testID?:string;
+ dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
  floatingOverlay?:React.ReactNode;
 };
@@ -246,7 +232,7 @@ export function useFixedModalRetention<T>(current:T|null){
 }
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
+ confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const chromeToken=useRef(Symbol('fixed-modal-chrome'));
@@ -279,6 +265,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const [drag]=useState(()=>new Animated.Value(0)),[sheetY]=useState(()=>new Animated.Value(height));
  const [scrollY]=useState(()=>new Animated.Value(0)),[scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
+ const contentScrollRef=useRef<ScrollView>(null);
+ const lastScrollRequest=useRef(0);
+ const onFixedContentSizeChange=()=>{
+  if(scrollToEndSignal>lastScrollRequest.current){
+   lastScrollRequest.current=scrollToEndSignal;
+   contentScrollRef.current?.scrollToEnd({animated:true});
+  }
+ };
  const usable=Math.max(320,height-keyboardHeight);
  // All FixedModal consumers share a viewport-derived height, never content-derived.
  // Keep the approved 90% sheet; the shared modal visibility owner conceals
@@ -352,7 +346,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:topRadius,
       borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
-     {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+     {scrollContent?<ScrollView ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
+      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       style={{flex:1}} contentInsetAdjustmentBehavior="never"
       scrollEventThrottle={16}
       onScroll={e=>{

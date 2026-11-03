@@ -31,16 +31,16 @@ test('nutrient math, seven-day bar selection, existing chart owner and modal hea
  assert.match(chart,/testID="chart-goal-line"/);
  assert.match(chart,/testID="chart-x-axis-baseline"/);
 });
-test('Copy/Move helper stays in the destination selector group, not a separate layout section',()=>{
+test('Copy and Move share the canonical FixedModal destination layout with no duplicate picker',()=>{
  const s=src('src/ui/MealDestinationSheet.tsx');
- assert.match(s,/<View testID="destination-meal-group" style=\{\{gap:spacing\.xs\}\}>/);
- assert.match(s,/<Text testID="destination-count" numberOfLines=\{2\}/);
- assert.match(s,/minHeight:18,marginTop:spacing\.xs/);
- const group=s.slice(s.indexOf('testID="destination-meal-group"'),
-  s.indexOf('</FixedModal>'));
- assert.ok(group.indexOf('testID="destination-meal-picker"')<group.indexOf('testID="destination-count"'));
- assert.match(s,/const dates=monthCells\(month\)/);
- assert.match(s,/onConfirm=\{confirm\} confirmDisabled=\{!valid\}/);
- assert.match(s,/placement="anchored" anchorRef=\{anchorRef\}/);
- assert.match(s,/selectedMeals\.join\(', '\)/);
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const choice=src('src/ui/MealChoiceField.tsx');
+ assert.match(s,/<FixedModal scrollToEndSignal=\{scrollRequest\} visible=\{visible\}/);
+ assert.match(s,/<DateCalendar multiple=\{copy\}/);
+ assert.match(s,/<MealChoiceField label="Destination"/);
+ assert.match(s,/<LogTaskTotal entries=\{sourceEntries\}/);
+ assert.match(s,/confirmDisabled=\{!valid\|\|saving\}/);
+ assert.match(choice,/placement="anchored" anchorRef=\{anchor\}/);
+ assert.match(modal,/sheetHeight=Math\.round\(usable\*0\.90\)/);
+ assert.doesNotMatch(s,/monthCells|setMealPickerOpen|<FloatingModal/);
 });

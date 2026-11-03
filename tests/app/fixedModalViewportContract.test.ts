@@ -13,24 +13,25 @@ test('FixedModal remains 90% with its existing shared top-header lifecycle',()=>
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(modal,/borderCurve:'continuous'/);
 });
-test('bottom tasks use canonical glass, real native tab hiding and bounded scroll',()=>{
+test('Go to Date alone uses a content-sized calendar floating sheet; all Copy and Move tasks use FixedModal',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const nativeTabs=src('app/(main)/_layout.ios.tsx');
  const chrome=src('src/ui/modalChromeVisibility.ts');
- assert.match(modal,/variant\?:'default'\|'bottom-task'/);
- assert.match(modal,/const taskRadius=Math.min/);
- assert.match(modal,/testID="bottom-task-header"/);
- assert.match(modal,/testID="bottom-task-scroll-content"/);
- assert.match(modal,/height:taskHeight/);
- assert.match(modal,/onContentSizeChange={handleTaskContentSize}/);
- assert.match(modal,/scrollToEnd/);
- assert.doesNotMatch(modal,/bottom-task-tab-occlusion|bottom-task-unscrolled-content/);
+ const go=src('src/ui/GoToDateSheet.tsx');
+ assert.match(modal,/variant\?:'default'\|'calendar'/);
+ assert.match(modal,/const calendarMaxHeight=Math\.max/);
+ assert.match(modal,/width:calendarWidth,maxHeight:calendarMaxHeight/);
+ assert.match(modal,/<View testID="go-to-date-calendar-content">\{children\}<\/View>/);
+ assert.doesNotMatch(modal,/bottom-task-scroll-content|height:taskHeight/);
+ assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
+ assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
+ assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd/);
  assert.match(nativeTabs,/hidden=\{taskPresented\}/);
  assert.match(chrome,/useBottomTaskTabHidden/);
- assert.match(modal,/setBottomTaskTabHidden\(bottomTaskToken.current,false\)/);
- for(const file of ['src/ui/MealDestinationSheet.tsx',
-  'src/ui/GoToDateSheet.tsx','src/ui/CopyDaySheet.tsx'])
-  assert.match(src(file),/variant="bottom-task"/);
+ for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
+  assert.match(src(file),/<FixedModal scrollToEndSignal=\{scrollRequest\}/);
+  assert.doesNotMatch(src(file),/<FloatingModal/);
+ }
  for(const month of ['2021-02','2026-10','2026-11','2026-12'])
   assert.equal(monthCells(month).length,42);
 });

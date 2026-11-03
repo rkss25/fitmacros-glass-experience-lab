@@ -35,7 +35,7 @@ test('recorded Copy Breakfast selections retain one canonical pressed material u
  assert.match(hook,/minimumMs=150/);
  assert.doesNotMatch(hook,/minimumMs===0/);
  for(const path of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
-  'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx']){
+  'src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx']){
   assert.match(file(path),/feedback="darken"/,path);
  }
 });

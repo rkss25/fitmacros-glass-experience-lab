@@ -11,7 +11,7 @@
 
 ## Current locked navigation and task UI
 - One real UIKit Expo Router `NativeTabs` bar on iOS: Logs · Insights · + · Outlook · Library, retaining native Liquid Glass and current adaptive header. Never add a second bar or opaque tab-cover.
-- One calendar-task bottom `FloatingModal` owner for Copy, Move, Copy Day, Go to Date. Fixed opening height throughout “Show Foods” expansion; scroll to last food. `FixedModal` remains 90% usable height.
+- All Copy Food/Meal, Move Food/Meal, and Copy Day actions use the existing 90%-height `FixedModal`, with its original X/title/Check and scrollable content. Expanding “Show Foods” scrolls within that fixed frame. Only Go to Date uses the large bottom-floating `FloatingModal` calendar variant: content-sized and **non-scrollable**, preserving the native graphical calendar and X/Check controls.
 - Actual SwiftUI graphical `DatePicker` / `MultiDatePicker` on linked iOS with system month/year navigation, web/Android accessible fallback. No custom SwiftUI day grid, and no JS-drawn calendar fallback on iOS.
 - One `MealChoiceField` with native `NativeValueMenu` compact **system Toggle checked rows**, not rejected oversized leading Button checkmark. Copy Day source filter defaults every populated category selected (no synthetic All Meals menu item); Copy target may be multiple; Move target one.
 - Transparent Total outline matching Destination; meal divider separators and vertically stacked food name, quantity, macro strip. Preserve snapshot/nutrition semantics.

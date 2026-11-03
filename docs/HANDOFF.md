@@ -24,6 +24,12 @@ Native: repeated single deliberate taps, all page-header menus, native five tabs
 
 Fallback: desktop/mobile web, installed PWA, Android; compare capsule dimensions/press-release frames, contextual popup row icon/label alignment and anchoring, keyboard/focus, shared menu dwell, date/meal filtering, scrolled header, fixed/bottom-task sheet geometry, console and a11y warnings.
 
+## 3 November modal correction
+
+User-directed override supersedes the old four-task FloatingModal rule: Copy Food/Meal, Move Food/Meal and Copy Day move into existing `FixedModal` at 90% viewport height. Go to Date alone remains in a large floating `calendar` variant; it fits its X/title/Check + graphical calendar + Today content without a vertical scroll or arbitrary 76%-viewport height. FixedModal owns Total disclosure auto-scroll. Native calendar, selection, original nutrition, idempotent Toggle and submission gate remain unchanged.
+
+The screenshots suggest a FoodNoms-referenced light/dark palette (pale cool-gray/white, near-black/charcoal, warm orange) but **actual colors remain pending separate palette approval**; no `tokens.ts` or `appearance.tsx` changes occur here. Validate iPhone date/month-year, Copy/Move selections, calendar/modal height/dismissal, expandable food details and nested menu anchors, and browser/PWA/Android equivalents separately.
+
 ## Open risks and recovery rule
 
 SwiftUI hit-testing, UIKit interruptions/overlay ownership and any remaining first-tap failures **require physical-device tracing** before gesture implementation is changed. The fallback header popup remains a deliberate persistent-overlay role rather than an unsafe forced migration into `FloatingModal`; test its anchoring before consolidation. Other historically unused owners are inventoried but not deleted without import/test evidence.

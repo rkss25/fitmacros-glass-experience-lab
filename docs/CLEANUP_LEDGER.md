@@ -15,6 +15,15 @@
 | Active `CURRENT_STATE`, `DECISIONS`, `HANDOFF`, `CLEANUP_LEDGER` | REWRITE | Previous accumulation of append-only “current” updates is replaced by one coherent 2 November status each; dated historical material stays in recoverable Git history and `docs/archive`. |
 | `AGENTS.md`, `.agents/`, selected Workflow A/B skills, `package.json`, app/domain/backends | KEEP | Verified architectural/approval boundaries; no unsolicited environment, dependency, schema, backend or production change. |
 
+## 3 November modal responsibility update
+
+| Owner | Decision | Reason |
+| --- | --- | --- |
+| `MealDestinationSheet`, `CopyDaySheet` | MIGRATE TO `FixedModal` | One existing 90% fixed sheet for every Copy/Move variant, retaining submission and menu semantics |
+| `GoToDateSheet`, `FloatingModal calendar` | KEEP FLOATING / DYNAMIC | Only large floating calendar, content-driven height, no vertical scroll, original native graphical picker and X/Check/Today |
+| `FixedModal` scroll | REUSE / EXTEND | Scroll-to-end when Total food details are expanded, without resizing fixed sheet |
+| `tokens.ts`, `appearance.tsx` | KEEP / REVIEW PROPOSAL | FoodNoms-inspired light/dark palette requires separate exact color approval; no global theme drift in modal work |
+
 **Deletion manifest: none.** No paths were deleted or archived out of the active tree in this source-only recovery. Git history retains pre-Batch-3 versions; the **rollback/source reference** is `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`. Classifications are decisions, not proof of exhaustive import/runtime usage.
 
 **Validation gate:** exact Git candidate file list, positive/negative source assertions and available isolated checks must be reported separately from `npm run agents:verify`, `npm run workflow:verify`, `npm run parity:verify`, `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm test`, web build, browser and native/device QA. All unrun suites **NOT TESTED**. [Full audit rationale](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md).

@@ -8,7 +8,7 @@ import {spacing} from './tokens';
 const localToday=()=>new Date(new Date().getTime()-
  new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 
-/** Go to Date now shares the same X / title / Check bottom-task contract.
+/** Go to Date keeps the X / title / Check on a content-sized floating calendar.
  * Selecting a day is draft-only; X cancels, Check commits the navigation.
  */
 export function GoToDateSheet({visible,selected,onClose,onSelect}:{
@@ -23,7 +23,7 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
   if(visible)setDraft(selected);
  }
  const cancel=()=>{setDraft(selected);onClose();};
- return <FloatingModal variant="bottom-task" visible={visible} title="Go to Date"
+ return <FloatingModal variant="calendar" scrollContent={false} visible={visible} title="Go to Date"
   onClose={cancel} onConfirm={()=>{onSelect(draft);onClose();}}
   confirmLabel="Go to selected date" dismissLabel="Cancel date selection"
   testID="logs-go-to-date-sheet">

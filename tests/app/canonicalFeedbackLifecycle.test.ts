@@ -17,7 +17,7 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  const actionMenu=source('src/ui/MealSection.tsx');
  const more=source('src/ui/MoreSheet.tsx');
  const dropdown=source('src/ui/FormDropdowns.tsx');
- const destination=source('src/ui/MealDestinationSheet.tsx');
+ const destination=source('src/ui/MealChoiceField.tsx');
  for(const [name,file] of [['meal menu',actionMenu],['more menu',more],
   ['dropdown',dropdown],['destination meals',destination]] as const){
   assert.match(file,/feedback="darken"/,name);
@@ -25,12 +25,12 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  assert.match(actionMenu,/surface="floating" feedback="darken" onPress=\{onPress\}/);
  assert.match(more,/kind="row" surface="modal-card" feedback="darken"/);
  assert.match(dropdown,/kind="selection" surface="floating" feedback="darken" pressMode="tap"/);
- assert.match(destination,/kind="selection" surface="floating" feedback="darken" pressMode=\{copy\?'selection':'tap'\}/);
+ assert.match(destination,/feedback="darken" pressMode=\{multiple\?'selection':'tap'\}/);
 });
 
 test('no explicitly shaded matte control silently bypasses the common dwell',()=>{
  for(const path of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
-  'src/ui/FormDropdowns.tsx','src/ui/MealDestinationSheet.tsx',
+  'src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx',
   'app/food-log.tsx','app/(main)/library.tsx','src/ui/LoggingModal.tsx',
   'app/(main)/today.tsx','src/ui/ModalPresentation.tsx']){
   const tags=[...source(path).matchAll(/<MatteAction\b[\s\S]*?>/g)].map(hit=>hit[0]);
