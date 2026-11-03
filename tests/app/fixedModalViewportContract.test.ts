@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {monthCells} from '../../src/ui/monthCalendarMath';
 const src=(file:string)=>readFileSync(file,'utf8');
-test('FixedModal remains 90% with its existing shared top-header lifecycle',()=>{
+test('FixedModal covers the mounted header from one point above its capsule, below safe area',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
- const chrome=src('src/ui/modalChromeVisibility.ts');
- assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
- assert.match(modal,/setFixedModalHeaderHidden\(chromeToken.current,true\)/);
- assert.match(modal,/setFixedModalHeaderHidden\(chromeToken.current,false\)/);
- assert.match(chrome,/useSyncExternalStore/);
+ const shell=src('src/ui/Shell.tsx');
+ const geometry=src('src/ui/headerMaterialMath.ts');
+ assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/);
+ assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
+ assert.match(geometry,/headerPillTop-1/);
+ assert.match(geometry,/Math.max\(safeTop\+8,headerPillTop-1\)/);
+ assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
+ assert.doesNotMatch(modal,/setFixedModalHeaderHidden|chromeToken/);
+ assert.doesNotMatch(shell,/useFixedModalHeaderHidden|fixedModalHeaderHidden/);
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(modal,/borderCurve:'continuous'/);
 });

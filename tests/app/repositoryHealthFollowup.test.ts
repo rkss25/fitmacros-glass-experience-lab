@@ -65,14 +65,14 @@ test('chart selected interval is a durable neutral surface with unchanged axis l
 test('theme press tones change but approved resting surface materials never change',()=>{
  try{
   applyAppearancePalette(false);
-  assert.equal(cardFill,'#FBFCFD');
+  assert.equal(cardFill,'#FFFFFF');
   assert.equal(flatSelectionColor,'rgba(173,183,196,.18)');
   assert.equal(colors.accent,'#007AFF');
   assert.equal(colors.accentPressed,'#0066D6');
-  assert.equal(colors.modalCardPressed,'#F0F2F4');
+  assert.equal(colors.modalCardPressed,'#E7E7EB');
   applyAppearancePalette(true);
-  assert.equal(cardFill,'#202023');
-  assert.equal(fixedModalCardFill,'#2C2C2F');
+  assert.equal(cardFill,'#1C1C1D');
+  assert.equal(fixedModalCardFill,'#2C2C2D');
   assert.equal(colors.accent,'#0A84FF');
   assert.equal(colors.selectionPressed,'#3A3C41');
   assert.equal(colors.modalCardPressed,'#3A3C41');

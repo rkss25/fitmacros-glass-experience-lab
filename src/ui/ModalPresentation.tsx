@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength} from './headerMaterialMath';
+import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -11,7 +11,7 @@ import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens'
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
 import {isDesktopExperience} from './platformLayout';
-import {setBottomTaskTabHidden,setFixedModalHeaderHidden} from './modalChromeVisibility';
+import {setBottomTaskTabHidden} from './modalChromeVisibility';
 
 function useReducedMotion(){
  const [reduced,setReduced]=useState(false);
@@ -145,6 +145,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
  const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
+ const calendarHeaderInset=modalHeaderSideInset(calendarRadius);
+ const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
@@ -154,13 +156,13 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
   <Animated.View testID={testID??'floating-calendar'} style={{
    width:calendarWidth,maxHeight:calendarMaxHeight,
-   borderRadius:calendarRadius,borderCurve:'continuous',overflow:'hidden',
+   borderRadius:calendarRadius,...modalCurve,overflow:'hidden',
    transform:[{translateY:entrance}]}}>
-   <GlassSurface variant="popup" radius={calendarRadius}
-    style={{width:'100%',borderRadius:calendarRadius,borderCurve:'continuous'}}>
-    <View style={{paddingTop:12,paddingHorizontal:spacing.md,
+   <GlassSurface variant="popup" radius={calendarRadius} modalShell
+    style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
+    <View style={{paddingTop:12,paddingHorizontal:calendarHeaderInset,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
-     <View testID="floating-calendar-header" style={{height:56,flexDirection:'row',
+     <View testID="floating-calendar-header" style={{height:60,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
       <GlassControl label={dismissLabel} onPress={requestClose}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
@@ -185,8 +187,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
      backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
    <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
     accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
-    style={[position,{borderRadius:radii.floating,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
-    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} style={{width:'100%',borderRadius:radii.floating,
+    style={[position,{borderRadius:radii.floating,...modalCurve,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
+    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:radii.floating,overflow:'hidden',padding:open?radii.floatingInset:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
@@ -235,7 +237,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
- const chromeToken=useRef(Symbol('fixed-modal-chrome'));
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
  const [lastVisible,setLastVisible]=useState(visible);
@@ -253,7 +254,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   if(!dismissalPending.current||dismissalNotified.current)return;
   dismissalPending.current=false;
   dismissalNotified.current=true;
-  setFixedModalHeaderHidden(chromeToken.current,false);
   onDismissComplete?.();
  },[onDismissComplete]);
  useEffect(()=>{
@@ -274,21 +274,13 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   }
  };
  const usable=Math.max(320,height-keyboardHeight);
- // All FixedModal consumers share a viewport-derived height, never content-derived.
- // Keep the approved 90% sheet; the shared modal visibility owner conceals
- // the underlying top navigation instead of stretching toward the status bar.
- const sheetHeight=Math.round(usable*0.90);
+ // Keep the original header mounted and interactive below the native modal.
+ // The modal top follows its glass capsule and starts 1 point above its edge;
+ // the safe-area minimum keeps it below the Dynamic Island or camera cutout.
+ const modalTop=fixedModalTop(insets.top,Platform.OS==='ios');
+ const sheetHeight=Math.max(0,usable-modalTop);
  const topRadius=radii.fixedModalTop;
- // Hide the existing main-screen header title AND persistent glass pill while
- // a FixedModal is present. Keep them mounted and restore after UIKit dismiss.
- useLayoutEffect(()=>{
-  if(visible&&mounted)setFixedModalHeaderHidden(chromeToken.current,true);
-  else if(!mounted)setFixedModalHeaderHidden(chromeToken.current,false);
- },[visible,mounted]);
- useEffect(()=>{
-  const token=chromeToken.current;
-  return ()=>setFixedModalHeaderHidden(token,false);
- },[]);
+ const headerSideInset=modalHeaderSideInset(topRadius);
  useEffect(()=>{
   if(!mounted)return;
   if(visible){
@@ -367,7 +359,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
-       paddingHorizontal:spacing.screen,justifyContent:'space-between',gap:10}}>
+       paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
        <GlassControl label={dismissLabel} onPress={dismiss} style={{width:headerActionSize,height:headerActionSize}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>

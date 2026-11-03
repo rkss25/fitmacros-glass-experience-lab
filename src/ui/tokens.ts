@@ -1,4 +1,4 @@
-import {Platform,type ViewStyle} from 'react-native';
+import {type ViewStyle} from 'react-native';
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
 /** Canonical semantic radii: sibling roles match across all screens while
@@ -17,12 +17,12 @@ export const widgetText={title:15,supporting:12,unit:12.5,micro:11.5} as const;
 export const chartText={yAxis:12,compactYAxis:11,xAxis:12} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
-export let cardFill='#FBFCFD';
+export let cardFill='#FFFFFF';
 // Flat navigation tracks and date-range controls are NOT ordinary content cards.
 export let flatTrackFill=cardFill;
 /** Shared light silver: translucent resting selector, opaque matte press plane,
  * and a delicate tint over truly refractive native iOS glass. */
-const LIGHT_SILVER={fill:'rgba(173,183,196,.18)',solid:'#F0F2F4',glassTint:'rgba(173,183,196,.10)'};
+const LIGHT_SILVER={fill:'rgba(173,183,196,.18)',solid:'#E7E7EB',glassTint:'rgba(173,183,196,.10)'};
 const DARK_SILVER={fill:'rgba(205,212,222,.15)',solid:'#3A3C41',glassTint:'rgba(205,212,222,.10)'};
 export let neutralSilverFill=LIGHT_SILVER.fill;
 export let neutralSilverSurface=LIGHT_SILVER.solid;
@@ -33,20 +33,20 @@ export let flatSelectionSolid=neutralSilverSurface;
 /** Glass-only pressed illumination: translucent light, not neutral matte shading. */
 export let pressOverlayFill='rgba(255,255,255,.42)';
 /** Theme-aware field fill; unlike blue accent actions, fields carry no semantic color. */
-export let searchFieldFill='#E9ECEA';
+export let searchFieldFill='#E9E9ED';
 // Only explicitly opted-in feedback paints the pale-silver material, never an idle card.
 
-export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
-export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
+export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
+export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 /** Reusable FixedModal material roles, never substitutions for ordinary page cards. */
-export let fixedModalFill='#EEF0F1';
+export let fixedModalFill='#F2F2F6';
 export let fixedModalCardFill=cardFill;
-export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,elevation:0,shadowOpacity:0};
+export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
  cardPressed:neutralSilverSurface,selectionPressed:neutralSilverSurface,sheetPressed:neutralSilverSurface,floatingPressed:neutralSilverSurface,
  accentPressed:'#0066D6',dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
- canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',
- line:'#E8EAED',
+ canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',
+ line:'#E5E5E9',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
  accent:'#007AFF',glass:'rgba(255,255,255,0.77)',micro:'#5686D6',
 };
@@ -98,8 +98,8 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#0066D6',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#EEF0F1',paper:'#FFFFFF',ink:'#000000',muted:'#616873',quiet:'#9299A2',line:'#E8EAED',danger:'#C12B38',accent:'#007AFF',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#006BDB',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#101012',paper:'#242427',ink:'#F6F6F7',muted:'#ADAEB5',quiet:'#888990',line:'#353539',danger:'#FF727B',accent:'#0A84FF',glass:'rgba(35,35,38,0.91)'};
+const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#0066D6',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',line:'#E5E5E9',danger:'#C12B38',accent:'#007AFF',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#006BDB',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#000000',paper:'#1C1C1D',ink:'#FFFFFF',muted:'#B3B3B8',quiet:'#98989E',line:'#3A3A3C',danger:'#FF727B',accent:'#0A84FF',glass:'rgba(44,44,45,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};
@@ -115,16 +115,16 @@ export function applyAppearancePalette(dark:boolean){
  Object.assign(colors,{orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'});
  Object.assign(nutrientColors,lightNutrientColors);
  Object.assign(macroColors,lightMacroColors);
- cardFill=dark?'#202023':'#FBFCFD';flatTrackFill=cardFill;
+ cardFill=dark?'#1C1C1D':'#FFFFFF';flatTrackFill=cardFill;
  const silver=dark?DARK_SILVER:LIGHT_SILVER;
  neutralSilverFill=silver.fill;neutralSilverSurface=silver.solid;
  neutralSilverGlassTint=silver.glassTint;
  flatSelectionColor=neutralSilverFill;
  flatSelectionSolid=neutralSilverSurface;
  pressOverlayFill=dark?'rgba(255,255,255,.18)':'rgba(255,255,255,.42)';
- searchFieldFill=dark?'#242427':'#E9ECEA';
- fixedModalFill=dark?'#1C1C1E':colors.canvas;
- fixedModalCardFill=dark?'#2C2C2F':cardFill;
+ searchFieldFill=dark?'#2C2C2D':'#E9E9ED';
+ fixedModalFill=dark?'#1C1C1D':colors.canvas;
+ fixedModalCardFill=dark?'#2C2C2D':cardFill;
  flatCardSurface.backgroundColor=cardFill;flatTrackSurface.backgroundColor=cardFill;
  fixedModalCardSurface.backgroundColor=fixedModalCardFill;
  Object.assign(nutrientTracks,dark?{calories:'#492528',protein:'#482F20',carbohydrates:'#1D3D2C',total_fat:'#3F371D',water:'#1A333C'}:lightTracks);

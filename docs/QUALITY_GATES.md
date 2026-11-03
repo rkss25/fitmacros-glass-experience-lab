@@ -11,10 +11,15 @@ The old 26 KB contradictory document is archived at [QUALITY_GATES_PRE_RECOVERY_
 ## Current native/task checks
 - Native SwiftUI graphical `DatePicker` for single and `MultiDatePicker` for multiple days; built-in month/year navigation. No hand-built 42-cell SwiftUI calendar/year-menu.
 - Source Meals and Destination share `MealChoiceField` + system iOS `NativeValueMenu` **Toggle checks**, not oversized leading `Button` image. Copy Day only populated source categories, all selected by default, with no synthetic All Meals item; Copy destination multi; Move destination single.
-- Copy/Move Food/Meal and Copy Day each use `FixedModal` with the established 90%-height frame, and expanded Total auto-scroll reaches last food without changing sheet size. Go to Date alone uses non-scrollable, content-sized large floating `calendar` presentation with X/title/Check and native system picker. Total outline matches Destination; meal/name/quantity/nutrient layout remains compact.
-- Preserve the 90% `FixedModal` for Copy/Move, genuine native `NativeTabs` with no fake mask, existing tab state, safe-area geometry, Clear Day confirmation, and native header lifecycle. Never re-add Copy/Move as floating bottom tasks or make Go to Date vertically scrollable.
+- Copy/Move Food/Meal and Copy Day each use `FixedModal` with the top calculated 1 point above the actual header capsule, safely below the camera inset; expanded Total scrolls within the frame without changing height. Go to Date alone uses non-scrollable, content-sized large floating `calendar` presentation with X/title/Check and native system picker. Total outline matches Destination; meal/name/quantity/nutrient layout remains compact.
+- Preserve the header-aligned `FixedModal` for Copy/Move, genuine native `NativeTabs` without fake occlusion, the **still-mounted and unhidden** header, safe-area geometry, Clear Day confirmation, and native UIKit dismissal lifecycle. Never re-add Copy/Move as floating bottom tasks or make Go to Date vertically scrollable.
 - Preserve nutrients including nulls, exact source records on Copy, unique destination IDs, calendar dates without time-zone drift, fast/repeated taps, disabled/failed write recovery, screen-reader labels and scroll under many food entries.
 - Browser date fixture uses `tests/browser/support/fixtures.ts`, not the CI wall clock. Run paired viewports/dark mode/contrast checks where possible.
+
+## 3 November modal and theme regression gates
+- iOS continuous rounded curves belong only to `FloatingModal` and `FixedModal` shells; cards, wrappers and controls must use circular corners across all platforms. Fallback modal corners are circular.
+- X and Check/action circles must be identically sized and centered within both modal header sides, inset clear of the outer continuous curve. The fixed sheet top should be 1 point above the underlying header pill and at least 8 points below safeTop.
+- Light theme `#F2F2F6` canvas and white cards; dark theme `#000000` canvas and `#1C1C1D` cards, with raised `#2C2C2D` fixed cards. **Blue accent and nutrition colors must be unchanged.** Screenshots from real web and iPhone remain pending.
 
 ## Screenshot regression gates — 1 November
 - Native date selection must not render `DateCalendarFallback` when `FitmacrosCalendar` is missing; Expo UI's system graphical DatePicker is the supported fallback. Multi-date chips on an unlinked binary must remain removable; a native rebuild is required to verify MultiDatePicker.

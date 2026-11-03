@@ -88,17 +88,20 @@ test('iOS reordering no longer uses native layout animation alongside animated r
  assert.match(widget,/Animated\.sequence\(\[/);
 });
 
-test('FixedModal is 90% across platforms while header visuals are hidden',()=>{
+test('FixedModal covers the persistent header without hiding or disabling it',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
+ const shell=source('src/ui/Shell.tsx');
+ const math=source('src/ui/headerMaterialMath.ts');
  const layout=source('app/_layout.tsx');
- const log=source('src/ui/LoggingModal.tsx');
- assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
- assert.match(modal,/setFixedModalHeaderHidden/);
+ assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/);
+ assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
+ assert.match(math,/headerPillTop-1/);
+ assert.match(modal,/modalHeaderSideInset\(topRadius\)/);
+ assert.doesNotMatch(modal,/setFixedModalHeaderHidden/);
+ assert.doesNotMatch(shell,/useFixedModalHeaderHidden/);
  assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
- assert.match(log,/Platform.OS!=='web'\|\|typeof window==='undefined'/);
  assert.match(source('src/ui/GlassSurface.tsx'),/ReflectiveRim/);
 });
-
 test('iOS native appearance follows System mode without changing web/Android defaults',()=>{
  const app=JSON.parse(source('app.json')).expo;
  const plist=source('ios/fitmacrosLab/Info.plist');

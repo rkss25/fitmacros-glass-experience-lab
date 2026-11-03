@@ -1,7 +1,7 @@
 import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Appearance,Platform,useColorScheme} from 'react-native';
-import {applyAppearancePalette} from './tokens';
+import {applyAppearancePalette,colors} from './tokens';
 
 export type AppearanceMode='light'|'dark'|'system';
 const STORAGE_KEY='fitmacros-lab-appearance-v1';
@@ -32,8 +32,8 @@ export function AppearanceProvider({children}:{children:React.ReactNode}){
  useEffect(()=>{
   applyAppearancePalette(isDark);
   if(Platform.OS==='web'&&typeof document!=='undefined'){
-   document.documentElement.style.backgroundColor=isDark?'#101012':'#EEF0F1';
-   document.body.style.backgroundColor=isDark?'#101012':'#EEF0F1';
+   document.documentElement.style.backgroundColor=colors.canvas;
+   document.body.style.backgroundColor=colors.canvas;
    document.documentElement.style.colorScheme=isDark?'dark':'light';
   }
  },[isDark]);

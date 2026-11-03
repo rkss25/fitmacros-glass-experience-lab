@@ -18,7 +18,8 @@ test('the one-pass gate inherits iOS-only ownership and the four prior phase che
  }
  const shell=src('src/ui/Shell.tsx'),modal=src('src/ui/ModalPresentation.tsx');
  assert.ok(shell.includes('duration:285'));
- assert.ok(modal.includes('sheetHeight=Math.round(usable*0.90)'));
+ assert.ok(modal.includes('sheetHeight=Math.max(0,usable-modalTop)'));
+ assert.ok(!modal.includes('setFixedModalHeaderHidden'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.tsx'));
  assert.ok(!existsSync('src/ui/NativeScrubTabs.ios.tsx'));
  assert.doesNotMatch(shell,/NativeScrubTabs|nativeBottom/);

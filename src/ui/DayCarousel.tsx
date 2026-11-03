@@ -72,11 +72,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      alignItems:'center',overflow:'hidden'}}>
     <Animated.View pointerEvents="none" style={{position:'absolute',top:3,
      left:(slot-pill)/2,width:pill,height:61,borderRadius:20,
-     ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'visible',
+     overflow:'visible',
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
      <GlassSurface testID="date-selection-fill" variant="solidAccent" radius={20}
-      interactive style={{flex:1,borderRadius:20,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{})}}/>
+      interactive style={{flex:1,borderRadius:20,}}/>
     </Animated.View>
     {week.map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),highlighted=i===index;

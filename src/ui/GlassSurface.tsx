@@ -93,14 +93,17 @@ export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:num
  </View>;
 }
 /** One shared glass-material authority for floating chrome, dialogs and selections. */
-export function GlassSurface({variant='floating',radius=radii.button,interactive=false,halo=true,shine,style,children,...props}:ViewProps&{
- variant?:GlassVariant;radius?:number;interactive?:boolean;halo?:boolean;shine?:Animated.Value;children?:React.ReactNode;
+export function GlassSurface({variant='floating',radius=radii.button,interactive=false,halo=true,shine,style,modalShell=false,children,...props}:ViewProps&{
+ variant?:GlassVariant;radius?:number;interactive?:boolean;halo?:boolean;shine?:Animated.Value;modalShell?:boolean;children?:React.ReactNode;
 }){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
+ // Apple continuous corners belong to modal shells only. The default iOS
+ // glass controls and every fallback/ordinary card retain circular corners.
+ const curve=Platform.OS==='ios'?{borderCurve:modalShell?'continuous' as const:'circular' as const}:{};
  const base=variant==='solidAccent'?{...surface.solidAccent,fill:colors.accent,solid:colors.accent,tint:colors.accent}:surface[variant];
  const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
-  ...base,fill:variant==='selection'||variant==='tabHighlight'?flatSelectionColor:'rgba(38,38,41,.91)',
+  ...base,fill:variant==='selection'||variant==='tabHighlight'?flatSelectionColor:'rgba(44,44,45,.92)',
   solid:variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:colors.paper,
   tint:colors.paper,blur:base.blur
  }:base;
@@ -117,12 +120,12 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
    colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
-   style={[{borderRadius:radius,borderCurve:'continuous'},style]}>{children}</GlassView>;
+   style={[{borderRadius:radius,...curve},style]}>{children}</GlassView>;
  }
  const fallback:ViewStyle={
   backgroundColor:reduced?tone.solid:tone.fill,
   borderWidth:0,borderRadius:radius,
-  ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
+  ...curve,
   ...(reduced||!halo?{}:glassHaloStyle()),
   ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
    backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
@@ -149,7 +152,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
 export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps&{radius?:number}){
  useAppearance();
  return <View {...props} style={[{backgroundColor:flatSelectionColor,borderRadius:radius,
-  ...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
+  ...(Platform.OS==='ios'?{borderCurve:'circular' as const}:{}),borderWidth:0,shadowOpacity:0,elevation:0},style]}/>;
 }
 /** The same flat selector on every platform at rest. Supported iOS transitions
  * its native material between 'none' and the selected glass style on interaction;
@@ -172,7 +175,7 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
   }).start();
  },[baseOpacity,isClear,moving,transitionDuration]);
  if(canNativeGlass&&!reduced){
-  return <View {...props} style={[{borderRadius:radius,borderCurve:'continuous'},style]}>
+  return <View {...props} style={[{borderRadius:radius,...(Platform.OS==='ios'?{borderCurve:'circular' as const}:{})},style]}>
    {isClear?
     <Animated.View pointerEvents="none" style={{position:'absolute',left:0,right:0,top:0,bottom:0,
      opacity:baseOpacity}}>
@@ -186,7 +189,7 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
     glassEffectStyle={{style:moving?nativeMaterial:'none',animate:true,
      animationDuration:transitionDuration}}
     style={{position:'absolute',left:0,right:0,top:0,bottom:0,
-     borderRadius:radius,borderCurve:'continuous'}}/>
+     borderRadius:radius,...(Platform.OS==='ios'?{borderCurve:'circular' as const}:{})}}/>
   </View>;
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;

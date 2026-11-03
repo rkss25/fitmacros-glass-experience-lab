@@ -19,7 +19,7 @@ test('matte content and period navigator share the same bright card surface',()=
  const tokens=src('src/ui/tokens.ts');
  const metric=src('app/metric.tsx');
  const pill=src('src/ui/PeriodNavPill.tsx');
- assert.match(tokens,/cardFill='#FBFCFD'/);
+ assert.match(tokens,/cardFill='#FFFFFF'/);
  assert.match(tokens,/flatTrackFill=cardFill/);
  assert.match(metric,/backgroundColor:flatTrackFill/);
  assert.match(pill,/flatCardSurface/);

@@ -19,10 +19,19 @@
 
 | Owner | Decision | Reason |
 | --- | --- | --- |
-| `MealDestinationSheet`, `CopyDaySheet` | MIGRATE TO `FixedModal` | One existing 90% fixed sheet for every Copy/Move variant, retaining submission and menu semantics |
+| `MealDestinationSheet`, `CopyDaySheet` | KEEP IN `FixedModal` | One shared header-aligned sheet for every Copy/Move variant, retaining submission and menu semantics |
 | `GoToDateSheet`, `FloatingModal calendar` | KEEP FLOATING / DYNAMIC | Only large floating calendar, content-driven height, no vertical scroll, original native graphical picker and X/Check/Today |
 | `FixedModal` scroll | REUSE / EXTEND | Scroll-to-end when Total food details are expanded, without resizing fixed sheet |
 | `tokens.ts`, `appearance.tsx` | KEEP / REVIEW PROPOSAL | FoodNoms-inspired light/dark palette requires separate exact color approval; no global theme drift in modal work |
+
+## 3 November — corner, geometry, and theme ownership
+
+| Component | Action | Evidence |
+| --- | --- | --- |
+| `Shell.tsx` / `modalChromeVisibility.ts` | REMOVE header concealment owner | FixedModal now geometrically covers, but does not hide or unmount, the native persistent top navigation |
+| `headerMaterialMath.ts` / `ModalPresentation.tsx` | ADD safe-area header alignment | Shared header control bounds + 1-point cover; symmetrical X/Check insets; native UIKit dismissal preserved |
+| `tokens.ts`, `appearance.tsx` | UPDATE **surface roles only** | Light canvas/white card, dark black/charcoal card, original fitmacros blue accent and nutrients untouched |
+| `GlassSurface.tsx`, `DayCarousel.tsx`, flat card tokens, `Shell.tsx` | NORMALIZE circular rounding | Only native iOS `FloatingModal` and `FixedModal` shells remain Apple continuous |
 
 **Deletion manifest: none.** No paths were deleted or archived out of the active tree in this source-only recovery. Git history retains pre-Batch-3 versions; the **rollback/source reference** is `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`. Classifications are decisions, not proof of exhaustive import/runtime usage.
 

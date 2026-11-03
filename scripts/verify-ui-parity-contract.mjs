@@ -122,10 +122,38 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Copy Day/Copy Meal must use native multi-date calendar when linked');
   must('src/ui/NativeValueMenu.ios.tsx',/chevron.up.chevron.down/,
    'native selection target must include up/down disclosure');
-  must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.round\(usable\*0\.90\)/,
-   'FixedModal must be 90 percent of viewport');
-  must('src/ui/Shell.tsx',/opacity:fixedModalHeaderHidden\?0:1/,
-   'top title and native header pill must hide during FixedModal');
+  must('src/ui/ModalPresentation.tsx',/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/,
+   'FixedModal must derive its start from the real header and safe area');
+  must('src/ui/headerMaterialMath.ts',/Math.max\(safeTop\+8,headerPillTop-1\)/,
+   'fixed sheet starts one point above header capsule without reaching the camera');
+  must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.max\(0,usable-modalTop\)/,
+   'FixedModal must cover the mounted header from the calculated top');
+  mustNot('src/ui/ModalPresentation.tsx',/setFixedModalHeaderHidden|chromeToken/,
+   'FixedModal must not hide or disable the underlying header');
+  mustNot('src/ui/Shell.tsx',/fixedModalHeaderHidden|useFixedModalHeaderHidden/,
+   'persistent header must stay mounted and unhidden');
+  must('src/ui/ModalPresentation.tsx',/paddingHorizontal:headerSideInset,justifyContent:'space-between'/,
+   'FixedModal header action circles need mirrored safe spacing');
+  must('src/ui/ModalPresentation.tsx',/paddingHorizontal:calendarHeaderInset/,
+   'floating calendar X and Check need mirrored safe spacing');
+  must('src/ui/ModalPresentation.tsx',/modalShell/,
+   'floating modal must request the native Apple corner role');
+  must('src/ui/GlassSurface.tsx',/borderCurve:modalShell\?'continuous' as const:'circular' as const/,
+   'only native iOS modal shells may use continuous corners');
+  mustNot('src/ui/tokens.ts',/borderCurve:'continuous'/,
+   'ordinary cards and wrappers must use circular corners');
+  must('src/ui/tokens.ts',/canvas:'#F2F2F6',paper:'#FFFFFF'/,
+   'light appearance must have porcelain canvas and clean white cards');
+  must('src/ui/tokens.ts',/canvas:'#000000',paper:'#1C1C1D'/,
+   'dark appearance must have true-black canvas and clearly separated charcoal cards');
+  must('src/ui/tokens.ts',/accent:'#007AFF'/,
+   'original light blue accent must remain unchanged');
+  must('src/ui/tokens.ts',/accent:'#0A84FF'/,
+   'original dark blue accent must remain unchanged');
+  must('src/ui/ModalPresentation.tsx',/\.{3}\(Platform.OS==='ios'\?\{borderCurve:'continuous' as const\}:\{\}\)/,
+   'FixedModal native shell retains Apple continuous corners');
+  must('src/ui/ModalPresentation.tsx',/maxHeight:calendarMaxHeight/,
+   'Go to Date must remain content-sized and non-scrollable');
   must('src/ui/ModalPresentation.tsx',/variant\?:'default'\|'calendar'/,
    'FloatingModal must reserve a content-sized calendar variant for Go to Date');
   must('src/ui/GoToDateSheet.tsx',/<FloatingModal variant="calendar" scrollContent=\{false\}/,

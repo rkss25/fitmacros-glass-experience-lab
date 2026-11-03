@@ -12,7 +12,7 @@ test('sharp nutrient colors stay distinct from the new system-blue accent',()=>{
  };
  try{
   applyAppearancePalette(true);
-  assert.equal(colors.canvas,'#101012');
+  assert.equal(colors.canvas,'#000000');
   assert.equal(colors.accent,'#0A84FF');
   assert.equal(colors.cardPressed,'#3A3C41');
   assert.equal(colors.rose,'#FB3C43');
@@ -21,8 +21,8 @@ test('sharp nutrient colors stay distinct from the new system-blue accent',()=>{
   assert.equal(colors.violet,'#12BFF0');
   assert.deepEqual(nutrientColors,original.nutrients);
   assert.deepEqual(macroColors,original.macros);
-  assert.equal(cardFill,'#202023');
-  assert.equal(flatCardSurface.backgroundColor,'#202023');
+  assert.equal(cardFill,'#1C1C1D');
+  assert.equal(flatCardSurface.backgroundColor,'#1C1C1D');
   applyAppearancePalette(false);
   assert.deepEqual(colors,original.colors);
   assert.deepEqual(nutrientColors,original.nutrients);
@@ -40,10 +40,11 @@ test('sharp nutrient colors stay distinct from the new system-blue accent',()=>{
 test('semantic FixedModal sheet and inner card roles preserve contrast in Dark and Light',()=>{
  try{
   applyAppearancePalette(true);
-  assert.equal(fixedModalFill,'#1C1C1E');
-  assert.equal(fixedModalCardFill,'#2C2C2F');
-  assert.equal(fixedModalCardSurface.backgroundColor,'#2C2C2F');
-  assert.notEqual(fixedModalFill,cardFill);
+  assert.equal(fixedModalFill,'#1C1C1D');
+  assert.equal(fixedModalCardFill,'#2C2C2D');
+  assert.equal(fixedModalCardSurface.backgroundColor,'#2C2C2D');
+  assert.equal(fixedModalFill,cardFill);
+  assert.notEqual(fixedModalFill,colors.canvas);
   assert.notEqual(fixedModalCardFill,cardFill);
   assert.equal(fixedModalElevation.darkBackdrop,'rgba(0,0,0,0.57)');
   const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');

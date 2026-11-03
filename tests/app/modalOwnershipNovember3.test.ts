@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('Copy Food, Copy Meal, Move Food and Move Meal share the existing 90%-height FixedModal',()=>{
+test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned FixedModal',()=>{
  const task=source('src/ui/MealDestinationSheet.tsx');
  const shell=source('src/ui/ModalPresentation.tsx');
  const logs=source('app/(main)/today.tsx');
@@ -39,7 +39,7 @@ test('FixedModal can scroll to expanded Total details without growing or relocat
  assert.match(modal,/if\(scrollToEndSignal>lastScrollRequest\.current\)/);
  assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd\(\{animated:true\}\)/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
- assert.match(modal,/sheetHeight=Math\.round\(usable\*0\.90\)/);
+ assert.match(modal,/sheetHeight=Math\.max\(0,usable-modalTop\)/);
  assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
 });
 

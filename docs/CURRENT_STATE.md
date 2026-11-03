@@ -7,7 +7,7 @@
 - Expo SDK 58 / React Native 0.88 demo Lab only; `fitmacros-prod`, user data, Firebase, billing, product/domain calculations and unrelated routes are protected.
 - Native iOS owns one genuine five-position `NativeTabs` bar: Logs, Insights, +, Outlook, Library. + is an action route, not a detached button. The separate native period selector uses the system segmented control.
 - `NativeAdaptiveHeader.ios.tsx` owns the single real SwiftUI glass capsule. `Shell.tsx` owns the persistent shared header and the distinct fallback capsule/action popup. Header menu callback registration stays stable while scrolling.
-- **3 November correction:** All Copy Food/Meal, Move Food/Meal, and Copy Day operations now use the existing scrollable 90%-height `FixedModal`, with retained X/title/Check and Total expansion scroll-to-end. Only Go to Date uses a large content-sized and non-scrollable `FloatingModal variant="calendar"`. The shared native graphical DatePicker/MultiDatePicker, compact Toggle menus, persistent native tabs and app data are preserved.
+- **3 November geometry correction:** Copy Food/Meal, Move Food/Meal and Copy Day share the same scrollable `FixedModal`, now aligned one logical point above the persistent header pill, safely below the camera inset **without hiding the header**. Go to Date remains a large content-sized non-scrollable `FloatingModal variant="calendar"`. Only native iOS modal shells use continuous curves; ordinary cards/wrappers and all fallback surfaces use circular corners. X/right header circles use the same mirrored inset. The graphical calendar, compact Toggle menus, native tabs and data remain unchanged.
 - `MatteAction`, `useMattePress`, `GlassSurface`, `usePressPop`, `FlatIconAction`, `SelectionField` and `SharedList` remain distinct canonical responsibility owners. Fallthrough web/PWA/Android keep consistent content/action semantics while using fallback visuals.
 
 ## Recovery delivery checkpoints
@@ -16,6 +16,11 @@
 2. **Batch 1, header lifecycle:** `120a5fa7b972bb5a579111cec6cb471d0de39094` — avoid redundant header menu registrations during scroll, preserving latest callbacks.
 3. **Batch 2, fallback header:** `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3` — icon-only press, aligned fallback popup rows, shared matte feedback, route-state recovery.
 4. **Batch 3, repository recovery:** modernize outdated test contracts, replace obsolete parity mutations, reconcile active documentation and record exact ownership/deletion manifest. See [recovery audit](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md).
+
+## Surface palette clarification — 3 November
+
+- User explicitly kept the existing fitmacros accent: light `#007AFF`, dark `#0A84FF`. No FoodNoms orange accent or nutrition recoloring.
+- Bright FoodNoms-referenced **theme surfaces** are implemented at canonical tokens: light `#F2F2F6` canvas / white cards; dark `#000000` canvas / `#1C1C1D` cards, `#2C2C2D` raised modal cards. Actual iOS/Android/web/PWA visual acceptance is **NOT TESTED** until recorded.
 
 ## Validation state
 

@@ -49,7 +49,7 @@ test('fullscreen camera, voice popup and logging launchers reuse the native owne
  assert.equal((logging.match(/<SystemGlassAction size=\{44\} label=/g)||[]).length,2);
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/cameraPhase==='waiting'/);
- assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
+ assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.equal((modal.match(/<GlassControl/g)||[]).length,6);
  assert.doesNotMatch(modal,/<NativeLiquidButton|<Host|<SystemGlassAction/);
 });
@@ -80,7 +80,7 @@ test('native sheet/header migration blockers remain protected until physical-dev
  assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(shell,/const PILL_WIDTH=158/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/sheetHeight=Math.round\(usable\*0\.90\)/);
+ assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(modal,/onDismiss=\{Platform\.OS==='ios'\?reportDismiss:undefined\}/);
  assert.doesNotMatch(modal,/BottomSheet|formSheet|<Host/);
 });

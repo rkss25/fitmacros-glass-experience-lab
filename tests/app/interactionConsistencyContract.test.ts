@@ -45,7 +45,7 @@ test('shared light-silver selector and matte press surfaces remain perceptually 
  try{
   applyAppearancePalette(false);
   assert.equal(flatSelectionColor,'rgba(173,183,196,.18)');
-  assert.equal(flatSelectionSolid,'#F0F2F4');
+  assert.equal(flatSelectionSolid,'#E7E7EB');
   assert.equal(colors.cardPressed,flatSelectionSolid);
   applyAppearancePalette(true);
   assert.equal(flatSelectionColor,'rgba(205,212,222,.15)');
@@ -53,7 +53,7 @@ test('shared light-silver selector and matte press surfaces remain perceptually 
   assert.equal(colors.cardPressed,flatSelectionSolid);
   assert.equal(colors.modalCardPressed,flatSelectionSolid);
   assert.ok(brightness(flatSelectionSolid)>brightness(cardFill));
-  assert.equal(cardFill,'#202023');
+  assert.equal(cardFill,'#1C1C1D');
   const glass=source('src/ui/GlassSurface.tsx');
   const shell=source('src/ui/Shell.tsx');
   const detail=source('app/metric.tsx');
@@ -107,17 +107,17 @@ test('FixedModal is flat while content cards and field surfaces remain theme awa
  assert.match(modal,/backgroundColor:fixedModalFill/);
  try{
   applyAppearancePalette(true);
-  assert.equal(fixedModalFill,'#1C1C1E');
-  assert.equal(fixedModalCardFill,'#2C2C2F');
-  assert.equal(searchFieldFill,'#242427');
+  assert.equal(fixedModalFill,'#1C1C1D');
+  assert.equal(fixedModalCardFill,'#2C2C2D');
+  assert.equal(searchFieldFill,'#2C2C2D');
   applyAppearancePalette(false);
   assert.equal(fixedModalFill,colors.canvas);
   assert.equal(fixedModalCardFill,cardFill);
-  assert.equal(searchFieldFill,'#E9ECEA');
+  assert.equal(searchFieldFill,'#E9E9ED');
  }finally{applyAppearancePalette(false);}
  for(const f of ['app/food-log.tsx','app/(main)/library.tsx']){
   assert.match(source(f),/backgroundColor:searchFieldFill/,f);
-  assert.doesNotMatch(source(f),/backgroundColor:'#E9ECEA'/,f);
+  assert.doesNotMatch(source(f),/backgroundColor:'#E9E9ED'/,f);
  }
  assert.match(source('src/ui/LoggingModal.tsx'),/backgroundColor:searchFieldFill/);
  assert.match(source('app/(main)/today.tsx'),/kind="chip" immediate accessibilityState=\{\{selected:false\}\}/);

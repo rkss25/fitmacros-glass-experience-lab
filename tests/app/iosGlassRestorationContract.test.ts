@@ -43,19 +43,20 @@ test('native iOS metric periods are controlled by system segments',()=>{
  assert.doesNotMatch(native,/Gesture\.Pan|SlidingSelectionFill|withSpring/);
 });
 
-test('date selection reuses existing native accent material and iOS surfaces have continuous corners',()=>{
+test('only native iOS modal shells use continuous corners; ordinary cards and controls stay circular',()=>{
  const day=source('src/ui/DayCarousel.tsx');
  const glass=source('src/ui/GlassSurface.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  const tokens=source('src/ui/tokens.ts');
+ const shell=source('src/ui/Shell.tsx');
  assert.match(day,/<GlassSurface testID="date-selection-fill" variant="solidAccent"/);
- assert.match(glass,/variant==='solidAccent'&&\(!canNativeGlass\|\|reduced\)/);
- assert.match(glass,/borderCurve:'continuous'/);
- assert.match(day,/borderCurve:'continuous'/);
- assert.match(modal,/borderCurve:'continuous'/);
- assert.match(tokens,/Platform.OS==='ios'\?\{borderCurve:'continuous' as const\}/);
+ assert.match(glass,/borderCurve:modalShell\?'continuous' as const:'circular' as const/);
+ assert.match(modal,/const modalCurve=Platform.OS==='ios'\?\{borderCurve:'continuous' as const\}:\{\}/);
+ assert.match(modal,/modalShell/);
+ assert.doesNotMatch(day,/borderCurve:'continuous'/);
+ assert.doesNotMatch(tokens,/borderCurve:'continuous'/);
+ assert.doesNotMatch(shell,/borderCurve:'continuous'/);
 });
-
 test('scrolling glass header avoids opacity-zero native material and keeps fixed-modal row aligned',()=>{
  const chrome=source('src/ui/HeaderChrome.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');

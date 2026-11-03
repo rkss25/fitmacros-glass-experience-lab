@@ -41,6 +41,6 @@ test('Copy and Move share the canonical FixedModal destination layout with no du
  assert.match(s,/<LogTaskTotal entries=\{sourceEntries\}/);
  assert.match(s,/confirmDisabled=\{!valid\|\|saving\}/);
  assert.match(choice,/placement="anchored" anchorRef=\{anchor\}/);
- assert.match(modal,/sheetHeight=Math\.round\(usable\*0\.90\)/);
+ assert.match(modal,/sheetHeight=Math\.max\(0,usable-modalTop\)/);
  assert.doesNotMatch(s,/monthCells|setMealPickerOpen|<FloatingModal/);
 });

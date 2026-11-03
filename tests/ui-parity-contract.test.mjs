@@ -96,3 +96,25 @@ expectRejected('simulator PDF must use its shared print model',
  'src/ui/simulatorPdfExport.ts','const html=simulatorPrintHtml(report)',
  'const html=legacyPrintHtml(report)',
  'Simulator web and native must use one A4 report source');
+
+expectRejected('native FixedModal must calculate its safe cover position',
+ 'src/ui/headerMaterialMath.ts','Math.max(safeTop+8,headerPillTop-1)',
+ 'Math.max(safeTop+8,headerPillTop+16)',
+ 'fixed sheet starts one point above header capsule');
+expectRejected('fixed sheets must not return to hiding the persistent top navigation',
+ 'src/ui/Shell.tsx','pointerEvents="auto"',
+ 'pointerEvents={fixedModalHeaderHidden?\'none\':\'auto\'}',
+ 'persistent header must stay mounted and unhidden');
+expectRejected('native non-modal glass wrappers cannot use Apple continuous curves',
+ 'src/ui/GlassSurface.tsx',
+ "borderCurve:modalShell?'continuous' as const:'circular' as const",
+ "borderCurve:'continuous' as const",
+ 'only native iOS modal shells may use continuous corners');
+test('theme changes cannot silently replace the fitmacros blue accent',()=>{
+ const path='src/ui/tokens.ts';
+ const original=file(path);
+ const changed=original.replaceAll("accent:'#007AFF'","accent:'#EC602C'");
+ assert.notEqual(original,changed);
+ const issues=verifyUiParity(withChange(path,()=>changed));
+ assert.ok(issues.some(issue=>issue.includes('original light blue accent')),issues.join('\n'));
+});

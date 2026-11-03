@@ -26,9 +26,15 @@ Fallback: desktop/mobile web, installed PWA, Android; compare capsule dimensions
 
 ## 3 November modal correction
 
-User-directed override supersedes the old four-task FloatingModal rule: Copy Food/Meal, Move Food/Meal and Copy Day move into existing `FixedModal` at 90% viewport height. Go to Date alone remains in a large floating `calendar` variant; it fits its X/title/Check + graphical calendar + Today content without a vertical scroll or arbitrary 76%-viewport height. FixedModal owns Total disclosure auto-scroll. Native calendar, selection, original nutrition, idempotent Toggle and submission gate remain unchanged.
+User-directed override supersedes the old four-task FloatingModal rule: Copy Food/Meal, Move Food/Meal and Copy Day move into the shared header-aligned `FixedModal`, whose top is 1 point above the header capsule but at least safeTop +8. Go to Date alone remains in a large floating `calendar` variant; it fits its X/title/Check + graphical calendar + Today content without a vertical scroll or arbitrary 76%-viewport height. FixedModal owns Total disclosure auto-scroll. Native calendar, selection, original nutrition, idempotent Toggle and submission gate remain unchanged.
 
-The screenshots suggest a FoodNoms-referenced light/dark palette (pale cool-gray/white, near-black/charcoal, warm orange) but **actual colors remain pending separate palette approval**; no `tokens.ts` or `appearance.tsx` changes occur here. Validate iPhone date/month-year, Copy/Move selections, calendar/modal height/dismissal, expandable food details and nested menu anchors, and browser/PWA/Android equivalents separately.
+3 November clarification: the approved FoodNoms reference is for **theme surface colors**, not orange accent. Light canvas `#F2F2F6`, white cards, dark black canvas, charcoal `#1C1C1D` cards and raised `#2C2C2D` modal cards; fitmacros original blue accent `#007AFF`/`#0A84FF` and all nutrient colors stay unchanged. Native iOS FloatingModal/FixedModal shells use Apple continuous corners; cards/wrappers and fallback all use circular corners. FixedModal no longer conceals or disables the underlying header; its position covers the mounted header geometrically. Left/right 44pt controls share symmetric edge clearance. Validate iPhone date/month-year, Copy/Move selections, calendar/modal height/dismissal, expandable food details and nested menu anchors, and browser/PWA/Android equivalents separately.
+
+## 3 November responsive validation targets
+
+- Confirm native actual `fixedModalTop` against real iPhone safeTop and header pill, including Dynamic Island, older notch, rotation and keyboard. Verify no header flicker, no tab occlusion, no modal button clipped within curved edges, scroll under keyboard, and dismiss recovery.
+- Confirm iOS-only modal continuous corner rendering against every standard circular card/control, and confirm Android/PWA/web circular corner parity.
+- Verify colors under both themes, including white/black separation, sheet/card layering, original blue accent, nutrient semantics, native glass transparency and accessibility contrast. TypeScript/lint/web build evidence does not prove these visual/native gates.
 
 ## Open risks and recovery rule
 

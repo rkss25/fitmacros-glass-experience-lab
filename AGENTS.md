@@ -11,11 +11,13 @@
 
 ## Current locked navigation and task UI
 - One real UIKit Expo Router `NativeTabs` bar on iOS: Logs · Insights · + · Outlook · Library, retaining native Liquid Glass and current adaptive header. Never add a second bar or opaque tab-cover.
-- All Copy Food/Meal, Move Food/Meal, and Copy Day actions use the existing 90%-height `FixedModal`, with its original X/title/Check and scrollable content. Expanding “Show Foods” scrolls within that fixed frame. Only Go to Date uses the large bottom-floating `FloatingModal` calendar variant: content-sized and **non-scrollable**, preserving the native graphical calendar and X/Check controls.
+- All Copy Food/Meal, Move Food/Meal, and Copy Day actions use the single header-aligned `FixedModal`: the top begins **1 logical point above the real header capsule** but stays below the camera safe area. The underlying header stays mounted, visible in its original source and is **not forcibly hidden**. Keep X/title/Check aligned with mirrored insets and Total's scroll. Only Go to Date uses the content-sized, non-scrollable large floating calendar.
 - Actual SwiftUI graphical `DatePicker` / `MultiDatePicker` on linked iOS with system month/year navigation, web/Android accessible fallback. No custom SwiftUI day grid, and no JS-drawn calendar fallback on iOS.
 - One `MealChoiceField` with native `NativeValueMenu` compact **system Toggle checked rows**, not rejected oversized leading Button checkmark. Copy Day source filter defaults every populated category selected (no synthetic All Meals menu item); Copy target may be multiple; Move target one.
 - Transparent Total outline matching Destination; meal divider separators and vertically stacked food name, quantity, macro strip. Preserve snapshot/nutrition semantics.
 - [Canonical date/task implementation contract](docs/CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md). Historic rejected attempts remain only in `docs/archive/` and dated evidence, not active instructions.
+
+- **Corner/theme roles:** Only native iOS `FloatingModal` and `FixedModal` **shells** use Apple `continuous` corners; ordinary cards, controls and wrappers are circular on all platforms, and fallback modal corners are circular. Theme surfaces follow the user's FoodNoms color reference: light `#F2F2F6` canvas / white card; dark true black canvas / `#1C1C1D` cards, elevated modal cards `#2C2C2D`. Keep the **fitmacros blue accent completely unchanged** (`#007AFF` light, `#0A84FF` dark), as well as all nutrient and meal colors. Never change accent to FoodNoms orange.
 
 ## Release, costs and protected areas
 - No branch/PR, force push, Vercel Sandbox, new cloud environment, Actions workflow or local clone for Workflow A. `.github/workflows/` intentionally absent. Vercel is existing Git-linked post-commit web build, not native QA.
