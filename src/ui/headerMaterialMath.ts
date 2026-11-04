@@ -49,11 +49,15 @@ export function fixedModalTop(insetTop:number,ios:boolean,measuredTop?:number|nu
   safeTop+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(ios?6:0);
  return Math.max(safeTop+8,headerPillTop-1);
 }
-/** Keep X and right actions clear of the Apple sheet silhouette, with mirrored
- * horizontal padding. This does not alter any child card radius.
+/** Match horizontal clearance to the visible shell-to-action top clearance.
+ * Continuous iOS and circular fallback shells both contain a round button
+ * inside the outer corner. The corner lower bound derives from circle geometry,
+ * rather than an arbitrary side-padding token. Hit/layout slots stay 44pt.
  */
-export function modalHeaderSideInset(shellRadius:number){
- return Math.max(20,Math.ceil(shellRadius/2));
+export function modalHeaderSideInset(shellRadius:number,rowHeight:number,controlSize=44,topPadding=0){
+ const topClearance=Math.max(0,topPadding)+centeredHeaderOffset(rowHeight,controlSize);
+ const cornerClearance=Math.ceil(Math.max(0,shellRadius-controlSize/2)*(1-Math.SQRT1_2));
+ return Math.max(topClearance,cornerClearance);
 }
 export const FIXED_MODAL_HEADER_HEIGHT=68;
 export const IOS_FIXED_MODAL_HEADER_HEIGHT=78;

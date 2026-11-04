@@ -6,10 +6,12 @@ const shell=readFileSync('src/ui/Shell.tsx','utf8');
 const tokens=readFileSync('src/ui/tokens.ts','utf8');
 const matte=readFileSync('src/ui/MatteAction.tsx','utf8');
 
-test('fallback press grows only the active glyph without transforming glass capsule',()=>{
- assert.match(shell,/const headerGlyphScale=scale\.interpolate\(/);
- assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/);
- assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
+test('fallback header animates its full action region and bloom within one stable capsule',()=>{
+ assert.match(shell,/const headerRegionScale=scale\.interpolate\(/);
+ assert.match(shell,/testID=\{'header-press-region-'\+action\}/);
+ assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]/);
+ assert.match(shell,/backgroundColor:pressOverlayFill,opacity:shine/);
+ assert.doesNotMatch(shell,/headerGlyphScale|headerScaleX|headerScaleY/);
  assert.doesNotMatch(shell,/transform:showNativeActionGlass\?undefined:\[\{scaleX:/);
 });
 test('fallback header menu reuses canonical popup corner and inset tokens',()=>{

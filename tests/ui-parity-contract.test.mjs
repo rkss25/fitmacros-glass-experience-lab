@@ -71,10 +71,10 @@ expectRejected('modal Check must keep its solid accent role',
  'src/ui/ModalPresentation.tsx','<GlassControl variant="solidAccent"',
  '<GlassControl variant="floating"',
  'blue Check must use native-tinted interactive glass');
-expectRejected('fallback header should never grow its whole capsule',
- 'src/ui/Shell.tsx','const headerGlyphScale=scale.interpolate(',
- 'const headerScaleX=scale.interpolate(',
- 'header glass must never be artificially stretched');
+expectRejected('fallback header must animate the complete pressed region, not just its icon',
+ 'src/ui/Shell.tsx','const headerRegionScale=scale.interpolate(',
+ 'const headerGlyphScale=scale.interpolate(',
+ 'fallback action must grow its whole control region');
 expectRejected('fallback menu rows must retain canonical matte pressed behavior',
  'src/ui/Shell.tsx','menuItems.map(action=><MatteAction',
  'menuItems.map(action=><Pressable',

@@ -8,10 +8,10 @@ test('FixedModal X, Share, Erase and Check share one aligned native glass-materi
  const owner=source('src/ui/SystemGlassAction.tsx');
  const native=source('src/ui/NativeLiquidButton.ios.tsx');
  const surface=source('src/ui/GlassSurface.tsx');
- assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,6);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl label="Share Nutrient Totals" onPress=\{onShare\}/);
- assert.match(modal,/<GlassControl label="Clear Notifications" onPress=\{onErase\} disabled=\{eraseDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl label="Clear Notifications" onPress=\{onErase\} disabled=\{eraseDisabled\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(surface,/<GlassView/);
  assert.match(surface,/isInteractive=\{interactive\}/);

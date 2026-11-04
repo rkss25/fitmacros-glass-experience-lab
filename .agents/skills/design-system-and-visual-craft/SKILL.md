@@ -42,3 +42,7 @@ Reusable roles use canonical `radii` in `src/ui/tokens.ts`: floating =23, floati
 
 ## 4 November modal-shell and interaction clarification
 Native iOS uses Apple's continuous curve only on FixedModal and FloatingModal outer shells. Cards, field wrappers, selection surfaces and every fallback platform retain circular corners. Modal corner numbers describe shell layout, not permission to alter ordinary content rounding. The fixed sheet aligns to the measured header pill top minus one logical point, clamped below the camera safe area; do not hide the original header. FoodNoms references concern neutral light/dark surface separation only, never the existing fitmacros blue accent.
+
+
+## 4 November approved glass feedback and modal clearance
+All fallback floating GlassControl buttons scale their visible material, icon and bloom together through usePressPop. Inside the shared fallback header capsule, only the pressed 44pt region scales, not the glyph alone or the capsule itself; the region includes its optical bloom. Supported iOS SwiftUI glass stays system rendered and interactive without synthetic overlays. Modal X/Check side clearance derives from their actual top clearance and outer corner geometry, not unrelated radius/2 padding. Preserve 44pt targets, theme colors and unchanged content semantics. Rendered/device/a11y parity is NOT TESTED until actual evidence exists.

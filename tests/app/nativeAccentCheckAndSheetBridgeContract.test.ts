@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('green FixedModal Check uses authentic native tint material in one measured RN geometry',()=>{
+test('blue FixedModal Check uses authentic native tint material in one measured RN geometry',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(modal,/<GlassControl variant="solidAccent"/);
@@ -15,11 +15,11 @@ test('green FixedModal Check uses authentic native tint material in one measured
  assert.match(glass,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
  assert.doesNotMatch(modal,/<NativeLiquidButton|<SystemGlassAction|<Host/);
 });
-test('X/Check share 52pt iOS alignment, other platforms remain 44pt',()=>{
+test('X/Check retain 44pt geometry on every platform',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const fallback=src('src/ui/LiquidAccentAction.tsx');
  assert.match(modal,/headerActionSize=44;/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(fallback,/variant="solidAccent"/);

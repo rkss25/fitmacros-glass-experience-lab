@@ -8,7 +8,7 @@
 - Native Source Meals/Destination use compact SwiftUI `Toggle` rows in `NativeValueMenu`. The selected Boolean must drive an idempotent update. Copy may select multiple meals; Move is single; Copy Day offers only populated original source meal categories, all initially selected, no synthetic All Meals.
 - Native calendar uses OS graphical DatePicker / MultiDatePicker with system month/year controls; the unlinked-binary multiple-date fallback uses Expo UI graphical picker and removable chips; web/PWA/Android use accessible fallback.
 - **3 November 2026 explicit user override:** Copy Food/Meal, Move Food/Meal and Copy Day use the existing 90%-height `FixedModal`; Total expansion scrolls inside it. Go to Date alone uses the large bottom-floating `FloatingModal` `calendar` variant, with content-driven (not 76%-screen) height and no internal vertical scrolling. Keep native DatePicker/MultiDatePicker, X/title/Check, Today draft, safe areas and the existing data semantics. This supersedes the 1 November shared bottom-task layout decision.
-- Press material and animation are role-owned: fallback header press grows the active glyph, **not** glass bounds; floating menu rows use the existing `MatteAction` feedback. Selection state is independent from transient pressed state. No global typography/scale/opacity replacements.
+- Press material and animation are role-owned: fallback floating GlassControl scales its complete visible glass surface, icon and bloom; fallback header actions scale their complete pressed region and bloom inside one stationary capsule, not only their glyph. Native supported iOS uses genuine system glass feedback, with no competing JS effect. Floating menu rows keep MatteAction; selection is independent from pressed state. No global typography/scale/opacity replacements.
 
 - **3 November user clarification (approved):** FoodNoms is a reference for **light/dark surfaces and separation only**, not for branding. Use light canvas `#F2F2F6`/white content cards; true-black dark canvas/charcoal `#1C1C1D` cards and `#2C2C2D` elevated fixed modal cards. **Do not change fitmacros accent**: blue `#007AFF` light and `#0A84FF` dark remain exactly as before. Preserve nutrition/meal palette and system glass controls. FoodNoms orange is explicitly rejected as an accent migration.
 
@@ -25,3 +25,7 @@
 - No source test substitutes for device, browser, accessibility or user visual acceptance. Execute the consolidated cross-phase validation only after implementation, per user direction; source assertions may run during phases.
 
 See [audit and deletion manifest](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md), [current state](CURRENT_STATE.md) and [handoff](HANDOFF.md).
+
+## 4 November approved follow-up — measured clearance and coherent motion
+- Both modal header variants match visible shell-top and shell-side clearance using the shared header geometry rule with corner containment; 44pt hit targets and title centering are unchanged.
+- Fallback pill region, icon and glow respond together through usePressPop while the one capsule remains unchanged. Native SwiftUI continues to own the entire system glass response. This supersedes all earlier icon-only fallback directives. Physical-device parity and visual acceptance remain pending.

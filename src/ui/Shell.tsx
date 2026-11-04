@@ -231,7 +231,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const menuItems=getHeader(pathname)?.menuActions??[];
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
- // Shared press lifecycle grows the active glyph only. Glass geometry remains fixed.
+ // The existing glass press hook drives a complete action region and bloom.
+ // The 44pt hitboxes and one continuous capsule retain stable dimensions.
  const {scale,shine,trigger,release,cancel}=usePressPop({
   nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
  });
@@ -241,7 +242,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const headerGlyphScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.18],extrapolate:'clamp'});
+ const headerRegionScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.05],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
   {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
@@ -299,10 +300,12 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    onTouchCancel={()=>{consumedHeaderHold.current=null;cancel();}}
    onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
    style={buttonStyle}>
-   {!showNativeActionGlass&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
-    style={{position:'absolute',width:39,height:39,borderRadius:20,alignSelf:'center',
-     backgroundColor:pressOverlayFill,opacity:shine}}/>}
-   <Animated.View pointerEvents="none" style={{transform:activeHeaderAction===action?[{scale:headerGlyphScale}]:undefined}}>
+   <Animated.View testID={'header-press-region-'+action} pointerEvents="none"
+    style={{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',
+     transform:activeHeaderAction===action?[{scale:headerRegionScale}]:undefined}}>
+    {!showNativeActionGlass&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
+     style={{position:'absolute',width:39,height:39,borderRadius:20,
+      backgroundColor:pressOverlayFill,opacity:shine}}/>}
     <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
    </Animated.View>
   </Pressable>;

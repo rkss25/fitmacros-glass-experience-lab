@@ -25,9 +25,17 @@ test('FixedModal starts exactly one point above the shared header capsule, but b
 
 test('both modal X and Check controls have mirrored insets and 44-point touch geometry',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
- assert.equal(modalHeaderSideInset(34),20);
- assert.equal(modalHeaderSideInset(44),22);
+ // Clearance is measured from the visible sheet boundary to the button,
+ // not inferred from its corner radius alone. Both axes must agree.
+ assert.equal(modalHeaderSideInset(34,68,44),12); // fallback: (68-44)/2
+ assert.equal(modalHeaderSideInset(34,78,44),17); // iOS: (78-44)/2
+ assert.equal(modalHeaderSideInset(44,60,44,12),20); // calendar: 12+(60-44)/2
+ assert.equal(modalHeaderSideInset(39,60,44,12),20);
+ assert.ok(modalHeaderSideInset(34,68,44)>0);
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
+ assert.match(modal,/modalHeaderSideInset\(topRadius,headerHeight,headerActionSize\)/);
+ assert.match(modal,/modalHeaderSideInset\(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding\)/);
+ assert.match(modal,/paddingTop:calendarHeaderTopPadding/);
  assert.match(modal,/paddingHorizontal:calendarHeaderInset/);
  assert.match(modal,/const headerActionSize=44/);
  assert.match(modal,/holdPreview=\{false\}/);

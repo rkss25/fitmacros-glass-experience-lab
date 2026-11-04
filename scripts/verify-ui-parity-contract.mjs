@@ -146,6 +146,10 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'persistent header must stay mounted and unhidden');
   must('src/ui/ModalPresentation.tsx',/paddingHorizontal:headerSideInset,justifyContent:'space-between'/,
    'FixedModal header action circles need mirrored safe spacing');
+  must('src/ui/ModalPresentation.tsx',/modalHeaderSideInset\(topRadius,headerHeight,headerActionSize\)/,
+   'FixedModal side clearance must match its top clearance');
+  must('src/ui/ModalPresentation.tsx',/modalHeaderSideInset\(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding\)/,
+   'FloatingModal side clearance must match its visible top clearance');
   must('src/ui/ModalPresentation.tsx',/paddingHorizontal:calendarHeaderInset/,
    'floating calendar X and Check need mirrored safe spacing');
   must('src/ui/ModalPresentation.tsx',/modalShell/,
@@ -254,8 +258,12 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native SwiftUI button must own its system glass motion');
  mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring\(|smallNativeGrowth|withSpring\(/,
   'native SwiftUI button must not synthesize bounce');
- must('src/ui/Shell.tsx',/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/,
-  'fallback header press must grow only the selected glyph, not its glass capsule');
+ must('src/ui/Shell.tsx',/transform:activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]/,
+  'fallback action must grow its whole control region');
+ must('src/ui/Shell.tsx',/testID=\{'header-press-region-'\+action\}/,
+  'header region feedback must have its stable action-region owner');
+ mustNot('src/ui/Shell.tsx',/headerGlyphScale/,
+  'header glyph-only press animation must not return');
  mustNot('src/ui/Shell.tsx',/headerScaleX|headerScaleY|transform:showNativeActionGlass\?undefined:\[\{scaleX:/,
   'header glass must never be artificially stretched as press feedback');
  must('src/ui/Shell.tsx',/menuItems\.map\(action=><MatteAction/,

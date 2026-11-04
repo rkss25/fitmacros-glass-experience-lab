@@ -15,7 +15,7 @@ Read current engineer/UI contracts and the current pinned GitHub source. Inspect
 
 ## Procedure
 1. Native iOS uses one UIKit Expo Router `NativeTabs` owner for Logs · Insights · + · Outlook · Library. Preserve native Liquid Glass motion, original icons and approved period tabs. Never add fake `Slot` glass, detached Plus, second bar or opaque mask; preserve the existing route/action behavior.
-2. Preserve ONE adaptive native header capsule, with subtle glyph centered growth on tap, without distorting glass frame; preserve scroll-triggered title shrinking/tagline reveal.
+2. Preserve ONE adaptive native SwiftUI header capsule and its system-owned interactive glass feedback, without JS scaling or glass distortion. On fallback, use the canonical usePressPop motion to scale the complete pressed action region (icon and bloom together), while its 44pt hitbox and the shared capsule remain stationary. Do not restore glyph-only feedback. Preserve scroll-triggered title shrinking/tagline reveal.
 3. Copy Food/Meal, Move Food/Meal and Copy Day use the header-aligned `FixedModal` with X/title/Check and scrollable Total; its top sits **1 point above the real header capsule**, clamped below the camera safe area. Do **not** hide the header; the sheet simply covers it. Total scroll-to-end remains functional. Only Go to Date uses a **content-height, non-scrollable** large bottom-floating `FloatingModal` `calendar` variant with X/Check, Today and the native system graphical calendar. Preserve safe areas and the existing header lifecycle.
 4. Native iOS calendar is the actual system SwiftUI graphical `DatePicker` or `MultiDatePicker`, including native month/year selection, never a manually coded native 42-day grid. Web/PWA/Android retain an accessible date fallback. Unlinked iOS uses native Expo UI DatePicker with selected-date chips for multiple dates.
 5. Native meal dropdowns use ONE `MealChoiceField` + `NativeValueMenu` with compact system `Toggle` checked items in both single and multi modes; only dismissal policy changes. No oversized leading Button checkmark glyph. Preserve Copy Day source filters, Copy destination multi and Move single.
@@ -38,3 +38,6 @@ No native custom glass imitation, extra tab row, opaque modal occlusion rectangl
 
 ## Example
 When Copy and Move menus differ, repair `NativeValueMenu` once; maintain the same native Toggle row style for both and test only single/multiple selection semantics.
+
+## 4 November modal action geometry contract
+Modal X and Check controls retain 44pt layout/touch slots. Both FixedModal and calendar FloatingModal derive mirrored side clearance from visible shell-top clearance using modalHeaderSideInset(shellRadius,rowHeight,controlSize,topPadding), with an independent curved-corner containment floor. Native continuous and fallback circular shell roles stay unchanged. Rendered visual and physical-device checks are independent release gates.

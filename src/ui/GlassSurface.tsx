@@ -246,9 +246,11 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   onPressOut={()=>{release();if(held)grow(false);}}
   onTouchCancel={()=>{cancel();grow(false);consumedHold.current=false;}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
-  {canNativeGlass&&!reducedTransparency?
-   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,
-    transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:subtleScale}]}}>{material}</Animated.View>:
-   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:Platform.OS==='ios'?subtleScale:wide?subtleScale:scale}]}}>{material}</Animated.View>}
+  {/* Native iOS owns its system deformation. Every fallback platform shares
+       the same whole-control growth; wide actions remain intentionally subtle. */}
+  <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,
+   transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:wide?subtleScale:scale}]}}>
+   {material}
+  </Animated.View>
  </Pressable>;
 }

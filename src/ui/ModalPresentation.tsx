@@ -145,7 +145,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
  const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
- const calendarHeaderInset=modalHeaderSideInset(calendarRadius);
+ const calendarHeaderHeight=60;
+ const calendarHeaderTopPadding=12;
+ const calendarHeaderInset=modalHeaderSideInset(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding);
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
@@ -160,9 +162,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    transform:[{translateY:entrance}]}}>
    <GlassSurface variant="popup" radius={calendarRadius} modalShell
     style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
-    <View style={{paddingTop:12,paddingHorizontal:calendarHeaderInset,
+    <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
-     <View testID="floating-calendar-header" style={{height:60,flexDirection:'row',
+     <View testID="floating-calendar-header" style={{height:calendarHeaderHeight,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
       <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
@@ -281,7 +283,9 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
  const sheetHeight=Math.max(0,usable-modalTop);
  const topRadius=radii.fixedModalTop;
- const headerSideInset=modalHeaderSideInset(topRadius);
+ // For a 44pt action, the 68pt fallback header has 12pt top clearance
+ // (78pt native header: 17pt); use that clearance on both sides.
+ const headerSideInset=modalHeaderSideInset(topRadius,headerHeight,headerActionSize);
  useEffect(()=>{
   if(!mounted)return;
   if(visible){

@@ -28,9 +28,9 @@ test('FixedModal/More circular actions are large, aligned, and have real native 
  const modal=source('src/ui/ModalPresentation.tsx');
  const more=source('src/ui/MoreSheet.ios.tsx');
  const surface=source('src/ui/GlassSurface.tsx');
- assert.equal((modal.match(/<GlassControl/g)||[]).length,5);
+ assert.equal((modal.match(/<GlassControl/g)||[]).length,6);
  assert.doesNotMatch(modal,/<SystemGlassAction|<LiquidAccentAction/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(modal,/testID="fixed-modal-confirm"/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);

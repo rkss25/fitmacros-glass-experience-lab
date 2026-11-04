@@ -39,7 +39,7 @@ test('native glass buttons own fluid deformation; no hand-spring on native path'
  assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
  assert.doesNotMatch(glass,/<NativeLiquidButton/);
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
- assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/);
+ assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]/);
  assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
 });
 test('modal header Check stays within the same React Native 44pt geometry as X',()=>{
@@ -47,7 +47,7 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  const accent=src('src/ui/LiquidAccentAction.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<GlassControl label={dismissLabel} onPress={dismiss} style={{width:headerActionSize,height:headerActionSize}}>/);
+ assert.match(modal,/<GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>/);
  assert.match(modal,/testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}/);
  assert.match(modal,/disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}/);
  assert.match(accent,/style={{width:size,height:size,borderRadius:size\/2}}/);
@@ -63,7 +63,7 @@ test('web and Android use the shared four-position bar and preserve metric perio
  assert.match(fallback,/return <Slot\/>/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
  assert.match(shell,/Icon:SlidersHorizontal/);
- assert.match(shell,/if\(isAction\)\{logging.openAfterTabReturn\(\);return;\}/);
+ assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
  assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
  assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
 });

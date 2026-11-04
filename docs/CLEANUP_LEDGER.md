@@ -50,3 +50,15 @@
 | Native tabs, calendar, meal selection, domain and production | KEEP UNCHANGED | Approved features protected; no duplicate renderer |
 
 **Deletion manifest: none.** No source files or historical records deleted. **Rollback:** pinned f3a9bebaae23998a4d2de513a5e39f978051e555. Source checks, npm execution, browser/device QA and user acceptance remain distinct.
+
+## 4 November modal-clearance and whole-control-motion ledger
+| Owner | Disposition | Bounded reason |
+| --- | --- | --- |
+| headerMaterialMath.ts | EXTEND | Derive modal X/Check side clearance from visible top clearance and rounded-shell containment, not radius/2 padding |
+| ModalPresentation.tsx | MIGRATE TWO CONSUMERS | Fixed and calendar FloatingModal use the same spacing rule while preserving separate shell geometry, measured header top, 44pt hitboxes, scrolling and native dismissal |
+| Shell.tsx | CORRECT REGION MOTION | Move existing fallback press transform from glyph-only to whole action region including bloom, without scaling the one capsule or modifying NativeAdaptiveHeader.ios.tsx |
+| usePressPop.ts, GlassSurface.tsx, NativeAdaptiveHeader.ios.tsx | KEEP | Canonical glass controller/native material unchanged, no duplicate motion owner |
+| Tests and active governance | UPDATE | Supersede stale icon-only expectations and radius/2 geometry assertions; protect native, fallback and other role boundaries |
+| Domain, native tabs/date, dependencies, production | KEEP | Unrelated and unmodified |
+
+**Deletion manifest: none.** Rollback reference is pinned baseline `3bdfa4a9bca2dccc272839364336b47de0206a2d`. This is a same-executor source/contract review, NOT independently executed device QA. Execution and Vercel evidence must be recorded separately; unrun checks are NOT TESTED.
