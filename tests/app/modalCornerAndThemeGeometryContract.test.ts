@@ -34,6 +34,13 @@ test('both modal X and Check controls have mirrored insets and 44-point touch ge
  assert.ok(modalHeaderSideInset(34,68,44)>0);
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
  assert.match(modal,/modalHeaderSideInset\(topRadius,headerHeight,headerActionSize\)/);
+ // A static Vercel TypeScript gate caught a use-before-initialization regression.
+ const rowDeclaration=modal.indexOf("const headerHeight=Platform.OS");
+ const sizeDeclaration=modal.indexOf("const headerActionSize=44");
+ const insetDeclaration=modal.indexOf("const headerSideInset=modalHeaderSideInset(");
+ assert.ok(rowDeclaration>=0&&sizeDeclaration>=0&&insetDeclaration>=0);
+ assert.ok(rowDeclaration<insetDeclaration&&sizeDeclaration<insetDeclaration,
+  'header row dimensions must be declared before the shared geometry is evaluated');
  assert.match(modal,/modalHeaderSideInset\(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding\)/);
  assert.match(modal,/paddingTop:calendarHeaderTopPadding/);
  assert.match(modal,/paddingHorizontal:calendarHeaderInset/);

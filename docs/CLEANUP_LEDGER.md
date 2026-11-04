@@ -62,3 +62,12 @@
 | Domain, native tabs/date, dependencies, production | KEEP | Unrelated and unmodified |
 
 **Deletion manifest: none.** Rollback reference is pinned baseline `3bdfa4a9bca2dccc272839364336b47de0206a2d`. This is a same-executor source/contract review, NOT independently executed device QA. Execution and Vercel evidence must be recorded separately; unrun checks are NOT TESTED.
+
+## Vercel immediate failure and source repair — 4 November
+| Owner | Disposition | Verified evidence |
+| --- | --- | --- |
+| `ModalPresentation.tsx` FixedModal variable order | REORDER ONLY | Vercel first corrective deploy `dpl_3d9VYwKoMtsvRGZ4vcC8BsFPj4ck` failed TS2448/TS2454 at line 288; shared geometry was referenced before row/size constants |
+| `tests/app/modalCornerAndThemeGeometryContract.test.ts` | HARDEN | Assert row and button declarations precede inset computation; prevents recurrence of the discovered TypeScript temporal-dead-zone error |
+| Native bridge, animation hook, tabs, dates, domain | KEEP | No changes in follow-up; preserve the first correction |
+
+**Deletion manifest: none.** GitHub correction is a new fast-forward commit after the first published failure (never a force rewrite). Vercel READY and real platform acceptance need new evidence.

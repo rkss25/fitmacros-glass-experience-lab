@@ -283,9 +283,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
  const sheetHeight=Math.max(0,usable-modalTop);
  const topRadius=radii.fixedModalTop;
- // For a 44pt action, the 68pt fallback header has 12pt top clearance
- // (78pt native header: 17pt); use that clearance on both sides.
- const headerSideInset=modalHeaderSideInset(topRadius,headerHeight,headerActionSize);
  useEffect(()=>{
   if(!mounted)return;
   if(visible){
@@ -323,6 +320,9 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
  const headerActionSize=44;
+ // For a 44pt action, the 68pt fallback header has 12pt top clearance
+ // (78pt native header: 17pt); use that clearance on both sides.
+ const headerSideInset=modalHeaderSideInset(topRadius,headerHeight,headerActionSize);
  const contentInset=headerHeight+16;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
  return <>
