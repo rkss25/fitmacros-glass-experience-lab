@@ -69,6 +69,14 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'the same mounted header glass must morph fluidly');
  must('src/ui/Shell.tsx',/overshootClamping:false,useNativeDriver:false/,
   'header spring must retain an unclamped settling response');
+ must('src/ui/Shell.tsx',/const buttons=allButtons.filter\(button=>actions.includes\(button.action\)\)/,
+  'fallback header must use current-route action list during capsule transitions');
+ mustNot('src/ui/Shell.tsx',/renderedActions|setRenderedActions|previousWidth/,
+  'fallback header must not retain old route actions during capsule transitions');
+ must('src/ui/Shell.tsx',/const PersistentHeaderActions=memo\(function PersistentHeaderActions/,
+  'native header must not re-render on unrelated parent scroll state');
+ must('src/ui/Shell.tsx',/publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)/,
+  'header capsule bounds must be measured at layout');
  must('src/ui/NativeMealActionMenu.ios.tsx',/longPress=\{shouldOpenOnLongPress\}/,
   'native meal actions must use the shared Menu and ContextMenu owner');
  must('src/ui/MealSection.tsx',/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/,
@@ -122,8 +130,12 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'Copy Day/Copy Meal must use native multi-date calendar when linked');
   must('src/ui/NativeValueMenu.ios.tsx',/chevron.up.chevron.down/,
    'native selection target must include up/down disclosure');
-  must('src/ui/ModalPresentation.tsx',/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/,
-   'FixedModal must derive its start from the real header and safe area');
+  must('src/ui/ModalPresentation.tsx',/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/,
+   'FixedModal must derive its start from measured header bounds and safe area');
+  must('src/ui/ModalPresentation.tsx',/const headerPill=useHeaderPillBounds\(\)/,
+   'FixedModal must subscribe to the canonical measured header layout');
+  must('src/ui/ModalPresentation.tsx',/holdPreview=\{false\}/,
+   'modal header buttons must not consume taps through long-press previews');
   must('src/ui/headerMaterialMath.ts',/Math.max\(safeTop\+8,headerPillTop-1\)/,
    'fixed sheet starts one point above header capsule without reaching the camera');
   must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.max\(0,usable-modalTop\)/,

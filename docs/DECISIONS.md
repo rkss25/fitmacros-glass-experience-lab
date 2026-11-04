@@ -14,6 +14,8 @@
 
 - **3 November geometry and corner decision:** Native iOS modal **shells** (`FloatingModal` and `FixedModal`) alone get Apple's continuous rounded corners. Ordinary cards, wrapper Views, glass controls outside modal shells, the day selector and all fallback surfaces use standard circular curves. `FixedModal` no longer hides the top navigation: compute its top one logical point above the true header capsule, clamp to safe inset +8, and cover the mounted header geometrically. X/right controls use symmetric inset positions on both modal types, without changing their 44-point hit boxes.
 
+- **4 November interaction and geometry correction:** Fallback header actions always belong to the current route during width animation, using right-aligned slots and one shared capsule. The native header is memoized across unrelated parent scroll re-renders. The shared header reports measured layout bounds for FixedModal placement; safe-area math is the initial fallback. Modal X/Check buttons do not expand into long-press previews. Native SwiftUI glass, system dates, 44-point control geometry, branding and nutrition remain unchanged.
+
 ## Recovery and ownership decisions
 
 - `Shell.tsx` is the persistent header/fallback popup owner; `NativeAdaptiveHeader.ios.tsx` owns the actual native glass capsule and system-native contextual menu. `NativeActionMenu` remains an intentional native bridge for other menus. `ModalPresentation.tsx` owns task and anchored modal presentations. These differ in interaction/lifecycle; **do not collapse them speculatively** without rendered/input evidence.

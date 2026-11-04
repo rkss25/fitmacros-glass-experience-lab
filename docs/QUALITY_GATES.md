@@ -26,3 +26,10 @@ The old 26 KB contradictory document is archived at [QUALITY_GATES_PRE_RECOVERY_
 - Copy Day must never insert an `All Meals` row. All available source categories should be selected initially, with each checked independently. The value label reports a count rather than a synthetic category.
 - The native menu trigger text has fixed-width layout to avoid reanchoring when its count changes during selection; compare screenshots before/after toggles and require real iPhone confirmation.
 - Compact modal headers, source/destination field labels and Today actions use purpose-specific smaller type, without global font changes or fixed accessibility font settings.
+
+
+## 4 November interaction and measured-layout gates
+- The fallback header renders current-route actions, never a delayed previous-route snapshot; check one-to-four, four-to-one and rapid interrupted transitions without stale taps or clipped pressed icons. Native SwiftUI header must not re-render due to unrelated parent scroll updates.
+- The pill must publish measured layout top/height. FixedModal subscribes and uses that top minus one logical point, clamped to safeTop +8; previous calculated position is only fallback until measurement. Confirm coordinate-system parity with actual iOS devices and web viewports.
+- Modal header controls keep mirrored 44-point hit boxes and opt out of optional long-press label expansion. Test X/Check first deliberate tap, feedback, disabled state, dismissal, double-tap, interrupted gestures and popup hit testing.
+- Never restore old 90%-height FixedModal test fixtures. Native dates, meal Toggle behavior, five system tabs, neutral theme and original blue accent are protected. Static tests cannot certify physical devices.

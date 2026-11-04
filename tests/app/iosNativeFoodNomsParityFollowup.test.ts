@@ -11,7 +11,7 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(math,/IOS_FIXED_MODAL_HEADER_HEIGHT=78/);
  assert.match(modal,/ModalHeaderBlur height=\{Platform.OS==='ios'\?headerHeight\+16:headerHeight\+28\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(chrome,/stopOpacity=\{0\}/);
@@ -20,7 +20,7 @@ test('fixed modal native glass covers the entire centered action row with a 16pt
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
 });
 
-test('iOS tabs use system geometry for all four positions',()=>{
+test('iOS tabs use system geometry for all five positions',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(tabs,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);

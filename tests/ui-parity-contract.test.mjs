@@ -118,3 +118,14 @@ test('theme changes cannot silently replace the fitmacros blue accent',()=>{
  const issues=verifyUiParity(withChange(path,()=>changed));
  assert.ok(issues.some(issue=>issue.includes('original light blue accent')),issues.join('\n'));
 });
+
+expectRejected('fallback header cannot retain actions from the previous page',
+ 'src/ui/Shell.tsx',
+ 'const buttons=allButtons.filter(button=>actions.includes(button.action));',
+ 'const buttons=allButtons.filter(button=>renderedActions.includes(button.action));',
+ 'fallback header must use current-route action list');
+expectRejected('fixed sheet must use the measured header pill rather than assumed geometry only',
+ 'src/ui/ModalPresentation.tsx',
+ "const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);",
+ "const modalTop=fixedModalTop(insets.top,Platform.OS==='ios');",
+ 'FixedModal must derive its start from measured header bounds');

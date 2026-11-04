@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset} from './headerMaterialMath';
+import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -164,12 +164,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
      <View testID="floating-calendar-header" style={{height:60,flexDirection:'row',
       alignItems:'center',justifyContent:'space-between',gap:10}}>
-      <GlassControl label={dismissLabel} onPress={requestClose}
+      <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
       <Text accessibilityRole="header" numberOfLines={1}
        style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
       {onConfirm?<GlassControl variant="solidAccent" testID="floating-calendar-confirm"
-       label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm}
+       label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm} holdPreview={false}
        style={{width:44,height:44}}>
        <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
       </GlassControl>:<View style={{width:44,height:44}}/>}
@@ -237,6 +237,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
+ const headerPill=useHeaderPillBounds();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
  const [lastVisible,setLastVisible]=useState(visible);
@@ -277,7 +278,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  // Keep the original header mounted and interactive below the native modal.
  // The modal top follows its glass capsule and starts 1 point above its edge;
  // the safe-area minimum keeps it below the Dynamic Island or camera cutout.
- const modalTop=fixedModalTop(insets.top,Platform.OS==='ios');
+ const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
  const sheetHeight=Math.max(0,usable-modalTop);
  const topRadius=radii.fixedModalTop;
  const headerSideInset=modalHeaderSideInset(topRadius);
@@ -360,18 +361,18 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
        paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
-       <GlassControl label={dismissLabel} onPress={dismiss} style={{width:headerActionSize,height:headerActionSize}}>
+       <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
        <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
-        testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
+        testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm} holdPreview={false}
         disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}>
         <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
-       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare}
+       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare} holdPreview={false}
         style={{width:headerActionSize,height:headerActionSize}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
-        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} style={{width:headerActionSize,height:headerActionSize}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
+        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
         <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>

@@ -37,3 +37,16 @@ test('fallback menu keeps original actions and test IDs while native header stay
  assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(shell,/<NativeHeaderMenu key=\{action\}/);
 });
+
+
+test('fallback capsule always renders current-route actions, including interrupted springs',()=>{
+ assert.match(shell,/const buttons=allButtons.filter\(button=>actions.includes\(button.action\)\)/);
+ assert.match(shell,/width:pillWidth,opacity:actionOpacity/);
+ assert.match(shell,/position:'absolute',right:0,top:0/);
+ assert.doesNotMatch(shell,/renderedActions|setRenderedActions|previousWidth/);
+});
+
+test('native header host stays stable during parent scroll redraws',()=>{
+ assert.match(shell,/const PersistentHeaderActions=memo\(function PersistentHeaderActions/);
+ assert.match(shell,/onLayout=\{event=>publishHeaderPillBounds/);
+});

@@ -29,7 +29,7 @@ test('all FixedModal platforms cover the header without a concealment flag',()=>
  const modal=s('src/ui/ModalPresentation.tsx');
  const header=s('src/ui/Shell.tsx');
  assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
- assert.match(modal,/fixedModalTop\(insets.top,Platform.OS==='ios'\)/);
+ assert.match(modal,/fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden/);
  assert.doesNotMatch(header,/fixedModalHeaderHidden/);
 });

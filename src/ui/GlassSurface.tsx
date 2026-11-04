@@ -195,9 +195,9 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }
 /** Feedback grows neutral glass around its center. Long Back holds expand into an informative pill. */
-export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID,holdLabel}:{
+export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID,holdLabel,holdPreview=true}:{
  label:string;onPress:()=>void;children:React.ReactNode;
- variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;
+ variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;holdPreview?:boolean;
 }){
  const reducedTransparency=useReduceTransparency();
  const [held,setHeld]=useState(false);
@@ -220,8 +220,8 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const wide=controlWidth==='100%';
  // Only compact icon actions expand into a label. Full-width controls must never
  // shrink into a 44pt pill just because the user touches and holds them.
- const nativeLabel=Platform.OS==='ios'?
-  (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel;
+ const nativeLabel=holdPreview?(Platform.OS==='ios'?
+  (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel):undefined;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
  // A FixedModal check must stay in the same React Native 44pt layout slot as X.
  // Never substitute a SwiftUI Host (which can remeasure its intrinsic button)

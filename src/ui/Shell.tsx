@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
+import React,{createContext,memo,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
@@ -13,7 +13,7 @@ import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
-import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation} from './headerMaterialMath';
+import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeHeaderMenu} from './NativeHeaderMenu';
@@ -180,7 +180,7 @@ const PILL_WIDTH=158;
 // One slot is a true 44pt circle; grouped slots share 6pt end padding and 7pt gaps.
 const headerPillWidth=(count:number)=>count===1?44:count===3?PILL_WIDTH:count*44+Math.max(0,count-1)*7+12;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
+const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
  subscribeHeader:(listener:()=>void)=>(()=>void);
  registerDismissRecovery:(recover:()=>void)=>void;
@@ -196,19 +196,23 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
  // Fallback ONLY: RN animates the one glass capsule on web, PWA, Android
  // and reduced-transparency iOS. Normal iOS owns its capsule in SwiftUI.
  const [glassWidth]=useState(()=>new Animated.Value(headerPillWidth(actions.length||1)));
- const [renderedActions,setRenderedActions]=useState<HeaderAction[]>(actions);
- const previousWidth=useRef(pillWidth);
+ const [actionOpacity]=useState(()=>new Animated.Value(1));
+ // Never keep actions from a previous route tappable while the one shared
+ // capsule settles. The current route's buttons are right-aligned inside its
+ // animated, clipped width; only their opacity and the outer width animate.
  useEffect(()=>{
   if(!actions.length||showNativeActionGlass)return;
-  // Fallback only: collapse removes glyphs before the surface narrows; expansion reveals
-  // them once the surface has settled. No glyph can outrun the native glass.
-  if(pillWidth<=previousWidth.current)setRenderedActions(actions);
-  previousWidth.current=pillWidth;
-  const animation=Animated.spring(glassWidth,{toValue:pillWidth,stiffness:300,damping:19,mass:1,
-   overshootClamping:false,useNativeDriver:false});
-  animation.start(({finished})=>{if(finished)setRenderedActions(actions);});
-  return ()=>animation.stop();
- },[glassWidth,pillWidth,pathname,actions,showNativeActionGlass]);
+  glassWidth.stopAnimation();actionOpacity.stopAnimation();
+  actionOpacity.setValue(.65);
+  Animated.spring(glassWidth,{toValue:pillWidth,stiffness:300,damping:19,mass:1,
+   overshootClamping:false,useNativeDriver:false}).start();
+  Animated.timing(actionOpacity,{toValue:1,duration:165,useNativeDriver:true}).start();
+  return ()=>{glassWidth.stopAnimation();actionOpacity.stopAnimation();};
+ },[glassWidth,actionOpacity,pillWidth,pathname,showNativeActionGlass,actions.length]);
+ useEffect(()=>{
+  if(!actions.length)clearHeaderPillBounds();
+ },[actions.length]);
+ useEffect(()=>()=>clearHeaderPillBounds(),[]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
  // A guarded adjustment during render closes an old route's popup before its
  // next paint. Effects must not synchronously set state (React hooks lint).
@@ -282,7 +286,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   {action:'configure',label:'Configure Outlook',Icon:Settings2},
   {action:'create',label:'Create in Library',Icon:SquarePen}
  ];
- const buttons=allButtons.filter(button=>renderedActions.includes(button.action));
+ const buttons=allButtons.filter(button=>actions.includes(button.action));
  const renderButton=({action,label,Icon}:{action:HeaderAction;label:string;Icon:LucideIcon})=>
   (action==='more'||action==='create')&&Platform.OS==='ios'?
    <NativeHeaderMenu key={action} items={menuItems} trigger={action==='create'?'create':'more'}/>:
@@ -304,7 +308,9 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   </Pressable>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" pointerEvents="auto" style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
+  <Animated.View testID="header-action-pill" pointerEvents="auto"
+   onLayout={event=>publishHeaderPillBounds(event.nativeEvent.layout.y,event.nativeEvent.layout.height)}
+   style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
     borderRadius:HEADER_ACTION_PILL_HEIGHT/2,
     overflow:showNativeActionGlass?'visible':'hidden'},
@@ -318,12 +324,13 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
     <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
-      <View style={{flexDirection:'row',gap:actions.length===1?0:7,
+      <Animated.View pointerEvents="auto" style={{position:'absolute',right:0,top:0,
+       flexDirection:'row',gap:actions.length===1?0:7,
        paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
-       width:'100%',
+       width:pillWidth,opacity:actionOpacity,
        alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
-      </View>
+      </Animated.View>
      </View>
     </GlassSurface>}
   </Animated.View>
@@ -372,7 +379,7 @@ function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecov
   </FixedModal>
 
  </View>;
-}
+});
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction,menuActions}:{
  route:'/today'|'/insights'|'/library'|'/outlook';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;

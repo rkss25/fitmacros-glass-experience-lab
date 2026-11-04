@@ -1,6 +1,6 @@
 # Glass Lab — Recovery implementation handoff
 
-**Date:** 2 November 2026. **Repo:** `rkss25/fitmacros-glass-experience-lab`, `main`. **Workflow A** is default and **Workflow B** only on explicit request. Pin latest live `main` at the next session: never substitute a historical ZIP or remembered SHA.
+**Date:** 4 November 2026. **Repo:** `rkss25/fitmacros-glass-experience-lab`, `main`. **Workflow A** is default and **Workflow B** only on explicit request. Pin latest live `main` at the next session: never substitute a historical ZIP or remembered SHA.
 
 ## Required reading order
 
@@ -47,3 +47,8 @@ Historical sequence remains in Git history and [archived handoff](archive/HANDOF
 ## Consolidated campaign build recovery finding
 
 Vercel `dpl_ASSqrqRJAR16Swho2gwhQuCtMf1p` (Batch 3 `89fa1c8`) failed TypeScript compilation because a historical-source-test correction used undeclared `src`; Batch 2 deployment `dpl_6PeGfMp3pnCCmyHBqMv4cjdbUfsd` (`1a4f8c4`) failed ESLint's `react-hooks/set-state-in-effect` in persistent fallback popup route cleanup. Both error lines were verified in actual Vercel logs, and both are corrected in the current validation follow-up. Check the next exact SHA's build separately; do not relabel native/device/browser/actual test suite PASS without evidence.
+
+
+## 4 November corrective recovery / next runtime acceptance
+The user approved the consolidated audit-based implementation. The candidate repairs fallback stale actions during capsule width animation, isolates the native header host from unrelated scroll redraws, uses measured header layout to position FixedModal (with safe fallback), and prevents long-press preview expansion on modal X/Check controls. Approved corner roles, FoodNoms neutral surface palette and fitmacros blue accent are protected; an obsolete 90%-height assertion has been corrected. Follow Workflow A for one bounded Git-object delivery and verify its exact published SHA and Vercel status.
+**Device acceptance pending:** iPhone first-tap reliability on SwiftUI header menus and modal buttons; rendered 1-to-4 and 4-to-1 fallback transitions on mobile web and Android; header measurement under Dynamic Island/notch, rotation, keyboard and Dynamic Type; modal corner continuity, light/dark theme, native system month/year and Toggle selection. Browser, Swift, Android, PWA, accessibility and user gates are NOT TESTED until executed. Any remaining native gesture interception requires physical-device evidence and a subsequent bounded fix.

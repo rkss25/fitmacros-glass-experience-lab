@@ -44,7 +44,7 @@ test('header material begins above the title and continues below the full 74pt r
  assert.match(insights,/contextAction=\{\{label:'Edit widgets'/);
  // The title still shrinks, but the three-action pill no longer morphs into a contextual action.
  assert.match(shell,/buttons\.map\(renderButton\)/);
- assert.doesNotMatch(shell,/scrollProgress>=\.65|compactAction|renderCompact|pillWidth/);
+ assert.doesNotMatch(shell,/scrollProgress>=\.65|compactAction|renderCompact/);
 });
 
 test('page and fixed-modal action geometry is centered on every platform',()=>{

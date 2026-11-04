@@ -15,6 +15,11 @@ test('FixedModal starts exactly one point above the shared header capsule, but b
   assert.equal(fixedModalTop(inset,false),Math.max(safe+8,fallbackPill-1));
   assert.ok(fixedModalTop(inset,true)>=safe+8);
   assert.ok(fixedModalTop(inset,false)>=safe+8);
+  const measured=safe+31;
+  assert.equal(fixedModalTop(inset,true,measured),measured-1);
+  assert.equal(fixedModalTop(inset,false,measured),measured-1);
+  assert.equal(fixedModalTop(inset,true,safe+2),safe+8);
+  assert.equal(fixedModalTop(inset,false,Number.NaN),fixedModalTop(inset,false));
  }
 });
 
@@ -25,6 +30,8 @@ test('both modal X and Check controls have mirrored insets and 44-point touch ge
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
  assert.match(modal,/paddingHorizontal:calendarHeaderInset/);
  assert.match(modal,/const headerActionSize=44/);
+ assert.match(modal,/holdPreview=\{false\}/);
+ assert.match(source('src/ui/GlassSurface.tsx'),/holdPreview\?:boolean/);
  assert.match(modal,/style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/style=\{\{width:44,height:44\}\}/);
 });
@@ -46,7 +53,9 @@ test('header is never concealed; fixed sheet covers it geometrically without rea
  const modal=source('src/ui/ModalPresentation.tsx');
  const shell=source('src/ui/Shell.tsx');
  const chrome=source('src/ui/modalChromeVisibility.ts');
- assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/);
+ assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
+ assert.match(modal,/const headerPill=useHeaderPillBounds\(\)/);
+ assert.match(shell,/publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)/);
  assert.match(modal,/const sheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden|chromeToken/);
  assert.doesNotMatch(shell,/useFixedModalHeaderHidden|fixedModalHeaderHidden/);

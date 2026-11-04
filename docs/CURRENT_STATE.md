@@ -1,6 +1,6 @@
 # Glass Lab — Current verified source state
 
-**Status date:** 2 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab`, `main`. The exact latest GitHub HEAD is always authoritative; source baseline for the Batch 3 audit was `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`.
+**Status date:** 4 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab`, `main`. The exact latest GitHub HEAD is always authoritative; source baseline for the Batch 3 audit was `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`.
 
 ## Architecture preserved
 
@@ -36,3 +36,11 @@
 - Published recovery checkpoint `89fa1c8ccb335bd837d94989606e8c5e4e921e4d` failed Vercel TypeScript compilation: `tests/app/iosGlassRestorationContract.test.ts:16` referred to undefined `src` instead of declared `source`. Earlier Batch 2 checkpoint `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3` failed `react-hooks/set-state-in-effect` at `src/ui/Shell.tsx:218` due to a direct route-change popup reset in an effect. The Batch 1 header checkpoint `120a5fa7b972bb5a579111cec6cb471d0de39094` had Vercel READY, but it precedes the fallback and test cleanup changes.
 - This correction replaces the one fallback popup reset with a conditional guarded render adjustment (no effect-side setState), updates its source regression test, and repairs the test helper typo. No native glass/tab/gesture renderer, data or dependencies are changed.
 - **Unrun validation remains NOT TESTED**; `lint_or_type_error` and `lint_type_syntax` are observed build failures for the two preceding checkpoints. A future build success does not certify native or web visual acceptance.
+
+
+## 4 November scoped corrective recovery — source implementation
+- Persistent page-header actions are memoized across unrelated parent scroll updates. Fallback capsule transitions derive buttons directly from the current route rather than retaining old interactive actions; short opacity settling and right-aligned slots preserve one connected pill.
+- The persistent pill reports actual layout bounds through the canonical header material owner. FixedModal subscribes to the measured top and uses that top minus one logical point, clamped to at least safeTop +8. Previous safe-area geometry is only an initial fallback. The underlying header remains mounted.
+- FixedModal and calendar FloatingModal header controls opt out of optional long-press label expansion to prevent competing gestures on immediate X/Check actions. Other glass controls keep held-preview behavior. Existing 44-point touch geometry and native material are unchanged.
+- Approved theme tokens, blue accent, meal/nutrient colors, UIKit tabs, SwiftUI header, system dates, Copy/Move data and production isolation are unchanged. Obsolete 90%-height assertions and parity regressions have been updated.
+- **Execution:** source and Git-object inspection is not npm or device execution. Native Swift compilation, physical iPhone interaction, Android, browser/PWA screenshots, accessibility, reduced-motion and user visual acceptance remain **NOT TESTED** until recorded. Earlier Vercel READY belongs to f3a9beb, not this new candidate.

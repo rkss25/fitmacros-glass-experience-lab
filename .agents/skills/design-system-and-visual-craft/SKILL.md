@@ -37,4 +37,8 @@ FormField shows label, input, error and focus in compact mobile and spacious des
 
 ## Approved global radius contract — 28 October 2026
 
-Reusable roles use canonical `radii` in `src/ui/tokens.ts`: floating =23, floatingInset=6, floatingOption=17, fixedModalTop=28, card=22, panel=24, field=16, innerCard=20, listRow=17, row=13; size-driven pills/circles follow their own geometry. Migrate equivalent consumers and inspect nested curves (parent minus inset), not blanket numeric replacements. The anchored dropdown is FloatingModal across iOS/web/PWA/Android. Visual consistency still requires device and screenshot QA.
+Reusable roles use canonical `radii` in `src/ui/tokens.ts`: floating =23, floatingInset=6, floatingOption=17, fixedModalTop=34, card=22, panel=24, field=16, innerCard=20, listRow=17, row=13; size-driven pills/circles follow their own geometry. Migrate equivalent consumers and inspect nested curves (parent minus inset), not blanket numeric replacements. The anchored dropdown is FloatingModal across iOS/web/PWA/Android. Visual consistency still requires device and screenshot QA.
+
+
+## 4 November modal-shell and interaction clarification
+Native iOS uses Apple's continuous curve only on FixedModal and FloatingModal outer shells. Cards, field wrappers, selection surfaces and every fallback platform retain circular corners. Modal corner numbers describe shell layout, not permission to alter ordinary content rounding. The fixed sheet aligns to the measured header pill top minus one logical point, clamped below the camera safe area; do not hide the original header. FoodNoms references concern neutral light/dark surface separation only, never the existing fitmacros blue accent.

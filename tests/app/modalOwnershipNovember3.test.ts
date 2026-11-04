@@ -17,7 +17,7 @@ test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned Fix
  assert.match(task,/<MealChoiceField label="Destination"/);
  assert.match(logs,/useFixedModalRetention\(copyMealChoice\)/);
  assert.match(logs,/useFixedModalRetention\(moveChoice\)/);
- assert.match(shell,/sheetHeight=Math\.round\(usable\*0\.90\)/);
+ assert.match(shell,/sheetHeight=Math\.max\(0,usable-modalTop\)/);
 });
 
 test('Copy Day uses the same FixedModal while preserving source-meal and duplicate-write rules',()=>{

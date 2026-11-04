@@ -1,3 +1,5 @@
+import {useSyncExternalStore} from 'react';
+
 /** Shared vertical geometry for major-screen chrome on every platform. */
 export const MAIN_SCREEN_HEADER_HEIGHT=74;
 export const HEADER_ACTION_PILL_HEIGHT=44;
@@ -16,9 +18,35 @@ export function headerTitlePresentation(progress:number){
  * into the status-bar / Dynamic Island safe area. Both values use the same
  * geometry as Shell's single persistent header, without hiding that header.
  */
-export function fixedModalTop(insetTop:number,ios:boolean){
+/** The shared pill is laid out in the same root window as its modal. Keep the
+ * last measured frame in one tiny external store instead of re-rendering the
+ * entire navigation tree on every header width animation. */
+export type HeaderPillBounds=Readonly<{top:number;height:number}>;
+let headerPillBounds:HeaderPillBounds|null=null;
+const headerPillSubscribers=new Set<()=>void>();
+const subscribeHeaderPill=(listener:()=>void)=>{
+ headerPillSubscribers.add(listener);
+ return ()=>{headerPillSubscribers.delete(listener);};
+};
+const currentHeaderPill=()=>headerPillBounds;
+export function useHeaderPillBounds(){
+ return useSyncExternalStore(subscribeHeaderPill,currentHeaderPill,()=>null);
+}
+export function publishHeaderPillBounds(top:number,height:number){
+ if(!Number.isFinite(top)||!Number.isFinite(height)||height<=0)return;
+ if(headerPillBounds?.top===top&&headerPillBounds.height===height)return;
+ headerPillBounds={top,height};
+ headerPillSubscribers.forEach(listener=>listener());
+}
+export function clearHeaderPillBounds(){
+ if(headerPillBounds===null)return;
+ headerPillBounds=null;
+ headerPillSubscribers.forEach(listener=>listener());
+}
+export function fixedModalTop(insetTop:number,ios:boolean,measuredTop?:number|null){
  const safeTop=Math.max(8,insetTop);
- const headerPillTop=safeTop+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(ios?6:0);
+ const headerPillTop=typeof measuredTop==='number'&&Number.isFinite(measuredTop)?measuredTop:
+  safeTop+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(ios?6:0);
  return Math.max(safeTop+8,headerPillTop-1);
 }
 /** Keep X and right actions clear of the Apple sheet silhouette, with mirrored

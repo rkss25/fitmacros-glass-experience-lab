@@ -93,7 +93,7 @@ test('FixedModal covers the persistent header without hiding or disabling it',()
  const shell=source('src/ui/Shell.tsx');
  const math=source('src/ui/headerMaterialMath.ts');
  const layout=source('app/_layout.tsx');
- assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios'\)/);
+ assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
  assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(math,/headerPillTop-1/);
  assert.match(modal,/modalHeaderSideInset\(topRadius\)/);

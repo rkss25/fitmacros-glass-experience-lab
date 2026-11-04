@@ -22,7 +22,7 @@
 | `MealDestinationSheet`, `CopyDaySheet` | KEEP IN `FixedModal` | One shared header-aligned sheet for every Copy/Move variant, retaining submission and menu semantics |
 | `GoToDateSheet`, `FloatingModal calendar` | KEEP FLOATING / DYNAMIC | Only large floating calendar, content-driven height, no vertical scroll, original native graphical picker and X/Check/Today |
 | `FixedModal` scroll | REUSE / EXTEND | Scroll-to-end when Total food details are expanded, without resizing fixed sheet |
-| `tokens.ts`, `appearance.tsx` | KEEP / REVIEW PROPOSAL | FoodNoms-inspired light/dark palette requires separate exact color approval; no global theme drift in modal work |
+| `tokens.ts`, `appearance.tsx` | KEEP | FoodNoms-inspired neutral theme surfaces were approved and applied; existing fitmacros blue accent and nutrient/meal colors remain locked |
 
 ## 3 November — corner, geometry, and theme ownership
 
@@ -36,3 +36,17 @@
 **Deletion manifest: none.** No paths were deleted or archived out of the active tree in this source-only recovery. Git history retains pre-Batch-3 versions; the **rollback/source reference** is `1a4f8c4b961de1aa896a93f9b3c1f354d7bbd2f3`. Classifications are decisions, not proof of exhaustive import/runtime usage.
 
 **Validation gate:** exact Git candidate file list, positive/negative source assertions and available isolated checks must be reported separately from `npm run agents:verify`, `npm run workflow:verify`, `npm run parity:verify`, `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm test`, web build, browser and native/device QA. All unrun suites **NOT TESTED**. [Full audit rationale](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md).
+
+
+## 4 November interaction recovery ledger
+
+| Owner or test | Disposition | Evidence and reason |
+| --- | --- | --- |
+| `Shell.tsx` persistent header | REWRITE BOUNDED | Current-route fallback actions in a right-anchored animated capsule; memoized native host; measured pill bounds |
+| `headerMaterialMath.ts` / `ModalPresentation.tsx` | EXTEND EXISTING | Shared measured header frame for FixedModal top, retaining camera clamp and UIKit dismissal |
+| `GlassSurface.tsx` / modal header call sites | EXTEND EXISTING | Modal header controls opt out of long-press previews; all other glass controls retain behavior |
+| `tests/app/` and UI parity validator | REWRITE/EXTEND | Superseded 90%-height assertion and unmeasured-only geometry; guard current-route actions |
+| Design-system skill / active docs | RECONCILE | Old 28-point radius, concealment wording, outdated palette approval status |
+| Native tabs, calendar, meal selection, domain and production | KEEP UNCHANGED | Approved features protected; no duplicate renderer |
+
+**Deletion manifest: none.** No source files or historical records deleted. **Rollback:** pinned f3a9bebaae23998a4d2de513a5e39f978051e555. Source checks, npm execution, browser/device QA and user acceptance remain distinct.
