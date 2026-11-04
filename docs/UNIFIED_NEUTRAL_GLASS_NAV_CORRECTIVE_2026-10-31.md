@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Former bottom/header layouts are not current authority; preserve genuine UIKit system tabs and one SwiftUI header capsule. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Unified neutral Liquid Glass navigation and modal corrective (2026-10-31)
 
 > **CURRENT ACCENT POLICY (1 November 2026):** System blue is the only non-semantic application accent: light `#007AFF`, dark `#0A84FF`. Accent-colored text and actions follow the shared `colors.accent` token. The selected Logs/Insights/Library/More native tab icon and label use blue, with the existing native Liquid Glass selector still system-owned; unselected tabs and the center Plus stay neutral. On web/PWA/Android, the selected icon/label is blue with the unchanged neutral-glass sliding indicator. The selected day in Logs uses accent-tinted native glass (blue fallback) with **white text**; the shared floating glass Check uses accent blue without changing its 44pt geometry, touch handling or animation. Nutrient, meal, destructive and neutral selection materials are not converted to blue. See [Blue Accent Policy](BLUE_ACCENT_2026-11-01.md). All conflicting dated paragraphs below are historical.

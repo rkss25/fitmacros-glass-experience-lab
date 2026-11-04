@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Historical More/gear screen layout is not a current bottom-navigation specification. Preserve existing functionality under the new tab and header routing. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Settings, Appearance and Notifications — 2026-10-24
 
 Implementation scope: Glass Experience Lab only. User review and acceptance remain pending.

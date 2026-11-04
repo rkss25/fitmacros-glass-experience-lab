@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Old immediate-fallback action semantics, green accent and prior dark palette are superseded. Current fallback uses shared press feedback, while browser Share remains synchronous. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # 2026-10-24 — Visual Corrective: Neutral Dark & Detail Hierarchy
 
 **Scope:** fitmacros Glass Experience Lab only. Approved screen-level corrective response to the user's 2026-10-24 screenshots; production remains isolated. User visual acceptance remains pending.

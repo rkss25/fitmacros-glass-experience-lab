@@ -18,6 +18,9 @@ This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and
 Independently challenge implementation completeness, consistency, regressions and unverifiable claims.
 
 ## Scope and tools
+
+For governance cleanup independently challenge active-versus-historical authority, exact source owners, preserved old Git blobs, no-deletion manifest, current navigation/modal/motion/theme/date decisions and `npm run governance:verify` positive/negative regression tests. A current source requirement is not proven visually by a text check. If this executor performed both implementation and review, report SAME-EXECUTOR REVIEW, not an independently run agent.
+
 For each UI batch, independently challenge the *same-data, comparable-viewport* parity of content, selected-state colors, typography roles, card/divider geometry, chart values/labels, fallbacks and interaction states. Verify intentional native exceptions instead of demanding identical glass pixels. Require positive/negative source checks and separate rendered screenshots/video, native devices, accessibility/console and user visual acceptance; never infer optical correctness from static tests.
 
 Verify active constitution and named requirements; compare diff against original scope. For UI check glass/matte press lifecycle, selected-state contrast, keyboard/accessibility, FirstModal frame, 320–430px and responsive cases. Seek negative tests and genuine duplicates.

@@ -1,41 +1,28 @@
-# Glass Lab — Durable current recovery decisions
+# Glass Lab — Current durable decisions
 
-**Authority:** current explicit user direction, [engineering constitution](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md), and live pinned source. Prior dated experiments are not active approvals; historical document: [archive](archive/DECISIONS_PRE_RECOVERY_2026-11-01.md).
+**Scope:** Latest explicitly approved behavior and current source boundaries, not older proposals. This file is a concise decision index; the detailed [decision-to-source preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md) records owners, supersessions and evidence. Read [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](SHARED_UI_EXPERIENCE_CONTRACT.md) and live pinned source before implementing.
 
-## Locked product/UI decisions
+## Current protected decisions
 
-- Preserve actual system-owned native iOS Liquid Glass. One five-position `NativeTabs` bar (Logs / Insights / + / Outlook / Library), single native adaptive glass header, genuine system metric-period selector, original icons and app routes. Never introduce a separate Plus, fake tab occlusion or new glass surface for every button.
-- Native Source Meals/Destination use compact SwiftUI `Toggle` rows in `NativeValueMenu`. The selected Boolean must drive an idempotent update. Copy may select multiple meals; Move is single; Copy Day offers only populated original source meal categories, all initially selected, no synthetic All Meals.
-- Native calendar uses OS graphical DatePicker / MultiDatePicker with system month/year controls; the unlinked-binary multiple-date fallback uses Expo UI graphical picker and removable chips; web/PWA/Android use accessible fallback.
-- **3 November 2026 explicit user override:** Copy Food/Meal, Move Food/Meal and Copy Day use the existing 90%-height `FixedModal`; Total expansion scrolls inside it. Go to Date alone uses the large bottom-floating `FloatingModal` `calendar` variant, with content-driven (not 76%-screen) height and no internal vertical scrolling. Keep native DatePicker/MultiDatePicker, X/title/Check, Today draft, safe areas and the existing data semantics. This supersedes the 1 November shared bottom-task layout decision.
-- Press material and animation are role-owned: fallback floating GlassControl scales its complete visible glass surface, icon and bloom; fallback header actions scale their complete pressed region and bloom inside one stationary capsule, not only their glyph. Native supported iOS uses genuine system glass feedback, with no competing JS effect. Floating menu rows keep MatteAction; selection is independent from pressed state. No global typography/scale/opacity replacements.
+1. **Navigation:** Exactly five system-native iOS tabs Logs, Insights, +, Outlook, Library; one native SwiftUI glass header capsule; no detached Plus, extra navigation surface, independent native header glass pills or whole-header scaling. Web/PWA/Android retain equivalent navigation action semantics with coherent fallback.
+2. **Modal taxonomy:** FixedModal for Copy Food/Meal, Move Food/Meal and Copy Day, positioned against actual header-pill bounds minus one logical point without unmounting/hiding header; **No fixed 90%/95% height requirement**; distinct content-sized non-scrollable FloatingModal only for Go to Date; dedicated fullscreen camera remains separate.
+3. **Modal controls:** 44pt mirrored X/Check, truly centered title, consistent shell-side/top clearance between modal types: 16pt fallback / 17pt supported native, without changing existing FixedModal 68pt/78pt header or 60pt calendar row height. Continuous corners only for native outer modal shells; fallback and inner components circular.
+4. **Native system controls:** Apple's graphical DatePicker/MultiDatePicker with month/year controls; compact SwiftUI Toggle rows for Source Meals/Destination. Copy is multi-select, Move single; Copy Day initially selects populated source categories, no synthetic All Meals. Preserve date-only data and snapshot semantics.
+5. **Tactile feedback:** Whole fallback GlassControl material/glyph/bloom and full pressed header action-region response via existing `usePressPop`, 190ms default fallback feedback while genuine native glass retains OS behavior. No full-capsule press transform, icon-only growth or new animation owner. Browser Share executes synchronously for web permission.
+6. **Appearance:** FoodNoms-inspired neutral surface palette, current fitmacros blue #007AFF/#0A84FF accent, semantic nutrition/meal colors and platform corner roles protected. No FoodNoms orange accent or global typography overhaul.
+7. **Domain:** 37-nutrient provenance/null/zero, original source logs, Copy/Move identity/snapshot rules, USDA catalog and demo-only infrastructure remain unchanged in UI/governance work.
+8. **Workflow:** Default Workflow A, explicit-only Workflow B, protected byte-identical upstream skills, no new hosted Actions/PR/worktree/force-push, no `fitmacros-prod` writes.
+9. **Approval and release:** A source correction, green TypeScript, passing Vercel and native visual acceptance are distinct. Keep November 4 user visual acceptance **PENDING** until real evidence.
 
-- **3 November user clarification (approved):** FoodNoms is a reference for **light/dark surfaces and separation only**, not for branding. Use light canvas `#F2F2F6`/white content cards; true-black dark canvas/charcoal `#1C1C1D` cards and `#2C2C2D` elevated fixed modal cards. **Do not change fitmacros accent**: blue `#007AFF` light and `#0A84FF` dark remain exactly as before. Preserve nutrition/meal palette and system glass controls. FoodNoms orange is explicitly rejected as an accent migration.
+## Superseded directions (retain as history, do not implement)
 
-- **3 November geometry and corner decision:** Native iOS modal **shells** (`FloatingModal` and `FixedModal`) alone get Apple's continuous rounded corners. Ordinary cards, wrapper Views, glass controls outside modal shells, the day selector and all fallback surfaces use standard circular curves. `FixedModal` no longer hides the top navigation: compute its top one logical point above the true header capsule, clamp to safe inset +8, and cover the mounted header geometrically. X/right controls use symmetric inset positions on both modal types, without changing their 44-point hit boxes.
+- Four-tab/independent Plus navigation and later Logs/Insights/+/Library/More concepts; current iOS owner explicitly shows Outlook and Library.
+- Fixed-height or 90%/95% modal recipes, hiding/unmounting the persistent header, treating all Copy/Move tasks as floating bottom-task sheets, custom iOS date grids and large leading checkmarks.
+- Icon-only fallback header response, whole capsule scaling, separate glass buttons in one native header, duplicated press controllers.
+- Earlier global green accent and historical gray/porcelain theme palettes, permanent native glass lenses and manual glass imitations.
 
-- **4 November interaction and geometry correction:** Fallback header actions always belong to the current route during width animation, using right-aligned slots and one shared capsule. The native header is memoized across unrelated parent scroll re-renders. The shared header reports measured layout bounds for FixedModal placement; safe-area math is the initial fallback. Modal X/Check buttons do not expand into long-press previews. Native SwiftUI glass, system dates, 44-point control geometry, branding and nutrition remain unchanged.
+## How to handle a discrepancy
 
-## Recovery and ownership decisions
+If current source is consistent with later explicit user decisions, fix **documentation**, not code. If not, record a narrow **USER APPROVAL ↔ SOURCE MISMATCH** and obtain separate UI implementation authorization. Never erase provenance or revive rejected designs just because a dated document says `CURRENT`.
 
-- `Shell.tsx` is the persistent header/fallback popup owner; `NativeAdaptiveHeader.ios.tsx` owns the actual native glass capsule and system-native contextual menu. `NativeActionMenu` remains an intentional native bridge for other menus. `ModalPresentation.tsx` owns task and anchored modal presentations. These differ in interaction/lifecycle; **do not collapse them speculatively** without rendered/input evidence.
-- Header registration key tracks menu presentation semantics and share text, not temporary inline callback identities. Stable delegates read latest callbacks.
-- Keep historical regression coverage where still valid; update **obsolete assertions to current approved behavior**, and replace obsolete mutation fixtures with active invariants. Never alter application source merely to appease superseded source-text assertions.
-- Preserve Workflow A guarded direct `main` as default; Workflow B is explicit opt-in only. Upstream workflow skills are immutable. No GitHub Actions, new cloud development sandbox, production changes, package churn or unapproved branches/PRs.
-- No source test substitutes for device, browser, accessibility or user visual acceptance. Execute the consolidated cross-phase validation only after implementation, per user direction; source assertions may run during phases.
-
-See [audit and deletion manifest](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md), [current state](CURRENT_STATE.md) and [handoff](HANDOFF.md).
-
-## 4 November approved follow-up — measured clearance and coherent motion
-- Both modal header variants match visible shell-top and shell-side clearance using the shared header geometry rule with corner containment; 44pt hit targets and title centering are unchanged.
-- Fallback pill region, icon and glow respond together through usePressPop while the one capsule remains unchanged. Native SwiftUI continues to own the entire system glass response. This supersedes all earlier icon-only fallback directives. Physical-device parity and visual acceptance remain pending.
-
-## 4 November — approved screenshot-driven cross-modal parity correction
-- **Cross-modal visible clearance is now the shared constraint:** fallback FixedModal and calendar FloatingModal use 16pt top/side action clearance, native iOS versions use 17pt, with the same 44pt button size. Distinct shell corner roles remain approved. A previous implementation that independently matched each modal's axes (12pt FixedModal vs 20pt calendar) was user-rejected.
-- The fallback header must show a perceptible complete action-region spring/bloom before screen or modal changes: use existing queued usePressPop.runAction and a 1.13 scale target, while preserving the unscaled single capsule, stable hitboxes, current-route actions, and genuine SwiftUI system glass. Single-action fallback capsule uses its existing GlassSurface bloom, not a new separate button. No global new motion system or revised accent colors.
-
-- **Fallback press lifecycle refinement:** canonical interactionMotion.glassActionFeedbackMs = 190ms shared by GlassControl and the fallback header, using usePressPop.runAction. Supported iOS stays system-immediate, while unsupported/reduced-transparency iOS follows fallback dwell. Deferred header callbacks must not dispatch old-route commands after route change. This is a reuse of the existing press hook, not a new animation standard.
-
-- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
-
-- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.
+**Historical record:** [pre-reconciliation decisions preserved](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).

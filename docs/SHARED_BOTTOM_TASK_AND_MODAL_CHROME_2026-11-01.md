@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Previously approved 650pt bottom tasks, FixedModal 90% sizing and hiding the top header were superseded. Preserve compatible date and meal semantics, not those presentations. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 > **PRESENTATION SUPERSEDED (1 November 2026):** See [current canonical date/task contract](CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md). Old 650pt scroll, dual picker presentation, Copy All destination field, and unlimited inline Copy Day food preview are historical. FixedModal 90% and top-nav concealment remain binding.
 
 # Shared bottom-task modal, canonical selection fields and FixedModal chrome

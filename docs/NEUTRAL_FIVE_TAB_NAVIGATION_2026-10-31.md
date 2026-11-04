@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Earlier five-slot navigation ending in More was superseded; current native slots are Logs, Insights, +, Outlook, Library. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 > **CURRENT FIVE-ITEM NAVIGATION:** See [Unified neutral five-tab Liquid Glass corrective](UNIFIED_NEUTRAL_GLASS_NAV_CORRECTIVE_2026-10-31.md) for the latest source ownership, modal sizing, and QA gates. The five-position layout below is restored; any different details defer to the latest corrective.
 
 # Neutral native navigation and contextual actions — 2026-10-31

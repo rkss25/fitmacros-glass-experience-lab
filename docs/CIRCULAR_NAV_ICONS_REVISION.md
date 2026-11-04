@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Older Simulator-as-tab, green Plus and hidden-on-logging navigation do not define the current five system positions or native Liquid Glass. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Circular navigation and nutrient badges — first design revision (20 October 2026)
 
 This is the user-authorized first implementation of the newly discussed bright circular design system. **Visual acceptance pending**, even after tests and deployment.

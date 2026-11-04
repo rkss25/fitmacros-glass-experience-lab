@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Former green Check/date and three-icon capsule assumptions are no longer current style authority. Keep current blue accent and adaptive native glass capsule. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Native iOS Liquid Glass polish — 30 October 2026
 
 **Approved task:** The user's eight-item refinement and subsequent explicit flat-rest / glass-on-touch-and-motion clarification. **Base:** `cc432f75e51ec701af1e7e6a8ebd0e89f46e88a6`. **Delivery:** Workflow A, one guarded, non-force direct commit to `main`.

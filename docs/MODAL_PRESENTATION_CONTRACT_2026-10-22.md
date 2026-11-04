@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Old fixed-percentage modal/header-hiding and generic bottom-task rules were superseded; keep measured-header FixedModal for Copy/Move/Copy Day and content-sized Go to Date FloatingModal. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 **LATEST APPROVED MODAL PRESENTATION EXCEPTION (1 NOVEMBER 2026):** [Shared bottom-task + FixedModal chrome](SHARED_BOTTOM_TASK_AND_MODAL_CHROME_2026-11-01.md) supersedes older FixedModal percentages and default FloatingModal no-X rule **only** for bottom-task. FixedModal is 90% and hides main-screen top header. FloatingModal bottom-task is fixed-height, bottom anchored and uses X/Check for Copy, Move, Copy Day and Go to Date. Centered/anchored ordinary floating popups still have no X. Native tabs must not remount merely to hide behind task modal.
 
 23 OCTOBER 2026 — LATEST USER-APPROVED CORRECTIVE CONTRACT (OVERRIDES WEAK-BLUR / TWO-EDITABLE-FIELD HISTORICAL DESCRIPTIONS)

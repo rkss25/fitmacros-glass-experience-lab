@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). This preview guide includes historical SDK 57 native material assumptions. Current Expo SDK 58, one native header capsule, system dates/tabs and approved workflow supersede old setup recipes. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # fitmacros Lab — signed iOS preview installation
 
 **22 OCT — `TWO_MODAL_TYPES_PLUS_CAMERA` NATIVE QA:** [Modal Contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [Implementation Plan](MODAL_ARCHITECTURE_IMPLEMENTATION_PLAN_2026-10-22.md). In an authorized real native iOS test, verify interactive frosted FloatingModal motion, anchored flip/outside/down-drag dismissal, bottom-attached FixedModal ~90% full-width X and solid green white Check/dirty handling, and true FullscreenCamera. Verify VoiceOver, Reduce Motion/Transparency, safe areas and keyboard. Web/Vercel never proves native glass. No native build or Workflow B authorization in this docs-only revision.

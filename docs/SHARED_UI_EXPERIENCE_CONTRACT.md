@@ -1,6 +1,6 @@
 # Glass Lab — Active Shared UI Experience Contract
 
-**Single current visual authority (1 November 2026).** This follows [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md) and the user's latest explicit direction. [Archived prior contract](archive/SHARED_UI_EXPERIENCE_CONTRACT_PRE_RECOVERY_2026-11-01.md) is historical only.
+**Single current visual authority (updated 4 November 2026).** This follows [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md) and the user's latest explicit direction. [Archived prior contract](archive/SHARED_UI_EXPERIENCE_CONTRACT_PRE_RECOVERY_2026-11-01.md) is historical only.
 
 ## Canonical navigation and surface roles
 - Native iOS: retain one UIKit `NativeTabs` system bottom bar with five positions (Logs, Insights, +, Outlook, Library), natural Liquid Glass material/selection/settling and original icon asset roles. No detached Plus, extra background strip, overlay mask or custom animated imitation. Non-iOS preserves accessible neutral fallback.
@@ -20,11 +20,12 @@
 - Native glass is system-drawn, not hand-highlighted. Preserve 44pt touch targets where possible, safe areas, Reduce Motion/Transparency, dark mode, focus and VoiceOver. No new warnings in touched components.
 - Require before/after positive/negative source checks and actual native/device/browser screenshots or interaction tests when available. User visual acceptance is separate from build passes.
 
-## 4 November latest source-of-truth refinement
-FixedModal and Go to Date FloatingModal must have **equal rendered shell-to-action clearance on each platform**, rather than separately balanced insets. Current target: fallback 16pt (both axes/both shells), native iOS 17pt, 44pt actions untouched. The fallback header uses queued usePressPop action dispatch, full 1.13 pressed action-region response and existing single-capsule material bloom; no whole-header press scale or extra glass buttons. Actual iPhone/web/Android rendered acceptance remains independent of source review.
+## 4 November — final current modal/press consistency rules
 
-The shared source timing is 190ms minimum fallback glass feedback before action dispatch; single- and multi-action headers use the same hook as GlassControl. Supported iOS system glass is immediate, but iOS fallback is not exempt from the fallback press lifecycle. Deferred header action callbacks are route-guarded. Physical-device parity is still pending.
+The [decision-to-source preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md) maps the latest user approvals to current actual source and rejected alternatives. It governs document reconciliation together with this contract; dated designs do not re-approve superseded UI.
 
-- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
+- **Between-modal parity:** Existing 44pt X/Check touch slots must have matched visible clearance across FixedModal and calendar FloatingModal: 16pt fallback, 17pt supported native iOS. Preserve 68pt fallback / 78pt native FixedModal and 60pt calendar header row heights and all modal content/shell positions. Shared math adjusts only header internal vertical padding; the title remains centered and shell curves retain platform roles. Do not add arbitrary screen offsets.
+- **Glass feedback:** Fallback complete floating controls and header action-region+icon+bloom share one `usePressPop` owner with the common 190ms visible dwell. The single common header capsule must never expand as a whole, and native system Liquid Glass must not be simulated by JS. A one-action fallback capsule may illuminate its existing shared material. Delayed header actions are route-guarded; browser Share stays immediate for user activation.
+- **Verification:** The user reported previous mismatched modal gaps and missing button motion. Source fixes do not mean visual acceptance. Require real rest/pressed/released/interrupted/rapid-tap screenshots/video for single and grouped header actions and both modal types; report iOS/Android/browser/PWA/large text/reduced motion separately. Native/UI user acceptance **PENDING**.
 
-- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.
+All earlier conflicting `LATEST` statements in dated plans are historical evidence. Original pre-reconciliation shared state and quality decisions are [archived](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).

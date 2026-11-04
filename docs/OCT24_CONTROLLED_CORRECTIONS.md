@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). The dated whole-header and 24 October material/motion directions have been superseded. Retain incident evidence, not those UI instructions. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # 24 October 2026 — Lab Controlled Corrections Contract
 
 **Status: IMPLEMENTATION CANDIDATE; USER VISUAL/INTERACTION ACCEPTANCE PENDING.** This is the current bounded instruction for the Glass Experience Lab only. The user-approved 24 October consolidated implementation handoff overrides incompatible previous “latest” and temporary workaround prose in older specifications. Do not treat a code audit, local TypeScript PASS, Vercel READY from an older SHA, or source assertions as visual acceptance.

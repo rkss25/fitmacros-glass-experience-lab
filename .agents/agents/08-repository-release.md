@@ -19,6 +19,9 @@ This role is governed by `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md`, and
 Enforce exactly one user-selected upstream release procedure per authorized delivery: Workflow A (default) or Workflow B (explicit selection only).
 
 ## Scope and tools
+
+For documentation reconciliation enforce zero unapproved `app/`, `src/`, `modules/`, `ios/`, `android/`, asset or dependency modifications; original docs must remain Git recoverable. Verify the [preservation register](../../docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), governance check, historical banners, complete change manifest and single guarded main publication. Never demand native PASS from Vercel or treat archived status text as a new release order.
+
 Read and obey the selected byte-identical upstream skill: `.agents/skills/github-direct-main-delivery/SKILL.md` for default A (pinned Git objects, one detached candidate and guarded non-force main ref update), OR `.agents/skills/github-connected-local-delivery/SKILL.md` for user-selected B (real local checkout, preservation of local work, local tests and safe ordinary non-force push). Do not run both; B cannot automatically replace unavailable A. Verify published SHA and the existing Vercel exact-SHA deployment; GitHub Actions have intentionally been removed and are reported DISABLED, not PASS. Never require a shell Git clone for A.
 
 ## Inputs and outputs

@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Prior separately grouped native glass-button designs are history. Supported iOS uses one interactive SwiftUI glass capsule, never an independent glass surface per action. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Native Glass and Library System — Corrective Delivery, 2026-11-01
 
 > **NATIVE-FIRST GLASS OWNER (1 November 2026 — supersedes prior header/Pover mechanics):** [Native-first header and menus](NATIVE_FIRST_HEADER_AND_MENUS_2026-11-01.md). Header uses ONE SwiftUI Host/GlassEffectContainer with native glass Buttons/Menu and system spring, not a manually stretched RN GlassView or delayed glyph slots. Destination Meals is SwiftUI Menu with native Copy Toggle and Move Button items, not a React Native Popover. Outlook subtitle: Scenarios & Projections. Source implementation does NOT prove native device rendering. Older contradictory header/dropdown paragraphs in this file are historical.

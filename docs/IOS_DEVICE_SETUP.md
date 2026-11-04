@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). SDK 57 device-build and dependency guidance is historical. Current package.json uses Expo SDK 58; never execute old iOS commands without source/official SDK and local environment verification. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # SDK 57 physical iPhone setup
 
 Scoped local implementation, 26 October 2026. Baseline: `62cc9944aa8be1dd2f56ed9320620b2c778e33b7`.

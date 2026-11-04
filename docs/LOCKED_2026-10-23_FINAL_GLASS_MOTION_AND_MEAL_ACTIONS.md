@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Dated whole-header growth, green global accent and older meal presentation do not govern today; fallback animates each complete pressed region inside an unscaled capsule. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Approved 23 October 2026 — Clean Rim, Minimum Motion and Unified Meal Actions
 
 **ACTIVE user-approved source of truth for this named correction.** Amends `docs/VIDEO_GROUNDED_GLASS_MOTION_AND_GOAL_DETAIL_2026-10-23.md` and `docs/LOCKED_GLASS_MATERIAL_AND_MOTION_2026-10-23.md`. In conflicts on these topics, THIS document takes precedence. Historical descriptions of extra neutral gray-blue gradient rims, unbounded press/release, moving button wrappers vertically, individual row trash icons, food-entry preview spotlight, fixed-size bottom nav, or diffuse all-icons header shine are REJECTED.

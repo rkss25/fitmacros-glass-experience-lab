@@ -1,3 +1,7 @@
+> **HISTORICAL / SUPERSEDED PRESENTATION (4 November 2026) — NOT CURRENT IMPLEMENTATION AUTHORITY.** See [current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md). Four tabs, a detached Plus and 52pt iOS modal actions are rejected history. Keep five native system tabs and 44pt modal action slots. No source rollback, deletion or user visual acceptance is implied.
+
+---
+
 # Historical — Detached-above Plus and aligned modal controls (31 October 2026)
 
 **SUPERSEDED for Plus placement:** The user clarified the Plus must share the *same bottom navigation row*, visually separated by a horizontal gap. The current owner is the dedicated UIKit module in `docs/IOS_UKIT_SAME_ROW_BOTTOM_CHROME_2026-10-31.md`. This file remains history for the 52pt modal alignment correction.
