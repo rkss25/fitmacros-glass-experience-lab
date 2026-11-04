@@ -146,10 +146,22 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'persistent header must stay mounted and unhidden');
   must('src/ui/ModalPresentation.tsx',/paddingHorizontal:headerSideInset,justifyContent:'space-between'/,
    'FixedModal header action circles need mirrored safe spacing');
-  must('src/ui/ModalPresentation.tsx',/modalHeaderSideInset\(topRadius,headerHeight,headerActionSize\)/,
-   'FixedModal side clearance must match its top clearance');
-  must('src/ui/ModalPresentation.tsx',/modalHeaderSideInset\(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding\)/,
-   'FloatingModal side clearance must match its visible top clearance');
+  must('src/ui/ModalPresentation.tsx',/modalHeaderVerticalPadding\(Platform\.OS==='ios',headerHeight,headerActionSize\)/,
+   'fixed header must align its action row without changing modal height');
+  must('src/ui/ModalPresentation.tsx',/headerHeight-headerVertical\.top-headerVertical\.bottom/,
+   'fixed modal side clearance must use its visible vertical alignment');
+  must('src/ui/ModalPresentation.tsx',/modalHeaderVerticalPadding\(Platform\.OS==='ios',calendarHeaderHeight,44,calendarHeaderTopPadding\)/,
+   'calendar header must match fixed modal optical spacing');
+  must('src/ui/ModalPresentation.tsx',/calendarHeaderHeight-calendarHeaderVertical\.top-calendarHeaderVertical\.bottom/,
+   'floating side clearance must follow its actual padded header row');
+  must('src/ui/ModalPresentation.tsx',/paddingTop:headerVertical\.top,paddingBottom:headerVertical\.bottom/,
+   'fixed buttons must use the shared derived internal vertical padding');
+  must('src/ui/ModalPresentation.tsx',/paddingTop:calendarHeaderVertical\.top,paddingBottom:calendarHeaderVertical\.bottom/,
+   'floating buttons must use the shared derived internal vertical padding');
+  must('src/ui/ModalPresentation.tsx',/const calendarHeaderHeight=60;/,
+   'floating calendar height must remain unchanged');
+  must('src/ui/headerMaterialMath.ts',/FIXED_MODAL_HEADER_HEIGHT=68/,
+   'fixed modal header height must remain unchanged');
   must('src/ui/ModalPresentation.tsx',/paddingHorizontal:calendarHeaderInset/,
    'floating calendar X and Check need mirrored safe spacing');
   must('src/ui/ModalPresentation.tsx',/modalShell/,
@@ -236,6 +248,8 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'FixedModal content must extend through its full viewport');
  must('src/ui/GlassSurface.tsx',/nativeGrowth:!canNativeGlass\|\|reducedTransparency/,
   'native glass press effects must be owned by the real GlassView material');
+  must('src/ui/GlassSurface.tsx',/minimumMs:glassActionFeedbackMs,nativeImmediate:canNativeGlass&&!reducedTransparency/,
+   'standalone glass must retain observable press dwell');
  must('src/ui/GlassSurface.tsx',/<Pressable testID=\{testID\} accessibilityRole="button"/,
   'shared glass actions must keep their React Native Pressable geometry');
  mustNot('src/ui/GlassSurface.tsx',/<NativeLiquidButton|<Host|RNHostView/,
@@ -262,6 +276,14 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'fallback action must grow its whole control region');
  must('src/ui/Shell.tsx',/testID=\{'header-press-region-'\+action\}/,
   'header region feedback must have its stable action-region owner');
+ must('src/ui/Shell.tsx',/runAction\(\(\)=>\{if\(latestHeaderPath\.current===pathname\)handle\(action\);\}\)/,
+  'fallback header actions must wait for visible glass feedback');
+  must('src/ui/Shell.tsx',/if\(action==='share'\)\{release\(\);handle\(action\);return;\}/,
+   'share must preserve immediate browser user activation');
+ must('src/ui/Shell.tsx',/shine=\{actions\.length===1\?shine:undefined\}/,
+  'single-action glass capsule must show its own material bloom');
+ must('src/ui/Shell.tsx',/minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass/,
+  'header fallback must use shared glass dwell while supported iOS remains immediate');
  mustNot('src/ui/Shell.tsx',/headerGlyphScale/,
   'header glyph-only press animation must not return');
  mustNot('src/ui/Shell.tsx',/headerScaleX|headerScaleY|transform:showNativeActionGlass\?undefined:\[\{scaleX:/,

@@ -6,6 +6,7 @@ import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTin
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
+import {glassActionFeedbackMs} from './interactionMotion';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -205,8 +206,9 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const [expansion]=useState(()=>new Animated.Value(0));
  // Supported native GlassView owns its own tactile response; React Native owns
  // the hit box and layout. Retain the existing spring only for fallback surfaces.
- const {scale,shine,trigger,release,cancel,runAction}=usePressPop({queueActions:true,
-  nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
+ const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
+  minimumMs:glassActionFeedbackMs,nativeImmediate:canNativeGlass&&!reducedTransparency,
+  queueActions:true,nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
    if(held){setHeld(false);expansion.stopAnimation();expansion.setValue(0);}
   }});
  const grow=(expanded:boolean)=>{

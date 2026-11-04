@@ -11,6 +11,7 @@ import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
+import {glassActionFeedbackMs} from './interactionMotion';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
@@ -187,6 +188,9 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const router=useRouter();
+ // Queued fallback presses cannot dispatch a stale action after route change.
+ const latestHeaderPath=useRef(pathname);
+ useLayoutEffect(()=>{latestHeaderPath.current=pathname;},[pathname]);
  useAppearance();
  const reduceTransparency=useReduceTransparency();
  const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
@@ -231,10 +235,12 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const menuItems=getHeader(pathname)?.menuActions??[];
  const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  const consumedHeaderHold=useRef<HeaderAction|null>(null);
- // The existing glass press hook drives a complete action region and bloom.
- // The 44pt hitboxes and one continuous capsule retain stable dimensions.
- const {scale,shine,trigger,release,cancel}=usePressPop({
-  nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
+ // Reuse GlassControl's queued press lifecycle: a rapid tap must show the
+ // action-region spring and bloom before its navigation/modal unmounts it.
+ // Keep the 44pt hitbox and one native/fallback capsule geometrically stable.
+ const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
+  minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass,
+  queueActions:true,nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
  });
  const cancelRef=useRef(cancel);
  useEffect(()=>{cancelRef.current=cancel;},[cancel]);
@@ -242,7 +248,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const headerRegionScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.05],extrapolate:'clamp'});
+ const headerRegionScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.13],extrapolate:'clamp'});
  const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
   {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
@@ -298,12 +304,18 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    // A long hold never invokes an action on release or transforms the capsule.
    onPressOut={release}
    onTouchCancel={()=>{consumedHeaderHold.current=null;cancel();}}
-   onPress={()=>{release();if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;handle(action);}}
+   onPress={()=>{
+     if(Platform.OS==='ios'&&consumedHeaderHold.current===action)return;
+     // Web Share/clipboard require transient user activation: dispatch now,
+     // but keep the existing press release/settle animation running.
+     if(action==='share'){release();handle(action);return;}
+     runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);});
+    }}
    style={buttonStyle}>
    <Animated.View testID={'header-press-region-'+action} pointerEvents="none"
     style={{width:44,height:44,borderRadius:22,alignItems:'center',justifyContent:'center',
      transform:activeHeaderAction===action?[{scale:headerRegionScale}]:undefined}}>
-    {!showNativeActionGlass&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
+    {!showNativeActionGlass&&actions.length>1&&activeHeaderAction===action&&<Animated.View pointerEvents="none" testID={'header-action-shine-'+action}
      style={{position:'absolute',width:39,height:39,borderRadius:20,
       backgroundColor:pressOverlayFill,opacity:shine}}/>}
     <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
@@ -324,7 +336,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
       id:button.action,label:button.label,Icon:button.Icon
      }))}
      menuItems={menuItems} onAction={id=>handle(id as HeaderAction)}/>:
-    <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false}
+    <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={false} shine={actions.length===1?shine:undefined}
      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
       <Animated.View pointerEvents="auto" style={{position:'absolute',right:0,top:0,

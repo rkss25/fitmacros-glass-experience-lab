@@ -71,6 +71,17 @@ expectRejected('modal Check must keep its solid accent role',
  'src/ui/ModalPresentation.tsx','<GlassControl variant="solidAccent"',
  '<GlassControl variant="floating"',
  'blue Check must use native-tinted interactive glass');
+expectRejected('fallback glass must preserve the shared command dwell',
+ 'src/ui/GlassSurface.tsx','minimumMs:glassActionFeedbackMs,nativeImmediate:canNativeGlass&&!reducedTransparency',
+ 'minimumMs:0,nativeImmediate:canNativeGlass&&!reducedTransparency',
+ 'standalone glass must retain observable press dwell');
+expectRejected('browser share must keep synchronous user activation',
+ 'src/ui/Shell.tsx',"if(action==='share'){release();handle(action);return;}",
+ "if(action==='share'){runAction(()=>handle(action));return;}",
+ 'share must preserve immediate browser user activation');
+expectRejected('fallback header command must retain press dwell before a screen change',
+ 'src/ui/Shell.tsx','runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);})',
+ 'handle(action)', 'fallback header actions must wait for visible glass feedback');
 expectRejected('fallback header must animate the complete pressed region, not just its icon',
  'src/ui/Shell.tsx','const headerRegionScale=scale.interpolate(',
  'const headerGlyphScale=scale.interpolate(',
@@ -97,6 +108,10 @@ expectRejected('simulator PDF must use its shared print model',
  'const html=legacyPrintHtml(report)',
  'Simulator web and native must use one A4 report source');
 
+expectRejected('calendar header height must be preserved during alignment',
+ 'src/ui/ModalPresentation.tsx','const calendarHeaderHeight=60;',
+ 'const calendarHeaderHeight=52;',
+ 'floating calendar height must remain unchanged');
 expectRejected('native FixedModal must calculate its safe cover position',
  'src/ui/headerMaterialMath.ts','Math.max(safeTop+8,headerPillTop-1)',
  'Math.max(safeTop+8,headerPillTop+16)',

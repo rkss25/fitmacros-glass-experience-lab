@@ -71,3 +71,17 @@
 | Native bridge, animation hook, tabs, dates, domain | KEEP | No changes in follow-up; preserve the first correction |
 
 **Deletion manifest: none.** GitHub correction is a new fast-forward commit after the first published failure (never a force rewrite). Vercel READY and real platform acceptance need new evidence.
+
+## 4 November cross-modal screenshot correction ledger
+| Area | Action | Reason |
+| --- | --- | --- |
+| headerMaterialMath.ts / ModalPresentation.tsx | UPDATE SHARED GEOMETRY | 12pt FixedModal versus 20pt calendar spacing on the prior deployment was visually inconsistent; derive one 16pt fallback / 17pt native clearance through existing header geometry |
+| Shell.tsx | RESTORE SHARED PRESS LIFECYCLE | Header actions previously ran immediately with a 1.05 scale cap. Reuse queued usePressPop command dwell, 1.13 region growth and one-capsule material bloom for single action |
+| usePressPop / GlassControl / interactionMotion | REUSE + SMALL EXTENSION | Shared 190ms fallback dwell and correct native-versus-fallback timing; full-control material animation remains the canonical owner, without a second controller |
+| Native SwiftUI owner | KEEP / UNCHANGED | Real system-interactive single capsule; no synthetic motion or new glass buttons |
+| Header geometry/press regression contracts and UI parity validator | UPDATE | Catch independent modal clearance drift, missing runAction command dwell and weakened region scale |
+| Native tabs, calendars, data, production and dependencies | KEEP | Out of scope, unmodified |
+
+**Deletion manifest: none.** Rollback reference: initial screenshot-rejected main SHA d629bd9b901c20fdf7123a0dcefb5a35ba908b6b. Actual browser/mobile visual acceptance remains pending independent evidence.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.

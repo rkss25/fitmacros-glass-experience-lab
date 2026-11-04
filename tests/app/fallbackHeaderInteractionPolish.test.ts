@@ -8,6 +8,13 @@ const matte=readFileSync('src/ui/MatteAction.tsx','utf8');
 
 test('fallback header animates its full action region and bloom within one stable capsule',()=>{
  assert.match(shell,/const headerRegionScale=scale\.interpolate\(/);
+ assert.match(shell,/outputRange:\[1,1\.13\]/);
+ assert.match(shell,/queueActions:true/);
+ assert.match(shell,/minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass/);
+ assert.match(shell,/actions\.length>1&&activeHeaderAction===action/);
+ assert.match(shell,/runAction\(\(\)=>\{if\(latestHeaderPath\.current===pathname\)handle\(action\);\}\)/);
+ assert.match(shell,/if\(action==='share'\)\{release\(\);handle\(action\);return;\}/);
+ assert.match(shell,/shine=\{actions\.length===1\?shine:undefined\}/);
  assert.match(shell,/testID=\{'header-press-region-'\+action\}/);
  assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]/);
  assert.match(shell,/backgroundColor:pressOverlayFill,opacity:shine/);

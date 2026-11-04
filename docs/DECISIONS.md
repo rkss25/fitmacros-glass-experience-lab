@@ -29,3 +29,13 @@ See [audit and deletion manifest](RECOVERY_REPOSITORY_AUDIT_2026-11-02.md), [cur
 ## 4 November approved follow-up — measured clearance and coherent motion
 - Both modal header variants match visible shell-top and shell-side clearance using the shared header geometry rule with corner containment; 44pt hit targets and title centering are unchanged.
 - Fallback pill region, icon and glow respond together through usePressPop while the one capsule remains unchanged. Native SwiftUI continues to own the entire system glass response. This supersedes all earlier icon-only fallback directives. Physical-device parity and visual acceptance remain pending.
+
+## 4 November — approved screenshot-driven cross-modal parity correction
+- **Cross-modal visible clearance is now the shared constraint:** fallback FixedModal and calendar FloatingModal use 16pt top/side action clearance, native iOS versions use 17pt, with the same 44pt button size. Distinct shell corner roles remain approved. A previous implementation that independently matched each modal's axes (12pt FixedModal vs 20pt calendar) was user-rejected.
+- The fallback header must show a perceptible complete action-region spring/bloom before screen or modal changes: use existing queued usePressPop.runAction and a 1.13 scale target, while preserving the unscaled single capsule, stable hitboxes, current-route actions, and genuine SwiftUI system glass. Single-action fallback capsule uses its existing GlassSurface bloom, not a new separate button. No global new motion system or revised accent colors.
+
+- **Fallback press lifecycle refinement:** canonical interactionMotion.glassActionFeedbackMs = 190ms shared by GlassControl and the fallback header, using usePressPop.runAction. Supported iOS stays system-immediate, while unsupported/reduced-transparency iOS follows fallback dwell. Deferred header callbacks must not dispatch old-route commands after route change. This is a reuse of the existing press hook, not a new animation standard.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
+
+- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.

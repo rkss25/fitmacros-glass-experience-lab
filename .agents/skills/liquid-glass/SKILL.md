@@ -41,3 +41,12 @@ When Copy and Move menus differ, repair `NativeValueMenu` once; maintain the sam
 
 ## 4 November modal action geometry contract
 Modal X and Check controls retain 44pt layout/touch slots. Both FixedModal and calendar FloatingModal derive mirrored side clearance from visible shell-top clearance using modalHeaderSideInset(shellRadius,rowHeight,controlSize,topPadding), with an independent curved-corner containment floor. Native continuous and fallback circular shell roles stay unchanged. Rendered visual and physical-device checks are independent release gates.
+
+## 4 November cross-modal and fallback press parity
+A shared rule means matching **between** modal types as well as within each shell: FixedModal and calendar FloatingModal action clearance is 16pt fallback / 17pt native, with existing 44pt layout slots and respective circular/continuous curves. Use usePressPop.runAction to retain a visible fallback region/material press response before commands can unmount it. Scale 1.13, one capsule, no additional glass button backgrounds. Native SwiftUI header material/motion remains the real system's responsibility; do not alter it to simulate fallback.
+
+Fallback glass press visibility uses the 190ms interactionMotion token in the existing usePressPop for both standalone GlassControl and header action regions. Keep native iOS genuine system effects immediate; when iOS falls back, use the same visible dwell as web/Android. Route-guard delayed actions to prevent stale header dispatch.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
+
+- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.

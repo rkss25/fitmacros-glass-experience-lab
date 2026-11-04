@@ -5,8 +5,8 @@ import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effec
 /** Shared glass-only touch response: preserve an observable bloom on a quick tap.
  * Use runAction for navigation, dismissal and menu opening so the feedback is not
  * unmounted before users can see it. No vertical displacement or global shrink. */
-export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false,onRest}:{
- minimumMs?:number;nativeGrowth?:boolean;queueActions?:boolean;onRest?:()=>void;
+export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Platform.OS==='ios',queueActions=false,onRest}:{
+ minimumMs?:number;nativeGrowth?:boolean;nativeImmediate?:boolean;queueActions?:boolean;onRest?:()=>void;
 }={}){
  const [scale]=useState(()=>new Animated.Value(1));
  const [shine]=useState(()=>new Animated.Value(0));
@@ -53,7 +53,9 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,queueActions=false
  };
  // Native iOS already renders interactive glass feedback: do not delay the action itself.
  // Native iOS never waits on a JS synthetic timer for a glass or flat action.
- const remaining=()=>reduced.current||Platform.OS==='ios'?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
+ // Supported iOS system glass stays immediate. iOS reduced-transparency /
+ // older unlinked glass falls back to the same observable dwell as web/Android.
+ const remaining=()=>reduced.current||nativeImmediate?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
  const release=()=>{
   if(!pressedAt.current)return;
   if(releaseTimer.current)clearTimeout(releaseTimer.current);

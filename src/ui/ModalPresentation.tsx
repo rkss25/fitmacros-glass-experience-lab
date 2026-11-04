@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,useHeaderPillBounds} from './headerMaterialMath';
+import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -146,8 +146,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
  const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
  const calendarHeaderHeight=60;
- const calendarHeaderTopPadding=12;
- const calendarHeaderInset=modalHeaderSideInset(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding);
+ const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
+ const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,44,calendarHeaderTopPadding);
+ const calendarHeaderInset=modalHeaderSideInset(calendarRadius,
+  calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,44,
+  calendarHeaderTopPadding+calendarHeaderVertical.top);
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
@@ -165,6 +168,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
      <View testID="floating-calendar-header" style={{height:calendarHeaderHeight,flexDirection:'row',
+       paddingTop:calendarHeaderVertical.top,paddingBottom:calendarHeaderVertical.bottom,
       alignItems:'center',justifyContent:'space-between',gap:10}}>
       <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
        style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
@@ -320,9 +324,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
  const headerActionSize=44;
- // For a 44pt action, the 68pt fallback header has 12pt top clearance
- // (78pt native header: 17pt); use that clearance on both sides.
- const headerSideInset=modalHeaderSideInset(topRadius,headerHeight,headerActionSize);
+ // Align the existing 68pt fallback/78pt native row without changing its
+ // height or the sheet's absolute, measured cover position.
+ const headerVertical=modalHeaderVerticalPadding(Platform.OS==='ios',headerHeight,headerActionSize);
+ const headerSideInset=modalHeaderSideInset(topRadius,
+  headerHeight-headerVertical.top-headerVertical.bottom,headerActionSize,headerVertical.top);
  const contentInset=headerHeight+16;
  const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
  return <>
@@ -364,6 +370,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         strength={scrollBlurStrength(blurOffset,0,24)}/>
       <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
+        paddingTop:headerVertical.top,paddingBottom:headerVertical.bottom,
        paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
        <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
         <X color={colors.ink} size={21}/>

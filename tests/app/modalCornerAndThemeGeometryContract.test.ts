@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fixedModalTop,modalHeaderSideInset,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset} from '../../src/ui/headerMaterialMath';
+import {fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,MODAL_FALLBACK_ACTION_CLEARANCE,CALENDAR_HEADER_TOP_PADDING,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset} from '../../src/ui/headerMaterialMath';
 import {applyAppearancePalette,colors,cardFill,fixedModalFill,fixedModalCardFill,nutrientColors,mealColors} from '../../src/ui/tokens';
 
 const source=(path:string)=>readFileSync(path,'utf8');
@@ -27,21 +27,37 @@ test('both modal X and Check controls have mirrored insets and 44-point touch ge
  const modal=source('src/ui/ModalPresentation.tsx');
  // Clearance is measured from the visible sheet boundary to the button,
  // not inferred from its corner radius alone. Both axes must agree.
- assert.equal(modalHeaderSideInset(34,68,44),12); // fallback: (68-44)/2
- assert.equal(modalHeaderSideInset(34,78,44),17); // iOS: (78-44)/2
- assert.equal(modalHeaderSideInset(44,60,44,12),20); // calendar: 12+(60-44)/2
- assert.equal(modalHeaderSideInset(39,60,44,12),20);
- assert.ok(modalHeaderSideInset(34,68,44)>0);
+ // Two different shell curves, but the SAME clearance on each platform.
+ // 44pt hit boxes do not grow or move in their layout slots.
+ assert.equal(CALENDAR_HEADER_TOP_PADDING,12);
+ assert.equal(MODAL_FALLBACK_ACTION_CLEARANCE,16);
+ assert.deepEqual(modalHeaderVerticalPadding(false,68),{top:8,bottom:0});
+ assert.deepEqual(modalHeaderVerticalPadding(true,78),{top:0,bottom:0});
+ assert.deepEqual(modalHeaderVerticalPadding(false,60,44,12),{top:0,bottom:8});
+ assert.deepEqual(modalHeaderVerticalPadding(true,60,44,12),{top:0,bottom:6});
+ assert.equal(modalHeaderSideInset(34,68-8,44,8),16);
+ assert.equal(modalHeaderSideInset(39,60-8,44,12),16);
+ assert.equal(modalHeaderSideInset(44,60-8,44,12),16);
+ assert.equal(modalHeaderSideInset(34,78,44),17);
+ assert.equal(modalHeaderSideInset(39,60-6,44,12),17);
+ assert.equal(modalHeaderSideInset(44,60-6,44,12),17);
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
- assert.match(modal,/modalHeaderSideInset\(topRadius,headerHeight,headerActionSize\)/);
- // A static Vercel TypeScript gate caught a use-before-initialization regression.
+ assert.match(modal,/modalHeaderVerticalPadding\(Platform\.OS==='ios',headerHeight,headerActionSize\)/);
+ assert.match(modal,/headerHeight-headerVertical\.top-headerVertical\.bottom,headerActionSize,headerVertical\.top/);
+ assert.match(modal,/modalHeaderVerticalPadding\(Platform\.OS==='ios',calendarHeaderHeight,44,calendarHeaderTopPadding\)/);
+ assert.match(modal,/calendarHeaderHeight-calendarHeaderVertical\.top-calendarHeaderVertical\.bottom,44/);
+ assert.match(modal,/paddingTop:headerVertical\.top,paddingBottom:headerVertical\.bottom/);
+ assert.match(modal,/paddingTop:calendarHeaderVertical\.top,paddingBottom:calendarHeaderVertical\.bottom/);
+ assert.match(modal,/const calendarHeaderHeight=60/);
+ // Both shell heights and the measured fixed-sheet top remain unchanged.
+ // Previous corrective typecheck failure: dimensions must be declared before inset.
  const rowDeclaration=modal.indexOf("const headerHeight=Platform.OS");
  const sizeDeclaration=modal.indexOf("const headerActionSize=44");
  const insetDeclaration=modal.indexOf("const headerSideInset=modalHeaderSideInset(");
  assert.ok(rowDeclaration>=0&&sizeDeclaration>=0&&insetDeclaration>=0);
  assert.ok(rowDeclaration<insetDeclaration&&sizeDeclaration<insetDeclaration,
   'header row dimensions must be declared before the shared geometry is evaluated');
- assert.match(modal,/modalHeaderSideInset\(calendarRadius,calendarHeaderHeight,44,calendarHeaderTopPadding\)/);
+ assert.match(modal,/calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING/);
  assert.match(modal,/paddingTop:calendarHeaderTopPadding/);
  assert.match(modal,/paddingHorizontal:calendarHeaderInset/);
  assert.match(modal,/const headerActionSize=44/);

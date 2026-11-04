@@ -19,3 +19,12 @@
 - Preserve identical content, data values, snapshot/nutrition math, action semantics and state across web, mobile web, installed PWA, Android and native iOS, except OS-supported rendering/native gestures.
 - Native glass is system-drawn, not hand-highlighted. Preserve 44pt touch targets where possible, safe areas, Reduce Motion/Transparency, dark mode, focus and VoiceOver. No new warnings in touched components.
 - Require before/after positive/negative source checks and actual native/device/browser screenshots or interaction tests when available. User visual acceptance is separate from build passes.
+
+## 4 November latest source-of-truth refinement
+FixedModal and Go to Date FloatingModal must have **equal rendered shell-to-action clearance on each platform**, rather than separately balanced insets. Current target: fallback 16pt (both axes/both shells), native iOS 17pt, 44pt actions untouched. The fallback header uses queued usePressPop action dispatch, full 1.13 pressed action-region response and existing single-capsule material bloom; no whole-header press scale or extra glass buttons. Actual iPhone/web/Android rendered acceptance remains independent of source review.
+
+The shared source timing is 190ms minimum fallback glass feedback before action dispatch; single- and multi-action headers use the same hook as GlassControl. Supported iOS system glass is immediate, but iOS fallback is not exempt from the fallback press lifecycle. Deferred header action callbacks are route-guarded. Physical-device parity is still pending.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
+
+- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.

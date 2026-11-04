@@ -5,12 +5,18 @@ const src=(path:string)=>readFileSync(path,'utf8');
 
 test('fallback glass grows and shines instead of moving vertically',()=>{
  const hook=src('src/ui/usePressPop.ts');
+ const motion=src('src/ui/interactionMotion.ts');
+ assert.match(motion,/export const glassActionFeedbackMs=190/);
  const glass=src('src/ui/GlassSurface.tsx');
  const shell=src('src/ui/Shell.tsx');
  assert.match(hook,/scale/);
  assert.match(hook,/shine/);
  assert.doesNotMatch(hook,/translateY|\blift\b/);
  assert.match(glass,/shine=\{shine\}/);
+ assert.match(glass,/minimumMs:glassActionFeedbackMs,nativeImmediate:canNativeGlass&&!reducedTransparency/);
+ assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
+ assert.match(hook,/nativeImmediate=Platform\.OS==='ios'/);
+ assert.match(hook,/reduced\.current\|\|nativeImmediate\?0:/);
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
  assert.match(glass,/scale:wide\?subtleScale:scale/);
  assert.doesNotMatch(shell,/translateY:plusLift|translateY:lift/);

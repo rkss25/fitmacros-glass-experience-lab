@@ -61,6 +61,19 @@ export function modalHeaderSideInset(shellRadius:number,rowHeight:number,control
 }
 export const FIXED_MODAL_HEADER_HEIGHT=68;
 export const IOS_FIXED_MODAL_HEADER_HEIGHT=78;
+/** One cross-modal optical clearance, without changing either modal's height.
+ * For native iOS we retain the existing 17pt clearance from the 78pt row.
+ * Asymmetric *internal* padding centers controls at the same clearance
+ * in both FixedModal and calendar FloatingModal, with stable 44pt hitboxes.
+ */
+export const MODAL_FALLBACK_ACTION_CLEARANCE=16;
+export const CALENDAR_HEADER_TOP_PADDING=12;
+export function modalHeaderVerticalPadding(ios:boolean,rowHeight:number,controlSize=44,externalTopPadding=0){
+ const target=ios?centeredHeaderOffset(IOS_FIXED_MODAL_HEADER_HEIGHT,controlSize):MODAL_FALLBACK_ACTION_CLEARANCE;
+ const unadjusted=externalTopPadding+centeredHeaderOffset(rowHeight,controlSize);
+ const correction=2*(target-unadjusted);
+ return {top:Math.max(0,correction),bottom:Math.max(0,-correction)};
+}
 
 export function scrollBlurStrength(offset:number,threshold=12,travel=60):number{
  if(!Number.isFinite(offset)||!Number.isFinite(threshold)||!Number.isFinite(travel)||travel<=0)return 0;

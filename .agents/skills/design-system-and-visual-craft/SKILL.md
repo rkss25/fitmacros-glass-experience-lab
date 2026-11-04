@@ -46,3 +46,8 @@ Native iOS uses Apple's continuous curve only on FixedModal and FloatingModal ou
 
 ## 4 November approved glass feedback and modal clearance
 All fallback floating GlassControl buttons scale their visible material, icon and bloom together through usePressPop. Inside the shared fallback header capsule, only the pressed 44pt region scales, not the glyph alone or the capsule itself; the region includes its optical bloom. Supported iOS SwiftUI glass stays system rendered and interactive without synthetic overlays. Modal X/Check side clearance derives from their actual top clearance and outer corner geometry, not unrelated radius/2 padding. Preserve 44pt targets, theme colors and unchanged content semantics. Rendered/device/a11y parity is NOT TESTED until actual evidence exists.
+
+## Screenshot-driven modal header / glass feedback parity — 4 November
+Match X/Check **cross-modal** shell clearance: 16pt for both fallback modals; 17pt for both native iOS modal shells, using existing modalHeaderSideInset math and corner limits. When an action dispatch immediately hides its visual feedback, retain the existing usePressPop.runAction dwell rather than layering a second animation owner. Shared capsule and 44pt hitbox geometry remain static. Optical pressed-frame acceptance requires actual screenshot/video evidence.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.

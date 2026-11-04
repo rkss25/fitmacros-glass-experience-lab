@@ -32,3 +32,12 @@
 
 ## 4 November applied corrective authority
 FixedModal and calendar FloatingModal match visible button side and top clearances via the same header geometry rule including curved corner safety. Native continuous curves remain exclusive to outer modal shells and fallback surfaces stay circular. The iOS SwiftUI header's single interactive glass capsule remains system owned; fallback action regions scale coherently without moving the shared capsule or 44pt hit areas. The earlier icon-only fallback press instruction is superseded by this approved ticket. Real browser/device/accessibility verification remains separately required.
+
+## 4 November latest user screenshot clarification
+The cross-modal action clearance contract is equal 16pt fallback / 17pt native, not merely side=top within each different modal. Retain the 44pt actions and measured sheet top. Fallback header actions must use shared usePressPop.runAction and the full 1.13 pressed-region motion/bloom; the one capsule is never scaled. The native SwiftUI interactive glass implementation is unchanged and system-owned.
+
+Source-level motion ownership: usePressPop with the shared 190ms fallback token drives both full GlassControl and header-region visible press. Native system glass remains immediate, iOS fallback follows the same dwell as other fallback environments, and deferred header commands are route-guarded. This does not authorize new motion components.
+
+- **Height preservation clarification:** This correction does not resize either modal. Fixed and calendar headers retain their original 68/78pt and 60pt layout heights; shared vertical-padding math moves the action row inside those existing bounds. No arbitrary viewport translation or shell offset was introduced.
+
+- **Browser user-activation exception:** Share/clipboard are dispatched synchronously on tap to preserve browser transient activation; their existing press-release feedback still settles. Other fallback header actions use queued 190ms visible press feedback. Native SwiftUI actions remain system-owned and immediate. This exception is deliberate and must not become a second animation owner.

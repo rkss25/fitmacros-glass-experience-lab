@@ -1,6 +1,8 @@
 import {Platform,type ViewStyle} from 'react-native';
 // Preserve immediate response, but never globally shrink a row, card or control.
 export type PressKind='icon'|'control'|'row'|'card'|'selection';
+/** Minimum visible glass press on fallback before a command can dismiss its owner. */
+export const glassActionFeedbackMs=190;
 /** Canonical route and modal transition ownership.
  * Different presentation roles keep distinct motion, but every consumer of
  * a role uses these same presets. Native platform navigation retains push/pop.
