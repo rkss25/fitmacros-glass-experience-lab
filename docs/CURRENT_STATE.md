@@ -29,3 +29,9 @@
 - Keep any suspected mismatch as a finding, not a silent rollback or change during governance cleanup.
 - [Current preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md) and [handoff](HANDOFF.md) own the present contract and follow-up.
 - Historical daily status and release chronology are [archived intact](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md). Earlier source checkpoints remain in Git history.
+
+## 6 November — header-only corrective source candidate
+- Latest user-approved header-only correction targets visible fallback feedback and clipping, not navigation/modal/date/theme redesign. Fallback single-action header now scales one full existing glass material (icon, bloom, rim and halo) with overflow visible and a stationary 44pt hitbox. Four-action grouped header uses a 38pt inner animated visual, which remains within 44pt at 1.13x; the shared group capsule stays fixed.
+- Fallback menu ownership now follows actual material availability: supported native SwiftUI uses its original system Menu; reduced-transparency/unavailable native glass uses the same RN popup as web/Android. Functional menu toggling handles rapid taps and route changes cancel queued stale press feedback; browser Share is still synchronous.
+- The browser route regression test now expects only **current-route** actions on Logs, Insights, Library and Outlook, and checks the single/grouped fallback overflow bounds. The native SwiftUI header, navigation and modal code are unchanged.
+- These are source-implementation claims; full npm tests and Vercel verification require separately observed results. Browser press-frame, native physical device, Android and user visual acceptance remain **NOT TESTED/PENDING** until recorded.

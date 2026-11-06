@@ -19,7 +19,8 @@ test('header capsule is compact, vertically offset with the shared title, and ke
  assert.match(shell,/buttons\.map\(renderButton\)/);
  assert.doesNotMatch(shell,/compactAction|renderCompact|headerHoldLabel|SMALL_PILL_WIDTH/);
  assert.match(shell,/headerTitlePresentation\(motionState.title\)/);
- assert.match(shell,/consumedHeaderHold\.current===action/);
+ assert.doesNotMatch(shell,/consumedHeaderHold|onLongPress=\{Platform\.OS==='ios'/);
+  assert.match(shell,/const menuOpen=!showNativeActionGlass&&/);
 });
 
 test('native bottom tabs own iOS navigation and preserve system-owned Plus action',()=>{

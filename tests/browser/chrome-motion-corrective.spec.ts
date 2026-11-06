@@ -1,23 +1,50 @@
 import {test,expect} from './support/fixtures';
 
-test('the top-action glass pill keeps one DOM instance across all four screens',async({page},testInfo)=>{
+test('one persistent pill shows the correct actions for each current route',async({page},testInfo)=>{
  test.skip(testInfo.project.name!=='mobile','Mobile navigation controls');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const pill=page.getByTestId('header-action-pill');
+ const nav=page.getByTestId('floating-bottom-nav').filter({visible:true}).last();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
- await pill.evaluate(node=>node.setAttribute('data-instance-proof','persisted'));
- await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Insights',exact:true}).click();
- await expect(pill).toHaveAttribute('data-instance-proof','persisted');
- await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
- await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Library',exact:true}).click();
- await expect(pill).toHaveAttribute('data-instance-proof','persisted');
- await expect(pill.getByRole('button',{name:'Settings'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Share'})).toBeVisible();
- await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
- await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Outlook',exact:true}).click();
+ await pill.evaluate(node=>node.setAttribute('data-instance-proof','persisted'));
+ await nav.getByRole('button',{name:'Insights',exact:true}).click();
  await expect(pill).toHaveAttribute('data-instance-proof','persisted');
- await page.getByTestId('floating-bottom-nav').filter({visible:true}).last().getByRole('button',{name:'Food Log',exact:true}).click();
+ await expect(pill.getByRole('button',{name:'Edit widgets'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Notifications'})).toHaveCount(0);
+ await nav.getByRole('button',{name:'Library',exact:true}).click();
+ await expect(pill).toHaveAttribute('data-instance-proof','persisted');
+ await expect(pill.getByRole('button',{name:'Create in Library'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Share'})).toHaveCount(0);
+ await nav.getByRole('button',{name:'Outlook',exact:true}).click();
+ await expect(pill).toHaveAttribute('data-instance-proof','persisted');
+ await expect(pill.getByRole('button',{name:'Configure Outlook'})).toBeVisible();
+ await nav.getByRole('button',{name:'Food Log',exact:true}).click();
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Edit widgets'})).toHaveCount(0);
+});
+test('fallback multi-action feedback fits inside the capsule without clipping',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile fallback');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const pill=page.getByTestId('header-action-pill');
+ const region=page.getByTestId('header-press-region-notifications');
+ await expect(pill).toHaveCSS('overflow','hidden');
+ const pillBox=await pill.boundingBox();
+ const regionBox=await region.boundingBox();
+ expect(pillBox).not.toBeNull();
+ expect(regionBox).not.toBeNull();
+ expect(regionBox!.height).toBeLessThanOrEqual(Math.floor(pillBox!.height/1.13));
+ expect(regionBox!.width).toBe(regionBox!.height);
+});
+test('fallback single action keeps the full glass material free to grow',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile fallback');
+ await page.goto('/');await page.getByTestId('demo-enter').click();
+ const nav=page.getByTestId('floating-bottom-nav').filter({visible:true}).last();
+ await nav.getByRole('button',{name:'Insights',exact:true}).click();
+ const pill=page.getByTestId('header-action-pill');
+ await expect(pill).toHaveCSS('overflow','visible');
+ await expect(pill.getByTestId('header-fallback-material')).toBeVisible();
+ await expect(pill.getByRole('button',{name:'Edit widgets'})).toBeVisible();
 });
 test('top diffusion is absent at rest, gradually appears under scroll, and stays subtle',async({page},info)=>{
  test.skip(info.project.name!=='mobile','Mobile chrome');

@@ -82,10 +82,30 @@ expectRejected('browser share must keep synchronous user activation',
 expectRejected('fallback header command must retain press dwell before a screen change',
  'src/ui/Shell.tsx','runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);})',
  'handle(action)', 'fallback header actions must wait for visible glass feedback');
-expectRejected('fallback header must animate the complete pressed region, not just its icon',
- 'src/ui/Shell.tsx','const headerRegionScale=scale.interpolate(',
- 'const headerGlyphScale=scale.interpolate(',
- 'fallback action must grow its whole control region');
+expectRejected('grouped fallback feedback cannot grow beyond the clipped capsule',
+ 'src/ui/Shell.tsx','Math.floor(HEADER_ACTION_PILL_HEIGHT/1.13)',
+ 'HEADER_ACTION_PILL_HEIGHT',
+ 'grouped fallback growth must fit the clipped 44pt capsule');
+expectRejected('single action must animate the whole material',
+ 'src/ui/Shell.tsx',"testID=\"header-fallback-material\"",
+ "testID=\"header-fallback-region\"",
+ 'single fallback action must have a complete glass-material animation owner');
+expectRejected('single fallback material must not be clipped',
+ 'src/ui/Shell.tsx',"overflow:showNativeActionGlass||actions.length===1?'visible':'hidden'",
+ "overflow:showNativeActionGlass?'visible':'hidden'",
+ 'single fallback capsule must not be clipped');
+expectRejected('fallback iOS must not reuse native menus inside imitation glass',
+ 'src/ui/Shell.tsx','const menuOpen=!showNativeActionGlass&&',
+ "const menuOpen=Platform.OS!=='ios'&&",
+ 'the RN popup must be used by all fallback platforms');
+expectRejected('rapid popup taps must toggle from current state',
+ 'src/ui/Shell.tsx','setMenuState(current=>({route:pathname,open:current.route===pathname?!current.open:true}))',
+ 'setMenuState({route:pathname,open:!menuOpen})',
+ 'rapid fallback taps must toggle from the latest menu state');
+expectRejected('route changes must clear lingering glass presses',
+ 'src/ui/Shell.tsx','if(!showNativeActionGlass)cancelRef.current();',
+ 'if(showNativeActionGlass)cancelRef.current();',
+ 'route changes must restore pending header feedback');
 expectRejected('fallback menu rows must retain canonical matte pressed behavior',
  'src/ui/Shell.tsx','menuItems.map(action=><MatteAction',
  'menuItems.map(action=><Pressable',

@@ -1,6 +1,6 @@
 # Glass Lab — Current cleanup and preservation ledger
 
-**Scope:** 4 November 2026, governance-only reconciliation on top of pinned GitHub main `aebf4e7449b66082a0d186ba7125a0b46c9eb005`. Explicit user request: preserve latest implementation across sessions; do not blindly delete or roll back current UI code. This is a decision ledger, not authority for automatic code cleanup.
+**Historical scope:** 4 November 2026, governance-only reconciliation on top of pinned GitHub main `aebf4e7449b66082a0d186ba7125a0b46c9eb005`. Explicit user request: preserve latest implementation across sessions; do not blindly delete or roll back current UI code. This is a decision ledger, not authority for automatic code cleanup.
 
 ## Classification of this batch
 
@@ -30,3 +30,17 @@
 Deletion manifest: **NONE**. No production code changes, no native UI rewrite, no .claude mirror, no new hosted workflows. Before publishing verify an exact one-parent detached candidate and compare changed-file list; flag any file under `app/`, `src/`, `modules/`, native/ or upstream workflow skills as an unauthorized scope change. Exact source baseline and original Git blobs provide rollback. Tests and Vercel/native/user acceptance are independently classified.
 
 Prior complete ledger/recovery incident chronology: [historical snapshots](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).
+
+## 6 November — header corrective change ledger (latest user-authorized batch)
+
+| Classification | File / owner | Justification |
+| --- | --- | --- |
+| CORRECT | `src/ui/Shell.tsx` | Fix group press clipping with 38pt visual, single complete glass growth, fallback iOS menu drift, rapid toggle stale state and route-press reset using shared existing owners |
+| KEEP | `src/ui/NativeAdaptiveHeader.ios.tsx`, `src/ui/GlassSurface.tsx`, `src/ui/usePressPop.ts`, `src/ui/interactionMotion.ts`, `src/ui/NativeActionMenu.tsx` | Proven native system capsule and canonical fallback/material/press primitives preserved; no new animation implementation |
+| KEEP historical helper | `src/ui/NativeHeaderMenu.tsx` | No longer mounted by the Shell fallback path; retained without speculative deletion pending future explicit cleanup audit |
+| UPDATE regression coverage | Fallback/native header source contract tests; browser header route/motion spec; existing parity validator | Replace obsolete icon/44pt overscale and previous-route action expectations; guard native menu, fallback press geometry and recovery |
+| UPDATE active docs | CURRENT_STATE, DECISIONS, HANDOFF, QUALITY_GATES, shared UI/engineering contracts, preservation register and liquid-glass skill | One current distinction between single whole-control growth and grouped region-only growth; record device gates honestly |
+| KEEP / NO TOUCH | Native tabs, date, modal shells/geometry, theme tokens, food/domain, packages, protected Workflow A/B skills, `fitmacros-prod` | Not authorized by this header-only batch |
+| DELETE | **NONE** | No unrelated or unverified source deletion |
+
+Rollback reference: pinned start `69284c7d688b4a947d7c58e985be70c029c5871e`. No prior published commit is rewritten. All gate statuses must be reported independently at the exact published GitHub and Vercel SHAs; this ledger alone does not claim rendered or device acceptance.

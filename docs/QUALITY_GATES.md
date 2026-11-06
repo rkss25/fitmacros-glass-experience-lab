@@ -28,3 +28,10 @@ Measure rendered FixedModal and FloatingModal X/Check side/top gaps, title cente
 ## Historical and reproducibility policy
 
 The complete former quality-gate log, including old failed deployments and superseded geometry rules, is [preserved verbatim](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md). No prior failed test is relabeled PASS. New governance and source checks cannot substitute for native or rendered interaction evidence.
+
+## 6 November — focused header motion correction gates
+- **Grouped fallback:** 44pt common capsule retains its original width morph and clipping for shape integrity; the inner visual is `Math.floor(44 / 1.13) = 38pt`, so the scaled region fits without clipping. No individual standalone glass capsules, no icon-only growth, stable 44pt Pressable.
+- **Single fallback:** the entire original glass-material/rim/halo/icon/bloom scales coherently at 1.13x, within a wrapper with visible overflow. Its layout slot and hitbox do not change. Feedback is restricted to the current route/action, and cancel/reset runs on route or material-owner changes.
+- **Menus:** supported native iOS only uses system SwiftUI Menu inside the system capsule; reduced-transparency iOS joins web/Android fallback RN popup. No hybrid native MenuView nested in fallback controls. Functional open/close state prevents rapid queued taps reopening a stale menu. Share/clipboard remain immediate to preserve browser user activation.
+- **Browser checks:** Logs 4 actions, Insights edit, Outlook configure, Library create; one persistent host; old-route actions absent; single capsule overflow visible, grouped region bounded; tapped, released and interrupted states, first-tap and repeated-tap recovery. Record light/dark, 320–560pt widths, Reduce Motion, PWA, Android and native device separately.
+- Distinguish source regex / TypeScript / ESLint / unit / Playwright / Vercel READY / physical iPhone and user visual acceptance. Unexecuted gates = NOT TESTED. Regression tests must not revive obsolete cross-route actions.

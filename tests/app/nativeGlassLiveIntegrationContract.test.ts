@@ -25,6 +25,7 @@ test('Plus and header glass remain independent actions with native fallback',()=
  assert.match(readFileSync('app/(main)/log.tsx','utf8'),/logging.openAfterTabReturn\(\)/);
  assert.match(plus,/onLongPress=\{\(\)=>\{consumedHold.current=true;\}\}/);
  assert.match(plus,/interactive=\{!disabled\}/);
- assert.match(shell,/consumedHeaderHold.current===action/);
+ assert.doesNotMatch(shell,/consumedHeaderHold|onLongPress=\{Platform\.OS==='ios'/);
+  assert.match(shell,/const menuOpen=!showNativeActionGlass&&/);
  assert.match(src('src/ui/GlassSurface.tsx'),/useReduceTransparency/);
 });

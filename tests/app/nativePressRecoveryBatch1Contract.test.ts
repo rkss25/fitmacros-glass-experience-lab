@@ -32,10 +32,12 @@ test('glass actions retain native material, bounded growth and interruption reco
  assert.match(plus,/<NativeLiquidButton testID=\{testID\}/);
  assert.match(plus,/onTouchCancel=\{\(\)=>\{cancel\(\);consumedHold\.current=false;/);
  assert.match(source('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]/);
+ assert.match(shell,/transform:actions\.length>1&&activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]:undefined/);
+  assert.match(shell,/transform:actions\.length===1&&activeHeaderAction===actions\[0\]\?\[\{scale:headerRegionScale\}\]:undefined/);
  assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
  assert.doesNotMatch(plus,/smallNativeGrowth/);
- assert.match(shell,/onTouchCancel=\{\(\)=>\{consumedHeaderHold\.current=null;cancel\(\);\}\}/);
+ assert.match(shell,/onTouchCancel=\{cancel\}/);
+  assert.doesNotMatch(shell,/consumedHeaderHold/);
  assert.doesNotMatch(shell,/opacity:showNativeActionGlass\?0/);
 });
 test('Batch 1 leaves navigation, period design and native dependency boundaries intact',()=>{

@@ -3,18 +3,16 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('native ellipsis is a SwiftUI-backed Menu with a bounded trigger inside existing glass',()=>{
- const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
- assert.match(native,/import \{NativeActionMenu\} from '.\/NativeActionMenu'/);
- assert.match(native,/<NativeActionMenu/);
- assert.match(native,/testID="native-header-context-menu-trigger"/);
- assert.match(native,/style=\{\{width:44,height:44,/);
- assert.doesNotMatch(native,/<GlassSurface|<Modal|<Animated.View|glassEffect/);
- assert.match(shell,/\(action==='more'\|\|action==='create'\)&&Platform.OS==='ios'\?/);
- assert.match(shell,/<NativeHeaderMenu key=\{action\} items=\{menuItems\} trigger=\{action==='create'\?'create':'more'\}\/>/);
+test('supported native iOS owns the SwiftUI ellipsis inside exactly one glass capsule',()=>{
+ const shell=src('src/ui/Shell.tsx');
+ const swift=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/glassEffect\(\{shape:'capsule'/);
- assert.doesNotMatch(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/GlassEffectContainer/);
+ assert.match(swift,/<Menu key=\{item\.id\} label=\{glyph\}/);
+ assert.match(swift,/menuStyle\('button'\),menuIndicator\('hidden'\)/);
+ assert.match(swift,/glassEffect\(\{shape:'capsule'/);
+ assert.equal((swift.match(/glassEffect\(/g)||[]).length,1);
+ assert.doesNotMatch(swift,/GlassEffectContainer|buttonStyle\('glass'\)/);
+ assert.doesNotMatch(shell,/<NativeHeaderMenu key=\{action\}/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
  const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
@@ -32,12 +30,13 @@ test('native action list follows header registration and retains original behavi
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });
-test('non-iOS keeps the existing React Native contextual popup',()=>{
+test('all fallback platforms including reduced-transparency iOS use the same React Native popup',()=>{
  const shell=src('src/ui/Shell.tsx');
- assert.match(shell,/const menuOpen=Platform.OS!=='ios'&&/);
+ assert.match(shell,/const menuOpen=!showNativeActionGlass&&/);
  assert.match(shell,/testID="header-context-menu"/);
  assert.match(shell,/<GlassSurface radius=\{radii.floating\} variant="popup"/);
  assert.match(shell,/menuItems\.map\(action=><MatteAction/);
  assert.match(shell,/kind="row" surface="floating" feedback="darken"/);
  assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\);action\.onPress\(\)/);
+ assert.match(shell,/setMenuState\(current=>\(\{route:pathname,open:current\.route===pathname\?!current\.open:true\}\)\)/);
 });

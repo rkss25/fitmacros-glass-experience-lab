@@ -16,13 +16,15 @@
 - Fallback floating and header-action region motion uses one usePressPop owner and shared 190ms feedback; native system glass motion is untouched, browser Share retains synchronous activation.
 - FoodNoms neutral surfaces + fitmacros blue accent; domain/nutrition/copy snapshots stable. **These are source-level outcomes; user still needs to accept rendered visuals.**
 
-## Governance cleanup authorized in this task
+## 6 November — active header-only corrective scope
 
-- Strengthen existing repo-audit-and-cleanup skill; no new skill/agent roles or new workflow.
-- Reconcile instruction precedence and source-to-decision register. Clean active docs while preserving original governance chronology in [immutable historical Git-backed snapshots](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).
-- Mark selected older modal/navigation/native/docs as historical evidence, not new binding authority. Update product/architecture links.
-- Introduce governance consistency check and regression tests using existing npm scripts; do not touch app source, theme tokens, dependency versions, Firebase, native code or `fitmacros-prod`.
-- If a current source discrepancy is found, record it; do not silently fix UI during docs cleanup.
+**Pinned starting main:** `69284c7d688b4a947d7c58e985be70c029c5871e` (the previously verified governance cleanup). The older governance-only cleanup has completed and its historical evidence remains under `docs/GOVERNANCE_RECONCILIATION_2026-11-04.md`. This corrective implementation is separately user-authorized.
+
+- Preserve the one native SwiftUI system-owned interactive glass capsule, native Menu, five native tabs, current route registration and all modal/date/theme/domain behavior. Do not replace native glass or modify `fitmacros-prod`.
+- Fallback **single** header action scales the existing whole glass material, including icon/rim/bloom/halo, without altering its 44pt hit slot. Fallback **multi-action** header scales a 38pt icon+bloom visual (38 × 1.13 ≤ 44) inside the stationary clipped shared capsule. No extra glass button background or permanent gray disk.
+- Use existing `usePressPop`/190ms lifecycle. On route or material owner change cancel old feedback and deferred commands. Browser Share remains synchronous. Functional menu toggles prevent rapid-tap stale state; unavailable/reduced-transparency iOS joins the same RN fallback popup as web/Android while supported native iOS keeps its SwiftUI Menu.
+- Source tests updated, including browser route assertions that remove old-route controls on route changes. Do not restore obsolete browser fixture assertions simply to make tests green.
+- Validate the complete detached Workflow A candidate before one guarded non-force main publication. Verify final exact-SHA Vercel status. No dependency, native, tabs, modal or domain code changes.
 
 ## Outstanding acceptance
 
