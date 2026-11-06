@@ -21,7 +21,7 @@
 - **P1 navigation:** Keep actual current 5-tab iOS owner (Logs/Insights/+/Outlook/Library). Old 4-tab/detached Plus/More descriptions are not active authority.
 - **P1 modals:** Keep measured-header FixedModal and separate calendar FloatingModal. Do not restore old percentage-based height or header-concealment rules.
 - **P1 native glass:** Keep one real SwiftUI capsule and system tabs; do not add independent native glass bubbles or manually drawn optical substitutes.
-- **P2 motion/neutral palette:** Preserve current fallback region motion and blue accent. Older green theme/whole-header glass scaling is historical.
+- **P2 motion/neutral palette:** Preserve the approved **whole fallback header capsule** growth and full-surface glow, current fitmacros blue accent and neutral palette. Older **fake native** glass treatments and per-icon fallback glow designs are historical; no speculative deletion.
 - **P2 build/setup:** Expo SDK 58 is current; old SDK 57 setup instructions need explicit historical guard, not blind execution.
 - **P2 provenance:** Older audits, implementation plans and source checklists remain findable and citable as history.
 
@@ -35,11 +35,11 @@ Prior complete ledger/recovery incident chronology: [historical snapshots](archi
 
 | Classification | File / owner | Justification |
 | --- | --- | --- |
-| CORRECT | `src/ui/Shell.tsx` | Fix group press clipping with 38pt visual, single complete glass growth, fallback iOS menu drift, rapid toggle stale state and route-press reset using shared existing owners |
+| CORRECT | `src/ui/Shell.tsx` | Replace the rejected 38pt pressed-icon wrapper and static grouped capsule with one animated whole visual capsule, full-surface glow and separate stationary 44pt hit targets. Preserve current action routing, menu timing, persistent width morph and supported native SwiftUI path |
 | KEEP | `src/ui/NativeAdaptiveHeader.ios.tsx`, `src/ui/GlassSurface.tsx`, `src/ui/usePressPop.ts`, `src/ui/interactionMotion.ts`, `src/ui/NativeActionMenu.tsx` | Proven native system capsule and canonical fallback/material/press primitives preserved; no new animation implementation |
 | KEEP historical helper | `src/ui/NativeHeaderMenu.tsx` | No longer mounted by the Shell fallback path; retained without speculative deletion pending future explicit cleanup audit |
-| UPDATE regression coverage | Fallback/native header source contract tests; browser header route/motion spec; existing parity validator | Replace obsolete icon/44pt overscale and previous-route action expectations; guard native menu, fallback press geometry and recovery |
-| UPDATE active docs | CURRENT_STATE, DECISIONS, HANDOFF, QUALITY_GATES, shared UI/engineering contracts, preservation register and liquid-glass skill | One current distinction between single whole-control growth and grouped region-only growth; record device gates honestly |
+| UPDATE regression coverage | Fallback header source/browser contract tests and the existing UI parity validator | Protect uniform 1–4 action capsule scaling/glow, stable hit targets, no per-icon circles, unchanged native header, current-route actions and recovery |
+| UPDATE active docs | Current state, decisions, handoff, quality gates, shared UI/engineering contracts, preservation register and Liquid Glass skill | Supersede previous grouped-inner-38pt design with one whole-capsule fallback motion contract |
 | KEEP / NO TOUCH | Native tabs, date, modal shells/geometry, theme tokens, food/domain, packages, protected Workflow A/B skills, `fitmacros-prod` | Not authorized by this header-only batch |
 | DELETE | **NONE** | No unrelated or unverified source deletion |
 

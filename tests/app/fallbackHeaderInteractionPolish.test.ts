@@ -5,50 +5,63 @@ import {readFileSync} from 'node:fs';
 const shell=readFileSync('src/ui/Shell.tsx','utf8');
 const tokens=readFileSync('src/ui/tokens.ts','utf8');
 const matte=readFileSync('src/ui/MatteAction.tsx','utf8');
+const press=readFileSync('src/ui/usePressPop.ts','utf8');
 
-test('single fallback action animates the complete capsule while its hit target remains 44pt',()=>{
- assert.match(shell,/const headerRegionScale=scale\.interpolate\(/);
- assert.match(shell,/inputRange:\[1,1\.13\],outputRange:\[1,1\.13\]/);
- assert.match(shell,/testID="header-fallback-material"/);
- assert.match(shell,/transform:actions\.length===1&&activeHeaderAction===actions\[0\]\?\[\{scale:headerRegionScale\}\]:undefined/);
- assert.match(shell,/shine=\{actions\.length===1&&activeHeaderAction===actions\[0\]\?shine:undefined\}/);
- assert.match(shell,/halo=\{actions\.length===1\}/);
- assert.match(shell,/overflow:actions\.length===1\?'visible':'hidden'/);
+test('one unified fallback capsule grows and glows as a whole for any action count',()=>{
+ assert.match(shell,/testID="header-fallback-material" pointerEvents="none"/);
+ assert.match(shell,/style=\{\{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,transform:\[\{scale\}\]\}\}/);
+ assert.match(shell,/<GlassSurface radius=\{HEADER_ACTION_PILL_HEIGHT\/2\} interactive halo shine=\{shine\}/);
+ assert.match(shell,/overflow:'visible'\}\]\}>/);
+ assert.match(shell,/buttons\.map\(renderHeaderGlyph\)/);
+ assert.doesNotMatch(shell,/shine=\{actions\.length===1/);
+ assert.doesNotMatch(shell,/transform:actions\.length===1/);
+ assert.doesNotMatch(shell,/transform:actions\.length>1/);
+ assert.doesNotMatch(shell,/headerPressRegionSize|headerRegionScale|header-action-shine-|activeHeaderAction/);
+});
+
+test('single, two, three and four actions use one shared width/animation owner',()=>{
+ assert.match(shell,/const headerPillWidth=\(count:number\)=>count===1\?44:count===3\?PILL_WIDTH:count\*44/);
+ const widthFor=count=>count===1?44:count===3?158:count*44+Math.max(0,count-1)*7+12;
+ assert.deepEqual([1,2,3,4].map(widthFor),[44,107,158,209]);
+ assert.match(shell,/const \[glassWidth\]=useState\(\(\)=>new Animated\.Value/);
+ assert.equal((shell.match(/testID="header-fallback-material"/g)||[]).length,1);
+ assert.equal((shell.match(/<GlassSurface radius=\{HEADER_ACTION_PILL_HEIGHT\/2\} interactive halo shine=\{shine\}/g)||[]).length,1);
+ assert.doesNotMatch(shell,/actions\.length>1&&activeHeaderAction|header-action-shine-/);
+});
+
+test('glyphs and the glass animate together while stable 44pt touch targets remain untransformed',()=>{
+ assert.match(shell,/const renderHeaderGlyph=\(\{action,Icon\}/);
+ assert.match(shell,/testID=\{'header-press-region-'\+action\}/);
+ assert.match(shell,/const renderButton=\(\{action,label\}/);
+ assert.match(shell,/onPressIn=\{trigger\} onPressOut=\{release\} onTouchCancel=\{cancel\}/);
+ assert.match(shell,/testID="header-fallback-hit-targets" pointerEvents="box-none"/);
+ assert.match(shell,/\{buttons\.map\(renderButton\)\}/);
+ assert.match(shell,/style=\{buttonStyle\}\/\>/);
  assert.match(shell,/const buttonStyle=\{width:44,height:44,/);
+ assert.match(shell,/accessible=\{false\} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"/);
  assert.doesNotMatch(shell,/headerGlyphScale|headerScaleX|headerScaleY/);
 });
 
-test('multi-action fallback grows a bounded 38pt visual region within the one 44pt capsule',()=>{
- assert.match(shell,/const headerPressRegionSize=Math\.floor\(HEADER_ACTION_PILL_HEIGHT\/1\.13\)/);
- assert.match(shell,/testID=\{'header-press-region-'\+action\}/);
- assert.match(shell,/width:headerPressRegionSize,height:headerPressRegionSize/);
- assert.match(shell,/transform:actions\.length>1&&activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]:undefined/);
- assert.match(shell,/width:headerPressRegionSize-2,height:headerPressRegionSize-2/);
- assert.match(shell,/backgroundColor:pressOverlayFill,opacity:shine/);
- assert.match(shell,/overflow:actions\.length===1\?'visible':'hidden'/);
- assert.doesNotMatch(shell,/transform:showNativeActionGlass\?undefined:\[\{scaleX:/);
- const size=Math.floor(44/1.13);
- assert.ok(size*1.13<=44,'pressed visual remains inside capsule vertically');
-});
-
-test('fallback press lifecycle, recovery and menu toggles stay route correct',()=>{
- assert.match(shell,/queueActions:true/);
+test('press lifecycle recovers from route changes, rapid taps, and browser Share activation',()=>{
+ assert.match(shell,/queueActions:true,nativeGrowth:true/);
  assert.match(shell,/minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass/);
+ assert.match(shell,/useEffect\(\(\)=>\{if\(!showNativeActionGlass\)cancelRef\.current\(\);\},\[pathname,showNativeActionGlass\]\)/);
  assert.match(shell,/runAction\(\(\)=>\{if\(latestHeaderPath\.current===pathname\)handle\(action\);\}\)/);
  assert.match(shell,/if\(action==='share'\)\{release\(\);handle\(action\);return;\}/);
- assert.match(shell,/useEffect\(\(\)=>\{if\(!showNativeActionGlass\)cancelRef\.current\(\);\},\[pathname,showNativeActionGlass\]\)/);
  assert.match(shell,/setMenuState\(current=>\(\{route:pathname,open:current\.route===pathname\?!current\.open:true\}\)\)/);
+ assert.match(press,/AppState\.addEventListener\('change'/);
+ assert.match(press,/document\.addEventListener\('visibilitychange'/);
  assert.doesNotMatch(shell,/consumedHeaderHold|onLongPress=\{Platform\.OS==='ios'/);
 });
 
-test('reduced-transparency iOS belongs to fallback menu rather than hybrid native MenuView',()=>{
+test('native system and all fallback menu ownership remain separate',()=>{
  assert.match(shell,/const menuOpen=!showNativeActionGlass&&/);
- assert.match(shell,/menuItems\.map\(action=><MatteAction/);
- assert.doesNotMatch(shell,/<NativeHeaderMenu|import \{NativeHeaderMenu\}/);
  assert.match(shell,/<NativeAdaptiveHeader/);
+ assert.doesNotMatch(shell,/<NativeHeaderMenu|import \{NativeHeaderMenu\}/);
+ assert.match(shell,/menuItems\.map\(action=><MatteAction/);
 });
 
-test('fallback header menu reuses canonical popup corners and matte pressed rows',()=>{
+test('fallback contextual menu preserves popup spacing and existing matte row feedback',()=>{
  assert.match(shell,/GlassSurface radius=\{radii\.floating\} variant="popup"/);
  assert.match(shell,/padding:radii\.floatingInset/);
  assert.match(shell,/borderRadius:radii\.floatingOption/);
@@ -58,19 +71,15 @@ test('fallback header menu reuses canonical popup corners and matte pressed rows
  assert.match(shell,/width:20,alignItems:'center',justifyContent:'center'/);
  assert.match(shell,/flex:1,fontSize:14\.5,fontWeight:'500'/);
  assert.match(matte,/runAction\(onPress\)/);
- assert.match(shell,/testID=\{'header-menu-'\+action\.label\.toLowerCase\(\)\.replace\(\/ \/g,'-'\)\}/);
 });
 
-test('route transitions render only current actions and close prior popup',()=>{
+test('route transition keeps the one mounted header and replaces stale route actions',()=>{
  assert.match(shell,/if\(menuState\.route!==pathname\)\{/);
  assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\)/);
  assert.match(shell,/const buttons=allButtons\.filter\(button=>actions\.includes\(button\.action\)\)/);
  assert.match(shell,/width:pillWidth,opacity:actionOpacity/);
  assert.match(shell,/position:'absolute',right:0,top:0/);
  assert.doesNotMatch(shell,/renderedActions|setRenderedActions|previousWidth/);
-});
-
-test('native host remains stable on unrelated parent scroll updates',()=>{
  assert.match(shell,/const PersistentHeaderActions=memo\(function PersistentHeaderActions/);
  assert.match(shell,/onLayout=\{event=>publishHeaderPillBounds/);
 });

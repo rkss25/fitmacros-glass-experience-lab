@@ -3,9 +3,9 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing,radii,flatSelectionColor,pressOverlayFill} from './tokens';
+import {fixedModalCardFill,colors,spacing,radii,flatSelectionColor} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,SlidingSelectionFill,glassHaloStyle,useReduceTransparency} from './GlassSurface';
+import {GlassSurface,SlidingSelectionFill,useReduceTransparency} from './GlassSurface';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -202,7 +202,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const [actionOpacity]=useState(()=>new Animated.Value(1));
  // Never keep actions from a previous route tappable while the one shared
  // capsule settles. The current route's buttons are right-aligned inside its
- // animated, clipped width; only their opacity and the outer width animate.
+ // animated width; only current-route actions receive input while it settles.
  useEffect(()=>{
   if(!actions.length||showNativeActionGlass)return;
   glassWidth.stopAnimation();actionOpacity.stopAnimation();
@@ -232,13 +232,12 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   return unsubscribe;
  },[subscribeHeader]);
  const menuItems=getHeader(pathname)?.menuActions??[];
- const [activeHeaderAction,setActiveHeaderAction]=useState<HeaderAction|null>(null);
  // Reuse GlassControl's queued press lifecycle: a rapid tap must show the
  // action-region spring and bloom before its navigation/modal unmounts it.
  // Keep the 44pt hitbox and one native/fallback capsule geometrically stable.
  const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
   minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass,
-  queueActions:true,nativeGrowth:true,onRest:()=>setActiveHeaderAction(null)
+  queueActions:true,nativeGrowth:true
  });
  const cancelRef=useRef(cancel);
  useEffect(()=>{cancelRef.current=cancel;},[cancel]);
@@ -248,10 +247,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const headerRegionScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.13],extrapolate:'clamp'});
- // The visual region must remain within a clipped 44pt grouped capsule at full growth.
- // Single-action material scales as a whole outside its stable 44pt hitbox.
- const headerPressRegionSize=Math.floor(HEADER_ACTION_PILL_HEIGHT/1.13);
  const [notice,setNotice]=useState<'notifications'|null>(null);
  const [notifications,setNotifications]=useState([
   {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
@@ -297,29 +292,22 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   {action:'create',label:'Create in Library',Icon:SquarePen}
  ];
  const buttons=allButtons.filter(button=>actions.includes(button.action));
- const renderButton=({action,label,Icon}:{action:HeaderAction;label:string;Icon:LucideIcon})=>
+ // Visible icons belong to the ONE glass material; transparent Pressables
+ // are a separate, untransformed layer so motion never changes hit geometry.
+ const renderHeaderGlyph=({action,Icon}:{action:HeaderAction;Icon:LucideIcon})=>
+  <View key={action} testID={'header-press-region-'+action} pointerEvents="none"
+   style={buttonStyle}>
+   <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
+  </View>;
+ const renderButton=({action,label}:{action:HeaderAction;label:string})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
-   onPressIn={()=>{setActiveHeaderAction(action);trigger();}}
-   onPressOut={release}
-   onTouchCancel={cancel}
+   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}
    onPress={()=>{
     // Browser Share/clipboard requires the original user activation.
     if(action==='share'){release();handle(action);return;}
     runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);});
    }}
-   style={buttonStyle}>
-   <Animated.View testID={'header-press-region-'+action} pointerEvents="none"
-    style={{width:headerPressRegionSize,height:headerPressRegionSize,
-     borderRadius:headerPressRegionSize/2,alignItems:'center',justifyContent:'center',
-     transform:actions.length>1&&activeHeaderAction===action?[{scale:headerRegionScale}]:undefined}}>
-    {actions.length>1&&activeHeaderAction===action&&<Animated.View pointerEvents="none"
-     testID={'header-action-shine-'+action}
-     style={{position:'absolute',width:headerPressRegionSize-2,height:headerPressRegionSize-2,
-      borderRadius:(headerPressRegionSize-2)/2,
-      backgroundColor:pressOverlayFill,opacity:shine}}/>}
-    <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
-   </Animated.View>
-  </Pressable>;
+   style={buttonStyle}/>;
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" pointerEvents="auto"
@@ -327,33 +315,45 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
     borderRadius:HEADER_ACTION_PILL_HEIGHT/2,
-    overflow:showNativeActionGlass||actions.length===1?'visible':'hidden'},
-   !showNativeActionGlass&&actions.length>1?glassHaloStyle():null]}>
+    overflow:'visible'}]}>
    {showNativeActionGlass?
     <NativeAdaptiveHeader
      items={allButtons.filter(button=>actions.includes(button.action)).map(button=>({
       id:button.action,label:button.label,Icon:button.Icon
      }))}
      menuItems={menuItems} onAction={id=>handle(id as HeaderAction)}/>:
-    <Animated.View testID="header-fallback-material" pointerEvents="box-none"
-     style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,
-      transform:actions.length===1&&activeHeaderAction===actions[0]?[{scale:headerRegionScale}]:undefined}}>
-     <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo={actions.length===1}
-      shine={actions.length===1&&activeHeaderAction===actions[0]?shine:undefined}
-      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
-      <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,
-       borderRadius:HEADER_ACTION_PILL_HEIGHT/2,
-       overflow:actions.length===1?'visible':'hidden'}}>
-       <Animated.View pointerEvents="auto" style={{position:'absolute',right:0,top:0,
-        flexDirection:'row',gap:actions.length===1?0:7,
-        paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
-        width:pillWidth,opacity:actionOpacity,
-        alignItems:'center',justifyContent:'center'}}>
-        {buttons.map(renderButton)}
-       </Animated.View>
+    <>
+     {/* Animate the whole visible capsule (material, icons, bloom and halo).
+         One shared owner works for any action count; no per-icon glow circles. */}
+     <Animated.View testID="header-fallback-material" pointerEvents="none"
+      accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+      style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,transform:[{scale}]}}>
+      <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo shine={shine} testID="header-capsule-surface"
+       style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
+       <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,
+        borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
+        <Animated.View pointerEvents="none" style={{position:'absolute',right:0,top:0,
+         flexDirection:'row',gap:actions.length===1?0:7,
+         paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
+         width:pillWidth,opacity:actionOpacity,
+         alignItems:'center',justifyContent:'center'}}>
+         {buttons.map(renderHeaderGlyph)}
+        </Animated.View>
+       </View>
+      </GlassSurface>
+     </Animated.View>
+     {/* Hitboxes stay stationary at 44pt while the visible glass grows. */}
+     <View testID="header-fallback-hit-targets" pointerEvents="box-none"
+      style={{position:'absolute',left:0,right:0,top:0,
+       height:HEADER_ACTION_PILL_HEIGHT,overflow:'hidden'}}>
+      <View pointerEvents="box-none" style={{position:'absolute',right:0,top:0,
+       flexDirection:'row',gap:actions.length===1?0:7,
+       paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
+       width:pillWidth,alignItems:'center',justifyContent:'center'}}>
+       {buttons.map(renderButton)}
       </View>
-     </GlassSurface>
-    </Animated.View>}
+     </View>
+    </>}
   </Animated.View>
   {menuOpen&&menuItems.length?<View
    testID="header-context-menu" pointerEvents="box-none"

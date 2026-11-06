@@ -82,18 +82,29 @@ expectRejected('browser share must keep synchronous user activation',
 expectRejected('fallback header command must retain press dwell before a screen change',
  'src/ui/Shell.tsx','runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);})',
  'handle(action)', 'fallback header actions must wait for visible glass feedback');
-expectRejected('grouped fallback feedback cannot grow beyond the clipped capsule',
- 'src/ui/Shell.tsx','Math.floor(HEADER_ACTION_PILL_HEIGHT/1.13)',
- 'HEADER_ACTION_PILL_HEIGHT',
- 'grouped fallback growth must fit the clipped 44pt capsule');
-expectRejected('single action must animate the whole material',
- 'src/ui/Shell.tsx',"testID=\"header-fallback-material\"",
- "testID=\"header-fallback-region\"",
- 'single fallback action must have a complete glass-material animation owner');
-expectRejected('single fallback material must not be clipped',
- 'src/ui/Shell.tsx',"overflow:showNativeActionGlass||actions.length===1?'visible':'hidden'",
- "overflow:showNativeActionGlass?'visible':'hidden'",
- 'single fallback capsule must not be clipped');
+expectRejected('one fallback capsule must visibly scale regardless of action count',
+ 'src/ui/Shell.tsx','height:HEADER_ACTION_PILL_HEIGHT,transform:[{scale}]',
+ 'height:HEADER_ACTION_PILL_HEIGHT,transform:undefined',
+ 'fallback 1-4 action capsule must grow as a whole');
+expectRejected('glow and halo must be on the whole capsule, not individual icons',
+ 'src/ui/Shell.tsx','interactive halo shine={shine} testID="header-capsule-surface"',
+ 'interactive halo testID="header-capsule-surface"',
+ 'the entire capsule must own the shared bloom and halo');
+expectRejected('whole capsule must remain unclipped when growing',
+ 'src/ui/Shell.tsx',"overflow:'visible'}]}>","overflow:'hidden'}]}>",
+ 'the complete capsule must grow without being clipped');
+expectRejected('44pt action hit targets must not scale with the material',
+ 'src/ui/Shell.tsx','testID="header-fallback-hit-targets" pointerEvents="box-none"',
+ 'testID="header-fallback-hit-targets" pointerEvents="none"',
+ '44pt action hit targets must stay in a separate, stationary layer');
+expectRejected('all glyphs must share the same material transform',
+ 'src/ui/Shell.tsx','buttons.map(renderHeaderGlyph)',
+ 'buttons.map(renderButton)',
+ 'all action icons must animate together with the glass capsule');
+expectRejected('individual icon glows must not come back',
+ 'src/ui/Shell.tsx','buttons.map(renderHeaderGlyph)',
+ 'buttons.map(renderHeaderGlyph)}{/* header-action-shine- */',
+ 'individual header action glows and bounded inner scaling must not return');
 expectRejected('fallback iOS must not reuse native menus inside imitation glass',
  'src/ui/Shell.tsx','const menuOpen=!showNativeActionGlass&&',
  "const menuOpen=Platform.OS!=='ios'&&",

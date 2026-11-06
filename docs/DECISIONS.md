@@ -4,11 +4,11 @@
 
 ## Current protected decisions
 
-1. **Navigation:** Exactly five system-native iOS tabs Logs, Insights, +, Outlook, Library; one native SwiftUI glass header capsule; no detached Plus, extra navigation surface, independent native header glass pills or whole-header scaling. Web/PWA/Android retain equivalent navigation action semantics with coherent fallback.
+1. **Navigation:** Exactly five native iOS system tabs Logs, Insights, +, Outlook, Library; one real SwiftUI header capsule, no detached Plus, additional navigation strip or independent native header glass buttons. Web/PWA/Android keep equivalent actions. The approved **whole-capsule press growth applies to the fallback only**; Apple's native interaction remains system-owned.
 2. **Modal taxonomy:** FixedModal for Copy Food/Meal, Move Food/Meal and Copy Day, positioned against actual header-pill bounds minus one logical point without unmounting/hiding header; **No fixed 90%/95% height requirement**; distinct content-sized non-scrollable FloatingModal only for Go to Date; dedicated fullscreen camera remains separate.
 3. **Modal controls:** 44pt mirrored X/Check, truly centered title, consistent shell-side/top clearance between modal types: 16pt fallback / 17pt supported native, without changing existing FixedModal 68pt/78pt header or 60pt calendar row height. Continuous corners only for native outer modal shells; fallback and inner components circular.
 4. **Native system controls:** Apple's graphical DatePicker/MultiDatePicker with month/year controls; compact SwiftUI Toggle rows for Source Meals/Destination. Copy is multi-select, Move single; Copy Day initially selects populated source categories, no synthetic All Meals. Preserve date-only data and snapshot semantics.
-5. **Tactile feedback:** Whole fallback GlassControl material/glyph/bloom and full pressed header action-region response via existing `usePressPop`, 190ms default fallback feedback while genuine native glass retains OS behavior. No **multi-action shared-capsule** press transform, icon-only growth or new animation owner; in single-action fallback mode, the entire one-button capsule is the animated control. Browser Share executes synchronously for web permission.
+5. **Tactile feedback:** Every fallback header capsule, for one through four actions, grows as a **single complete material** with one full-surface bloom, rim/halo and icons via existing `usePressPop`/190ms press timing. Independent 44pt Pressables remain stationary. No per-icon glow circles, icon-only feedback, extra motion owner or native glass imitation. Browser Share stays synchronous; supported native iOS retains OS glass motion.
 6. **Appearance:** FoodNoms-inspired neutral surface palette, current fitmacros blue #007AFF/#0A84FF accent, semantic nutrition/meal colors and platform corner roles protected. No FoodNoms orange accent or global typography overhaul.
 7. **Domain:** 37-nutrient provenance/null/zero, original source logs, Copy/Move identity/snapshot rules, USDA catalog and demo-only infrastructure remain unchanged in UI/governance work.
 8. **Workflow:** Default Workflow A, explicit-only Workflow B, protected byte-identical upstream skills, no new hosted Actions/PR/worktree/force-push, no `fitmacros-prod` writes.
@@ -18,7 +18,7 @@
 
 - Four-tab/independent Plus navigation and later Logs/Insights/+/Library/More concepts; current iOS owner explicitly shows Outlook and Library.
 - Fixed-height or 90%/95% modal recipes, hiding/unmounting the persistent header, treating all Copy/Move tasks as floating bottom-task sheets, custom iOS date grids and large leading checkmarks.
-- Icon-only fallback header response, whole capsule scaling, separate glass buttons in one native header, duplicated press controllers.
+- Icon-only fallback header feedback, **fake native** whole-header scaling,
 - Earlier global green accent and historical gray/porcelain theme palettes, permanent native glass lenses and manual glass imitations.
 
 ## How to handle a discrepancy
@@ -27,8 +27,8 @@ If current source is consistent with later explicit user decisions, fix **docume
 
 **Historical record:** [pre-reconciliation decisions preserved](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).
 
-## 6 November — approved header correction decisions
-- Single fallback header action uses whole material/rim/icon/bloom/halo scaling with visible overflow, while its underlying 44pt touch target stays fixed.
-- Grouped fallback action visual is sized 38pt inside the 44pt shared capsule (38 × 1.13 ≤ 44), preventing clipped growth; the common group capsule itself does not scale. The pressing circle is transient bloom only, not a permanent selected state.
+## 6 November — latest approved whole-capsule header decision
+- **Every fallback header** (one, two, three, four actions) uses the same whole visible capsule material, rim, icons, full-surface bloom and halo. Scaling happens in one visual layer without moving its 44pt accessible action targets.
+- **No per-icon glow rings or 38pt pressed-region wrappers.** Keep one glass capsule with the existing width morph and an internal clipped icon content window; allow the whole capsule material to grow outside its stable layout slot. Each action remains independently tappable.
 - All fallback variants, including reduced-transparency iOS, share the anchored RN contextual menu and queued action press controller; native supported iOS continues using the system-owned SwiftUI Menu and interactive glass capsule. Rapid menu taps use functional state, and route changes clear pending feedback/commands. No unrelated UI change is approved.
 - Static code acceptance is not browser motion, Android, native iPhone, reduced-motion or user visual acceptance.

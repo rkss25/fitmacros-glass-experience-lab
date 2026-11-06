@@ -272,26 +272,28 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'native SwiftUI button must own its system glass motion');
  mustNot('src/ui/NativeLiquidButton.ios.tsx',/Animated\.spring\(|smallNativeGrowth|withSpring\(/,
   'native SwiftUI button must not synthesize bounce');
- must('src/ui/Shell.tsx',/const headerPressRegionSize=Math\.floor\(HEADER_ACTION_PILL_HEIGHT\/1\.13\)/,
-  'grouped fallback growth must fit the clipped 44pt capsule');
- must('src/ui/Shell.tsx',/width:headerPressRegionSize,height:headerPressRegionSize/,
-  'grouped press must have a bounded region');
- must('src/ui/Shell.tsx',/transform:actions\.length>1&&activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]:undefined/,
-  'grouped fallback action must grow its complete visual region');
- must('src/ui/Shell.tsx',/testID="header-fallback-material"/,
-  'single fallback action must have a complete glass-material animation owner');
- must('src/ui/Shell.tsx',/transform:actions\.length===1&&activeHeaderAction===actions\[0\]\?\[\{scale:headerRegionScale\}\]:undefined/,
-  'single fallback capsule and glyph must grow as one');
- must('src/ui/Shell.tsx',/overflow:showNativeActionGlass\|\|actions\.length===1\?'visible':'hidden'/,
-  'single fallback capsule must not be clipped');
+ must('src/ui/Shell.tsx',/testID="header-fallback-material" pointerEvents="none"/,
+  'fallback header must animate ONE complete glass capsule');
+ must('src/ui/Shell.tsx',/height:HEADER_ACTION_PILL_HEIGHT,transform:\[\{scale\}\]/,
+  'fallback 1-4 action capsule must grow as a whole');
+ must('src/ui/Shell.tsx',/interactive halo shine=\{shine\} testID="header-capsule-surface"/,
+  'the entire capsule must own the shared bloom and halo');
+ must('src/ui/Shell.tsx',/overflow:'visible'\}\]\}>/,
+  'the complete capsule must grow without being clipped');
+ must('src/ui/Shell.tsx',/testID="header-fallback-hit-targets" pointerEvents="box-none"/,
+  '44pt action hit targets must stay in a separate, stationary layer');
+ must('src/ui/Shell.tsx',/buttons\.map\(renderHeaderGlyph\)/,
+  'all action icons must animate together with the glass capsule');
+ must('src/ui/Shell.tsx',/buttons\.map\(renderButton\)/,
+  'each action must remain independently tappable inside the capsule');
  must('src/ui/Shell.tsx',/testID=\{'header-press-region-'\+action\}/,
-  'header region feedback must have its stable action-region owner');
+  'header action glyphs must retain their observable test IDs');
+ mustNot('src/ui/Shell.tsx',/activeHeaderAction|header-action-shine-|headerPressRegionSize|headerRegionScale/,
+  'individual header action glows and bounded inner scaling must not return');
  must('src/ui/Shell.tsx',/runAction\(\(\)=>\{if\(latestHeaderPath\.current===pathname\)handle\(action\);\}\)/,
   'fallback header actions must wait for visible glass feedback');
   must('src/ui/Shell.tsx',/if\(action==='share'\)\{release\(\);handle\(action\);return;\}/,
    'share must preserve immediate browser user activation');
- must('src/ui/Shell.tsx',/shine=\{actions\.length===1&&activeHeaderAction===actions\[0\]\?shine:undefined\}/,
-  'single-action glass capsule must show its own material bloom');
  must('src/ui/Shell.tsx',/minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass/,
   'header fallback must use shared glass dwell while supported iOS remains immediate');
  mustNot('src/ui/Shell.tsx',/<NativeHeaderMenu|import \{NativeHeaderMenu\}/,

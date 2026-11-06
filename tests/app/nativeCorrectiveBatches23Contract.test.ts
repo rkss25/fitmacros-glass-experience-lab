@@ -39,8 +39,11 @@ test('native glass buttons own fluid deformation; no hand-spring on native path'
  assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
  assert.doesNotMatch(glass,/<NativeLiquidButton/);
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
- assert.match(shell,/transform:actions\.length>1&&activeHeaderAction===action\?\[\{scale:headerRegionScale\}\]:undefined/);
-  assert.match(shell,/transform:actions\.length===1&&activeHeaderAction===actions\[0\]\?\[\{scale:headerRegionScale\}\]:undefined/);
+ assert.match(shell,/testID="header-fallback-material" pointerEvents="none"/);
+  assert.match(shell,/height:HEADER_ACTION_PILL_HEIGHT,transform:\[\{scale\}\]/);
+  assert.match(shell,/interactive halo shine=\{shine\} testID="header-capsule-surface"/);
+  assert.match(shell,/testID="header-fallback-hit-targets" pointerEvents="box-none"/);
+  assert.doesNotMatch(shell,/activeHeaderAction|header-action-shine-|headerPressRegionSize/);
  assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
 });
 test('modal header Check stays within the same React Native 44pt geometry as X',()=>{

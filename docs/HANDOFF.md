@@ -1,6 +1,6 @@
 # Glass Lab — Active handoff
 
-**Date:** 4 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Pre-governance baseline:** `aebf4e7449b66082a0d186ba7125a0b46c9eb005`; re-pin live main on each future task.
+**Date:** 6 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Pre-governance baseline:** `aebf4e7449b66082a0d186ba7125a0b46c9eb005`; re-pin live main on each future task.
 
 ## Required read order
 
@@ -16,14 +16,14 @@
 - Fallback floating and header-action region motion uses one usePressPop owner and shared 190ms feedback; native system glass motion is untouched, browser Share retains synchronous activation.
 - FoodNoms neutral surfaces + fitmacros blue accent; domain/nutrition/copy snapshots stable. **These are source-level outcomes; user still needs to accept rendered visuals.**
 
-## 6 November — active header-only corrective scope
+## 6 November — latest whole-capsule fallback correction
 
-**Pinned starting main:** `69284c7d688b4a947d7c58e985be70c029c5871e` (the previously verified governance cleanup). The older governance-only cleanup has completed and its historical evidence remains under `docs/GOVERNANCE_RECONCILIATION_2026-11-04.md`. This corrective implementation is separately user-authorized.
+**Pinned starting main:** `e1f6cb2d5b20706ab89ef3d82bbbbc693103dfee` (the previously verified governance cleanup). The older governance-only cleanup has completed and its historical evidence remains under `docs/GOVERNANCE_RECONCILIATION_2026-11-04.md`. This corrective implementation is separately user-authorized.
 
 - Preserve the one native SwiftUI system-owned interactive glass capsule, native Menu, five native tabs, current route registration and all modal/date/theme/domain behavior. Do not replace native glass or modify `fitmacros-prod`.
-- Fallback **single** header action scales the existing whole glass material, including icon/rim/bloom/halo, without altering its 44pt hit slot. Fallback **multi-action** header scales a 38pt icon+bloom visual (38 × 1.13 ≤ 44) inside the stationary clipped shared capsule. No extra glass button background or permanent gray disk.
+- All fallback header configurations (one, two, three or four actions) grow one shared glass surface and all glyphs, halo/rim and whole-surface bloom. The visible material scales uniformly 1.13x outside its stable layout slot while 44pt action Pressables stay in a separate untransformed hit layer. The existing capsule width transition is unchanged; **no per-icon glow circles or 38pt wrappers**. Native supported iOS remains system-owned.
 - Use existing `usePressPop`/190ms lifecycle. On route or material owner change cancel old feedback and deferred commands. Browser Share remains synchronous. Functional menu toggles prevent rapid-tap stale state; unavailable/reduced-transparency iOS joins the same RN fallback popup as web/Android while supported native iOS keeps its SwiftUI Menu.
-- Source tests updated, including browser route assertions that remove old-route controls on route changes. Do not restore obsolete browser fixture assertions simply to make tests green.
+- Source and browser tests guard whole-capsule growth/full-surface shine, stable 44pt action targets and route changes, including the formerly incorrect old-route browser expectations. Never restore the old static grouped-capsule and per-icon circle assertions.
 - Validate the complete detached Workflow A candidate before one guarded non-force main publication. Verify final exact-SHA Vercel status. No dependency, native, tabs, modal or domain code changes.
 
 ## Outstanding acceptance

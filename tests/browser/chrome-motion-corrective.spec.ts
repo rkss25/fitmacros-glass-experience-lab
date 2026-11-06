@@ -23,28 +23,52 @@ test('one persistent pill shows the correct actions for each current route',asyn
  await expect(pill.getByRole('button',{name:'Notifications'})).toBeVisible();
  await expect(pill.getByRole('button',{name:'Edit widgets'})).toHaveCount(0);
 });
-test('fallback multi-action feedback fits inside the capsule without clipping',async({page},info)=>{
- test.skip(info.project.name!=='mobile','Mobile fallback');
+test('fallback four-action header scales the entire shared glass without moving any hitbox',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile fallback glass motion');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const pill=page.getByTestId('header-action-pill');
- const region=page.getByTestId('header-press-region-notifications');
- await expect(pill).toHaveCSS('overflow','hidden');
- const pillBox=await pill.boundingBox();
- const regionBox=await region.boundingBox();
- expect(pillBox).not.toBeNull();
- expect(regionBox).not.toBeNull();
- expect(regionBox!.height).toBeLessThanOrEqual(Math.floor(pillBox!.height/1.13));
- expect(regionBox!.width).toBe(regionBox!.height);
+ const material=page.getByTestId('header-fallback-material');
+ const surface=page.getByTestId('header-capsule-surface');
+ const hit= pill.getByRole('button',{name:'Notifications'});
+ await expect(pill).toHaveCSS('overflow','visible');
+ await expect(page.locator('[data-testid^="header-action-shine-"]')).toHaveCount(0);
+ const rest=await material.boundingBox(),restHit=await hit.boundingBox(),surfaceBox=await surface.boundingBox();
+ expect(rest).not.toBeNull();
+ expect(restHit).not.toBeNull();
+ expect(surfaceBox).not.toBeNull();
+ expect(Math.abs(rest!.width-surfaceBox!.width)).toBeLessThan(1);
+ await page.mouse.move(restHit!.x+restHit!.width/2,restHit!.y+restHit!.height/2);
+ await page.mouse.down();
+ await expect.poll(async()=> (await material.boundingBox())?.width??0,{timeout:3000})
+  .toBeGreaterThan(rest!.width+3);
+ const pressed=await material.boundingBox(),pressedHit=await hit.boundingBox();
+ expect(pressed!.height).toBeGreaterThan(rest!.height+1);
+ expect(Math.abs(pressedHit!.width-restHit!.width)).toBeLessThan(1);
+ expect(Math.abs(pressedHit!.x-restHit!.x)).toBeLessThan(1);
+ expect(Math.abs(pressedHit!.y-restHit!.y)).toBeLessThan(1);
+ await expect(page.locator('[data-testid^="header-action-shine-"]')).toHaveCount(0);
+ await page.mouse.up();
 });
-test('fallback single action keeps the full glass material free to grow',async({page},info)=>{
- test.skip(info.project.name!=='mobile','Mobile fallback');
+
+test('fallback single action uses that same whole-capsule material animation',async({page},info)=>{
+ test.skip(info.project.name!=='mobile','Mobile fallback glass motion');
  await page.goto('/');await page.getByTestId('demo-enter').click();
  const nav=page.getByTestId('floating-bottom-nav').filter({visible:true}).last();
  await nav.getByRole('button',{name:'Insights',exact:true}).click();
  const pill=page.getByTestId('header-action-pill');
+ const material=page.getByTestId('header-fallback-material');
+ const hit=pill.getByRole('button',{name:'Edit widgets'});
  await expect(pill).toHaveCSS('overflow','visible');
- await expect(pill.getByTestId('header-fallback-material')).toBeVisible();
- await expect(pill.getByRole('button',{name:'Edit widgets'})).toBeVisible();
+ const rest=await material.boundingBox(),restHit=await hit.boundingBox();
+ expect(rest).not.toBeNull();
+ expect(restHit).not.toBeNull();
+ await page.mouse.move(restHit!.x+restHit!.width/2,restHit!.y+restHit!.height/2);
+ await page.mouse.down();
+ await expect.poll(async()=> (await material.boundingBox())?.height??0,{timeout:3000})
+  .toBeGreaterThan(rest!.height+2);
+ const pressedHit=await hit.boundingBox();
+ expect(Math.abs(pressedHit!.width-restHit!.width)).toBeLessThan(1);
+ await page.mouse.up();
 });
 test('top diffusion is absent at rest, gradually appears under scroll, and stays subtle',async({page},info)=>{
  test.skip(info.project.name!=='mobile','Mobile chrome');
