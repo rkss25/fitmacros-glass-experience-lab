@@ -21,7 +21,7 @@ test('one unified fallback capsule grows and glows as a whole for any action cou
 
 test('single, two, three and four actions use one shared width/animation owner',()=>{
  assert.match(shell,/const headerPillWidth=\(count:number\)=>count===1\?44:count===3\?PILL_WIDTH:count\*44/);
- const widthFor=count=>count===1?44:count===3?158:count*44+Math.max(0,count-1)*7+12;
+ const widthFor=(count:number)=>count===1?44:count===3?158:count*44+Math.max(0,count-1)*7+12;
  assert.deepEqual([1,2,3,4].map(widthFor),[44,107,158,209]);
  assert.match(shell,/const \[glassWidth\]=useState\(\(\)=>new Animated\.Value/);
  assert.equal((shell.match(/testID="header-fallback-material"/g)||[]).length,1);
