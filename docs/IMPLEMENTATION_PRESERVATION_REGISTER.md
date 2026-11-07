@@ -48,3 +48,8 @@ The baseline `aebf4e7449b66082a0d186ba7125a0b46c9eb005` remains a recoverable Gi
 - `src/ui/headerMaterialMath.ts` already yields side/top 16pt fallback and 17pt native clearances for the distinct FixedModal and FloatingModal header row heights, 44pt X/Check and shell radii. Preserve formulas and positions unless real rendered evidence proves a mismatch.
 - `src/ui/ModalPresentation.tsx` FixedModal: attach `PanResponder` only to the center title on every platform, not the full fallback header row; prevent competing drag capture over X and Check. Keep dirty-confirmation, native dismissal, scroll-to-Total and Go to Date unchanged.
 - Validate browser shell-to-button bounds and first-tap X/Check; actual native/device and next user modal acceptance remain open.
+
+## 7 November — latest source-test preservation
+- **QA-02 / modal:** Approved FixedModal 44pt `GlassControl` X and Check, `holdPreview={false}`, title-only drag, unchanged continuous native shell. Do not resurrect old `SystemGlassAction` regression assertions.
+- **QA-03 / food-save:** New/edit `app/food-log.tsx` uses `savePending.current` and awaited `updateEntry(entry)` for durable ID-preserving write, preserving `editing?.id` and `createdAt`. Earlier split add/update test is historical; no app source edits authorized by QA cleanup.
+- Full capsule fallback header accepted November 7; prior modal release Vercel READY, but native/device and modal visual acceptance pending.

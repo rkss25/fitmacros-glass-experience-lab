@@ -1,6 +1,6 @@
 # Glass Lab — Current verified status
 
-**As reviewed on 7 November 2026:** Last published Glass Lab main is `6c5fa4d183552752793447760e23abbfcd29eb2c`. The full-capsule fallback header was expressly accepted by the user. The next scoped phase addresses modal-header touch ownership and validates the already-shared alignment mathematics. **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
+**As reviewed on 7 November 2026:** Current verified published main is `abc70dd165ffa69b0b52caa6b4e18450b488fd5c` (FixedModal title-only drag, Vercel READY). The whole-capsule fallback header is user-accepted; modal appearance and physical-device validation remain pending. The current authorized phase is source-regression and repository-health hardening, not another visual redesign. **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
 
 ## Verified from live source
 
@@ -41,3 +41,8 @@
 - Source audit confirms the existing geometry already yields 16pt top/side clearance across fallback FixedModal and calendar FloatingModal, and 17pt on native iOS, with 44pt mirrored controls and a genuinely centered title. Preserve measured FixedModal top, existing row heights and shell curves.
 - Narrow corrective source owner: `src/ui/ModalPresentation.tsx`. Move FixedModal fallback drag-to-dismiss responder from the entire header row onto the centered title, matching native gesture ownership so X/Check retain first-tap priority. No change to native header, modal frame, calendar, domain, navigation, theme or accepted whole-capsule motion.
 - Regression suite gains a width/safe-area geometry matrix and browser checks comparing rendered shell/button clearance and first-tap X/Check behavior. Actual browser/physical-device execution remains separately classified until run.
+
+## 7 November — test-contract health correction
+- Exact-current-source checks found three obsolete assertions in eight focused checks: old FixedModal `SystemGlassAction`, a pre-`holdPreview={false}` X layout, and a superseded food editor split-save assumption. These are test drift, not grounds to revert the approved UI.
+- Current food add/edit saving uses `savePending`, original editing ID/createdAt, one awaited `updateEntry` upsert and durable navigation; preserve those semantics.
+- App source, theme, accepted capsule, navigation, native modules, modal geometry and domain code stay unchanged. Added positive and negative regressions. Full npm app/unit/browser and native/device tests remain NOT TESTED until actually run.

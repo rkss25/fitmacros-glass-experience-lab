@@ -25,9 +25,17 @@ test('Review logging shares its one save handler with the header Check',()=>{
 });
 test('Food Search editor preserves add/edit via Check and keeps Delete independent',()=>{
  const s=src('app/food-log.tsx');
- assert.match(s,/onClose=\{close\} onConfirm=\{save\} confirmLabel=\{editing\?'Save changes':'Add to diary'\}/);
+ assert.match(s,/onClose=\{\(\)=>\{if\(!savePending\.current\)close\(\);\}\} onConfirm=\{save\}/);
+ assert.match(s,/confirmDisabled=\{saving\} confirmLabel=\{editing\?'Save changes':'Add to diary'\}/);
  assert.doesNotMatch(s,/testID="save-food"|<Button title=\{editing\?'Save changes':'Add to diary'\}/);
- assert.match(s,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
+ // The current save flow intentionally uses an awaited ID-preserving upsert
+ // for both new and edited food entries. Guard rapid repeat submissions.
+ assert.match(s,/if\(!selected\|\|savePending\.current\)return/);
+ assert.match(s,/savePending\.current=true;setSaving\(true\)/);
+ assert.match(s,/await updateEntry\(entry\)/);
+ assert.match(s,/editing\?\.id\?\?stamp\.id,editing\?\.createdAt\?\?stamp\.createdAt/);
+ assert.match(s,/finally\{savePending\.current=false;setSaving\(false\);\}/);
+ assert.doesNotMatch(s,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
  assert.match(s,/<Button title="Find barcode"/);
  assert.match(s,/<Button title="Delete this entry" kind="danger"/);
  const t=src('tests/browser/curated-ingredient-ranking.spec.ts');
@@ -40,7 +48,8 @@ test('original FixedModal Check, X and dirty-discard behavior remains authoritat
  assert.match(s,/<GlassControl variant="solidAccent"[\s\S]*?testID="fixed-modal-confirm" label=\{confirmLabel\}/);
  assert.match(src('src/ui/LiquidAccentAction.tsx'),/variant="solidAccent"/);
  assert.match(s,/onPress=\{onConfirm\}/);
- assert.match(s,/<SystemGlassAction label=\{dismissLabel\} onPress=\{dismiss\}/);
+ assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.doesNotMatch(s,/<SystemGlassAction label=\{dismissLabel\}/);
  assert.match(s,/const dismiss=useCallback\(\(\)=>\{if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);\}/);
 });
 test('browser regressions exercise single header Check for both save flows',()=>{

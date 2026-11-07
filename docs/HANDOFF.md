@@ -34,7 +34,11 @@
 
 **Historical handoff sequence:** [archived original state and handoff](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).
 
-## Next delivery: 7 November FixedModal/FloatingModal interaction consistency
-- Pinned starting main `6c5fa4d183552752793447760e23abbfcd29eb2c`; re-read current main before any release. **Source change limited to** `src/ui/ModalPresentation.tsx`: move FixedModal fallback PanResponder to title (native already title-only), leave X/Check outside the drag responder. Add a stable header testID for browser verification.
-- Geometry is already shared through `headerMaterialMath.ts`: no formula or layout change warranted from code evidence. Add width/safe-area tests and real-render/browser assertions for both modal types, first-tap X/Check and independent title centering. Preserve all height/curve/title/scroll/calendar semantics.
-- Update active tests/docs and canonical UI guidance, never alter accepted whole-capsule header, native SwiftUI, tabs or domain. Publish via Workflow A after complete candidate diff and source checks, verify exact-SHA Vercel. Run native/Android/accessibility/user visual gates only with actual evidence.
+## Completed 7 November modal correction
+- Published `abc70dd165ffa69b0b52caa6b4e18450b488fd5c` via guarded Workflow A, Vercel READY. FixedModal title-only drag avoids X/Check gesture conflicts; 16/17pt modal spacing retained. Full Playwright, physical device and modal visual acceptance remain **NOT TESTED/PENDING**.
+
+## Current source-regression health phase
+- **Pinned starting main:** `abc70dd165ffa69b0b52caa6b4e18450b488fd5c`. Read latest main before final publication. The user authorized the next phase but has not explicitly accepted the prior modal appearance.
+- Three stale assertions found in eight focused source checks in `tests/app/modalActionDeduplicationContract.test.ts` and `tests/app/iosFixedModalFloatingPickerAndSelectorContract.test.ts`. Correct the tests to preserve the real 44pt `GlassControl` with `holdPreview={false}`, and the awaited ID-preserving food editor `updateEntry` upsert with concurrent-save guard.
+- Add positive and mutation-negative checks to existing `scripts/verify-ui-parity-contract.mjs` and `tests/ui-parity-contract.test.mjs`. Do not change `app/`, `src/`, native modules, approved header, modal, theme, calendar, domain or navigation code. No file deletion.
+- Separately report focused source execution, full npm tests, browser/Playwright, exact-SHA Vercel, native iPhone/Android, accessibility and user visual acceptance. Publish via detached Git-object Workflow A only after candidate verification.

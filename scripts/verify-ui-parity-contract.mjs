@@ -136,6 +136,20 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'FixedModal must subscribe to the canonical measured header layout');
   must('src/ui/ModalPresentation.tsx',/holdPreview=\{false\}/,
    'modal header buttons must not consume taps through long-press previews');
+
+  must('src/ui/ModalPresentation.tsx',/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\}/,
+   'FixedModal dismiss must keep the approved 44pt GlassControl, with long-press preview disabled');
+  mustNot('src/ui/ModalPresentation.tsx',/<SystemGlassAction label=\{dismissLabel\}/,
+   'FixedModal must not revert to the superseded intrinsic-size native Host action');
+  must('app/food-log.tsx',/if\(!selected\|\|savePending\.current\)return/,
+   'food editor must retain its pending-save tap deduplication');
+  must('app/food-log.tsx',/await updateEntry\(entry\)/,
+   'food editor save must await the durable ID-preserving upsert');
+  must('app/food-log.tsx',/editing\?\.id\?\?stamp\.id,editing\?\.createdAt\?\?stamp\.createdAt/,
+   'food editor must keep original entry ID and timestamp on edit');
+  mustNot('app/food-log.tsx',/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/,
+   'food editor must not restore the superseded split write path');
+
   must('src/ui/headerMaterialMath.ts',/Math.max\(safeTop\+8,headerPillTop-1\)/,
    'fixed sheet starts one point above header capsule without reaching the camera');
   must('src/ui/ModalPresentation.tsx',/sheetHeight=Math.max\(0,usable-modalTop\)/,

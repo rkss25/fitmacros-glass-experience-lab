@@ -54,3 +54,14 @@ Rollback reference: pinned start `69284c7d688b4a947d7c58e985be70c029c5871e`. No 
 | ADD TEST COVERAGE | Modal geometry contract and browser FixedModal/Go to Date parity spec | Width/safe area plus rendered header action bounds, first-tap X/Check, no changed domain actions |
 | UPDATE DOCUMENTATION | Current state, decisions, handoff, ledger, quality gates, contracts and Liquid Glass skill | Preserve accepted motion and record title-only drag and pending real-device checks |
 | DELETE | **NONE** | No speculative cleanup or source rollback |
+
+## 7 November — source-test health correction ledger
+| Classification | Owner | Decision |
+| --- | --- | --- |
+| KEEP | All existing `app/`, `src/`, native modules, accepted header and modal UI | No working feature altered to match stale tests |
+| CORRECT ASSERTIONS | `tests/app/modalActionDeduplicationContract.test.ts`, `tests/app/iosFixedModalFloatingPickerAndSelectorContract.test.ts` | Use current 44pt modal GlassControl and guarded awaited food upsert |
+| HARDEN | Existing UI parity verifier and negative test | Catch reintroduction of old save flow and modal control |
+| UPDATE DOCS | Current state, handoff, decisions, quality gates, ledger, preservation register | Clarify chronology, leave user acceptance pending |
+| DELETE | **NONE** | No speculative cleanup |
+
+Rollback base for this phase: `abc70dd165ffa69b0b52caa6b4e18450b488fd5c`.

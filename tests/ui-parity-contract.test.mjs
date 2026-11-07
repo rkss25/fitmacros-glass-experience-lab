@@ -186,3 +186,24 @@ expectRejected('FixedModal title must retain the drag-to-dismiss gesture',
  '<Animated.Text {...pan.panHandlers} accessibilityRole="header"',
  '<Animated.Text accessibilityRole="header"',
  'FixedModal center title alone must own drag dismissal');
+
+expectRejected('FixedModal cancel must retain the 44pt GlassControl rather than stale native Host',
+ 'src/ui/ModalPresentation.tsx',
+ '<GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}',
+ '<SystemGlassAction label={dismissLabel} onPress={dismiss}',
+ 'FixedModal dismiss must keep the approved 44pt GlassControl');
+expectRejected('food save must guard against rapid double submit',
+ 'app/food-log.tsx',
+ 'if(!selected||savePending.current)return;',
+ 'if(!selected)return;',
+ 'food editor must retain its pending-save tap deduplication');
+expectRejected('food editor must wait for durable upsert acknowledgement',
+ 'app/food-log.tsx',
+ 'await updateEntry(entry);',
+ 'updateEntry(entry);',
+ 'food editor save must await the durable ID-preserving upsert');
+expectRejected('edited food retains its original entry ID and timestamp',
+ 'app/food-log.tsx',
+ 'editing?.id??stamp.id,editing?.createdAt??stamp.createdAt',
+ 'stamp.id,stamp.createdAt',
+ 'food editor must keep original entry ID and timestamp on edit');

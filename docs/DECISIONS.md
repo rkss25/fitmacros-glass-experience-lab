@@ -37,3 +37,7 @@ If current source is consistent with later explicit user decisions, fix **docume
 - User explicitly accepted the fallback whole-header capsule growth/glow implementation on November 7; preserve it without design reinterpretation. Native iOS system material remains a separate unverified device gate.
 - FixedModal and calendar FloatingModal retain their existing 44pt X/Check, 16pt fallback / 17pt native optical clearance, distinct shell curves, existing row heights, title centering and measured safe-area placement. Do not introduce arbitrary offsets or alter calendar/month/year behavior.
 - FixedModal header **drag-to-dismiss belongs to the title**, consistently on iOS and fallback. The action row containing X and Check must not own the PanResponder, preventing gesture arbitration from competing with taps. Keep title drag support and all original close/confirm/dirtiness semantics.
+
+## 7 November — regression contract preservation
+- Source assertions must follow the approved current JSX, not old implementation snapshots. FixedModal X stays a 44pt `GlassControl` with `holdPreview={false}`, never the superseded intrinsic-sized native Host.
+- New/edit food saves use one guarded, awaited `updateEntry` upsert retaining original edit IDs/timestamps; the old synchronous conditional add/update assertion is obsolete. No domain behavior changes are authorized by test cleanup. Modal visual/device acceptance remains pending.

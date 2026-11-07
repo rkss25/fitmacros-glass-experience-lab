@@ -41,3 +41,8 @@ The complete former quality-gate log, including old failed deployments and super
 - FixedModal uses title-only PanResponder on all platforms; X/Check are outside the drag owner, remain 44pt hit targets, and neither modal height nor fixed measured top changes. Floating calendar X/Check behavior remains unchanged.
 - Existing Playwright viewport scenarios should additionally compare both modal shell/action bounding boxes and verify one deliberate tap closes/saves (where enabled). Required source assertions and negative checks run before publication; browser/device testing is NOT TESTED unless actually executed.
 - Preserve the now USER ACCEPTED full-capsule fallback header and native SwiftUI system glass. Native iOS/Android and user approval of modal alignment remain independently pending.
+
+## 7 November — regression health source checks
+- Verify actual modal `GlassControl` X with long-press preview disabled; old `SystemGlassAction` assertions must not require restoring the previous button.
+- Verify food editor `savePending` duplicate-submit guard, awaited ID-preserving `updateEntry` and current confirm props. Negative mutation tests must detect removing these protections.
+- Bounded manual source assertion execution is **SOURCE CHECK**, not `npm run test:app`; full npm, Playwright, physical iPhone, Android, accessibility and modal visual acceptance remain NOT TESTED/PENDING until independently executed.

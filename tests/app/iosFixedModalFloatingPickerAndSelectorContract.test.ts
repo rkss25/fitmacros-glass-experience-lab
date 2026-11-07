@@ -11,9 +11,11 @@ test('FixedModal glass spans the centered control row and tapers softly below',(
  const chrome=src('src/ui/HeaderChrome.tsx');
  assert.match(chrome,/height:fixedSheet&&Platform.OS==='ios'\?height-16:'78%'/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/<GlassControl variant="solidAccent"[\s\S]*?style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/paddingTop:contentInset/);
+ assert.match(modal,/<Animated.Text \{\.\.\.pan.panHandlers\} accessibilityRole="header"/);
+ assert.doesNotMatch(modal,/<View[^\n>]*pan\.panHandlers[^\n>]*style=/);
  assert.match(geometry,/IOS_FIXED_MODAL_HEADER_HEIGHT=78/);
  assert.match(geometry,/FIXED_MODAL_HEADER_HEIGHT=68/);
 });
