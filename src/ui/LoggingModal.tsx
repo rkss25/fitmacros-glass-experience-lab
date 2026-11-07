@@ -46,6 +46,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [voicePhase,setVoicePhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
+ const nativeSpeechDevice=Platform.OS==='ios'||Platform.OS==='android';
  // Wait for the native sheet to detach before mounting the camera's fullscreen Modal.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
@@ -100,7 +101,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   else{setScreen('search');setMessage('A reliable library match was not found. AI nutrition estimation is not connected in this Lab; refine the search or use Manual Log.');}
  };
  const startVoice=()=>{
-  if(nativeIos){
+  if(nativeSpeechDevice){
    stopNativeSpeech(); // Retry must end an existing native session before requesting a new one.
    setMessage('');setVoiceText('');setListening(false);
    void startNativeSpeech({

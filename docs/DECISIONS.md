@@ -41,3 +41,8 @@ If current source is consistent with later explicit user decisions, fix **docume
 ## 7 November — regression contract preservation
 - Source assertions must follow the approved current JSX, not old implementation snapshots. FixedModal X stays a 44pt `GlassControl` with `holdPreview={false}`, never the superseded intrinsic-sized native Host.
 - New/edit food saves use one guarded, awaited `updateEntry` upsert retaining original edit IDs/timestamps; the old synchronous conditional add/update assertion is obsolete. No domain behavior changes are authorized by test cleanup. Modal visual/device acceptance remains pending.
+
+## 7 November — development-first sequencing and current increment
+- User direction: complete the remaining **approved Lab development** before the full device/browser/visual validation campaign. Do essential source/type/lint/web-build checks on every release; do not mark unexecuted device gates passed.
+- Android Voice Log may now use the already configured `expo-speech-recognition` native Android adapter for transcription and the existing food-library review surface. Preserve native iOS and browser behavior, serialized retry and stale-permission protection. This does **not** approve redesigning the Voice composer or attaching an AI nutrition service.
+- Existing Pages, Help & Resources, and About placeholders are completed with real in-app links and accurate local-demo help. Do not introduce fictitious support contacts, legal policies, logins or production integrations. Current fitmacros blue accent and neutral light/dark surfaces remain unchanged.

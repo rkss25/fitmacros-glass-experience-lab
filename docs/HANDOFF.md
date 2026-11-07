@@ -1,6 +1,6 @@
 # Glass Lab — Active handoff
 
-**Date:** 7 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Latest user-accepted implementation:** `6c5fa4d183552752793447760e23abbfcd29eb2c`; re-pin live main on each future task.
+**Date:** 7 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Development-phase pinned starting main:** `0eece205080db102de05a525ed3e21138a93a4f1` (latest accepted header remains protected); re-pin live main on each future task.
 
 ## Required read order
 
@@ -42,3 +42,10 @@
 - Three stale assertions found in eight focused source checks in `tests/app/modalActionDeduplicationContract.test.ts` and `tests/app/iosFixedModalFloatingPickerAndSelectorContract.test.ts`. Correct the tests to preserve the real 44pt `GlassControl` with `holdPreview={false}`, and the awaited ID-preserving food editor `updateEntry` upsert with concurrent-save guard.
 - Add positive and mutation-negative checks to existing `scripts/verify-ui-parity-contract.mjs` and `tests/ui-parity-contract.test.mjs`. Do not change `app/`, `src/`, native modules, approved header, modal, theme, calendar, domain or navigation code. No file deletion.
 - Separately report focused source execution, full npm tests, browser/Playwright, exact-SHA Vercel, native iPhone/Android, accessibility and user visual acceptance. Publish via detached Git-object Workflow A only after candidate verification.
+
+## 7 November — current development completion increment (authorized)
+- User requested all remaining approved development before the comprehensive validation campaign. Do not spend the next release on testing-only cleanup, but **retain** essential source/build gates and the pending modal/native acceptance ledger.
+- `src/ui/NativeSpeech.android.ts` is the new Android-specific recognizer adapter; `LoggingModal.tsx` now selects native speech on both iOS and Android. Existing iOS `NativeSpeech.ios.ts` / native UIKit voice dismissal and browser SpeechRecognition are unchanged. Android permission, service checks, serialized retries, result/end and background cleanup are implemented. Runtime Android device/compile remains NOT TESTED.
+- `app/pages.tsx`, `app/resources.tsx`, `app/about.tsx` now complete formerly explicit placeholder destinations, using existing SettingsPage / navigation rows; `app/appearance.tsx` user-facing theme descriptions now match approved colors. No new backend/support/legal integrations or visual system.
+- Add `tests/app/developmentCompletionVoiceAndResourcesContract.test.ts`, extend bounded parity guards, update [development register](DEVELOPMENT_COMPLETION_REGISTER.md), current state, decisions, quality and cleanup ledger. Source owners and exact paths must be checked from new `main` at each later phase.
+- Workflow A direct-GitHub pinned candidate, one guarded non-force main update and exact-SHA Vercel check. No branches/Actions/PR/production changes. Native iOS/Android/browser visual and full Playwright suites remain pending until the final campaign.

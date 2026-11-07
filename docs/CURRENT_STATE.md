@@ -1,6 +1,6 @@
 # Glass Lab — Current verified status
 
-**As reviewed on 7 November 2026:** Current verified published main is `abc70dd165ffa69b0b52caa6b4e18450b488fd5c` (FixedModal title-only drag, Vercel READY). The whole-capsule fallback header is user-accepted; modal appearance and physical-device validation remain pending. The current authorized phase is source-regression and repository-health hardening, not another visual redesign. **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
+**7 November 2026 development-completion checkpoint:** pinned starting main `0eece205080db102de05a525ed3e21138a93a4f1` (regression contract hardening). The user's current priority is to finish approved Lab functionality before the consolidated visual/device QA campaign. New implementation details and pending gates are recorded in [Development Completion Register](DEVELOPMENT_COMPLETION_REGISTER.md). **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
 
 ## Verified from live source
 
@@ -46,3 +46,8 @@
 - Exact-current-source checks found three obsolete assertions in eight focused checks: old FixedModal `SystemGlassAction`, a pre-`holdPreview={false}` X layout, and a superseded food editor split-save assumption. These are test drift, not grounds to revert the approved UI.
 - Current food add/edit saving uses `savePending`, original editing ID/createdAt, one awaited `updateEntry` upsert and durable navigation; preserve those semantics.
 - App source, theme, accepted capsule, navigation, native modules, modal geometry and domain code stay unchanged. Added positive and negative regressions. Full npm app/unit/browser and native/device tests remain NOT TESTED until actually run.
+
+## 7 November — development completion increment
+- Source-added Android native speech adapter and wired it to the existing Voice Log flow. Preserved iOS speech/SwiftUI dismissal behavior and browser SpeechRecognition; Android native permission/start/retry/stop/background lifecycle is implemented but real native compile/device testing remains pending.
+- Replaced the three explicitly labeled placeholder destinations: Pages now lists real current Lab routes, Help & Resources provides working in-app guides, and About accurately distinguishes the local demo from production services. Appearance descriptions now reflect the approved neutral/black palettes without changing colors.
+- **Development continues before comprehensive validation**; no production login/sync/health/AI/backend work or new Voice composer design was authorized. Source/build checks remain mandatory per delivery. Current user-accepted whole-capsule header remains locked and modal visual/device acceptance remains pending.

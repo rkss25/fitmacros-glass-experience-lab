@@ -65,3 +65,16 @@ Rollback reference: pinned start `69284c7d688b4a947d7c58e985be70c029c5871e`. No 
 | DELETE | **NONE** | No speculative cleanup |
 
 Rollback base for this phase: `abc70dd165ffa69b0b52caa6b4e18450b488fd5c`.
+
+## 7 November — development completion increment ledger
+| Classification | Path(s) | Why |
+| --- | --- | --- |
+| ADD | `src/ui/NativeSpeech.android.ts` | Fill genuine Android Voice Log transcription gap using the existing Expo speech plugin and platform lifecycle, no AI/cloud feature |
+| CORRECT | `src/ui/LoggingModal.tsx` | Route both iOS and Android to platform-native recognition, retain UIKit sheet sequencing only for iOS |
+| COMPLETE PLACEHOLDERS | `app/pages.tsx`, `app/resources.tsx`, `app/about.tsx` | Turn existing Pages/Help/About destinations into useful Lab routes and truthful self-contained guidance |
+| ALIGN COPY | `app/appearance.tsx` | Replace outdated porcelain/charcoal descriptions without changing theme colors |
+| ADD TEST/DOC | Android and page source contract, current development register and active handoff/quality gates | Protect source ownership and declare deferred real-device acceptance honestly |
+| KEEP | SwiftUI glass, accepted full capsule fallback motion, native bottom tabs, FixedModal/FloatingModal, calendars, nutrition data, user library, domain, package/native permissions, workflow skills, production | No rollback or new visual/product framework |
+| DELETE | **NONE** | No speculative file removal |
+
+Pinned rollback base for this development increment: `0eece205080db102de05a525ed3e21138a93a4f1`.

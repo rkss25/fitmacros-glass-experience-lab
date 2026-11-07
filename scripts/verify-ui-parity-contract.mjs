@@ -335,6 +335,24 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'fallback contextual menu must use the canonical popup radius');
  mustNot('app/pages.tsx',/native-glass-pilot|native-tabs-pilot/,
   'retired native experiments must not remain in Pages');
+ must('src/ui/LoggingModal.tsx',/nativeSpeechDevice=Platform\.OS==='ios'\|\|Platform\.OS==='android'/,
+  'Voice Log must route Android to native speech recognition');
+ must('src/ui/NativeSpeech.android.ts',/ExpoSpeechRecognitionModule\.requestPermissionsAsync\(\)/,
+  'Android speech must request microphone permission');
+ must('src/ui/NativeSpeech.android.ts',/ExpoSpeechRecognitionModule\.getStateAsync\(\)/,
+  'Android speech must verify the native recognizer is inactive before starting');
+ must('src/ui/NativeSpeech.android.ts',/if\(wasStopping&&queued\.current\)/,
+  'Android speech retry must wait for native session end');
+ mustNot('src/ui/NativeSpeech.android.ts',/const unavailable=async|not implemented/i,
+  'Android speech must not revert to an unavailable stub');
+ must('app/pages.tsx',/route:'\/outlook'/,
+  'Pages must include the Outlook tab destination');
+ must('app/resources.tsx',/testID="help-open-library"/,
+  'Help must link to existing Library');
+ mustNot('app/resources.tsx',/More resources are coming to the Lab|clearly identified placeholder/,
+  'Help must not revert to an empty placeholder');
+ must('app/about.tsx',/not a production fitmacros account/i,
+  'About must explain honest local demo boundaries');
  must('src/ui/WidgetManager.tsx',/style=\{\[style,\{overflow:'hidden',backgroundColor:fixedModalCardFill,/,
   'internal reorder row must remain rectangular; outer card owns rounding');
  must('src/ui/WidgetManager.tsx',/sharedListRowStyle\(index,'compact'\)/,

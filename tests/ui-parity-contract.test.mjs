@@ -207,3 +207,29 @@ expectRejected('edited food retains its original entry ID and timestamp',
  'editing?.id??stamp.id,editing?.createdAt??stamp.createdAt',
  'stamp.id,stamp.createdAt',
  'food editor must keep original entry ID and timestamp on edit');
+
+expectRejected('Android Voice must keep platform-native routing',
+ 'src/ui/LoggingModal.tsx',
+ "nativeSpeechDevice=Platform.OS==='ios'||Platform.OS==='android'",
+ "nativeSpeechDevice=Platform.OS==='ios'",
+ 'Voice Log must route Android to native speech recognition');
+expectRejected('Android permission must not be skipped',
+ 'src/ui/NativeSpeech.android.ts',
+ 'ExpoSpeechRecognitionModule.requestPermissionsAsync()',
+ 'Promise.resolve({granted:true})',
+ 'Android speech must request microphone permission');
+expectRejected('Android retry must respect recognizer end event',
+ 'src/ui/NativeSpeech.android.ts',
+ 'if(wasStopping&&queued.current)',
+ 'if(false&&queued.current)',
+ 'Android speech retry must wait for native session end');
+expectRejected('Pages must keep its real Outlook destination',
+ 'app/pages.tsx',
+ "route:'/outlook'",
+ "route:'/simulator'",
+ 'Pages must include the Outlook tab destination');
+expectRejected('Help must never regress to its original placeholder',
+ 'app/resources.tsx',
+ 'No external support account or service is connected.',
+ 'More resources are coming to the Lab. No external support account or service is connected.',
+ 'Help must not revert to an empty placeholder');

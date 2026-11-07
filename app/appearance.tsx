@@ -7,8 +7,8 @@ import {colors,spacing} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
 
 const choices:{mode:AppearanceMode;title:string;subtitle:string;Icon:typeof Moon}[]=[
- {mode:'light',title:'Light',subtitle:'The Original Porcelain & Glass Experience',Icon:Sun},
- {mode:'dark',title:'Dark',subtitle:'Deep Charcoal Surfaces & Clear Contrast',Icon:Moon},
+ {mode:'light',title:'Light',subtitle:'Soft Neutral Surfaces & Glass',Icon:Sun},
+ {mode:'dark',title:'Dark',subtitle:'Black Canvas & Raised Neutral Cards',Icon:Moon},
  {mode:'system',title:'System',subtitle:'Follow Your Device Appearance',Icon:Monitor},
 ];
 export default function Appearance(){

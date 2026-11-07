@@ -46,3 +46,9 @@ The complete former quality-gate log, including old failed deployments and super
 - Verify actual modal `GlassControl` X with long-press preview disabled; old `SystemGlassAction` assertions must not require restoring the previous button.
 - Verify food editor `savePending` duplicate-submit guard, awaited ID-preserving `updateEntry` and current confirm props. Negative mutation tests must detect removing these protections.
 - Bounded manual source assertion execution is **SOURCE CHECK**, not `npm run test:app`; full npm, Playwright, physical iPhone, Android, accessibility and modal visual acceptance remain NOT TESTED/PENDING until independently executed.
+
+## 7 November — Android Voice and in-app resources development gates
+- Source contract: `NativeSpeech.android.ts` uses existing Expo speech recognition Android service/permission, generation-guarded async start, native-inactive check, end-serialized retry, abort/cancel, AppState background and teardown listener cleanup. `LoggingModal.tsx` routes Android to it; iOS UIKit sequencing and web browser speech remain intact.
+- The existing app config speech-recognition plugin must remain. No additional package, native manifest mutation, background recording, AI nutrition estimator or cloud voice provider may be introduced implicitly.
+- Pages routes must resolve to actual Lab screens, Help uses in-app destinations with accurate semantics and no fake support links, About accurately describes offline/demo limits; appearance copy cannot claim old porcelain/charcoal palettes as current.
+- Run source assertions and negative regressions plus available TypeScript, ESLint and Expo web build before accepting a candidate. **A web build cannot prove the Android SpeechRecognizer exists on a particular device**. Android permission/service availability, retry, background handling and browser/native voice UI remain NOT TESTED until real native QA.

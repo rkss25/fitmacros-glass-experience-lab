@@ -8,6 +8,7 @@ This repository is the cross-platform Expo SDK58 fitmacros UI Lab with **local d
 - [Canonical current Copy/Move/Copy Day/date task behavior](docs/CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md)
 - [Current state](docs/CURRENT_STATE.md), [durable decisions](docs/DECISIONS.md), [handoff](docs/HANDOFF.md), [cleanup ledger](docs/CLEANUP_LEDGER.md)
 - [Implementation preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md) and [governance reconciliation](docs/GOVERNANCE_RECONCILIATION_2026-11-04.md): latest approved source vs historical documentation. Run `npm run governance:verify` where executable.
+- [Development completion register](docs/DEVELOPMENT_COMPLETION_REGISTER.md): implemented Lab functionality, approved source boundaries and deferred full validation gates.
 - [Development workflows](docs/DEVELOPMENT_WORKFLOWS.md): Workflow A GitHub Direct default, Workflow B Local GitHub-Connected only when explicitly selected
 - [.agents 8 roles and 20 focused skills](.agents/agents/01-orchestrator.md). The two canonical upstream workflow skills remain byte-identical.
 

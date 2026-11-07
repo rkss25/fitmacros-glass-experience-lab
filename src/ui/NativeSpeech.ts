@@ -1,4 +1,5 @@
-// Non-iOS resolution of the speech adapter. Existing browser SpeechRecognition stays authoritative.
+// Web-only fallback of the speech adapter. Android/iOS use their platform-specific
+// native recognizers; browser SpeechRecognition remains owned by LoggingModal.
 export type SpeechCallbacks={
  onStart:()=>void;
  onResult:(text:string)=>void;
