@@ -12,10 +12,10 @@ export default function Resources(){
    <SettingsNavigationRow title="Open Logs" testID="help-open-logs" onPress={()=>router.push('/today')}/>
   </SettingsCard>
   <SettingsCard title="Copy, move or clear entries">
-   <HelperText>Open a meal's actions to copy foods to other dates or meals, or move them while preserving their logged nutrition. The Logs header's More actions include Copy Day, Go to Date and Clear Day. Destructive actions require confirmation.</HelperText>
+   <HelperText>Open the actions for a meal to copy foods to other dates or meals, or move them while preserving their logged nutrition. The More actions in the Logs header include Copy Day, Go to Date and Clear Day. Destructive actions require confirmation.</HelperText>
   </SettingsCard>
   <SettingsCard title="Understand nutrition totals">
-   <HelperText>Calories and macronutrients are summed from saved food entries. Some foods do not contain every nutrient value: an unknown value is not automatically zero. Open Nutrient Totals or a food's details to review coverage.</HelperText>
+   <HelperText>Calories and macronutrients are summed from saved food entries. Some foods do not contain every nutrient value: an unknown value is not automatically zero. Open Nutrient Totals or the details for a food to review coverage.</HelperText>
   </SettingsCard>
   <SettingsCard title="Create your own foods, recipes and meals">
    <HelperText>Library keeps custom foods and combinations in separate categories. Open a category to create, edit or delete your saved items.</HelperText>
