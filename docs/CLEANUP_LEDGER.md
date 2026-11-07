@@ -44,3 +44,13 @@ Prior complete ledger/recovery incident chronology: [historical snapshots](archi
 | DELETE | **NONE** | No unrelated or unverified source deletion |
 
 Rollback reference: pinned start `69284c7d688b4a947d7c58e985be70c029c5871e`. No prior published commit is rewritten. All gate statuses must be reported independently at the exact published GitHub and Vercel SHAs; this ledger alone does not claim rendered or device acceptance.
+
+## 7 November — modal interaction phase ledger
+| Classification | Owner | Decision |
+| --- | --- | --- |
+| KEEP / USER ACCEPTED | `src/ui/Shell.tsx` full fallback header material, current native header and navigation | Accepted by user; no modification during modal phase |
+| CORRECT ONLY | `src/ui/ModalPresentation.tsx` | Move FixedModal header drag from the enclosing row to the centered title, avoiding tap competition with X/Check; add header testID only |
+| KEEP GEOMETRY | `src/ui/headerMaterialMath.ts`, shell radii, sheet top, calendar body | 16pt fallback and 17pt native matched placement already implemented; regression test rather than speculative offset |
+| ADD TEST COVERAGE | Modal geometry contract and browser FixedModal/Go to Date parity spec | Width/safe area plus rendered header action bounds, first-tap X/Check, no changed domain actions |
+| UPDATE DOCUMENTATION | Current state, decisions, handoff, ledger, quality gates, contracts and Liquid Glass skill | Preserve accepted motion and record title-only drag and pending real-device checks |
+| DELETE | **NONE** | No speculative cleanup or source rollback |

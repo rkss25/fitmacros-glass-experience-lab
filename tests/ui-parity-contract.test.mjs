@@ -175,3 +175,14 @@ expectRejected('fixed sheet must use the measured header pill rather than assume
  "const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);",
  "const modalTop=fixedModalTop(insets.top,Platform.OS==='ios');",
  'FixedModal must derive its start from measured header bounds');
+
+expectRejected('FixedModal X/Check must remain outside the drag responder',
+ 'src/ui/ModalPresentation.tsx',
+ '<View testID="fixed-modal-header" style={{',
+ '<View testID="fixed-modal-header" {...pan.panHandlers} style={{',
+ 'FixedModal X and Check must not share a header-row drag responder');
+expectRejected('FixedModal title must retain the drag-to-dismiss gesture',
+ 'src/ui/ModalPresentation.tsx',
+ '<Animated.Text {...pan.panHandlers} accessibilityRole="header"',
+ '<Animated.Text accessibilityRole="header"',
+ 'FixedModal center title alone must own drag dismissal');

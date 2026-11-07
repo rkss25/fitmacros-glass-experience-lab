@@ -32,3 +32,8 @@ If current source is consistent with later explicit user decisions, fix **docume
 - **No per-icon glow rings or 38pt pressed-region wrappers.** Keep one glass capsule with the existing width morph and an internal clipped icon content window; allow the whole capsule material to grow outside its stable layout slot. Each action remains independently tappable.
 - All fallback variants, including reduced-transparency iOS, share the anchored RN contextual menu and queued action press controller; native supported iOS continues using the system-owned SwiftUI Menu and interactive glass capsule. Rapid menu taps use functional state, and route changes clear pending feedback/commands. No unrelated UI change is approved.
 - Static code acceptance is not browser motion, Android, native iPhone, reduced-motion or user visual acceptance.
+
+## 7 November — approved modal interaction phase
+- User explicitly accepted the fallback whole-header capsule growth/glow implementation on November 7; preserve it without design reinterpretation. Native iOS system material remains a separate unverified device gate.
+- FixedModal and calendar FloatingModal retain their existing 44pt X/Check, 16pt fallback / 17pt native optical clearance, distinct shell curves, existing row heights, title centering and measured safe-area placement. Do not introduce arbitrary offsets or alter calendar/month/year behavior.
+- FixedModal header **drag-to-dismiss belongs to the title**, consistently on iOS and fallback. The action row containing X and Check must not own the PanResponder, preventing gesture arbitration from competing with taps. Keep title drag support and all original close/confirm/dirtiness semantics.

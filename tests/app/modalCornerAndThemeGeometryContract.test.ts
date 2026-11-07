@@ -116,3 +116,47 @@ test('FoodNoms-neutral theme surfaces change without recoloring the fitmacros ac
   assert.deepEqual(mealColors,meals);
  }finally{applyAppearancePalette(false);}
 });
+
+test('modal corner and action clearance remain equivalent across phone widths and safe-area variants',()=>{
+ for(const ios of [false,true]){
+  const expected=ios?17:16;
+  const fixedHeight=ios?78:68;
+  const fixedPadding=modalHeaderVerticalPadding(ios,fixedHeight);
+  const fixedRowHeight=fixedHeight-fixedPadding.top-fixedPadding.bottom;
+  const fixedTop=fixedPadding.top+centeredHeaderOffset(fixedRowHeight,44);
+  const fixedSide=modalHeaderSideInset(34,fixedRowHeight,44,fixedPadding.top);
+  assert.equal(fixedTop,expected);
+  assert.equal(fixedSide,expected);
+  for(const width of [320,375,390,428,560,768]){
+   const radius=Math.min(44,Math.max(32,Math.round(width*.10)));
+   const calendarPadding=modalHeaderVerticalPadding(ios,60,44,CALENDAR_HEADER_TOP_PADDING);
+   const calendarRowHeight=60-calendarPadding.top-calendarPadding.bottom;
+   const calendarTop=CALENDAR_HEADER_TOP_PADDING+calendarPadding.top+
+    centeredHeaderOffset(calendarRowHeight,44);
+   const calendarSide=modalHeaderSideInset(radius,calendarRowHeight,44,
+    CALENDAR_HEADER_TOP_PADDING+calendarPadding.top);
+   assert.equal(calendarTop,expected,'calendar top width '+width+' ios '+ios);
+   assert.equal(calendarSide,expected,'calendar side width '+width+' ios '+ios);
+   assert.equal(calendarTop,fixedTop);
+   assert.equal(calendarSide,fixedSide);
+  }
+  for(const safeTop of [0,20,44,47,59,62]){
+   const sheetTop=fixedModalTop(safeTop,ios);
+   assert.ok(sheetTop>=Math.max(8,safeTop)+8);
+  }
+ }
+});
+
+test('FixedModal header gesture belongs to the centered title, never X/Check hit targets',()=>{
+ const modal=source('src/ui/ModalPresentation.tsx');
+ const glass=source('src/ui/GlassSurface.tsx');
+ assert.match(modal,/<View testID="fixed-modal-header" style=\{\{/);
+ assert.match(modal,/<Animated.Text \{\.\.\.pan.panHandlers\} accessibilityRole="header"/);
+ assert.doesNotMatch(modal,/<View[^\n>]*pan\.panHandlers[^\n>]*style=/);
+ assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
+ assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
+ assert.match(modal,/style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(glass,/onTouchCancel=\{\(\)=>\{cancel\(\);grow\(false\);consumedHold.current=false;\}\}/);
+ assert.match(glass,/minimumMs:glassActionFeedbackMs/);
+ assert.match(modal,/<View testID="floating-calendar-header"/);
+});

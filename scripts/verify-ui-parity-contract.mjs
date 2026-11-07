@@ -158,6 +158,13 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
    'fixed buttons must use the shared derived internal vertical padding');
   must('src/ui/ModalPresentation.tsx',/paddingTop:calendarHeaderVertical\.top,paddingBottom:calendarHeaderVertical\.bottom/,
    'floating buttons must use the shared derived internal vertical padding');
+ must('src/ui/ModalPresentation.tsx',/<View testID="fixed-modal-header" style=\{\{/,
+  'FixedModal header must expose stable action geometry');
+ must('src/ui/ModalPresentation.tsx',/<Animated.Text \{\.\.\.pan.panHandlers\} accessibilityRole="header"/,
+  'FixedModal center title alone must own drag dismissal');
+ mustNot('src/ui/ModalPresentation.tsx',/<View[^\n>]*pan\.panHandlers[^\n>]*style=/,
+  'FixedModal X and Check must not share a header-row drag responder');
+
   must('src/ui/ModalPresentation.tsx',/const calendarHeaderHeight=60;/,
    'floating calendar height must remain unchanged');
   must('src/ui/headerMaterialMath.ts',/FIXED_MODAL_HEADER_HEIGHT=68/,

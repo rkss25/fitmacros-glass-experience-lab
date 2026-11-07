@@ -368,14 +368,16 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
       <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight+16:headerHeight+28}
         strength={scrollBlurStrength(blurOffset,0,24)}/>
-      <View {...(Platform.OS==='ios'?{}:pan.panHandlers)} style={{
+      {/* Only the centered title owns drag-to-dismiss on both native and fallback.
+          Keep X and Check outside PanResponder so touch movement cannot steal their taps. */}
+      <View testID="fixed-modal-header" style={{
        height:headerHeight,flexDirection:'row',alignItems:'center',
         paddingTop:headerVertical.top,paddingBottom:headerVertical.bottom,
        paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
        <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
         <X color={colors.ink} size={21}/>
        </GlassControl>
-       <Animated.Text {...(Platform.OS==='ios'?pan.panHandlers:{})} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
+       <Animated.Text {...pan.panHandlers} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm} holdPreview={false}

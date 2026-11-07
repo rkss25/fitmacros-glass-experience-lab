@@ -1,6 +1,6 @@
 # Glass Lab — Active handoff
 
-**Date:** 6 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Pre-governance baseline:** `aebf4e7449b66082a0d186ba7125a0b46c9eb005`; re-pin live main on each future task.
+**Date:** 7 November 2026. **Repository:** `rkss25/fitmacros-glass-experience-lab` main. **Workflow A is the default**, GitHub direct; **Workflow B requires explicit user selection**. **Latest user-accepted implementation:** `6c5fa4d183552752793447760e23abbfcd29eb2c`; re-pin live main on each future task.
 
 ## Required read order
 
@@ -28,8 +28,13 @@
 
 ## Outstanding acceptance
 
-- Physical iPhone Swift compilation/native Liquid Glass and DatePicker, fallback mobile/desktop browser/PWA/Android, screen reader, reduced-motion/transparency, safe areas, rapid consecutive taps and visual comparison of header controls/modals remain **NOT TESTED / USER VISUAL PENDING** until real evidence.
+- User accepted the November 6 whole-capsule fallback header on November 7. Swift native compilation, native iPhone and Android and a separate modal-position/tap visual acceptance remain **NOT TESTED / PENDING** until verified.
 - Run `npm run audit`, `npm run agents:verify`, `npm run workflow:verify`, `npm run parity:verify`, `npm run typecheck`, `npm run lint`, `npm run test:app`, `npm test`, `npm run build:web`, `npm run test:browser` when an authorized environment permits. Report each unexecuted gate NOT TESTED.
 - Publish only by detached Git-object candidate and one guarded non-force main update; verify exact Git SHA/Vercel status. A Vercel READY web export does not imply native or visual acceptance.
 
 **Historical handoff sequence:** [archived original state and handoff](archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md).
+
+## Next delivery: 7 November FixedModal/FloatingModal interaction consistency
+- Pinned starting main `6c5fa4d183552752793447760e23abbfcd29eb2c`; re-read current main before any release. **Source change limited to** `src/ui/ModalPresentation.tsx`: move FixedModal fallback PanResponder to title (native already title-only), leave X/Check outside the drag responder. Add a stable header testID for browser verification.
+- Geometry is already shared through `headerMaterialMath.ts`: no formula or layout change warranted from code evidence. Add width/safe-area tests and real-render/browser assertions for both modal types, first-tap X/Check and independent title centering. Preserve all height/curve/title/scroll/calendar semantics.
+- Update active tests/docs and canonical UI guidance, never alter accepted whole-capsule header, native SwiftUI, tabs or domain. Publish via Workflow A after complete candidate diff and source checks, verify exact-SHA Vercel. Run native/Android/accessibility/user visual gates only with actual evidence.

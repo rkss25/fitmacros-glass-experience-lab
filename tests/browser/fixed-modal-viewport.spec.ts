@@ -47,3 +47,64 @@ test('Move has an outlined Destination field and exactly same compact calendar',
  await task.getByRole('button',{name:'Cancel'}).click();
  await expect(task).toHaveCount(0);
 });
+
+async function compareModalHeaderClearances(sheet:import('@playwright/test').Locator,
+ header:import('@playwright/test').Locator,leftName:string,rightName:string){
+ const left=header.getByRole('button',{name:leftName});
+ const right=header.getByRole('button',{name:rightName});
+ const [shellBox,leftBox,rightBox]=await Promise.all([
+  sheet.boundingBox(),left.boundingBox(),right.boundingBox()
+ ]);
+ expect(shellBox).not.toBeNull();
+ expect(leftBox).not.toBeNull();
+ expect(rightBox).not.toBeNull();
+ const shell=shellBox!,l=leftBox!,r=rightBox!;
+ const leftInset=l.x-shell.x;
+ const rightInset=shell.x+shell.width-(r.x+r.width);
+ const leftTop=l.y-shell.y,rightTop=r.y-shell.y;
+ // Fallback uses one 16px optical clearance on both axes and modal types.
+ for(const gap of [leftInset,rightInset,leftTop,rightTop]){
+  expect(gap).toBeGreaterThanOrEqual(14);
+  expect(gap).toBeLessThanOrEqual(18);
+ }
+ expect(Math.abs(leftInset-rightInset)).toBeLessThanOrEqual(1);
+ expect(Math.abs(leftTop-rightTop)).toBeLessThanOrEqual(1);
+ expect(Math.abs(leftInset-leftTop)).toBeLessThanOrEqual(1);
+ expect(l.width).toBe(44);
+ expect(r.width).toBe(44);
+ expect(l.height).toBe(44);
+ expect(r.height).toBe(44);
+ const title=header.getByRole('heading');
+ const titleBox=await title.boundingBox();
+ expect(titleBox).not.toBeNull();
+ expect(Math.abs((titleBox!.x+titleBox!.width/2)-(shell.x+shell.width/2)))
+  .toBeLessThanOrEqual(2);
+}
+
+test('FixedModal header keeps mirrored top/side clearance and X closes on one deliberate tap',async({page})=>{
+ await enter(page);
+ const task=await openMealTask(page,'Copy Breakfast entries');
+ const header=task.getByTestId('fixed-modal-header');
+ await compareModalHeaderClearances(task,header,'Cancel','Confirm copy');
+ await header.getByRole('button',{name:'Cancel'}).click();
+ await expect(task).toHaveCount(0);
+});
+
+test('Go to Date FloatingModal shares the same clearance, X and Check first-tap behavior',async({page})=>{
+ await enter(page);
+ const openCalendar=async()=>{
+  await page.getByTestId('header-action-pill').getByRole('button',{name:'More actions'}).click();
+  await page.getByTestId('header-context-menu').getByRole('button',{name:'Go to Date'}).click();
+  const sheet=page.getByTestId('logs-go-to-date-sheet');
+  await expect(sheet).toBeVisible();
+  return sheet;
+ };
+ const floating=await openCalendar();
+ const header=page.getByTestId('floating-calendar-header');
+ await compareModalHeaderClearances(floating,header,'Cancel date selection','Go to selected date');
+ await header.getByRole('button',{name:'Cancel date selection'}).click();
+ await expect(floating).toHaveCount(0);
+ const reopened=await openCalendar();
+ await reopened.getByRole('button',{name:'Go to selected date'}).click();
+ await expect(reopened).toHaveCount(0);
+});

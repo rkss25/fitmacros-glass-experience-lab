@@ -1,6 +1,6 @@
 # Glass Lab — Current verified status
 
-**As reviewed on 6 November 2026:** Starting corrective GitHub main `e1f6cb2d5b20706ab89ef3d82bbbbc693103dfee`; the latest whole-capsule correction is a new Git-object candidate pending guarded publication. **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
+**As reviewed on 7 November 2026:** Last published Glass Lab main is `6c5fa4d183552752793447760e23abbfcd29eb2c`. The full-capsule fallback header was expressly accepted by the user. The next scoped phase addresses modal-header touch ownership and validates the already-shared alignment mathematics. **Always inspect current main again** rather than assuming this SHA remains current. This document describes evidence, not an authorization to redesign.
 
 ## Verified from live source
 
@@ -21,7 +21,8 @@
 | Full npm audit, agent/workflow/parity verification, app/unit/browser tests for this governance change | NOT TESTED until executed |
 | Swift compilation and physical iOS native glass/calendar | NOT TESTED in this governance review |
 | Android, installed PWA, screen reader, safe areas and real rendered press/clearance comparison | NOT TESTED |
-| User visual/interaction acceptance of November 4 motion/spacing | PENDING; do not call source or Vercel a visual PASS |
+| Fallback whole-capsule header appearance | USER ACCEPTED on 7 November 2026; does not establish native iOS/Android device verification |
+| FixedModal / FloatingModal optical alignment and tap reliability | PENDING new user acceptance after focused corrective phase |
 
 ## Open work
 
@@ -34,4 +35,9 @@
 - **Latest user-approved corrective direction:** the previous grouped 38pt per-icon visual/glow treatment was rejected. Current source candidate uses uniform whole-capsule growth and full-surface bloom for any 1–4 fallback actions, separate fixed 44pt Pressables and the existing route-aware capsule-width morph. The change does not redesign native Liquid Glass, modal layout, theme, dates or navigation.
 - Fallback menu ownership now follows actual material availability: supported native SwiftUI uses its original system Menu; reduced-transparency/unavailable native glass uses the same RN popup as web/Android. Functional menu toggling handles rapid taps and route changes cancel queued stale press feedback; browser Share is still synchronous.
 - Browser checks cover current-route action lists and whole-capsule press scaling versus unchanged 44pt hitboxes. Source and build checks must be distinguished from real iPhone/web/Android motion and user visual acceptance.
-- These are source-implementation claims; full npm tests and Vercel verification require separately observed results. Browser press-frame, native physical device, Android and user visual acceptance remain **NOT TESTED/PENDING** until recorded.
+- The November 6 full-capsule implementation passed the exact-SHA Vercel deployment and was accepted by the user on November 7. Physical native Swift and Android testing remain NOT TESTED; do not extrapolate browser acceptance to those platforms.
+
+## 7 November — modal header reliability phase
+- Source audit confirms the existing geometry already yields 16pt top/side clearance across fallback FixedModal and calendar FloatingModal, and 17pt on native iOS, with 44pt mirrored controls and a genuinely centered title. Preserve measured FixedModal top, existing row heights and shell curves.
+- Narrow corrective source owner: `src/ui/ModalPresentation.tsx`. Move FixedModal fallback drag-to-dismiss responder from the entire header row onto the centered title, matching native gesture ownership so X/Check retain first-tap priority. No change to native header, modal frame, calendar, domain, navigation, theme or accepted whole-capsule motion.
+- Regression suite gains a width/safe-area geometry matrix and browser checks comparing rendered shell/button clearance and first-tap X/Check behavior. Actual browser/physical-device execution remains separately classified until run.
