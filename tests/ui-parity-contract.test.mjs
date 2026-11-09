@@ -118,8 +118,8 @@ expectRejected('route changes must clear lingering glass presses',
  'if(showNativeActionGlass)cancelRef.current();',
  'route changes must restore pending header feedback');
 expectRejected('fallback menu rows must retain canonical matte pressed behavior',
- 'src/ui/Shell.tsx','menuItems.map(action=><MatteAction',
- 'menuItems.map(action=><Pressable',
+ 'src/ui/Shell.tsx','menuItems.map((action,index)=><MatteAction grouped',
+ 'menuItems.map((action,index)=><Pressable',
  'fallback contextual menu rows must reuse');
 expectRejected('fallback popup must retain canonical radius',
  'src/ui/Shell.tsx','<GlassSurface radius={radii.floating} variant="popup"',
@@ -233,3 +233,12 @@ expectRejected('Help must never regress to its original placeholder',
  'No external support account or service is connected.',
  'More resources are coming to the Lab. No external support account or service is connected.',
  'Help must not revert to an empty placeholder');
+
+expectRejected('grouped ListRow must not regress to round item pills',
+ 'src/ui/SharedList.tsx','return <MatteAction grouped label={label}',
+ 'return <MatteAction label={label}',
+ 'grouped list rows must remain rectangular');
+expectRejected('header pressed opacity cannot restart on same-width route changes',
+ 'src/ui/Shell.tsx','if(previousPillWidth.current===pillWidth)return;',
+ 'if(previousPillWidth.current===pillWidth){actionOpacity.setValue(.65);return;}',
+ 'header must not flash the glyphs when width is unchanged');

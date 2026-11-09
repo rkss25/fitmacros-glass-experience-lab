@@ -11,6 +11,21 @@ export function ListGroup({children,style}:{children:React.ReactNode;style?:View
   {children}
  </View>;
 }
+/** One section title and outer contour; inner list rows use straight dividers. */
+export function ListSection({title,children}:{title:string;children:React.ReactNode}){
+ return <View style={{gap:11}}>
+  <Text style={{fontSize:13,fontWeight:'400',color:colors.muted,paddingLeft:4}}>{title}</Text>
+  <ListGroup>{children}</ListGroup>
+ </View>;
+}
+/** Popup choices share one clipped inset contour, never separate rounded pills. */
+export function GroupedMenu({children}:{children:React.ReactNode}){
+ return <View style={{borderRadius:radii.floatingOption,overflow:'hidden'}}>{children}</View>;
+}
+export function sharedMenuRowStyle(index:number,minHeight=50):ViewStyle{
+ return {minHeight,paddingHorizontal:12,borderTopWidth:index===0?0:1,
+  borderTopColor:colors.line,flexDirection:'row',alignItems:'center',gap:11};
+}
 export function sharedListRowStyle(index:number,density:'regular'|'compact'='regular'):ViewStyle{
  return {minHeight:density==='compact'?58:74,paddingHorizontal:16,
   paddingVertical:density==='compact'?10:13,
@@ -22,11 +37,11 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
  onPress:()=>void;trailing?:React.ReactNode|false;density?:'regular'|'compact';testID?:string;
 }){
- return <MatteAction label={label} kind="row" feedback="darken"
+ return <MatteAction grouped label={label} kind="row" feedback="darken"
   testID={testID} onPress={onPress} style={sharedListRowStyle(index,density)}>
   {Icon&&<Icon size={23} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:3}}>
-   <Text numberOfLines={1} style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
+   <Text numberOfLines={1} style={{fontSize:16,fontWeight:'400',color:colors.ink}}>{label}</Text>
    {!!subtitle&&<Text numberOfLines={1} style={{fontSize:13,lineHeight:18,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?<ChevronRight size={19} color={colors.quiet}/>:trailing||null}

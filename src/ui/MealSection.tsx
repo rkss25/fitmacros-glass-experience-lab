@@ -5,7 +5,8 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing} from './tokens';
+import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 
@@ -47,12 +48,11 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
   <NutrientStrip nutrients={entry.nutrients}/>
  </AnimatedPressable>;
 }
-function MenuAction({label,accessibilityLabel,color,Icon,onPress}:{
- label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;
+function MenuAction({label,accessibilityLabel,color,Icon,onPress,index}:{
+ label:string;accessibilityLabel:string;color:string;Icon:typeof Copy;onPress:()=>void;index:number;
 }){
- return <MatteAction label={accessibilityLabel} kind="row" surface="floating" feedback="darken" onPress={onPress}
-  style={{minHeight:50,borderRadius:radii.floatingOption,paddingHorizontal:11,
-   flexDirection:'row',alignItems:'center',gap:11}}>
+ return <MatteAction grouped label={accessibilityLabel} kind="row" surface="floating" feedback="darken" onPress={onPress}
+  style={sharedMenuRowStyle(index,50)}>
   <Icon size={18} strokeWidth={1.9} color={color}/>
   <Text selectable={false} style={{fontSize:14.5,fontWeight:'500',color}}>{label}</Text>
  </MatteAction>;
@@ -149,9 +149,9 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   <FloatingModal visible={Platform.OS!=='ios'&&(menuOpen||entryMenu!==null)} placement="anchored"
    anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
    estimatedHeight={178} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
-   <View style={{gap:2}}>
-    {menuItems.map(item=><MenuAction key={item.label} {...item} onPress={item.action}/>)}
-   </View>
+   <GroupedMenu>
+    {menuItems.map((item,index)=><MenuAction key={item.label} {...item} index={index} onPress={item.action}/>)}
+   </GroupedMenu>
   </FloatingModal>
   <MatteAction kind="row" immediate label={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',

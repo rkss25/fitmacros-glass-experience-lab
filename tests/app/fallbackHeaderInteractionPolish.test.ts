@@ -64,12 +64,15 @@ test('native system and all fallback menu ownership remain separate',()=>{
 test('fallback contextual menu preserves popup spacing and existing matte row feedback',()=>{
  assert.match(shell,/GlassSurface radius=\{radii\.floating\} variant="popup"/);
  assert.match(shell,/padding:radii\.floatingInset/);
- assert.match(shell,/borderRadius:radii\.floatingOption/);
+ const grouped=readFileSync('src/ui/SharedList.tsx','utf8');
+ assert.match(shell,/<GroupedMenu>/);
+ assert.match(grouped,/borderRadius:radii\.floatingOption,overflow:'hidden'/);
  assert.match(tokens,/floating:23,floatingInset:6,floatingOption:17/);
  assert.match(shell,/kind="row" surface="floating" feedback="darken"/);
- assert.match(shell,/justifyContent:'flex-start',flexDirection:'row',alignItems:'center'/);
+ assert.match(shell,/menuItems\.map\(\(action,index\)=><MatteAction grouped/);
+ assert.match(shell,/style=\{sharedMenuRowStyle\(index,50\)\}/);
  assert.match(shell,/width:20,alignItems:'center',justifyContent:'center'/);
- assert.match(shell,/flex:1,fontSize:14\.5,fontWeight:'500'/);
+ assert.match(shell,/flex:1,fontSize:14\.5,fontWeight:'400'/);
  assert.match(matte,/runAction\(onPress\)/);
 });
 
@@ -78,6 +81,9 @@ test('route transition keeps the one mounted header and replaces stale route act
  assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\)/);
  assert.match(shell,/const buttons=allButtons\.filter\(button=>actions\.includes\(button\.action\)\)/);
  assert.match(shell,/width:pillWidth,opacity:actionOpacity/);
+ assert.match(shell,/if\(previousPillWidth.current===pillWidth\)return/);
+ assert.match(shell,/if\(menuPressPending.current\)return/);
+ assert.doesNotMatch(shell,/\[glassWidth,actionOpacity,pillWidth,pathname,showNativeActionGlass/);
  assert.match(shell,/position:'absolute',right:0,top:0/);
  assert.doesNotMatch(shell,/renderedActions|setRenderedActions|previousWidth/);
  assert.match(shell,/const PersistentHeaderActions=memo\(function PersistentHeaderActions/);

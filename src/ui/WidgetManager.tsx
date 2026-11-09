@@ -189,7 +189,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><MatteAction kind="row" surface="modal-card" immediate key={metric}
+      {group.metrics.map((metric,index)=><MatteAction grouped kind="row" surface="modal-card" immediate key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}

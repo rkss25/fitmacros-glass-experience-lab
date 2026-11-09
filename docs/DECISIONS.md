@@ -50,3 +50,7 @@ If current source is consistent with later explicit user decisions, fix **docume
 
 ## 9 November 2026 — no new visual approval issued
 The full comprehensive-audit correction was authorized, but its hypothetical numeric typography values and unrendered new grouped-menu/selection visual choices remain **unapproved**. Source-stage governance and stale test reconciliation does NOT change the approved app aesthetic. For current findings and pending evidence see [correction progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md).
+
+
+## 9 November — explicit straight-divider instruction
+User re-confirmed Widget Manager's straight internal row separators as the common visual grammar, instead of separate rounded menu/list item wrappers in Settings and Library. The existing rounded OUTER grouped card and modal shell curves remain protected. The approved neutral palette, fitmacros accent blue, native iOS system menu/control ownership and restrained label typography remain unchanged. Interaction flicker reports are not visually accepted as resolved by source changes alone. See [current 41-item progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md).

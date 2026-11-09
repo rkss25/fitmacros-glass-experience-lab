@@ -11,7 +11,7 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  const widgets=source('src/ui/MetricTile.tsx');
  assert.match(hook,/useMattePress\(minimumMs=150,/);
  assert.match(widgets,/useMattePress\(\)/);
- assert.match(action,/useMattePress\(150,rest,pressed,pressMode,selectedFill\)/);
+ assert.match(action,/useMattePress\(150,rest,pressed,pressMode,false\)/);
  assert.match(action,/onPress=\{\(\)=>immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
  assert.doesNotMatch(action,/touchOnly|settleBeforeAction|minimumMs===0|queueActions/);
  const actionMenu=source('src/ui/MealSection.tsx');
@@ -25,12 +25,12 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
   assert.match(file,/feedback="darken"/,name);
  }
  assert.ok(moreHost.includes('<MoreSheetContent onNavigate={onNavigate}'));
- assert.ok(moreContent.includes('<ListGroup>'));
+ assert.ok(moreContent.includes('<ListSection'));
  assert.ok(moreContent.includes('<ListRow'));
  assert.ok(shared.includes('kind="row" feedback="darken"'));
  assert.match(actionMenu,/surface="floating" feedback="darken" onPress=\{onPress\}/);
  assert.match(dropdown,/kind="selection" surface="floating" feedback="darken" pressMode="tap"/);
- assert.match(destination,/feedback="darken" pressMode=\{multiple\?'selection':'tap'\}/);
+ assert.match(destination,/feedback="darken" pressMode="tap"/);
 });
 
 test('no explicitly shaded matte control silently bypasses the common dwell',()=>{
@@ -53,7 +53,9 @@ test('single-select tap and multi-select toggle use the same selected material w
  assert.match(hook,/selected\?pressedColor:mode==='selection'\?restColor:/);
  assert.match(action,/onPressIn=\{tap\?trigger:undefined\}/);
  assert.match(action,/onPressOut=\{tap\?release:undefined\}/);
- assert.match(action,/selectedFill=feedback!=='none'&&kind==='selection'&&isSelected/);
+ assert.doesNotMatch(action,/const selectedFill=/);
+ assert.match(action,/rowOverlay=grouped&&feedback!=='none'/);
+ assert.match(action,/backgroundColor:pressed,opacity:tone/);
  assert.match(action,/WebkitTapHighlightColor:'transparent'/);
  assert.doesNotMatch(action,/touchOnly|settleBeforeAction/);
 });

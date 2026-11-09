@@ -1,7 +1,7 @@
 import React from 'react';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
-import {ListGroup,ListRow} from './SharedList';
+import {ListSection,ListRow} from './SharedList';
 import {colors,spacing} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
@@ -18,14 +18,11 @@ const resources:MoreRow[]=[
  {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
 export function MoreSheetContent({onNavigate}:{onNavigate:(route:MoreDestination)=>void}){
- const group=(title:string,rows:MoreRow[])=><View style={{gap:11}} key={title}>
-  <Text style={{fontSize:13,fontWeight:'600',color:colors.muted,paddingLeft:4}}>{title}</Text>
-  <ListGroup>
-   {rows.map(({title:label,subtitle,route,Icon},index)=><ListRow
-    key={route} label={label} subtitle={subtitle} Icon={Icon} iconColor={colors.ink}
-    index={index} testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}/>)}
-  </ListGroup>
- </View>;
+ const group=(title:string,rows:MoreRow[])=><ListSection title={title} key={title}>
+  {rows.map(({title:label,subtitle,route,Icon},index)=><ListRow
+   key={route} label={label} subtitle={subtitle} Icon={Icon} iconColor={colors.ink}
+   index={index} testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}/>)}
+ </ListSection>;
  return <View style={{gap:spacing.lg,paddingBottom:spacing.lg}}>
   {group('Account & Preferences',account)}
   {group('Pages & Resources',resources)}

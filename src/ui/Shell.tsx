@@ -6,6 +6,7 @@ import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Setti
 import {fixedModalCardFill,colors,spacing,radii,flatSelectionColor} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill,useReduceTransparency} from './GlassSurface';
+import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -200,23 +201,35 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  // and reduced-transparency iOS. Normal iOS owns its capsule in SwiftUI.
  const [glassWidth]=useState(()=>new Animated.Value(headerPillWidth(actions.length||1)));
  const [actionOpacity]=useState(()=>new Animated.Value(1));
+ const previousPillWidth=useRef(pillWidth);
  // Never keep actions from a previous route tappable while the one shared
  // capsule settles. The current route's buttons are right-aligned inside its
  // animated width; only current-route actions receive input while it settles.
  useEffect(()=>{
-  if(!actions.length||showNativeActionGlass)return;
+  if(!actions.length)return;
+  if(showNativeActionGlass){
+   previousPillWidth.current=pillWidth;
+   glassWidth.stopAnimation();actionOpacity.stopAnimation();
+   glassWidth.setValue(pillWidth);actionOpacity.setValue(1);
+   return;
+  }
+  // Only a real width change should morph/dim glyphs. Same-count route
+  // navigation must never flash the existing material with a .65 reset.
+  if(previousPillWidth.current===pillWidth)return;
+  previousPillWidth.current=pillWidth;
   glassWidth.stopAnimation();actionOpacity.stopAnimation();
   actionOpacity.setValue(.65);
   Animated.spring(glassWidth,{toValue:pillWidth,stiffness:300,damping:19,mass:1,
    overshootClamping:false,useNativeDriver:false}).start();
   Animated.timing(actionOpacity,{toValue:1,duration:165,useNativeDriver:true}).start();
   return ()=>{glassWidth.stopAnimation();actionOpacity.stopAnimation();};
- },[glassWidth,actionOpacity,pillWidth,pathname,showNativeActionGlass,actions.length]);
+ },[glassWidth,actionOpacity,pillWidth,showNativeActionGlass,actions.length]);
  useEffect(()=>{
   if(!actions.length)clearHeaderPillBounds();
  },[actions.length]);
  useEffect(()=>()=>clearHeaderPillBounds(),[]);
  const [menuState,setMenuState]=useState({route:pathname,open:false});
+ const menuPressPending=useRef(false);
  // A guarded adjustment during render closes an old route's popup before its
  // next paint. Effects must not synchronously set state (React hooks lint).
  if(menuState.route!==pathname){
@@ -242,7 +255,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const cancelRef=useRef(cancel);
  useEffect(()=>{cancelRef.current=cancel;},[cancel]);
  // Route and material switches restore the old action before a new one can be pressed.
- useEffect(()=>{if(!showNativeActionGlass)cancelRef.current();},[pathname,showNativeActionGlass]);
+ useEffect(()=>{menuPressPending.current=false;if(!showNativeActionGlass)cancelRef.current();},[pathname,showNativeActionGlass]);
  useEffect(()=>{
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
@@ -305,6 +318,14 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    onPress={()=>{
     // Browser Share/clipboard requires the original user activation.
     if(action==='share'){release();handle(action);return;}
+    // A second tap during the 190ms feedback should not immediately close a just-opened menu.
+    if(action==='more'||action==='create'){
+     if(menuPressPending.current)return;
+     menuPressPending.current=true;
+     runAction(()=>{menuPressPending.current=false;
+      if(latestHeaderPath.current===pathname)handle(action);});
+     return;
+    }
     runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);});
    }}
    style={buttonStyle}/>;
@@ -364,18 +385,19 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
     right,width:224,borderRadius:radii.floating}}>
     <View style={{padding:radii.floatingInset}}>
-     {menuItems.map(action=><MatteAction
-      key={action.label} label={action.label} kind="row" surface="floating" feedback="darken"
-      testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
-      onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
-      style={{minHeight:50,paddingHorizontal:11,borderRadius:radii.floatingOption,
-       justifyContent:'flex-start',flexDirection:'row',alignItems:'center',gap:11}}>
-      <View style={{width:20,alignItems:'center',justifyContent:'center'}}>
-       {action.Icon?<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>:null}
-      </View>
-      <Text numberOfLines={1} style={{flex:1,fontSize:14.5,fontWeight:'500',
-       color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
-     </MatteAction>)}
+     <GroupedMenu>
+      {menuItems.map((action,index)=><MatteAction grouped
+       key={action.label} label={action.label} kind="row" surface="floating" feedback="darken"
+       testID={'header-menu-'+action.label.toLowerCase().replace(/ /g,'-')}
+       onPress={()=>{setMenuState({route:pathname,open:false});action.onPress();}}
+       style={sharedMenuRowStyle(index,50)}>
+       <View style={{width:20,alignItems:'center',justifyContent:'center'}}>
+        {action.Icon?<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>:null}
+       </View>
+       <Text numberOfLines={1} style={{flex:1,fontSize:14.5,fontWeight:'400',
+        color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
+      </MatteAction>)}
+     </GroupedMenu>
     </View>
    </GlassSurface>
   </View>:null}

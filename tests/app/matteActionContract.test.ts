@@ -51,15 +51,16 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
  assert.match(c,/accessibilityState\?\.checked\?\?false/);
  assert.match(c,/onPressIn=\{tap\?trigger:undefined\}/);
  assert.match(c,/immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
- assert.match(c,/useMattePress\(150,rest,pressed,pressMode,selectedFill\)/);
- assert.match(c,/selectedFill=feedback!=='none'&&kind==='selection'&&isSelected/);
+ assert.match(c,/useMattePress\(150,rest,pressed,pressMode,false\)/);
+ assert.doesNotMatch(c,/const selectedFill=/);
+ assert.match(c,/rowOverlay=grouped&&feedback!=='none'/);
  assert.doesNotMatch(c,/touchOnly|settleBeforeAction/);
- assert.match(c,/indicatorSize\?'transparent':color/);
+ assert.match(c,/indicatorSize\?'transparent':rowOverlay\?rest:color/);
  assert.doesNotMatch(c,/restFill|pressedFill|usePressPop|GlassSurface/);
 });
 test('only explicitly approved screen consumers opt into fills',()=>{
  for(const p of ['src/ui/SharedList.tsx','src/ui/MealSection.tsx',
-  'app/(main)/library.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
+  'src/ui/Shell.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx'])
   assert.match(src(p),/feedback="darken"/,p);
  for(const p of ['app/(main)/today.tsx','app/food-log.tsx','src/ui/ModalPresentation.tsx'])
@@ -68,7 +69,7 @@ test('only explicitly approved screen consumers opt into fills',()=>{
   'app/appearance.tsx','app/profile.tsx','src/ui/WidgetManager.tsx'])
   assert.doesNotMatch(src(p),/feedback="darken"|feedback="lighten"/,p);
  assert.ok(src('src/ui/MoreSheet.tsx').includes('<MoreSheetContent onNavigate={onNavigate}'));
- assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListGroup>'));
+ assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListSection'));
  assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListRow'));
  assert.ok(src('src/ui/SharedList.tsx').includes('kind="row" feedback="darken"'));
  assert.doesNotMatch(src('src/ui/MealSection.tsx'),/backgroundColor:pressOverlayFill/);
@@ -79,6 +80,9 @@ test('only explicitly approved screen consumers opt into fills',()=>{
  assert.match(src('src/ui/WidgetManager.tsx'),/Animated\.sequence\(\[/);
  assert.match(src('src/ui/WidgetManager.tsx'),/outputRange:\[fixedModalCardFill,colors\.modalCardPressed\]/);
  assert.match(src('src/ui/WidgetManager.tsx'),/measuredHeight\.current/);
+ assert.match(src('src/ui/SharedList.tsx'),/return <MatteAction grouped/);
+ assert.match(src('src/ui/MatteAction.tsx'),/backgroundColor:pressed,opacity:tone/);
+ assert.doesNotMatch(src('src/ui/useMattePress.ts'),/Platform.OS==='ios'\?60:minimumMs/);
  assert.doesNotMatch(src('src/ui/WidgetManager.tsx'),/\(from-index\)\*62/);
 });
 test('existing glass/nav and new camera/Voice corrections stay separate',()=>{

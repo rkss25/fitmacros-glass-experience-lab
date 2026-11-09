@@ -62,7 +62,8 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
   // Last-resort recovery when native navigation suppresses Pressable release.
   orphanTimer.current=setTimeout(()=>{orphanTimer.current=null;cancel();},2400);
  };
- const remaining=()=>reduced.current?0:Math.max(0,(Platform.OS==='ios'?60:minimumMs)-(Date.now()-pressedAt.current));
+ // React Native matte rows share one dwell across platforms; SwiftUI menus are separate.
+ const remaining=()=>reduced.current?0:Math.max(0,minimumMs-(Date.now()-pressedAt.current));
  const release=()=>{
   if(!pressedAt.current||released.current||mode==='selection')return;
   released.current=true;
@@ -85,5 +86,5 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  };
  const color=selected?pressedColor:mode==='selection'?restColor:
   tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});
- return {color,trigger,release,cancel,runAction};
+ return {color,tone,trigger,release,cancel,runAction};
 }

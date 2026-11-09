@@ -6,7 +6,8 @@ import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
-import {colors,radii} from './tokens';
+import {colors} from './tokens';
+import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 
 type Props={
  label:string;options:readonly Meal[];selected:readonly Meal[];
@@ -48,21 +49,19 @@ export function MealChoiceField({label,options,selected,multiple,
    onClose={()=>setOpen(false)} placement="anchored" anchorRef={anchor}
    estimatedHeight={Math.min(320,24+choices.length*46)}
    scrollContent={choices.length>5} testID="meal-choice-floating-picker">
-   <View style={{gap:2}}>
-    {choices.map(item=>{
+   <GroupedMenu>
+    {choices.map((item,index)=>{
      const isSelected=selected.includes(item.value);
-     return <MatteAction key={item.value} kind="selection" surface="floating"
-      feedback="darken" pressMode={multiple?'selection':'tap'}
+     return <MatteAction grouped key={item.value} kind="selection" surface="floating"
+      feedback="darken" pressMode="tap"
       label={item.label} accessibilityState={{selected:isSelected}}
       testID={'meal-choice-'+item.value} onPress={()=>pick(item.value,multiple?!isSelected:true)}
-      style={{minHeight:46,borderRadius:radii.floatingOption,
-       paddingHorizontal:11,flexDirection:'row',alignItems:'center',
-       justifyContent:'space-between',gap:8}}>
+      style={{...sharedMenuRowStyle(index,46),justifyContent:'space-between'}}>
       <Text style={{fontSize:14,color:colors.ink}}>{item.label}</Text>
       {isSelected&&<Check size={16} color={colors.accent}/>}
      </MatteAction>;
     })}
-   </View>
+   </GroupedMenu>
   </FloatingModal>}
  </>;
 }

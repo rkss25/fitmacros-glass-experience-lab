@@ -1,10 +1,9 @@
 import React from 'react';
 import {Text,View} from 'react-native';
-import {ChevronRight} from 'lucide-react-native';
 import {Shell,useMoreNavigation} from './Shell';
 import {useAppearance} from './appearance';
 import {PageHeader} from './PageHeader';
-import {MatteAction} from './MatteAction';
+import {ListRow} from './SharedList';
 import {colors,flatCardSurface,spacing,radii} from './tokens';
 
 export function SettingsPage({route,title,children,action}:{
@@ -31,15 +30,11 @@ export function HelperText({children,error=false}:{children:React.ReactNode;erro
  return <Text style={{fontSize:13,lineHeight:19,color:error?colors.danger:colors.muted}}>{children}</Text>;
 }
 
-/** Secondary-page destination link. Modal menu rows retain their distinct interaction contract. */
-export function SettingsNavigationRow({title,onPress,testID}:{
- title:string;onPress:()=>void;testID?:string;
+/** Settings destination rows reuse the Library/More grouped row and feedback owner. */
+export function SettingsNavigationRow({title,onPress,testID,index=0}:{
+ title:string;onPress:()=>void;testID?:string;index?:number;
 }){
  useAppearance();
- return <MatteAction kind="row" immediate label={title} onPress={onPress} testID={testID}
-  style={{minHeight:48,flexDirection:'row',alignItems:'center',
-   paddingHorizontal:spacing.md,paddingVertical:spacing.sm,borderRadius:radii.row,gap:spacing.md}}>
-  <Text style={{flex:1,fontSize:15,fontWeight:'600',color:colors.ink}}>{title}</Text>
-  <ChevronRight size={18} color={colors.quiet}/>
- </MatteAction>;
+ return <ListRow label={title} index={index} density="compact"
+  testID={testID} onPress={onPress}/>;
 }

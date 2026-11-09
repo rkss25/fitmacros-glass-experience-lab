@@ -1,10 +1,11 @@
 import React,{useRef,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
-import {ChevronsUpDown} from 'lucide-react-native';
+import {Check,ChevronsUpDown} from 'lucide-react-native';
 import {FloatingModal} from './ModalPresentation';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
-import {colors,radii} from './tokens';
+import {colors} from './tokens';
+import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 import {MatteAction} from './MatteAction';
 import type {Rect} from './modalGeometry';
 import {DateCalendar} from './DateCalendar';
@@ -46,12 +47,14 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
    placement="anchored" anchorRef={trigger} anchorRect={anchor}
    estimatedHeight={options.length*49+12}
    testID={testID?testID+'-options':undefined}>
-   <View>{options.map(option=><MatteAction key={option.value} kind="selection" surface="floating" feedback="darken" pressMode="tap"
+   <GroupedMenu>{options.map((option,index)=><MatteAction grouped key={option.value}
+    kind="selection" surface="floating" feedback="darken" pressMode="tap"
     label={'Choose '+option.label} accessibilityState={{selected:option.value===value}}
     onPress={()=>{onChange(option.value);setOpen(false);}}
-    style={{minHeight:49,borderRadius:radii.floatingOption,paddingHorizontal:12,justifyContent:'center'}}>
-    <Text style={{color:colors.ink,fontWeight:option.value===value?'700':'500'}}>{option.label}</Text>
-   </MatteAction>)}</View>
+    style={sharedMenuRowStyle(index,49)}>
+    <Text style={{color:colors.ink,fontWeight:'400',flex:1}}>{option.label}</Text>
+    {option.value===value&&<Check size={16} color={colors.accent}/>}
+   </MatteAction>)}</GroupedMenu>
   </FloatingModal>
  </View>;
 }

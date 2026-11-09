@@ -55,3 +55,7 @@
 
 ## 9 November 2026 — comprehensive audit correction, source-stage checkpoint
 The 41-ID audit remains **OPEN**. Only governance/test/comment drift (UI-027–UI-032 and UI-040; partial UI-033) is corrected at the source level; no current fitmacros UI restyling or native behavior changes are claimed. Read [correction progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md). Executable npm/browser/device/accessibility and user visual gates are **NOT TESTED**. Preserve accepted native five tabs, one SwiftUI header, full-capsule fallback press, modal geometry, neutral/blue palette and domain data. No deletions.
+
+
+## 9 November afternoon — grouped-row parity source update
+Straight internal separators are the user-confirmed grouped-list pattern. `SharedList` owns the one rounded outer group and rectangular inner rows; Settings destinations, Library and More now share its row/section anatomy, with popup options reusing `GroupedMenu`. Grouped matte feedback uses a stable background plus one animated pressed-opacity plane; selected check is no longer persistent pressed fill. React Native matte dwell is 150ms across platforms; true SwiftUI Menu remains system-owned. The accepted whole-capsule header scale, width morph, native tab/nav/date controls, outer modal geometry, blue accent and domain logic are protected. Rendered/first-tap/rapid-tap QA is **NOT TESTED** and user acceptance remains PENDING. Source evidence: [41-finding progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md).

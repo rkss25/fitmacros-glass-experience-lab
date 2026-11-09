@@ -24,25 +24,30 @@ test('semantic corner geometry is shared and nested popup corners follow the 6pt
  assert.match(matte,/borderRadius:radii\.floatingOption/);
 });
 
-test('all anchored selection rows use one nested floating radius',()=>{
- for(const file of ['src/ui/FormDropdowns.tsx','src/ui/MealSection.tsx']){
+test('anchored fallback menus use one inset contour with straight internal separators',()=>{
+ const shared=src('src/ui/SharedList.tsx');
+ assert.match(shared,/export function GroupedMenu/);
+ assert.match(shared,/borderRadius:radii\.floatingOption,overflow:'hidden'/);
+ assert.match(shared,/borderTopWidth:index===0\?0:1/);
+ for(const file of ['src/ui/FormDropdowns.tsx','src/ui/MealSection.tsx',
+  'src/ui/MealChoiceField.tsx','src/ui/Shell.tsx']){
   const source=src(file);
-  assert.match(source,/borderRadius:radii\.floatingOption/,file);
+  assert.match(source,/<GroupedMenu>/,file);
+  assert.doesNotMatch(source,/borderRadius:radii\.floatingOption/,file);
  }
  const sheet=src('src/ui/MealDestinationSheet.tsx');
  const field=src('src/ui/MealChoiceField.tsx');
  assert.match(sheet,/<MealChoiceField label="Destination"/);
  assert.match(field,/placement="anchored" anchorRef=\{anchor\}/);
- assert.match(field,/borderRadius:radii\.floatingOption/);
- assert.match(field,/pressMode=\{multiple\?'selection':'tap'\}/);
+ assert.match(field,/feedback="darken" pressMode="tap"/);
  assert.match(sheet,/onCopy\?\./);
  assert.match(sheet,/onMove\?\./);
 });
 
 test('same-role cards, panels and fields reuse semantic tokens without flattening special shapes',()=>{
  const lib=src('app/(main)/library.tsx'),metric=src('app/metric.tsx'),settings=src('src/ui/SettingsPage.tsx');
- assert.match(lib,/borderRadius:radii\.panel/);
- assert.match(lib,/borderRadius:radii\.card/);
+ assert.match(lib,/<ListGroup>/);
+ assert.match(src('src/ui/SharedList.tsx'),/borderRadius:radii\.panel,overflow:'hidden'/);
  assert.match(metric,/borderRadius:radii\.panel/);
  assert.match(settings,/borderRadius:radii\.panel/);
  assert.match(src('src/ui/PersonalLibraryEditor.tsx'),/borderRadius:radii\.innerCard/);

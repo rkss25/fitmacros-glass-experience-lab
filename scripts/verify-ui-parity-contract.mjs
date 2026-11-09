@@ -265,6 +265,24 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
  must('src/ui/Shell.tsx',/color:active===item.route\?colors\.accent:colors\.ink/,
   'fallback selected tab label must use blue accent');
  must('src/ui/SharedList.tsx',/export function ListRow/,'Library and Settings must use shared row design');
+ must('src/ui/SharedList.tsx',/return <MatteAction grouped label=\{label\}/,
+  'grouped list rows must remain rectangular');
+ must('src/ui/SharedList.tsx',/borderTopWidth:index===0\?0:1/,
+  'grouped list rows need straight dividers');
+ must('src/ui/SettingsPage.tsx',/return <ListRow/,
+  'Settings must use the same row as Library');
+ must('src/ui/MoreSheetContent.tsx',/<ListSection/,
+  'More group must share the section wrapper');
+ must('app/pages.tsx',/<ListSection/,
+  'Settings Pages must use the grouped section wrapper');
+ must('src/ui/MatteAction.tsx',/backgroundColor:pressed,opacity:tone/,
+  'grouped row pressed feedback must be a stable-base opacity plane');
+ must('src/ui/useMattePress.ts',/return \{color,tone,trigger,release,cancel,runAction\}/,
+  'matte feedback must expose the same animation owner to grouped rows');
+ for(const path of ['src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx',
+  'src/ui/MealSection.tsx','src/ui/Shell.tsx']){
+  must(path,/<GroupedMenu>/,'fallback menu options must use one clipped group');
+ }
  must('src/ui/ModalPresentation.tsx',/paddingTop:contentInset,flexGrow:1/,
   'FixedModal content must extend through its full viewport');
  must('src/ui/GlassSurface.tsx',/nativeGrowth:!canNativeGlass\|\|reducedTransparency/,
@@ -329,8 +347,14 @@ export function verifyUiParity(read=(file)=>readFileSync(file,'utf8')){
   'header glyph-only press animation must not return');
  mustNot('src/ui/Shell.tsx',/headerScaleX|headerScaleY|transform:showNativeActionGlass\?undefined:\[\{scaleX:/,
   'header glass must never be artificially stretched as press feedback');
- must('src/ui/Shell.tsx',/menuItems\.map\(action=><MatteAction/,
-  'fallback contextual menu rows must reuse one shared matte press owner');
+ must('src/ui/Shell.tsx',/menuItems\.map\(\(action,index\)=><MatteAction grouped/,
+  'fallback contextual menu rows must reuse one shared grouped matte press owner');
+ must('src/ui/Shell.tsx',/if\(previousPillWidth.current===pillWidth\)return;/,
+  'header must not flash the glyphs when width is unchanged');
+ mustNot('src/ui/Shell.tsx',/if\(previousPillWidth.current===pillWidth\)\{actionOpacity.setValue\(\.65\)/,
+  'header must not flash the glyphs when width is unchanged');
+ must('src/ui/Shell.tsx',/if\(menuPressPending.current\)return;/,
+  'rapid duplicate header menu commands must not toggle twice');
  must('src/ui/Shell.tsx',/GlassSurface radius=\{radii\.floating\} variant="popup"/,
   'fallback contextual menu must use the canonical popup radius');
  mustNot('app/pages.tsx',/native-glass-pilot|native-tabs-pilot/,

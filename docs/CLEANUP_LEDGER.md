@@ -82,3 +82,7 @@ Pinned rollback base for this development increment: `0eece205080db102de05a525ed
 
 ## 9 November 2026 — audit-correction source-stage manifest
 REWRITE SCOPED: two active skills, three stale app contract test owners, sharedFormTypography test, governance script/test and obsolete SystemGlassAction comment. UPDATE DOCUMENTATION: CURRENT_STATE, DECISIONS, HANDOFF, this ledger, [41-ID progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md). KEEP/NO CHANGE: `app/`, native Swift/Android modules, actual header GlassSurface/Shell, tabs, modals, date/meal/nutrition data, production, dependencies, both upstream A/B delivery skills. DELETE: **NONE**. Rollback is the pinned 7 November base Git commit. Runtime platform and user visual validation remains NOT TESTED.
+
+
+## 9 November afternoon — scoped grouped row and feedback update
+**CHANGE:** `src/ui/SharedList.tsx`, `src/ui/MatteAction.tsx`, `src/ui/useMattePress.ts`, `src/ui/SettingsPage.tsx`, `src/ui/MoreSheetContent.tsx`, `app/pages.tsx`, `src/ui/FormDropdowns.tsx`, `src/ui/MealChoiceField.tsx`, `src/ui/MealSection.tsx`, `src/ui/Shell.tsx`, `src/ui/WidgetManager.tsx`; focused source tests and browser parity spec. **KEEP:** genuine iOS menus/tab/header/date, current modal geometry, Widget Manager rectangular reorder rows and localized moving fill, domain, data, palette, dependencies, upstream delivery workflows. **DELETE:** NONE. Source correctness is separate from browser/native verification; no unrun suite is a PASS. [41-ID correction status](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md).
