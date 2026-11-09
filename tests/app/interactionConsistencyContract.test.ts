@@ -87,17 +87,18 @@ test('glass shine stays separate; widgets and food entries darken',()=>{
  }finally{applyAppearancePalette(false);}
 });
 
-test('Share reliably restores header motion without an in-app sheet',()=>{
+test('Share preserves synchronous browser activation and shared header recovery',()=>{
  const src=source('src/ui/Shell.tsx');
- assert.match(src,/if\(action==='share'\)/);
- assert.match(src,/await navigator\.share/);
- assert.match(src,/await navigator\.clipboard\.writeText/);
- assert.doesNotMatch(src,/finally\s*\{[\s\S]*?cancel\(\);setActiveHeaderAction\(null\)/);
- assert.match(src,/onRest:\(\)=>setActiveHeaderAction\(null\)/);
- assert.match(src,/onLongPress=\{Platform.OS==='ios'\?/);
- assert.match(src,/consumedHeaderHold\.current===action/);
- assert.match(src,/onPressOut=\{release\}/);
- assert.doesNotMatch(src,/setHeaderHoldLabel|compactAction/);
+ for(const role of ["if(action==='share')","await navigator.share",
+  'await navigator.clipboard.writeText',
+  "if(action==='share'){release();handle(action);return;}",
+  'runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);})',
+  'queueActions:true,nativeGrowth:true',
+  'onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}',
+  'testID="header-fallback-hit-targets" pointerEvents="box-none"',
+  'setMenuState(current=>({route:pathname,open:current.route===pathname?!current.open:true}))'])
+  assert.ok(src.includes(role),'missing current Share/header guarantee: '+role);
+ assert.doesNotMatch(src,/setActiveHeaderAction|consumedHeaderHold|onLongPress=\{Platform.OS==='ios'/);
  assert.doesNotMatch(src,/Share fitmacros.*toast/i);
 });
 

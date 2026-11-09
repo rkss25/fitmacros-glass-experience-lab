@@ -51,3 +51,7 @@
 - Source-added Android native speech adapter and wired it to the existing Voice Log flow. Preserved iOS speech/SwiftUI dismissal behavior and browser SpeechRecognition; Android native permission/start/retry/stop/background lifecycle is implemented but real native compile/device testing remains pending.
 - Replaced the three explicitly labeled placeholder destinations: Pages now lists real current Lab routes, Help & Resources provides working in-app guides, and About accurately distinguishes the local demo from production services. Appearance descriptions now reflect the approved neutral/black palettes without changing colors.
 - **Development continues before comprehensive validation**; no production login/sync/health/AI/backend work or new Voice composer design was authorized. Source/build checks remain mandatory per delivery. Current user-accepted whole-capsule header remains locked and modal visual/device acceptance remains pending.
+
+
+## 9 November 2026 — comprehensive audit correction, source-stage checkpoint
+The 41-ID audit remains **OPEN**. Only governance/test/comment drift (UI-027–UI-032 and UI-040; partial UI-033) is corrected at the source level; no current fitmacros UI restyling or native behavior changes are claimed. Read [correction progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md). Executable npm/browser/device/accessibility and user visual gates are **NOT TESTED**. Preserve accepted native five tabs, one SwiftUI header, full-capsule fallback press, modal geometry, neutral/blue palette and domain data. No deletions.

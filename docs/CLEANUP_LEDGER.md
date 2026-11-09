@@ -78,3 +78,7 @@ Rollback base for this phase: `abc70dd165ffa69b0b52caa6b4e18450b488fd5c`.
 | DELETE | **NONE** | No speculative file removal |
 
 Pinned rollback base for this development increment: `0eece205080db102de05a525ed3e21138a93a4f1`.
+
+
+## 9 November 2026 — audit-correction source-stage manifest
+REWRITE SCOPED: two active skills, three stale app contract test owners, sharedFormTypography test, governance script/test and obsolete SystemGlassAction comment. UPDATE DOCUMENTATION: CURRENT_STATE, DECISIONS, HANDOFF, this ledger, [41-ID progress](COMPREHENSIVE_AUDIT_CORRECTION_PROGRESS_2026-11-09.md). KEEP/NO CHANGE: `app/`, native Swift/Android modules, actual header GlassSurface/Shell, tabs, modals, date/meal/nutrition data, production, dependencies, both upstream A/B delivery skills. DELETE: **NONE**. Rollback is the pinned 7 November base Git commit. Runtime platform and user visual validation remains NOT TESTED.

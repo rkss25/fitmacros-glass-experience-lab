@@ -55,3 +55,21 @@ test('rejects loss of the shared fallback feedback lifecycle',()=>{
   s=>s.replace('minimumMs:glassActionFeedbackMs','minimumMs:0'));
  assert.ok(failures.some(x=>x.includes('canonical feedback timing')));
 });
+
+test('rejects obsolete active guidance that rescinds approved whole-capsule motion',()=>{
+ const failures=override('.agents/skills/design-system-and-visual-craft/SKILL.md',
+  s=>s.replace('SUPERSEDED 6–7 November','Still active 4 November'));
+ assert.ok(failures.some(x=>x.includes('accepted full-capsule motion')));
+});
+
+test('rejects reintroduction of four-tab navigation guidance',()=>{
+ const failures=override('.agents/skills/adaptive-cross-platform-ui/SKILL.md',
+  s=>s.replace('five-slot navigation','four-tab shell'));
+ assert.ok(failures.some(x=>x.includes('five-position navigation')));
+});
+
+test('rejects restoring the detached Plus instruction',()=>{
+ const failures=override('src/ui/SystemGlassAction.tsx',
+  s=>s.replace('fifth system NativeTabs trigger','detached Plus'));
+ assert.ok(failures.some(x=>x.includes('detached Plus')));
+});

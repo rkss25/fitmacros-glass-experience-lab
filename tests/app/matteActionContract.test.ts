@@ -58,7 +58,7 @@ test('MatteAction has explicit pressed-fill ownership, no implicit selection',()
  assert.doesNotMatch(c,/restFill|pressedFill|usePressPop|GlassSurface/);
 });
 test('only explicitly approved screen consumers opt into fills',()=>{
- for(const p of ['src/ui/MoreSheet.tsx','src/ui/MealSection.tsx',
+ for(const p of ['src/ui/SharedList.tsx','src/ui/MealSection.tsx',
   'app/(main)/library.tsx','app/food-log.tsx','src/ui/LoggingModal.tsx',
   'src/ui/FormDropdowns.tsx','src/ui/MealChoiceField.tsx'])
   assert.match(src(p),/feedback="darken"/,p);
@@ -67,6 +67,10 @@ test('only explicitly approved screen consumers opt into fills',()=>{
  for(const p of ['src/ui/PeriodNavPill.tsx','src/ui/NutritionFacts.tsx',
   'app/appearance.tsx','app/profile.tsx','src/ui/WidgetManager.tsx'])
   assert.doesNotMatch(src(p),/feedback="darken"|feedback="lighten"/,p);
+ assert.ok(src('src/ui/MoreSheet.tsx').includes('<MoreSheetContent onNavigate={onNavigate}'));
+ assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListGroup>'));
+ assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListRow'));
+ assert.ok(src('src/ui/SharedList.tsx').includes('kind="row" feedback="darken"'));
  assert.doesNotMatch(src('src/ui/MealSection.tsx'),/backgroundColor:pressOverlayFill/);
  assert.match(src('src/ui/FlatIconAction.tsx'),/transform:\[\{scale:glyphScale\}\]/);
  assert.match(src('src/ui/FlatIconAction.tsx'),/1,1\.18/);

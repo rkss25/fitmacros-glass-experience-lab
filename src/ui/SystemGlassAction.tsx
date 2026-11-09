@@ -11,7 +11,8 @@ import {NativeLiquidButton} from './NativeLiquidButton';
  * Share/Erase deliberately retain one React Native GlassControl geometry
  * with genuine Apple GlassView material, after iPhone screenshots showed
  * the native Host controls were vertically misaligned.
- * The detached Plus owns its own 64pt native glassProminent button.
+ * The center Plus is the fifth system NativeTabs trigger, not a detached
+ * glass button. This helper remains for legitimate isolated camera/voice actions.
  */
 const nativeSystemGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 type Props={

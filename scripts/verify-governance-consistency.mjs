@@ -68,6 +68,17 @@ export function checkGovernance({
   contains(p,'IMPLEMENTATION_PRESERVATION_REGISTER.md',
    'must route to current decision-to-source preservation register');
  }
+ // Reject active instructions that revive rejected capsule, tab or detached-Plus designs.
+ const design=src('.agents/skills/design-system-and-visual-craft/SKILL.md');
+ if(!design.includes('SUPERSEDED 6–7 November')||!design.includes('entire visible capsule')||
+    !design.includes('44pt hit targets remain stationary'))
+  fail('.agents/skills/design-system-and-visual-craft/SKILL.md','accepted full-capsule motion must supersede obsolete region-only growth');
+ const adaptive=src('.agents/skills/adaptive-cross-platform-ui/SKILL.md');
+ if(adaptive.includes('four-tab shell')||!adaptive.includes('five-slot'))
+  fail('.agents/skills/adaptive-cross-platform-ui/SKILL.md','active skill must preserve current five-position navigation');
+ const isolated=src('src/ui/SystemGlassAction.tsx');
+ if(isolated.includes('detached Plus')||!isolated.includes('fifth system NativeTabs trigger'))
+  fail('src/ui/SystemGlassAction.tsx','isolated glass helper must not describe a detached Plus');
  const labels=[...src('app/(main)/_layout.ios.tsx').matchAll(
   /<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  const expected=['today','insights','log','outlook','library'];

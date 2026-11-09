@@ -7,7 +7,10 @@ test('form group headings share the existing field-label typography owner',()=>{
  const kit=source('src/ui/kit.tsx');
  assert.ok(kit.includes('export function FormGroupLabel('));
  assert.ok(kit.includes('<FormGroupLabel>{label}</FormGroupLabel>'));
- assert.ok(kit.includes("fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink}"));
+ // A semantic owner must exist; historic numeric weight is not an approved rule.
+ assert.match(kit,/fieldLabel:\{fontSize:\d+,/);
+ assert.ok(kit.includes('<Text style={[styles.fieldLabel,{color:colors.ink}]}'));
+ assert.ok(kit.includes('<FormGroupLabel>{label}</FormGroupLabel>'));
  for(const [path,labels] of [
   ['app/goals.tsx',['Primary Goal']],
   ['app/profile.tsx',['BMR Calculation Sex','Activity Level']],

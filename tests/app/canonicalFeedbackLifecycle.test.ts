@@ -15,15 +15,20 @@ test('menu rows, dropdown options and widgets share the SAME matte press duratio
  assert.match(action,/onPress=\{\(\)=>immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
  assert.doesNotMatch(action,/touchOnly|settleBeforeAction|minimumMs===0|queueActions/);
  const actionMenu=source('src/ui/MealSection.tsx');
- const more=source('src/ui/MoreSheet.tsx');
+ const moreHost=source('src/ui/MoreSheet.tsx');
+ const moreContent=source('src/ui/MoreSheetContent.tsx');
+ const shared=source('src/ui/SharedList.tsx');
  const dropdown=source('src/ui/FormDropdowns.tsx');
  const destination=source('src/ui/MealChoiceField.tsx');
- for(const [name,file] of [['meal menu',actionMenu],['more menu',more],
-  ['dropdown',dropdown],['destination meals',destination]] as const){
+ for(const [name,file] of [['meal menu',actionMenu],['dropdown',dropdown],
+  ['destination meals',destination],['shared menu/list rows',shared]] as const){
   assert.match(file,/feedback="darken"/,name);
  }
+ assert.ok(moreHost.includes('<MoreSheetContent onNavigate={onNavigate}'));
+ assert.ok(moreContent.includes('<ListGroup>'));
+ assert.ok(moreContent.includes('<ListRow'));
+ assert.ok(shared.includes('kind="row" feedback="darken"'));
  assert.match(actionMenu,/surface="floating" feedback="darken" onPress=\{onPress\}/);
- assert.match(more,/kind="row" surface="modal-card" feedback="darken"/);
  assert.match(dropdown,/kind="selection" surface="floating" feedback="darken" pressMode="tap"/);
  assert.match(destination,/feedback="darken" pressMode=\{multiple\?'selection':'tap'\}/);
 });
@@ -66,27 +71,27 @@ test('dropdown selected state never changes its matte press palette mid-release'
  }finally{applyAppearancePalette(false);}
 });
 
-test('header pill uses shared glass recovery on normal release, interruption and dismissal',()=>{
+test('header pill uses current whole-capsule glass feedback and stable actions',()=>{
  const hook=source('src/ui/usePressPop.ts'),shell=source('src/ui/Shell.tsx');
- assert.match(hook,/onRest\?:\(\)=>void/);
- assert.match(hook,/start\(\(\{finished\}\)=>\{if\(finished\)finishRest\(\);\}\)/);
- assert.match(hook,/onRestRef\.current\?\.\(\)/);
- assert.match(hook,/const onBlur=\(\)=>cancel\(\)/);
- assert.match(hook,/AppState\.addEventListener\('change'/);
- assert.match(hook,/pressedAt\.current=0;/);
- assert.match(shell,/nativeGrowth:true,onRest:\(\)=>setActiveHeaderAction\(null\)/);
- assert.match(shell,/registerDismissRecovery\(\(\)=>cancelRef\.current\(\)\)/);
- assert.match(shell,/onDismissComplete=\{cancel\}/);
- assert.match(shell,/onLongPress=\{Platform.OS==='ios'\?/);
- assert.match(shell,/consumedHeaderHold\.current===action/);
- assert.match(shell,/onPressOut=\{release\}/);
- assert.doesNotMatch(shell,/setHeaderHoldLabel|compactAction/);
- assert.doesNotMatch(shell,/finally\{[\s\S]*?cancel\(\)/);
- assert.match(shell,/Never reset again from an/);
- assert.doesNotMatch(shell,/cancel\(\);setActiveHeaderAction\(null\)/);
- assert.match(shell,/void share\(\);/);
- assert.match(shell,/onPressIn=\{navDown\} onPressOut=\{navUp\}/);
- assert.match(shell,/onPress=\{\(\)=>\{motionMove\(index\);if\(active!==item\.route\)router\.replace\(item\.route\);\}\}/);
+ const native=source('src/ui/NativeAdaptiveHeader.ios.tsx');
+ for(const role of ['onRestRef.current?.()',"AppState.addEventListener('change'",
+  "document.addEventListener('visibilitychange'","pressedAt.current=0;"])
+  assert.ok(hook.includes(role),'missing press recovery: '+role);
+ for(const role of ['queueActions:true,nativeGrowth:true',
+  'minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass',
+  'testID="header-fallback-material" pointerEvents="none"',
+  'height:HEADER_ACTION_PILL_HEIGHT,transform:[{scale}]',
+  'interactive halo shine={shine} testID="header-capsule-surface"',
+  'testID="header-fallback-hit-targets" pointerEvents="box-none"',
+  'const buttonStyle={width:44,height:44,',
+  'onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}',
+  'registerDismissRecovery(()=>cancelRef.current())',
+  'runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);})',
+  "if(action==='share'){release();handle(action);return;}",
+  'const menuOpen=!showNativeActionGlass&&'])
+  assert.ok(shell.includes(role),'missing current header behavior: '+role);
+ assert.equal((native.match(/glassEffect\(/g)||[]).length,1);
+ assert.doesNotMatch(shell,/setActiveHeaderAction|consumedHeaderHold|header-action-shine-|headerRegionScale|onLongPress=\{Platform.OS==='ios'/);
 });
 
 test('unrelated interaction roles remain specialized and unmodified',()=>{
