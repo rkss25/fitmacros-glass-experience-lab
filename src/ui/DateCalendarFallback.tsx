@@ -19,6 +19,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}
  const [yearDraft,setYearDraft]=useState(initialDay.slice(0,4));
  const title=new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
   month:'long',year:'numeric',timeZone:'UTC'});
+ const todayKey=(()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');})();
  const choose=(day:string)=>{
   if(!multiple){onChange([day]);return;}
   onChange(selectedDays.includes(day)?
@@ -86,6 +87,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}
     <View style={{flexDirection:'row',flexWrap:'wrap'}}>
      {monthCells(month).map(day=>{
       const chosen=selectedDays.includes(day);
+      const isToday=day===todayKey;
       const outside=day.slice(0,7)!==month;
       return <View key={day} style={{width:'14.2857%',height:44,
        alignItems:'center',justifyContent:'center'}}>
@@ -95,7 +97,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}
         style={{width:40,height:40,borderRadius:20,
          backgroundColor:chosen?colors.accent:'transparent',
          justifyContent:'center',alignItems:'center'}}>
-        <Text style={{color:chosen?'#FFFFFF':outside?colors.quiet:colors.ink,
+        <Text style={{color:chosen?'#FFFFFF':isToday?colors.accent:outside?colors.quiet:colors.ink,
          fontSize:16,fontWeight:chosen?'600':'400'}}>{Number(day.slice(8))}</Text>
        </MatteAction>
       </View>;

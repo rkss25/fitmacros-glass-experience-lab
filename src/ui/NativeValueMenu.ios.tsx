@@ -1,31 +1,34 @@
 import {useWindowDimensions} from 'react-native';
-import {HStack,Host,Image,Menu,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
-import {accessibilityLabel,buttonStyle,font,frame,menuActionDismissBehavior,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
-import {colors} from './tokens';
+import {HStack,Host,Image,Menu,Spacer,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
+import {accessibilityLabel,buttonStyle,font,frame,menuActionDismissBehavior,menuIndicator,menuStyle,foregroundColor} from '@expo/ui/swift-ui/modifiers';
+import {colors,spacing} from './tokens';
 
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
- valueLabel:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
+ valueLabel:string;fieldLabel?:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
  multiple?:boolean;onSelect:(value:T,nextSelected:boolean)=>void;accessibilityName:string;
 };
-/** Apple-native Menu Toggle rows use the system's compact checked state.
- * Never draw a leading checkmark SF Symbol as an oversized Button image.
- * Single and multi share identical rows; only dismissal differs.
- * The trigger's text has a fixed frame so its anchor cannot move when
- * the selection count changes.
+/** One native Menu owns the whole semantic field row when fieldLabel is set.
+ * Avoid mixing a separately laid out RN label with a floating SwiftUI value
+ * trigger: one HStack lays out label/value/chevron on the same baseline.
  */
-export function NativeValueMenu<T extends string>({valueLabel,selected,options,
+export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,selected,options,
  multiple=false,onSelect,accessibilityName}:Props<T>){
  const {width}=useWindowDimensions();
- const controlWidth=Math.min(178,Math.max(125,width-160));
- return <Host style={{width:controlWidth,height:44}} testID="native-value-menu-host">
-  <Menu label={<HStack spacing={6}>
-    <SwiftText modifiers={[frame({width:controlWidth-34,height:44,alignment:'trailing'}),
-     font({textStyle:'subheadline',weight:'medium'})]}>{valueLabel}</SwiftText>
+ const fullRow=Boolean(fieldLabel);
+ const contentWidth=fullRow?Math.max(210,width-2*spacing.screen-2*spacing.md):
+  Math.min(178,Math.max(125,width-160));
+ const fieldHeight=fullRow?54:44;
+ return <Host style={{width:fullRow?'100%':contentWidth,height:fieldHeight}} testID="native-value-menu-host">
+  <Menu label={<HStack spacing={8} modifiers={[frame({width:contentWidth,height:fieldHeight})]}>
+    {fieldLabel?<SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{fieldLabel}</SwiftText>:null}
+    {fieldLabel?<Spacer/>:null}
+    <SwiftText modifiers={[font({textStyle:'subheadline',weight:'regular'}),
+     foregroundColor(valueLabel==='Select meals'?colors.muted:colors.ink)]}>{valueLabel}</SwiftText>
     <Image systemName="chevron.up.chevron.down" size={14} color={colors.muted}/>
    </HStack>}
    modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden'),
-    frame({width:controlWidth,height:44,alignment:'trailing'}),accessibilityLabel(accessibilityName)]}>
+    frame({width:contentWidth,height:fieldHeight}),accessibilityLabel(accessibilityName)]}>
    {options.map(option=><Toggle key={option.value} label={option.label}
     isOn={selected.includes(option.value)}
     onIsOnChange={nextSelected=>onSelect(option.value,nextSelected)}

@@ -6,7 +6,7 @@ import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
-import {colors} from './tokens';
+import {colors,spacing,radii} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 
 type Props={
@@ -29,11 +29,15 @@ export function MealChoiceField({label,options,selected,multiple,
   if(!multiple)setOpen(false);
  };
  return <>
-  <SelectionField label={label} variant="outline" compact testID={testID}>
-   {Platform.OS==='ios'?
-    <NativeValueMenu<Meal> valueLabel={valueLabel} selected={selected}
-     options={choices} multiple={multiple} onSelect={pick}
-     accessibilityName={label==='Source Meals'?'Select source meals':'Select destination meals'}/>:
+  {Platform.OS==='ios'?
+   <View testID={testID} style={{width:'100%',minHeight:54,borderWidth:1,
+    borderColor:colors.line,borderRadius:radii.field,paddingHorizontal:spacing.md,
+    justifyContent:'center'}}>
+    <NativeValueMenu<Meal> fieldLabel={label} valueLabel={valueLabel}
+     selected={selected} options={choices} multiple={multiple} onSelect={pick}
+     accessibilityName={label==='Source Meals'?'Select source meals':'Select destination meals'}/>
+   </View>:
+   <SelectionField label={label} variant="outline" testID={testID}>
     <View ref={anchor} collapsable={false}>
      <MatteAction kind="row" immediate label={'Choose '+label.toLowerCase()}
       accessibilityState={{expanded:open}} onPress={()=>setOpen(true)}
@@ -43,8 +47,8 @@ export function MealChoiceField({label,options,selected,multiple,
        fontWeight:'500',color:colors.ink}}>{valueLabel}</Text>
       <ChevronsUpDown size={16} color={colors.muted}/>
      </MatteAction>
-    </View>}
-  </SelectionField>
+    </View>
+   </SelectionField>}
   {Platform.OS!=='ios'&&<FloatingModal visible={visible&&open}
    onClose={()=>setOpen(false)} placement="anchored" anchorRef={anchor}
    estimatedHeight={Math.min(320,24+choices.length*46)}

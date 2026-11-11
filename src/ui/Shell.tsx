@@ -331,19 +331,22 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    }}
    style={buttonStyle}/>;
  const notificationContent=(<>
-   {notifications.length?<View style={{gap:10,paddingBottom:20}}>
-    {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,
-     borderRadius:18,padding:16,gap:6}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
-     <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>
-     <Text style={{fontSize:11.5,color:colors.quiet}}>{item.when}</Text>
-    </View>)}
-   </View>:<View testID="notifications-empty" style={{alignItems:'center',
-    justifyContent:'center',minHeight:320,gap:10}}>
-    <Bell size={38} color={colors.muted}/>
-    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
-    <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
-   </View>}
+  {notifications.length?<View style={{backgroundColor:fixedModalCardFill,
+   borderRadius:radii.row,overflow:'hidden',marginBottom:spacing.md}}>
+   {notifications.map((item,index)=><View key={item.id}>
+    {index>0?<View style={{height:1,backgroundColor:colors.line}}/>:null}
+    <View style={{paddingHorizontal:spacing.md,paddingVertical:spacing.md,gap:5}}>
+     <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{item.title}</Text>
+     <Text style={{fontSize:13.5,lineHeight:19,color:colors.muted}}>{item.body}</Text>
+     <Text style={{fontSize:12,color:colors.quiet}}>{item.when}</Text>
+    </View>
+   </View>)}
+  </View>:<View testID="notifications-empty" style={{alignItems:'center',
+   justifyContent:'center',minHeight:180,gap:10}}>
+   <Bell size={32} color={colors.muted}/>
+   <Text style={{fontSize:17,fontWeight:'500',color:colors.ink}}>All Caught Up</Text>
+   <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
+  </View>}
  </>);
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
@@ -419,7 +422,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   </View>:null}
   {Platform.OS==='ios'?<NativeNotificationsSheet visible={notice==='notifications'}
    onClose={()=>setNotice(null)} onDismissComplete={cancel}
-   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}>
+   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
+    notificationCount={notifications.length}>
    {notificationContent}
   </NativeNotificationsSheet>:
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"

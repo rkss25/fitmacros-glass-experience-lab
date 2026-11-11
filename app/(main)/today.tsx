@@ -19,6 +19,7 @@ import {NutrientTotalsSheet} from '../../src/ui/NutritionFacts';
 import {FoodDetailsSheet} from '../../src/ui/FoodDetailsSheet';
 import {MatteAction} from '../../src/ui/MatteAction';
 import {FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
+import {ConfirmationActions} from '../../src/ui/ConfirmationActions';
 import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
@@ -170,24 +171,11 @@ function Diary({initialDay}:{initialDay:string}){
    onCopy={performCopyDay}/>
   <FloatingModal visible={clearDayOpen} title="Clear Day" titleAlign="left" maxWidth={390}
    onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
-   <View style={{gap:16}}>
-    <Text style={{fontSize:16,lineHeight:23,color:colors.ink}}>
-     {entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
-    </Text>
-    <View style={{flexDirection:'row',gap:9}}>
-     <MatteAction kind="confirmation" feedback="lighten" label="Cancel Clear Day"
-      onPress={()=>setClearDayOpen(false)} style={{flex:1,minHeight:44,
-       borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
-     </MatteAction>
-     {entries.length>0&&<MatteAction kind="confirmation" feedback="lighten"
-      label="Confirm Clear Day"
-      onPress={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}
-      style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-      <Text style={{fontWeight:'700',color:colors.danger}}>Clear Day</Text>
-     </MatteAction>}
-    </View>
-   </View>
+   <ConfirmationActions
+    message={entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
+    cancelLabel="Cancel" confirmLabel="Clear Day" showConfirm={entries.length>0}
+    onCancel={()=>setClearDayOpen(false)}
+    onConfirm={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}/>
   </FloatingModal>
   {copySheet.value!==null&&<MealDestinationSheet
     key={'copy-'+copySheet.value.meal+'-'+(copySheet.value.entryId??'all')+'-'+selected}
@@ -210,25 +198,16 @@ function Diary({initialDay}:{initialDay:string}){
    onSave={async updated=>{await updateEntry(updated);setFood(null);}}/>
   <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
    onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'} maxWidth={390} titleAlign="left" testID="meal-delete-floating">
-   <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>
-    {pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
-     pendingDelete?.foodName+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
-   </Text>
-   <View style={{flexDirection:'row',gap:9,marginTop:15,marginBottom:0}}>
-    <MatteAction label="Cancel deletion" kind="confirmation" feedback="lighten"
-     onPress={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{fontWeight:'600',color:colors.ink}}>Cancel</Text>
-    </MatteAction>
-    <MatteAction label="Confirm delete" kind="confirmation" feedback="lighten"
-     onPress={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
-      else if(pendingDelete)deleteEntry(pendingDelete.id);
-      setPendingDelete(null);setPendingDeleteMeal(null);}}
-     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{fontWeight:'700',color:colors.danger}}>{pendingDeleteMeal?'Delete All':'Delete'}</Text>
-    </MatteAction>
-   </View>
+   title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'}
+   maxWidth={390} titleAlign="left" testID="meal-delete-floating">
+   <ConfirmationActions
+    message={pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
+     (pendingDelete?.foodName??'This entry')+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
+    cancelLabel="Cancel" confirmLabel={pendingDeleteMeal?'Delete All':'Delete'}
+    onCancel={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
+    onConfirm={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
+     else if(pendingDelete)deleteEntry(pendingDelete.id);
+     setPendingDelete(null);setPendingDeleteMeal(null);}}/>
   </FloatingModal>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}
    nutrients={totals} day={selected} calorieGoal={target.calories}

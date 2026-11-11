@@ -32,7 +32,7 @@ const keyForDate=(date:Date)=>{
 };
 const shortDate=(day:string)=>dateAtNoon(day).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 
-/** Linked native binaries use MultiDatePicker for multiple dates.
+/** Linked native binaries use UIKit UICalendarView for both modes.
  * For older iOS binaries, Expo UI's already-linked graphical system picker
  * replaces the rejected JS-drawn grid; selected-date chips preserve multi
  * semantics until the local Swift module is present in a fresh native build.
@@ -49,11 +49,12 @@ export function DateCalendar({multiple,selectedDays,initialDay,onChange}:DateCal
    (selectedDays.includes(day)?selectedDays.filter(d=>d!==day):[...selectedDays,day].sort()):
    [day]);
  };
- if(multiple&&NativeMultiCalendar){
-  return <View testID="native-multi-date-calendar" style={{width:'100%',height:350}}>
-   <NativeMultiCalendar multiple dates={selectedDays} initialDay={initialDay}
+ if(NativeMultiCalendar){
+  return <View testID={multiple?"native-multi-date-calendar":"native-single-date-calendar"} style={{width:'100%',height:multiple?374:350}}>
+   <NativeMultiCalendar multiple={multiple} dates={selectedDays} initialDay={initialDay}
     onDatesChange={event=>onChange(event.nativeEvent.dates)}
     style={{width:'100%',height:350}}/>
+   {multiple?<Text accessibilityLabel={`${selectedDays.length} dates selected`} style={{fontSize:13,color:colors.muted,marginTop:6}}>{selectedDays.length} selected</Text>:null}
   </View>;
  }
  return <View testID={multiple?'native-graphical-multi-fallback':'native-graphical-date-calendar'}

@@ -38,9 +38,9 @@ export default function Library(){
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[
-   {label:'New Food',Icon:Apple,onPress:()=>create('Foods')},
-   {label:'New Recipe',Icon:CookingPot,onPress:()=>create('Recipes')},
-   {label:'New Meal',Icon:UtensilsCrossed,onPress:()=>create('Meals')}
+   {label:'New Food',Icon:Apple,systemImage:'carrot',onPress:()=>create('Foods')},
+   {label:'New Recipe',Icon:CookingPot,systemImage:'fork.knife',onPress:()=>create('Recipes')},
+   {label:'New Meal',Icon:UtensilsCrossed,systemImage:'plus',onPress:()=>create('Meals')}
   ]}/>}>
   {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:spacing.lg}}>
    <ListGroup>

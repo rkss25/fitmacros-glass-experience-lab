@@ -1,11 +1,11 @@
 import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {AccessibilityInfo,Alert,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
-import {MatteAction} from './MatteAction';
+import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
@@ -313,29 +313,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
   return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
  },[visible]);
- // The pan responder is constructed during render. It must NOT capture a
- // callback that reads refs; request the native dialog through state instead.
- const [nativeDiscardRequested,setNativeDiscardRequested]=useState(false);
- const nativeDiscardShown=useRef(false);
- useEffect(()=>{
-  if(!nativeDiscardRequested){
-   nativeDiscardShown.current=false;
-   return;
-  }
-  if(nativeDiscardShown.current)return;
-  nativeDiscardShown.current=true;
-  Alert.alert('Discard changes?','Your unsaved changes will be lost.',[
-   {text:'Keep Editing',style:'cancel',onPress:()=>setNativeDiscardRequested(false)},
-   {text:'Discard',style:'destructive',onPress:()=>{
-    setNativeDiscardRequested(false);
-    onClose();
-   }}
-  ]);
- },[nativeDiscardRequested,onClose]);
+ // Existing task sheet owns confirmation, on all platforms. Never stack
+ // an iOS Alert over the React Native Modal containing the edited draft.
  const dismiss=useCallback(()=>{
-  if(!dirty){onClose();return;}
-  if(Platform.OS==='ios'){setNativeDiscardRequested(true);return;}
-  setDiscard(true);
+  if(dirty){setDiscard(true);return;}
+  onClose();
  },[dirty,onClose]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
@@ -414,28 +396,14 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>
-      {discard&&visible&&Platform.OS!=='ios'&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
-       style={{position:'absolute',top:0,left:0,right:0,bottom:0,zIndex:22,
-        alignItems:'center',justifyContent:'center',padding:spacing.lg,
-        backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
-       <View style={{width:'100%',maxWidth:370,backgroundColor:fixedModalFill,
-        borderRadius:24,padding:spacing.lg,gap:spacing.md}}>
-        <Text accessibilityRole="header" style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Discard changes?</Text>
-        <Text style={{fontSize:14,lineHeight:20,color:colors.muted}}>Your unsaved changes will be lost.</Text>
-        <View style={{flexDirection:'row',gap:10}}>
-         <MatteAction label="Keep editing" kind="confirmation" feedback="lighten"
-          onPress={()=>setDiscard(false)}
-          style={{flex:1,minHeight:48,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-          <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
-         </MatteAction>
-         <MatteAction label="Discard changes" kind="confirmation" feedback="lighten"
-          onPress={()=>{setDiscard(false);onClose();}}
-          style={{flex:1,minHeight:48,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-          <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
-         </MatteAction>
-        </View>
-       </View>
-      </View>}
+      <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
+       titleAlign="left" maxWidth={390} spotlight
+       onClose={()=>setDiscard(false)} testID="native-inline-discard-confirmation">
+       <ConfirmationActions message="Your unsaved changes will be lost."
+        cancelLabel="Keep Editing" confirmLabel="Discard"
+        onCancel={()=>setDiscard(false)}
+        onConfirm={()=>{setDiscard(false);onClose();}}/>
+      </FloatingModal>
      </View>
     </Animated.View>
     {floatingOverlay}
