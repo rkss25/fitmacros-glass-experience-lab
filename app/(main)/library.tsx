@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
-import {Text,View} from 'react-native';
+import {Platform,Text,View} from 'react-native';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {useAppearance} from '../../src/ui/appearance';
 import {Shell,ScreenHeader} from '../../src/ui/Shell';
@@ -8,10 +8,12 @@ import type {PersonalKind,PersonalSelection} from '../../src/ui/PersonalLibraryE
 import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost';
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
+import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {colors,spacing} from '../../src/ui/tokens';
 
 const sections=personalLibraryKinds;
 const categoryIcon={Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed};
+const nativeCategorySymbols={Foods:'carrot',Recipes:'book.closed',Meals:'fork.knife'};
 export default function Library(){
  useAppearance();
  const router=useRouter();
@@ -20,7 +22,20 @@ export default function Library(){
  const visibleItems=recentlyAddedItems(items);
  const countFor=(kind:PersonalKind)=>items.filter(item=>item.kind===kind).length;
  const create=(kind:PersonalKind)=>setEditing({kind});
- return <Shell active="/library" stickyHeader={progress=><ScreenHeader route="/library" title="Library"
+ const openCategory=(kind:PersonalKind)=>router.push({pathname:'/library/[category]',params:{category:kind.toLowerCase()}});
+ const native=Platform.OS==='ios';
+ const nativeSections=[
+  {key:'categories',rows:sections.map(kind=>({
+   key:kind,title:kind,subtitle:countFor(kind)+' saved',
+   systemImage:nativeCategorySymbols[kind],onPress:()=>openCategory(kind)
+  }))},
+  {key:'recent',title:'Recently Added',rows:visibleItems.map(item=>({
+   key:item.id,title:item.name,subtitle:item.kind+' · '+item.subtitle,
+   systemImage:nativeCategorySymbols[item.kind],
+   onPress:()=>setEditing({kind:item.kind,id:item.id})
+  })),emptyMessage:'Your creations will appear here after you add them.'}
+ ];
+ return <Shell active="/library" scrollContent={!native} stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[
@@ -28,13 +43,13 @@ export default function Library(){
    {label:'New Recipe',Icon:CookingPot,systemImage:'fork.knife',onPress:()=>create('Recipes')},
    {label:'New Meal',Icon:UtensilsCrossed,systemImage:'plus',onPress:()=>create('Meals')}
   ]}/>}>
-  <View style={{gap:spacing.lg}}>
+  {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:spacing.lg}}>
    <ListGroup>
     {sections.map((kind,index)=>{
      const Icon=categoryIcon[kind];
      return <ListRow key={kind} index={index} label={kind} subtitle={countFor(kind)+' saved'} Icon={Icon}
       testID={'personal-library-'+kind.toLowerCase()}
-      onPress={()=>router.push({pathname:'/library/[category]',params:{category:kind.toLowerCase()}})}/>;
+      onPress={()=>openCategory(kind)}/>;
     })}
    </ListGroup>
    <View style={{gap:spacing.sm}}>
@@ -49,7 +64,7 @@ export default function Library(){
       </Text>}
     </ListGroup>
    </View>
-  </View>
+  </View>}
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }

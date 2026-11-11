@@ -5,7 +5,7 @@ import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowD
 import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,radii} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,SlidingSelectionFill,useReduceTransparency} from './GlassSurface';
+import {GlassSurface,SlidingSelectionFill} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
@@ -19,6 +19,7 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
+import {NativeNotificationsSheet} from './NativeNotificationsSheet';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
@@ -192,8 +193,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const latestHeaderPath=useRef(pathname);
  useLayoutEffect(()=>{latestHeaderPath.current=pathname;},[pathname]);
  useAppearance();
- const reduceTransparency=useReduceTransparency();
- const showNativeActionGlass=nativeActionGlass&&!reduceTransparency;
+ // Native SwiftUI owns Reduce Transparency, instead of the old RN-glass path.
+ const showNativeActionGlass=nativeActionGlass;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
  const actions=useMemo(()=>routeActions[pathname]??[],[pathname]);
  const pillWidth=headerPillWidth(actions.length);
@@ -329,6 +330,21 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);});
    }}
    style={buttonStyle}/>;
+ const notificationContent=(<>
+   {notifications.length?<View style={{gap:10,paddingBottom:20}}>
+    {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,
+     borderRadius:18,padding:16,gap:6}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
+     <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>
+     <Text style={{fontSize:11.5,color:colors.quiet}}>{item.when}</Text>
+    </View>)}
+   </View>:<View testID="notifications-empty" style={{alignItems:'center',
+    justifyContent:'center',minHeight:320,gap:10}}>
+    <Bell size={38} color={colors.muted}/>
+    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
+    <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
+   </View>}
+ </>);
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" pointerEvents="auto"
@@ -401,25 +417,18 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     </View>
    </GlassSurface>
   </View>:null}
+  {Platform.OS==='ios'?<NativeNotificationsSheet visible={notice==='notifications'}
+   onClose={()=>setNotice(null)} onDismissComplete={cancel}
+   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}>
+   {notificationContent}
+  </NativeNotificationsSheet>:
   <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
    onDismissComplete={cancel}
    testID="notifications-fixed-modal">
-   {notifications.length?<View style={{gap:10,paddingBottom:20}}>
-    {notifications.map(item=><View key={item.id} style={{backgroundColor:fixedModalCardFill,
-     borderRadius:18,padding:16,gap:6}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>{item.title}</Text>
-     <Text style={{fontSize:13,lineHeight:20,color:colors.muted}}>{item.body}</Text>
-     <Text style={{fontSize:11.5,color:colors.quiet}}>{item.when}</Text>
-    </View>)}
-   </View>:<View testID="notifications-empty" style={{alignItems:'center',
-    justifyContent:'center',minHeight:320,gap:10}}>
-    <Bell size={38} color={colors.muted}/>
-    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>All Caught Up</Text>
-    <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
-   </View>}
-  </FixedModal>
+   {notificationContent}
+  </FixedModal>}
 
  </View>;
 });
@@ -498,7 +507,7 @@ function DesktopSidebar({active}:{active:string}){
   <Text style={{color:colors.muted,fontSize:12,marginBottom:20}}>fitmacros · Coach workspace preview</Text>
  </View>;
 }
-export function Shell({active,children,stickyHeader}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode)}){
+export function Shell({active,children,stickyHeader,scrollContent=true}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean}){
  const {width}=useWindowDimensions(),insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const wide=isDesktopExperience(Platform.OS,width);
@@ -516,7 +525,7 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
  return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
   {wide&&<DesktopSidebar active={active}/>}
   <View style={{flex:1}}>
-  <ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+  {scrollContent?<ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
    style={{flex:1}}
    scrollEventThrottle={16} onScroll={e=>{
      if(!stickyHeader)return;
@@ -535,7 +544,15 @@ export function Shell({active,children,stickyHeader}:{active:string;children:Rea
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
-  </ScrollView>
+  </ScrollView>:<View testID="screen-native-list-container" style={{
+   flex:1,paddingTop:contentTop,paddingBottom:Math.max(insets.bottom,8),
+   alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+   {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
+    backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
+    <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
+   </View>}
+   <ShellScrollContext.Provider value={0}>{children}</ShellScrollContext.Provider>
+  </View>}
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),
    paddingHorizontal:wide?30:spacing.screen}}

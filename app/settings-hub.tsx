@@ -1,15 +1,25 @@
 import React from 'react';
+import {Platform} from 'react-native';
 import {useRouter} from 'expo-router';
 import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
-import {MoreSheetContent} from '../src/ui/MoreSheetContent';
+import {MoreSheetContent,moreNavigationSections,type MoreDestination} from '../src/ui/MoreSheetContent';
+import {NativeGroupedList} from '../src/ui/NativeGroupedList';
 
 /** The former More destination, now opened by Logs' dedicated Settings shortcut. */
 export default function SettingsHub(){
  const router=useRouter();
- return <Shell active="/settings-hub" stickyHeader={progress=>
+ const navigate=(route:MoreDestination)=>router.push(route);
+ const native=Platform.OS==='ios';
+ return <Shell active="/settings-hub" scrollContent={!native} stickyHeader={progress=>
   <PageHeader title="Settings" progress={progress} backPreviewLabel="Logs"
    onBack={()=>router.canGoBack()?router.back():router.replace('/today')}/>}>
-  <MoreSheetContent onNavigate={route=>router.push(route)}/>
+  {native?<NativeGroupedList sections={moreNavigationSections.map(section=>({
+   key:section.key,title:section.title,
+   rows:section.rows.map(row=>({
+    key:row.route,title:row.title,subtitle:row.subtitle,
+    systemImage:row.systemImage,onPress:()=>navigate(row.route)
+   }))
+  }))}/>:<MoreSheetContent onNavigate={navigate}/>} 
  </Shell>;
 }

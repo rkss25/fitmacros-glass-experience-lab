@@ -30,13 +30,3 @@ test('native action list follows header registration and retains original behavi
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });
-test('all fallback platforms including reduced-transparency iOS use the same React Native popup',()=>{
- const shell=src('src/ui/Shell.tsx');
- assert.match(shell,/const menuOpen=!showNativeActionGlass&&/);
- assert.match(shell,/testID="header-context-menu"/);
- assert.match(shell,/<GlassSurface radius=\{radii.floating\} variant="popup"/);
- assert.match(shell,/menuItems\.map\(action=><MatteAction/);
- assert.match(shell,/kind="row" surface="floating" feedback="darken"/);
- assert.match(shell,/setMenuState\(\{route:pathname,open:false\}\);action\.onPress\(\)/);
- assert.match(shell,/setMenuState\(current=>\(\{route:pathname,open:current\.route===pathname\?!current\.open:true\}\)\)/);
-});

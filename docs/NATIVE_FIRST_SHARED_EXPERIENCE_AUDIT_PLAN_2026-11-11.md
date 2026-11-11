@@ -76,3 +76,7 @@ No routine visual-contract test on each UI iteration. Do not lock exploratory fa
 - Expo native List: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/list/
 - Expo ContextMenu: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/contextmenu/
 - Expo BottomSheet: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/bottomsheet/
+
+## Phase 2 source implementation checkpoint — 11 November 2026
+
+Following user approval to complete Phase 2 implementation before device testing, Phase 2's **source implementation is prepared** with Apple's system controls in safe native roles and individually documented exceptions where the shared task editor cannot safely become a generic sheet. See [Phase 2 native ownership implementation and iPhone device QA](PHASE2_NATIVE_SYSTEM_OWNERSHIP_2026-11-11.md) and [device test matrix](PHASE2_IPHONE_DEVICE_TEST_MATRIX_2026-11-11.md). This source checkpoint **does not** satisfy the Phase 2 real-device acceptance exit: native build, Liquid Glass rendering, iPhone interactions and user approval must remain PENDING until evidenced. Native iOS Settings/Library grouped lists and simple Notifications are now system-owned at source level; custom multi-step task modals remain a deliberate, documented exception. Phase 3/4/5/6 remain separately planned. No fallback redesign or optical de-glassing was performed as part of Phase 2.

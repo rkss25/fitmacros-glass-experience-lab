@@ -1,51 +1,58 @@
-# Phase 2 native system ownership — source implementation checkpoint 1
+# Phase 2 — Native iOS system component implementation and device acceptance
 
-**Repository:** `rkss25/fitmacros-glass-experience-lab`; **base:** `8386e9bde6a955af5a0a05ad1297ec45688c0771`. **User authorization:** Phase 2 approved following Phase 1 inventory on 11 November 2026. **Workflow:** A; no production changes, branches, pull requests, Actions or new dependencies.
+**Authority:** [approved native-first master plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), latest explicit user instruction to complete Phase 2 SOURCE implementation before their physical iPhone test.
 
-## Purpose and completed source work
+**Baseline before full Phase 2 batch:** `ea31f1546e0ad36dd2fde9f4214b85c205307988`; after publication re-pin actual GitHub `main`. **Repository:** isolated `rkss25/fitmacros-glass-experience-lab` only. **Workflow A** direct guarded one-commit Git publication. Never use an older ZIP, production project, PR, branch or Actions job.
 
-This is a **narrow, source-level first increment** of Phase 2, not completion of native iPhone QA or all subsequent migrations.
+## Completion and evidence language
 
-- `src/ui/PageHeader.tsx`: secondary-page **create (+)** now uses the existing `SystemGlassAction` adapter. iOS with supported native glass uses `NativeLiquidButton.ios.tsx` and SwiftUI `Button`, including system feedback and the existing 44-point hit area. Other platforms retain `GlassControl` through the adapter. The Back button remains `GlassControl` pending preservation of its existing hold-preview behavior and native navigation review.
-- `src/ui/ModalPresentation.tsx`: **dirty-dismiss confirmation** on iOS now uses React Native's system `Alert.alert` with native cancel/destructive actions and an effect-driven one-alert presentation guard; non-iOS retains the existing inline confirmation. The outer sheet, X/Check/Share/Erase coordinates, drag threshold, safe-area coverage, keyboard behavior and original-header visibility remain untouched.
-- No new visual contract tests; no changes to navigation routes, nutrition/domain/persistence, camera/speech, dependency versions, native module binaries or fallback glass. The obsolete fallback optics remain for Phase 4, not reapproved.
+**Phase 2 SOURCE work: COMPLETED for scoped native adaptations, pending post-publication checks.**
+**Phase 2 DEVICE ACCEPTANCE: PENDING.** Neither a TypeScript check nor a Vercel web export proves iOS Swift compilation, native List rendering, BottomSheet lifecycle, iPhone first taps, accessibility, Reduce Transparency behavior or visual approval. A physically tested corrective increment, if needed, is still part of Phase 2 acceptance; do not silently promote the implementation to accepted just because it compiles for web.
 
-## Exact installed capability / integration assessment (Phase 2A)
+## Platform owners and actual source decisions
 
-| Capability | Current source | Ownership verdict and constraint |
+| Semantic role | iOS system owner / source | Other platforms, shared semantics and exceptions |
 | --- | --- | --- |
-| iOS 5-position navigation | `app/(main)/_layout.ios.tsx` | `expo-router/native-tabs` already owns genuine system tabs; preserve routes Logs / Insights / + / Outlook / Library; device tap and launch still pending |
-| Header actions | `NativeAdaptiveHeader.ios.tsx`, `Shell.tsx` | SwiftUI `Host`, `Button`, `Menu` and genuine `glassEffect` already used. Keep native implementation; `app/_layout.tsx` has `Stack headerShown:false`, so SwiftUI `Toolbar` requires navigation architecture evaluation rather than a drop-in |
-| Meal context | `NativeMealActionMenu.ios.tsx`, `NativeActionMenu.tsx`, `MealSection.tsx` | Current community `MenuView` is system-backed, including long-press mode. A SwiftUI `ContextMenu` alternative is documented but its RN trigger and scroll gesture lifecycle are not proved; do not replace until on-device trial |
-| Value selection | `NativeValueMenu.ios.tsx` | SwiftUI `Menu` with native `Toggle` state already implemented; preserve single/multiple selection, dismissed state, labels |
-| Calendar | `DateCalendar.ios.tsx`, `modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift` | `DatePicker` graphical and native `MultiDatePicker` bridge exist; new binary linkage and initial-month/time-zone semantics still require Xcode/device proof. Existing older-binary path preserved |
-| Secondary page + action | `PageHeader.tsx`, `SystemGlassAction.tsx` | Pilot native SwiftUI create button; preserve Back hold-preview and sticky custom RN title until native stack/navigation integration is proven |
-| Settings/Library grouped lists | `SharedList.tsx`, `MoreSheetContent.tsx`, `app/settings-hub.tsx`, `app/(main)/library.tsx` | SwiftUI `List`/`Form`/`Section` supported by SDK 58 documentation; current pages place lists inside `Shell` React Native `ScrollView`. A naive embedded SwiftUI List would create nested scrolling/height/gesture conflict. Full route/presenter pilot must be device-tested before replacing active rows |
-| MoreSheet | `MoreSheet.ios.tsx` | Existing native `BottomSheet` + RN content, but **not active Settings route** in pinned source; do not spend Phase 2 time rewriting inactive presentation |
-| Task FixedModal/FloatingModal | `ModalPresentation.tsx` | RN geometry deliberately retained for stable 44-point X/Check, measured header clearance, calendar and multi-step copy/move/dirty state; native sheet/Popover could alter behavior. Narrow exception pending actual device feasibility, not blanket permission for custom glass |
-| Native segmented period | `NativePeriodTabs.ios.tsx` | System segmented-control owner already present; preserve semantics; device verification pending |
+| Five navigation destinations | `app/(main)/_layout.ios.tsx`: existing `expo-router/native-tabs`, Logs, Insights, centered Plus, Outlook, Library. Preserved exactly. | Existing `Shell` fallback and navigation destination meaning unchanged. |
+| Primary header actions/menu | `NativeAdaptiveHeader.ios.tsx` SwiftUI `Host`, native interactive `glassEffect`, `Button` and `Menu`. `Shell.tsx` keeps supported iOS native even under Reduce Transparency, delegating adaptation to Apple. | Existing registered actions and page titles remain shared. Fallback capsule not modified; fake fallback glass explicitly Phase 4. A `Toolbar` inside a separate SwiftUI `NavigationStack` cannot be substituted into current Expo Router Stack with `headerShown:false` without risking duplicated headers, title scroll, route registration and safe-area placement. This is a **documented necessary native integration exception**, not approval to fabricate Liquid Glass. |
+| Secondary page Create (+) | `PageHeader.tsx` -> `SystemGlassAction` -> SwiftUI `NativeLiquidButton.ios.tsx` (from prior approved Phase 2 increment). | Existing fallback and back-navigation hold preview retained; Back remains an RN control pending evidence rather than losing the approved long-hold semantics. |
+| Contextual menus | Existing `NativeActionMenu.tsx` community native `MenuView`, `NativeMealActionMenu.ios.tsx` tap/hold modes, `NativeValueMenu.ios.tsx` SwiftUI `Menu` and checked `Toggle`. | Copy/Move/Delete callback semantics unchanged. Do not equate floating context menus with Settings/Library page lists. Fallback popups are corrected in Phase 4. |
+| Grouped Settings hub | NEW `NativeGroupedList.ios.tsx` uses SwiftUI `Host` → `List` → `Section` → native `Button` + system typography and SF Symbols. `app/settings-hub.tsx` routes all seven original destinations from `moreNavigationSections` in `MoreSheetContent.tsx`. | No duplicate Settings menu model. `Shell.tsx` new opt-in `scrollContent={false}` gives SwiftUI List the ONLY scroll owner; fallback keeps its original grouped RN card/list. |
+| Library category / recent lists | `app/(main)/library.tsx` and `app/library/[category].tsx` use one SwiftUI native List owner on iOS, including dynamic counts, recents and real item/edit callbacks. | Same underlying personal library data, editor modal state and create actions; original RN grouped fallback markup and empty-state CTA preserved. No domain/persistence changes. |
+| System sheet for simple modal | NEW `NativeNotificationsSheet.ios.tsx` uses existing proven-in-source `@expo/ui` universal `BottomSheet`, SwiftUI-backed on iOS, one native dismissal lifecycle, system controls, 90% fraction, and same shared notification content from `Shell.tsx`. | Fallback still uses existing `FixedModal` exactly; shared notification data and content appear only once in source. The older `MoreSheet.ios.tsx` is not the active Settings route and is not forcibly wired back. |
+| Complex task/validation modal | `ModalPresentation.tsx`: retain existing RN `FixedModal` and `FloatingModal` for measured over-header placement, retained multi-step forms, keyboard, drag, embedded anchored child, dirty state, copy/move/date, and X/Check geometric stability. Native iOS dirty confirmation uses system `Alert.alert` (prior Phase 2 corrective). Buttons still use real Apple `GlassView` material when supported. | **Deliberate integration exception.** Replacing these with generic `BottomSheet`, `Popover` or `ConfirmationDialog` would alter task scope, cover the original header, risk nested UIKit presentation or lose selected source/destination state; Apple has no one standard control that guarantees all the accepted geometry. Physical iPhone evidence may justify a later targeted adapter, not blind replacement now. |
+| Calendar and value pickers | Existing `DateCalendar.ios.tsx`: real graphical SwiftUI `DatePicker`, local `FitmacrosCalendar` Swift native `MultiDatePicker` for multiple dates when linked. Existing `NativePeriodTabs.ios.tsx` segmented control. | Source calendars, meal selection semantics and timezone-safe date identity retained; only an actual Xcode build can prove local module linkage and display. Fallback native-like calendar remains untouched. |
+| Editing forms and nutrient cards | Retain shared RN `SettingsPage.tsx`, `PersonalLibraryEditor.tsx`, `FoodDetailsSheet.tsx`, `WidgetManager.tsx`, `MetricTile.tsx`, charts. | Content-dense, domain-owned editable controls/complex dynamic layouts do not automatically belong in a SwiftUI `Form`; replacing whole forms would duplicate state and calculations. Native page-list anatomy is implemented for genuine selectable destination rows only. Shared ordinary motion remains for Phase 3. |
+| Accessibility and theme | SwiftUI List/Buttons expose system accessibility, Dynamic Type and native material adaptation; existing React Native accessible names, 44pt actions and original blue/nutrient tokens preserved. | Full VoiceOver, Reduce Motion, Reduce Transparency, Dynamic Type, Safe Area and first-tap reliability need physical iPhone evidence; no build is a PASS substitute. |
 
-**SDK pin, not changed:** package requests Expo `~58.0.21`, `@expo/ui ~58.0.25`, `expo-router ~58.0.28` and RN `0.88.1`; `ios/Podfile.lock` shows ExpoUI `58.0.25`. SDK 58 docs expose `List`, `ContextMenu`, `Toolbar`, `BottomSheet`, native `Menu`, `DatePicker` and `ConfirmationDialog`; docs describe APIs, **not proven linked binary and embedding behavior**.
+## Full-batch changed file ownership
 
-Reference docs (SDK 58-specific):
+- `src/ui/NativeGroupedList.types.ts`, `NativeGroupedList.ios.tsx`, `NativeGroupedList.tsx`: iOS real List and typed inert fallback; existing fallback rows are rendered by existing components.
+- `src/ui/MoreSheetContent.tsx`: one shared Settings section model and SF Symbol mappings; exact routes and original RN fallback list remain.
+- `src/ui/Shell.tsx`: opt-in unwrapped native List placement, native Reduce Transparency ownership, simple notification presentation swap; original non-iOS feedback optics and regular scroll paths remain untouched.
+- `app/settings-hub.tsx`, `app/(main)/library.tsx`, `app/library/[category].tsx`: active iOS native page-list consumers; no destination/editor/data rewrites.
+- `src/ui/NativeNotificationsSheet.ios.tsx`, `NativeNotificationsSheet.tsx`: simple Apple-native sheet and isolated fallback stub.
+- `tests/app/nativeHeaderMenuContract.test.ts`: retire the specifically superseded *reduced-transparency iOS must use fake RN glass* contract assertion; the meaningful native-menu/feature assertions remain. No new visual or geometry tests were created.
+- Documentation: this file, master plan checkpoint, current state, handoff, preservation register, durable decisions, and [physical device QA matrix](PHASE2_IPHONE_DEVICE_TEST_MATRIX_2026-11-11.md).
+
+## Dependencies and deliberate non-changes
+
+NO changes to `package.json`, lockfile, `ios/`, `modules/`, `app.json`, routes outside Settings/Library, `src/data/`, `src/domain/`, navigation tab definitions, `ModalPresentation.tsx` in this batch, camera/speech permissions, simulator logic, nutrient metrics, saved data IDs, Copy/Move/Copy Day actions, fallback glass styling or visual test lock-in.
+
+The SDK 58 docs support `List`/`Section`, SwiftUI `Button`/`Menu`, `Toolbar`, `BottomSheet`, `DatePicker` and `ConfirmationDialog`; documentation is evidence of API availability, NOT evidence of this exact native binary working:
 - https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/list/
-- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/toolbar/
-- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/contextmenu/
-- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/bottomsheet/
+- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/button/
 - https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/menu/
+- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/toolbar/
+- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/bottomsheet/
+- https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/confirmationdialog/
 
-## Remaining Phase 2 scope and required evidence
+## Exit acceptance and next phases
 
-1. Build the current source on actual Xcode 26 / iOS 26-compatible device and verify new native create action, existing five tabs and no regression in header gestures or return route.
-2. Test dirty-dismiss native alert **within a presented RN `Modal`**: first deliberate tap, rapid taps, cancel, discard, unchanged draft, and dismissal/keyboard state. Do not claim it works from source inspection alone.
-3. Decide whether a genuinely native toolbar can own header content without sacrificing the custom sticky title, route registration, 1–4 actions and safe-area alignment. No wholesale rewrite until evidence.
-4. Pilot a real full-height native grouped page List outside nested RN scrolling, preserving Profile/Goals/Appearance/Pages/Help/About/Demo and Library hierarchy. User must review actual iOS and fallback captures.
-5. Evaluate native sheet/Popover replacement separately for More, Go-to-Date and copy/move task workflows; document necessary RN exceptions explicitly.
-6. Verify TypeScript, lint, existing functional/domain/persistence tests, actual iOS build + native module linking, physical first taps, VoiceOver, Reduce Motion/Transparency; keep Android/web/PWA and user visual acceptance independent.
+Before describing Phase 2 as **DEVICE ACCEPTED**, collect the exact `main` SHA plus Xcode/Swift compile logs, actual iOS Settings/Library/Notifications/Copy/Move/Date first-tap recordings, dark/light, Reduce Transparency/Motion, VoiceOver and dynamic text, and the user's visual sign-off. Use [iPhone matrix](PHASE2_IPHONE_DEVICE_TEST_MATRIX_2026-11-11.md) to record observations. Any defect is part of Phase 2 native acceptance correction.
 
-**Not performed here:** complete npm suite, Swift compiler, iPhone UI, browser interaction, accessibility, Android/PWA or user visual acceptance. GitHub source review and web deployment cannot satisfy those gates.
+Phase 3: shared valuable non-glass transition/feedback preservation. Phase 4: deliberate removal of fake Liquid Glass in web/PWA/Android **without flattening the experience**. Phase 5: interaction/performance reliability. Phase 6: final multi-platform acceptance and dependency-safe cleanup.
 
-**Do not jump to Phase 4 or delete fallback glass utilities based on this file.** Phase 2 remains **PARTIALLY IMPLEMENTED / DEVICE GATE OPEN**, followed by Phase 3 shared ordinary-motion preservation and Phase 4 fallback optical migration.
+## Historical corrective provenance
 
-## Source-level corrective after first Vercel lint report
-The first Phase 2 GitHub commit `b5b790317aa014527c38a6db3e116e0e6d7bb371` passed Vercel TypeScript but failed lint (`react-hooks/refs`) because the pan-responder `useMemo` captured a ref-reading dismiss callback. The corrective moves native alert presentation into an effect triggered by a simple boolean dismissal request; the native guard ref is now accessed only in the effect, not in render-time gesture construction. The existing fallback inline confirmation and protected FixedModal controls are unchanged. Native iPhone and platform acceptance remain NOT TESTED.
+The first Phase 2 commit `b5b790317aa014527c38a6db3e116e0e6d7bb371` failed Vercel ESLint `react-hooks/refs`. Corrected in `ea31f1546e0ad36dd2fde9f4214b85c205307988` by moving native `Alert.alert` presentation into effect ownership, after which TypeScript, lint and web export passed on Vercel. Neither web build proved iPhone native behavior. Do not restore ref-reading into render-time `PanResponder` creation.

@@ -16,3 +16,9 @@ Five iOS native tabs Logs/Insights/+/Outlook/Library. Task Copy/Move/Copy Day fu
 
 ## Acceptance
 Review rendered same-data experience on actual platforms: visible controls, functional routes, click/tap reliability, dark/light, responsive, reduced motion/transparency, accessibility. Report real native/build/browser evidence independently from code presence. During exploratory UI no regex geometry test should freeze unapproved style. See [quality gates](QUALITY_GATES.md).
+
+## Current Phase 2 source implementation roles (device validation pending)
+- iOS genuine grouped Settings and Library page lists: `NativeGroupedList.ios.tsx` under non-scrolling `Shell` content; the selected destinations, category/recents data and edit actions share semantics with existing fallback RN grouped rows.
+- iOS simple Notifications: native `BottomSheet` via `NativeNotificationsSheet.ios.tsx`; same content/data with fallback `FixedModal`. Native `NativeAdaptiveHeader` remains Apple system-owned under Reduce Transparency instead of synthetic RN feedback.
+- Multi-step Copy/Move/Copy Day, Food Details, and scenario editors retain their measured `FixedModal/FloatingModal` for source/destination correctness, lifecycle retention, keyboard/safe area and original header. Native `Alert.alert` handles dirty-dismiss; native graphical `DatePicker/MultiDatePicker`, Menu/Toggle and segmented control remain the approved native owners. No blanket RN-to-SwiftUI rewrite of complex forms, and no claim of actual Swift device PASS until user tests.
+- See [exact Phase 2 implementation and exceptions](PHASE2_NATIVE_SYSTEM_OWNERSHIP_2026-11-11.md). Phase 4 still owns fallback optical de-glassing without sacrificing premium shared motion.
