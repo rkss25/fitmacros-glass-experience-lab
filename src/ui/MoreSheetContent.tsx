@@ -3,9 +3,10 @@ import {View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
 import {ListSection,ListRow} from './SharedList';
 import {colors,spacing} from './tokens';
+import type {NativeSystemSymbol} from './NativeGroupedList.types';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
-export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound;systemImage:string};
+export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound;systemImage:NativeSystemSymbol};
 const account:MoreRow[]=[
  {title:'Profile',subtitle:'Personal Information & Body Details',route:'/profile',Icon:UserRound,systemImage:'person.crop.circle'},
  {title:'Goals',subtitle:'Goals & Nutrition Targets',route:'/goals',Icon:Target,systemImage:'target'},

@@ -9,11 +9,12 @@ import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost'
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
+import type {NativeSystemSymbol} from '../../src/ui/NativeGroupedList.types';
 import {colors,spacing} from '../../src/ui/tokens';
 
 const sections=personalLibraryKinds;
 const categoryIcon={Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed};
-const nativeCategorySymbols={Foods:'carrot',Recipes:'book.closed',Meals:'fork.knife'};
+const nativeCategorySymbols:Record<PersonalKind,NativeSystemSymbol>={Foods:'carrot',Recipes:'book.closed',Meals:'fork.knife'};
 export default function Library(){
  useAppearance();
  const router=useRouter();
