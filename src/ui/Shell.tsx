@@ -480,21 +480,20 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.filter(item=>item.route!=='/log').map(item=><Pressable key={item.route} accessibilityRole="button"
+   {nav.filter(item=>item.route!=='/log').map(item=><MatteAction key={item.route}
+    label={item.route==='/today'?'Logs':item.label} kind="selection" feedback="darken"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
-    style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12,
-     backgroundColor:active===item.route?flatSelectionColor:'transparent'}}>
+    style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12}}>
     <item.Icon size={20} strokeWidth={2} color={colors.ink}/>
-    <Text style={{fontSize:15,fontWeight:active===item.route?'600':'500',
-     color:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
-   </Pressable>)}
+    <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
+   </MatteAction>)}
   </View>
-  <Pressable accessibilityRole="button" accessibilityLabel="Log food" onPress={()=>logging.open()}
-   style={{minHeight:49,borderRadius:16,backgroundColor:colors.accent,flexDirection:'row',
+  <MatteAction label="Log food" kind="accent" feedback="darken" onPress={()=>logging.open()}
+   style={{minHeight:49,borderRadius:16,flexDirection:'row',
     alignItems:'center',justifyContent:'center',gap:9}}>
    <Plus size={19} color="#FFFFFF"/>
    <Text style={{fontSize:15,fontWeight:'600',color:'#FFFFFF'}}>Log Food</Text>
-  </Pressable>
+  </MatteAction>
   <View style={{flex:1}}/>
   <Text style={{color:colors.muted,fontSize:12,marginBottom:20}}>fitmacros · Coach workspace preview</Text>
  </View>;

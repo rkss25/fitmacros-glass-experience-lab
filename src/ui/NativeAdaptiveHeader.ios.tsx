@@ -19,7 +19,8 @@ const GAP=7;
  * its spring; there are no individual glass buttons or JS icon timers.
  */
 export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
- const capsuleWidth=items.length>1?HOST_WIDTH:SIZE;
+ // Exact one-to-four action geometry is shared with the fallback header.
+ const capsuleWidth=items.length===1?SIZE:items.length*SIZE+(items.length-1)*GAP+12;
  return <View pointerEvents="box-none" testID="native-adaptive-header" style={{width:HOST_WIDTH,height:SIZE}}>
   <Host style={{width:HOST_WIDTH,height:SIZE}}>
    <HStack spacing={0} modifiers={[frame({width:HOST_WIDTH,height:SIZE,alignment:'trailing'})]}>

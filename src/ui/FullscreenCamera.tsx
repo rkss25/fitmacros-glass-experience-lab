@@ -4,7 +4,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
 import {SystemGlassAction} from './SystemGlassAction';
-import {colors,spacing} from './tokens';
+import {colors,flatSelectionColor,spacing} from './tokens';
 type Mode='photo'|'barcode';
 /** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
 export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,feedback='',barcode='',onBarcodeChange,onBarcodeLookup}:{
@@ -55,7 +55,7 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
      accessibilityLabel={value==='photo'?'Photo capture':'Barcode scan'}
      accessibilityState={{selected:value===mode}} onPress={()=>onModeChange(value)}
      style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center',borderRadius:22,
-      backgroundColor:value===mode?'#DDF3E5':colors.paper}}>
+      backgroundColor:value===mode?flatSelectionColor:colors.paper}}>
      <Text style={{color:colors.ink,fontWeight:value===mode?'600':'400'}}>
       {value==='photo'?'Photo':'Barcode'}
      </Text>

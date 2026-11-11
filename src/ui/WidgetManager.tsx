@@ -40,7 +40,7 @@ function metricCategory(metric:WidgetMetric):string{
  return group?.title??'Other';
 }
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
- return <MatteAction kind="row" surface="modal-sheet" immediate accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
+ return <MatteAction kind="row" surface="modal-sheet" feedback="darken" accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
   style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:12}}>
   <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
@@ -189,7 +189,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><MatteAction grouped kind="row" surface="modal-card" immediate key={metric}
+      {group.metrics.map((metric,index)=><MatteAction grouped kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}

@@ -10,15 +10,15 @@ import {colors} from './tokens';
 export type FoodResultPresentation='browse'|'choose'|'compact';
 type Props={food:Food;nutrients:Partial<Record<NutrientKey,number|null>>;presentation:FoodResultPresentation};
 export function FoodResultContent({food,nutrients,presentation}:Props){
- const {isDark}=useAppearance();
+ useAppearance();
  const compact=presentation==='compact';
  const gap=presentation==='browse'?6:presentation==='choose'?5:4;
- // Light-mode values are the existing accepted artwork, not a restyle.
- const titleInk=isDark?colors.ink:'#25332B';
- const subtitleInk=isDark?colors.muted:presentation==='browse'?'#89958E':'#89968E';
+ // One semantic food-name role across browsing and selecting; only density changes.
+ const titleInk=colors.ink;
+ const subtitleInk=colors.muted;
  return <View style={compact?{gap}:{flex:1,gap}}>
   <Text numberOfLines={compact?1:2} style={{
-   fontSize:compact?14:15,fontWeight:compact?'400':'600',color:compact?colors.ink:titleInk
+   fontSize:compact?14:15,fontWeight:'500',color:titleInk
   }}>{food.name}</Text>
   {!compact&&<Text numberOfLines={1} style={{fontSize:12,color:subtitleInk}}>
    {presentation==='choose'&&food.curated?'fitmacros · ':''}{food.subtitle}

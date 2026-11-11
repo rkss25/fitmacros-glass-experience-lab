@@ -1,5 +1,5 @@
 import React from 'react';
-import {Pressable,Text,View,type ViewStyle} from 'react-native';
+import {Text,View,type ViewStyle} from 'react-native';
 import {ChevronRight,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
 import {colors,flatCardSurface,radii,spacing} from './tokens';
@@ -58,11 +58,11 @@ export function ListEmptyState({title,description,Icon,onCreate}:{
    textAlign:'center'}}>{title}</Text>
   <Text style={{fontSize:16,lineHeight:23,color:colors.muted,textAlign:'center',
    maxWidth:340,marginTop:-6}}>{description}</Text>
-  <Pressable accessibilityRole="button" accessibilityLabel={'Create '+title.replace(/^No /,'')}
-   onPress={onCreate} style={({pressed})=>({minHeight:49,minWidth:144,
-    borderRadius:26,paddingHorizontal:27,alignItems:'center',justifyContent:'center',
-    marginTop:13,backgroundColor:colors.accent,opacity:pressed?0.78:1})}>
+  <MatteAction label={'Create '+title.replace(/^No /,'')}
+   kind="accent" feedback="darken" onPress={onCreate}
+   style={{minHeight:49,minWidth:144,borderRadius:26,paddingHorizontal:27,
+    alignItems:'center',justifyContent:'center',marginTop:13}}>
    <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Create</Text>
-  </Pressable>
+  </MatteAction>
  </View>;
 }

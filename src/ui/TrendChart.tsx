@@ -40,7 +40,7 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
      height:1,backgroundColor:colors.line}}/>)}
    {scaled&&<View testID="chart-y-axis-line" pointerEvents="none"
     style={{position:'absolute',left:axisWidth+leftInset,top:0,
-     width:1,height:plotHeight,backgroundColor:'#B9C2CC'}}/>}
+     width:1,height:plotHeight,backgroundColor:colors.line}}/>}
    {target!=null&&target>0&&Number.isFinite(target)&&!compact&&<View testID="chart-goal-line" pointerEvents="none"
     style={{position:'absolute',top:(1-target/ceiling)*(plotHeight-1),
      left:axisWidth+leftInset,right:0,borderTopColor:colors.accent,
@@ -64,13 +64,13 @@ export function TrendChart({points,color,target=null,height=222,selectedIndex=-1
         style={{height:((values[j]!/Math.max(point.value,1)*100)+'%') as DimensionValue,
          backgroundColor:macroColors[j]??color}}/>:null):null}
       </View>:<View style={{width:'65%',maxWidth:31,height:3,
-       borderRadius:2,backgroundColor:'#C8D0D8'}}/>}
+       borderRadius:2,backgroundColor:colors.line}}/>}
      </Pressable>;
     })}
    </View>
    <View testID="chart-x-axis-baseline" pointerEvents="none"
     style={{position:'absolute',top:plotHeight-1,left:axisWidth+leftInset,right:0,
-     height:1,backgroundColor:'#B9C2CC',zIndex:2}}/>
+     height:1,backgroundColor:colors.line,zIndex:2}}/>
   </View>
   <View testID="chart-x-labels" style={{height:26,marginTop:8,
    marginLeft:axisWidth+leftInset,position:'relative'}}>

@@ -29,8 +29,9 @@ export function ProjectionPathChart({points}:{points:readonly ProjectionPoint[]}
     strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"/>
   </Svg>
   <View style={{flexDirection:'row',justifyContent:'space-between'}}>
-   <Text>Week 0</Text><Text>Week {points.at(-1)?.week??0}</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Week 0</Text>
+   <Text style={{fontSize:12,color:colors.muted}}>Week {points.at(-1)?.week??0}</Text>
   </View>
-  <Text>Scenario · Baseline · Conservative · Target</Text>
+  <Text style={{fontSize:12,color:colors.muted}}>Scenario · Baseline · Conservative · Target</Text>
  </View>;
 }

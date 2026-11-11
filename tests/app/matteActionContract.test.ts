@@ -66,8 +66,12 @@ test('only explicitly approved screen consumers opt into fills',()=>{
  for(const p of ['app/(main)/today.tsx','app/food-log.tsx','src/ui/ModalPresentation.tsx'])
   assert.match(src(p),/kind="confirmation" feedback="lighten"/,p);
  for(const p of ['src/ui/PeriodNavPill.tsx','src/ui/NutritionFacts.tsx',
-  'app/appearance.tsx','app/profile.tsx','src/ui/WidgetManager.tsx'])
+  'app/appearance.tsx','app/profile.tsx'])
   assert.doesNotMatch(src(p),/feedback="darken"|feedback="lighten"/,p);
+ // The user explicitly authorized reliable widget list/section presses;
+ // their feedback now belongs to the shared MatteAction rather than being inert.
+ assert.match(src('src/ui/WidgetManager.tsx'),/surface="modal-sheet" feedback="darken"/);
+ assert.match(src('src/ui/WidgetManager.tsx'),/surface="modal-card" feedback="darken"/);
  assert.ok(src('src/ui/MoreSheet.tsx').includes('<MoreSheetContent onNavigate={onNavigate}'));
  assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListSection'));
  assert.ok(src('src/ui/MoreSheetContent.tsx').includes('<ListRow'));

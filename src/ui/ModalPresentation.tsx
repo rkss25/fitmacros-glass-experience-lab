@@ -122,14 +122,15 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
  },[closing,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
+  // Native Menu and fallback anchored options own option taps; a drag handler belongs only to centered sheets.
+  onMoveShouldSetPanResponder:(_,g)=>!open&&scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>120||(g.dy>38&&g.vy>1.15)){requestClose();drag.setValue(0);}
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   },
   onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,requestClose,scrollAtTop]);
+ }),[drag,requestClose,scrollAtTop,open]);
  const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
  const maxHeight=Math.max(180,usableHeight-24);
  const currentAnchor=anchorRect??anchor;
@@ -191,8 +192,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,
      backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
-   <Animated.View {...pan.panHandlers} testID={testID??'floating-modal'}
-    accessibilityRole="none" onLayout={e=>setContentHeight(e.nativeEvent.layout.height)}
+   <Animated.View {...(!open?pan.panHandlers:{})} testID={testID??'floating-modal'}
+    accessibilityRole="none" onLayout={e=>{if(open&&!estimatedHeight)
+     setContentHeight(old=>old===e.nativeEvent.layout.height?old:e.nativeEvent.layout.height);}}
     style={[position,{borderRadius:radii.floating,...modalCurve,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
@@ -389,7 +391,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>
-      {Platform.OS==='ios'&&discard&&visible&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
+      {discard&&visible&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
        style={{position:'absolute',top:0,left:0,right:0,bottom:0,zIndex:22,
         alignItems:'center',justifyContent:'center',padding:spacing.lg,
         backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
@@ -416,21 +418,6 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
     {floatingOverlay}
    </KeyboardAvoidingView>
   </Modal>
-  <FloatingModal visible={Platform.OS!=='ios'&&discard&&visible} title="Discard changes?" titleAlign="left"
-   onClose={()=>setDiscard(false)} maxWidth={390}>
-   <Text style={{color:colors.muted,fontSize:14,lineHeight:20,marginBottom:16}}>
-    Your unsaved changes will be lost.
-   </Text>
-   <View style={{flexDirection:'row',gap:10}}>
-    <MatteAction label="Keep editing" kind="confirmation" feedback="lighten" onPress={()=>setDiscard(false)}
-     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.ink,fontWeight:'600'}}>Keep Editing</Text>
-    </MatteAction>
-    <MatteAction label="Discard changes" kind="confirmation" feedback="lighten" onPress={()=>{setDiscard(false);onClose();}}
-     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.danger,fontWeight:'600'}}>Discard</Text>
-    </MatteAction>
-   </View>
-  </FloatingModal>
+  {/* Confirmation uses the same in-sheet owner on native iOS and fallback. */}
  </>;
 }

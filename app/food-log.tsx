@@ -114,11 +114,11 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
     {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
      style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:radii.button}}>
-      <X color="#7F8B85" size={19}/>
+      <X color={colors.muted} size={19}/>
     </FlatIconAction>}
    </View>
    <View style={{flexDirection:'row',alignItems:'center',gap:18,marginBottom:15}}>
-    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} kind="row" immediate
+    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} grouped kind="row" feedback="darken"
      label={'Filter '+option} accessibilityState={{selected:filter===option}}
      onPress={()=>{setFilter(option);setLimit(30);}}
      style={{minHeight:43,justifyContent:'center',borderBottomWidth:filter===option?2:0,
@@ -140,8 +140,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    </Text>
    {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
   </View>
-  <View style={{...flatCardSurface,borderRadius:20,paddingHorizontal:15}}>
-   {shown.map((food,index)=><MatteAction kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}
+  <View style={{...flatCardSurface,borderRadius:20,overflow:'hidden',paddingHorizontal:15}}>
+   {shown.map((food,index)=><MatteAction grouped kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}
     label={'Select '+food.name} onPress={()=>choose(food)}
     style={{minHeight:77,paddingVertical:12,borderTopWidth:index?1:0,
      borderTopColor:isDark?colors.line:'#EFF2EF',flexDirection:'row',alignItems:'center',gap:12}}>
@@ -151,14 +151,14 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     <Plus size={20} color={colors.accent}/>
    </MatteAction>)}
    {!shown.length&&<View style={{minHeight:120,alignItems:'center',justifyContent:'center',gap:10}}>
-    {mode==='barcode'?<ScanBarcode size={25} color="#A4ADA6"/>:<Search size={24} color="#A4ADA6"/>}
+    {mode==='barcode'?<ScanBarcode size={25} color={colors.muted}/>:<Search size={24} color={colors.muted}/>}
     <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>No matching food</Text>
     <Text style={{fontSize:12,color:colors.muted,textAlign:'center'}}>
      {mode==='barcode'?'No verified barcode in this offline catalog.':'Try another search or create a manual food.'}
     </Text>
    </View>}
   </View>
-  {results.length>shown.length&&<MatteAction kind="row" immediate label="Show more foods"
+  {results.length>shown.length&&<MatteAction kind="row" feedback="darken" label="Show more foods"
    onPress={()=>setLimit(v=>v+30)} style={{minHeight:49,alignItems:'center',justifyContent:'center'}}>
    <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
   </MatteAction>}

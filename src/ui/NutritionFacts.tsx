@@ -87,7 +87,7 @@ export function NutrientCategoryCards({nutrients,percentMode,calorieGoal}:{
        return <View key={key} style={{minHeight:41,paddingVertical:8,flexDirection:'row',
         alignItems:'center',gap:8,borderTopWidth:1,borderTopColor:colors.line}}>
         <Text style={{fontSize:13,color:colors.muted,flex:1}}>{nutrientLabel(key)}</Text>
-        <Text style={{fontSize:13,fontWeight:'600',color:colors.ink,fontVariant:['tabular-nums']}}>
+        <Text style={{fontSize:13,fontWeight:'400',color:colors.ink,fontVariant:['tabular-nums']}}>
          {amount===null?'—':displayNumber(amount)+' '+metricUnit(key)}
         </Text>
         {percentMode&&<Text style={{fontSize:12,color:colors.accent,

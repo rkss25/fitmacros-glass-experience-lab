@@ -13,7 +13,7 @@ export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;s
 }
 export function Button({title,onPress,kind='primary',disabled=false,testID}:{title:string;onPress:()=>void;kind?:'primary'|'secondary'|'quiet'|'danger';disabled?:boolean;testID?:string}){
  useAppearance();
- return <MatteAction label={title} testID={testID} onPress={onPress} immediate disabled={disabled}
+ return <MatteAction label={title} testID={testID} onPress={onPress} feedback="darken" disabled={disabled}
   kind={kind==='primary'?'accent':kind==='secondary'?'neutral':kind==='danger'?'danger':'row'}
   style={styles.button}>
   <Text style={[styles.buttonText,(kind==='secondary'||kind==='quiet')&&{color:colors.ink},
@@ -35,9 +35,9 @@ export function Field({label,...props}:TextInputProps&{label:string}){
 }
 export function Chip({label,selected,onPress}:{label:string;selected:boolean;onPress:()=>void}){
  useAppearance();
- return <MatteAction label={label} onPress={onPress} immediate kind="chip"
+ return <MatteAction label={label} onPress={onPress} feedback="darken" kind="chip"
   accessibilityState={{selected}} style={{...styles.chip,borderColor:colors.line}}>
-  <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent,fontWeight:'700'}]}>{label}</Text>
+  <Text style={[styles.chipText,{color:colors.ink},selected&&{color:colors.accent}]}>{label}</Text>
  </MatteAction>;
 }
 /**

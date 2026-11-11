@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useRef,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
 import {Copy,Ellipsis,ArrowRightLeft,Trash2} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
@@ -26,18 +26,21 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
  entry:LogEntry;onDetails:()=>void;onHold:(x:number,y:number)=>void;focused:boolean;
 }){
  const {color,trigger,release,runAction}=useMattePress();
- const holdTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ // React Native Pressability owns the hold timer and cancels it on scroll.
+ const holdPoint=useRef({x:0,y:0});
  const didHold=useRef(false);
- useEffect(()=>()=>{if(holdTimer.current)clearTimeout(holdTimer.current);},[]);
  return <AnimatedPressable testID={'meal-entry-'+entry.id} accessibilityRole="button"
   accessibilityLabel={'Edit '+entry.foodName} accessibilityHint="Hold for food actions"
   onPressIn={e=>{
    trigger();didHold.current=false;
-   const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
-   if(holdTimer.current)clearTimeout(holdTimer.current);
-   if(Platform.OS!=='ios')holdTimer.current=setTimeout(()=>{didHold.current=true;onHold(x,y);},400);
+   holdPoint.current={x:e.nativeEvent.pageX,y:e.nativeEvent.pageY};
   }}
-  onPressOut={()=>{if(holdTimer.current)clearTimeout(holdTimer.current);release();}}
+  onLongPress={Platform.OS==='ios'?undefined:()=>{
+   didHold.current=true;release();
+   onHold(holdPoint.current.x,holdPoint.current.y);
+  }}
+  delayLongPress={400}
+  onPressOut={release}
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
   style={{width:'100%',minHeight:76,borderRadius:16,
    paddingHorizontal:12,paddingVertical:11,gap:5,justifyContent:'center',
@@ -92,7 +95,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
-   {foods.length>0&&<MatteAction kind="row" immediate label={(collapsed?'Expand ':'Collapse ')+meal}
+   {foods.length>0&&<MatteAction kind="row" feedback="darken" label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
     style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
     <DisclosureChevron expanded={!collapsed} size={22}/>
@@ -153,7 +156,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     {menuItems.map((item,index)=><MenuAction key={item.label} {...item} index={index} onPress={item.action}/>)}
    </GroupedMenu>
   </FloatingModal>
-  <MatteAction kind="row" immediate label={'Add food to '+meal}
+  <MatteAction kind="row" feedback="darken" label={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
     paddingHorizontal:spacing.sm,borderRadius:12}}>
    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>

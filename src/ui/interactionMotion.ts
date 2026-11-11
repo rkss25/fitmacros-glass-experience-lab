@@ -14,7 +14,8 @@ export const transitions={
  floating:{
   ios:{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105,
    translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
-  anchored:{enterY:16,enterScale:.91,enterMs:145,exitY:10,exitScale:.96,exitMs:170,
+  // Keep a contextual menu anchored; no rubbery scale or vertical jump.
+  anchored:{enterY:0,enterScale:1,enterMs:145,exitY:0,exitScale:1,exitMs:170,
    translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
   centered:{enterY:12,enterScale:.97,enterMs:145,exitY:14,exitScale:.98,exitMs:170,
    translateSpring:{friction:10,tension:120},scaleSpring:{friction:11,tension:125}}
