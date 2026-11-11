@@ -9,3 +9,6 @@
 **This batch:** architecture/governance docs and skills reconcile latest direction; obsolete fallback visual-contract tests and oversized parity verifier targeted for retirement. **No UI source migration in this batch.** Some active fallback code still violates the *target* by design, and is scheduled in Phases 2–5 rather than silently declared fixed.
 
 **NOT TESTED / PENDING:** full actual local npm suite, visual browser behavior on new commit, native iOS compile/physical iPhone/actual Liquid Glass optics and interactions, Android/PWA, accessibility, user acceptance. Web Vercel build status if available must be recorded after release. See [quality gates](QUALITY_GATES.md) and [cleanup ledger](CLEANUP_LEDGER.md).
+
+## Phase 2 source checkpoint (11 November 2026)
+Phase 1 source-backed audit was completed and Phase 2 implementation was approved. Native-first work is now **partially implemented**: secondary PageHeader create control uses the existing native SystemGlassAction adapter on supported iOS and FixedModal dirty dismiss uses the native Alert with fallback unchanged. See [Phase 2 ownership checkpoint](PHASE2_NATIVE_SYSTEM_OWNERSHIP_2026-11-11.md). No Xcode/iPhone/browser/device validation has yet established acceptance. All other pending phases and the fallback glass cleanup remain pending; published commit must be recorded after Workflow A publication.

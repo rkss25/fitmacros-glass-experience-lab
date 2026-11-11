@@ -2,6 +2,7 @@ import React from 'react';
 import {Pressable,Text,View} from 'react-native';
 import {ArrowLeft,Plus} from 'lucide-react-native';
 import {GlassControl} from './GlassSurface';
+import {SystemGlassAction} from './SystemGlassAction';
 import {colors,spacing} from './tokens';
 import {pressFeedback} from './interactionMotion';
 
@@ -22,10 +23,10 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
     fontSize:23-5*p,fontWeight:'600',color:colors.ink,textAlign:'center',
     transform:[{translateY:-5*p}]}}>{title}</Text>
   </View>
-  {action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
-   onPress={action.onPress} style={{width:44,height:44}}>
+  {action?.icon==='plus'?<SystemGlassAction label={action.label} testID={action.testID}
+   onPress={action.onPress} size={44}>
    <Plus size={23} color={colors.ink}/>
-  </GlassControl>:action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
+  </SystemGlassAction>:action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
    onPress={action.onPress} style={({pressed})=>[{minWidth:44,minHeight:44,
     paddingHorizontal:spacing.xs,alignItems:'center',justifyContent:'center'},
     pressFeedback(pressed,'control')]}>

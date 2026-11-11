@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Alert,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
@@ -313,7 +313,25 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
   return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
  },[visible]);
- const dismiss=useCallback(()=>{if(dirty){setDiscard(true);}else onClose();},[dirty,onClose]);
+ // iOS owns the standard destructive confirmation; fallback retains the
+ // existing in-sheet dialog. Guard repeated touch-downs synchronously.
+ const nativeDiscardOpen=useRef(false);
+ const dismiss=useCallback(()=>{
+  if(!dirty){onClose();return;}
+  if(Platform.OS==='ios'){
+   if(nativeDiscardOpen.current)return;
+   nativeDiscardOpen.current=true;
+   Alert.alert('Discard changes?','Your unsaved changes will be lost.',[
+    {text:'Keep Editing',style:'cancel',onPress:()=>{nativeDiscardOpen.current=false;}},
+    {text:'Discard',style:'destructive',onPress:()=>{
+     nativeDiscardOpen.current=false;
+     onClose();
+    }}
+   ]);
+   return;
+  }
+  setDiscard(true);
+ },[dirty,onClose]);
  const pan=useMemo(()=>PanResponder.create({
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
@@ -391,7 +409,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>
-      {discard&&visible&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
+      {discard&&visible&&Platform.OS!=='ios'&&<View testID="native-inline-discard-confirmation" accessibilityViewIsModal
        style={{position:'absolute',top:0,left:0,right:0,bottom:0,zIndex:22,
         alignItems:'center',justifyContent:'center',padding:spacing.lg,
         backgroundColor:isDark?'rgba(0,0,0,.64)':'rgba(18,25,21,.35)'}}>
