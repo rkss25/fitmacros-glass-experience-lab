@@ -313,23 +313,28 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
   return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
  },[visible]);
- // iOS owns the standard destructive confirmation; fallback retains the
- // existing in-sheet dialog. Guard repeated touch-downs synchronously.
- const nativeDiscardOpen=useRef(false);
- const dismiss=useCallback(()=>{
-  if(!dirty){onClose();return;}
-  if(Platform.OS==='ios'){
-   if(nativeDiscardOpen.current)return;
-   nativeDiscardOpen.current=true;
-   Alert.alert('Discard changes?','Your unsaved changes will be lost.',[
-    {text:'Keep Editing',style:'cancel',onPress:()=>{nativeDiscardOpen.current=false;}},
-    {text:'Discard',style:'destructive',onPress:()=>{
-     nativeDiscardOpen.current=false;
-     onClose();
-    }}
-   ]);
+ // The pan responder is constructed during render. It must NOT capture a
+ // callback that reads refs; request the native dialog through state instead.
+ const [nativeDiscardRequested,setNativeDiscardRequested]=useState(false);
+ const nativeDiscardShown=useRef(false);
+ useEffect(()=>{
+  if(!nativeDiscardRequested){
+   nativeDiscardShown.current=false;
    return;
   }
+  if(nativeDiscardShown.current)return;
+  nativeDiscardShown.current=true;
+  Alert.alert('Discard changes?','Your unsaved changes will be lost.',[
+   {text:'Keep Editing',style:'cancel',onPress:()=>setNativeDiscardRequested(false)},
+   {text:'Discard',style:'destructive',onPress:()=>{
+    setNativeDiscardRequested(false);
+    onClose();
+   }}
+  ]);
+ },[nativeDiscardRequested,onClose]);
+ const dismiss=useCallback(()=>{
+  if(!dirty){onClose();return;}
+  if(Platform.OS==='ios'){setNativeDiscardRequested(true);return;}
   setDiscard(true);
  },[dirty,onClose]);
  const pan=useMemo(()=>PanResponder.create({

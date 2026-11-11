@@ -7,7 +7,7 @@
 This is a **narrow, source-level first increment** of Phase 2, not completion of native iPhone QA or all subsequent migrations.
 
 - `src/ui/PageHeader.tsx`: secondary-page **create (+)** now uses the existing `SystemGlassAction` adapter. iOS with supported native glass uses `NativeLiquidButton.ios.tsx` and SwiftUI `Button`, including system feedback and the existing 44-point hit area. Other platforms retain `GlassControl` through the adapter. The Back button remains `GlassControl` pending preservation of its existing hold-preview behavior and native navigation review.
-- `src/ui/ModalPresentation.tsx`: **dirty-dismiss confirmation** on iOS now uses React Native's system `Alert.alert` with native cancel/destructive actions and a re-entrancy guard; non-iOS retains the existing inline confirmation. The outer sheet, X/Check/Share/Erase coordinates, drag threshold, safe-area coverage, keyboard behavior and original-header visibility remain untouched.
+- `src/ui/ModalPresentation.tsx`: **dirty-dismiss confirmation** on iOS now uses React Native's system `Alert.alert` with native cancel/destructive actions and an effect-driven one-alert presentation guard; non-iOS retains the existing inline confirmation. The outer sheet, X/Check/Share/Erase coordinates, drag threshold, safe-area coverage, keyboard behavior and original-header visibility remain untouched.
 - No new visual contract tests; no changes to navigation routes, nutrition/domain/persistence, camera/speech, dependency versions, native module binaries or fallback glass. The obsolete fallback optics remain for Phase 4, not reapproved.
 
 ## Exact installed capability / integration assessment (Phase 2A)
@@ -46,3 +46,6 @@ Reference docs (SDK 58-specific):
 **Not performed here:** complete npm suite, Swift compiler, iPhone UI, browser interaction, accessibility, Android/PWA or user visual acceptance. GitHub source review and web deployment cannot satisfy those gates.
 
 **Do not jump to Phase 4 or delete fallback glass utilities based on this file.** Phase 2 remains **PARTIALLY IMPLEMENTED / DEVICE GATE OPEN**, followed by Phase 3 shared ordinary-motion preservation and Phase 4 fallback optical migration.
+
+## Source-level corrective after first Vercel lint report
+The first Phase 2 GitHub commit `b5b790317aa014527c38a6db3e116e0e6d7bb371` passed Vercel TypeScript but failed lint (`react-hooks/refs`) because the pan-responder `useMemo` captured a ref-reading dismiss callback. The corrective moves native alert presentation into an effect triggered by a simple boolean dismissal request; the native guard ref is now accessed only in the effect, not in render-time gesture construction. The existing fallback inline confirmation and protected FixedModal controls are unchanged. Native iPhone and platform acceptance remain NOT TESTED.

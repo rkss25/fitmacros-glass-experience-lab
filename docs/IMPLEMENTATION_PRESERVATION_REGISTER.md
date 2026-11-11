@@ -19,6 +19,6 @@
 
 ## Approved Phase 2 native-system source increment (11 November 2026)
 - `src/ui/PageHeader.tsx` secondary-page **Plus/Create** routes through `SystemGlassAction` (native SwiftUI Button on supported iOS, existing fallback on other platforms). `PageHeader` Back keeps its preview and is not silently replaced.
-- `src/ui/ModalPresentation.tsx` dirty-dismiss confirmation uses native `Alert.alert` only on iOS with a synchronous repeated-alert guard; fallback retains current inline confirmation. The protected task sheet geometry and fixed modal action controls are unchanged.
+- `src/ui/ModalPresentation.tsx` dirty-dismiss confirmation uses native `Alert.alert` only on iOS with an effect-driven one-alert presentation guard; fallback retains current inline confirmation. The protected task sheet geometry and fixed modal action controls are unchanged.
 - The active Settings hub is `app/settings-hub.tsx` -> `MoreSheetContent`, **not** the existing inactive `MoreSheet.ios.tsx`. Native List/toolbar replacement remains a device-gated feasibility task. These source changes are **not** user visual acceptance.
 See [Phase 2 source checkpoint](PHASE2_NATIVE_SYSTEM_OWNERSHIP_2026-11-11.md); phases 2C–2E and device evidence remain pending.
