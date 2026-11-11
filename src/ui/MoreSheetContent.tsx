@@ -3,20 +3,19 @@ import {View} from 'react-native';
 import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
 import {ListSection,ListRow} from './SharedList';
 import {colors,spacing} from './tokens';
-import type {NativeSystemSymbol} from './NativeGroupedList.types';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
-export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound;systemImage:NativeSystemSymbol};
+export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
 const account:MoreRow[]=[
- {title:'Profile',subtitle:'Personal Information & Body Details',route:'/profile',Icon:UserRound,systemImage:'person.crop.circle'},
- {title:'Goals',subtitle:'Goals & Nutrition Targets',route:'/goals',Icon:Target,systemImage:'target'},
- {title:'Appearance',subtitle:'Light, Dark & System Themes',route:'/appearance',Icon:Palette,systemImage:'paintpalette'},
+ {title:'Profile',subtitle:'Personal Information & Body Details',route:'/profile',Icon:UserRound},
+ {title:'Goals',subtitle:'Goals & Nutrition Targets',route:'/goals',Icon:Target},
+ {title:'Appearance',subtitle:'Light, Dark & System Themes',route:'/appearance',Icon:Palette},
 ];
 const resources:MoreRow[]=[
- {title:'Pages',subtitle:'Explore Available Screens',route:'/pages',Icon:LayoutGrid,systemImage:'square.grid.2x2'},
- {title:'Help & Resources',subtitle:'Guides & Support',route:'/resources',Icon:BookOpen,systemImage:'book.closed'},
- {title:'About fitmacros',subtitle:'Application Information',route:'/about',Icon:Info,systemImage:'info.circle'},
- {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical,systemImage:'hammer'},
+ {title:'Pages',subtitle:'Explore Available Screens',route:'/pages',Icon:LayoutGrid},
+ {title:'Help & Resources',subtitle:'Guides & Support',route:'/resources',Icon:BookOpen},
+ {title:'About fitmacros',subtitle:'Application Information',route:'/about',Icon:Info},
+ {title:'Demo Tools',subtitle:'Restart Onboarding & Reset Demo Data',route:'/settings',Icon:FlaskConical},
 ];
 /** Shared Settings destination data for native and fallback renderers. */
 export const moreNavigationSections=[

@@ -400,7 +400,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    <GlassSurface radius={radii.floating} variant="popup" style={{position:'absolute',
     top:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT-9,
     right,width:224,borderRadius:radii.floating}}>
-    <View style={{padding:radii.floatingInset}}>
+    <View style={{paddingVertical:radii.floatingInset}}>
      <GroupedMenu>
       {menuItems.map((action,index)=><MatteAction grouped
        key={action.label} label={action.label} kind="row" surface="floating" feedback="darken"

@@ -9,12 +9,10 @@ import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost'
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
-import type {NativeSystemSymbol} from '../../src/ui/NativeGroupedList.types';
 import {colors,spacing} from '../../src/ui/tokens';
 
 const sections=personalLibraryKinds;
 const categoryIcon={Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed};
-const nativeCategorySymbols:Record<PersonalKind,NativeSystemSymbol>={Foods:'carrot',Recipes:'book.closed',Meals:'fork.knife'};
 export default function Library(){
  useAppearance();
  const router=useRouter();
@@ -28,11 +26,11 @@ export default function Library(){
  const nativeSections=[
   {key:'categories',rows:sections.map(kind=>({
    key:kind,title:kind,subtitle:countFor(kind)+' saved',
-   systemImage:nativeCategorySymbols[kind],onPress:()=>openCategory(kind)
+   Icon:categoryIcon[kind],onPress:()=>openCategory(kind)
   }))},
-  {key:'recent',title:'Recently Added',rows:visibleItems.map(item=>({
+  {key:'recent',title:'Recently Added',headerStyle:'content' as const,rows:visibleItems.map(item=>({
    key:item.id,title:item.name,subtitle:item.kind+' · '+item.subtitle,
-   systemImage:nativeCategorySymbols[item.kind],
+   Icon:categoryIcon[item.kind],
    onPress:()=>setEditing({kind:item.kind,id:item.id})
   })),emptyMessage:'Your creations will appear here after you add them.'}
  ];
@@ -40,9 +38,9 @@ export default function Library(){
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[
-   {label:'New Food',Icon:Apple,systemImage:'carrot',onPress:()=>create('Foods')},
-   {label:'New Recipe',Icon:CookingPot,systemImage:'fork.knife',onPress:()=>create('Recipes')},
-   {label:'New Meal',Icon:UtensilsCrossed,systemImage:'plus',onPress:()=>create('Meals')}
+   {label:'New Food',Icon:Apple,onPress:()=>create('Foods')},
+   {label:'New Recipe',Icon:CookingPot,onPress:()=>create('Recipes')},
+   {label:'New Meal',Icon:UtensilsCrossed,onPress:()=>create('Meals')}
   ]}/>}>
   {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:spacing.lg}}>
    <ListGroup>
@@ -54,7 +52,7 @@ export default function Library(){
     })}
    </ListGroup>
    <View style={{gap:spacing.sm}}>
-    <Text style={{fontSize:18,fontWeight:'600',color:colors.ink}}>Recently Added</Text>
+    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Recently Added</Text>
     <ListGroup>
      {visibleItems.length?visibleItems.map((item,index)=><ListRow index={index}
       key={item.id} density="compact" label={item.name}

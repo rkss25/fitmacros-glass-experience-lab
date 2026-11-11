@@ -5,6 +5,7 @@ import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {MoreSheetContent,moreNavigationSections,type MoreDestination} from '../src/ui/MoreSheetContent';
 import {NativeGroupedList} from '../src/ui/NativeGroupedList';
+import {colors} from '../src/ui/tokens';
 
 /** The former More destination, now opened by Logs' dedicated Settings shortcut. */
 export default function SettingsHub(){
@@ -18,7 +19,7 @@ export default function SettingsHub(){
    key:section.key,title:section.title,
    rows:section.rows.map(row=>({
     key:row.route,title:row.title,subtitle:row.subtitle,
-    systemImage:row.systemImage,onPress:()=>navigate(row.route)
+    Icon:row.Icon,iconColor:colors.ink,onPress:()=>navigate(row.route)
    }))
   }))}/>:<MoreSheetContent onNavigate={navigate}/>} 
  </Shell>;

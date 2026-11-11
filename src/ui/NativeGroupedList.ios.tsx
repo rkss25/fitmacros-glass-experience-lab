@@ -1,30 +1,49 @@
 import React from 'react';
-import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText} from '@expo/ui/swift-ui';
-import {buttonStyle,font,foregroundColor,listStyle} from '@expo/ui/swift-ui/modifiers';
+import {View} from 'react-native';
+import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
+import {font,foregroundColor,listStyle,listRowInsets,alignmentGuide} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
 
-/** Native iOS system grouping, row feedback and scrolling have one owner.
- * Must be placed in a non-scrolling Shell content host.
+/** Apple List owns native scrolling, row interaction and grouped presentation.
+ * RNHostView preserves the EXACT same approved Lucide icons as fallback.
+ * The native row separator uses the group's full leading width, not a label inset.
  */
 export function NativeGroupedList({sections}:{sections:readonly NativeGroupSection[]}){
  useAppearance();
  return <Host style={{flex:1}} testID="native-grouped-page-list">
   <List modifiers={[listStyle('insetGrouped')]}>
-   {sections.map(section=><Section key={section.key} title={section.title??''}>
-    {section.rows.map(row=><Button key={row.key} onPress={row.onPress}
-     modifiers={[buttonStyle('plain')]}>
-     <HStack spacing={12}>
-      {row.systemImage?<Image systemName={row.systemImage} size={21} color={colors.ink}/>:null}
-      <VStack alignment="leading" spacing={3}>
-       <SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{row.title}</SwiftText>
-       {row.subtitle?<SwiftText modifiers={[font({textStyle:'footnote'}),foregroundColor(colors.muted)]}>{row.subtitle}</SwiftText>:null}
-      </VStack>
-      <Spacer/>
-      <Image systemName="chevron.right" size={13} color={colors.quiet}/>
-     </HStack>
-    </Button>)}
+   {sections.map(section=><Section key={section.key}
+    header={section.title?<SwiftText modifiers={[
+     font({textStyle:section.headerStyle==='content'?'headline':'footnote',
+      weight:section.headerStyle==='content'?'medium':'regular'}),
+     foregroundColor(section.headerStyle==='content'?colors.ink:colors.muted)
+    ]}>{section.title}</SwiftText>:undefined}>
+    {section.rows.map(row=>{
+     const RowIcon=row.Icon;
+     return <Button key={row.key} onPress={row.onPress}
+      modifiers={[
+       listRowInsets({top:12,bottom:12,leading:16,trailing:16}),
+       alignmentGuide('listRowSeparatorLeading',0)
+      ]}>
+      <HStack spacing={13}>
+       {RowIcon?<RNHostView matchContents>
+        <View pointerEvents="none" accessible={false}
+         accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+         style={{width:23,height:23,alignItems:'center',justifyContent:'center'}}>
+         <RowIcon size={23} color={row.iconColor??colors.accent}/>
+        </View>
+       </RNHostView>:null}
+       <VStack alignment="leading" spacing={3}>
+        <SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{row.title}</SwiftText>
+        {row.subtitle?<SwiftText modifiers={[font({textStyle:'footnote',weight:'regular'}),foregroundColor(colors.muted)]}>{row.subtitle}</SwiftText>:null}
+       </VStack>
+       <Spacer/>
+       <Image systemName="chevron.right" size={13} color={colors.quiet}/>
+      </HStack>
+     </Button>;
+    })}
     {section.rows.length===0&&section.emptyMessage?
      <SwiftText modifiers={[font({textStyle:'footnote'}),foregroundColor(colors.muted)]}>
       {section.emptyMessage}

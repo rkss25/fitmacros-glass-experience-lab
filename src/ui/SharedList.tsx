@@ -18,9 +18,11 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
   <ListGroup>{children}</ListGroup>
  </View>;
 }
-/** Popup choices share one clipped inset contour, never separate rounded pills. */
+/** Contextual options share one continuous surface with edge-to-edge separators.
+ * This component is NOT the grouped page-list row anatomy.
+ */
 export function GroupedMenu({children}:{children:React.ReactNode}){
- return <View style={{borderRadius:radii.floatingOption,overflow:'hidden'}}>{children}</View>;
+ return <View style={{borderRadius:radii.floating,overflow:'hidden'}}>{children}</View>;
 }
 export function sharedMenuRowStyle(index:number,minHeight=50):ViewStyle{
  return {minHeight,paddingHorizontal:12,borderTopWidth:index===0?0:1,

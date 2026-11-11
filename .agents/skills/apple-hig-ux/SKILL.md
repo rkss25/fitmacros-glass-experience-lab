@@ -18,3 +18,6 @@ Native Apple interface hierarchy, menus/lists/controls, navigation, modals, inte
 
 ## Output
 Source-backed native API owner/limitation matrix and actual device evidence; no experimental fallback visual lock tests.
+
+## Fitmacros-specific iPhone feedback (11 Nov 2026)
+The native List default label-indented separator is an Apple convention, not an immutable fitmacros requirement: use supported SwiftUI `alignmentGuide('listRowSeparatorLeading',0)` where the reviewed grouped-list contour needs full-width internal separators, while keeping Apple List semantics. Reuse approved existing Lucide icons via supported `RNHostView` rather than inventing unrelated SF Symbols for Library; confirm actual Menu-item rendering on hardware because system menus constrain custom content. A native Menu retains Apple's native feedback—do not simulate an RN delayed/glass press layer inside it. Disclosure headers have no painted pressed fill, and Widget Manager categories open expanded by default. Verify against actual iPhone screenshots and interaction recordings, not an appeal to the HIG alone.

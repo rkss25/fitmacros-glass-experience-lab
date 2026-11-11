@@ -56,3 +56,6 @@ Phase 3: shared valuable non-glass transition/feedback preservation. Phase 4: de
 ## Historical corrective provenance
 
 The first Phase 2 commit `b5b790317aa014527c38a6db3e116e0e6d7bb371` failed Vercel ESLint `react-hooks/refs`. Corrected in `ea31f1546e0ad36dd2fde9f4214b85c205307988` by moving native `Alert.alert` presentation into effect ownership, after which TypeScript, lint and web export passed on Vercel. Neither web build proved iPhone native behavior. Do not restore ref-reading into render-time `PanResponder` creation.
+
+## Phase 2 actual screenshot feedback — corrective scope (11 November 2026)
+User rejected multiple aspects of the initial web/native appearance. Later source corrective work is documented in [screenshot corrective register](PHASE2_SCREENSHOT_CORRECTIVE_2026-11-11.md): user-approved original Lucide icon semantics shared into native List/Create menu; full-width separators; correct disclosure feedback without gray overlay; all widget categories initially open; restrained typography adjustments. **This supersedes any prior status implying iPhone visual acceptance.** Native SwiftUI custom Menu label rendering and real tap feedback must be checked on hardware. Source and Vercel only prove build, not native appearance.

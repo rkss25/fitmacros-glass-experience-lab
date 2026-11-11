@@ -21,3 +21,6 @@ Tokens, typography, spacing, buttons, menus, list rows, motion, touch/focus and 
 
 ## Output
 Owner map, role semantics, rendering evidence and explicitly pending user acceptance. Prior Nov 6/7 fallback full-glass capsule bloom/190ms spec is **SUPERSEDED** by the 11 Nov decision; historic Git preserves it.
+
+## Screenshot-corrective guard (11 Nov 2026)
+Native List and fallback Library/Settings must use the **same existing source icon roles**, not substitute arbitrary SF images. Keep context menu and page list separate roles while giving inner dividers a deliberate complete visual span. Disclosure headers and chevrons receive **no background-fill press feedback**; only menu action/result rows and expressly approved roles receive their own single feedback plane. All Widget Manager sections initially expanded; independent toggling still works. Typography has restrained, role-based weights and muted support labels; Foodnoms references are qualitative, NOT a license to set all text bold or hardcode an unauthorised numerical typography grid. Check [user screenshot evidence](../../../docs/PHASE2_SCREENSHOT_CORRECTIVE_2026-11-11.md). Real device menu/icon rendering must be inspected before claiming closure; no new premature pixel/regex tests.

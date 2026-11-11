@@ -95,9 +95,10 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
-   {foods.length>0&&<MatteAction kind="row" feedback="darken" label={(collapsed?'Expand ':'Collapse ')+meal}
+   {foods.length>0&&<MatteAction kind="row" label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
-    style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center'}}>
+    style={{width:44,height:44,borderRadius:22,justifyContent:'center',alignItems:'center',
+     ...(Platform.OS==='web'?({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):{})}}>
     <DisclosureChevron expanded={!collapsed} size={22}/>
    </MatteAction>}
   </View>

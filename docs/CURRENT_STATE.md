@@ -14,3 +14,6 @@
 **Protected throughout:** full five-tab routes, #007AFF/#0A84FF and nutrient palette, source food logs and 37-nutrient semantics, demo persistence, simulator math, Copy/Move Food/Meal and Copy Day, native month/year and meal Toggle selectors, safe area and original header, real camera/speech permissions. Do not infer production-fitmacros changes.
 
 **Evidence:** Report exact published SHA, source checks, actual test execution, Vercel web READY, Swift compile, iPhone, Android/PWA, accessibility and user acceptance independently. Only executed gates may be PASS.
+
+## Phase 2 screenshot-corrective source update (11 November 2026)
+The user supplied actual fallback and native iPhone captures showing incomplete visual acceptance. Source fixes are staged for full-width contextual/native list separators, disclosure NO-FILL feedback, all Widget Manager groups expanded initially, shared Library row and Create menu icons, and restrained widget/list type roles. See [screenshot corrective register](PHASE2_SCREENSHOT_CORRECTIVE_2026-11-11.md). The previously delivered Phase 2 SHA `9152b3b998d73bf865ffe62d7afa84937de01f6a` is the correction baseline, **not accepted native visual parity**. New publishing SHA must be verified after Vercel. iOS compilation/custom-menu icon display/press feedback and Foodnoms visual acceptance remain PENDING.

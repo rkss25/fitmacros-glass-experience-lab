@@ -1,5 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Platform,Text,View,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal,useFixedModalRetention} from './ModalPresentation';
@@ -40,12 +40,14 @@ function metricCategory(metric:WidgetMetric):string{
  return group?.title??'Other';
 }
 function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
- return <MatteAction kind="row" surface="modal-sheet" feedback="darken" accessibilityRole="button" label={(expanded?'Collapse ':'Expand ')+label}
+ return <Pressable accessibilityRole="button"
+  accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
   accessibilityState={{expanded}} onPress={onToggle}
-  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderRadius:12}}>
-  <Text style={{fontSize:16,fontWeight:'600',color:colors.ink}}>{label}</Text>
+  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+   ...(Platform.OS==='web'?({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):{})}}>
+  <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{label}</Text>
   <DisclosureChevron expanded={expanded}/>
- </MatteAction>;
+ </Pressable>;
 }
 function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
  const displayed=metrics.slice(0,3).map(fullWidgetLabel).join(' · ')+(metrics.length>3?' · …':'');
@@ -128,7 +130,10 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
  const [movingMetric,setMovingMetric]=useState<WidgetMetric|null>(null);
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
- const [expanded,setExpanded]=useState<Record<string,boolean>>({'Active Metrics':true});
+ // All widget groups start open; the user may collapse any group afterward.
+ const [expanded,setExpanded]=useState<Record<string,boolean>>(
+  ()=>Object.fromEntries(['Active Metrics',...sections.map(section=>section.title)].map(title=>[title,true]))
+ );
  const toggle=(label:string)=>setExpanded(old=>({...old,[label]:!old[label]}));
  const locked:WidgetMetric[]=kind==='insights'?['streak','calories']:['calories'];
  const save=()=>{
@@ -167,7 +172,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
         style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
-        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
+        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'500',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>

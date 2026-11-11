@@ -1,14 +1,14 @@
-import type {ComponentProps} from 'react';
+import type {LucideIcon} from 'lucide-react-native';
 
-/** Apple SF Symbols are validated against the exact Expo UI Image API. */
-export type NativeSystemSymbol=NonNullable<ComponentProps<typeof import('@expo/ui/swift-ui').Image>['systemName']>;
-
-/** One shared semantic model; iOS owns SwiftUI scroll/list/row presentation. */
+/** Shared semantic row glyphs; no separate native-only SF icon roster.
+ * Identical category/action icons are used across the native and fallback lists.
+ */
 export type NativeGroupRow={
- key:string;title:string;subtitle?:string;systemImage?:NativeSystemSymbol;
+ key:string;title:string;subtitle?:string;
+ Icon?:LucideIcon;iconColor?:string;
  onPress:()=>void;
 };
 export type NativeGroupSection={
- key:string;title?:string;rows:readonly NativeGroupRow[];
+ key:string;title?:string;headerStyle?:'muted'|'content';rows:readonly NativeGroupRow[];
  emptyMessage?:string;
 };

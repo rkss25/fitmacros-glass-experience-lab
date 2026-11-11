@@ -198,7 +198,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     style={[position,{borderRadius:radii.floating,...modalCurve,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
-     <View style={{borderRadius:radii.floating,overflow:'hidden',padding:open?radii.floatingInset:spacing.base}}>
+     <View style={{borderRadius:radii.floating,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
      {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
