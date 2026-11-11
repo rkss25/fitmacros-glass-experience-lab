@@ -1,3 +1,5 @@
+> **HISTORICAL / NOT CURRENT VISUAL AUTHORITY (11 November 2026).** This document records an earlier source audit, design experiment, status or implementation. It does not override the user's newer [native-first, shared premium experience architecture](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), active [shared UI rules](SHARED_UI_EXPERIENCE_CONTRACT.md), or current [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). In particular, old fallback glass imitation, 1.13x bloom, 190ms dwell and premature visual lock-tests are superseded. Preserve factual historical evidence; inspect live code and later user approvals before implementing.
+
 # Glass Experience Lab — Development completion register
 
 **Review date:** 7 November 2026. **Pinned implementation base:** `0eece205080db102de05a525ed3e21138a93a4f1` on `rkss25/fitmacros-glass-experience-lab/main`. Recheck live main on each subsequent phase.

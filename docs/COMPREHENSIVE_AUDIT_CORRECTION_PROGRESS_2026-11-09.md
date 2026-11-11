@@ -1,3 +1,5 @@
+> **HISTORICAL / NOT CURRENT VISUAL AUTHORITY (11 November 2026).** This document records an earlier source audit, design experiment, status or implementation. It does not override the user's newer [native-first, shared premium experience architecture](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), active [shared UI rules](SHARED_UI_EXPERIENCE_CONTRACT.md), or current [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). In particular, old fallback glass imitation, 1.13x bloom, 190ms dwell and premature visual lock-tests are superseded. Preserve factual historical evidence; inspect live code and later user approvals before implementing.
+
 # 9 November 2026 — comprehensive audit correction progress (NOT completion)
 
 **Audited base main:** `224caa7c0b040678ccbfe2fa7e6e4cbf59c5dfd5`; **base tree:** `b8f15011821f584b69a951ba6f47b426b5b1532c`. Seven user-provided Foodnoms screenshots were independently decoded from the verified ZIP; they are reference material, not typography specifications. The audit source register contains 41 items (19 P1 and 22 P2) and the component inventory has 61 rows.

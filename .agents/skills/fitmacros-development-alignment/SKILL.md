@@ -3,6 +3,10 @@ name: fitmacros-development-alignment
 description: Shared Lab prerequisite for both exact-copied upstream GitHub workflows; reconcile source and architecture without importing production Preview rules.
 ---
 
+## Current architectural authority (11 November 2026)
+
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
+
 # Glass Lab development alignment
 
 ## Trigger

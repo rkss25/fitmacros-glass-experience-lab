@@ -1,5 +1,7 @@
 # Glass Lab — Product contract router
 
+> **Current visual/interaction authority (11 November 2026):** [Native-first, shared premium fitmacros plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md). Product/domain specifications remain protected; historical glass and fallback animation requirements must not be treated as current UX decisions.
+
 **Behavioral authority, not a UI theme or deployment approval.** Current user-approved product/domain requirements are separate from the Lab's actively reviewed interface. For visual/navigation/material rules use [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md) and the [latest decision-to-source preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). Older dated modal or styling reports are **historical**, not active implementation instructions.
 
 ## Canonical product/domain references

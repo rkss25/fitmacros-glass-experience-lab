@@ -1,0 +1,78 @@
+# Native-first Liquid Glass + shared fitmacros experience: audit and phased plan
+
+**Decision:** Explicitly approved by the user on 11 November 2026. **Status:** architecture / governance approved; full UI implementation and device acceptance NOT DONE. **Baseline:** `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d`; re-pin live main before starting each phase. **Scope:** isolated `rkss25/fitmacros-glass-experience-lab` only; not `fitmacros-prod`.
+
+## Unambiguous product direction
+One premium fitmacros identity across native iOS, Android, desktop/mobile web and installed PWA. Share screens, information architecture, data, typography roles, color semantics, spacing, navigation destinations and functional outcomes. Share **valuable non-Liquid-Glass** animations and interaction logic when suitable: screen/data transitions, regular tap feedback, expand/collapse, charts and reorder. Do not downgrade fallback to a crude flat demo. Do not demand identical platform pixels, physics or native gestures.
+
+**Native iOS:** prefer real Apple system SwiftUI/UIKit controls and default rendering, material, press feedback, animation, gestures and dismissal. Apple's standard Liquid Glass belongs to navigation/control layers, not arbitrary content decoration. Check actual Expo API support and linked native capability before custom extensions. Do not hand-build Apple's Menu, List, picker, sheet or Liquid Glass motion when platform equivalents are available.
+
+**Fallback:** professionally designed and fully functional, with normal premium flat/opaque material and appropriate platform controls. No artificial Liquid Glass optics, animated refraction, halo/rim/bloom, native capsule scale imitation or custom spring timing just to resemble Apple. Keep ordinary shared motion and good feedback. A contextual floating menu is **not** a Settings/Library page list; separate semantic owners and presentation.
+
+**Default ownership rule:** feature semantics/content/state shared; standard platform-native control owns its presentation and system interaction; cross-platform shared visual owns only common design semantics; fallback-specific rendering may differ only when capability/platform context warrants. No arbitrary one-size-fits-all feedback layer.
+
+## Verification basis and limitations
+Inspected latest GitHub source tree (540 entries; source pin above), active contracts/skills, test runners and the user-provided 41-finding audit / 61-owner inventory / 18-surface parity ledger (9 Nov), plus the four user-provided fallback screenshots. Older audit rows were captured before the current main and are **historical evidence requiring recheck**, not 41 newly verified runtime defects. No physical iOS build, actual simulator, browser session or Android/PWA was executed for this architecture/governance-only change. Vercel build status is not a visual test.
+
+## Material architecture findings (verified from current source unless marked)
+| ID | Priority | Owner | Finding / impact | Correction phase |
+| --- | --- | --- | --- | --- |
+| A-01 | P1 | `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `SHARED_UI_EXPERIENCE_CONTRACT.md`, `liquid-glass/SKILL.md`, related skills | Active instructions require fallback 1.13x glass/bloom and 190 ms delay, contrary to latest decision. | 0 |
+| A-02 | P1 | `src/ui/Shell.tsx`, `GlassSurface.tsx`, `usePressPop.ts` | Fallback shell still simulates one animated glass header/material/glow; custom mechanics compete with native-first separation. | 2,4 |
+| A-03 | P1 | `src/ui/SharedList.tsx`, `Shell.tsx`, `FormDropdowns.tsx`, `MealChoiceField.tsx`, `MealSection.tsx` | Page-list helpers `GroupedMenu/sharedMenuRowStyle` reused in contextual popups. Distinct platform roles incorrectly conflated. | 2,4 |
+| A-04 | P1 | `MatteAction.tsx`, `useMattePress.ts`, `WidgetManager.tsx` | Custom 150 ms dwell and overlay plus separate reorder highlight can cause inconsistent/lingering feedback. User screenshots show prominent gray row states; causal runtime mechanism not yet proven. | 3,5 |
+| A-05 | P1 | `scripts/verify-ui-parity-contract.mjs`, `tests/ui-parity-contract.test.mjs`, fallback-oriented app/browser tests | Hundreds of assertions lock specific experimental fallback glow/geometry/timing; premature test constraints actively resist redesign. | 0 |
+| A-06 | P1 | `SharedList.tsx`, `MoreSheetContent.tsx`, `SettingsPage.tsx`, `app/(main)/library.tsx` | Page rows are shared RN views, not automatically native SwiftUI List; evaluate native component feasibility against density, scrolling and interactions. | 2,3 |
+| A-07 | P1 | `ModalPresentation.tsx`, `GlassSurface.tsx`, `MoreSheet.ios.tsx` | Hybrid RN glass/button/gesture code is not equivalent to OS sheet/control ownership; migrate where safe, preserve task data/geometry without mandating custom optics. | 2 |
+| A-08 | P2 | `NativeAdaptiveHeader.ios.tsx`, `NativeValueMenu.ios.tsx`, `NativeActionMenu.tsx`, `DateCalendar.ios.tsx` | Real Apple-backed controls already exist. Preserve them and verify default APIs; consider native system grouping/toolbar instead of custom header dynamics. No current device proof. | 2 |
+| A-09 | P2 | `interactionMotion.ts`, `MetricTile.tsx`, `DayCarousel.tsx`, `WidgetManager.tsx` | Valuable ordinary shared motion must be inventoried and preserved, not removed in a blanket simplification. | 3 |
+| A-10 | P1 | Current QA evidence ledger and test suite | Browser build/lint source PASS from previous release does not prove iPhone native optics or screenshot acceptance; require separate platform observations. | 5,6 |
+
+## Existing accepted behavior not rescinded
+- Five native iOS `NativeTabs`: Logs, Insights, +, Outlook, Library; no second tab bar.
+- Genuine graphical native date selection, compact native Toggle options, source/destination semantics; no synthetic All Meals item.
+- Copy/Move/Copy Day task logic and current FixedModal placement intent: header remains mounted; protect camera safe area, 44pt actions, title/drag separation and actual data.
+- Blue fitmacros accents `#007AFF` / `#0A84FF`, FoodNoms-inspired neutral theme separation, nutrient/meal palette; restrained semantic typography, not blanket bold.
+- Nutrition/food source identity, 37-nutrient integrity, persistence, simulator PDF/source computation, voice permissions, local demo-only boundaries.
+- Previous fallback whole-capsule growth was accepted historically on 7 November, **but is explicitly superseded 11 November** by native-first cross-platform experience direction. It is recoverable from Git, not a current UI mandate.
+
+## Phase 0 - governance cleanup and test de-locking (this approved activity)
+**Changes:** update all current authority entrypoints, relevant agents and skills; mark historical contrary instructions as non-authoritative; retire obsolete fallback visual-contract tests/verifier; retain domain/business and actual safety tests. Publish an exact deletion manifest and Git rollback SHA. No app/src/UI implementation changes in Phase 0. **Exit:** active docs agree; premature fallback constraints no longer gate builds; source-only checks correctly classified; new report and handoff available.
+
+## Phase 1 - semantic component/consumer inventory
+**Scope:** review every entry of 61-component inventory against CURRENT source. Map semantic roles (page list, contextual menu, selector, navigation, regular button, system glass, modal, card, chart), exact native iOS / fallback owner, data/action owner, existing tests, visual examples and accessibility. Explicitly classify capability/OS exceptions, not arbitrary visual parity. **Exit:** approved role map, migration sequence, risks, no unapproved component restyle. **Dependencies:** Phase 0.
+
+## Phase 2 - iOS-native controls and Liquid Glass correctness
+**Priority:** system NavTabs, header actions/toolbar, menu/context menu, native List/Form/Section feasibility, sheets/popovers/confirmation, date/pickers, action buttons, native scrolling/safe area and Reduce Transparency. Verify relevant Expo SDK 58 APIs and linked binaries before replacing RN wrappers. Prefer Apple's default visual/interaction behavior and isolate native bridge only when necessary. Keep domain callbacks and approved task relationships. Native pages may retain shared RN content where system UI is not warranted. **Exit:** each surface uses verified system ownership or a documented necessary exception; compile evidence and device matrix required for ACCEPTED status. No visual acceptance from source patterns alone.
+
+## Phase 3 - shared design and non-glass experience
+Extract/preserve screen hierarchy, approved spacing/typographic roles, color tokens and purposeful shared motion: chart/data transitions, page navigation semantics, regular tap/selection feedback, expand/collapse, list reorder, scroll continuity. Remove competing timing owners only after inspecting every consumer and preserving functional state. **Exit:** same information/actions and comparable interaction quality across environments, not matching Apple glass pixels.
+
+## Phase 4 - premium fallback without fake native Liquid Glass
+Remove imitation optics/blur/refraction/halo/bloom and glass-only springs from fallback header, action buttons, menus and sheets. Keep polished neutral materials, consistent colors, readable text, accessible feedback and shared ordinary motion. Contextual menu gets its own simple role, NOT page ListGroup rendering. No blanket flattening of cards, loss of premium design, or deletion of real features. **Exit:** fallback looks like fitmacros, not a fake iOS screenshot; meaningful screenshots and click paths reviewed.
+
+## Phase 5 - interaction reliability and performance
+Reproduce first-tap misses, sticky/gray highlight, icon disappearance, flicker, popup jumping, gesture capture, queued duplicate events and stale-route closures across iOS and fallback. Verify press/cancel/scroll/long-press/reorder cycles, Reduce Motion, Reduce Transparency, dynamic text, touch/keyboard/VoiceOver/TalkBack. Distinguish confirmed root causes from hypotheses; remove workaround timers only with real evidence. **Exit:** one action per deliberate tap; no visual ghosts or race; animations respect platforms.
+
+## Phase 6 - acceptance, cleanup and production-ready continuation
+For each mapped role and the original 41 historical findings, record source fixed / actual executed test / screenshot-video / physical iOS / fallback device / user accepted separately. Check TypeScript, lint, build, relevant functional tests; keep durable, approved functional regression tests only. Retire dead UI code by dependency evidence, not guessing. Update decision/preservation maps, cleanup ledger and new-session handoff. **Exit:** no OPEN P1 without explicit blocker; user accepts actual rendered UI. Unavailable device tests remain PENDING.
+
+## Test policy effective now
+No routine visual-contract test on each UI iteration. Do not lock exploratory fallback sizes, radii, glow, timing or internal component JSX by regex. Use manual rendered review and interaction sessions during exploration; preserve automated domain, persistence, safety, permissions, source-specific functional and workflow protections. Add stable visual regression automation **only after explicit user acceptance** and when risk/benefit justifies it. Typecheck, lint and web build remain engineering gates. An actual failing test must be diagnosed for relevance before changing good UI to satisfy it.
+
+## Verification / acceptance matrix
+- Current GitHub source and changed-file diff: exact SHA recorded.
+- Architecture documentation and skills: source inspection, link checks if runnable.
+- TypeScript / lint / build: results only from real execution (e.g. Vercel logs).
+- Browser desktop/mobile/PWA, Android, native iPhone, Swift compile: NOT TESTED unless observed on exact SHA.
+- User visual approval: PENDING for all new native/fallback outcomes.
+- Rollback: pre-cleanup source `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d` is preserved in Git history.
+
+## External references (research, not automatically executable guarantees)
+- Apple: https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass
+- Apple HIG: https://developer.apple.com/design/human-interface-guidelines/materials
+- Expo SwiftUI: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/
+- Expo native Menu: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/menu/
+- Expo native List: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/list/
+- Expo ContextMenu: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/contextmenu/
+- Expo BottomSheet: https://docs.expo.dev/versions/latest/sdk/ui/swift-ui/bottomsheet/

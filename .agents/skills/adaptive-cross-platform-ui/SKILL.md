@@ -3,38 +3,20 @@ name: adaptive-cross-platform-ui
 description: "Use for any destination on desktop, mobile browser, PWA, iOS or Android."
 ---
 
-# Canonical adaptive-cross-platform-ui skill
+# Adaptive cross-platform UI: one premium experience
 
-**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks and status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
+**Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `AGENTS.md`, active engineering/shared UX. Workflow A is the default; Workflow B requires explicit user selection.
 
 ## Trigger
-Use for any destination on desktop, mobile browser, PWA, iOS or Android.
-
-## Prerequisites
-Read flow contract and screen dimensions/input modes, then list task/data/action parity.
+Any desktop web, mobile browser, PWA, Android or native iOS surface.
 
 ## Procedure
-0. Read `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`; build a short same-data, role/owner/consumer matrix for every changed UI part. Classify each `Platform.OS` or platform-file visual exception by capability, safe area, responsiveness or input mode; unreasoned semantic divergence is a defect, not adaptation.
-1. Map desktop columns/navigation, compact mobile thumb reach, installed PWA safe area, native keyboard/back stacks.
-2. Share data and action ownership; permit appropriate placement/gestures by platform, not identical pixels.
-3. Verify desktop+mobile Playwright routes and screenshots; inspect native when runtime exists.
-4. Record differences and ensure there is no hidden action, horizontal overflow or clipped sheet.
+1. Pin actual source and map screen structure, action/data callbacks, typography/color/spacing semantics and platform consumers.
+2. Preserve SAME premium fitmacros identity and five-slot native iOS navigation (Logs/Insights/+/Outlook/Library) with equivalent reachable destinations on fallback.
+3. Share useful ordinary screen/data transitions, chart motion, expand/collapse, regular tap feedback and selection/reorder behavior; keep functional state identical.
+4. Let iOS-native components own native menus/lists/sheets/pickers/system Liquid Glass and interactions. Use polished fallback components appropriate to pointer/touch/platform; never fake Apple glass optics or lock glass timing.
+5. Treat floating contextual menus and grouped page lists as different semantic roles. Do not force identical pixels or bad component sharing.
+6. Check responsive layout, keyboard, focus, safe areas and controls in real viewports/devices where available. Report NOT TESTED otherwise.
 
 ## Output
-Platform layout map and tested viewport/device matrix.
-
-## Acceptance
-Every destination/action reachable by touch, keyboard, pointer and native conventions.
-
-## Recovery
-Fix smallest incorrect layout/gesture and rerun both viewport smoke tests.
-
-## Anti-pattern
-Do not solve responsiveness only with CSS scale or force one navigation pattern everywhere.
-
-## Example
-Food log actions remain available as desktop toolbar or thumb-reachable mobile affordance.
-
-## Library secondary pages and canonical navigation motion — 28 October 2026
-
-Do not substitute a local `setCategory` screen swap for a secondary destination: Library Foods/Recipes/Meals are real `/library/[category]` routes using the shared `PageHeader` centered title, Back, Create and normal detail route stack, with no main bottom nav or action pill. The existing Profile route is the model; main Library participates in the current five-slot navigation (Logs, Insights, +, Outlook, Library). All secondary Stack destinations consume `transitions.detailPage` from `src/ui/interactionMotion.ts`. `FloatingModal` and `FixedModal` also consume the central `transitions.floating` and `transitions.fixed` role presets, respectively, keeping their different motions and native/Reduce Motion behavior. Never create one-off screen-specific or modal-specific durations. Lists and edit modals share `usePersonalLibraryItems` and `PersonalLibraryEditorHost`. See `docs/LIBRARY_SECONDARY_SHARED_TRANSITIONS_2026-10-28.md`.
+Role/consumer/platform map, purposeful differences and genuine rendered evidence. No permanent experimental visual style tests before user acceptance.

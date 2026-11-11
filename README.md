@@ -1,21 +1,11 @@
-# fitmacros — Glass Experience Lab
+# fitmacros - Glass Experience Lab
 
-This repository is the cross-platform Expo SDK58 fitmacros UI Lab with **local demo data**, not the live production app. The authoritative source is GitHub `rkss25/fitmacros-glass-experience-lab` `main`.
+Expo SDK 58 / React Native isolated local-demo Lab. GitHub authority: `rkss25/fitmacros-glass-experience-lab/main`. It is NOT production `fitmacros-prod`.
 
-## Read before changing anything
-- [Agent entry](AGENTS.md) and [active engineering constitution](docs/ACTIVE_ENGINEERING_CONTRACT.md)
-- [Shared UI experience contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md) and [quality gates](docs/QUALITY_GATES.md)
-- [Canonical current Copy/Move/Copy Day/date task behavior](docs/CANONICAL_COMPACT_DATE_AND_TASK_CORRECTION_2026-11-01.md)
-- [Current state](docs/CURRENT_STATE.md), [durable decisions](docs/DECISIONS.md), [handoff](docs/HANDOFF.md), [cleanup ledger](docs/CLEANUP_LEDGER.md)
-- [Implementation preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md) and [governance reconciliation](docs/GOVERNANCE_RECONCILIATION_2026-11-04.md): latest approved source vs historical documentation. Run `npm run governance:verify` where executable.
-- [Development completion register](docs/DEVELOPMENT_COMPLETION_REGISTER.md): implemented Lab functionality, approved source boundaries and deferred full validation gates.
-- [Development workflows](docs/DEVELOPMENT_WORKFLOWS.md): Workflow A GitHub Direct default, Workflow B Local GitHub-Connected only when explicitly selected
-- [.agents 8 roles and 20 focused skills](.agents/agents/01-orchestrator.md). The two canonical upstream workflow skills remain byte-identical.
+**Read [native-first Liquid Glass + shared premium experience master plan](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) first.** Then [AGENTS](AGENTS.md), [engineering](docs/ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](docs/QUALITY_GATES.md) and [handoff](docs/HANDOFF.md).
 
-## Active design principles
-iOS retains genuine UIKit `NativeTabs` and Liquid Glass, system native SwiftUI date and menu controls, one reusable task sheet, purpose-specific compact typography and consistent semantics across iOS, Android, web and PWA. Source implementation and real device/user acceptance must be reported separately. No modifications to production accounts, Firebase or real billing.
+**Direction:** same premium fitmacros layout/data/identity and purposeful non-glass motion on all platforms; iOS uses actual Apple system Liquid Glass and controls where appropriate; fallback remains polished but does NOT recreate Apple glass optical/feedback physics. Contextual menus are separate from grouped page lists. No unapproved fallback animation/geometry tests during exploratory development.
 
-## Cost and release safeguards
-There are **zero GitHub Actions workflows** by design. Do not recreate costly hosted CI, branches, PRs, Vercel Sandbox or multiple direct-main commits for one delivery. Vercel Git-linked builds are independent of native Xcode/Android validation. Run tests locally only when an authorized executable environment is available, and report unrun tests NOT TESTED.
+**Governance:** Workflow A is the default GitHub-direct guarded single-commit release; Workflow B requires explicit user selection and preserves local checkout rules. No GitHub Actions, branches/PRs/Vercel Sandbox or production edits. `npm run governance:verify`, `npm run agents:verify`, typecheck/lint, functional tests and web build where executable. Source checks and Vercel READY are NOT physical iOS validation.
 
-Archived former README: [history only](docs/archive/README_PRE_RECOVERY_2026-11-01.md).
+Current [state](docs/CURRENT_STATE.md), [decisions](docs/DECISIONS.md), [cleanup/deletion ledger](docs/CLEANUP_LEDGER.md), [workflow instructions](docs/DEVELOPMENT_WORKFLOWS.md). Older dated correction instructions and archived [README](docs/archive/README_PRE_RECOVERY_2026-11-01.md) are historical only.

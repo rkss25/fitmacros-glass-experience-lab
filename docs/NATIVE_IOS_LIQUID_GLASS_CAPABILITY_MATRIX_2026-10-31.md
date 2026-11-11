@@ -1,3 +1,5 @@
+> **HISTORICAL / NOT CURRENT VISUAL AUTHORITY (11 November 2026).** This document records an earlier source audit, design experiment, status or implementation. It does not override the user's newer [native-first, shared premium experience architecture](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), active [shared UI rules](SHARED_UI_EXPERIENCE_CONTRACT.md), or current [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). In particular, old fallback glass imitation, 1.13x bloom, 190ms dwell and premature visual lock-tests are superseded. Preserve factual historical evidence; inspect live code and later user approvals before implementing.
+
 > **Navigation override (31 October 2026):** Four genuine native tab destinations and an independent untinted SwiftUI glass Plus (blue glyph only). The older tinted custom UIKit assembly below is historical and unmounted. See [current navigation contract](FOUR_TAB_DETACHED_PLUS_2026-10-31.md). Native device evidence pending.
 
 # Native iOS Liquid Glass — Expo-native capability and retirement ledger

@@ -1,3 +1,5 @@
+> **HISTORICAL / NOT CURRENT VISUAL AUTHORITY (11 November 2026).** This document records an earlier source audit, design experiment, status or implementation. It does not override the user's newer [native-first, shared premium experience architecture](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), active [shared UI rules](SHARED_UI_EXPERIENCE_CONTRACT.md), or current [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). In particular, old fallback glass imitation, 1.13x bloom, 190ms dwell and premature visual lock-tests are superseded. Preserve factual historical evidence; inspect live code and later user approvals before implementing.
+
 # Native iOS first — background platform reference
 
 **STATUS:** Native implementation background only. For current approved glass/matte/motion decisions see [Active Engineering Constitution](ACTIVE_ENGINEERING_CONTRACT.md) and [Interaction and Theme Consistency](GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md). All earlier conflicting latest/pending/approved UI banners are retired; native iOS validation remains separate and cannot be inferred from browser tests.
