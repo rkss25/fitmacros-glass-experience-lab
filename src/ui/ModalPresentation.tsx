@@ -13,6 +13,7 @@ import {transitions} from './interactionMotion';
 import {useReducedMotion} from './motionPreference';
 import {isDesktopExperience} from './platformLayout';
 import {setBottomTaskTabHidden} from './modalChromeVisibility';
+import {createDismissGate} from './modalDismissGate';
 
 function useKeyboardHeight(enabled:boolean){
  const [height,setHeight]=useState(0);
@@ -52,14 +53,13 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const focusBefore=useRef<{focus:()=>void}|null>(null);
  // Refs guard the whole dismissal transaction synchronously, even before a
  // React state flush. A stopped exit cannot later close a newly shown popup.
- const closingRef=useRef(false),visibleRef=useRef(visible);
+ const [dismissGate]=useState(()=>createDismissGate(visible));
  useLayoutEffect(()=>{
-  visibleRef.current=visible;
+  dismissGate.sync(visible);
   if(!visible){
-   closingRef.current=false;
    entrance.stopAnimation();appearScale.stopAnimation();drag.stopAnimation();
   }
- },[visible,entrance,appearScale,drag]);
+ },[visible,dismissGate,entrance,appearScale,drag]);
  useEffect(()=>{
   if(!visible)return;
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
@@ -82,7 +82,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  },[]);
  const completeDismiss=()=>{
   // Native onDismiss for an older presentation must not finish a reopened one.
-  if(visibleRef.current)return;
+  if(dismissGate.isVisible())return;
   setAnchor(null);setContentHeight(null);
   if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
   onDismissComplete?.();
@@ -106,7 +106,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  useEffect(()=>{
   if(!visible||!open||!anchorRef?.current)return;
   const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>{
-   if(visibleRef.current)setAnchor({x,y,width:w,height:h});
+   if(dismissGate.isVisible())setAnchor({x,y,width:w,height:h});
   });
   measure();
   if(Platform.OS!=='web')return;
@@ -115,8 +115,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
  },[visible,open,anchorRef,width,height,keyboardHeight]);
  const requestClose=useCallback(()=>{
-  if(closingRef.current||!visibleRef.current)return;
-  closingRef.current=true;
+  const cycle=dismissGate.begin();
+  if(cycle===null)return;
   if(reduceMotion){onClose();return;}
   Animated.parallel([
    Animated.timing(entrance,{toValue:floatingPreset.exitY,
@@ -124,10 +124,10 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    Animated.timing(appearScale,{toValue:floatingPreset.exitScale,
     duration:floatingPreset.exitMs,useNativeDriver:true})
   ]).start(({finished})=>{
-   if(!finished){closingRef.current=false;return;}
-   if(visibleRef.current)onClose();
+   if(!finished){dismissGate.cancel(cycle);return;}
+   if(dismissGate.shouldComplete(cycle))onClose();
   });
- },[reduceMotion,onClose,entrance,floatingPreset,appearScale]);
+ },[dismissGate,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
   // The title alone owns drag dismissal. Content, scroll, controls and
   // anchored contextual options never enter this PanResponder.

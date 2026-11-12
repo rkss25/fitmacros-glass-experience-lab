@@ -1,12 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {useReduceTransparency} from './transparencyPreference';
-export {useReduceTransparency} from './transparencyPreference';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint} from './tokens';
 import {useAppearance} from './appearance';
 import {usePressPop} from './usePressPop';
 import {motion} from './interactionMotion';
+
+export {useReduceTransparency} from './transparencyPreference';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
