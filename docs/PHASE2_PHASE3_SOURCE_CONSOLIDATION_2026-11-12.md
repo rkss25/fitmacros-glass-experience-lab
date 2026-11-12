@@ -13,7 +13,7 @@
 - Canonical semantic owners: `tokens.ts`, `SharedList.tsx` page rows, `ContextualMenu.tsx` popup rows, `mealActionModel.ts`, `SelectionField.tsx`, `MatteAction.tsx`, `GlassSurface.tsx` platform material and narrow native adapters. One restrained typography role system; no blanket bolding or arbitrary tiny CTA variant.
 - NEW `motionPreference.ts` consolidates the Reduce Motion setting and observation for ordinary React Native motion. Native SwiftUI system controls continue to own their system accessibility and animation.
 - `useMattePress` gives one immediate callback with no artificial press dwell and a short visual fade, touch-cancel recovery and background reset. No-feedback rows avoid adding needless global window/app press recovery listeners. `usePressPop` consumes the same preference, and existing immediate action/duplicate activation safeguards stay.
-- Shared disclosure/expand-collapse and Widget Manager reorder use canonical content/reorder durations. Preserve the original iOS native layout and non-iOS FLIP reorder behavior, header stable hit geometry, ordinary navigation/date/metric transitions and existing premium app identity.
+- Shared disclosure/expand-collapse, week-carousel swipes, metric-card date transitions and Widget Manager reorder use one Reduce Motion preference and canonical ordinary durations. Preserve the original iOS native layout and non-iOS FLIP reorder behavior, header stable hit geometry, ordinary navigation/date/metric transitions and existing premium app identity.
 - Feature boundaries are unchanged: no production changes, dependency/native module changes, data IDs/nutrition/simulator/permission/billing rewrites, or false cross-platform optics parity.
 
 ## Source-test cleanup

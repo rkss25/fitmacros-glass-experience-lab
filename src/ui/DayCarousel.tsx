@@ -2,12 +2,14 @@ import React,{useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {Animated,Easing,PanResponder,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {colors,spacing} from './tokens';
 import {GlassSurface} from './GlassSurface';
-import {pressFeedback} from './interactionMotion';
+import {pressFeedback,motion} from './interactionMotion';
+import {useReducedMotion} from './motionPreference';
 import {weekDates,weekdayIndex} from './weekCalendar';
 import {swipeWeekDecision} from './weekSwipe';
 
 export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:string)=>void}){
  const {width}=useWindowDimensions();
+ const reduced=useReducedMotion();
  const viewport=Math.min(690,Math.max(280,width>=1024?690:width-2*spacing.screen));
  // Flight freezes only the painted strip during the slide; selected remains the single diary authority.
  const [flight,setFlight]=useState<string|null>(null);
@@ -21,9 +23,10 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
  React.useEffect(()=>{
   if(lastIndex.current===index)return;
   lastIndex.current=index;
+  if(reduced){highlight.stopAnimation();highlight.setValue(index);return;}
   Animated.spring(highlight,{toValue:index,useNativeDriver:true,
    friction:9,tension:110}).start();
- },[index,highlight]);
+ },[index,highlight,reduced]);
  const responder=useMemo(()=>PanResponder.create({
   onStartShouldSetPanResponder:()=>false,
   onMoveShouldSetPanResponderCapture:(_,g)=>Math.abs(g.dx)>12&&
@@ -37,8 +40,14 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
   onPanResponderRelease:(_,g)=>{
    const decision=swipeWeekDecision(selected,g.dx,g.vx,viewport);
    if(!decision.delta){
+    if(reduced){offset.setValue(-viewport);return;}
     Animated.spring(offset,{toValue:-viewport,useNativeDriver:true,
      friction:11,tension:115}).start();
+    return;
+   }
+   if(reduced){
+    offset.setValue(-viewport);setFlight(null);setMoving(false);
+    onSelect(decision.selected);
     return;
    }
    // Commit on gesture release, never after an animation callback. All nutrient data
@@ -47,17 +56,18 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
    setFlight(selected);
    onSelect(decision.selected);
    Animated.timing(offset,{toValue:-viewport*(decision.delta+1),
-    duration:190,easing:Easing.out(Easing.cubic),useNativeDriver:true})
+    duration:motion.selection,easing:Easing.out(Easing.cubic),useNativeDriver:true})
     .start(({finished})=>{
      if(finished){setMoving(false);setFlight(null);}
     });
   },
   onPanResponderTerminate:()=>{
    setMoving(false);
-   Animated.spring(offset,{toValue:-viewport,useNativeDriver:true,
+   if(reduced)offset.setValue(-viewport);
+   else Animated.spring(offset,{toValue:-viewport,useNativeDriver:true,
     friction:11,tension:115}).start();
   }
- }),[offset,onSelect,selected,viewport,moving]);
+ }),[offset,onSelect,selected,viewport,moving,reduced]);
  const pages=[-1,0,1].map(n=>({page:n,week:weekDates(
   // Use the selected date itself to retain weekday during week changes.
   new Date(Date.parse((flight??selected)+'T12:00:00Z')+n*7*86400000).toISOString().slice(0,10)

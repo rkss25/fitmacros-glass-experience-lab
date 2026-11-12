@@ -1,5 +1,6 @@
-import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
+import React,{useLayoutEffect,useRef,useState} from 'react';
+import {Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
+import {useReducedMotion} from './motionPreference';
 import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
 import {dateKey,widgetLabel} from '../domain/logic';
@@ -15,12 +16,7 @@ const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
 /** Date values enter gently while always reflecting the selected diary date. */
 function useDateEntrance(selectedDay?:string){
  const [progress]=useState(()=>new Animated.Value(1)),previous=useRef(selectedDay);
- const [reduced,setReduced]=useState(false);
- useEffect(()=>{
-  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
-  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
-  return ()=>sub.remove();
- },[]);
+ const reduced=useReducedMotion();
  useLayoutEffect(()=>{
   if(previous.current===selectedDay)return;
   previous.current=selectedDay;
