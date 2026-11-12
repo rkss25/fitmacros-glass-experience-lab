@@ -1,6 +1,6 @@
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
- valueLabel:string;fieldLabel?:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
+ valueLabel:string;fieldLabel?:string;fieldContentWidth?:number;selected:readonly T[];options:readonly NativeValueOption<T>[];
  multiple?:boolean;onSelect:(value:T,nextSelected:boolean)=>void;accessibilityName:string;
 };
 /** Unsupported platforms use the canonical anchored FloatingModal fallback. */
