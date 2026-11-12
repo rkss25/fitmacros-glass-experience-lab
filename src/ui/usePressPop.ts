@@ -12,7 +12,6 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
  minimumMs?:number;nativeGrowth?:boolean;nativeImmediate?:boolean;queueActions?:boolean;onRest?:()=>void;
 }={}){
  const [scale]=useState(()=>new Animated.Value(1));
- const [shine]=useState(()=>new Animated.Value(0));
  const pressed=useRef(false),inFlight=useRef(false);
  const reduced=useReducedMotion();
  const onRestRef=useRef(onRest);
@@ -21,10 +20,9 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
  const systemOwnsPress=nativeGlass&&(nativeImmediate||!nativeGrowth);
  const cancel=useCallback(()=>{
   pressed.current=false;inFlight.current=false;
-  scale.stopAnimation();shine.stopAnimation();
-  scale.setValue(1);shine.setValue(0);
+  scale.stopAnimation();scale.setValue(1);
   onRestRef.current?.();
- },[scale,shine]);
+ },[scale]);
  useEffect(()=>{
   const background=Platform.OS==='web'?null:AppState.addEventListener('change',state=>{
    if(state!=='active')cancel();
@@ -41,9 +39,9 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
     window.removeEventListener('blur',blur);
     document.removeEventListener('visibilitychange',hidden);
    }
-   scale.stopAnimation();shine.stopAnimation();
+   scale.stopAnimation();
   };
- },[cancel,scale,shine]);
+ },[cancel,scale]);
  const trigger=()=>{
   pressed.current=true;inFlight.current=false;
   if(systemOwnsPress||reduced)return;
@@ -69,5 +67,5 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
   release();
   action();
  };
- return {scale,shine,trigger,release,cancel,runAction,minimumMs};
+ return {scale,trigger,release,cancel,runAction,minimumMs};
 }

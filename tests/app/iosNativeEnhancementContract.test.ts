@@ -100,7 +100,6 @@ test('FixedModal covers the persistent header without hiding or disabling it',()
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden/);
  assert.doesNotMatch(shell,/useFixedModalHeaderHidden/);
  assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
- assert.match(source('src/ui/GlassSurface.tsx'),/ReflectiveRim/);
 });
 test('iOS native appearance follows System mode without changing web/Android defaults',()=>{
  const app=JSON.parse(source('app.json')).expo;

@@ -23,3 +23,6 @@
 
 ## Exit / evidence ownership
 **Phase 2 + Phase 3 SOURCE:** consolidation implementation checkpoint subject to engineering build proof. **Phase 2 + Phase 3 DEVICE / USER VISUAL:** PENDING. Real Swift compilation, physical iPhone, browser/PWA/Android, VoiceOver/TalkBack, Reduce Motion/Transparency, native icon/date correctness, rapid tap/scroll behavior and actual user acceptance are independent final gates. Continue with Phase 4 fallback legacy-optics removal, Phase 5 measured reliability and Phase 6 whole-regression/visual acceptance. Do not relabel unexecuted gates passed.
+
+**Later Phase 4 implementation note (12 November):** The previously deferred `glassRimGeometry.ts` dependency is now removed with its sole `GlassSurface` importer and rejected artwork. The native iOS glass branch is unchanged. See [Phase 4 material/cleanup record](PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md). Phase 2/3 device acceptance remains pending.
+

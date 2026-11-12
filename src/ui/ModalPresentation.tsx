@@ -84,13 +84,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   entrance.setValue(reduceMotion?0:floatingPreset.enterY);drag.setValue(0);
   appearScale.setValue(reduceMotion?1:floatingPreset.enterScale);
   Animated.parallel([
-   Platform.OS==='ios'?
-    Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:floatingPreset.enterMs,
-     easing:Easing.out(Easing.cubic),useNativeDriver:true}):
-    Animated.spring(entrance,{toValue:0,useNativeDriver:true,...floatingPreset.translateSpring}),
-   Platform.OS==='ios'?
-    Animated.timing(appearScale,{toValue:1,duration:0,useNativeDriver:true}):
-    Animated.spring(appearScale,{toValue:1,useNativeDriver:true,...floatingPreset.scaleSpring})
+   Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:floatingPreset.enterMs,
+    easing:Easing.out(Easing.cubic),useNativeDriver:true}),
+   Animated.timing(appearScale,{toValue:1,
+    duration:reduceMotion||Platform.OS==='ios'?0:floatingPreset.enterMs,
+    easing:Easing.out(Easing.cubic),useNativeDriver:true})
   ]).start();
  },[visible,floatingPreset,reduceMotion,entrance,drag,appearScale]);
  useEffect(()=>{

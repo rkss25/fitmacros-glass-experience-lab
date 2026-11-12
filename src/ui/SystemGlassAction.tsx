@@ -6,7 +6,7 @@ import {NativeLiquidButton} from './NativeLiquidButton';
 
 /**
  * Complete native system button on supported iOS, exact-size established
- * GlassControl elsewhere. Opt in only for independent circular actions.
+ * ordinary opaque GlassControl elsewhere. Opt in only for independent circular actions.
  * Use for isolated camera/voice/logging actions. FixedModal X/Check/
  * Share/Erase deliberately retain one React Native GlassControl geometry
  * with genuine Apple GlassView material, after iPhone screenshots showed

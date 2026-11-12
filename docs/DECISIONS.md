@@ -1,3 +1,6 @@
+## 12 November 2026 — Phase 4 fallback material source checkpoint
+**Phase 4 SOURCE implementation completed in this delivery; device/visual acceptance pending.** [Phase 4 material and cleanup ledger](PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md) records native-only glass preservation, opaque role-specific fallback materials, neutral SVG scroll concealment without web blur, ordinary popup motion, removal of inert shine/halo/rim helpers and targeted retirement of superseded appearance assertions. Continue with **Phase 5 interaction reliability and performance**, then Phase 6 integrated engineering/device/visual acceptance. Do not treat Vercel build as physical iOS/browser touch verification.
+
 ## 12 November 2026 — Phase 2/3 completion for source sequencing
 Phase 2 native adapters and screenshot corrections and Phase 3 shared ordinary-motion/typographic-role ownership are consolidated as a source checkpoint; actual Xcode/device/browser/user visual acceptance remains pending. Measured modal field width, shared immediate press/cancellation, one RN Reduce Motion observer, one grouped notification body, one meal action/confirmation model. Remaining Phase 4–6 development follows the user's development-first sequence. [Implementation ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md).
 

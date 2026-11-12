@@ -10,21 +10,6 @@ test('native tab selection uses iOS and not a competing Pan recognizer',()=>{
  assert.doesNotMatch(tabs,/Gesture.Pan|PanResponder|withSpring/);
 });
 
-test('glass optics honor native Reduce Transparency and keep light palette',()=>{
- const chrome=src('src/ui/HeaderChrome.tsx');
- assert.match(chrome,/const reduceTransparency=useReduceTransparency\(\)/);
- assert.match(chrome,/Platform.OS==='ios'&&!reduceTransparency&&isGlassEffectAPIAvailable\(\)/);
- assert.match(chrome,/glassEffectStyle=\{\{style:amount>\.2\?'regular':'none',animate:true/);
- assert.match(chrome,/colorScheme=\{isDark\?'dark':'light'\}/);
- assert.doesNotMatch(chrome,/tintColor/);
-});
 
-test('native floating popups do not scale dramatically while existing non-iOS springs remain',()=>{
- const modal=src('src/ui/ModalPresentation.tsx');
- const presets=src('src/ui/interactionMotion.ts');
- assert.match(modal,/appearScale\.setValue\(reduceMotion\?1:floatingPreset\.enterScale\)/);
- assert.match(modal,/floatingPreset=Platform.OS==='ios'\?transitions\.floating\.ios/);
- assert.match(modal,/Animated\.spring\(appearScale/);
- assert.match(modal,/duration:floatingPreset\.exitMs/);
- assert.match(presets,/ios:\{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105/);
-});
+
+

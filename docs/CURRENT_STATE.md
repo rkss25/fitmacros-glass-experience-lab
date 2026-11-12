@@ -1,3 +1,6 @@
+## 12 November 2026 — Phase 4 fallback material source checkpoint
+**Phase 4 SOURCE implementation completed in this delivery; device/visual acceptance pending.** [Phase 4 material and cleanup ledger](PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md) records native-only glass preservation, opaque role-specific fallback materials, neutral SVG scroll concealment without web blur, ordinary popup motion, removal of inert shine/halo/rim helpers and targeted retirement of superseded appearance assertions. Continue with **Phase 5 interaction reliability and performance**, then Phase 6 integrated engineering/device/visual acceptance. Do not treat Vercel build as physical iOS/browser touch verification.
+
 **Phase 3 additional motion consistency (12 November):** MetricTile value/date entrance now reads the shared Reduce Motion observer; DayCarousel selection and week-swipe animations honor the same preference without changing which day is selected or how swipes are committed. This extends the same source-level motion ownership to daily logs and metric cards. See [Phase 2/3 source ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md). Device acceptance is still pending.
 
 ## 12 November 2026 — Phase 2 + Phase 3 source consolidation

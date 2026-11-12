@@ -1,12 +1,10 @@
-import React,{useEffect,useId,useRef,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
-import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint,isDarkPalette} from './tokens';
+import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint} from './tokens';
 import {useAppearance} from './appearance';
-import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
-import {glassActionFeedbackMs} from './interactionMotion';
+import {motion} from './interactionMotion';
 
 /**
  * Native-iOS-first material vocabulary for the *functional* chrome only.
@@ -16,17 +14,20 @@ import {glassActionFeedbackMs} from './interactionMotion';
  * not simulated Apple refraction, glass rims or blur. Ordinary cards stay flat.
  */
 export type GlassVariant='floating'|'navigation'|'quiet'|'selection'|'popup'|'accent'|'solidAccent'|'tabHighlight'|'destructive';
-const surface={
- floating:{fill:'rgba(255,255,255,.83)',solid:'#FFFFFF',tint:'#FFFFFF',blur:19},
- navigation:{fill:'rgba(255,255,255,.78)',solid:'#FFFFFF',tint:'#FFFFFF',blur:19},
- quiet:{fill:'rgba(252,253,254,.78)',solid:'#FCFDFE',tint:'#FFFFFF',blur:13},
- selection:{fill:'rgba(157,162,171,.19)',solid:'#E3E5E7',tint:'#D1D4D8',blur:0},
- tabHighlight:{fill:'rgba(255,255,255,.64)',solid:'#F8F9FA',tint:'#F8F9FA',blur:14},
- popup:{fill:'rgba(251,252,253,.73)',solid:'#FBFCFD',tint:'#FFFFFF',blur:18},
- accent:{fill:'rgba(230,242,255,.91)',solid:'#E6F2FF',tint:'#E6F2FF',blur:8},
- solidAccent:{fill:colors.accent,solid:colors.accent,tint:colors.accent,blur:0},
- destructive:{fill:'rgba(253,237,238,.95)',solid:'#FDEDEE',tint:'#FDEDEE',blur:8},
-} as const;
+/** Ordinary fallback materials, deliberately distinct from Apple's Liquid Glass.
+ * These roles own opaque surfaces and conventional elevation, never optics.
+ */
+const fallbackFinishes:Record<GlassVariant,{light:string;dark:string;raised:boolean}>={
+ floating:{light:'#FFFFFF',dark:'#242426',raised:true},
+ navigation:{light:'#FDFDFE',dark:'#232426',raised:true},
+ quiet:{light:'#FCFCFD',dark:'#242426',raised:true},
+ selection:{light:'',dark:'',raised:false},
+ tabHighlight:{light:'',dark:'',raised:false},
+ popup:{light:'#FFFFFF',dark:'#29292C',raised:true},
+ accent:{light:'#E6F2FF',dark:'#20374C',raised:false},
+ solidAccent:{light:'',dark:'',raised:false},
+ destructive:{light:'#FDEDEE',dark:'#47282C',raised:false}
+};
 const canNativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 export function useReduceTransparency(){
  const [reduced,setReduced]=useState(false);
@@ -39,75 +40,16 @@ export function useReduceTransparency(){
  },[]);
  return reduced;
 }
-/** A symmetrical, low-energy penumbra around the whole silhouette, never a bottom drop shadow. */
-export const webGlassHalo='0 0 2.5px rgba(0,0,0,.17), 0 0 7px rgba(0,0,0,.06)';
-export const darkWebGlassHalo='0 0 2.5px rgba(0,0,0,.38), 0 0 8px rgba(0,0,0,.18)';
-export function glassHaloStyle():ViewStyle{
- return Platform.OS==='web'?({boxShadow:isDarkPalette?darkWebGlassHalo:webGlassHalo} as unknown as ViewStyle):
-  {shadowColor:'#000000',shadowOpacity:isDarkPalette?.24:.10,shadowOffset:{width:0,height:0},shadowRadius:isDarkPalette?5:3,elevation:1};
-}
-
-/**
- * Hairline speculars run across both horizontal rims, then lose intensity halfway
- * along each rounded corner. Six short SVG paths, not a full outlined border.
- * Real iOS Liquid Glass draws its own native optics and never mounts this overlay.
- */
-export function ReflectiveRim({radius=22,strength=1,tone='neutral'}:{radius?:number;strength?:number;tone?:'neutral'|'accent'}){
- const [size,setSize]=useState({width:0,height:0});
- const unique=useId().replace(/[^a-zA-Z0-9_-]/g,'');
- const topId='glass-rim-top-'+unique,bottomId='glass-rim-bottom-'+unique;
- const paths=glassRimPaths(size.width,size.height,radius);
- const highlight=tone==='accent'?'#C7E4FF':'#FFFFFF';
- const contrast=tone==='accent'?'#0056B8':'#4D5B67';
- return <View pointerEvents="none" testID="glass-specular-rim"
-  accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-  onLayout={e=>{
-   const {width,height}=e.nativeEvent.layout;
-   setSize(old=>old.width===width&&old.height===height?old:{width,height});
-  }}
-  style={{position:'absolute',left:0,right:0,top:0,bottom:0}}>
-  {paths&&<Svg width={size.width} height={size.height}
-   accessible={false} style={{position:'absolute',top:0,left:0}}>
-   <Defs>
-    <LinearGradient id={topId} x1="0%" y1="0%" x2="0%" y2="100%">
-     <Stop offset="0%" stopColor={highlight} stopOpacity={.98*strength}/>
-     <Stop offset="38%" stopColor={highlight} stopOpacity={.28*strength}/>
-     <Stop offset="58%" stopColor={highlight} stopOpacity={0}/>
-     <Stop offset="100%" stopColor={highlight} stopOpacity={0}/>
-    </LinearGradient>
-    <LinearGradient id={bottomId} x1="0%" y1="0%" x2="0%" y2="100%">
-     <Stop offset="0%" stopColor={highlight} stopOpacity={0}/>
-     <Stop offset="42%" stopColor={highlight} stopOpacity={0}/>
-     <Stop offset="63%" stopColor={highlight} stopOpacity={.24*strength}/>
-     <Stop offset="100%" stopColor={highlight} stopOpacity={(tone==='accent'?.84:.98)*strength}/>
-    </LinearGradient>
-   </Defs>
-   {tone==='accent'&&<Path d={paths.top} fill="none" stroke={contrast} strokeOpacity={.14*strength} strokeWidth={1.4}/>}
-   <Path d={paths.top} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.98*strength:.98*strength} strokeWidth={.8}/>
-   <Path d={paths.topLeft} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
-   <Path d={paths.topRight} fill="none" stroke={'url(#'+topId+')'} strokeWidth={.8}/>
-   {tone==='accent'&&<Path d={paths.bottom} fill="none" stroke={contrast} strokeOpacity={.12*strength} strokeWidth={1.3}/>}
-   <Path d={paths.bottom} fill="none" stroke={highlight} strokeOpacity={tone==='accent'?.84*strength:.98*strength} strokeWidth={.7}/>
-   <Path d={paths.bottomLeft} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
-   <Path d={paths.bottomRight} fill="none" stroke={'url(#'+bottomId+')'} strokeWidth={.7}/>
-  </Svg>}
- </View>;
-}
 /** One shared glass-material authority for floating chrome, dialogs and selections. */
-export function GlassSurface({variant='floating',radius=radii.button,interactive=false,halo=true,shine,style,modalShell=false,children,...props}:ViewProps&{
- variant?:GlassVariant;radius?:number;interactive?:boolean;halo?:boolean;shine?:Animated.Value;modalShell?:boolean;children?:React.ReactNode;
+export function GlassSurface({variant='floating',radius=radii.button,interactive=false,elevated,style,modalShell=false,children,...props}:ViewProps&{
+ variant?:GlassVariant;radius?:number;interactive?:boolean;elevated?:boolean;modalShell?:boolean;children?:React.ReactNode;
 }){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
  // Apple continuous corners belong to modal shells only. The default iOS
  // glass controls and every fallback/ordinary card retain circular corners.
  const curve=Platform.OS==='ios'?{borderCurve:modalShell?'continuous' as const:'circular' as const}:{};
- const base=variant==='solidAccent'?{...surface.solidAccent,fill:colors.accent,solid:colors.accent,tint:colors.accent}:surface[variant];
- const tone=isDark&&variant!=='solidAccent'&&variant!=='accent'?{
-  ...base,fill:variant==='selection'||variant==='tabHighlight'?flatSelectionColor:'rgba(44,44,45,.92)',
-  solid:variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:colors.paper,
-  tint:colors.paper,blur:base.blur
- }:base;
+ const nativeTint=variant==='solidAccent'?colors.accent:variant==='accent'?'#E6F2FF':undefined;
  // An opaque solid-accent button must remain opaque on native iOS.
  if(Platform.OS==='ios'&&variant==='solidAccent'&&(!canNativeGlass||reduced)){
   return <View {...props} style={[{backgroundColor:colors.accent,borderRadius:radius,overflow:'hidden'},style]}>
@@ -116,22 +58,26 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  }
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
-   colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
+   colorScheme={isDark?'dark':'light'} tintColor={nativeTint} isInteractive={interactive}
    style={[{borderRadius:radius,...curve},style]}>{children}</GlassView>;
  }
- // Keep the existing material contract, but own non-iOS presentation as
- // opaque premium chrome. "halo" is a backwards-compatible elevation opt-in.
- void shine;
- const raised=halo&&(variant==='navigation'||variant==='floating'||
-  variant==='popup'||variant==='quiet');
+ // Web/PWA/Android and Reduce Transparency: opaque role-specific chrome.
+ // Traditional offset depth communicates layering, without a halo or fake rim.
+ const finish=fallbackFinishes[variant];
+ const lifted=elevated??finish.raised;
+ const rest=variant==='solidAccent'?colors.accent:
+  variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:
+  isDark?finish.dark:finish.light;
  const fallback:ViewStyle={
-  backgroundColor:tone.solid,borderRadius:radius,...curve,
-  borderWidth:variant==='solidAccent'?0:0.5,
+  backgroundColor:rest,borderRadius:radius,...curve,
+  borderWidth:variant==='solidAccent'||variant==='selection'||variant==='tabHighlight'?0:0.5,
   borderColor:colors.line,
-  ...(raised?(Platform.OS==='web'?({boxShadow:isDark?
-   '0 7px 22px rgba(0,0,0,.30)':'0 7px 22px rgba(20,30,50,.10)'} as unknown as ViewStyle):{
-   shadowColor:'#101828',shadowOffset:{width:0,height:4},
-   shadowOpacity:isDark?.25:.10,shadowRadius:12,elevation:3}):{}),
+  ...(lifted?(Platform.OS==='web'?({
+   boxShadow:isDark?'0 8px 20px rgba(0,0,0,.23)':'0 8px 20px rgba(18,28,40,.11)'
+  } as unknown as ViewStyle):{
+   shadowColor:'#101828',shadowOffset:{width:0,height:5},
+   shadowOpacity:isDark?.24:.11,shadowRadius:12,elevation:3
+  }):{shadowOpacity:0,elevation:0})
  };
  return <View {...props} style={[fallback,style]}>{children}</View>;
 }
@@ -183,7 +129,7 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  }
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }
-/** Feedback grows neutral glass around its center. Long Back holds expand into an informative pill. */
+/** Shared 44pt action: native glass press on iOS, ordinary matte response elsewhere. */
 export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID,holdLabel,holdPreview=true}:{
  label:string;onPress:()=>void;children:React.ReactNode;
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;holdPreview?:boolean;
@@ -194,8 +140,8 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const [expansion]=useState(()=>new Animated.Value(0));
  // Supported native GlassView owns its own tactile response; React Native owns
  // the hit box and layout. Retain the existing spring only for fallback surfaces.
- const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
-  minimumMs:glassActionFeedbackMs,nativeImmediate:canNativeGlass&&!reducedTransparency,
+ const {scale,trigger,release,cancel,runAction}=usePressPop({
+  minimumMs:motion.pressRelease,nativeImmediate:canNativeGlass&&!reducedTransparency,
   queueActions:true,nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
    if(held){setHeld(false);expansion.stopAnimation();expansion.setValue(0);}
   }});
@@ -210,13 +156,13 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  const wide=controlWidth==='100%';
  // Only compact icon actions expand into a label. Full-width controls must never
  // shrink into a 44pt pill just because the user touches and holds them.
- const nativeLabel=holdPreview?(Platform.OS==='ios'?
-  (variant!=='solidAccent'&&!wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined):holdLabel):undefined;
+ const nativeLabel=holdPreview&&Platform.OS==='ios'&&variant!=='solidAccent'&&
+  !wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined;
  const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
  // A FixedModal check must stay in the same React Native 44pt layout slot as X.
  // Never substitute a SwiftUI Host (which can remeasure its intrinsic button)
  // here. GlassSurface itself mounts the real interactive native GlassView.
- const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled} shine={shine}
+ const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
     {Platform.OS==='ios'&&nativeLabel&&held?null:children}
@@ -236,8 +182,8 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   onPressOut={()=>{release();if(held)grow(false);}}
   onTouchCancel={()=>{cancel();grow(false);consumedHold.current=false;}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
-  {/* Native iOS owns its system deformation. Every fallback platform shares
-       the same whole-control growth; wide actions remain intentionally subtle. */}
+  {/* Native iOS owns glass deformation. Fallback uses ordinary subtle press
+       feedback with fixed hit geometry; wide actions remain restrained. */}
   <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,
    transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:wide?subtleScale:scale}]}}>
    {material}

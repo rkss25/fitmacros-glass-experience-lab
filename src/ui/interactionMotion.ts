@@ -1,9 +1,6 @@
 import {Platform,type ViewStyle} from 'react-native';
 // Preserve immediate response, but never globally shrink a row, card or control.
 export type PressKind='icon'|'control'|'row'|'card'|'selection';
-/** Minimum visible glass press on fallback before a command can dismiss its owner. */
-/** Legacy configuration compatibility; never queues a command. */
-export const glassActionFeedbackMs=190;
 /** Canonical route and modal transition ownership.
  * Different presentation roles keep distinct motion, but every consumer of
  * a role uses these same presets. Native platform navigation retains push/pop.
@@ -13,13 +10,11 @@ export const transitions={
   {animation:'simple_push' as const,animationDuration:290}:
   {animation:'slide_from_right' as const},
  floating:{
-  ios:{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105,
-   translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
-  // Keep a contextual menu anchored; no rubbery scale or vertical jump.
-  anchored:{enterY:0,enterScale:1,enterMs:145,exitY:0,exitScale:1,exitMs:170,
-   translateSpring:{friction:8,tension:170},scaleSpring:{friction:9,tension:200}},
-  centered:{enterY:12,enterScale:.97,enterMs:145,exitY:14,exitScale:.98,exitMs:170,
-   translateSpring:{friction:10,tension:120},scaleSpring:{friction:11,tension:125}}
+  ios:{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105},
+  // Contextual menus stay anchored; no rubbery scale or positional jump.
+  anchored:{enterY:0,enterScale:1,enterMs:145,exitY:0,exitScale:1,exitMs:170},
+  // A short ordinary confirmation entrance, not glass spring physics.
+  centered:{enterY:12,enterScale:.97,enterMs:145,exitY:14,exitScale:.98,exitMs:170}
  },
  fixed:{enterMs:280,exitMs:230}
 } as const;

@@ -247,7 +247,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const menuItems=getHeader(pathname)?.menuActions??[];
  // One shared ordinary press controller dispatches immediately, while
  // transparent 44pt hitboxes stay stationary throughout the visual response.
- const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
+ const {scale,trigger,release,cancel,runAction}=usePressPop({
   minimumMs:motion.pressRelease,nativeImmediate:showNativeActionGlass,
   queueActions:true,nativeGrowth:true
  });
@@ -367,7 +367,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
      <Animated.View testID="header-fallback-material" pointerEvents="none"
       accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
       style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,transform:[{scale}]}}>
-      <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive halo shine={shine} testID="header-capsule-surface"
+      <GlassSurface radius={HEADER_ACTION_PILL_HEIGHT/2} interactive testID="header-capsule-surface"
        style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,borderRadius:HEADER_ACTION_PILL_HEIGHT/2}}>
        <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,
         borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>

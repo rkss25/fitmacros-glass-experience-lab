@@ -41,7 +41,6 @@ test('native glass buttons own fluid deformation; no hand-spring on native path'
  assert.match(glass,/transform:canNativeGlass&&!reducedTransparency\?undefined:/);
  assert.match(shell,/testID="header-fallback-material" pointerEvents="none"/);
   assert.match(shell,/height:HEADER_ACTION_PILL_HEIGHT,transform:\[\{scale\}\]/);
-  assert.match(shell,/interactive halo shine=\{shine\} testID="header-capsule-surface"/);
   assert.match(shell,/testID="header-fallback-hit-targets" pointerEvents="box-none"/);
   assert.doesNotMatch(shell,/activeHeaderAction|header-action-shine-|headerPressRegionSize/);
  assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);

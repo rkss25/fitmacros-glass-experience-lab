@@ -1,3 +1,5 @@
+> **Phase 4 (12 November 2026) — current source checkpoint:** The native-first fallback material migration is documented in [Phase 4 ledger](docs/PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md). Fallback chrome is opaque and role-specific in `GlassSurface.tsx`; fallback header scroll readability uses neutral SVG concealment in `HeaderChrome.tsx`, never CSS backdrop blur. Floating popups use ordinary easing, no imitation glass springs. **Keep** genuine iOS SwiftUI/UIKit/GlassView untouched and ordinary shared interactions. The next phase is Phase 5 reliability. Native/device/visual acceptance remains pending.
+
 > **12 November Phase 2/3 source consolidation:** Read [the new consolidated ledger](docs/PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md). Shared RN Reduce Motion uses `src/ui/motionPreference.ts`; native meal fields measure the actual modal container; ordinary press actions have no artificial dwell. Final native/device/user visual acceptance is not yet passed, and Phases 4–6 remain pending. Finish development before the integrated acceptance as explicitly directed.
 
 # fitmacros Glass Experience Lab - agent entry

@@ -23,3 +23,7 @@ Report exact source owners and consumers, system-native feasibility, justified e
 
 ## Historical clarification
 Nov 6/7 fallback whole-capsule 1.13x bloom and 190ms dwell were once accepted and are preserved in Git, but **SUPERSEDED on 11 Nov**. Do not restore them because a dated log or regression test still mentions them.
+
+## Phase 4 source guard — 12 November 2026
+Use `src/ui/GlassSurface.tsx` as the single semantic native/fallback chrome surface, not another fallback glass effect. On web/PWA/Android it is opaque, role-aware and uses conventional offset depth, without handmade specular rims, centered halo, animated shine, CSS backdrop blur or glass-only spring timings. `HeaderChrome.tsx` owns scroll legibility through a neutral SVG veil on fallback and real native glass when iOS supports it. The obsolete `glassRimGeometry.ts` and its unapproved optical appearance tests were retired. Preserve shared callbacks/state, content, text, button hit targets, semantic roles, ordinary motion, iOS native controls and data. Do not restore old 7 November glass tests or demand native/device PASS before continuing Phase 5. [Phase 4 ledger](../../../docs/PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md).
+

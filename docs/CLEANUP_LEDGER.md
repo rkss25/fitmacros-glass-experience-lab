@@ -1,3 +1,12 @@
+## 12 November 2026 — Phase 4 fallback optics cleanup
+- **Delete** `src/ui/glassRimGeometry.ts`: its only production import in `GlassSurface` is removed; the obsolete geometry test had already been retired in Phase 3.
+- **Delete from `GlassSurface.tsx`**: ReflectiveRim SVG and its gradients, web/dark centered halo strings and helper, unused fill/blur fields and inert shine/halo props. **Keep** real Apple `GlassView` and its platform gate.
+- **Correct** `HeaderChrome.tsx`: remove web CSS blur/masks, use opaque theme-aware scroll concealment on web/PWA/Android; preserve iOS native glass branch. 
+- **Correct** floating popup transitions: remove fallback spring tuples and use standard cubic timings, preserving the actual fallback anchored/no-scale menu.
+- **Correct** `usePressPop.ts`/header: drop inert shine and glass-specific legacy timing; preserve simple everyday press and touch geometry.
+- **Retire only stale visual optics assertions** in `nativeGlassContract`, `iosNativeEnhancementContract`, `nativeCorrectiveBatches23Contract`, `iosNativePhase2Contract`; functional/domain/native ownership tests remain. Additional legacy visual assertions await Phase 6 evidence-based test audit, not retroactive UI rollback.
+- **No** native modules, assets, dependency changes, product data, Firebase, billing, or production work. Full evidence at [Phase 4 ledger](PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md).
+
 ## 12 November 2026 — completed Phase 2/3 source consolidation cleanup
 Created `motionPreference.ts` and migrated ordinary RN press/disclosure/modal/reorder consumers to its one Reduce Motion subscription; removed artificial matte dwell, kept immediate callbacks/touch cancellation; measured native modal field width; and grouped shared notifications. Retired `tests/app/glassRimGeometry.test.ts` and `tests/app/nativeDateAndMealScreenshotCorrective.test.ts` as specifically obsolete provisional UI appearance/source locks, while preserving functional meal/date and domain integrity tests. Updated selected stale focused contracts, not every historical provisional visual test. Other obsolete fallback optical source remains dependency-pinned for Phase 4, not indiscriminately deleted. No production, data, module, dependency or native system-Liquid-Glass change. See [source ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md).
 
@@ -47,3 +56,5 @@ Exact candidate/published SHA and actual executed gates belong in final delivery
 
 ## 12 November 2026 — additional shared semantic implementation
 Shared meal action ownership follow-up: canonical `mealActionModel.ts` removes two independently constructed Copy/Move/Delete callback tables from `MealSection`; both `NativeMealActionMenu` adapters now import the same action type. `textRoles`/`controlSizes` replace scattered repeated roles at initial consumers. `SelectionField` supports historical compact callers without rendering a smaller height. Touch cancellation added to icon and food rows. No speculative deletion of protected functional tests or native modules. More source-level consumer audit and final integrated acceptance still required.
+
+> Phase 4 additional test hygiene: removed one stale 190ms glass timing assertion from the retained fixed-modal gesture test and retired the superseded native optical-regex test that demanded the old conditional syntax; native system role and functional tests remain separately protected.
