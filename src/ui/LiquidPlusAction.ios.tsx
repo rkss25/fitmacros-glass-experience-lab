@@ -17,7 +17,7 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
  const reduceTransparency=useReduceTransparency();
  const useSystemGlass=nativeGlass&&!reduceTransparency;
  const consumedHold=useRef(false);
- const {scale,shine,trigger,release,cancel,runAction}=usePressPop({nativeGrowth:true});
+ const {scale,trigger,release,cancel,runAction}=usePressPop({nativeGrowth:true});
  if(useSystemGlass)return <NativeLiquidButton testID={testID} label={label}
   size={size} disabled={disabled} suppressLongPress onPress={onPress}>
   {children}
@@ -40,7 +40,7 @@ export function LiquidPlusAction({label,onPress,children,size=62,disabled=false,
   style={{width:size,height:size,borderRadius:size/2,opacity:disabled?0.4:1}}>
   <Animated.View style={{width:size,height:size,transform:[{scale}]}}>
    <GlassSurface variant="navigation" radius={size/2} interactive={!disabled}
-    shine={shine} style={{width:size,height:size,borderRadius:size/2,
+    style={{width:size,height:size,borderRadius:size/2,
      alignItems:'center',justifyContent:'center'}}>
     {children}
    </GlassSurface>

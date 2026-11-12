@@ -34,3 +34,5 @@ No additional fallback visual-regex or pixel-lock tests were introduced. No pack
 
 ## Regression/acceptance walkthrough to execute after development completion
 Compare light/dark desktop web and mobile/PWA/Android: header capsule 1–4 actions, top scroll veil on Logs/Library/Settings, one-four page menus, date picker, contextual Copy/Move/Delete, modal X/Check and Clear/Discard confirmation, native iPhone counterpart, and data/scroll motion. Verify unchanged icons, text hierarchy, tappable 44pt controls, no fake refraction or backdrop blur, one command per press, readable overlay contrast, no new warnings. Screenshots/device outcomes are **not** inferred from source.
+
+**Build corrective (12 Nov):** Removed the now-inert `shine` destructure/prop from the **unsupported/reduced-transparency** path in `LiquidPlusAction.ios.tsx` after exact-commit Vercel TypeScript detected an old prop reference. The supported Apple SwiftUI `NativeLiquidButton` branch, interaction, long-press suppression, icon and action are unchanged. This is a compatibility wiring fix, not a native glass redesign.
