@@ -1,5 +1,8 @@
 # Phase 2: shared-control corrective implementation (12 November 2026)
 
+## Latest user sequencing override — 12 November 2026
+The historical instruction not to advance to Phase 3 until iPhone acceptance is **superseded for sequencing**. Continue remaining Phase 2 source fixes and Phases 3–6 development/cleanup, maintaining engineering checks before one integrated device/visual acceptance. Swift calendar compilation and iPhone verification remain PENDING.
+
 **Authority:** explicit latest user screenshots and feedback, `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `docs/IMPLEMENTATION_PRESERVATION_REGISTER.md`, active UI/engineering contracts and current `main`.
 
 **Starting HEAD:** `8adf20f6db5aff96b4567d757282b21a53c14d6e`. **Workflow:** A direct guarded `main`. **Scope:** isolated Glass Experience Lab, not production fitmacros. This record describes source work only, not native visual acceptance.

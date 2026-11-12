@@ -5,7 +5,7 @@ import {FloatingModal} from './ModalPresentation';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {colors} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
+import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {MatteAction} from './MatteAction';
 import type {Rect} from './modalGeometry';
 import {DateCalendar} from './DateCalendar';

@@ -5,7 +5,7 @@ import {usePressPop} from './usePressPop';
 /** One motion owner for flat glyph actions, including anchored controls. */
 export function useFlatIconMotion(){
  const press=usePressPop({minimumMs:145,nativeGrowth:true,queueActions:true});
- const glyphScale=press.scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.18],extrapolate:'clamp'});
+ const glyphScale=press.scale.interpolate({inputRange:[1,1.025],outputRange:[1,1.04],extrapolate:'clamp'});
  return {...press,glyphScale};
 }
 

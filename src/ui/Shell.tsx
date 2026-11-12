@@ -6,7 +6,7 @@ import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Setti
 import {fixedModalCardFill,colors,spacing,radii} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill} from './GlassSurface';
-import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
+import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {useDemo} from '../data/demo';
 import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
@@ -118,9 +118,9 @@ function NavBar({active}:{active:string}){
  const mainWidth=Math.min(560,Math.max(280,width-24));
  const itemWidth=((measured||mainWidth)-6)/5;
  const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
- const navGrowthX=navPress.interpolate({inputRange:[1,1.13],
+ const navGrowthX=navPress.interpolate({inputRange:[1,1.025],
   outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
- const navGrowthY=navPress.interpolate({inputRange:[1,1.13],
+ const navGrowthY=navPress.interpolate({inputRange:[1,1.025],
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
@@ -220,8 +220,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   previousPillWidth.current=pillWidth;
   glassWidth.stopAnimation();actionOpacity.stopAnimation();
   actionOpacity.setValue(.65);
-  Animated.spring(glassWidth,{toValue:pillWidth,stiffness:300,damping:19,mass:1,
-   overshootClamping:false,useNativeDriver:false}).start();
+  Animated.timing(glassWidth,{toValue:pillWidth,duration:220,easing:Easing.out(Easing.cubic),useNativeDriver:false}).start();
   Animated.timing(actionOpacity,{toValue:1,duration:165,useNativeDriver:true}).start();
   return ()=>{glassWidth.stopAnimation();actionOpacity.stopAnimation();};
  },[glassWidth,actionOpacity,pillWidth,showNativeActionGlass,actions.length]);
@@ -319,7 +318,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    onPress={()=>{
     // Browser Share/clipboard requires the original user activation.
     if(action==='share'){release();handle(action);return;}
-    // A second tap during the 190ms feedback should not immediately close a just-opened menu.
+    // One callback per activation; later deliberate taps remain responsive.
     if(action==='more'||action==='create'){
      if(menuPressPending.current)return;
      menuPressPending.current=true;
@@ -363,8 +362,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
      }))}
      menuItems={menuItems} onAction={id=>handle(id as HeaderAction)}/>:
     <>
-     {/* Animate the whole visible capsule (material, icons, bloom and halo).
-         One shared owner works for any action count; no per-icon glow circles. */}
+     {/* Animate the shared capsule with ordinary motion, without faux glass bloom. */}
      <Animated.View testID="header-fallback-material" pointerEvents="none"
       accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
       style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,transform:[{scale}]}}>
@@ -382,7 +380,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
        </View>
       </GlassSurface>
      </Animated.View>
-     {/* Hitboxes stay stationary at 44pt while the visible glass grows. */}
+     {/* Hitboxes stay stationary at 44pt through ordinary animation. */}
      <View testID="header-fallback-hit-targets" pointerEvents="box-none"
       style={{position:'absolute',left:0,right:0,top:0,
        height:HEADER_ACTION_PILL_HEIGHT,overflow:'hidden'}}>

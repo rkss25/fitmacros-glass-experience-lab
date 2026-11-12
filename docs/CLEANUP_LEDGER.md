@@ -1,5 +1,8 @@
 # Glass Lab - 11 November architectural cleanup and deletion ledger
 
+## 12 November 2026 — shared ownership and fallback source increment
+**Changed deliberately:** new `src/ui/ContextualMenu.tsx` owns compact popup silhouette/row geometry; `SharedList.tsx` owns grouped page lists. Existing consumers `Shell`, `FormDropdowns`, `MealChoiceField`, `MealSection` move to the contextual owner. Shared `usePressPop`/`useMattePress` callbacks dispatch without queued visual dwell; `GlassSurface` fallback is opaque premium depth rather than faux Apple rim/blur/halo. Header width uses ordinary timing. No domain/data/module/dependency/asset or production change. **Still open:** remaining consumer ownership, residual legacy helper exports pending dependency proof, Phase 5 measured reliability and Phase 6 final cleanup. No blanket deletion of tests or old exports.
+
 **Master plan:** [native-first shared-experience audit](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md). **Baseline:** `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d`. Original complete files and test history remain retrievable from that Git commit. **Scope:** docs, agents/skills, governance/tests; NO app/src production UI code changes in Phase 0.
 
 ## Explicitly KEEP

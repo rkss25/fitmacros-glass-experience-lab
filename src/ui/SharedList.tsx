@@ -18,16 +18,6 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
   <ListGroup>{children}</ListGroup>
  </View>;
 }
-/** Contextual options share one continuous surface with edge-to-edge separators.
- * This component is NOT the grouped page-list row anatomy.
- */
-export function GroupedMenu({children}:{children:React.ReactNode}){
- return <View style={{borderRadius:radii.floating,overflow:'hidden'}}>{children}</View>;
-}
-export function sharedMenuRowStyle(index:number,minHeight=50):ViewStyle{
- return {minHeight,paddingHorizontal:12,borderTopWidth:index===0?0:1,
-  borderTopColor:colors.line,flexDirection:'row',alignItems:'center',gap:11};
-}
 export function sharedListRowStyle(index:number,density:'regular'|'compact'='regular'):ViewStyle{
  return {minHeight:density==='compact'?58:74,paddingHorizontal:16,
   paddingVertical:density==='compact'?10:13,

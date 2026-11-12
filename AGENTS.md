@@ -1,5 +1,8 @@
 # fitmacros Glass Experience Lab - agent entry
 
+## Latest sequencing authority — 12 November 2026
+The user explicitly directs us to finish residual Phase 2 source corrections and Phases 3–6 DEVELOPMENT/cleanup before one integrated visual/device acceptance. Earlier instructions requiring physical iPhone acceptance before Phase 3 are **superseded for sequencing only**. Keep available TypeScript, lint, web builds, durable domain/functional tests, ownership checks and source integrity during development. Native compilation, iPhone/Android/PWA, accessibility and user visual approval remain PENDING until performed. One canonical shared action/state/semantic owner with narrow platform renderers. Workflow A and production isolation remain unchanged.
+
 **Source of truth:** current GitHub `rkss25/fitmacros-glass-experience-lab/main`, never `fitmacros-prod`. This isolated Expo SDK 58 Lab is local-demo only.
 
 ## Read order and authority

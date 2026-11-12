@@ -2,7 +2,7 @@ import React,{useEffect,useId,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import Svg,{Defs,LinearGradient,Path,Stop} from 'react-native-svg';
-import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint,pressOverlayFill,isDarkPalette} from './tokens';
+import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint,isDarkPalette} from './tokens';
 import {useAppearance} from './appearance';
 import {glassRimPaths} from './glassRimGeometry';
 import {usePressPop} from './usePressPop';
@@ -12,8 +12,8 @@ import {glassActionFeedbackMs} from './interactionMotion';
  * Native-iOS-first material vocabulary for the *functional* chrome only.
  * iOS gets Apple's own interactive UIVisualEffectView; it needs no handmade rim
  * and must not have an ancestor animated to opacity zero.
- * Web/PWA/Android use a restrained, shared approximation. Ordinary cards are
- * always owned by flatCardSurface in tokens.ts instead.
+ * Web/PWA/Android use solid premium surfaces and ordinary elevation,
+ * not simulated Apple refraction, glass rims or blur. Ordinary cards stay flat.
  */
 export type GlassVariant='floating'|'navigation'|'quiet'|'selection'|'popup'|'accent'|'solidAccent'|'tabHighlight'|'destructive';
 const surface={
@@ -111,11 +111,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  // An opaque solid-accent button must remain opaque on native iOS.
  if(Platform.OS==='ios'&&variant==='solidAccent'&&(!canNativeGlass||reduced)){
   return <View {...props} style={[{backgroundColor:colors.accent,borderRadius:radius,overflow:'hidden'},style]}>
-   {shine&&<Animated.View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-    borderRadius:radius,backgroundColor:'#FFFFFF',
-    opacity:shine.interpolate({inputRange:[0,.88],outputRange:[0,.12],extrapolate:'clamp'})}}/>}
    {children}
-   <ReflectiveRim radius={radius} strength={.72} tone="accent"/>
   </View>;
  }
  if(canNativeGlass&&!reduced){
@@ -123,29 +119,21 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
    colorScheme={isDark?'dark':'light'} tintColor={variant==='solidAccent'||variant==='accent'?tone.tint:undefined} isInteractive={interactive}
    style={[{borderRadius:radius,...curve},style]}>{children}</GlassView>;
  }
+ // Keep the existing material contract, but own non-iOS presentation as
+ // opaque premium chrome. "halo" is a backwards-compatible elevation opt-in.
+ void shine;
+ const raised=halo&&(variant==='navigation'||variant==='floating'||
+  variant==='popup'||variant==='quiet');
  const fallback:ViewStyle={
-  backgroundColor:reduced?tone.solid:tone.fill,
-  borderWidth:0,borderRadius:radius,
-  ...curve,
-  ...(reduced||!halo?{}:glassHaloStyle()),
-  ...(Platform.OS==='web'&&!reduced&&tone.blur>0?({
-   backdropFilter:'blur('+tone.blur+'px) saturate(104%)',
-   WebkitBackdropFilter:'blur('+tone.blur+'px) saturate(104%)',
-  } as unknown as ViewStyle):{}),
+  backgroundColor:tone.solid,borderRadius:radius,...curve,
+  borderWidth:variant==='solidAccent'?0:0.5,
+  borderColor:colors.line,
+  ...(raised?(Platform.OS==='web'?({boxShadow:isDark?
+   '0 7px 22px rgba(0,0,0,.30)':'0 7px 22px rgba(20,30,50,.10)'} as unknown as ViewStyle):{
+   shadowColor:'#101828',shadowOffset:{width:0,height:4},
+   shadowOpacity:isDark?.25:.10,shadowRadius:12,elevation:3}):{}),
  };
- // Keep even the selection material optically related to the navigation shell,
- // but less intense than translucent popup material.
- const rimStrength=variant==='selection'||variant==='tabHighlight'?0.78:
-  variant==='accent'||variant==='destructive'?0.82:1;
- return <View {...props} style={[fallback,style]}>
-  {/* Luminous response shares this existing glass material; never an opaque matte press plane. */}
-  {shine&&!reduced&&<Animated.View pointerEvents="none" style={{
-   position:'absolute',top:1,bottom:1,left:1,right:1,borderRadius:Math.max(0,radius-1),
-   opacity:shine,backgroundColor:pressOverlayFill
-  }}/>}
-  {children}
-  {!reduced&&<ReflectiveRim radius={radius} strength={isDark&&variant!=='solidAccent'?rimStrength*.42:rimStrength} tone={variant==='solidAccent'?'accent':'neutral'}/>}
- </View>;
+ return <View {...props} style={[fallback,style]}>{children}</View>;
 }
 
 

@@ -7,7 +7,7 @@ import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {colors,spacing,radii} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
+import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 
 type Props={
  label:string;options:readonly Meal[];selected:readonly Meal[];

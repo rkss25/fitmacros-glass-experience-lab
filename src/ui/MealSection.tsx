@@ -6,7 +6,7 @@ import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
 import {colors,flatCardSurface,spacing} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './SharedList';
+import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 

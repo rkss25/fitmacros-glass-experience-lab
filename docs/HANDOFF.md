@@ -1,5 +1,8 @@
 # Glass Lab — native-first Phase 2 continuation handoff (11 November 2026)
 
+## 12 November 2026 — active development-first handoff override
+**NEXT:** Continue source implementation and cleanup across residual Phase 2 and Phases 3–6 without another broad visual approval request. The earlier physical-iPhone-before-Phase-3 gate no longer controls sequencing. This first batch separates popup/page ownership, removes ordinary press callback delay and de-glasses fallback material; it is **not** final verification readiness. Preserve shared actions/state, native SwiftUI controls, 44pt touch targets, source log identity, nutrition and Simulator. Run available engineering checks and keep Swift/Xcode, physical iPhone, Android/PWA, accessibility and user visual sign-off PENDING. Workflow A current-main guarded publication only.
+
 **Read order:** [AGENTS](../AGENTS.md), [master plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation](IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](QUALITY_GATES.md), [Phase 2 source completion](PHASE2_NATIVE_SYSTEM_OWNERSHIP_2026-11-11.md), [physical iPhone matrix](PHASE2_IPHONE_DEVICE_TEST_MATRIX_2026-11-11.md), then exact current source and the selected Workflow A skill.
 
 **Repository:** isolated `rkss25/fitmacros-glass-experience-lab/main`. Pin fresh HEAD before any new edits. Workflow A remains default guarded single direct-main commit; Workflow B ONLY on explicit opt-in; no PR/branch/Actions/Vercel Sandbox/production edits.

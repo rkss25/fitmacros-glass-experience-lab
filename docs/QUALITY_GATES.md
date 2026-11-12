@@ -1,5 +1,8 @@
 # Glass Lab - active quality and test policy
 
+## Effective 12 November 2026 development-first quality gate
+Source development may advance through Phases 2–6 before final integrated visual/device acceptance. Each coherent batch still requires available source ownership/integrity checks, TypeScript, lint, web export and meaningful domain/functional regressions. If execution is unavailable, label NOT TESTED, not PASS; diagnose known failures before further publication. Final native Swift/calendar bridge compilation, iPhone, Android/PWA, accessibility and user visual acceptance will be checked together only after source cleanup.
+
 **Authority:** [11 Nov master plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared experience](SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md).
 
 ## For source/governance work

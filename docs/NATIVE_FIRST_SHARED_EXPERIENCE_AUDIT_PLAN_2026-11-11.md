@@ -1,5 +1,8 @@
 # Native-first Liquid Glass + shared fitmacros experience: audit and phased plan
 
+## 12 November 2026 development-first sequencing override
+Finish Phase 2 source reconciliation and Phases 3 shared design/motion, 4 premium fallback de-glassing, 5 reliability/performance, and 6 cleanup/engineering readiness **without an interim user visual approval round**. Prior Phase 2 physical-iPhone-before-Phase-3 and Phase 6 pre-completion visual acceptance prerequisites are superseded for implementation sequencing. A single final integrated campaign will perform native compile, real iPhone/Android/PWA, accessibility and user visual acceptance. Available engineering checks must continue throughout; no premature visual geometry tests. Do not relabel unexecuted checks PASS.
+
 **Decision:** Explicitly approved by the user on 11 November 2026. **Status:** architecture / governance approved; full UI implementation and device acceptance NOT DONE. **Baseline:** `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d`; re-pin live main before starting each phase. **Scope:** isolated `rkss25/fitmacros-glass-experience-lab` only; not `fitmacros-prod`.
 
 ## Unambiguous product direction

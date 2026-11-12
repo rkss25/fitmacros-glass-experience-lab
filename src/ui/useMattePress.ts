@@ -12,18 +12,14 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  const pressedAt=useRef(0),released=useRef(false);
  const releaseTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const orphanTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
- const actionTimers=useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
  const reduced=useRef(false);
  const cancel=useCallback(()=>{
   if(releaseTimer.current){clearTimeout(releaseTimer.current);releaseTimer.current=null;}
   if(orphanTimer.current){clearTimeout(orphanTimer.current);orphanTimer.current=null;}
-  for(const timer of actionTimers.current)clearTimeout(timer);
-  actionTimers.current.clear();
   pressedAt.current=0;released.current=false;
   tone.stopAnimation();tone.setValue(0);
  },[tone]);
  useEffect(()=>{
-  const pendingTimers=actionTimers.current;
   let active=true;
   AccessibilityInfo.isReduceMotionEnabled().then(v=>{if(active)reduced.current=v;}).catch(()=>{});
   const motionSub=AccessibilityInfo.addEventListener('reduceMotionChanged',v=>{reduced.current=v;});
@@ -44,8 +40,7 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
    }
    if(releaseTimer.current)clearTimeout(releaseTimer.current);
    if(orphanTimer.current)clearTimeout(orphanTimer.current);
-   for(const timer of pendingTimers)clearTimeout(timer);
-   pendingTimers.clear();tone.stopAnimation();
+   tone.stopAnimation();
   };
  },[tone,cancel]);
  const fade=(value:number,duration:number)=>{
@@ -75,14 +70,10 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  };
  const runAction=(callback:()=>void)=>{
   if(mode==='selection'){callback();return;}
-  // Accessibility activation can skip press-in; normal press-out precedes onPress.
-  if(!pressedAt.current||(released.current&&Date.now()-pressedAt.current>minimumMs+190))trigger();
-  const delay=remaining();
-  release(); // Recover even when native Pressable omitted onPressOut before navigation.
-  if(actionTimers.current.size>0)return; // One pending dismissal/navigation per control.
-  if(!delay){callback();return;}
-  const timer=setTimeout(()=>{actionTimers.current.delete(timer);callback();},delay);
-  actionTimers.current.add(timer);
+  // Press feedback is transient; never delay the actual navigation or edit.
+  if(!pressedAt.current)trigger();
+  release();
+  callback();
  };
  const color=selected?pressedColor:mode==='selection'?restColor:
   tone.interpolate({inputRange:[0,1],outputRange:[restColor,pressedColor]});

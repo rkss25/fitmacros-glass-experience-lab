@@ -1,5 +1,8 @@
 # Glass Lab — current state, Phase 2 native-source implementation (11 November 2026)
 
+## 12 November 2026 — current development-first source increment
+User authorizes finishing residual Phase 2 corrective implementation and all Phases 3–6 before one comprehensive visual/device acceptance. This initial source increment separates contextual popup ownership from page lists, makes ordinary actions dispatch immediately, and migrates fallback GlassSurface to opaque premium elevation while retaining iOS system glass. Ordinary capsule width/glyph motion is preserved at a restrained level. **This increment does not declare all Phases 3–6 source-complete**, and native compile/device/user acceptance remain PENDING. Follow-up implementation must inspect current HEAD, remaining consumers and tests.
+
 **Authoritative repo:** `rkss25/fitmacros-glass-experience-lab/main`; always re-pin live SHA. **Approved direction:** true Apple iOS system Liquid Glass and system controls in appropriate roles, with one premium shared fitmacros identity, structure, data and ordinary motion. Fallback retains polished shared app quality without Apple-only optical imitation.
 
 **Historical checkpoints:** pre-governance `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d`; 11 November governance/test-lock reset `8386e9bde6a955af5a0a05ad1297ec45688c0771`; Phase 2 first native ownership `b5b790317aa014527c38a6db3e116e0e6d7bb371` (Vercel lint failure corrected); corrective `ea31f1546e0ad36dd2fde9f4214b85c205307988` (TypeScript/lint/web READY). All remain recoverable in Git history. The final full Phase 2 source publication SHA must be verified separately, not assumed from this document.

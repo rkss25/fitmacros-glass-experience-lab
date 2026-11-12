@@ -1,5 +1,8 @@
 # Glass Lab - current durable decisions
 
+## Decision D-2026-11-12 — implement through cleanup before visual acceptance
+**Authorized:** residual Phase 2 correction and Phases 3–6 shared design, premium fallback, reliability, cleanup before one integrated user/device visual acceptance. This overrides dated Phase 2 corrective, handoff, current-state and master-plan acceptance prerequisites for **sequencing only**. Mandatory engineering source checks continue; do not claim native/device/visual PASS from source or Vercel. Confirm canonical shared action/data/typography/motion owner and all consumers before renderer changes; contextual menus and grouped page lists remain distinct. Keep supported Apple Liquid Glass native; premium non-glass fallback retains meaningful ordinary motion.
+
 **Latest decision 11 Nov 2026:** [native-first shared premium experience](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md). Keep the [implementation preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md) authoritative for existing source, not as a justification to enforce superseded visual contracts.
 
 1. **One product:** same functional structure, app identity, layout hierarchy, roles, colors, typography, ordinary screen/data transitions and polished everyday tap feedback across iOS/web/PWA/Android.
