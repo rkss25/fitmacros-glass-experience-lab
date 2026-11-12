@@ -113,7 +113,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   const update=()=>measure();
   window.addEventListener('resize',update);window.addEventListener('scroll',update,true);
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
- },[visible,open,anchorRef,width,height,keyboardHeight]);
+ },[visible,open,anchorRef,width,height,keyboardHeight,dismissGate]);
  const requestClose=useCallback(()=>{
   const cycle=dismissGate.begin();
   if(cycle===null)return;
