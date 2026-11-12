@@ -15,10 +15,10 @@ export function FlatIconAction({label,onPress,children,disabled=false,style,test
  disabled?:boolean;style?:ViewStyle;testID?:string;immediate?:boolean;
  accessibilityState?:{disabled?:boolean;selected?:boolean;expanded?:boolean};
 }){
- const {glyphScale,trigger,release,runAction}=useFlatIconMotion();
+ const {glyphScale,trigger,release,cancel,runAction}=useFlatIconMotion();
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
   accessibilityState={{...accessibilityState,disabled}} disabled={disabled}
-  onPressIn={trigger} onPressOut={release}
+  onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}
   onPress={()=>immediate?onPress():runAction(onPress)}
   style={[{minWidth:typeof style?.width==='number'?style.width:44,minHeight:44,alignItems:'center',justifyContent:'center'},style]}>
   <Animated.View pointerEvents="none" style={{alignItems:'center',justifyContent:'center',

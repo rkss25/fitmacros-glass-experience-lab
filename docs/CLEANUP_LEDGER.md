@@ -41,3 +41,6 @@
 
 ## Validation and rollback
 Exact candidate/published SHA and actual executed gates belong in final delivery/handoff. Baseline Git commit is the rollback object; never force push. Native device, rendered browser, accessibility and user acceptance all pending until evidenced.
+
+## 12 November 2026 — additional shared semantic implementation
+Shared meal action ownership follow-up: canonical `mealActionModel.ts` removes two independently constructed Copy/Move/Delete callback tables from `MealSection`; both `NativeMealActionMenu` adapters now import the same action type. `textRoles`/`controlSizes` replace scattered repeated roles at initial consumers. `SelectionField` supports historical compact callers without rendering a smaller height. Touch cancellation added to icon and food rows. No speculative deletion of protected functional tests or native modules. More source-level consumer audit and final integrated acceptance still required.

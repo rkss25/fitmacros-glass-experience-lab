@@ -1,6 +1,6 @@
 import {Text,View} from 'react-native';
 import {MatteAction} from './MatteAction';
-import {colors,spacing} from './tokens';
+import {colors,spacing,textRoles,controlSizes} from './tokens';
 
 /** Shared confirmation content and controls for all destructive app actions.
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
@@ -11,17 +11,17 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
  onCancel:()=>void;onConfirm:()=>void;showConfirm?:boolean;
 }){
  return <View style={{gap:spacing.base}}>
-  <Text style={{fontSize:16,lineHeight:23,fontWeight:'400',color:colors.ink}}>{message}</Text>
+  <Text style={{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>
   <View style={{flexDirection:'row',gap:spacing.sm}}>
    <MatteAction label={cancelLabel} kind="confirmation" feedback="lighten"
-    onPress={onCancel} style={{flex:1,minHeight:48,borderRadius:24,
+    onPress={onCancel} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
-    <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{cancelLabel}</Text>
+    <Text style={{...textRoles.confirmationAction,color:colors.ink}}>{cancelLabel}</Text>
    </MatteAction>
    {showConfirm&&<MatteAction label={confirmLabel} kind="confirmation" feedback="lighten"
-    onPress={onConfirm} style={{flex:1,minHeight:48,borderRadius:24,
+    onPress={onConfirm} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
-    <Text style={{fontSize:16,fontWeight:'500',color:colors.danger}}>{confirmLabel}</Text>
+    <Text style={{...textRoles.confirmationAction,color:colors.danger}}>{confirmLabel}</Text>
    </MatteAction>}
   </View>
  </View>;

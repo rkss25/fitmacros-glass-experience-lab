@@ -3,7 +3,7 @@ import {Text,View} from 'react-native';
 import {FloatingModal} from './ModalPresentation';
 import {GlassControl} from './GlassSurface';
 import {DateCalendar} from './DateCalendar';
-import {spacing} from './tokens';
+import {spacing,controlSizes} from './tokens';
 
 const localToday=()=>new Date(new Date().getTime()-
  new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -33,7 +33,7 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
    <View testID="go-to-date-today-action" style={{height:68,alignItems:'center',
     justifyContent:'center'}}>
     <GlassControl variant="solidAccent" label="Today" onPress={()=>setDraft(localToday())}
-     style={{width:168,height:50,borderRadius:25}}>
+     style={{width:168,height:controlSizes.taskAction,borderRadius:controlSizes.taskAction/2}}>
      <Text style={{fontSize:16,fontWeight:'500',color:'#FFFFFF'}}>Today</Text>
     </GlassControl>
    </View>

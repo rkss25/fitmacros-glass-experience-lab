@@ -19,7 +19,8 @@ export function NativeNotificationsSheet({visible,onClose,onDismissComplete,onEr
  const insets=useSafeAreaInsets();
  const {height}=useWindowDimensions();
  // Use a content-driven detent rather than a 90%-screen empty panel.
- const sheetHeight=Math.min(height*0.83,Math.max(390,120+notificationCount*125+insets.bottom));
+ const sheetHeight=Math.min(height*0.83,Math.max(notificationCount===0?330:290,
+  120+notificationCount*125+insets.bottom));
  const dismissed=useRef(false);
  useEffect(()=>{if(visible)dismissed.current=false;},[visible]);
  const finish=useCallback(()=>{

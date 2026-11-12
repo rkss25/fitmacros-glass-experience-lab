@@ -3,7 +3,7 @@ import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing,radii} from './tokens';
+import {fixedModalCardFill,colors,spacing,radii,textRoles} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
@@ -411,7 +411,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
        <View style={{width:20,alignItems:'center',justifyContent:'center'}}>
         {action.Icon?<action.Icon size={18} color={action.destructive?colors.danger:colors.ink}/>:null}
        </View>
-       <Text numberOfLines={1} style={{flex:1,fontSize:14.5,fontWeight:'400',
+       <Text numberOfLines={1} style={{flex:1,...textRoles.contextualLabel,
         color:action.destructive?colors.danger:colors.ink}}>{action.label}</Text>
       </MatteAction>)}
      </GroupedMenu>

@@ -2,7 +2,7 @@ import React from 'react';
 import {Text,View,type ViewStyle} from 'react-native';
 import {ChevronRight,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
-import {colors,flatCardSurface,radii,spacing} from './tokens';
+import {colors,flatCardSurface,radii,spacing,textRoles} from './tokens';
 
 /** Canonical group silhouette and separators for Library, Settings and
  * manager-style lists. Density and controls vary without changing row anatomy. */
@@ -33,8 +33,8 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
   testID={testID} onPress={onPress} style={sharedListRowStyle(index,density)}>
   {Icon&&<Icon size={23} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:3}}>
-   <Text numberOfLines={1} style={{fontSize:16,fontWeight:'400',color:colors.ink}}>{label}</Text>
-   {!!subtitle&&<Text numberOfLines={1} style={{fontSize:13,lineHeight:18,color:colors.muted}}>{subtitle}</Text>}
+   <Text numberOfLines={1} style={{...textRoles.pageRowLabel,color:colors.ink}}>{label}</Text>
+   {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?<ChevronRight size={19} color={colors.quiet}/>:trailing||null}
  </MatteAction>;
