@@ -2,6 +2,7 @@ import {Platform,type ViewStyle} from 'react-native';
 // Preserve immediate response, but never globally shrink a row, card or control.
 export type PressKind='icon'|'control'|'row'|'card'|'selection';
 /** Minimum visible glass press on fallback before a command can dismiss its owner. */
+/** Legacy configuration compatibility; never queues a command. */
 export const glassActionFeedbackMs=190;
 /** Canonical route and modal transition ownership.
  * Different presentation roles keep distinct motion, but every consumer of
@@ -23,7 +24,7 @@ export const transitions={
  fixed:{enterMs:280,exitMs:230}
 } as const;
 /** Legacy motion naming remains for current consumers without parallel values. */
-export const motion={floatingExit:transitions.floating.anchored.exitMs,nav:285,selection:190,content:220} as const;
+export const motion={floatingExit:transitions.floating.anchored.exitMs,nav:285,selection:190,content:220,reorder:270,pressRelease:150} as const;
 export function pressFeedback(pressed:boolean,kind:PressKind='control'):ViewStyle{
  const pressedOpacity=(kind==='row'||kind==='card') ? .96 : .91;
  return {opacity:pressed?pressedOpacity:1,

@@ -6,7 +6,7 @@ import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
-import {colors,spacing,radii} from './tokens';
+import {colors,spacing,radii,controlSizes,textRoles} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 
 type Props={
@@ -21,6 +21,7 @@ export function MealChoiceField({label,options,selected,multiple,
  visible,onSelect,testID}:Props){
  const anchor=useRef<View>(null);
  const [open,setOpen]=useState(false);
+ const [fieldContentWidth,setFieldContentWidth]=useState<number|undefined>();
  const valueLabel=selected.length===0?'Select meals':
   selected.length===1?(selected[0]??'Select meals'):selected.length+' selected';
  const choices=options.map(value=>({value,label:value}));
@@ -30,10 +31,14 @@ export function MealChoiceField({label,options,selected,multiple,
  };
  return <>
   {Platform.OS==='ios'?
-   <View testID={testID} style={{width:'100%',minHeight:54,borderWidth:1,
+   <View testID={testID} onLayout={event=>{
+    const inner=Math.max(0,event.nativeEvent.layout.width-2*spacing.md-2);
+    if(inner>0)setFieldContentWidth(previous=>previous!==undefined&&Math.abs(previous-inner)<1?previous:inner);
+   }} style={{width:'100%',minHeight:controlSizes.field,borderWidth:1,
     borderColor:colors.line,borderRadius:radii.field,paddingHorizontal:spacing.md,
     justifyContent:'center'}}>
     <NativeValueMenu<Meal> fieldLabel={label} valueLabel={valueLabel}
+     fieldContentWidth={fieldContentWidth}
      selected={selected} options={choices} multiple={multiple} onSelect={pick}
      accessibilityName={label==='Source Meals'?'Select source meals':'Select destination meals'}/>
    </View>:
@@ -41,10 +46,10 @@ export function MealChoiceField({label,options,selected,multiple,
     <View ref={anchor} collapsable={false}>
      <MatteAction kind="row" immediate label={'Choose '+label.toLowerCase()}
       accessibilityState={{expanded:open}} onPress={()=>setOpen(true)}
-      style={{minWidth:148,height:44,flexDirection:'row',gap:6,
+      style={{minWidth:148,minHeight:controlSizes.icon,flexDirection:'row',gap:6,
        alignItems:'center',justifyContent:'flex-end'}}>
-      <Text numberOfLines={1} style={{maxWidth:115,fontSize:14,
-       fontWeight:'500',color:colors.ink}}>{valueLabel}</Text>
+      <Text numberOfLines={1} style={{maxWidth:115,...textRoles.contextualLabel,
+       color:colors.ink}}>{valueLabel}</Text>
       <ChevronsUpDown size={16} color={colors.muted}/>
      </MatteAction>
     </View>

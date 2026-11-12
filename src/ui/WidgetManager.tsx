@@ -1,5 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
+import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
+import {useReducedMotion} from './motionPreference';
+import {motion} from './interactionMotion';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal,useFixedModalRetention} from './ModalPresentation';
@@ -66,12 +68,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  const [highlight]=useState(()=>new Animated.Value(0));
  const previous=useRef(index);
  const measuredHeight=useRef(62);
- const [reduced,setReduced]=useState(false);
- useEffect(()=>{
-  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
-  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
-  return ()=>sub.remove();
- },[]);
+ const reduced=useReducedMotion();
  useLayoutEffect(()=>{
   const from=previous.current;previous.current=index;
   // iOS layout relocation stays on one native mechanism: no mixed-driver FLIP transforms.
@@ -83,7 +80,7 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
   }
   translate.stopAnimation(value=>{
    translate.setValue(value+(from-index)*measuredHeight.current);
-   Animated.timing(translate,{toValue:0,duration:270,useNativeDriver:true}).start();
+   Animated.timing(translate,{toValue:0,duration:motion.reorder,useNativeDriver:true}).start();
   });
   highlight.stopAnimation();
   if(moving)Animated.sequence([

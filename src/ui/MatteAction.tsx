@@ -12,7 +12,7 @@ type Props={
  kind?:MatteKind;surface?:MatteSurface;
  /** No pressed fill by default. */
  feedback?:MatteFeedback;
- /** 'tap' delays dismissal for the shared 150ms press; 'selection' persists while selected. */
+ /** 'tap' gives immediate transient feedback; 'selection' follows selected state. */
  pressMode?:MattePressMode;
  style?:ViewStyle;disabled?:boolean;testID?:string;immediate?:boolean;
  /** The parent owns corners; grouped rows paint a stable-base pressed opacity. */
@@ -33,9 +33,9 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
  // Selected/check state is independent from transient pressed feedback.
  // A grouped row keeps its resting base static; only one opacity plane animates.
- const {color,tone,trigger,release,cancel,runAction}=useMattePress(150,rest,pressed,pressMode,false);
- const rowOverlay=grouped&&feedback!=='none'&&indicatorSize===undefined;
  const tap=feedback!=='none'&&pressMode==='tap';
+ const {color,tone,trigger,release,cancel,runAction}=useMattePress(150,rest,pressed,pressMode,false,tap);
+ const rowOverlay=grouped&&feedback!=='none'&&indicatorSize===undefined;
  const nativeTapStyle=Platform.OS==='web'&&feedback!=='none'?
   ({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):undefined;
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}

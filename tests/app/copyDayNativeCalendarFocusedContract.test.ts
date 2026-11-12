@@ -30,9 +30,9 @@ test('all four tasks share the calendar and direct month/year selection',()=>{
  assert.match(ios,/datePickerStyle\('graphical'\)/);
  assert.match(ios,/SystemDatePicker/);
  assert.doesNotMatch(ios,/<DateCalendarFallback/);
- assert.match(swift,/MultiDatePicker/);
- assert.match(swift,/DatePicker/);
- assert.match(swift,/datePickerStyle/);
+ assert.match(swift,/UICalendarView\(\)/);
+ assert.match(swift,/UICalendarSelectionMultiDate/);
+ assert.match(swift,/setSelectedDates/);
  assert.doesNotMatch(swift,/LazyVGrid|visibleDates|yearBinding/);
  assert.match(fallback,/monthCells\(month\)/);
  assert.match(fallback,/calendar-direct-month-year-chooser/);
@@ -59,7 +59,8 @@ test('Go to Date remains draft-only and Clear Day uses shared deletion controls'
  assert.match(go,/onConfirm=\{\(\)=>\{onSelect\(draft\);onClose\(\);\}\}/);
  assert.match(go,/<GlassControl variant="solidAccent" label="Today"/);
  assert.match(today,/<FloatingModal visible=\{clearDayOpen\} title="Clear Day"/);
- assert.match(today,/kind="confirmation" feedback="lighten" label="Cancel Clear Day"/);
- assert.match(today,/label="Confirm Clear Day"/);
+ assert.match(today,/<ConfirmationActions/);
+ assert.match(today,/confirmLabel="Clear Day"/);
+ assert.match(src('src/ui/ModalPresentation.tsx'),/<ConfirmationActions message="Your unsaved changes will be lost\."/);
  assert.doesNotMatch(today,/backgroundColor:colors.danger/);
 });

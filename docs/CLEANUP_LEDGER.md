@@ -1,3 +1,6 @@
+## 12 November 2026 — completed Phase 2/3 source consolidation cleanup
+Created `motionPreference.ts` and migrated ordinary RN press/disclosure/modal/reorder consumers to its one Reduce Motion subscription; removed artificial matte dwell, kept immediate callbacks/touch cancellation; measured native modal field width; and grouped shared notifications. Retired `tests/app/glassRimGeometry.test.ts` and `tests/app/nativeDateAndMealScreenshotCorrective.test.ts` as specifically obsolete provisional UI appearance/source locks, while preserving functional meal/date and domain integrity tests. Updated selected stale focused contracts, not every historical provisional visual test. Other obsolete fallback optical source remains dependency-pinned for Phase 4, not indiscriminately deleted. No production, data, module, dependency or native system-Liquid-Glass change. See [source ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md).
+
 # Glass Lab - 11 November architectural cleanup and deletion ledger
 
 ## 12 November 2026 — shared ownership and fallback source increment

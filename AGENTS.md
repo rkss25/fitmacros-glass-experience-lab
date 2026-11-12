@@ -1,3 +1,5 @@
+> **12 November Phase 2/3 source consolidation:** Read [the new consolidated ledger](docs/PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md). Shared RN Reduce Motion uses `src/ui/motionPreference.ts`; native meal fields measure the actual modal container; ordinary press actions have no artificial dwell. Final native/device/user visual acceptance is not yet passed, and Phases 4–6 remain pending. Finish development before the integrated acceptance as explicitly directed.
+
 # fitmacros Glass Experience Lab - agent entry
 
 ## Latest sequencing authority — 12 November 2026

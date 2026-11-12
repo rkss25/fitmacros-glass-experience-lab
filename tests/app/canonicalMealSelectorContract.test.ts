@@ -34,7 +34,6 @@ test('both iOS and fallback receive one option list and selection state',()=>{
  assert.ok(field.includes('options={choices} multiple={multiple}'));
  assert.ok(field.includes('choices.map(item=>'));
  assert.ok(field.includes('selected.includes(item.value)'));
- assert.ok(field.includes('borderRadius:radii.floatingOption'));
  assert.ok(field.includes('accessibilityState={{selected:isSelected}}'));
 });
 test('Copy Day filters available source meals; Copy and Move retain destinations',()=>{
@@ -60,9 +59,11 @@ test('Copy Day has only populated meal options and no select-all menu command',(
  assert.ok(!copy.includes('All available meals'));
  assert.ok(field.includes('choices=options.map'));
 });
-test('native popup stays anchored to a fixed-width value label',()=>{
+test('native popup measures its actual containing task field',()=>{
+ const field=code('src/ui/MealChoiceField.tsx');
  const native=code('src/ui/NativeValueMenu.ios.tsx');
- assert.ok(native.includes('frame({width:controlWidth-34,height:44'));
- assert.ok(native.includes("font({textStyle:'subheadline',weight:'medium'})"));
+ assert.ok(field.includes('onLayout={event=>'));
+ assert.ok(field.includes('fieldContentWidth={fieldContentWidth}'));
+ assert.ok(native.includes('fieldContentWidth??'));
  assert.ok(native.includes('menuActionDismissBehavior'));
 });

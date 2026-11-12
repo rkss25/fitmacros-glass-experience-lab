@@ -1,3 +1,6 @@
+## 12 November 2026 — Phase 2/3 completion for source sequencing
+Phase 2 native adapters and screenshot corrections and Phase 3 shared ordinary-motion/typographic-role ownership are consolidated as a source checkpoint; actual Xcode/device/browser/user visual acceptance remains pending. Measured modal field width, shared immediate press/cancellation, one RN Reduce Motion observer, one grouped notification body, one meal action/confirmation model. Remaining Phase 4–6 development follows the user's development-first sequence. [Implementation ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md).
+
 # Glass Lab - current durable decisions
 
 ## Decision D-2026-11-12 — implement through cleanup before visual acceptance

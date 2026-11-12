@@ -1,3 +1,5 @@
+> **12 November implementation and sequencing update:** The earlier instruction not to advance to Phase 3 is superseded by the user's development-first decision. Native corrective ownership is consolidated with Phase 3 shared ordinary motion and measured field layout: [consolidation ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md). Swift/iPhone acceptance remains pending.
+
 # Phase 2: shared-control corrective implementation (12 November 2026)
 
 ## Latest user sequencing override — 12 November 2026

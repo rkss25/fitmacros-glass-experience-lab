@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,AppState,Easing,Platform} from 'react-native';
+import {Animated,AppState,Easing,Platform} from 'react-native';
+import {useReducedMotion} from './motionPreference';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 
 /** Single ordinary feedback owner for existing RN controls.
@@ -12,7 +13,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
 }={}){
  const [scale]=useState(()=>new Animated.Value(1));
  const [shine]=useState(()=>new Animated.Value(0));
- const pressed=useRef(false),inFlight=useRef(false),reduced=useRef(false);
+ const pressed=useRef(false),inFlight=useRef(false);
+ const reduced=useReducedMotion();
  const onRestRef=useRef(onRest);
  useEffect(()=>{onRestRef.current=onRest;},[onRest]);
  const nativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
@@ -24,9 +26,6 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
   onRestRef.current?.();
  },[scale,shine]);
  useEffect(()=>{
-  let active=true;
-  AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(active)reduced.current=value;}).catch(()=>{});
-  const motion=AccessibilityInfo.addEventListener('reduceMotionChanged',value=>{reduced.current=value;});
   const background=Platform.OS==='web'?null:AppState.addEventListener('change',state=>{
    if(state!=='active')cancel();
   });
@@ -37,7 +36,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
    document.addEventListener('visibilitychange',hidden);
   }
   return ()=>{
-   active=false;motion.remove();background?.remove();
+   background?.remove();
    if(Platform.OS==='web'&&typeof window!=='undefined'){
     window.removeEventListener('blur',blur);
     document.removeEventListener('visibilitychange',hidden);
@@ -47,7 +46,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
  },[cancel,scale,shine]);
  const trigger=()=>{
   pressed.current=true;inFlight.current=false;
-  if(systemOwnsPress||reduced.current)return;
+  if(systemOwnsPress||reduced)return;
   scale.stopAnimation();
   Animated.timing(scale,{toValue:1.025,duration:85,easing:Easing.out(Easing.quad),
    useNativeDriver:true}).start();
@@ -55,7 +54,7 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
  const release=()=>{
   if(!pressed.current)return;
   pressed.current=false;
-  if(systemOwnsPress||reduced.current){cancel();return;}
+  if(systemOwnsPress||reduced){cancel();return;}
   scale.stopAnimation();
   Animated.timing(scale,{toValue:1,duration:145,easing:Easing.out(Easing.cubic),
    useNativeDriver:true}).start(({finished})=>{if(finished)onRestRef.current?.();});

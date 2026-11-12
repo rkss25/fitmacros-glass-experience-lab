@@ -1,22 +1,15 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,View,type ViewStyle} from 'react-native';
+import {Animated,View,type ViewStyle} from 'react-native';
+import {useReducedMotion} from './motionPreference';
+import {motion} from './interactionMotion';
 import {ChevronDown} from 'lucide-react-native';
 import {colors} from './tokens';
 
 /** Initially expanded sections use natural height on their first visible frame.
  * Only deliberate expansion changes animate height after initial measurement. */
-function useMotionPreference(){
- const [reduce,setReduce]=useState(false);
- useEffect(()=>{
-  AccessibilityInfo.isReduceMotionEnabled().then(setReduce).catch(()=>{});
-  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduce);
-  return ()=>sub.remove();
- },[]);
- return reduce;
-}
-const DURATION=220;
+const DURATION=motion.content;
 export function DisclosureChevron({expanded,size=20}:{expanded:boolean;size?:number}){
- const reduce=useMotionPreference();
+ const reduce=useReducedMotion();
  const [angle]=useState(()=>new Animated.Value(expanded?1:0));
  useEffect(()=>{
   Animated.timing(angle,{toValue:expanded?1:0,duration:reduce?0:DURATION,
@@ -31,7 +24,7 @@ export function DisclosureChevron({expanded,size=20}:{expanded:boolean;size?:num
 export function CollapsibleContent({expanded,children,style,testID}:{
  expanded:boolean;children:React.ReactNode;style?:ViewStyle;testID?:string;
 }){
- const reduce=useMotionPreference();
+ const reduce=useReducedMotion();
  const [natural,setNatural]=useState(0);
  const [height]=useState(()=>new Animated.Value(0));
  const lastExpanded=useRef(expanded);

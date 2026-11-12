@@ -12,7 +12,7 @@ import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
-import {glassActionFeedbackMs} from './interactionMotion';
+import {motion} from './interactionMotion';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
@@ -189,7 +189,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
 }){
  const pathname=usePathname(),insets=useSafeAreaInsets();
  const router=useRouter();
- // Queued fallback presses cannot dispatch a stale action after route change.
+ // Never dispatch a stale fallback action after a route change.
  const latestHeaderPath=useRef(pathname);
  useLayoutEffect(()=>{latestHeaderPath.current=pathname;},[pathname]);
  useAppearance();
@@ -245,11 +245,10 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   return unsubscribe;
  },[subscribeHeader]);
  const menuItems=getHeader(pathname)?.menuActions??[];
- // Reuse GlassControl's queued press lifecycle: a rapid tap must show the
- // action-region spring and bloom before its navigation/modal unmounts it.
- // Keep the 44pt hitbox and one native/fallback capsule geometrically stable.
+ // One shared ordinary press controller dispatches immediately, while
+ // transparent 44pt hitboxes stay stationary throughout the visual response.
  const {scale,shine,trigger,release,cancel,runAction}=usePressPop({
-  minimumMs:glassActionFeedbackMs,nativeImmediate:showNativeActionGlass,
+  minimumMs:motion.pressRelease,nativeImmediate:showNativeActionGlass,
   queueActions:true,nativeGrowth:true
  });
  const cancelRef=useRef(cancel);
@@ -333,11 +332,13 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   {notifications.length?<View style={{backgroundColor:fixedModalCardFill,
    borderRadius:radii.row,overflow:'hidden',marginBottom:spacing.md}}>
    {notifications.map((item,index)=><View key={item.id}>
-    {index>0?<View style={{height:1,backgroundColor:colors.line}}/>:null}
-    <View style={{paddingHorizontal:spacing.md,paddingVertical:spacing.md,gap:5}}>
-     <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{item.title}</Text>
-     <Text style={{fontSize:13.5,lineHeight:19,color:colors.muted}}>{item.body}</Text>
-     <Text style={{fontSize:12,color:colors.quiet}}>{item.when}</Text>
+    {index>0?<View style={{height:1,backgroundColor:colors.line,marginHorizontal:spacing.md}}/>:null}
+    <View style={{paddingHorizontal:spacing.base,paddingVertical:spacing.md,gap:5}}>
+     <View style={{flexDirection:'row',alignItems:'baseline',gap:spacing.sm}}>
+      <Text style={{flex:1,...textRoles.pageRowLabel,fontWeight:'500',color:colors.ink}}>{item.title}</Text>
+      <Text style={{fontSize:12,color:colors.quiet}}>{item.when}</Text>
+     </View>
+     <Text style={{...textRoles.pageRowSubtitle,lineHeight:19,color:colors.muted}}>{item.body}</Text>
     </View>
    </View>)}
   </View>:<View testID="notifications-empty" style={{alignItems:'center',

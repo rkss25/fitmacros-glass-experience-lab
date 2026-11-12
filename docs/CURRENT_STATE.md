@@ -1,3 +1,7 @@
+## 12 November 2026 — Phase 2 + Phase 3 source consolidation
+
+Read [the consolidated Phase 2/3 source ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md). Native system-role implementation and shared action/confirmation/component owners are consolidated. The native meal value menu measures its actual modal field; ordinary press actions have no artificial dwell, Reduce Motion is owned by one shared RN hook, and Notifications share one grouped layout. This is a SOURCE checkpoint: Swift/Xcode, real iPhone/Android/browser/PWA, accessibility and user visual sign-off remain PENDING for the single development-complete campaign. Continue Phase 4 development next. Older interim iPhone-before-Phase-3 notes are superseded **for sequencing only**.
+
 # Glass Lab — current state, Phase 2 native-source implementation (11 November 2026)
 
 ## 12 November 2026 — current development-first source increment

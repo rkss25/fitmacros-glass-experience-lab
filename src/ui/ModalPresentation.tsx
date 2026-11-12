@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import {Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
@@ -10,18 +10,10 @@ import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
 import {transitions} from './interactionMotion';
+import {useReducedMotion} from './motionPreference';
 import {isDesktopExperience} from './platformLayout';
 import {setBottomTaskTabHidden} from './modalChromeVisibility';
 
-function useReducedMotion(){
- const [reduced,setReduced]=useState(false);
- useEffect(()=>{
-  AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(()=>{});
-  const sub=AccessibilityInfo.addEventListener('reduceMotionChanged',setReduced);
-  return ()=>sub.remove();
- },[]);
- return reduced;
-}
 function useKeyboardHeight(enabled:boolean){
  const [height,setHeight]=useState(0);
  useEffect(()=>{

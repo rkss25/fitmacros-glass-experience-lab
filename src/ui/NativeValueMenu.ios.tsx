@@ -5,18 +5,20 @@ import {colors,spacing} from './tokens';
 
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
- valueLabel:string;fieldLabel?:string;selected:readonly T[];options:readonly NativeValueOption<T>[];
+ valueLabel:string;fieldLabel?:string;fieldContentWidth?:number;
+ selected:readonly T[];options:readonly NativeValueOption<T>[];
  multiple?:boolean;onSelect:(value:T,nextSelected:boolean)=>void;accessibilityName:string;
 };
 /** One native Menu owns the whole semantic field row when fieldLabel is set.
  * Avoid mixing a separately laid out RN label with a floating SwiftUI value
  * trigger: one HStack lays out label/value/chevron on the same baseline.
  */
-export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,selected,options,
+export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldContentWidth,selected,options,
  multiple=false,onSelect,accessibilityName}:Props<T>){
  const {width}=useWindowDimensions();
  const fullRow=Boolean(fieldLabel);
- const contentWidth=fullRow?Math.max(210,width-2*spacing.screen-2*spacing.md):
+ // Size the complete field from its actual modal container, not the window.
+ const contentWidth=fullRow?(fieldContentWidth??Math.max(210,width-2*spacing.screen-2*spacing.md)):
   Math.min(178,Math.max(125,width-160));
  const fieldHeight=fullRow?54:44;
  return <Host style={{width:fullRow?'100%':contentWidth,height:fieldHeight}} testID="native-value-menu-host">

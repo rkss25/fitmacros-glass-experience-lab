@@ -22,8 +22,8 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  const meal=src('src/ui/MealSection.tsx');
  const native=src('src/ui/NativeMealActionMenu.ios.tsx');
  const fallback=src('src/ui/NativeMealActionMenu.tsx');
- assert.match(meal,/<NativeMealActionMenu items=\{nativeItems\(\)\}>/);
- assert.match(meal,/<NativeMealActionMenu shouldOpenOnLongPress items=\{nativeItems\(entry\)\}>/);
+ assert.match(meal,/<NativeMealActionMenu items=\{actionsFor\(null\)\}>/);
+ assert.match(meal,/<NativeMealActionMenu shouldOpenOnLongPress items=\{actionsFor\(entry\)\}>/);
  assert.match(native,/from '.\/NativeActionMenu'/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
  assert.match(native,/longPress=\{shouldOpenOnLongPress\}/);
