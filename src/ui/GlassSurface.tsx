@@ -1,5 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
+import {Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
+import {useReduceTransparency} from './transparencyPreference';
+export {useReduceTransparency} from './transparencyPreference';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint} from './tokens';
 import {useAppearance} from './appearance';
@@ -29,17 +31,6 @@ const fallbackFinishes:Record<GlassVariant,{light:string;dark:string;raised:bool
  destructive:{light:'#FDEDEE',dark:'#47282C',raised:false}
 };
 const canNativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
-export function useReduceTransparency(){
- const [reduced,setReduced]=useState(false);
- useEffect(()=>{
-  if(Platform.OS!=='ios')return;
-  let active=true;
-  AccessibilityInfo.isReduceTransparencyEnabled().then(value=>{if(active)setReduced(value);}).catch(()=>{});
-  const listener=AccessibilityInfo.addEventListener('reduceTransparencyChanged',setReduced);
-  return ()=>{active=false;listener.remove();};
- },[]);
- return reduced;
-}
 /** One shared glass-material authority for floating chrome, dialogs and selections. */
 export function GlassSurface({variant='floating',radius=radii.button,interactive=false,elevated,style,modalShell=false,children,...props}:ViewProps&{
  variant?:GlassVariant;radius?:number;interactive?:boolean;elevated?:boolean;modalShell?:boolean;children?:React.ReactNode;
@@ -136,17 +127,23 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
 }){
  const reducedTransparency=useReduceTransparency();
  const [held,setHeld]=useState(false);
- const consumedHold=useRef(false);
+ const heldRef=useRef(false),consumedHold=useRef(false);
  const [expansion]=useState(()=>new Animated.Value(0));
  // Supported native GlassView owns its own tactile response; React Native owns
  // the hit box and layout. Retain the existing spring only for fallback surfaces.
  const {scale,trigger,release,cancel,runAction}=usePressPop({
   minimumMs:motion.pressRelease,nativeImmediate:canNativeGlass&&!reducedTransparency,
   queueActions:true,nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
-   if(held){setHeld(false);expansion.stopAnimation();expansion.setValue(0);}
+   // React's previous render may not yet contain the latest held state.
+   if(heldRef.current){
+    heldRef.current=false;setHeld(false);
+    expansion.stopAnimation();expansion.setValue(0);
+   }
   }});
  const grow=(expanded:boolean)=>{
+  heldRef.current=expanded;
   setHeld(expanded);
+  expansion.stopAnimation();
   Animated.spring(expansion,{toValue:expanded?1:0,friction:expanded?12:10,
    tension:expanded?175:200,useNativeDriver:false}).start();
  };
@@ -163,6 +160,7 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
  // Never substitute a SwiftUI Host (which can remeasure its intrinsic button)
  // here. GlassSurface itself mounts the real interactive native GlassView.
  const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}
+  pointerEvents={canNativeGlass&&!reducedTransparency?'auto':'none'}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
     {Platform.OS==='ios'&&nativeLabel&&held?null:children}
@@ -179,8 +177,8 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   onLongPress={nativeLabel?()=>{if(Platform.OS==='ios')consumedHold.current=true;grow(true);}:undefined}
   delayLongPress={Platform.OS==='ios'?360:450}
   onPressIn={()=>{consumedHold.current=false;trigger();}}
-  onPressOut={()=>{release();if(held)grow(false);}}
-  onTouchCancel={()=>{cancel();grow(false);consumedHold.current=false;}}
+  onPressOut={()=>{release();if(heldRef.current)grow(false);}}
+  onTouchCancel={()=>{cancel();if(heldRef.current)grow(false);consumedHold.current=false;}}
   style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
   {/* Native iOS owns glass deformation. Fallback uses ordinary subtle press
        feedback with fixed hit geometry; wide actions remain restrained. */}

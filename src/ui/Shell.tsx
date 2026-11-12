@@ -112,7 +112,7 @@ function NavBar({active}:{active:string}){
  const position=motion?.position??fallback,motionMove=motion?.move??move;
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
- const {scale:navPress,trigger:navDown,release:navUp}=usePressPop({nativeGrowth:true});
+ const {scale:navPress,trigger:navDown,release:navUp,cancel:navCancel}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.min(560,Math.max(280,width-24));
@@ -124,9 +124,14 @@ function NavBar({active}:{active:string}){
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
-  <Animated.View testID="bottom-nav-grown-surface" style={{width:'100%',maxWidth:560,height:65,
-   transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   <GlassSurface radius={35} variant="navigation" interactive style={{flex:1,height:65,borderRadius:35}}>
+  {/* The premium capsule and selector are visual-only; their bounce may not
+      move a 44pt target while a finger is pressing it. */}
+  <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
+   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+   style={{width:'100%',maxWidth:560,height:65,
+    transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+   <GlassSurface radius={35} variant="navigation" interactive={false}
+    style={{flex:1,height:65,borderRadius:35}}>
     <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
      style={{flex:1,borderRadius:35,overflow:'hidden'}}>
      <Animated.View testID="bottom-active-indicator" pointerEvents="none"
@@ -135,32 +140,41 @@ function NavBar({active}:{active:string}){
       <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
        style={{flex:1,borderRadius:29}}/>
      </Animated.View>
-     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-      {nav.map((item,index)=>{
+     <View pointerEvents="none" style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
+      {nav.map(item=>{
        const isAction=item.route==='/log';
-       return <Pressable key={item.route} accessibilityRole="button"
-        accessibilityLabel={isAction?'Log food':item.route==='/today'?'Food Log':item.label}
-        accessibilityState={{selected:!isAction&&active===item.route}}
-        aria-current={!isAction&&active===item.route?'page':undefined}
-        onPressIn={navDown} onPressOut={navUp}
-        onPress={()=>{
-         if(isAction){logging.open();return;}
-         motionMove(index);
-         if(active!==item.route)router.replace(item.route);
-        }}
-        style={{flex:1,height:62,justifyContent:'center',alignItems:'center',gap:1}}>
+       return <View key={item.route} style={{flex:1,height:62,justifyContent:'center',
+        alignItems:'center',gap:1}}>
         <item.Icon size={isAction?27:24} strokeWidth={isAction?2.7:2.55}
          color={!isAction&&active===item.route?colors.accent:colors.ink}/>
         {!isAction&&<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
-         color:active===item.route?colors.accent:colors.ink}}>
-         {item.label}
-        </Text>}
-       </Pressable>;
+         color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>}
+       </View>;
       })}
      </View>
     </View>
    </GlassSurface>
   </Animated.View>
+  {/* One stable interaction plane, outside the transformed visual. */}
+  <View testID="bottom-nav-hit-targets" pointerEvents="box-none"
+   style={{position:'absolute',top:0,width:'100%',maxWidth:560,height:65}}>
+   <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
+    {nav.map((item,index)=>{
+     const isAction=item.route==='/log';
+     return <Pressable key={item.route} accessibilityRole="button"
+      accessibilityLabel={isAction?'Log food':item.route==='/today'?'Food Log':item.label}
+      accessibilityState={{selected:!isAction&&active===item.route}}
+      aria-current={!isAction&&active===item.route?'page':undefined}
+      onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
+      onPress={()=>{
+       if(isAction){logging.open();return;}
+       motionMove(index);
+       if(active!==item.route)router.replace(item.route);
+      }}
+      style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>;
+    })}
+   </View>
+  </View>
  </View>;
 }
 export function Logo({small=false}:{small?:boolean}){
@@ -534,11 +548,13 @@ export function Shell({active,children,stickyHeader,scrollContent=true}:{active:
      if(!stickyHeader)return;
      const y=e.nativeEvent.contentOffset.y;
      // Native header state saturates before 240pt; stop long-scroll page re-renders.
-     if(Platform.OS==='ios'){
-      const next=Math.min(240,Math.max(0,Math.round(y)));
-      setScrollY(previous=>previous===next?previous:next);
-      motion?.setHeaderScroll(active,next/170);
-     }else setScrollY(y);
+     // Scroll readability saturates near the header. Beyond that point a
+     // long list must not re-render an entire page on every finger movement.
+     // Use fine 2pt steps during the reveal and 4pt elsewhere.
+     const step=y<32?2:4;
+     const next=Math.min(240,Math.max(0,Math.round(y/step)*step));
+     setScrollY(previous=>previous===next?previous:next);
+     if(Platform.OS==='ios')motion?.setHeaderScroll(active,next/170);
     }}
    contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
     paddingTop:contentTop,

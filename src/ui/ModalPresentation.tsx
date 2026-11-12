@@ -45,12 +45,21 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
  titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
- const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState(220);
+ const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState<number|null>(null);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
  const [appearScale]=useState(()=>new Animated.Value(1));
  const [scrollAtTop,setScrollAtTop]=useState(true);
  const focusBefore=useRef<{focus:()=>void}|null>(null);
- const [closing,setClosing]=useState(false);
+ // Refs guard the whole dismissal transaction synchronously, even before a
+ // React state flush. A stopped exit cannot later close a newly shown popup.
+ const closingRef=useRef(false),visibleRef=useRef(visible);
+ useLayoutEffect(()=>{
+  visibleRef.current=visible;
+  if(!visible){
+   closingRef.current=false;
+   entrance.stopAnimation();appearScale.stopAnimation();drag.stopAnimation();
+  }
+ },[visible,entrance,appearScale,drag]);
  useEffect(()=>{
   if(!visible)return;
   if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
@@ -72,6 +81,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   return ()=>setBottomTaskTabHidden(token,false);
  },[]);
  const completeDismiss=()=>{
+  // Native onDismiss for an older presentation must not finish a reopened one.
+  if(visibleRef.current)return;
+  setAnchor(null);setContentHeight(null);
   if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
   onDismissComplete?.();
  };
@@ -93,7 +105,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  },[visible,floatingPreset,reduceMotion,entrance,drag,appearScale]);
  useEffect(()=>{
   if(!visible||!open||!anchorRef?.current)return;
-  const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>setAnchor({x,y,width:w,height:h}));
+  const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>{
+   if(visibleRef.current)setAnchor({x,y,width:w,height:h});
+  });
   measure();
   if(Platform.OS!=='web')return;
   const update=()=>measure();
@@ -101,38 +115,53 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
  },[visible,open,anchorRef,width,height,keyboardHeight]);
  const requestClose=useCallback(()=>{
-  if(closing)return;
-  setClosing(true);
-  if(reduceMotion){setClosing(false);onClose();return;}
+  if(closingRef.current||!visibleRef.current)return;
+  closingRef.current=true;
+  if(reduceMotion){onClose();return;}
   Animated.parallel([
    Animated.timing(entrance,{toValue:floatingPreset.exitY,
     duration:floatingPreset.exitMs,useNativeDriver:true}),
    Animated.timing(appearScale,{toValue:floatingPreset.exitScale,
     duration:floatingPreset.exitMs,useNativeDriver:true})
-  ]).start(({finished})=>{setClosing(false);if(finished)onClose();});
- },[closing,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
+  ]).start(({finished})=>{
+   if(!finished){closingRef.current=false;return;}
+   if(visibleRef.current)onClose();
+  });
+ },[reduceMotion,onClose,entrance,floatingPreset,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
-  // Native Menu and fallback anchored options own option taps; a drag handler belongs only to centered sheets.
+  // The title alone owns drag dismissal. Content, scroll, controls and
+  // anchored contextual options never enter this PanResponder.
   onMoveShouldSetPanResponder:(_,g)=>!open&&scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
-   if(g.dy>120||(g.dy>38&&g.vy>1.15)){requestClose();drag.setValue(0);}
+   if(g.dy>120||(g.dy>38&&g.vy>1.15)){
+    drag.setValue(0);requestClose();return;
+   }
+   if(reduceMotion)drag.setValue(0);
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   },
-  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,requestClose,scrollAtTop,open]);
+  onPanResponderTerminate:()=>{
+   if(reduceMotion)drag.setValue(0);
+   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+  }
+ }),[drag,requestClose,scrollAtTop,open,reduceMotion]);
  const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
  const maxHeight=Math.max(180,usableHeight-24);
  const currentAnchor=anchorRect??anchor;
- const placementInfo=currentAnchor&&open?positionAnchoredMenu(currentAnchor,{
-  width,height,top:insets.top,
-  bottom:Math.max(insets.bottom+keyboardHeight,
-   insets.bottom+(!isDesktopExperience(Platform.OS,width)?92:0))
- },{width:contentWidth,height:Math.min(maxHeight,estimatedHeight??contentHeight)}):null;
- const position:ViewStyle=open&&placementInfo?{
+ // Measure the actual popup once before revealing the anchored surface.
+ // A previously unmeasured anchor must never paint in the screen center.
+ const placementInfo=currentAnchor&&open&&(estimatedHeight!==undefined||contentHeight!==null)?
+  positionAnchoredMenu(currentAnchor,{
+   width,height,top:insets.top,
+   bottom:Math.max(insets.bottom+keyboardHeight,
+    insets.bottom+(!isDesktopExperience(Platform.OS,width)?92:0))
+  },{width:contentWidth,height:Math.min(maxHeight,estimatedHeight??contentHeight??220)}):null;
+ const needsPosition=open&&!placementInfo;
+ const position:ViewStyle=open?(placementInfo?{
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
- }:{width:contentWidth,maxHeight};
+ }:{position:'absolute',left:0,top:0,width:contentWidth,maxHeight}):
+ {width:contentWidth,maxHeight};
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
  const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
@@ -182,14 +211,21 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,
      backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
-   <Animated.View {...(!open?pan.panHandlers:{})} testID={testID??'floating-modal'}
-    accessibilityRole="none" onLayout={e=>{if(open&&!estimatedHeight)
-     setContentHeight(old=>old===e.nativeEvent.layout.height?old:e.nativeEvent.layout.height);}}
-    style={[position,{borderRadius:radii.floating,...modalCurve,transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
+   <Animated.View testID={testID??'floating-modal'} pointerEvents={needsPosition?'none':'auto'}
+    accessibilityRole="none" accessibilityElementsHidden={needsPosition}
+    importantForAccessibility={needsPosition?'no-hide-descendants':'auto'}
+    onLayout={e=>{
+     if(open&&estimatedHeight===undefined&&e.nativeEvent.layout.height>0)
+      setContentHeight(old=>old===e.nativeEvent.layout.height?old:e.nativeEvent.layout.height);
+    }}
+    style={[position,{borderRadius:radii.floating,...modalCurve,
+     opacity:needsPosition?0:1,
+     transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:radii.floating,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
-     {title?<View style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
+     {title?<View {...(!open?pan.panHandlers:{})}
+      style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
       paddingHorizontal:open?9:0,marginBottom:open?0:8}}>{title}</Text></View>:null}
@@ -313,11 +349,19 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
-   if(g.dy>145||(g.dy>55&&g.vy>1.2)){dismiss();return;}
-   Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+   if(g.dy>145||(g.dy>55&&g.vy>1.2)){
+    // Reset the sheet before opening the inline dirty-edit confirmation:
+    // otherwise the entire task stays shifted beneath its own dialog.
+    drag.stopAnimation();drag.setValue(0);dismiss();return;
+   }
+   if(reduceMotion)drag.setValue(0);
+   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   },
-  onPanResponderTerminate:()=>Animated.spring(drag,{toValue:0,useNativeDriver:true}).start()
- }),[drag,scrollAtTop,dismiss]);
+  onPanResponderTerminate:()=>{
+   if(reduceMotion)drag.setValue(0);
+   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
+  }
+ }),[drag,scrollAtTop,dismiss,reduceMotion]);
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
  const headerActionSize=44;
@@ -353,9 +397,10 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       onScroll={e=>{
        const y=e.nativeEvent.contentOffset.y;
        scrollY.setValue(y);
-       // Native concealment saturates at 24pt; keep true Animated offset.
-       const nativeBlur=Platform.OS==='ios'?Math.min(24,Math.max(0,Math.round(y))):y;
-       setBlurOffset(previous=>previous===nativeBlur?previous:nativeBlur);
+       // The header veil saturates at 24pt on ALL platforms; never force
+       // thousands of component rerenders during a long native/web scroll.
+       const headerProgress=Math.min(24,Math.max(0,Math.round(y)));
+       setBlurOffset(previous=>previous===headerProgress?previous:headerProgress);
        setScrollAtTop(y<=1);
       }}
       contentContainerStyle={{paddingHorizontal:spacing.screen,

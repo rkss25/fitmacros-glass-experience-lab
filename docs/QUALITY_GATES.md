@@ -1,3 +1,6 @@
+## Phase 5 source reliability evidence discipline — 12 November 2026
+Record exact `main` source and web build status separately from interactions. Shared press interruption lifecycle, popup measurement/closing, bottom-navigation stationary targets and log-submit gating are source implementations ([Phase 5 ledger](PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md)), not physical evidence of first-tap fixes or measured performance gains. The next integrated campaign must exercise rapid taps, hold-to-release, cancel on drag/background, data reentry, scroll and keyboard, target alignment across iPhone/Android/web/PWA, and static/animated accessibility preferences. Preserve the existing `submissionGate` behavior suite and full domain regression; do not re-add rejected fake glass test assertions.
+
 # Glass Lab - active quality and test policy
 
 ## Effective 12 November 2026 development-first quality gate

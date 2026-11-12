@@ -18,6 +18,7 @@ import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {useNativeSpeech} from './NativeSpeech';
+import {createSubmissionGate} from './submissionGate';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -36,6 +37,8 @@ const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfas
 export function LoggingProvider({children}:{children:React.ReactNode}){
  const router=useRouter(),pathname=usePathname(),{state,addEntry}=useDemo();
  const [returnPending,setReturnPending]=useState(false);
+ // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
+ const saveGate=useRef(createSubmissionGate());
  const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -72,6 +75,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
  const start=useCallback((input:Start={})=>{
+  saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
   setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setOpen(true);
@@ -138,13 +142,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&voicePhase==='closing')setVoicePhase('idle');
  };
  const save=()=>{
-  if(!items.length)return;
+  if(!items.length||saveGate.current.locked)return;
   const amounts=grams.map((value,i)=>measuredToGrams(Number(value),foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
   if(amounts.some((v,i)=>grams[i]?.trim()===''||!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
-  items.forEach((part,i)=>addEntry(makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i)));
-  hide();router.replace({pathname:'/today',params:{day}});
+  void saveGate.current.run(()=>{
+   items.forEach((part,i)=>addEntry(makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i)));
+   hide();router.replace({pathname:'/today',params:{day}});
+  }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
  };
  return <Context.Provider value={{open:start,openAfterTabReturn:()=>setReturnPending(true),close:hide,isOpen:open}}>{children}
   <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'&&(!nativeIos||voicePhase==='idle')}

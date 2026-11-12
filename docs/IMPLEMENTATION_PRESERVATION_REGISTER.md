@@ -1,3 +1,5 @@
+> **Latest source checkpoint 12 November 2026:** The old "PENDING Phase 2/3/4" values in the historical inventory below are no longer current source statuses. Phase 2–3 sharing is described in [consolidation ledger](PHASE2_PHASE3_SOURCE_CONSOLIDATION_2026-11-12.md); Phase 4 fallback material is described in [Phase 4 ledger](PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md); and Phase 5 reliability source changes are described in [Phase 5 ledger](PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md). The original approved native five-tab/Apple glass, food logging, data and simulator are preserved. SOURCE does not equal device/user acceptance. Phase 6 remains next.
+
 # Glass Lab - decision-to-implementation preservation register
 
 **Authority:** latest explicit user direction (11 Nov) -> [master plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) -> active [engineering](ACTIVE_ENGINEERING_CONTRACT.md) / [shared experience](SHARED_UI_EXPERIENCE_CONTRACT.md) -> actual GitHub code at pinned revision. **Pre-cleanup baseline:** `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d` (recoverable in Git).

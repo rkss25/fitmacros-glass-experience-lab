@@ -1,3 +1,14 @@
+## 12 November 2026 — Phase 5 interaction lifecycle consolidation
+- **ADD** `src/ui/interactionLifecycle.ts`: one native AppState or web blur/visibility observer, replacing duplicate listeners in `usePressPop` and `useMattePress`.
+- **ADD** `src/ui/transparencyPreference.ts`: one lazy native Reduce Transparency observer; `GlassSurface` re-exports `useReduceTransparency` for unchanged caller imports.
+- **CORRECT** `Shell.tsx`: fixed hit targets for all five fallback navigation actions outside visual scale, touch cancellation, bounded scroll render updates; actual route/actions unchanged.
+- **CORRECT** `ModalPresentation.tsx`: title-only popup gesture, measured placement before anchored popup appears, ref-owned close guard, dirty-sheet drag reset, capped fixed-modal header scroll updates.
+- **CORRECT** `GlassSurface.tsx`: held-ref cancellation and non-glass child pointer pass-through to the RN Pressable; authentic iOS GlassView remains touch interactive.
+- **CORRECT** `LoggingModal.tsx`: existing submission gate protects against duplicate food-log save activations while a sheet is closing; new opening resets the gate.
+- **DELETE** `tests/app/nativePressRecoveryBatch1Contract.test.ts` because it hard-locked superseded halo/shine and per-control AppState listeners; its legitimate native navigation/dependency checks remain in independent tests.
+- **KEEP** `tests/app/submissionGate.test.ts`, domain/data/ID/permission/business tests and native system ownership, all unchanged. No production, native module, dependency, asset, stored data or user feature removal.
+- **SOURCE** finding vs measurable fps/gesture/device experience: see [Phase 5 evidence ledger](PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md). Real iOS/Android/browser/a11y performance remains NOT TESTED until campaign.
+
 ## 12 November 2026 — Phase 4 fallback optics cleanup
 - **Delete** `src/ui/glassRimGeometry.ts`: its only production import in `GlassSurface` is removed; the obsolete geometry test had already been retired in Phase 3.
 - **Delete from `GlassSurface.tsx`**: ReflectiveRim SVG and its gradients, web/dark centered halo strings and helper, unused fill/blur fields and inert shine/halo props. **Keep** real Apple `GlassView` and its platform gate.

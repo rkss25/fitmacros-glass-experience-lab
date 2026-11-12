@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {Animated,AppState,Easing,Platform} from 'react-native';
+import {Animated,Easing} from 'react-native';
+import {subscribeInteractionRecovery} from './interactionLifecycle';
 import {cardFill,colors} from './tokens';
 import {useReducedMotion} from './motionPreference';
 
@@ -21,23 +22,8 @@ export function useMattePress(minimumMs=150,restColor=cardFill,pressedColor=colo
  },[tone]);
  useEffect(()=>{
   if(!enabled)return;
-  const background=Platform.OS==='web'?null:AppState.addEventListener('change',state=>{
-   if(state!=='active')cancel();
-  });
-  const blur=()=>cancel();
-  const hidden=()=>{if(document.visibilityState==='hidden')cancel();};
-  if(Platform.OS==='web'&&typeof window!=='undefined'){
-   window.addEventListener('blur',blur);
-   document.addEventListener('visibilitychange',hidden);
-  }
-  return ()=>{
-   background?.remove();
-   if(Platform.OS==='web'&&typeof window!=='undefined'){
-    window.removeEventListener('blur',blur);
-    document.removeEventListener('visibilitychange',hidden);
-   }
-   cancel();
-  };
+  const unsubscribe=subscribeInteractionRecovery(cancel);
+  return ()=>{unsubscribe();cancel();};
  },[cancel,enabled]);
  const fade=(value:number,duration:number)=>{
   tone.stopAnimation();

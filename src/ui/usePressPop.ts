@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
-import {Animated,AppState,Easing,Platform} from 'react-native';
+import {Animated,Easing,Platform} from 'react-native';
+import {subscribeInteractionRecovery} from './interactionLifecycle';
 import {useReducedMotion} from './motionPreference';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 
@@ -24,23 +25,8 @@ export function usePressPop({minimumMs=155,nativeGrowth=false,nativeImmediate=Pl
   onRestRef.current?.();
  },[scale]);
  useEffect(()=>{
-  const background=Platform.OS==='web'?null:AppState.addEventListener('change',state=>{
-   if(state!=='active')cancel();
-  });
-  const blur=()=>cancel();
-  const hidden=()=>{if(document.visibilityState==='hidden')cancel();};
-  if(Platform.OS==='web'&&typeof window!=='undefined'){
-   window.addEventListener('blur',blur);
-   document.addEventListener('visibilitychange',hidden);
-  }
-  return ()=>{
-   background?.remove();
-   if(Platform.OS==='web'&&typeof window!=='undefined'){
-    window.removeEventListener('blur',blur);
-    document.removeEventListener('visibilitychange',hidden);
-   }
-   scale.stopAnimation();
-  };
+  const unsubscribe=subscribeInteractionRecovery(cancel);
+  return ()=>{unsubscribe();scale.stopAnimation();};
  },[cancel,scale]);
  const trigger=()=>{
   pressed.current=true;inFlight.current=false;
