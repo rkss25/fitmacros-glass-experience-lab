@@ -156,6 +156,6 @@ test('FixedModal header gesture belongs to the centered title, never X/Check hit
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
  assert.match(modal,/style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- assert.match(glass,/onTouchCancel=\{\(\)=>\{cancel\(\);grow\(false\);consumedHold.current=false;\}\}/);
+ assert.match(glass,/onTouchCancel=\{\(\)=>\{cancel\(\);if\(heldRef\.current\)grow\(false\);consumedHold.current=false;\}\}/);
  assert.match(modal,/<View testID="floating-calendar-header"/);
 });

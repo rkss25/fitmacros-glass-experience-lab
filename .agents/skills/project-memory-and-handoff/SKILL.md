@@ -39,3 +39,6 @@ Do not rewrite a narrative about approval as proof of code or real agents.
 
 ## Example
 Vercel GET 403 is BLOCKED, not a deployment success.
+
+## Phase 6 continuation authority — 13 November 2026
+Current [source state](../../../docs/CURRENT_STATE.md), [handoff](../../../docs/HANDOFF.md), [preservation register](../../../docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), and [41-ID Phase 6 report](../../../docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md) supersede historical 'Phase 4 next' instructions. The 7 Foodnoms historical reference screenshots and 61 component inventory were reviewed in prior audits but have not been re-inspected during Phase 6. Record actual source/build/test/native/platform/user acceptance separately. Do not auto-switch to Workflow B, demand a local clone, create hosted CI, or modify either upstream workflow skill. Preserve precise full-SHA Git traceability.

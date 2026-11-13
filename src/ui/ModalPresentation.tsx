@@ -434,7 +434,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
        titleAlign="left" maxWidth={390} spotlight
        onClose={()=>setDiscard(false)} testID="native-inline-discard-confirmation">
-       <ConfirmationActions message="Your unsaved changes will be lost."
+       <ConfirmationActions visible={discard&&visible}
+        message="Your unsaved changes will be lost."
         cancelLabel="Keep Editing" confirmLabel="Discard"
         onCancel={()=>setDiscard(false)}
         onConfirm={()=>{setDiscard(false);onClose();}}/>

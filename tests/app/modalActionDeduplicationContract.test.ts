@@ -22,6 +22,7 @@ test('Review logging shares its one save handler with the header Check',()=>{
  assert.doesNotMatch(s,/logging-confirm-save|Confirm & Save/);
  assert.match(s,/items\.forEach\(\(part,i\)=>addEntry\(makeEntry/);
  assert.match(s,/setMessage\('Enter a valid weight or volume \(up to 5000 g equivalent\)\.'\);return;/);
+ assert.match(s,/saveGate\.current\.run\(/);
 });
 test('Food Search editor preserves add/edit via Check and keeps Delete independent',()=>{
  const s=src('app/food-log.tsx');
@@ -50,11 +51,22 @@ test('original FixedModal Check, X and dirty-discard behavior remains authoritat
  assert.match(s,/onPress=\{onConfirm\}/);
  assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.doesNotMatch(s,/<SystemGlassAction label=\{dismissLabel\}/);
- assert.match(s,/const dismiss=useCallback\(\(\)=>\{if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);\}/);
+ assert.match(s,/const dismiss=useCallback\(\(\)=>\{\s*if\(dirty\)\{setDiscard\(true\);return;\}\s*onClose\(\);/);
 });
 test('browser regressions exercise single header Check for both save flows',()=>{
  const s=src('tests/browser/demo.spec.ts');
  assert.match(s,/getByTestId\('logging-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
  assert.match(s,/getByTestId\('manual-food-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
  assert.doesNotMatch(s,/getByTestId\('save-manual-food'\)|getByTestId\('logging-confirm-save'\)/);
+});
+
+test('destructive confirmation reuses the one submission gate and resets by dialog visibility',()=>{
+ const confirm=src('src/ui/ConfirmationActions.tsx');
+ const day=src('app/(main)/today.tsx');
+ const fixed=src('src/ui/ModalPresentation.tsx');
+ assert.match(confirm,/createSubmissionGate/);
+ assert.match(confirm,/gate\.current\.run\(onConfirm\)/);
+ assert.match(day,/visible=\{clearDayOpen\}/);
+ assert.match(day,/visible=\{pendingDelete!==null\|\|pendingDeleteMeal!==null\}/);
+ assert.match(fixed,/<ConfirmationActions visible=\{discard&&visible\}/);
 });

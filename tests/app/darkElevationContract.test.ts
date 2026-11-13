@@ -57,7 +57,7 @@ test('semantic FixedModal sheet and inner card roles preserve contrast in Dark a
    'WidgetManager.tsx','NutritionFacts.tsx'];
   for(const file of sheetContent)
    assert.match(readFileSync('src/ui/'+file,'utf8'),/fixedModalCardSurface/,file);
-  for(const file of ['MoreSheet.tsx','MealDestinationSheet.tsx','CopyDaySheet.tsx'])
+  for(const file of ['MealDestinationSheet.tsx','CopyDaySheet.tsx','LoggingModal.tsx'])
    assert.match(readFileSync('src/ui/'+file,'utf8'),/<FixedModal/,file);
  }finally{
   applyAppearancePalette(false);
@@ -69,13 +69,12 @@ test('semantic FixedModal sheet and inner card roles preserve contrast in Dark a
 
 test('all FixedModal dismissal methods keep the existing shared completion recovery',()=>{
  const modal=readFileSync('src/ui/ModalPresentation.tsx','utf8');
- const more=readFileSync('src/ui/MoreSheet.tsx','utf8');
  const shell=readFileSync('src/ui/Shell.tsx','utf8');
  assert.match(modal,/onDismissComplete\?\.\(\)/);
  assert.match(modal,/onPress=\{dismiss\}/);
  assert.match(modal,/onRequestClose=\{dismiss\}/);
  assert.match(modal,/if\(g\.dy>145/);
- assert.match(more,/onDismissComplete=\{onDismissComplete\}/);
  assert.match(shell,/onDismissComplete=\{cancel\}/);
+ assert.match(readFileSync('app/settings-hub.tsx','utf8'),/moreNavigationSections/);
  assert.match(shell,/registerDismissRecovery\(\(\)=>cancelRef\.current\(\)\)/);
 });

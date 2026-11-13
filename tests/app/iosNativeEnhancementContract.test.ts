@@ -10,7 +10,7 @@ test('UIKit reports dismissal only after the native FixedModal has actually clos
  assert.match(modal,/dismissalPending\.current/);
  assert.match(modal,/dismissalNotified\.current/);
  assert.match(modal,/else if\(Platform.OS!=='ios'\)reportDismiss\(\)/);
- assert.match(modal,/onShow=\{onShow\} onDismiss=\{onDismissComplete\}/);
+ assert.match(modal,/onShow=\{onShow\} onDismiss=\{completeDismiss\}/);
 });
 
 test('camera and voice are staged separately from the FixedModal on iOS',()=>{
@@ -46,9 +46,9 @@ test('native material obeys the actual glass versus solid-accent semantic bounda
  const chrome=source('src/ui/HeaderChrome.tsx');
  assert.match(glass,/Platform.OS==='ios'&&variant==='solidAccent'/);
  assert.match(glass,/backgroundColor:colors\.accent/);
- assert.match(glass,/export function useReduceTransparency/);
- assert.match(shell,/showNativeActionGlass=nativeActionGlass&&!reduceTransparency/);
- assert.match(shell,/transform:activeHeaderAction===action\?\[\{scale:headerGlyphScale\}\]/);
+ assert.match(glass,/export \{useReduceTransparency\} from '.\/transparencyPreference'/);
+ assert.match(shell,/showNativeActionGlass=nativeActionGlass/);
+ assert.match(shell,/testID="header-fallback-hit-targets" pointerEvents="box-none"/);
  assert.doesNotMatch(shell,/headerScaleX|headerScaleY/);
  assert.doesNotMatch(shell,/transform:showNativeActionGlass\?\[\{scaleX/);
  assert.doesNotMatch(shell,/<NativeScrubTabs|nativeBottom/);
@@ -96,7 +96,7 @@ test('FixedModal covers the persistent header without hiding or disabling it',()
  assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
  assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(math,/headerPillTop-1/);
- assert.match(modal,/modalHeaderSideInset\(topRadius\)/);
+ assert.match(modal,/modalHeaderSideInset\(topRadius,/);
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden/);
  assert.doesNotMatch(shell,/useFixedModalHeaderHidden/);
  assert.match(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);

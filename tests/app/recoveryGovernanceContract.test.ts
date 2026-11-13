@@ -13,9 +13,9 @@ test('only one active engineering and visual contract; history is archived',()=>
   assert.ok(root.includes(phrase));
   assert.ok(eng.includes(phrase));
  }
- assert.ok(eng.includes('Workflow A — default'));
- assert.ok(eng.includes('Workflow B — explicit user opt-in only'));
- assert.ok(visual.includes('MultiDatePicker'));
+ assert.ok(eng.includes('Workflow A is the default'));
+ assert.ok(eng.includes('Workflow B requires explicit user selection'));
+ assert.ok(visual.includes('UICalendarView'));
  assert.ok(visual.includes('Toggle'));
  assert.ok(quality.includes('NOT TESTED'));
  assert.ok(skill.includes('## Recovery'));
@@ -39,7 +39,8 @@ test('current contracts reject oversized checks, fake tabs and resizing modal',(
  assert.doesNotMatch(modal,/bottom-task-tab-occlusion/);
  assert.match(detail,/borderColor:colors.line,borderRadius:radii.field/);
  assert.match(detail,/fontSize:12,fontWeight:'500',color:colors.muted/);
- assert.match(swift,/MultiDatePicker/);
- assert.match(swift,/datePickerStyle\(\.graphical\)/);
+ assert.match(swift,/UICalendarView\(\)/);
+ assert.match(swift,/UICalendarSelectionSingleDate/);
+ assert.match(swift,/UICalendarSelectionMultiDate/);
  assert.doesNotMatch(swift,/LazyVGrid/);
 });

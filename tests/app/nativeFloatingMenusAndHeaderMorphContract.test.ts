@@ -8,7 +8,7 @@ test('iOS header owns one interactive native glass capsule, not four glass butto
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/width:showNativeActionGlass\?209:glassWidth/);
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(shell,/if\(!actions.length\|\|showNativeActionGlass\)return/);
+ assert.match(shell,/if\(!actions.length\)return null/);
  assert.doesNotMatch(shell,/<GlassView glassEffectStyle/);
  assert.match(native,/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/);
  assert.match(native,/frame\(\{width:capsuleWidth,height:SIZE\}\)/);

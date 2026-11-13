@@ -44,7 +44,7 @@ test('native header uses system glass morph and direct system-managed button fee
  const shell=src('src/ui/Shell.tsx');
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(shell,/if\(!actions.length\|\|showNativeActionGlass\)return/);
+ assert.match(shell,/if\(!actions.length\)return null/);
  assert.match(native,/<Host style=\{\{width:HOST_WIDTH,height:SIZE\}\}/);
  assert.match(native,/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/);
  assert.match(native,/buttonStyle\('plain'\)/);

@@ -37,3 +37,6 @@ No shell Git clone prerequisite for Workflow A, Vercel Sandbox, PR, branch, prod
 
 ## Example
 A governance change identifies its validators and consumers, changes only those paths, verifies candidate diff, then follows the user-selected canonical workflow (A by default, B only by explicit request).
+
+## Phase 6 shared responsibility guard — 13 November 2026
+Current owner register and [41-ID source/acceptance matrix](../../../docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md) are authoritative over historical design checkpoints. Single shared `ConfirmationActions` + existing `createSubmissionGate` serve Clear/Delete/Discard. Single active Settings via `app/settings-hub.tsx` + `MoreSheetContent` and native/fallback grouped page renderers replaces dormant MoreSheet presentation branches. Source consolidation does not imply a real Swift/iPhone/web/Android accessibility or user visual PASS. Preserve Workflow A canonical upstream skill byte-for-byte.

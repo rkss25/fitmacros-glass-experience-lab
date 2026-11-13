@@ -40,7 +40,7 @@ test('iOS native headers derive their bottom edge and content inset from the sam
  assert.match(fixed,/headerHeight=Platform.OS==='ios'\?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT/);
  assert.match(fixed,/paddingTop:contentInset/);
  assert.match(fixed,/native-inline-discard-confirmation/);
- assert.match(fixed,/FloatingModal visible=\{Platform.OS!=='ios'&&discard&&visible\}/);
+ assert.match(fixed,/FloatingModal embedded visible=\{discard&&visible\}/);
 });
 
 test('native system tabs own the iOS bottom selection and period tabs use native controls',()=>{

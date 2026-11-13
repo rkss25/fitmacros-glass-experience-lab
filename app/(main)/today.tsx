@@ -173,7 +173,7 @@ function Diary({initialDay}:{initialDay:string}){
    onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
    <ConfirmationActions
     message={entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
-    cancelLabel="Cancel" confirmLabel="Clear Day" showConfirm={entries.length>0}
+    cancelLabel="Cancel" confirmLabel="Clear Day" visible={clearDayOpen} showConfirm={entries.length>0}
     onCancel={()=>setClearDayOpen(false)}
     onConfirm={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}/>
   </FloatingModal>
@@ -203,7 +203,8 @@ function Diary({initialDay}:{initialDay:string}){
    <ConfirmationActions
     message={pendingDeleteMeal?'Remove all '+pendingDeleteMeal.toLowerCase()+' entries for '+formatLogDate(selected)+'? This cannot be undone.':
      (pendingDelete?.foodName??'This entry')+' will be removed from '+(pendingDelete?formatLogDate(pendingDelete.date):'')+'.'}
-    cancelLabel="Cancel" confirmLabel={pendingDeleteMeal?'Delete All':'Delete'}
+    cancelLabel="Cancel" visible={pendingDelete!==null||pendingDeleteMeal!==null}
+    confirmLabel={pendingDeleteMeal?'Delete All':'Delete'}
     onCancel={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
     onConfirm={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
      else if(pendingDelete)deleteEntry(pendingDelete.id);

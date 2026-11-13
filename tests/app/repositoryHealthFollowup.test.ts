@@ -19,7 +19,7 @@ test('shared matte actions support both immediate taps and appearance-aware mate
  const m=src('src/ui/MatteAction.tsx');
  assert.match(m,/mattePaint\(kind,surface,isSelected,selectionTone,feedback\)/);
  assert.match(m,/immediate\|\|!tap\?onPress\(\):runAction\(onPress\)/);
- assert.match(m,/useMattePress\(150,rest,pressed,pressMode,selectedFill\)/);
+ assert.match(m,/useMattePress\(150,rest,pressed,pressMode,false,tap\)/);
  assert.doesNotMatch(m,/touchOnly|settleBeforeAction/);
  assert.match(m,/accessibilityState=\{\{\.\.\.accessibilityState,disabled\}\}/);
  const kit=src('src/ui/kit.tsx');

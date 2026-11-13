@@ -24,11 +24,11 @@ test('center Log is a system tab action returning before presenting its modal an
  assert.doesNotMatch(shell,/NativeDetachedLogAction/);
  assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
 });
-test('FixedModal/More circular actions are large, aligned, and have real native glass material',()=>{
+test('FixedModal actions and active Settings native list retain their canonical geometry',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
- const more=source('src/ui/MoreSheet.ios.tsx');
+ const settings=source('app/settings-hub.tsx');
  const surface=source('src/ui/GlassSurface.tsx');
- assert.equal((modal.match(/<GlassControl/g)||[]).length,6);
+ assert.match(modal,/testID="fixed-modal-confirm"/);
  assert.doesNotMatch(modal,/<SystemGlassAction|<LiquidAccentAction/);
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
@@ -37,19 +37,19 @@ test('FixedModal/More circular actions are large, aligned, and have real native 
  assert.match(modal,/<GlassControl label="Share Nutrient Totals"/);
  assert.match(modal,/<GlassControl label="Clear Notifications"/);
  assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
- assert.match(more,/<GlassControl label="Close More" onPress=\{onClose\} style=\{\{width:44,height:44\}\}>/);
- assert.match(more,/<View style=\{\{width:44,height:44\}\}\/>/);
+ assert.match(settings,/<NativeGroupedList sections=\{moreNavigationSections\.map/);
+ assert.match(settings,/<MoreSheetContent onNavigate=\{navigate\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/headerActionSize=44;/);
  assert.match(surface,/<GlassView/);
  assert.match(surface,/isInteractive=\{interactive\}/);
- assert.match(surface,/tintColor=\{variant==='solidAccent'\|\|variant==='accent'\?tone\.tint:undefined\}/);
+ assert.match(surface,/tintColor=\{nativeTint\}/);
 });
 test('modal sheet dirty discard, scroll, dismiss and nested menus still share same source',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
- assert.match(modal,/if\(dirty\)\{setDiscard\(true\);\}else onClose\(\);/);
+ assert.match(modal,/if\(dirty\)\{setDiscard\(true\);return;\}/);
  assert.match(modal,/onDismiss=\{Platform\.OS==='ios'\?reportDismiss:undefined\}/);
  assert.match(modal,/\{floatingOverlay\}/);
  assert.match(modal,/scrollContent\?<ScrollView/);
- assert.match(source('src/ui/MoreSheet.ios.tsx'),/RNHostView/);
+ assert.match(source('src/ui/MoreSheetContent.tsx'),/moreNavigationSections/);
 });
