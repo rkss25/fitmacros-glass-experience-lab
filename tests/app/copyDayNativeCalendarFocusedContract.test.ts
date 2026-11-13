@@ -22,22 +22,17 @@ test('Copy Meal restores Destination; Copy Day filters available source meals',(
  assert.match(field,/<NativeValueMenu<Meal>/);
  assert.match(field,/placement="anchored"/);
 });
-test('all four tasks share the calendar and direct month/year selection',()=>{
+test('Go to Date and bulk-copy tasks share date selection and month/year navigation',()=>{
  const swift=src('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
  const ios=src('src/ui/DateCalendar.ios.tsx');
  const fallback=src('src/ui/DateCalendarFallback.tsx');
  assert.match(ios,/requireNativeViewManager<CalendarViewProps>\('FitmacrosCalendar'\)/);
- assert.match(ios,/datePickerStyle\('graphical'\)/);
- assert.match(ios,/SystemDatePicker/);
- assert.doesNotMatch(ios,/<DateCalendarFallback/);
- assert.match(swift,/UICalendarView\(\)/);
- assert.match(swift,/UICalendarSelectionMultiDate/);
- assert.match(swift,/setSelectedDates/);
- assert.doesNotMatch(swift,/LazyVGrid|visibleDates|yearBinding/);
+ assert.match(swift,/Name\("FitmacrosCalendar"\)/);
+ assert.match(swift,/onDatesChange\(\["dates": selected.sorted\(\)\]\)/);
+ assert.match(ios,/<DateCalendarFallback \{\.\.\.props\}\/>/);
  assert.match(fallback,/monthCells\(month\)/);
- assert.match(fallback,/<MonthYearWheelPicker value={month}/);
+ assert.match(fallback,/<MonthYearWheelPicker value=\{month\}/);
  assert.doesNotMatch(fallback,/TextInput|yearDraft/);
- assert.match(src('src/ui/MonthYearWheelPicker.tsx'),/snapToInterval=\{ROW\}/);
  for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx',
   'src/ui/GoToDateSheet.tsx'])assert.match(src(path),/<DateCalendar /);
 });

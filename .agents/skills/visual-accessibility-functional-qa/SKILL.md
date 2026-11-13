@@ -1,3 +1,5 @@
+> **13 Nov real-iPhone evidence gate:** The user's screenshots directly disprove source-only acceptance: native Plus overlays Outlook, Logs/Library selected tab treatments diverge, notification sheet differs from fixed-modal family, calendar today/selected colors are reversed, and Library secondary Plus is optically smaller than Back. Verify *rendered* size, layout, hitboxes, native Host ownership and first-tap paths—not just JSX size props or Vercel. Source corrections target Notification / Calendar / PageHeader; native rebuild and all screenshot rechecks still PENDING. See [current screenshot ledger](../../../docs/IPHONE_SCREENSHOT_COHERENCE_2026-11-13.md).
+
 ---
 name: visual-accessibility-functional-qa
 description: "Use after UI work or before release, independently from the maker."

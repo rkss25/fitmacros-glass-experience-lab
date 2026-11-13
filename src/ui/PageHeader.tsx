@@ -3,7 +3,6 @@ import {Text,View} from 'react-native';
 import {ArrowLeft,Plus} from 'lucide-react-native';
 import {GlassControl} from './GlassSurface';
 import {MatteAction} from './MatteAction';
-import {SystemGlassAction} from './SystemGlassAction';
 import {colors,spacing} from './tokens';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
@@ -23,10 +22,10 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
     fontSize:23-5*p,fontWeight:'600',color:colors.ink,textAlign:'center',
     transform:[{translateY:-5*p}]}}>{title}</Text>
   </View>
-  {action?.icon==='plus'?<SystemGlassAction label={action.label} testID={action.testID}
-   onPress={action.onPress} size={44}>
+  {action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
+   onPress={action.onPress} holdPreview={false} style={{width:44,height:44}}>
    <Plus size={23} color={colors.ink}/>
-  </SystemGlassAction>:action?<MatteAction kind="text" testID={action.testID}
+  </GlassControl>:action?<MatteAction kind="text" testID={action.testID}
    immediate label={action.label} onPress={action.onPress}
    style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,
     alignItems:'center',justifyContent:'center'}}>

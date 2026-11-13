@@ -1,3 +1,5 @@
+> **13 Nov screenshot override (higher priority than earlier dated notes):** Native Notifications must use the same canonical `FixedModal` owner/geometry as other sustained sheets, not `NativeNotificationsSheet`. `PageHeader` Back/Create circles share 44pt `GlassControl`. The explicit today-versus-selected blue requirement is not achievable through UICalendarView's public styling alone: use the single SwiftUI day-grid module with native month/year wheel Pickers, and the graphical fallback on unlinked iOS builds; both preserve the same date callback and feature semantics. Detached blue Plus overlapping native Outlook is NOT ACCEPTED; earlier text calling it locked approval is historical and inaccurate. Require genuine iOS rebuild/screenshot evidence.
+
 ---
 name: liquid-glass
 description: "Mandatory native-iOS Liquid Glass and shared UI ownership for tabs, menus, modals, calendars and interaction feedback."

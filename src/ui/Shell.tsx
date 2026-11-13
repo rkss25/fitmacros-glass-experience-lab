@@ -19,7 +19,6 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
-import {NativeNotificationsSheet} from './NativeNotificationsSheet';
 import {NativeDetachedLogAction} from './NativeDetachedLogAction';
 import {LiquidPlusAction} from './LiquidPlusAction';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
@@ -348,9 +347,9 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    {notifications.map((item,index)=><View key={item.id}>
     {index>0?<View style={{height:1,backgroundColor:colors.line,marginHorizontal:spacing.md}}/>:null}
     <View style={{paddingHorizontal:spacing.base,paddingVertical:spacing.md,gap:5}}>
-     <View style={{flexDirection:'row',alignItems:'baseline',gap:spacing.sm}}>
+     <View style={{flexDirection:'row',alignItems:'flex-start',gap:spacing.sm}}>
       <Text style={{flex:1,...textRoles.pageRowLabel,fontWeight:'500',color:colors.ink}}>{item.title}</Text>
-      <Text style={{fontSize:12,color:colors.quiet}}>{item.when}</Text>
+      <Text style={{fontSize:12,color:colors.quiet,marginTop:2,flexShrink:0}}>{item.when}</Text>
      </View>
      <Text style={{...textRoles.pageRowSubtitle,lineHeight:19,color:colors.muted}}>{item.body}</Text>
     </View>
@@ -433,13 +432,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     </View>
    </GlassSurface>
   </View>:null}
-  {Platform.OS==='ios'?<NativeNotificationsSheet visible={notice==='notifications'}
-   onClose={()=>setNotice(null)} onDismissComplete={cancel}
-   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
-    notificationCount={notifications.length}>
-   {notificationContent}
-  </NativeNotificationsSheet>:
-  <FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
+  {<FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
    onDismissComplete={cancel}

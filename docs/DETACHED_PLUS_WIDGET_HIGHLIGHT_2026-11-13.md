@@ -1,3 +1,5 @@
+> **13 November correction to this historical note:** The claimed explicit authorization and settled acceptance of detached Plus were inaccurate. The user subsequently supplied iPhone screenshots showing the detached blue Plus physically overlapping Outlook and inconsistent native selected-state material. This architecture is **unaccepted**, and this document records a historical source experiment, not a locked latest requirement. The notification, calendar and secondary-header corrective work is recorded in [iPhone screenshot ledger](IPHONE_SCREENSHOT_COHERENCE_2026-11-13.md). Do not repeat the approval claim or treat its native geometry as passed.
+
 # 13 November 2026 — Four destinations, detached Plus and Widget Manager feedback
 
 ## Authority and base

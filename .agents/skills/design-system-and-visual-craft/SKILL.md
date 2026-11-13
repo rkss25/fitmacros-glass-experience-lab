@@ -1,3 +1,5 @@
+> **13 Nov screenshot corrective:** Never declare same-size native buttons from width/height alone; render equivalent header Back and Plus through one shared visual owner and compare actual iPhone sizes. Notifications are a canonical FixedModal, not an independent native sheet with different header/geometry. Native calendar must distinguish today (blue text, no fill) from selection (blue fill, white text); the single SwiftUI native module and shared older-binary fallback implement the source contract pending on-device proof. The detached Plus overlaps native tabs and the native selected-state material differs across routes: both remain OPEN, regardless of older notes calling them approved. See current screenshot ledger.
+
 ---
 name: design-system-and-visual-craft
 description: "Use when adding tokens, components, typography, icons, motion or reviewing consistency."
