@@ -8,7 +8,7 @@ test('FixedModal covers the mounted header from one point above its capsule, bel
  const shell=src('src/ui/Shell.tsx');
  const geometry=src('src/ui/headerMaterialMath.ts');
  assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
- assert.match(modal,/sheetHeight=Math.max\(0,usable-modalTop\)/);
+ assert.match(modal,/maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(geometry,/headerPillTop-1/);
  assert.match(geometry,/useSyncExternalStore\(subscribeHeaderPill,currentHeaderPill/);
  assert.match(shell,/onLayout=\{event=>publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)\}/);

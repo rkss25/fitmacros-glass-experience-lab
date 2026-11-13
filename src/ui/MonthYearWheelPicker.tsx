@@ -33,7 +33,7 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
  const [active,setActive]=useState(initialIndex);
  const initialized=useRef(false);
  const reduceMotion=useReducedMotion();
- const indexAt=(offset:number)=>clamp(Math.round(Math.max(0,offset)/ROW),values.length);
+ const indexAt=(offset:number)=>clamp(Math.round(Math.max(0,offset)/ROW),Math.max(0,values.length-1));
  const viewAt=(index:number,animated:boolean)=>{
   scroll.current?.scrollTo({x:0,y:index*ROW,animated});
  };

@@ -34,7 +34,7 @@ export function MealChoiceField({label,options,selected,multiple,
    <View testID={testID} onLayout={event=>{
     const inner=Math.max(0,event.nativeEvent.layout.width-2*spacing.md-2);
     if(inner>0)setFieldContentWidth(previous=>previous!==undefined&&Math.abs(previous-inner)<1?previous:inner);
-   }} style={{width:'100%',minHeight:controlSizes.field,borderWidth:1,
+   }} style={{width:'100%',height:controlSizes.field,borderWidth:1,
     borderColor:colors.line,borderRadius:radii.field,paddingHorizontal:spacing.md,
     justifyContent:'center'}}>
     <NativeValueMenu<Meal> fieldLabel={label} valueLabel={valueLabel}

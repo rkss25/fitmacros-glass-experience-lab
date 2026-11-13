@@ -122,7 +122,7 @@ function Diary({initialDay}:{initialDay:string}){
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:6}}>
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
-    <MatteAction kind="row" immediate label="Edit daily goals" onPress={()=>setManage(true)}
+    <MatteAction kind="text" immediate label="Edit daily goals" onPress={()=>setManage(true)}
      style={{minHeight:44,paddingHorizontal:7,borderRadius:12,justifyContent:'center'}}>
      <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
     </MatteAction>
@@ -139,7 +139,7 @@ function Diary({initialDay}:{initialDay:string}){
      </View>;
     })}
    </View>
-   <MatteAction testID="nutrient-totals-button" kind="row" immediate label="Nutrient Totals"
+   <MatteAction testID="nutrient-totals-button" kind="text" immediate label="Nutrient Totals"
     onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',
      alignItems:'center',gap:6,marginTop:4,borderRadius:12}}>
     <FileText size={17} color={colors.accent}/>

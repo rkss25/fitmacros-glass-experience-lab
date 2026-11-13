@@ -17,7 +17,7 @@ test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned Fix
  assert.match(task,/<MealChoiceField label="Destination"/);
  assert.match(logs,/useFixedModalRetention\(copyMealChoice\)/);
  assert.match(logs,/useFixedModalRetention\(moveChoice\)/);
- assert.match(shell,/sheetHeight=Math\.max\(0,usable-modalTop\)/);
+ assert.match(shell,/maximumSheetHeight=Math\.max\(0,usable-modalTop\)/);
 });
 
 test('Copy Day uses the same FixedModal while preserving source-meal and duplicate-write rules',()=>{
@@ -39,7 +39,7 @@ test('FixedModal can scroll to expanded Total details without growing or relocat
  assert.match(modal,/if\(scrollToEndSignal>lastScrollRequest\.current\)/);
  assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd\(\{animated:true\}\)/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
- assert.match(modal,/sheetHeight=Math\.max\(0,usable-modalTop\)/);
+ assert.match(modal,/maximumSheetHeight=Math\.max\(0,usable-modalTop\)/);
  assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
 });
 
@@ -61,8 +61,8 @@ test('native picker controls and app navigation remain untouched by modal owners
  const native=source('src/ui/DateCalendar.ios.tsx');
  const choices=source('src/ui/NativeValueMenu.ios.tsx');
  const tabs=source('app/(main)/_layout.ios.tsx');
- assert.match(native,/datePickerStyle\('graphical'\)/);
- assert.match(native,/NativeMultiCalendar/);
+ assert.match(native,/requireNativeViewManager<CalendarViewProps>/);
+ assert.match(native,/NativeCalendarView/);
  assert.match(choices,/<Toggle key=\{option.value\}/);
  assert.match(choices,/onIsOnChange=\{nextSelected=>onSelect\(option.value,nextSelected\)\}/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);

@@ -21,8 +21,10 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
  // Size the complete field from its actual modal container, not the window.
  const contentWidth=fullRow?(fieldContentWidth??Math.max(210,width-2*spacing.screen-2*spacing.md)):
   Math.min(178,Math.max(125,width-160));
- const fieldHeight=fullRow?54:44;
- const trigger=<HStack spacing={8} modifiers={[frame({width:contentWidth,height:fieldHeight})]}>
+ // SwiftUI Picker labels may sit at the Host's top-leading origin. Keep
+ // the native trigger at a standard 44pt and center it inside the 54pt field.
+ const fieldHeight=44;
+ const trigger=<HStack spacing={8} modifiers={[frame({width:contentWidth,height:fieldHeight,alignment:'center'})]}>
     {fieldLabel?<SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{fieldLabel}</SwiftText>:null}
     {fieldLabel?<Spacer/>:null}
     <SwiftText modifiers={[font({textStyle:'subheadline',weight:'regular'}),

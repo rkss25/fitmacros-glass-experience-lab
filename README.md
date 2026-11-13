@@ -1,3 +1,5 @@
+> **13 November 2026 active native iOS corrective (source-only):** Five-position genuine Apple `NativeTabs` with center Log action replaces the visually rejected four-tab + detached blue Plus overlay; web/Android share the five-position structure without faux glass. The native menu, calendar, Copy/Move field and Notifications receive shared-owner source corrections. This does **not** mean Xcode/iPhone visual acceptance. Follow [the current Phase 1 corrective and remaining verification gates](docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md) instead of historical four+detached design descriptions.
+
 # fitmacros - Glass Experience Lab
 
 Expo SDK 58 / React Native isolated local-demo Lab. GitHub authority: `rkss25/fitmacros-glass-experience-lab/main`. It is NOT production `fitmacros-prod`.

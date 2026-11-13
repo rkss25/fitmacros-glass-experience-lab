@@ -252,6 +252,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
+ /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
+ contentHeightHint?:number;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
  floatingOverlay?:React.ReactNode;
 };
@@ -268,7 +270,7 @@ export function useFixedModalRetention<T>(current:T|null){
 }
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay}:FixedProps){
+ confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const headerPill=useHeaderPillBounds();
@@ -313,7 +315,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  // The modal top follows its glass capsule and starts 1 point above its edge;
  // the safe-area minimum keeps it below the Dynamic Island or camera cutout.
  const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
- const sheetHeight=Math.max(0,usable-modalTop);
+ const maximumSheetHeight=Math.max(0,usable-modalTop);
+ const sheetHeight=contentHeightHint===undefined?maximumSheetHeight:
+  Math.min(maximumSheetHeight,Math.max(310,Math.ceil(contentHeightHint)+
+   (Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT)+
+   Math.max(insets.bottom,8)+spacing.md));
  const topRadius=radii.fixedModalTop;
  useEffect(()=>{
   if(!mounted)return;

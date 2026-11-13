@@ -6,12 +6,12 @@ const src=(path:string)=>readFileSync(path,'utf8');
 test('main tab geometry, order, neutral Plus and Outlook Lucide icon are preserved across platforms',()=>{
  const native=src('app/(main)/_layout.ios.tsx'),shell=src('src/ui/Shell.tsx');
  const slots=[...native.matchAll(/<NativeTabs.Trigger name="([^"]+)"/g)].map(match=>match[1]);
- assert.deepEqual(slots,['today','insights','log','outlook','library']);
+ assert.deepEqual(slots,['today','insights','log','library','outlook']);
  assert.match(native,/assets\/nav\/sliders-horizontal\.png/);
  assert.match(native,/<NativeTabs.Trigger.Label>Outlook<\/NativeTabs.Trigger.Label>/);
  assert.match(native,/tintColor=\{colors\.accent\}/);
  assert.match(shell,/route:'\/outlook' as const,label:'Outlook',Icon:SlidersHorizontal/);
- assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
+ assert.match(shell,/if\(item.route==='\/log'\)\{logging.open\(\);return;\}/);
  assert.doesNotMatch(shell,/NativeDetachedLogAction|route:'\/more' as const/);
  for(const [suffix,size] of [['',24],['@2x',48],['@3x',72]] as const){
   const p='assets/nav/sliders-horizontal'+suffix+'.png';
@@ -41,7 +41,7 @@ test('Insights Pen, Outlook Settings-2 and Library Create all route to the exist
  const insights=src('app/(main)/insights.tsx');
  const sim=src('app/simulator.tsx');
  const lib=src('app/(main)/library.tsx');
- const native=src('src/ui/NativeHeaderMenu.tsx');
+ const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(insights,/actions=\{\['edit'\]\}/);
  assert.match(insights,/subtitle="Analytics"/);
  assert.doesNotMatch(insights,/<InsightsEdit|>Widgets<\/Text>/);
@@ -54,7 +54,8 @@ test('Insights Pen, Outlook Settings-2 and Library Create all route to the exist
  for(const label of ['New Food','New Recipe','New Meal'])assert.ok(lib.includes("label:'"+label+"'"));
  assert.match(lib,/setEditing\(\{kind\}\)/);
  assert.doesNotMatch(lib,/library-create-choices|creating&&/);
- assert.match(native,/trigger==='create'\?<SquarePen/);
+ assert.match(native,/item.id==='more'\|\|item.id==='create'/);
+ assert.match(native,/systemImage=\{action.systemImage\}/);
 });
 test('Settings is the former More destination while older route URLs still resolve',()=>{
  const settings=src('app/settings-hub.tsx');

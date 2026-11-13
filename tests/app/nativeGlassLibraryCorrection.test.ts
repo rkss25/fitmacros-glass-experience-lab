@@ -56,6 +56,6 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
  assert.match(native,/MenuView shouldOpenOnLongPress/);
  assert.match(native,/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.doesNotMatch(native,/setTimeout|Animated.spring/);
- assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/const ActionIcon=action.Icon/);
+ assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/systemImage=\{action.systemImage\}/);
  assert.match(src('src/ui/NativeMealActionMenu.ios.tsx'),/NativeActionMenu/);
 });

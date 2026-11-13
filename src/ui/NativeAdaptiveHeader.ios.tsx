@@ -1,5 +1,5 @@
 import {View} from 'react-native';
-import {Button,HStack,Host,Menu,RNHostView,Text as SwiftText} from '@expo/ui/swift-ui';
+import {Button,HStack,Host,Menu,RNHostView} from '@expo/ui/swift-ui';
 import {accessibilityLabel,animation,Animation,buttonStyle,frame,glassEffect,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 import type {LucideIcon} from 'lucide-react-native';
 import type {HeaderMenuAction} from './Shell';
@@ -42,31 +42,12 @@ export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
       return item.id==='more'||item.id==='create'?
        <Menu key={item.id} label={glyph}
         modifiers={[...modifiers,menuStyle('button'),menuIndicator('hidden')]}>
-        {menuItems.map((action,i)=>{
-         // Native Menu/SwiftUI Button owns the interaction. Custom action
-         // labels reuse the exact Lucide glyph supplied by the shared menu
-         // definition, rather than swapping in an unrelated SF Symbol.
-         const ActionIcon=action.Icon;
-         return ActionIcon?
-          <Button key={action.label+i}
-           role={action.destructive?'destructive':undefined}
-           onPress={action.onPress} modifiers={[accessibilityLabel(action.label)]}>
-           <HStack spacing={10}>
-            <RNHostView matchContents>
-             <View pointerEvents="none" accessible={false}
-              accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-              style={{width:21,height:21,justifyContent:'center',alignItems:'center'}}>
-              <ActionIcon size={18} color={action.destructive?colors.danger:colors.ink}/>
-             </View>
-            </RNHostView>
-            <SwiftText>{action.label}</SwiftText>
-           </HStack>
-          </Button>:
-          <Button key={action.label+i} label={action.label}
-           systemImage={action.systemImage}
-           role={action.destructive?'destructive':undefined}
-           onPress={action.onPress}/>;
-        })}
+        {menuItems.map((action,i)=>
+         <Button key={action.label+i} label={action.label}
+          systemImage={action.systemImage}
+          role={action.destructive?'destructive':undefined}
+          onPress={action.onPress}/>
+        )}
        </Menu>:
        <Button key={item.id} onPress={()=>onAction(item.id)} modifiers={modifiers}>{glyph}</Button>;
      })}

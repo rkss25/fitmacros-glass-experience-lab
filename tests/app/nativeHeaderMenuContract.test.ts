@@ -13,8 +13,8 @@ test('native iOS retains system-owned menu trigger and shared action registratio
 test('native action list follows header registration and retains original behavior',()=>{
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx'),shell=src('src/ui/Shell.tsx');
  const logs=src('app/(main)/today.tsx'),insights=src('app/(main)/insights.tsx');
- assert.match(native,/const ActionIcon=action.Icon/);
- assert.match(native,/<ActionIcon size=\{18\}/);
+ assert.match(native,/systemImage=\{action.systemImage\}/);
+ assert.match(native,/label=\{action.label\}/);
  assert.match(native,/onPress=\{action.onPress\}/);
  assert.match(native,/role=\{action.destructive\?'destructive':undefined\}/);
  assert.match(shell,/headerSubscribers\.current\.forEach\(listener=>listener\(\)\)/);
@@ -26,7 +26,8 @@ test('native action list follows header registration and retains original behavi
   assert.ok(library.includes("label:'"+label+"'"));
   assert.ok(library.includes("Icon:categoryIcon."+icon));
  }
- assert.doesNotMatch(library,/systemImage:'carrot'|systemImage:'fork.knife'|systemImage:'plus'/);
+ assert.equal((library.match(/systemImage:/g)||[]).length,3);
+ // Native menus use supported SF Symbols; original Lucide icons remain in shared action data.
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });

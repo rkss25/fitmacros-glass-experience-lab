@@ -2,6 +2,8 @@
 name: repo-audit-and-cleanup
 description: "Use for whole-repository health checks, source-to-decision preservation audits, governance/instruction conflict cleanup, dependency or file removal, and safe restoration."
 ---
+> **13 Nov 2026 native correction (supersedes historical four+detached approval):** The latest source target is one authentic Apple-owned five-position `NativeTabs` bar (Logs / Insights / center Log action / Library / Outlook), with no overlapping floating Plus. Fallback shares five structural slots but not Apple glass imitation. Native menu SF icons are only semantic adapters, not glyph-identical Lucide assets; verify and seek explicit visual acceptance. Swift calendar day states, wheels/range, shared FixedModal Notifications, and NativeValueMenu/MealChoiceField require new iPhone build/evidence. See [Phase 1 corrective contract](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md). Do not infer device PASS from web source/build.
+
 
 # Repository audit and cleanup: exact source with preserved provenance
 

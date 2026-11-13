@@ -4,8 +4,8 @@ import {useAppearance} from '../../src/ui/appearance';
 import {colors} from '../../src/ui/tokens';
 import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
-/** Four Apple-owned destinations. The detached Log action lives above this layout
- * in the shared persistent navigation owner, never as a fifth selected tab. */
+/** One Apple-owned five-position Liquid Glass tab bar. The center Log action
+ * returns to the last content tab rather than overlapping Outlook. */
 export default function NativeMainTabLayout(){
  useAppearance(); // Palette changes re-render the native system tint.
  const taskPresented=useBottomTaskTabHidden();
@@ -18,8 +18,9 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/bar-chart-3.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Insights</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="log" hidden>
-   <NativeTabs.Trigger.Label hidden>Legacy Log route</NativeTabs.Trigger.Label>
+  <NativeTabs.Trigger name="log" accessibilityLabel="Log food" testID="today-log-food">
+   <NativeTabs.Trigger.Icon src={require('../../assets/nav/plus.png')} renderingMode="template"/>
+   <NativeTabs.Trigger.Label hidden>Log Food</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
   <NativeTabs.Trigger name="library">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/book-open.png')} renderingMode="template"/>

@@ -72,15 +72,15 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  }
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- const visibleTabs=tabs.filter(name=>name!=='log');
- if(JSON.stringify(visibleTabs)!==JSON.stringify(['today','insights','library','outlook'])||
-  !layout.includes('<NativeTabs.Trigger name="log" hidden>'))
-  fail('app/(main)/_layout.ios.tsx','four native destinations or hidden legacy Log route missing');
- const detached=src('src/ui/NativeDetachedLogAction.ios.tsx');
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','log','library','outlook'])||
+  !layout.includes('assets/nav/plus.png')||layout.includes('name="log" hidden'))
+  fail('app/(main)/_layout.ios.tsx','native five-tab system bar missing a destination or Log action');
  const shell=src('src/ui/Shell.tsx');
- if(!detached.includes('<LiquidPlusAction')||!shell.includes('<NativeDetachedLogAction/>')||
-  !shell.includes('<LiquidPlusAction')||!src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','shared detached Plus or Widget Manager feedback owner missing');
+ if(!shell.includes("{route:'/log' as const")||
+  !shell.includes("item.route==='/log'")||
+  shell.includes('<NativeDetachedLogAction/>')||shell.includes('<LiquidPlusAction')||
+  !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
+  fail('src/ui/Shell.tsx','unified fallback five-slot layout or shared Widget Manager feedback owner missing');
  if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
   fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){

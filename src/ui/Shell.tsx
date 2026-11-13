@@ -19,18 +19,17 @@ import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,c
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
-import {NativeDetachedLogAction} from './NativeDetachedLogAction';
-import {LiquidPlusAction} from './LiquidPlusAction';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
+ {route:'/log' as const,label:'',Icon:Plus},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
 ];
-export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'fork.knife'|'plus'};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
@@ -100,9 +99,9 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // iOS keeps real system tabs plus one independent native-glass Log action.
+ // Native iOS owns all five positions through its system tab bar.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
- if(Platform.OS==='ios')return <NativeDetachedLogAction/>;
+ if(Platform.OS==='ios')return null;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
 }
@@ -117,9 +116,9 @@ function NavBar({active}:{active:string}){
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.max(0,Math.min(560,width-24));
- const trackWidth=Math.max(176,mainWidth-72);
- const itemWidth=((measured||trackWidth)-6)/4;
- const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
+ const trackWidth=Math.max(176,mainWidth);
+ const itemWidth=((measured||trackWidth)-6)/5;
+ const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
  const navGrowthX=navPress.interpolate({inputRange:[1,1.025],
   outputRange:[1,1+16/(measured||trackWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.025],
@@ -127,9 +126,9 @@ function NavBar({active}:{active:string}){
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View pointerEvents="box-none" style={{width:'100%',maxWidth:560,height:65,
-   flexDirection:'row',alignItems:'center',gap:10}}>
+   flexDirection:'row',alignItems:'center'}}>
    <View pointerEvents="box-none" style={{flex:1,height:65}}>
-    {/* Only the four-tab capsule grows; the 44pt hitboxes remain stationary. */}
+    {/* The unified five-slot capsule grows; hitboxes remain stationary. */}
     <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
      accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
      style={{width:'100%',height:65,
@@ -149,8 +148,8 @@ function NavBar({active}:{active:string}){
          alignItems:'center',gap:1}}>
          <item.Icon size={24} strokeWidth={2.55}
           color={active===item.route?colors.accent:colors.ink}/>
-         <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
-          color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
+         {item.label?<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
+          color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>:null}
         </View>)}
        </View>
       </View>
@@ -160,19 +159,16 @@ function NavBar({active}:{active:string}){
      style={{position:'absolute',top:0,width:'100%',height:65}}>
      <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
       {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
-       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
-       accessibilityState={{selected:active===item.route}}
-       aria-current={active===item.route?'page':undefined}
+       accessibilityLabel={item.route==='/today'?'Food Log':item.route==='/log'?'Log food':item.label}
+       accessibilityState={{selected:item.route!=='/log'&&active===item.route}}
+       aria-current={item.route!=='/log'&&active===item.route?'page':undefined}
        onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
-       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
+       onPress={()=>{if(item.route==='/log'){logging.open();return;}
+        motionMove(index);if(active!==item.route)router.replace(item.route);}}
        style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>)}
      </View>
     </View>
    </View>
-   {/* A true separate action, not a fifth tab or a stretched fifth hit target. */}
-   <LiquidPlusAction size={62} testID="today-log-food" label="Log food" onPress={()=>logging.open()}>
-    <Plus size={27} color="#FFFFFF" strokeWidth={2.6}/>
-   </LiquidPlusAction>
   </View>
  </View>;
 }
@@ -433,6 +429,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
    </GlassSurface>
   </View>:null}
   {<FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
+   contentHeightHint={notifications.length===0?180:
+    notifications.reduce((sum,item)=>sum+(item.title.length>30?110:88),28)}
    onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
    onClose={()=>setNotice(null)}
    onDismissComplete={cancel}
@@ -499,7 +497,7 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.map(item=><MatteAction key={item.route}
+   {nav.filter(item=>item.route!=='/log').map(item=><MatteAction key={item.route}
     label={item.route==='/today'?'Logs':item.label} kind="selection" feedback="darken"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12}}>

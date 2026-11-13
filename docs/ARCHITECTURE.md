@@ -1,3 +1,5 @@
+> **13 Nov 2026 current iOS source correction / NOT native accepted:** Replace the unaccepted four+detached blue Plus experiment with one OS-owned five-slot native `NativeTabs` bar, center Log action, and matched five-slot fallback. Preserve routes, actions, nutrition, data and iOS-native material. Calendar, native menu icons, Notifications fixed-modal height, source/destination centering and plain text actions are in the Phase 1 corrective source; iPhone/Xcode/Swift/visual results are still PENDING. Older conflicting navigation approval claims are historical. See [Phase 1 authority and remaining issues](IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md).
+
 # Glass Experience Lab - active architecture map
 
 **Governing policy:** [native-first + shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [engineering contract](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). GitHub `rkss25/fitmacros-glass-experience-lab/main` is current; do not use stale dated source SHA as truth.

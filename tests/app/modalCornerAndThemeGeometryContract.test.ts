@@ -87,7 +87,7 @@ test('header is never concealed; fixed sheet covers it geometrically without rea
  assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
  assert.match(modal,/const headerPill=useHeaderPillBounds\(\)/);
  assert.match(shell,/publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)/);
- assert.match(modal,/const sheetHeight=Math.max\(0,usable-modalTop\)/);
+ assert.match(modal,/const maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden|chromeToken/);
  assert.doesNotMatch(shell,/useFixedModalHeaderHidden|fixedModalHeaderHidden/);
  assert.doesNotMatch(chrome,/useFixedModalHeaderHidden|setFixedModalHeaderHidden/);

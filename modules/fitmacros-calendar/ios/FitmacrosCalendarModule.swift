@@ -21,6 +21,12 @@ public final class FitmacrosCalendarModule: Module {
       Prop("dates") { (view: FitmacrosCalendarView, values: [String]) in
         view.setDates(values)
       }
+      Prop("minDay") { (view: FitmacrosCalendarView, value: String?) in
+        view.setMinDay(value)
+      }
+      Prop("maxDay") { (view: FitmacrosCalendarView, value: String?) in
+        view.setMaxDay(value)
+      }
     }
   }
 }
@@ -47,6 +53,8 @@ private struct NativeCalendarGrid: View {
   let initialDay: String
   let selectedDays: Set<String>
   let multiple: Bool
+  let minDay: String?
+  let maxDay: String?
   let onSelect: (String) -> Void
   @State private var year: Int
   @State private var month: Int
@@ -57,10 +65,12 @@ private struct NativeCalendarGrid: View {
   private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
   init(initialDay: String, selectedDays: Set<String>, multiple: Bool,
-       onSelect: @escaping (String) -> Void) {
+       minDay: String?, maxDay: String?, onSelect: @escaping (String) -> Void) {
     self.initialDay = initialDay
     self.selectedDays = selectedDays
     self.multiple = multiple
+    self.minDay = minDay
+    self.maxDay = maxDay
     self.onSelect = onSelect
     let start = dayComponents(initialDay)
     _year = State(initialValue: start?.year ?? Calendar.current.component(.year, from: Date()))
@@ -77,6 +87,35 @@ private struct NativeCalendarGrid: View {
     return dayKey(components.year ?? 0, components.month ?? 0, components.day ?? 0)
   }
 
+  private var firstMonth: String { max("1900-01", String(minDay?.prefix(7) ?? "1900-01")) }
+  private var lastMonth: String { min("2100-12", String(maxDay?.prefix(7) ?? "2100-12")) }
+  private var displayedMonth: String { String(format: "%04d-%02d", year, month) }
+  private var allowedYears: [Int] {
+    let lower = max(1900, Int(firstMonth.prefix(4)) ?? 1900)
+    let upper = min(2100, Int(lastMonth.prefix(4)) ?? 2100)
+    return lower <= upper ? Array(lower...upper) : [year]
+  }
+  private var allowedMonths: [Int] {
+    let result = (1...12).filter { value in
+      let key = String(format: "%04d-%02d", year, value)
+      return key >= firstMonth && key <= lastMonth
+    }
+    return result.isEmpty ? [month] : result
+  }
+  private func canStepMonth(_ delta: Int) -> Bool {
+    let next = year * 12 + month - 1 + delta
+    let key = String(format: "%04d-%02d", next / 12, next % 12 + 1)
+    return key >= firstMonth && key <= lastMonth
+  }
+  private func clampDisplayedMonth() {
+    let destination = displayedMonth < firstMonth ? firstMonth :
+      displayedMonth > lastMonth ? lastMonth : displayedMonth
+    if destination != displayedMonth {
+      year = Int(destination.prefix(4)) ?? year
+      month = Int(destination.suffix(2)) ?? month
+    }
+  }
+
   private var cells: [Int?] {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = TimeZone(secondsFromGMT: 0)!
@@ -85,12 +124,13 @@ private struct NativeCalendarGrid: View {
       let days = calendar.range(of: .day, in: .month, for: first)
     else { return [] }
     let offset = (calendar.component(.weekday, from: first) + 5) % 7
-    return Array(repeating: nil, count: offset) + days.map { Optional($0) }
+    let populated = Array(repeating: nil as Int?, count: offset) + days.map { Optional($0) }
+    return populated + Array(repeating: nil as Int?, count: max(0, 42 - populated.count))
   }
 
   private func stepMonth(_ delta: Int) {
     let next = year * 12 + month - 1 + delta
-    guard next > 0 else { return }
+    guard canStepMonth(delta) else { return }
     year = next / 12
     month = next % 12 + 1
   }
@@ -118,12 +158,14 @@ private struct NativeCalendarGrid: View {
             .foregroundStyle(accent)
         } else {
           Button { stepMonth(-1) } label: {
-            Image(systemName: "chevron.left").frame(width: 44, height: 44)
+            Image(systemName: "chevron.left").foregroundStyle(accent).frame(width: 44, height: 44)
           }
+          .disabled(!canStepMonth(-1))
           .accessibilityLabel("Previous month")
           Button { stepMonth(1) } label: {
-            Image(systemName: "chevron.right").frame(width: 44, height: 44)
+            Image(systemName: "chevron.right").foregroundStyle(accent).frame(width: 44, height: 44)
           }
+          .disabled(!canStepMonth(1))
           .accessibilityLabel("Next month")
         }
       }
@@ -132,12 +174,12 @@ private struct NativeCalendarGrid: View {
       if choosingMonth {
         HStack(spacing: 0) {
           Picker("Month", selection: $month) {
-            ForEach(1...12, id: \.self) { value in
+            ForEach(allowedMonths, id: \.self) { value in
               Text(monthName(value)).tag(value)
             }
           }
           Picker("Year", selection: $year) {
-            ForEach(1800...2200, id: \.self) { value in
+            ForEach(allowedYears, id: \.self) { value in
               Text(String(value)).tag(value)
             }
           }
@@ -162,6 +204,8 @@ private struct NativeCalendarGrid: View {
               let identifier = dayKey(year, month, day)
               let isSelected = selectedDays.contains(identifier)
               let isToday = identifier == today
+              let unavailable = (minDay.map { identifier < $0 } ?? false) ||
+                (maxDay.map { identifier > $0 } ?? false)
               Button {
                 onSelect(identifier)
               } label: {
@@ -177,6 +221,8 @@ private struct NativeCalendarGrid: View {
                   .contentShape(Rectangle())
               }
               .buttonStyle(.plain)
+              .disabled(unavailable)
+              .opacity(unavailable ? 0.35 : 1)
               .accessibilityLabel(identifier)
               .accessibilityAddTraits(isSelected ? [.isSelected] : [])
             } else {
@@ -188,6 +234,8 @@ private struct NativeCalendarGrid: View {
       Spacer(minLength: 0)
     }
     .padding(.horizontal, 5)
+    .onChange(of: year) { _, _ in clampDisplayedMonth() }
+    .onChange(of: month) { _, _ in clampDisplayedMonth() }
     .onChange(of: initialDay) { _, newValue in
       if let date = dayComponents(newValue) {
         year = date.year ?? year
@@ -205,6 +253,8 @@ public final class FitmacrosCalendarView: ExpoView {
                                   Calendar.current.component(.day, from: Date()))
   private var initialSet = false
   private var multiple = false
+  private var minDay: String? = nil
+  private var maxDay: String? = nil
   private var hostingController: UIHostingController<NativeCalendarGrid>!
 
   public required init(appContext: AppContext? = nil) {
@@ -223,6 +273,7 @@ public final class FitmacrosCalendarView: ExpoView {
 
   private func nativeContent() -> NativeCalendarGrid {
     NativeCalendarGrid(initialDay: initialDay, selectedDays: selected, multiple: multiple,
+      minDay: minDay, maxDay: maxDay,
       onSelect: { [weak self] day in self?.selectDay(day) })
   }
 
@@ -234,6 +285,20 @@ public final class FitmacrosCalendarView: ExpoView {
     guard !initialSet, dayComponents(value) != nil else { return }
     initialSet = true
     initialDay = value
+    render()
+  }
+
+  func setMinDay(_ value: String?) {
+    let next = value.flatMap { dayComponents($0) != nil ? $0 : nil }
+    guard minDay != next else { return }
+    minDay = next
+    render()
+  }
+
+  func setMaxDay(_ value: String?) {
+    let next = value.flatMap { dayComponents($0) != nil ? $0 : nil }
+    guard maxDay != next else { return }
+    maxDay = next
     render()
   }
 
@@ -252,7 +317,9 @@ public final class FitmacrosCalendarView: ExpoView {
   }
 
   private func selectDay(_ day: String) {
-    guard dayComponents(day) != nil else { return }
+    guard dayComponents(day) != nil,
+      (minDay.map { day >= $0 } ?? true),
+      (maxDay.map { day <= $0 } ?? true) else { return }
     if multiple {
       if selected.contains(day) { selected.remove(day) }
       else { selected.insert(day) }
