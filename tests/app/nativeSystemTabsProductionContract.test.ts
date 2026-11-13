@@ -4,27 +4,6 @@ import {existsSync,readFileSync} from 'node:fs';
 
 const src=(p:string)=>readFileSync(p,'utf8');
 
-test('real iOS native tab bar contains four system-managed destinations',()=>{
- const layout=src('app/(main)/_layout.ios.tsx');
- assert.match(layout,/import \{NativeTabs\} from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
- for(const key of ['today','insights','log','outlook','library'])
-  assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+key+'"'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.doesNotMatch(layout,/SlidingSelectionFill|NativeScrubTabs|withSpring|Gesture\.Pan|<GlassView/);
- assert.match(src('src/ui/Shell.tsx'),/const visible=Platform.OS!=='ios'&&nav.some/);
-});
-test('Log Food and More are routed without a second native tab bar',()=>{
- const layout=src('app/(main)/_layout.ios.tsx');
- const log=src('app/(main)/log.tsx');
- const more=src('app/settings-hub.tsx');
- const shell=src('src/ui/Shell.tsx');
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.match(log,/router.replace\(lastRoute\)/);
- assert.match(more,/MoreSheetContent onNavigate/);
- assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
-});
 test('period tabs use system segmented control and retain neutral semantic selections',()=>{
  const native=src('src/ui/NativePeriodTabs.ios.tsx');
  const detail=src('app/metric.tsx');

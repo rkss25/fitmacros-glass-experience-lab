@@ -4,18 +4,6 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const src=(file:string)=>readFileSync(file,'utf8');
 
-test('native iOS owns five native positions without custom tab lens',()=>{
- const layout=src('app/(main)/_layout.ios.tsx');
- const period=src('src/ui/NativePeriodTabs.ios.tsx');
- const shell=src('src/ui/Shell.tsx');
- assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
- assert.doesNotMatch(layout,/<NativeTabs.BottomAccessory>/);
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
- assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
- assert.doesNotMatch(layout,/Gesture\.Pan|NativeGlassTabs|withSpring|SlidingSelectionFill/);
-});
 test('four original Lucide-style template glyphs are mounted as native icons',()=>{
  const layout=src('app/(main)/_layout.ios.tsx');
  for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
@@ -59,17 +47,7 @@ test('modal header Check stays within the same React Native 44pt geometry as X',
  assert.match(glass,/<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}/);
  assert.doesNotMatch(glass,/<NativeLiquidButton|<Host|RNHostView/);
 });
-test('web and Android use the shared four-position bar and preserve metric periods',()=>{
- const fallback=src('app/(main)/_layout.tsx');
- const shell=src('src/ui/Shell.tsx');
- const metric=src('app/metric.tsx');
- assert.match(fallback,/return <Slot\/>/);
- assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
- assert.match(shell,/Icon:SlidersHorizontal/);
- assert.match(shell,/if\(isAction\)\{logging.open\(\);return;\}/);
- assert.match(metric,/<NativePeriodTabs items=\{horizons\}/);
- assert.match(metric,/style=\{\{height:44,borderRadius:22,paddingHorizontal:4/);
-});
+
 test('native SwiftUI modifier owns hold gestures without JS timers or React refs',()=>{
  const native=src('src/ui/NativeLiquidButton.ios.tsx');
  assert.match(native,/const nativeHoldOnly=\(\)=>\{\};/);

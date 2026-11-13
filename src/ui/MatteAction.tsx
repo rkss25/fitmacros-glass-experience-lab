@@ -18,6 +18,8 @@ type Props={
  style?:ViewStyle;disabled?:boolean;testID?:string;immediate?:boolean;
  /** The parent owns corners; grouped rows paint a stable-base pressed opacity. */
  grouped?:boolean;
+ /** Reuse menu-style inset feedback on other rows where approved. */
+ insetPress?:boolean;
  /** A date cell keeps the full hitbox; only one centered circle owns the fill. */
  indicatorSize?:number;
  /** Reserved for the authorized green date-picker selection exception. */
@@ -26,8 +28,14 @@ type Props={
  accessibilityState?:{selected?:boolean;checked?:boolean;disabled?:boolean;expanded?:boolean};
 };
 const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
+/** Shared inset press plane: one shape for menu commands and Widget Manager. */
+export function InsetPressHighlight({opacity,color}:{opacity:Animated.Value;color:string}){
+ return <Animated.View pointerEvents="none" style={{position:'absolute',
+  top:3,bottom:3,left:radii.floatingInset,right:radii.floatingInset,
+  borderRadius:999,backgroundColor:color,opacity}}/>;
+}
 export function MatteAction({label,onPress,children,kind='row',surface='content',style,
- disabled=false,testID,immediate=false,grouped=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
+ disabled=false,testID,immediate=false,grouped=false,insetPress=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
  accessibilityRole='button',accessibilityState}:Props){
  useAppearance();
  const isContextualMenu=React.useContext(ContextualMenuSurface);
@@ -56,11 +64,11 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
     inputRange:[0,1],outputRange:[1,.68]
    })}:undefined,
    disabled&&{opacity:.42}]}>
-  {rowOverlay&&<Animated.View pointerEvents="none" testID="grouped-press-overlay"
-   style={{position:'absolute',
-    ...(isContextualMenu?{top:3,bottom:3,left:radii.floatingInset,right:radii.floatingInset,borderRadius:999}:
-      {top:0,bottom:0,left:0,right:0}),
-    backgroundColor:pressed,opacity:tone}}/>}
+  {rowOverlay&&(isContextualMenu||insetPress?
+   <InsetPressHighlight opacity={tone} color={pressed}/>:
+   <Animated.View pointerEvents="none" testID="grouped-press-overlay"
+    style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+     backgroundColor:pressed,opacity:tone}}/>)}
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,
     marginTop:-indicatorSize/2,marginLeft:-indicatorSize/2,borderRadius:indicatorSize/2,

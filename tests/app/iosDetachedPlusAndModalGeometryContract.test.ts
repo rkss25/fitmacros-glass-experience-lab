@@ -3,27 +3,6 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS bottom navigation is system-owned and uses five native positions',()=>{
- const tabs=source('app/(main)/_layout.ios.tsx');
- assert.match(tabs,/from 'expo-router\/native-tabs'/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- for(const route of ['today','insights','log','outlook','library'])
-  assert.match(tabs,new RegExp('<NativeTabs\\.Trigger name="'+route+'"'));
- assert.doesNotMatch(tabs,/prominent|nativeChrome|FitmacrosBottomChrome|BottomAccessory/);
- assert.ok(!existsSync('app/(main)/log-food-action.tsx'));
-});
-test('center Log is a system tab action returning before presenting its modal and restores the last screen',()=>{
- const tabs=source('app/(main)/_layout.ios.tsx');
- const log=source('app/(main)/log.tsx');
- const shell=source('src/ui/Shell.tsx');
- assert.match(tabs,/minimizeBehavior="never"/);
- assert.match(log,/logging.openAfterTabReturn\(\)/);
- assert.match(log,/router.replace\(lastRoute\)/);
- assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.match(shell,/<PersistentBottomNav\/>/);
- assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.match(shell,/const visible=Platform.OS!=='ios'&&nav.some/);
-});
 test('FixedModal actions and active Settings native list retain their canonical geometry',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const settings=source('app/settings-hub.tsx');

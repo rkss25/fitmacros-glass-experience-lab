@@ -18,18 +18,7 @@ test('system-blue accents respect light and dark appearances without changing se
   assert.deepEqual(mealColors,meals);
  }finally{applyAppearancePalette(false);}
 });
-test('Apple native bottom selector uses blue system tint with a neutral unselected Plus',()=>{
- const native=source('app/(main)/_layout.ios.tsx');
- assert.match(native,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
- assert.match(native,/<NativeTabs.Trigger name="log"/);
- assert.match(native,/renderingMode="template"/);
- assert.doesNotMatch(native,/navBlue|neutralTint|prominentGlass|BottomAccessory/);
- const shell=source('src/ui/Shell.tsx');
- assert.match(shell,/color:!isAction&&active===item\.route\?colors\.accent:colors\.ink/);
- assert.match(shell,/color:active===item\.route\?colors\.accent:colors\.ink/);
- assert.match(shell,/if\(isAction\)\{logging\.open\(\);return;\}/);
- assert.doesNotMatch(shell,/floating-log-food-button|NativeDetachedLogAction/);
-});
+
 test('date and floating Check use the same blue Liquid Glass accent without changing their geometry',()=>{
  const day=source('src/ui/DayCarousel.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');

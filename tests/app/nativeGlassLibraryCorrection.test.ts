@@ -31,15 +31,7 @@ test('Library rows and empty states have one visual foundation reused by Setting
  assert.match(detail,/icon:'plus'/);
  assert.match(primitives,/>Create<\/Text>/);
 });
-test('Plus modal is not driven by logging.isOpen tab visibility and opens after route restore',()=>{
- const tabs=src('app/(main)/_layout.ios.tsx');
- const route=src('app/(main)/log.tsx');
- const provider=src('src/ui/LoggingModal.tsx');
- assert.doesNotMatch(tabs,/hidden=\{logging.isOpen\}/);
- assert.match(route,/logging.openAfterTabReturn\(\)/);
- assert.match(route,/router.replace\(lastRoute\)/);
- assert.match(provider,/if\(!returnPending\|\|pathname==='\/log'\)return/);
-});
+
 test('native header uses system glass morph and direct system-managed button feedback',()=>{
  const shell=src('src/ui/Shell.tsx');
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');

@@ -7,6 +7,9 @@ description: "Use when adding tokens, components, typography, icons, motion or r
 
 **Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, active engineering/shared UX and latest user approval. Workflow A is the default; Workflow B requires explicit selection.
 
+> **13 November 2026 latest user authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
+
+
 ## Trigger
 Tokens, typography, spacing, buttons, menus, list rows, motion, touch/focus and visual consistency.
 

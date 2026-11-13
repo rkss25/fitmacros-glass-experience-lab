@@ -9,7 +9,7 @@ import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardFill,fixedModalCardSurface} from './tokens';
-import {MatteAction} from './MatteAction';
+import {InsetPressHighlight,MatteAction} from './MatteAction';
 import {sharedListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
@@ -105,12 +105,10 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  // Keep the rectangular row opaque and its separator straight. Round only the
  // temporary moving-row fill INSIDE it; the parent card owns outer corners.
  // The opaque base prevents labels showing through during FLIP transitions.
- const fill=highlight.interpolate({inputRange:[0,1],outputRange:[fixedModalCardFill,colors.modalCardPressed]});
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
   style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,
   transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>
-  <Animated.View pointerEvents="none" style={{position:'absolute',top:1,left:0,right:0,bottom:0,
-   borderRadius:12,backgroundColor:fill}}/>
+  <InsetPressHighlight opacity={highlight} color={colors.modalCardPressed}/>
   {children}
  </Animated.View>;
 }
@@ -191,7 +189,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
      <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><MatteAction grouped kind="row" surface="modal-card" feedback="darken" key={metric}
+      {group.metrics.map((metric,index)=><MatteAction grouped insetPress kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
         normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}

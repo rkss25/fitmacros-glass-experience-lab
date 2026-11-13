@@ -1,3 +1,5 @@
+> **13 November 2026 latest navigation correction:** User-approved four visible native main destinations (Logs, Insights, Library, Outlook) and a detached Plus, mirrored by a four-route fallback capsule and separate Plus. Widget Manager uses the canonical inset pill pressed feedback. This explicit decision supersedes any older five-tab requirements below. The [correction ledger](DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md) records source/QA scope; physical native/browser visual acceptance remains pending.
+
 # Native-first Liquid Glass + shared fitmacros experience: audit and phased plan
 
 ## 12 November 2026 development-first sequencing override

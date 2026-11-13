@@ -3,19 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
-test('SDK 58 native five-position navigation has one system-owned Plus action',()=>{
- const layout=source('app/(main)/_layout.ios.tsx');
- const shell=source('src/ui/Shell.tsx');
- assert.match(layout,/from 'expo-router\/native-tabs'/);
- assert.match(layout,/<NativeTabs tintColor=\{colors\.accent\} minimizeBehavior="never" hidden=\{taskPresented\}>/);
- for(const name of ['today','insights','log','outlook','library'])
-  assert.match(layout,new RegExp('<NativeTabs\\.Trigger name="'+name+'"'));
- assert.equal((layout.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
- assert.doesNotMatch(layout,/prominent|log-food-action|BottomAccessory|NativeGlassTabs/);
- assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.match(source('app/(main)/log.tsx'),/logging.openAfterTabReturn\(\)/);
- assert.match(source('app/(main)/_layout.tsx'),/return <Slot\/>/);
-});
+
 test('SDK 58 versions match the official bundled module map',()=>{
  const {dependencies:d,devDependencies:dev}=JSON.parse(source('package.json'));
  const expected:Record<string,string>={
@@ -57,10 +45,4 @@ test('native metric periods, modal header geometry and four original navigation 
  for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
 });
-test('native Plus action is mounted without a detached tinted layer',()=>{
- const shell=source('src/ui/Shell.tsx');
- const tabs=source('app/(main)/_layout.ios.tsx');
- assert.doesNotMatch(shell,/NativeDetachedLogAction/);
- assert.doesNotMatch(tabs,/prominent|FitmacrosBottomChrome/);
- assert.match(tabs,/colors\.accent/);
-});
+

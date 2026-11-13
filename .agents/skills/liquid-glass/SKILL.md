@@ -7,12 +7,15 @@ description: "Mandatory native-iOS Liquid Glass and shared UI ownership for tabs
 
 **Governing authority:** current user decision -> `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `AGENTS.md`, `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) requires explicit user selection. Never automatically switch workflows.
 
+> **13 November 2026 latest user authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
+
+
 ## Trigger and prerequisites
 Use for native iOS navigation, controls, menus, modal sheets, visual materials, feedback, fallback adaptations or Liquid Glass. Read current real source/consumers at pinned main, the approved role, Apple HIG and Expo UI version-matched component APIs; review screenshots and actual supported native build.
 
 ## Rules and procedure
 1. Native iOS system controls own their natural shapes, Liquid Glass materials, highlight, pressed/selected transitions, menus, context menus, sheets, pickers, native lists, gestures and dismissal. Prefer SwiftUI/UIKit, not custom React Native imitation.
-2. Preserve one genuine five-slot native bottom bar (Logs/Insights/+/Outlook/Library), current functional routes, system graphical dates, compact checked Toggle menus and meaningful Copy/Move actions. Assess system toolbar/control group alternatives before custom header motion.
+2. Preserve one genuine four-destination native bottom bar (Logs/Insights/Library/Outlook) with separate native-glass Plus, current functional routes, system graphical dates, compact checked Toggle menus and meaningful Copy/Move actions. Assess system toolbar/control group alternatives before custom header motion.
 3. On fallback, DO NOT recreate Liquid Glass blur/refraction/halo/bloom/rim dynamics or mandate 1.13x/190ms feedback. Present the **same premium fitmacros application**, keeping branded visuals, same functional structure and PURPOSEFUL ordinary shared screen/data/selection/reorder/press motion.
 4. Never conflate contextual Menu with grouped Settings/Library page lists; two semantic roles can share action data without sharing renderer geometry.
 5. Preserve accessibility, safe area, Reduce Motion and Reduce Transparency; avoid custom backgrounds that obstruct system material; document platform-specific exceptions.

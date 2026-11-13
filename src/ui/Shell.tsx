@@ -20,15 +20,16 @@ import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {NativeNotificationsSheet} from './NativeNotificationsSheet';
+import {NativeDetachedLogAction} from './NativeDetachedLogAction';
+import {LiquidPlusAction} from './LiquidPlusAction';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
- {route:'/log' as const,label:'',Icon:Plus},
- {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
+ {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
 ];
 export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
@@ -100,7 +101,8 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // NativeTabs owns the single unified iOS system bar, including its center Log action.
+ // iOS keeps real system tabs plus one independent native-glass Log action.
+ if(Platform.OS==='ios')return <NativeDetachedLogAction/>;
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
@@ -115,65 +117,63 @@ function NavBar({active}:{active:string}){
  const {scale:navPress,trigger:navDown,release:navUp,cancel:navCancel}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
- const mainWidth=Math.min(560,Math.max(280,width-24));
- const itemWidth=((measured||mainWidth)-6)/5;
- const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
+ const mainWidth=Math.max(0,Math.min(560,width-24));
+ const trackWidth=Math.max(176,mainWidth-72);
+ const itemWidth=((measured||trackWidth)-6)/4;
+ const translateX=position.interpolate({inputRange:[0,3],outputRange:[0,itemWidth*3],extrapolate:'clamp'});
  const navGrowthX=navPress.interpolate({inputRange:[1,1.025],
-  outputRange:[1,1+16/(measured||mainWidth)],extrapolate:'clamp'});
+  outputRange:[1,1+16/(measured||trackWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.025],
   outputRange:[1,1.018],extrapolate:'clamp'});
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
-  {/* The premium capsule and selector are visual-only; their bounce may not
-      move a 44pt target while a finger is pressing it. */}
-  <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
-   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-   style={{width:'100%',maxWidth:560,height:65,
-    transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-   <GlassSurface radius={35} variant="navigation" interactive={false}
-    style={{flex:1,height:65,borderRadius:35}}>
-    <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
-     style={{flex:1,borderRadius:35,overflow:'hidden'}}>
-     <Animated.View testID="bottom-active-indicator" pointerEvents="none"
-      style={{position:'absolute',left:3,top:4,width:itemWidth,height:57,borderRadius:29,
-       transform:[{translateX}]}}>
-      <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
-       style={{flex:1,borderRadius:29}}/>
-     </Animated.View>
-     <View pointerEvents="none" style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-      {nav.map(item=>{
-       const isAction=item.route==='/log';
-       return <View key={item.route} style={{flex:1,height:62,justifyContent:'center',
-        alignItems:'center',gap:1}}>
-        <item.Icon size={isAction?27:24} strokeWidth={isAction?2.7:2.55}
-         color={!isAction&&active===item.route?colors.accent:colors.ink}/>
-        {!isAction&&<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
-         color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>}
-       </View>;
-      })}
+  <View pointerEvents="box-none" style={{width:'100%',maxWidth:560,height:65,
+   flexDirection:'row',alignItems:'center',gap:10}}>
+   <View pointerEvents="box-none" style={{flex:1,height:65}}>
+    {/* Only the four-tab capsule grows; the 44pt hitboxes remain stationary. */}
+    <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
+     accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+     style={{width:'100%',height:65,
+      transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
+     <GlassSurface radius={35} variant="navigation" interactive={false}
+      style={{flex:1,height:65,borderRadius:35}}>
+      <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
+       style={{flex:1,borderRadius:35,overflow:'hidden'}}>
+       <Animated.View testID="bottom-active-indicator" pointerEvents="none"
+        style={{position:'absolute',left:3,top:4,width:itemWidth,height:57,borderRadius:29,
+         transform:[{translateX}]}}>
+        <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
+         style={{flex:1,borderRadius:29}}/>
+       </Animated.View>
+       <View pointerEvents="none" style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
+        {nav.map(item=><View key={item.route} style={{flex:1,height:62,justifyContent:'center',
+         alignItems:'center',gap:1}}>
+         <item.Icon size={24} strokeWidth={2.55}
+          color={active===item.route?colors.accent:colors.ink}/>
+         <Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
+          color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>
+        </View>)}
+       </View>
+      </View>
+     </GlassSurface>
+    </Animated.View>
+    <View testID="bottom-nav-hit-targets" pointerEvents="box-none"
+     style={{position:'absolute',top:0,width:'100%',height:65}}>
+     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
+      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
+       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
+       accessibilityState={{selected:active===item.route}}
+       aria-current={active===item.route?'page':undefined}
+       onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
+       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
+       style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>)}
      </View>
     </View>
-   </GlassSurface>
-  </Animated.View>
-  {/* One stable interaction plane, outside the transformed visual. */}
-  <View testID="bottom-nav-hit-targets" pointerEvents="box-none"
-   style={{position:'absolute',top:0,width:'100%',maxWidth:560,height:65}}>
-   <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-    {nav.map((item,index)=>{
-     const isAction=item.route==='/log';
-     return <Pressable key={item.route} accessibilityRole="button"
-      accessibilityLabel={isAction?'Log food':item.route==='/today'?'Food Log':item.label}
-      accessibilityState={{selected:!isAction&&active===item.route}}
-      aria-current={!isAction&&active===item.route?'page':undefined}
-      onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
-      onPress={()=>{
-       if(isAction){logging.open();return;}
-       motionMove(index);
-       if(active!==item.route)router.replace(item.route);
-      }}
-      style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>;
-    })}
    </View>
+   {/* A true separate action, not a fifth tab or a stretched fifth hit target. */}
+   <LiquidPlusAction size={62} testID="today-log-food" label="Log food" onPress={()=>logging.open()}>
+    <Plus size={27} color="#FFFFFF" strokeWidth={2.6}/>
+   </LiquidPlusAction>
   </View>
  </View>;
 }
