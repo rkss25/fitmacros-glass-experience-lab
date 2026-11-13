@@ -15,7 +15,8 @@ import {usePressPop} from './usePressPop';
 import {motion} from './interactionMotion';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
-import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
+import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
+import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
@@ -187,9 +188,6 @@ const routeActions:Record<string,HeaderAction[]>={
  '/outlook':['configure'],
  '/library':['create']
 };
-const PILL_WIDTH=158;
-// One slot is a true 44pt circle; grouped slots share 6pt end padding and 7pt gaps.
-const headerPillWidth=(count:number)=>count===1?44:count===3?PILL_WIDTH:count*44+Math.max(0,count-1)*7+12;
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,subscribeHeader,registerDismissRecovery}:{
  getHeader:(route:string)=>HeaderConfig|undefined;
@@ -246,10 +244,11 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  }
  const menuOpen=!showNativeActionGlass&&menuState.route===pathname&&menuState.open;
  const [,refreshHeaderActions]=useState(0);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   const notify=()=>refreshHeaderActions(value=>value+1);
   const unsubscribe=subscribeHeader(notify);
-  // The screen may register before this sibling installs its listener.
+  // Install the subscription before the native Menu can paint: the screen
+  // may already have registered its first set of actions this commit.
   notify();
   return unsubscribe;
  },[subscribeHeader]);
@@ -302,7 +301,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  };
 
  const right=wide?Math.max(30,(width-244-1160)/2+30):spacing.screen;
- const buttonStyle={width:44,height:44,borderRadius:22,justifyContent:'center' as const,alignItems:'center' as const};
+ const buttonStyle={width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE,borderRadius:HEADER_ACTION_SIZE/2,justifyContent:'center' as const,alignItems:'center' as const};
  const allButtons:{action:HeaderAction;label:string;Icon:LucideIcon}[]=[
   {action:'share',label:'Share',Icon:ShareIcon},
   {action:'notifications',label:'Notifications',Icon:Bell},
@@ -318,7 +317,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const renderHeaderGlyph=({action,Icon}:{action:HeaderAction;Icon:LucideIcon})=>
   <View key={action} testID={'header-press-region-'+action} pointerEvents="none"
    style={buttonStyle}>
-   <Icon color={colors.ink} size={21} strokeWidth={2.35}/>
+   <HeaderActionGlyph Icon={Icon}/>
   </View>;
  const renderButton=({action,label}:{action:HeaderAction;label:string})=>
   <Pressable key={action} accessibilityRole="button" accessibilityLabel={label}
@@ -359,7 +358,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  </>);
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
-  <Animated.View testID="header-action-pill" pointerEvents="auto"
+  <Animated.View testID="header-action-pill" pointerEvents={showNativeActionGlass?'box-none':'auto'}
    onLayout={event=>publishHeaderPillBounds(event.nativeEvent.layout.y,event.nativeEvent.layout.height)}
    style={[{position:'absolute',top:Math.max(insets.top,8)+centeredHeaderOffset(MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT)-(Platform.OS==='ios'?6:0),
    right,width:showNativeActionGlass?209:glassWidth,height:HEADER_ACTION_PILL_HEIGHT,
@@ -381,8 +380,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
        <View style={{width:'100%',height:HEADER_ACTION_PILL_HEIGHT,
         borderRadius:HEADER_ACTION_PILL_HEIGHT/2,overflow:'hidden'}}>
         <Animated.View pointerEvents="none" style={{position:'absolute',right:0,top:0,
-         flexDirection:'row',gap:actions.length===1?0:7,
-         paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
+         flexDirection:'row',gap:actions.length===1?0:HEADER_ACTION_GAP,
+         paddingHorizontal:actions.length===1?0:HEADER_ACTION_GROUP_INSET,height:HEADER_ACTION_PILL_HEIGHT,
          width:pillWidth,opacity:actionOpacity,
          alignItems:'center',justifyContent:'center'}}>
          {buttons.map(renderHeaderGlyph)}
@@ -395,8 +394,8 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
       style={{position:'absolute',left:0,right:0,top:0,
        height:HEADER_ACTION_PILL_HEIGHT,overflow:'hidden'}}>
       <View pointerEvents="box-none" style={{position:'absolute',right:0,top:0,
-       flexDirection:'row',gap:actions.length===1?0:7,
-       paddingHorizontal:actions.length===1?0:6,height:HEADER_ACTION_PILL_HEIGHT,
+       flexDirection:'row',gap:actions.length===1?0:HEADER_ACTION_GAP,
+       paddingHorizontal:actions.length===1?0:HEADER_ACTION_GROUP_INSET,height:HEADER_ACTION_PILL_HEIGHT,
        width:pillWidth,alignItems:'center',justifyContent:'center'}}>
        {buttons.map(renderButton)}
       </View>
@@ -455,7 +454,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   latestHeader.current={onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions};
  });
  const registrationKey=headerRegistrationKey(shareText,menuActions);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(!registerHeader)return;
   const snapshot=latestHeader.current;
   return registerHeader(route,{

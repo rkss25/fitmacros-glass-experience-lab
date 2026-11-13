@@ -3,6 +3,21 @@ import {useSyncExternalStore} from 'react';
 /** Shared vertical geometry for major-screen chrome on every platform. */
 export const MAIN_SCREEN_HEADER_HEIGHT=74;
 export const HEADER_ACTION_PILL_HEIGHT=44;
+/** Shared icon and slot anatomy for main and secondary headers.
+ * The native capsule renders with SwiftUI and fixed page actions render with
+ * GlassControl, but all have the same 44pt target and Lucide optical box.
+ */
+export const HEADER_ACTION_SIZE=HEADER_ACTION_PILL_HEIGHT;
+export const HEADER_ACTION_GAP=7;
+export const HEADER_ACTION_GROUP_INSET=6;
+export const HEADER_ACTION_ICON_SIZE=22;
+export const HEADER_ACTION_ICON_STROKE=2.35;
+export function headerPillWidth(count:number){
+ if(!Number.isFinite(count)||count<=0)return 0;
+ const n=Math.floor(count);
+ return n===1?HEADER_ACTION_SIZE:
+  n*HEADER_ACTION_SIZE+(n-1)*HEADER_ACTION_GAP+2*HEADER_ACTION_GROUP_INSET;
+}
 export function centeredHeaderOffset(rowHeight:number,controlHeight:number){
  if(!Number.isFinite(rowHeight)||!Number.isFinite(controlHeight))return 0;
  return Math.max(0,(rowHeight-controlHeight)/2);

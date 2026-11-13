@@ -70,7 +70,7 @@ test('native sheet/header migration blockers remain protected until physical-dev
  const root=source('app/_layout.tsx');
  assert.match(root,/<Stack screenOptions=\{\{headerShown:false/);
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(shell,/const PILL_WIDTH=158/);
+ assert.match(shell,/headerPillWidth\(actions\.length\)/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
  assert.match(modal,/maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(modal,/onDismiss=\{Platform\.OS==='ios'\?reportDismiss:undefined\}/);
