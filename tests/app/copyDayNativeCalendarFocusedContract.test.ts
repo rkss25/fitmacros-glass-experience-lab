@@ -58,6 +58,6 @@ test('Go to Date remains draft-only and Clear Day uses shared deletion controls'
  assert.match(today,/<FloatingModal visible=\{clearDayOpen\} title="Clear Day"/);
  assert.match(today,/<ConfirmationActions/);
  assert.match(today,/confirmLabel="Clear Day"/);
- assert.match(src('src/ui/ModalPresentation.tsx'),/<ConfirmationActions message="Your unsaved changes will be lost\."/);
+ assert.match(src('src/ui/ModalPresentation.tsx'),/<ConfirmationActions visible=\{discard&&visible\}/);
  assert.doesNotMatch(today,/backgroundColor:colors.danger/);
 });

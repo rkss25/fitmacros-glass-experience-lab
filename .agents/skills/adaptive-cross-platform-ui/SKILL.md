@@ -2,6 +2,8 @@
 name: adaptive-cross-platform-ui
 description: "Use for any destination on desktop, mobile browser, PWA, iOS or Android."
 ---
+
+> **13 Nov 2026 Phase 3 shared native-modal authority:** [Phase 3 implementation and pending iPhone checks](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE3_2026-11-13.md). `ModalPresentation.FixedModal` is the only Notifications/tasks fixed-sheet renderer; compact bodies measure intrinsic content under a viewport cap while full-height task forms still scroll. Fixed and Go to Date calendar floating headers reuse `ModalActionGlyph` and `HEADER_ACTION_SIZE` without changing native `GlassControl` material/feedback. One native `NativeValueMenu` within `MealChoiceField` owns Source/Destination trigger dimensions and selection; shared `ConfirmationActions` owns gated destructive actions with pending button behavior. Do not introduce per-screen modal/confirmation clones or treat web builds as Swift/UI visual PASS.
 > **13 Nov 2026 native correction (supersedes historical four+detached approval):** The latest source target is one authentic Apple-owned five-position `NativeTabs` bar (Logs / Insights / center Log action / Library / Outlook), with no overlapping floating Plus. Fallback shares five structural slots but not Apple glass imitation. Native menu SF icons are only semantic adapters, not glyph-identical Lucide assets; verify and seek explicit visual acceptance. Swift calendar day states, wheels/range, shared FixedModal Notifications, and NativeValueMenu/MealChoiceField require new iPhone build/evidence. See [Phase 1 corrective contract](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md). Do not infer device PASS from web source/build.
 
 

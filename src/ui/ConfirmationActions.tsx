@@ -15,25 +15,42 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
 }){
  const gate=useRef(createSubmissionGate());
  const [error,setError]=useState('');
+ const [pending,setPending]=useState(false);
+ const generation=useRef(0);
+ const [lastVisible,setLastVisible]=useState(visible);
+ // Clear presentation-only feedback before the reopened dialog is painted.
+ // React's guarded render-time state synchronization avoids an effect flicker.
+ if(lastVisible!==visible){
+  setLastVisible(visible);
+  setError('');
+  setPending(false);
+ }
  useEffect(()=>{
+  // Any late promise from an older opening is ignored by its generation.
+  generation.current+=1;
   if(visible)gate.current=createSubmissionGate();
  },[visible]);
  const confirm=()=>{
+  if(!visible||gate.current.locked)return;
+  const request=generation.current;
+  setPending(true);
   setError('');
   void gate.current.run(onConfirm).catch(()=>{
-   setError('The action could not be completed. Please try again.');
+   if(generation.current===request)setError('The action could not be completed. Please try again.');
+  }).finally(()=>{
+   if(generation.current===request)setPending(false);
   });
  };
  return <View style={{gap:spacing.base}}>
   <Text style={{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>
   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
   <View style={{flexDirection:'row',gap:spacing.sm}}>
-   <MatteAction label={cancelLabel} kind="confirmation" feedback="lighten"
-    onPress={()=>{setError('');onCancel();}} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
+   <MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending}
+    onPress={()=>{if(gate.current.locked)return;setError('');onCancel();}} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
     <Text style={{...textRoles.confirmationAction,color:colors.ink}}>{cancelLabel}</Text>
    </MatteAction>
-   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten"
+   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending}
     onPress={confirm} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
     <Text style={{...textRoles.confirmationAction,color:colors.danger}}>{confirmLabel}</Text>

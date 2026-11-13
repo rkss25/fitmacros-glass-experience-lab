@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -29,6 +29,18 @@ function useKeyboardHeight(enabled:boolean){
   return ()=>{show.remove();hide.remove();viewport?.removeEventListener('resize',measure);viewport?.removeEventListener('scroll',measure);};
  },[enabled]);
  return height;
+}
+/** One icon vocabulary for the shared FixedModal and calendar FloatingModal.
+ * Outer glass/button ownership and native platform feedback are unchanged.
+ */
+function ModalActionGlyph({role,disabled=false}:{role:'close'|'confirm'|'share'|'erase';disabled?:boolean}){
+ const ink=disabled?colors.quiet:colors.ink;
+ switch(role){
+  case 'close':return <X color={ink} size={22} strokeWidth={2.35}/>;
+  case 'confirm':return <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>;
+  case 'share':return <ShareIcon color={ink} size={22} strokeWidth={2.35}/>;
+  case 'erase':return <Eraser color={ink} size={22} strokeWidth={2.35}/>;
+ }
 }
 type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
@@ -167,9 +179,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
  const calendarHeaderHeight=60;
  const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
- const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,44,calendarHeaderTopPadding);
+ const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,HEADER_ACTION_SIZE,calendarHeaderTopPadding);
  const calendarHeaderInset=modalHeaderSideInset(calendarRadius,
-  calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,44,
+  calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,HEADER_ACTION_SIZE,
   calendarHeaderTopPadding+calendarHeaderVertical.top);
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
@@ -191,14 +203,14 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
        paddingTop:calendarHeaderVertical.top,paddingBottom:calendarHeaderVertical.bottom,
       alignItems:'center',justifyContent:'space-between',gap:10}}>
       <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
-       style={{width:44,height:44}}><X color={colors.ink} size={21}/></GlassControl>
+       style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><ModalActionGlyph role="close"/></GlassControl>
       <Text accessibilityRole="header" numberOfLines={1}
        style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
       {onConfirm?<GlassControl variant="solidAccent" testID="floating-calendar-confirm"
        label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm} holdPreview={false}
-       style={{width:44,height:44}}>
-       <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>
-      </GlassControl>:<View style={{width:44,height:44}}/>}
+       style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+       <ModalActionGlyph role="confirm"/>
+      </GlassControl>:<View style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}/>}
      </View>
      <View testID="go-to-date-calendar-content">{children}</View>
     </View>
@@ -279,6 +291,13 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  const [lastVisible,setLastVisible]=useState(visible);
  const dismissalPending=useRef(false),dismissalNotified=useRef(false);
  const [blurOffset,setBlurOffset]=useState(0);
+ // Only explicitly compact fixed sheets (Notifications) measure their actual
+ // intrinsic body. Other task sheets retain their full-height scrolling role.
+ const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
+ const onCompactBodyLayout=(nextHeight:number)=>{
+  if(contentHeightHint===undefined||!Number.isFinite(nextHeight)||nextHeight<=0)return;
+  setMeasuredCompactHeight(previous=>previous!==null&&Math.abs(previous-nextHeight)<1?previous:nextHeight);
+ };
  // React-recommended guarded prop/state synchronization during render:
  // mount immediately on reopen; leave mounted while the exit animation completes.
  if(lastVisible!==visible){
@@ -316,10 +335,11 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  // the safe-area minimum keeps it below the Dynamic Island or camera cutout.
  const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
  const maximumSheetHeight=Math.max(0,usable-modalTop);
+ const compactBodyHeight=measuredCompactHeight??contentHeightHint??0;
  const sheetHeight=contentHeightHint===undefined?maximumSheetHeight:
-  Math.min(maximumSheetHeight,Math.max(310,Math.ceil(contentHeightHint)+
+  Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
    (Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT)+
-   Math.max(insets.bottom,8)+spacing.md));
+   16+Math.max(insets.bottom,8)+spacing.lg));
  const topRadius=radii.fixedModalTop;
  useEffect(()=>{
   if(!mounted)return;
@@ -370,7 +390,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
  }),[drag,scrollAtTop,dismiss,reduceMotion]);
  const action=rightAction??(onConfirm?'check':'none');
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
- const headerActionSize=44;
+ const headerActionSize=HEADER_ACTION_SIZE;
  // Align the existing 68pt fallback/78pt native row without changing its
  // height or the sheet's absolute, measured cover position.
  const headerVertical=modalHeaderVerticalPadding(Platform.OS==='ios',headerHeight,headerActionSize);
@@ -411,7 +431,8 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
       }}
       contentContainerStyle={{paddingHorizontal:spacing.screen,
        paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
-       paddingTop:contentInset,flexGrow:1}}>{children}</ScrollView>:
+       paddingTop:contentInset,...(contentHeightHint===undefined?{flexGrow:1}:{})}}>{contentHeightHint===undefined?
+       children:<View onLayout={event=>onCompactBodyLayout(event.nativeEvent.layout.height)}>{children}</View>}</ScrollView>:
       <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:Math.max(insets.bottom,8)+spacing.sm,paddingTop:contentInset}}>{children}</View>}
      <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
       <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight+16:headerHeight+28}
@@ -423,17 +444,17 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
         paddingTop:headerVertical.top,paddingBottom:headerVertical.bottom,
        paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
        <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
-        <X color={colors.ink} size={21}/>
+        <ModalActionGlyph role="close"/>
        </GlassControl>
        <Animated.Text {...pan.panHandlers} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm} holdPreview={false}
         disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}>
-        <Check size={23} strokeWidth={2.6} color="#FFFFFF"/>
+        <ModalActionGlyph role="confirm"/>
        </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare} holdPreview={false}
-        style={{width:headerActionSize,height:headerActionSize}}><ShareIcon size={21} color={colors.ink}/></GlassControl>:
-        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}><Eraser size={22} color={eraseDisabled?colors.quiet:colors.ink}/></GlassControl>:
+        style={{width:headerActionSize,height:headerActionSize}}><ModalActionGlyph role="share"/></GlassControl>:
+        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}><ModalActionGlyph role="erase" disabled={eraseDisabled}/></GlassControl>:
         <View style={{width:headerActionSize,height:headerActionSize}}/>}
       </View>
      </View>

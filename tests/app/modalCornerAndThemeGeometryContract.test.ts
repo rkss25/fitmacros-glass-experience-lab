@@ -44,15 +44,15 @@ test('both modal X and Check controls have mirrored insets and 44-point touch ge
  assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
  assert.match(modal,/modalHeaderVerticalPadding\(Platform\.OS==='ios',headerHeight,headerActionSize\)/);
  assert.match(modal,/headerHeight-headerVertical\.top-headerVertical\.bottom,headerActionSize,headerVertical\.top/);
- assert.match(modal,/modalHeaderVerticalPadding\(Platform\.OS==='ios',calendarHeaderHeight,44,calendarHeaderTopPadding\)/);
- assert.match(modal,/calendarHeaderHeight-calendarHeaderVertical\.top-calendarHeaderVertical\.bottom,44/);
+ assert.match(modal,/modalHeaderVerticalPadding\(Platform\.OS==='ios',calendarHeaderHeight,HEADER_ACTION_SIZE,calendarHeaderTopPadding\)/);
+ assert.match(modal,/calendarHeaderHeight-calendarHeaderVertical\.top-calendarHeaderVertical\.bottom,HEADER_ACTION_SIZE/);
  assert.match(modal,/paddingTop:headerVertical\.top,paddingBottom:headerVertical\.bottom/);
  assert.match(modal,/paddingTop:calendarHeaderVertical\.top,paddingBottom:calendarHeaderVertical\.bottom/);
  assert.match(modal,/const calendarHeaderHeight=60/);
  // Both shell heights and the measured fixed-sheet top remain unchanged.
  // Previous corrective typecheck failure: dimensions must be declared before inset.
  const rowDeclaration=modal.indexOf("const headerHeight=Platform.OS");
- const sizeDeclaration=modal.indexOf("const headerActionSize=44");
+ const sizeDeclaration=modal.indexOf("const headerActionSize=HEADER_ACTION_SIZE");
  const insetDeclaration=modal.indexOf("const headerSideInset=modalHeaderSideInset(");
  assert.ok(rowDeclaration>=0&&sizeDeclaration>=0&&insetDeclaration>=0);
  assert.ok(rowDeclaration<insetDeclaration&&sizeDeclaration<insetDeclaration,
@@ -60,11 +60,11 @@ test('both modal X and Check controls have mirrored insets and 44-point touch ge
  assert.match(modal,/calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING/);
  assert.match(modal,/paddingTop:calendarHeaderTopPadding/);
  assert.match(modal,/paddingHorizontal:calendarHeaderInset/);
- assert.match(modal,/const headerActionSize=44/);
+ assert.match(modal,/const headerActionSize=HEADER_ACTION_SIZE/);
  assert.match(modal,/holdPreview=\{false\}/);
  assert.match(source('src/ui/GlassSurface.tsx'),/holdPreview\?:boolean/);
  assert.match(modal,/style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- assert.match(modal,/style=\{\{width:44,height:44\}\}/);
+ assert.match(modal,/style=\{\{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE\}\}/);
 });
 
 test('only modal shells have native Apple continuous corners; fallback and cards remain circular',()=>{

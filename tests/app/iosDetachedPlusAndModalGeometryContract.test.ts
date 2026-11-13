@@ -19,7 +19,7 @@ test('FixedModal actions and active Settings native list retain their canonical 
  assert.match(settings,/<NativeGroupedList sections=\{moreNavigationSections\.map/);
  assert.match(settings,/<MoreSheetContent onNavigate=\{navigate\}/);
  assert.match(modal,/height:headerHeight,flexDirection:'row',alignItems:'center'/);
- assert.match(modal,/headerActionSize=44;/);
+ assert.match(modal,/headerActionSize=HEADER_ACTION_SIZE;/);
  assert.match(surface,/<GlassView/);
  assert.match(surface,/isInteractive=\{interactive\}/);
  assert.match(surface,/tintColor=\{nativeTint\}/);
