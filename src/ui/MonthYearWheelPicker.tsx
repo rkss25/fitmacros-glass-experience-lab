@@ -2,10 +2,10 @@ import {useEffect,useRef,useState} from 'react';
 import {Platform,Pressable,ScrollView,Text,View,type NativeSyntheticEvent,type NativeScrollEvent} from 'react-native';
 import {useReducedMotion} from './motionPreference';
 import {colors,flatSelectionColor,spacing} from './tokens';
+import {calendarBounds,clampCalendarMonth,wheelIndexAt} from './monthCalendarMath';
 
-/** Shared fallback month/year chooser. The iOS app retains its genuine UIKit
- * graphical calendar; web/PWA/Android use the same selection interaction
- * without opening a numeric keyboard or a second date editor.
+/** Shared fallback month/year chooser for web, Android and older unlinked
+ * iOS binaries. New native builds use SwiftUI's real .wheel Picker.
  */
 export const MONTH_LABELS=['January','February','March','April','May','June',
  'July','August','September','October','November','December'] as const;
@@ -20,7 +20,7 @@ type WheelProps={
  category:'Month'|'Year';
  onChange:(value:number)=>void;
 };
-const clamp=(index:number,length:number)=>Math.max(0,Math.min(length-1,index));
+
 
 function WheelColumn({values,selected,label,category,onChange}:WheelProps){
  const scroll=useRef<ScrollView>(null);
@@ -31,9 +31,16 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
  const initialIndex=Math.max(0,values.indexOf(selected));
  const visualIndex=useRef(initialIndex);
  const [active,setActive]=useState(initialIndex);
+ const [lastSelected,setLastSelected]=useState(selected);
+ if(lastSelected!==selected){
+  setLastSelected(selected);
+  setActive(Math.max(0,values.indexOf(selected)));
+ }
  const initialized=useRef(false);
  const reduceMotion=useReducedMotion();
- const indexAt=(offset:number)=>clamp(Math.round(Math.max(0,offset)/ROW),Math.max(0,values.length-1));
+ // clamp() expects the ARRAY LENGTH, not its final index. Passing length-1
+ // previously made the final year/month unreachable by scrolling.
+ const indexAt=(offset:number)=>wheelIndexAt(offset,ROW,values.length);
  const viewAt=(index:number,animated:boolean)=>{
   scroll.current?.scrollTo({x:0,y:index*ROW,animated});
  };
@@ -135,16 +142,18 @@ export function MonthYearWheelPicker({value,onChange,minMonth,maxMonth}:{
 }){
  const year=Number(value.slice(0,4)),month=Number(value.slice(5,7));
  const monthCode=(y:number,m:number)=>String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0');
- const years=YEARS.filter(y=>(!minMonth||y>=Number(minMonth.slice(0,4)))&&
-  (!maxMonth||y<=Number(maxMonth.slice(0,4))));
+ const bounds=calendarBounds(minMonth?minMonth+'-01':undefined,
+  maxMonth?maxMonth+'-01':undefined);
+ const years=YEARS.filter(y=>y>=Number(bounds.minMonth.slice(0,4))&&
+  y<=Number(bounds.maxMonth.slice(0,4)));
  const months=MONTHS.filter(m=>{
   const candidate=monthCode(year,m);
-  return (!minMonth||candidate>=minMonth)&&(!maxMonth||candidate<=maxMonth);
+  return candidate>=bounds.minMonth&&candidate<=bounds.maxMonth;
  });
- const asMonth=(m:number)=>onChange(monthCode(year,m));
+ const asMonth=(m:number)=>onChange(clampCalendarMonth(monthCode(year,m),bounds.minMonth,bounds.maxMonth));
  const asYear=(y:number)=>{
   const candidate=monthCode(y,month);
-  onChange(minMonth&&candidate<minMonth?minMonth:maxMonth&&candidate>maxMonth?maxMonth:candidate);
+  onChange(clampCalendarMonth(candidate,bounds.minMonth,bounds.maxMonth));
  };
  return <View testID="calendar-month-year-wheel-picker"
   style={{height:260,flexDirection:'row',gap:spacing.base,paddingHorizontal:spacing.sm,

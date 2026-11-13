@@ -119,13 +119,13 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     </FlatIconAction>}
    </View>
    <View style={{flexDirection:'row',alignItems:'center',gap:18,marginBottom:15}}>
-    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} grouped kind="row" feedback="darken"
+    {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} kind="text" immediate
      label={'Filter '+option} accessibilityState={{selected:filter===option}}
      onPress={()=>{setFilter(option);setLimit(30);}}
      style={{minHeight:44,justifyContent:'center',borderBottomWidth:filter===option?2:0,
       borderBottomColor:colors.accent}}>
      <Text style={{fontSize:13,color:filter===option?colors.accent:colors.muted,
-      fontWeight:filter===option?'700':'500'}}>{option}</Text>
+      fontWeight:'500'}}>{option}</Text>
     </MatteAction>)}
    </View>
   </View>:<View style={{gap:10,marginBottom:18}}>
@@ -136,7 +136,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    <Text style={{fontSize:12,color:colors.muted}}>Offline verified UPC lookup. Camera and online services are not connected.</Text>
   </View>}
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:11}}>
-   <Text style={{fontSize:15,fontWeight:'700',color:colors.ink}}>
+   <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
     {mode==='barcode'?'Barcode match':query?'Search results':'Suggested foods'}
    </Text>
    {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
@@ -174,12 +174,12 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
       <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
       <Field label={activeUnit==='mL'?'Volume (mL)':'Weight (g)'} value={grams} onChangeText={setGrams}
        keyboardType="decimal-pad" testID="serving-grams"/>
-      <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Meal</Text>
+      <Text style={{fontSize:13,fontWeight:'500',color:colors.ink}}>Meal</Text>
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
        {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
       </View>
       <View style={{backgroundColor:fixedModalCardFill,borderRadius:radii.listRow,padding:16,gap:11}}>
-       <Text style={{fontSize:13,fontWeight:'700',color:colors.ink}}>Nutrition for this amount</Text>
+       <Text style={{fontSize:13,fontWeight:'500',color:colors.ink}}>Nutrition for this amount</Text>
        <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
         {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>
          <Text style={{fontSize:11,color:colors.muted}}>
@@ -191,7 +191,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
        </View>
       </View>
       {selected&&enteredGrams>0&&Number.isFinite(enteredGrams)&&<View style={{gap:10}}>
-       <MatteAction kind="row" immediate label="View all 37 nutrients"
+       <MatteAction kind="text" immediate label="View all 37 nutrients"
         accessibilityState={{expanded:showFacts}}
         onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
         alignItems:'center',justifyContent:'space-between'}}>

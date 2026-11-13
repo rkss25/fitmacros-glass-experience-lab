@@ -2,6 +2,7 @@ import React,{useState} from 'react';
 import {Text,View} from 'react-native';
 import {ChevronDown} from 'lucide-react-native';
 import {dateKey} from '../domain/logic';
+import {isRealCalendarDay} from './monthCalendarMath';
 import {MatteAction} from './MatteAction';
 import {FloatingModal} from './ModalPresentation';
 import {DateOfBirthPicker} from './DateOfBirthPicker';
@@ -21,7 +22,7 @@ export function DateOfBirthField({value,onChange,label='Date of Birth',testID}:{
 }){
  const [open,setOpen]=useState(false),[draft,setDraft]=useState(value),[epoch,setEpoch]=useState(0);
  const {minDay,maxDay}=bounds();
- const valid=(date:string)=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=minDay&&date<=maxDay;
+ const valid=(date:string)=>isRealCalendarDay(date)&&date>=minDay&&date<=maxDay;
  const openPicker=()=>{
   setDraft(valid(value)?value:maxDay);
   setEpoch(n=>n+1);

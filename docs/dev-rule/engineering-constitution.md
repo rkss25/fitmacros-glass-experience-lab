@@ -1,3 +1,5 @@
+> **CURRENT 13 NOV 2026 NEW CORRECTIVE SOURCE AUTHORITY:** Phases 1–6 have a combined source checkpoint: Apple-owned five-position native tab bar, shared headers/menu/calendar/fixed-modal/forms/confirmation, native day-grid/accessible controls and premium fallback. Reject obsolete four+detached Plus assertions as historical; retain their chronology only. The implementation remains **UNTESTED on a rebuilt iPhone** and needs the 36-finding integrated screenshot/device/user acceptance campaign. [Phase 4–6 source completion](../IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) · [36-ID acceptance ledger](../IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md).
+
 # Glass Lab engineering alignment
 
 This path is the existing shared prerequisite of the two byte-for-byte unchanged upstream delivery skills: [Workflow A](../../.agents/skills/github-direct-main-delivery/SKILL.md) (default) and [Workflow B](../../.agents/skills/github-connected-local-delivery/SKILL.md) (explicit user opt-in), both copied from `rkss25/fitmacros-prod`.

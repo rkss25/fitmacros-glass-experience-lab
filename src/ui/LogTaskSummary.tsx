@@ -30,7 +30,7 @@ export function LogTaskTotal({entries,subtitle,onExpand}:{entries:LogEntry[];sub
   <View style={{minHeight:40,flexDirection:'row',alignItems:'center',
    justifyContent:'space-between',gap:8}}>
    <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>Total</Text>
-   <MatteAction label={expanded?'Collapse Total':'Expand Total'} kind="row" immediate
+   <MatteAction label={expanded?'Collapse Total':'Expand Total'} kind="text" immediate
     accessibilityState={{expanded}} onPress={toggle}
     style={{minHeight:40,paddingHorizontal:4,justifyContent:'center',
      flexDirection:'row',alignItems:'center',gap:5}}>

@@ -37,7 +37,7 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
    {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?
-   <ChevronRight size={19} color={colors.ink} opacity={.72}/>:
+   <ChevronRight size={19} color={colors.ink} opacity={.9}/>:
    trailing||null}
  </MatteAction>;
 }
@@ -48,7 +48,7 @@ export function ListEmptyState({title,description,Icon,onCreate}:{
  return <View testID="shared-list-empty-state" style={{flex:1,minHeight:390,
   alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:15}}>
   <Icon size={47} strokeWidth={1.8} color={colors.muted}/>
-  <Text accessibilityRole="header" style={{fontSize:22,fontWeight:'700',color:colors.ink,
+  <Text accessibilityRole="header" style={{fontSize:22,fontWeight:'600',color:colors.ink,
    textAlign:'center'}}>{title}</Text>
   <Text style={{fontSize:16,lineHeight:23,color:colors.muted,textAlign:'center',
    maxWidth:340,marginTop:-6}}>{description}</Text>

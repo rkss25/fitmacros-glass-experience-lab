@@ -1,7 +1,7 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listRowInsets,alignmentGuide} from '@expo/ui/swift-ui/modifiers';
+import {font,foregroundColor,listStyle,listRowInsets,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -25,7 +25,8 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
      return <Button key={row.key} onPress={row.onPress}
       modifiers={[
        listRowInsets({top:12,bottom:12,leading:16,trailing:16}),
-       alignmentGuide('listRowSeparatorLeading',0)
+       alignmentGuide('listRowSeparatorLeading',0),
+       accessibilityLabel(row.subtitle ? row.title + ", " + row.subtitle : row.title)
       ]}>
       <HStack spacing={13}>
        {RowIcon?<RNHostView matchContents>
@@ -40,7 +41,7 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
         {row.subtitle?<SwiftText modifiers={[font({textStyle:'footnote',weight:'regular'}),foregroundColor(colors.muted)]}>{row.subtitle}</SwiftText>:null}
        </VStack>
        <Spacer/>
-       <Image systemName="chevron.right" size={13} color={colors.quiet}/>
+       <Image systemName="chevron.right" size={13} color={colors.ink}/>
       </HStack>
      </Button>;
     })}
