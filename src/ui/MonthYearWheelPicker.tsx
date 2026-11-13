@@ -64,7 +64,7 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
   show(index*ROW);
   viewAt(index,!reduceMotion);
   const value=values[index];
-  if(value!==selected)onChange(value);
+  if(value!==undefined&&value!==selected)onChange(value);
  };
  const onScroll=(event:NativeSyntheticEvent<NativeScrollEvent>)=>{
   const offset=event.nativeEvent.contentOffset.y;
