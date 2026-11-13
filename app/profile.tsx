@@ -8,6 +8,7 @@ import {bmrSexChoices,settingsActivityChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 import {colors} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
+import {DateOfBirthField} from '../src/ui/DateOfBirthField';
 
 function Info({label,value}:{label:string;value:string}){
  return <View style={{minHeight:47,justifyContent:'center',gap:4}}>
@@ -35,7 +36,7 @@ export default function Profile(){
   catch(e){setError(e instanceof Error?e.message:'Could not save your profile.');}
  };
  const action=(section:string,open:boolean,toggle:()=>void)=>(
-  <MatteAction kind="row" immediate label={(open?'Done editing ':'Edit ')+section}
+  <MatteAction kind="text" immediate label={(open?'Done editing ':'Edit ')+section}
    onPress={toggle} style={{minWidth:44,minHeight:44,borderRadius:12,
     paddingHorizontal:8,alignItems:'center',justifyContent:'center'}}>
    <Text style={{color:colors.accent,fontSize:14,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
@@ -52,8 +53,7 @@ export default function Profile(){
    </View>
    {personal?<>
     <Field label="Name" value={draft.name??''} onChangeText={v=>update('name',v)}/>
-    <Field label="Date of Birth (YYYY-MM-DD)" value={draft.birthday}
-     onChangeText={v=>update('birthday',v)} autoCapitalize="none"/>
+    <DateOfBirthField value={draft.birthday} onChange={v=>update('birthday',v)}/>
     <FormGroupLabel>BMR Calculation Sex</FormGroupLabel>
     <ChoiceOptions options={bmrSexChoices} selected={draft.bmrCalculationSex} wrap={false}
      onChange={v=>update('bmrCalculationSex',v)}/>

@@ -25,6 +25,8 @@ const clamp=(index:number,length:number)=>Math.max(0,Math.min(length-1,index));
 function WheelColumn({values,selected,label,category,onChange}:WheelProps){
  const scroll=useRef<ScrollView>(null);
  const idle=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const programmatic=useRef(false);
+ const programmaticTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  const [ready,setReady]=useState(false);
  const initialIndex=Math.max(0,values.indexOf(selected));
  const visualIndex=useRef(initialIndex);
@@ -44,7 +46,8 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
   // external changes may reposition the wheel without a render cascade.
   if(initialized.current)scroll.current?.scrollTo({x:0,y:index*ROW,animated:false});
  },[selected,values]);
- useEffect(()=>()=>{if(idle.current)clearTimeout(idle.current);},[]);
+ useEffect(()=>()=>{if(idle.current)clearTimeout(idle.current);
+  if(programmaticTimer.current)clearTimeout(programmaticTimer.current);},[]);
  const initialize=()=>{
   if(initialized.current)return;
   initialized.current=true;
@@ -70,7 +73,7 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
   const offset=event.nativeEvent.contentOffset.y;
   show(offset);
   // Wheel scrolling has no reliable mousewheel-end callback on RN Web.
-  if(Platform.OS==='web'){
+  if(Platform.OS==='web'&&!programmatic.current){
    if(idle.current)clearTimeout(idle.current);
    idle.current=setTimeout(()=>commit(offset),140);
   }
@@ -80,21 +83,22 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
    fontWeight:'500',color:colors.muted}}>{category}</Text>
   <View style={{height:ROW*VISIBLE,overflow:'hidden'}}>
    <View pointerEvents="none" style={{position:'absolute',zIndex:0,
-    left:2,right:2,top:ROW*2,height:ROW,borderRadius:11,
-    backgroundColor:flatSelectionColor,
-    borderTopWidth:1,borderBottomWidth:1,borderColor:colors.line}}/>
+    left:2,right:2,top:ROW*2,height:ROW,borderRadius:ROW/2,
+    backgroundColor:flatSelectionColor}}/>
    <ScrollView ref={scroll} testID={'calendar-'+category.toLowerCase()+'-wheel'}
     style={{flex:1,opacity:ready?1:0}}
     nestedScrollEnabled showsVerticalScrollIndicator={false}
     snapToInterval={ROW} decelerationRate="fast"
     scrollEventThrottle={32} keyboardShouldPersistTaps="always"
     onContentSizeChange={initialize}
+    onScrollBeginDrag={()=>{programmatic.current=false;
+     if(programmaticTimer.current){clearTimeout(programmaticTimer.current);programmaticTimer.current=null;}}}
     onLayout={()=>{if(Platform.OS==='web'&&!initialized.current)requestAnimationFrame(initialize);}}
     onScroll={onScroll}
-    onMomentumScrollEnd={event=>commit(event.nativeEvent.contentOffset.y)}
+    onMomentumScrollEnd={event=>{if(!programmatic.current)commit(event.nativeEvent.contentOffset.y);}}
     onScrollEndDrag={event=>{
      const velocity=event.nativeEvent.velocity?.y??0;
-     if(Platform.OS==='web'||Math.abs(velocity)<0.12)
+     if(!programmatic.current&&(Platform.OS==='web'||Math.abs(velocity)<0.12))
       commit(event.nativeEvent.contentOffset.y);
     }}
     contentContainerStyle={{paddingVertical:ROW*2}}>
@@ -105,6 +109,10 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
       accessibilityLabel={category+' '+labelText}
       accessibilityState={{selected:index===active}}
       onPress={()=>{
+       programmatic.current=true;
+       if(programmaticTimer.current)clearTimeout(programmaticTimer.current);
+       programmaticTimer.current=setTimeout(()=>{programmatic.current=false;programmaticTimer.current=null;},350);
+       if(idle.current){clearTimeout(idle.current);idle.current=null;}
        viewAt(index,!reduceMotion);
        show(index*ROW);
        if(value!==undefined&&value!==selected)onChange(value);
@@ -122,16 +130,28 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
   </View>
  </View>;
 }
-export function MonthYearWheelPicker({value,onChange}:{value:string;onChange:(value:string)=>void}){
+export function MonthYearWheelPicker({value,onChange,minMonth,maxMonth}:{
+ value:string;onChange:(value:string)=>void;minMonth?:string;maxMonth?:string;
+}){
  const year=Number(value.slice(0,4)),month=Number(value.slice(5,7));
- const asMonth=(monthNumber:number)=>onChange(String(year).padStart(4,'0')+'-'+String(monthNumber).padStart(2,'0'));
- const asYear=(yearNumber:number)=>onChange(String(yearNumber).padStart(4,'0')+'-'+String(month).padStart(2,'0'));
+ const monthCode=(y:number,m:number)=>String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0');
+ const years=YEARS.filter(y=>(!minMonth||y>=Number(minMonth.slice(0,4)))&&
+  (!maxMonth||y<=Number(maxMonth.slice(0,4))));
+ const months=MONTHS.filter(m=>{
+  const candidate=monthCode(year,m);
+  return (!minMonth||candidate>=minMonth)&&(!maxMonth||candidate<=maxMonth);
+ });
+ const asMonth=(m:number)=>onChange(monthCode(year,m));
+ const asYear=(y:number)=>{
+  const candidate=monthCode(y,month);
+  onChange(minMonth&&candidate<minMonth?minMonth:maxMonth&&candidate>maxMonth?maxMonth:candidate);
+ };
  return <View testID="calendar-month-year-wheel-picker"
   style={{height:260,flexDirection:'row',gap:spacing.base,paddingHorizontal:spacing.sm,
    alignItems:'center'}}>
-  <WheelColumn values={MONTHS} selected={month}
+  <WheelColumn key={'month-'+year} values={months} selected={month}
    label={number=>MONTH_LABELS[number-1]??''} category="Month" onChange={asMonth}/>
-  <WheelColumn values={YEARS} selected={year}
+  <WheelColumn values={years} selected={year}
    label={number=>String(number)} category="Year" onChange={asYear}/>
  </View>;
 }

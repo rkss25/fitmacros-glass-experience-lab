@@ -69,16 +69,16 @@ test('Food Search: Add to diary uses the only header Check and respects invalid 
  await expect(sheet).toHaveCount(0);
 });
 
-test('Demo Tools: Reset requires its own two-step destructive confirmation',async({page})=>{
+test('Demo Tools: Reset requires the shared destructive confirmation',async({page})=>{
  await enterDemo(page);
  await page.goto('/settings');
  const reset=page.getByRole('button',{name:'Reset Demo Data',exact:true});
  await expect(reset).toBeVisible();
  await reset.click();
- await expect(page.getByRole('button',{name:'Confirm Reset Demo Data'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Reset',exact:true})).toBeVisible();
  await expect(page.getByText(/Reset clears your demo food log/)).toBeVisible();
  await expect(page.getByText('DEMO ACCOUNT')).toBeVisible();
- await page.getByRole('button',{name:'Confirm Reset Demo Data'}).click();
+ await page.getByRole('button',{name:'Reset',exact:true}).click();
  await expect(page.getByTestId('demo-enter')).toBeVisible();
 });
 

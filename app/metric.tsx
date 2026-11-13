@@ -8,6 +8,7 @@ import {nutrientDisplayLabel} from '../src/domain/nutrientLabels';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
 import {SlidingSelectionFill} from '../src/ui/GlassSurface';
+import {MatteAction} from '../src/ui/MatteAction';
 import {NativePeriodTabs} from '../src/ui/NativePeriodTabs';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
@@ -54,14 +55,14 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
     {rows.others.percent.toFixed(1)}%
    </Text>
   </View>}
-  {rows.all.length>5&&<Pressable testID="contributors-view-toggle" accessibilityRole="button"
-   accessibilityLabel={expanded?'View Less contributors':'View All contributors'}
+  {rows.all.length>5&&<MatteAction kind="text" immediate testID="contributors-view-toggle"
+   label={expanded?'View Less contributors':'View All contributors'}
    onPress={()=>setExpanded(v=>!v)} style={{minHeight:44,alignSelf:'flex-end',
     justifyContent:'center',paddingHorizontal:7}}>
    <Text style={{fontSize:14,color:colors.accent,fontWeight:'400'}}>
     {expanded?'View Less':'View All'}
    </Text>
-  </Pressable>}
+  </MatteAction>}
   {rows.all.length===0&&<Text style={{fontSize:13,color:colors.muted}}>
    No reported food contributions in this period.
   </Text>}

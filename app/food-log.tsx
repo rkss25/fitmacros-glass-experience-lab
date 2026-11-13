@@ -17,6 +17,7 @@ import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
 import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill,radii} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
+import {ConfirmationActions} from '../src/ui/ConfirmationActions';
 
 type Filter='All'|'Ingredients'|'Prepared dishes';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -121,7 +122,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} grouped kind="row" feedback="darken"
      label={'Filter '+option} accessibilityState={{selected:filter===option}}
      onPress={()=>{setFilter(option);setLimit(30);}}
-     style={{minHeight:43,justifyContent:'center',borderBottomWidth:filter===option?2:0,
+     style={{minHeight:44,justifyContent:'center',borderBottomWidth:filter===option?2:0,
       borderBottomColor:colors.accent}}>
      <Text style={{fontSize:13,color:filter===option?colors.accent:colors.muted,
       fontWeight:filter===option?'700':'500'}}>{option}</Text>
@@ -206,20 +207,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   </FixedModal>
   <FloatingModal visible={confirmDelete} title="Delete this food entry?" titleAlign="left"
    onClose={()=>setConfirmDelete(false)} maxWidth={390}>
-   <Text style={{fontSize:14,color:colors.muted,marginBottom:15}}>
-    This entry will be removed from your diary.
-   </Text>
-   <View style={{flexDirection:'row',gap:9}}>
-    <MatteAction label="Cancel deletion" kind="confirmation" feedback="lighten" onPress={()=>setConfirmDelete(false)}
-     style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.ink,fontWeight:'600'}}>Cancel</Text>
-    </MatteAction>
-    <MatteAction label="Confirm delete" kind="confirmation" feedback="lighten" testID="confirm-delete" onPress={()=>{
-     if(editing){deleteEntry(editing.id);done();}
-    }} style={{flex:1,minHeight:44,borderRadius:22,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
-    </MatteAction>
-   </View>
+   <ConfirmationActions visible={confirmDelete} message="This entry will be removed from your diary."
+    cancelLabel="Cancel" confirmLabel="Delete" confirmTestID="confirm-delete"
+    onCancel={()=>setConfirmDelete(false)}
+    onConfirm={()=>{if(editing){deleteEntry(editing.id);done();}}}/>
   </FloatingModal>
  </Shell>;
 }

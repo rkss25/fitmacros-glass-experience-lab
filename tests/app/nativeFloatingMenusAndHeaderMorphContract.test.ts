@@ -3,20 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('iOS header owns one interactive native glass capsule, not four glass buttons',()=>{
- const shell=src('src/ui/Shell.tsx');
- const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
- assert.match(shell,/width:showNativeActionGlass\?209:glassWidth/);
+test('iOS header delegates menu actions to system controls without JS press delays',()=>{
+ const shell=src('src/ui/Shell.tsx'),native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(shell,/if\(!actions.length\)return null/);
- assert.doesNotMatch(shell,/<GlassView glassEffectStyle/);
- assert.match(native,/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/);
- assert.match(native,/frame\(\{width:capsuleWidth,height:SIZE\}\)/);
- assert.match(native,/buttonStyle\('plain'\)/);
- assert.equal((native.match(/glassEffect\(/g)||[]).length,1);
- assert.doesNotMatch(native,/GlassEffectContainer|glassEffectId|buttonStyle\('glass'\)/);
- assert.match(native,/animation\(Animation.spring/);
- assert.doesNotMatch(native,/Animated\.|Pressable|setTimeout|onPressIn/);
+ assert.match(native,/<Menu key=\{item.id\}/);
+ assert.doesNotMatch(native,/useMattePress|setTimeout|onPressIn/);
 });
 test('iOS meal bulk and long-press entry menus use actual native Menu and ContextMenu',()=>{
  const meal=src('src/ui/MealSection.tsx');
@@ -32,19 +23,14 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);
  assert.doesNotMatch(fallback,/MenuView|Modal/);
 });
-test('Destination choices share native Menu with source meal filter',()=>{
- const sheet=src('src/ui/MealDestinationSheet.tsx');
- const copy=src('src/ui/CopyDaySheet.tsx');
- const field=src('src/ui/MealChoiceField.tsx');
+test('Destination/Source use the same option set with native single and multi semantics',()=>{
+ const sheet=src('src/ui/MealDestinationSheet.tsx'),copy=src('src/ui/CopyDaySheet.tsx');
+ const field=src('src/ui/MealChoiceField.tsx'),value=src('src/ui/NativeValueMenu.ios.tsx');
  assert.match(sheet,/<MealChoiceField label="Destination"/);
  assert.match(copy,/<MealChoiceField label="Source Meals"/);
  assert.match(field,/<NativeValueMenu<Meal>/);
- assert.match(field,/multiple={multiple}/);
- const valueMenu=src('src/ui/NativeValueMenu.ios.tsx');
- assert.match(valueMenu,/<Menu label={\s*<HStack/);
- assert.match(valueMenu,/chevron.up.chevron.down/);
- assert.match(valueMenu,/<Toggle key={option.value}/);
- assert.match(valueMenu,/menuActionDismissBehavior\(multiple\?'disabled':'enabled'\)/);
- assert.doesNotMatch(valueMenu,/systemImage={selected.includes/);
- assert.doesNotMatch(field,/setTimeout|Animated\./);
+ assert.match(field,/multiple=\{multiple\}/);
+ assert.match(value,/<Picker label=\{trigger\}/);
+ assert.match(value,/multiple\?<Menu label=\{trigger\}/);
+ assert.match(value,/onIsOnChange=\{nextSelected=>onSelect\(option.value,nextSelected\)\}/);
 });

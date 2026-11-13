@@ -70,7 +70,7 @@ export function DateCalendar({multiple,selectedDays,initialDay,onChange}:DateCal
     keyboardShouldPersistTaps="always" contentContainerStyle={{gap:6,alignItems:'center'}}>
     {selectedDays.map(day=><Pressable key={day} accessibilityRole="button"
      accessibilityLabel={'Remove '+day} onPress={()=>onChange(selectedDays.filter(d=>d!==day))}
-     style={{minHeight:32,paddingHorizontal:9,borderRadius:radii.row,
+     style={{minHeight:44,paddingHorizontal:9,borderRadius:radii.row,
       borderColor:colors.line,borderWidth:1,justifyContent:'center'}}>
      <Text style={{fontSize:12,color:colors.ink}}>{shortDate(day)} ×</Text>
     </Pressable>)}

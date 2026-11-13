@@ -8,9 +8,10 @@ import {colors,spacing,textRoles,controlSizes} from './tokens';
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
  */
 export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
- onCancel,onConfirm,showConfirm=true,visible=true}:{
+ onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID}:{
  message:string;cancelLabel?:string;confirmLabel:string;
  onCancel:()=>void;onConfirm:()=>void|Promise<void>;showConfirm?:boolean;visible?:boolean;
+ confirmTestID?:string;
 }){
  const gate=useRef(createSubmissionGate());
  const [error,setError]=useState('');
@@ -32,7 +33,7 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
      justifyContent:'center',alignItems:'center'}}>
     <Text style={{...textRoles.confirmationAction,color:colors.ink}}>{cancelLabel}</Text>
    </MatteAction>
-   {showConfirm&&<MatteAction label={confirmLabel} kind="confirmation" feedback="lighten"
+   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten"
     onPress={confirm} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
     <Text style={{...textRoles.confirmationAction,color:colors.danger}}>{confirmLabel}</Text>

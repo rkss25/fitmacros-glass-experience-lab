@@ -181,7 +181,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
        {meals.map(m=><MatteAction key={m} kind="chip" immediate label={'Choose '+m}
         accessibilityState={{selected:meal===m}} onPress={()=>setMeal(m)}
-        style={{paddingHorizontal:13,minHeight:42,justifyContent:'center',borderRadius:24}}>
+        style={{paddingHorizontal:13,minHeight:44,justifyContent:'center',borderRadius:24}}>
         <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:13}}>{m}</Text>
        </MatteAction>)}
       </View>
@@ -209,7 +209,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        {(['fitmacros','mine'] as LibraryTab[]).map(t=><MatteAction key={t} kind="chip" immediate
         label={t==='mine'?'My Library':'fitmacros Library'}
         accessibilityState={{selected:tab===t}} onPress={()=>setTab(t)}
-        style={{minHeight:42,paddingHorizontal:15,borderRadius:23,justifyContent:'center'}}>
+        style={{minHeight:44,paddingHorizontal:15,borderRadius:23,justifyContent:'center'}}>
         <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
        </MatteAction>)}
       </View>

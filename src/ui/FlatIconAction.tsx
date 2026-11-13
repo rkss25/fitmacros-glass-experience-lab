@@ -20,7 +20,7 @@ export function FlatIconAction({label,onPress,children,disabled=false,style,test
   accessibilityState={{...accessibilityState,disabled}} disabled={disabled}
   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}
   onPress={()=>immediate?onPress():runAction(onPress)}
-  style={[{minWidth:typeof style?.width==='number'?style.width:44,minHeight:44,alignItems:'center',justifyContent:'center'},style]}>
+  style={[{minWidth:44,minHeight:44,alignItems:'center',justifyContent:'center'},style,{minWidth:44,minHeight:44}]}>
   <Animated.View pointerEvents="none" style={{alignItems:'center',justifyContent:'center',
    transform:[{scale:glyphScale}]}}>{children}</Animated.View>
  </Pressable>;

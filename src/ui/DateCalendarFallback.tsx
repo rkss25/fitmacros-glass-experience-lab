@@ -8,17 +8,22 @@ import {MonthYearWheelPicker} from './MonthYearWheelPicker';
 
 export type DateCalendarProps={
  multiple:boolean;selectedDays:string[];initialDay:string;onChange:(days:string[])=>void;
+ minDay?:string;maxDay?:string;
 };
 /** One 42-cell calendar on web/Android and older iOS binaries. The month
  * title opens a direct month/year chooser without changing selected days.
  */
-export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}:DateCalendarProps){
- const [month,setMonth]=useState(initialDay.slice(0,7));
+export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,minDay,maxDay}:DateCalendarProps){
+ const minMonth=minDay?.slice(0,7),maxMonth=maxDay?.slice(0,7);
+ const clampMonth=(candidate:string)=>candidate< (minMonth??'0000-01')?(minMonth??candidate):
+  candidate>(maxMonth??'9999-12')?(maxMonth??candidate):candidate;
+ const [month,setMonth]=useState(()=>clampMonth(initialDay.slice(0,7)));
  const [chooserOpen,setChooserOpen]=useState(false);
  const title=new Date(month+'-01T12:00:00Z').toLocaleDateString(undefined,{
   month:'long',year:'numeric',timeZone:'UTC'});
  const todayKey=(()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');})();
  const choose=(day:string)=>{
+  if((minDay&&day<minDay)||(maxDay&&day>maxDay))return;
   if(!multiple){onChange([day]);return;}
   onChange(selectedDays.includes(day)?
    selectedDays.filter(value=>value!==day):[...selectedDays,day].sort());
@@ -40,19 +45,22 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}
     </MatteAction>:
     <View style={{flexDirection:'row',alignItems:'center'}}>
      <MatteAction kind="row" immediate label="Previous month"
-      onPress={()=>setMonth(value=>shiftMonth(value,-1))}
+      disabled={Boolean(minMonth&&month<=minMonth)}
+      onPress={()=>setMonth(value=>clampMonth(shiftMonth(value,-1)))}
       style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
       <ChevronLeft size={21} color={colors.ink}/>
      </MatteAction>
      <MatteAction kind="row" immediate label="Next month"
-      onPress={()=>setMonth(value=>shiftMonth(value,1))}
+      disabled={Boolean(maxMonth&&month>=maxMonth)}
+      onPress={()=>setMonth(value=>clampMonth(shiftMonth(value,1)))}
       style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
       <ChevronRight size={21} color={colors.ink}/>
      </MatteAction>
     </View>}
   </View>
   {chooserOpen?
-   <MonthYearWheelPicker value={month} onChange={setMonth}/>:
+   <MonthYearWheelPicker value={month} onChange={next=>setMonth(clampMonth(next))}
+    minMonth={minMonth} maxMonth={maxMonth}/>:
    <>
     <View style={{flexDirection:'row',height:25,alignItems:'center'}}>
      {calendarWeekdays.map(label=><Text key={label} style={{
@@ -64,13 +72,13 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange}
       const chosen=selectedDays.includes(day);
       const isToday=day===todayKey;
       const outside=day.slice(0,7)!==month;
+      const unavailable=Boolean((minDay&&day<minDay)||(maxDay&&day>maxDay));
       return <View key={day} style={{width:'14.2857%',height:44,
        alignItems:'center',justifyContent:'center'}}>
-       <MatteAction kind="selection" surface="modal-card" immediate
+       <MatteAction kind="selection" surface="modal-card" immediate indicatorSize={40}
         selectionTone="accent" label={'Select '+day}
-        accessibilityState={{selected:chosen}} onPress={()=>choose(day)}
-        style={{width:40,height:40,borderRadius:20,
-         backgroundColor:chosen?colors.accent:'transparent',
+        accessibilityState={{selected:chosen,disabled:unavailable}} disabled={unavailable} onPress={()=>choose(day)}
+        style={{width:44,height:44,borderRadius:22,
          justifyContent:'center',alignItems:'center'}}>
         <Text style={{color:chosen?'#FFFFFF':isToday?colors.accent:outside?colors.quiet:colors.ink,
          fontSize:16,fontWeight:chosen?'600':'400'}}>{Number(day.slice(8))}</Text>

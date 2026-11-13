@@ -33,7 +33,7 @@ const sections:Section[]=[
  {title:'Vitamins',metrics:vitamins},{title:'Minerals',metrics:minerals},
  {title:'Other',metrics:extra}
 ];
-const actionHit={width:35,height:44,justifyContent:'center' as const,alignItems:'center' as const};
+const actionHit={width:44,height:44,justifyContent:'center' as const,alignItems:'center' as const};
 function metricCategory(metric:WidgetMetric):string{
  if(metric==='streak')return 'Activity';
  if(metric==='calories')return 'Energy';
@@ -166,7 +166,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
         <LockKeyhole size={17} color={colors.muted}/>
        </View>:<FlatIconAction label={'Remove '+fullWidgetLabel(metric)}
         onPress={()=>{setMovingMetric(null);setActive(old=>old.filter(m=>m!==metric));}}
-        style={{...actionHit,width:28,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
+        style={{...actionHit,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
         <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'500',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>

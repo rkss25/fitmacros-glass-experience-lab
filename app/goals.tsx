@@ -3,7 +3,7 @@ import {useDemo} from '../src/data/demo';
 import {dateKey,estimateTargets,targetsForDay,validateProfile} from '../src/domain/logic';
 import type {Goal,Profile,Targets} from '../src/domain/types';
 import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
-import {settingsActivityChoices} from '../src/ui/choicePresets';
+import {defaultWeeklyPace,settingsActivityChoices,weeklyPaceChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 
 const goals:{value:Goal;label:string}[]=[
@@ -14,20 +14,19 @@ export default function Goals(){
  const [profile,setProfile]=useState<Profile>(()=>({...state.profile}));
  const today=dateKey(),original=targetsForDay(state.targets,today);
  const [weight,setWeight]=useState(String(state.profile.targetWeightKg));
- const [pace,setPace]=useState(String(Number((state.profile.weeklyPaceFraction*100).toFixed(3))));
  const [macros,setMacros]=useState({
   calories:String(original.calories),protein:String(original.protein),
   carbohydrates:String(original.carbohydrates),total_fat:String(original.total_fat)
  });
  const [error,setError]=useState(''),[saved,setSaved]=useState(false);
  const changeGoal=(goal:Goal)=>{
-  const next={...profile,goal,weeklyPaceFraction:goal==='maintain'?0:profile.weeklyPaceFraction||.005};
-  if(goal==='maintain'){next.targetWeightKg=next.weightKg;setWeight(String(next.weightKg));setPace('0');}
-  else if(Number(pace)===0)setPace('0.5');
+  const next={...profile,goal,weeklyPaceFraction:profile.goal===goal?
+   profile.weeklyPaceFraction:defaultWeeklyPace(goal)};
+  if(goal==='maintain'){next.targetWeightKg=next.weightKg;setWeight(String(next.weightKg));}
   setProfile(next);setSaved(false);
  };
  const draft:Profile={...profile,targetWeightKg:Number(weight),
-  weeklyPaceFraction:profile.goal==='maintain'?0:Number(pace)/100};
+  weeklyPaceFraction:profile.weeklyPaceFraction};
  const recalc=()=>{
   const invalid=validateProfile(draft,today);
   if(invalid){setError(invalid);return;}
@@ -62,8 +61,10 @@ export default function Goals(){
    {profile.goal!=='maintain'&&<>
     <Field label="Target Weight (kg)" keyboardType="decimal-pad" value={weight}
      onChangeText={v=>{setWeight(v);setSaved(false);}}/>
-    <Field label="Weekly Weight Change (%)" keyboardType="decimal-pad" value={pace}
-     onChangeText={v=>{setPace(v);setSaved(false);}}/>
+    <FormGroupLabel>Weekly weight-goal pace</FormGroupLabel>
+    <ChoiceOptions options={weeklyPaceChoices(profile.goal)} selected={profile.weeklyPaceFraction}
+     onChange={rate=>{setProfile(p=>({...p,weeklyPaceFraction:rate}));setSaved(false);}}/>
+    <HelperText>About {(profile.weightKg*profile.weeklyPaceFraction).toFixed(2)} kg/week, estimated—not guaranteed.</HelperText>
    </>}
    <HelperText>Saving updates the current active targets without rewriting earlier Food Logs.</HelperText>
   </SettingsCard>

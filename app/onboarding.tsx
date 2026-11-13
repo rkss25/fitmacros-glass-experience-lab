@@ -1,15 +1,16 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
-import {Pressable,ScrollView,Text,View,useWindowDimensions} from 'react-native';
+import {ScrollView,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import type {Activity,Goal,Profile} from '../src/domain/types';
 import {dateKey,estimateTargets,validateProfile} from '../src/domain/logic';
 import {Button,ChoiceOptions,Field,FormGroupLabel,Heading,Panel,type ChoiceOption} from '../src/ui/kit';
-import {bmrSexChoices} from '../src/ui/choicePresets';
+import {bmrSexChoices,defaultWeeklyPace,weeklyPaceChoices} from '../src/ui/choicePresets';
 import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
-import {pressFeedback} from '../src/ui/interactionMotion';
+import {MatteAction} from '../src/ui/MatteAction';
+import {DateOfBirthField} from '../src/ui/DateOfBirthField';
 const onboardingActivityChoices:readonly ChoiceOption<Activity>[]=[
  {value:'sedentary',label:'Mostly seated'},
  {value:'light',label:'Lightly active'},
@@ -35,8 +36,10 @@ export default function Onboarding(){
   <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{alignSelf:'center',width:'100%',maxWidth:800,
     paddingHorizontal:spacing.screen,paddingTop:spacing.xl,paddingBottom:65}}>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:spacing.xl}}>
-    <Logo/><Pressable onPress={()=>{enterDemo();router.replace('/today')}} accessibilityRole="button"
-     style={({pressed})=>[{padding:10},pressFeedback(pressed,'control')]}><Text style={{color:colors.muted,fontWeight:'600'}}>Skip to demo</Text></Pressable>
+    <Logo/><MatteAction kind="text" immediate label="Skip to demo"
+     onPress={()=>{enterDemo();router.replace('/today')}} style={{minHeight:44,paddingHorizontal:10,justifyContent:'center'}}>
+     <Text style={{color:colors.muted,fontWeight:'500'}}>Skip to demo</Text>
+    </MatteAction>
    </View>
    <Heading eyebrow="" title="Make it yours."
     subtitle="Set your starting goals. You can adjust these anytime."/>
@@ -44,7 +47,7 @@ export default function Onboarding(){
     <Panel style={{flex:wide?1:undefined,gap:18}}>
      <Text style={{fontWeight:'700',fontSize:17,color:colors.ink}}>About you</Text>
      <Field label="Verified demo email" value={profile.email} editable={false}/>
-     <Field label="Birthday (YYYY-MM-DD)" value={profile.birthday} placeholder="1994-05-14" onChangeText={v=>update('birthday',v)}/>
+     <DateOfBirthField value={profile.birthday} onChange={v=>update('birthday',v)}/>
      <FormGroupLabel>Sex for BMR estimation</FormGroupLabel>
      <ChoiceOptions options={bmrSexChoices} selected={profile.bmrCalculationSex} wrap={false}
       onChange={s=>update('bmrCalculationSex',s)}/>
@@ -63,14 +66,13 @@ export default function Onboarding(){
      <FormGroupLabel>Your goal</FormGroupLabel>
      <ChoiceOptions options={onboardingGoalChoices} selected={profile.goal}
       onChange={k=>{setProfile(p=>({...p,goal:k,
-       weeklyPaceFraction:k==='lose'?.005:k==='gain'?.0025:0,
+       weeklyPaceFraction:defaultWeeklyPace(k),
        targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:
         k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>
      {profile.goal!=='maintain'&&<>
       <FormGroupLabel>Weekly weight-goal pace</FormGroupLabel>
       <ChoiceOptions selected={profile.weeklyPaceFraction}
-       options={(profile.goal==='lose'?[.0025,.005,.0075]:[.00125,.0025,.005])
-        .map(rate=>({value:rate,label:(rate*100).toFixed(rate===.00125?3:rate===.0075?2:2)+'% per week'}))}
+       options={weeklyPaceChoices(profile.goal)}
        onChange={rate=>update('weeklyPaceFraction',rate)}/>
       <Text style={{fontSize:12,color:colors.muted}}>About {(profile.weightKg*profile.weeklyPaceFraction).toFixed(2)} kg/week, estimated—not guaranteed.</Text>
      </>}

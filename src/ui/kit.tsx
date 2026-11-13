@@ -69,7 +69,7 @@ export const styles=StyleSheet.create({
    backgroundColor:colors.paper,fontSize:16,paddingHorizontal:spacing.md,color:colors.ink},
  fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink},
  chip:{borderWidth:1,borderColor:colors.line,backgroundColor:colors.paper,
-  borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:41,justifyContent:'center'},
+  borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:44,justifyContent:'center'},
  chipText:{fontSize:13,color:colors.muted},
  panel:{...flatCardSurface,padding:spacing.lg},
 });

@@ -8,6 +8,7 @@ import {searchFoods} from '../domain/logic';
 import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
 import {MatteAction} from './MatteAction';
+import {ConfirmationActions} from './ConfirmationActions';
 import {FlatIconAction} from './FlatIconAction';
 import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
@@ -115,19 +116,11 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   testID="personal-library-editor">
   {deleting?<View testID="library-delete-confirm" style={{...fixedModalCardSurface,padding:spacing.lg,gap:spacing.md}}>
    <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>Delete {name}?</Text>
-   <Text style={{fontSize:14,color:colors.muted,lineHeight:20}}>This removes it from your personal Library. Already logged entries retain their nutrition snapshots.</Text>
-   <View style={{flexDirection:'row',gap:12}}>
-    <MatteAction kind="confirmation" feedback="lighten" label="Keep item" onPress={()=>setDeleting(false)}
-     style={{flex:1,minHeight:48,borderRadius:18,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.ink,fontWeight:'600'}}>Keep</Text>
-    </MatteAction>
-    <MatteAction kind="confirmation" feedback="lighten" label="Confirm delete" onPress={remove}
-     style={{flex:1,minHeight:48,borderRadius:18,alignItems:'center',justifyContent:'center'}}>
-     <Text style={{color:colors.danger,fontWeight:'600'}}>Delete</Text>
-    </MatteAction>
-   </View>
+   <ConfirmationActions visible={deleting}
+    message="This removes it from your personal Library. Already logged entries retain their nutrition snapshots."
+    cancelLabel="Keep" confirmLabel="Delete" onCancel={()=>setDeleting(false)} onConfirm={remove}/>
   </View>:searching?<View testID="library-inline-ingredient-search" style={{gap:spacing.md}}>
-   <MatteAction label="Back to ingredients" immediate onPress={()=>{setSearching(false);setQuery('');}}
+   <MatteAction kind="text" label="Back to ingredients" immediate onPress={()=>{setSearching(false);setQuery('');}}
     style={{height:44,flexDirection:'row',alignItems:'center',gap:8}}>
     <ChevronLeft size={20} color={colors.ink}/><Text style={{color:colors.ink,fontSize:15}}>Ingredients</Text>
    </MatteAction>

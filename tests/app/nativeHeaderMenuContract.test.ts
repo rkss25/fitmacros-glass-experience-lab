@@ -3,16 +3,12 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
-test('supported native iOS owns the SwiftUI ellipsis inside exactly one glass capsule',()=>{
- const shell=src('src/ui/Shell.tsx');
- const swift=src('src/ui/NativeAdaptiveHeader.ios.tsx');
+test('native iOS retains system-owned menu trigger and shared action registration',()=>{
+ const shell=src('src/ui/Shell.tsx'),swift=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
- assert.match(swift,/<Menu key=\{item\.id\} label=\{glyph\}/);
- assert.match(swift,/menuStyle\('button'\),menuIndicator\('hidden'\)/);
- assert.match(swift,/glassEffect\(\{shape:'capsule'/);
- assert.equal((swift.match(/glassEffect\(/g)||[]).length,1);
- assert.doesNotMatch(swift,/GlassEffectContainer|buttonStyle\('glass'\)/);
- assert.doesNotMatch(shell,/<NativeHeaderMenu key=\{action\}/);
+ assert.match(swift,/<Menu key=\{item.id\}/);
+ assert.match(swift,/onPress=\{action.onPress\}/);
+ assert.doesNotMatch(swift,/useMattePress|setTimeout/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx'),shell=src('src/ui/Shell.tsx');

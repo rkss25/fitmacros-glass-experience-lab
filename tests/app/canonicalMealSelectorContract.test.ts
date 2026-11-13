@@ -18,14 +18,14 @@ test('every meal task uses the one canonical field and native menu owner',()=>{
  assert.ok(!existsSync('src/ui/NativeDestinationMealPicker.ios.tsx'));
  assert.ok(!existsSync('src/ui/NativeDestinationMealPicker.tsx'));
 });
-test('single and multiple native menu rows share compact native checkmarks',()=>{
+test('native single choice has exclusive Picker semantics while multi uses toggles',()=>{
  const native=code('src/ui/NativeValueMenu.ios.tsx');
- assert.ok(native.includes('options.map(option=><Toggle key={option.value} label={option.label}'));
- assert.ok(native.includes('isOn={selected.includes(option.value)}'));
- assert.ok(native.includes('onIsOnChange'));
- assert.ok(native.includes("menuActionDismissBehavior(multiple?'disabled':'enabled')"));
- assert.ok(!native.includes('systemImage={selected.includes'));
- assert.ok(!native.includes('options.map(option=>multiple?'));
+ assert.match(native,/<Picker label=\{trigger\} selection=\{selected\[0\]\}/);
+ assert.match(native,/pickerStyle\('menu'\)/);
+ assert.match(native,/onSelectionChange=\{next=>onSelect\(next as T,true\)\}/);
+ assert.match(native,/multiple\?<Menu label=\{trigger\}/);
+ assert.match(native,/isOn=\{selected.includes\(option.value\)\}/);
+ assert.match(native,/menuActionDismissBehavior\('disabled'\)/);
 });
 test('both iOS and fallback receive one option list and selection state',()=>{
  const field=code('src/ui/MealChoiceField.tsx');
