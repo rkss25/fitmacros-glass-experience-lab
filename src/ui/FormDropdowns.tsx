@@ -76,7 +76,7 @@ export function DatePickerField({value,onChange,compact=false}:{
    </MatteAction>
   </SelectionField>
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={400}>
-   <DateCalendar multiple={false} selectedDays={[value]} initialDay={value}
+   <DateCalendar key={open?'date-open':'date-closed'} multiple={false} selectedDays={[value]} initialDay={value}
     onChange={dates=>{if(dates[0]){onChange(dates[0]);setOpen(false);}}}/>
   </FloatingModal>
  </View>;
