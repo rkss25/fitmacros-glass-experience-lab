@@ -107,7 +107,7 @@ function WheelColumn({values,selected,label,category,onChange}:WheelProps){
       onPress={()=>{
        viewAt(index,!reduceMotion);
        show(index*ROW);
-       if(value!==selected)onChange(value);
+       if(value!==undefined&&value!==selected)onChange(value);
       }}
       style={{height:ROW,alignItems:'center',justifyContent:'center'}}>
       <Text numberOfLines={1} style={{fontSize:distance===0?19:17,
