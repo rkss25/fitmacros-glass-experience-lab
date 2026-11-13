@@ -9,7 +9,7 @@ test('text-only UI actions share a foreground-feedback owner',()=>{
  for(const [path,role] of [
   ['app/profile.tsx','Edit'],['app/onboarding.tsx','Skip to demo'],
   ['app/metric.tsx','contributors-view-toggle']
- ] as const)){
+ ] as const){
   const s=source(path);
   assert.match(s,/kind="text"/,path);
   assert.ok(s.includes(role),path);
