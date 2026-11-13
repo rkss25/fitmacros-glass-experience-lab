@@ -1,3 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const src=(path:string)=>readFileSync(path,'utf8');
+
 test('secondary destination links reuse canonical grouped list roles without a second press renderer',()=>{
  const settings=src('src/ui/SettingsPage.tsx');
  const list=src('src/ui/SharedList.tsx');
@@ -31,7 +36,7 @@ test('secondary Settings preserves one shared navigation/list owner and does not
  const route=src('app/settings-hub.tsx');
  assert.match(settings,/<ListRow label=\{title\}/);
  assert.match(more,/<ListRow/);
- assert.match(route,/<MoreSheetContent onNavigate=\{navigate\}/>);
+ assert.match(route,/<MoreSheetContent onNavigate=\{navigate\}\/>/);
  assert.match(route,/<NativeGroupedList sections=\{moreNavigationSections.map/);
  assert.doesNotMatch(settings,/useMattePress|usePressPop|<GlassSurface/);
 });
