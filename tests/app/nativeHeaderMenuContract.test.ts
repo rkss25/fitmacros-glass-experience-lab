@@ -15,18 +15,22 @@ test('supported native iOS owns the SwiftUI ellipsis inside exactly one glass ca
  assert.doesNotMatch(shell,/<NativeHeaderMenu key=\{action\}/);
 });
 test('native action list follows header registration and retains original behavior',()=>{
- const native=src('src/ui/NativeHeaderMenu.tsx'),shell=src('src/ui/Shell.tsx');
+ const native=src('src/ui/NativeAdaptiveHeader.ios.tsx'),shell=src('src/ui/Shell.tsx');
  const logs=src('app/(main)/today.tsx'),insights=src('app/(main)/insights.tsx');
- assert.match(native,/id:String\(index\),title:item\.label/);
- assert.match(src('src/ui/NativeActionMenu.tsx'),/item\.destructive\?\{attributes:\{destructive:true\}\}/);
- assert.match(src('src/ui/NativeActionMenu.tsx'),/event\.nativeEvent\.event/);
- assert.match(native,/onPress:item\.onPress/);
+ assert.match(native,/const ActionIcon=action.Icon/);
+ assert.match(native,/<ActionIcon size=\{18\}/);
+ assert.match(native,/onPress=\{action.onPress\}/);
+ assert.match(native,/role=\{action.destructive\?'destructive':undefined\}/);
  assert.match(shell,/headerSubscribers\.current\.forEach\(listener=>listener\(\)\)/);
  assert.match(shell,/subscribeHeader=\{subscribeHeader\}/);
  for(const item of ["Go to Date","Clear Day"])assert.ok(logs.includes("label:'"+item+"'"));
  assert.doesNotMatch(logs,/label:'Edit Widgets'/);
  const library=src('app/(main)/library.tsx');
- for(const item of ["New Food","New Recipe","New Meal"])assert.ok(library.includes("label:'"+item+"'"));
+ for(const [label,icon] of [["New Food","Foods"],["New Recipe","Recipes"],["New Meal","Meals"]]){
+  assert.ok(library.includes("label:'"+label+"'"));
+  assert.ok(library.includes("Icon:categoryIcon."+icon));
+ }
+ assert.doesNotMatch(library,/systemImage:'carrot'|systemImage:'fork.knife'|systemImage:'plus'/);
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });

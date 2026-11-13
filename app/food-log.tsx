@@ -158,7 +158,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     </Text>
    </View>}
   </View>
-  {results.length>shown.length&&<MatteAction kind="row" feedback="darken" label="Show more foods"
+  {results.length>shown.length&&<MatteAction kind="text" immediate label="Show more foods"
    onPress={()=>setLimit(v=>v+30)} style={{minHeight:49,alignItems:'center',justifyContent:'center'}}>
    <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>Show more foods</Text>
   </MatteAction>}

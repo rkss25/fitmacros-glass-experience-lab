@@ -6,7 +6,7 @@ import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {displayNumber} from './metricMath';
 import {colors,flatCardSurface,spacing,textRoles,controlSizes} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
+import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
 
@@ -145,14 +145,14 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   </View>
   <FloatingModal visible={Platform.OS!=='ios'&&(menuOpen||entryMenu!==null)} placement="anchored"
    anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
-   estimatedHeight={178} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
+   estimatedHeight={sharedMenuEstimatedHeight(menuItems.length,50)} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
    <GroupedMenu>
     {menuItems.map((item,index)=><MenuAction key={item.id} {...item} index={index}/>)}
    </GroupedMenu>
   </FloatingModal>
-  <MatteAction kind="row" feedback="darken" label={'Add food to '+meal}
+  <MatteAction kind="text" immediate label={'Add food to '+meal}
    onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
-    paddingHorizontal:spacing.sm,borderRadius:12}}>
+    paddingHorizontal:spacing.sm}}>
    <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
   </MatteAction>
  </View>;

@@ -1,22 +1,17 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-const src=(path:string)=>readFileSync(path,'utf8');
-
-test('secondary destination links have a single interaction owner without unauthorized fill',()=>{
+test('secondary destination links reuse canonical grouped list roles without a second press renderer',()=>{
  const settings=src('src/ui/SettingsPage.tsx');
- assert.match(settings,/export function SettingsNavigationRow/);
- assert.match(settings,/<MatteAction kind="row" immediate label=\{title\} onPress=\{onPress\}/);
- assert.doesNotMatch(settings,/feedback="darken"|feedback="lighten"/);
- assert.match(settings,/<ChevronRight size=\{18\} color=\{colors\.quiet\}\/>/);
+ const list=src('src/ui/SharedList.tsx');
  const pages=src('app/pages.tsx');
- assert.match(pages,/<SettingsNavigationRow key=\{x\.route\} title=\{x\.title\}/);
- assert.match(pages,/onPress=\{\(\)=>router\.push\(x\.route\)\}/);
- assert.doesNotMatch(pages,/<Button\b|kind="secondary"/);
- for(const destination of ['/today','/insights','/library','/simulator']){
+ assert.match(settings,/return <ListRow label=\{title\} index=\{index\} density="compact"/);
+ assert.doesNotMatch(settings,/<MatteAction|<Pressable/);
+ assert.match(list,/export function ListRow/);
+ assert.match(list,/ChevronRight size=\{19\}/);
+ assert.match(pages,/items.map\(\(item,index\)=><SettingsNavigationRow/);
+ assert.match(pages,/onPress=\{\(\)=>router.push\(item.route\)\}/);
+ for(const destination of ['/today','/insights','/library','/outlook'])
   assert.ok(pages.includes("route:'"+destination+"'"),destination);
- }
 });
+
 test('unfinished static pages retain their product contract and adopt existing appearance ownership',()=>{
  for(const path of ['app/about.tsx','app/resources.tsx']){
   const code=src(path);
@@ -30,12 +25,13 @@ test('unfinished static pages retain their product contract and adopt existing a
  assert.match(simulator,/exportSimulatorPdf/);
  assert.doesNotMatch(simulator,/backgroundColor:cardFill/);
 });
-test('protected navigation/modal/glass contracts remain distinct from secondary-page link semantics',()=>{
+test('secondary Settings preserves one shared navigation/list owner and does not create a duplicate modal',()=>{
  const settings=src('src/ui/SettingsPage.tsx');
  const more=src('src/ui/MoreSheetContent.tsx');
  const route=src('app/settings-hub.tsx');
- assert.match(settings,/kind="row" immediate label=\{title\}/);
+ assert.match(settings,/<ListRow label=\{title\}/);
  assert.match(more,/<ListRow/);
- assert.match(route,/<MoreSheetContent onNavigate=\{route=>router\.push\(route\)\}\/>/);
+ assert.match(route,/<MoreSheetContent onNavigate=\{navigate\}/>);
+ assert.match(route,/<NativeGroupedList sections=\{moreNavigationSections.map/);
  assert.doesNotMatch(settings,/useMattePress|usePressPop|<GlassSurface/);
 });

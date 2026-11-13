@@ -13,8 +13,8 @@ export function Heading({title,eyebrow,subtitle}:{title:string;eyebrow?:string;s
 }
 export function Button({title,onPress,kind='primary',disabled=false,testID}:{title:string;onPress:()=>void;kind?:'primary'|'secondary'|'quiet'|'danger';disabled?:boolean;testID?:string}){
  useAppearance();
- return <MatteAction label={title} testID={testID} onPress={onPress} feedback="darken" disabled={disabled}
-  kind={kind==='primary'?'accent':kind==='secondary'?'neutral':kind==='danger'?'danger':'row'}
+ return <MatteAction label={title} testID={testID} onPress={onPress} feedback={kind==='quiet'?'none':'darken'} immediate={kind==='quiet'} disabled={disabled}
+  kind={kind==='primary'?'accent':kind==='secondary'?'neutral':kind==='danger'?'danger':'text'}
   style={styles.button}>
   <Text style={[styles.buttonText,(kind==='secondary'||kind==='quiet')&&{color:colors.ink},
    kind==='danger'&&{color:colors.danger}]}>{title}</Text>

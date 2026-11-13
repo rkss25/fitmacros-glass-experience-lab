@@ -33,10 +33,10 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
  // Selected/check state is independent from transient pressed feedback.
  // A grouped row keeps its resting base static; only one opacity plane animates.
- const tap=feedback!=='none'&&pressMode==='tap';
+ const tap=(kind==='text'||feedback!=='none')&&pressMode==='tap';
  const {color,tone,trigger,release,cancel,runAction}=useMattePress(150,rest,pressed,pressMode,false,tap);
  const rowOverlay=grouped&&feedback!=='none'&&indicatorSize===undefined;
- const nativeTapStyle=Platform.OS==='web'&&feedback!=='none'?
+ const nativeTapStyle=Platform.OS==='web'&&tap?
   ({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):undefined;
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
@@ -48,7 +48,12 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
     {borderRadius:radii.floatingOption}:null,
    style,grouped&&{borderRadius:0,overflow:'hidden'},
    {backgroundColor:indicatorSize?'transparent':rowOverlay?rest:color},
-   nativeTapStyle,disabled&&{opacity:.42}]}>
+   nativeTapStyle,
+   // Shared text action feedback is a brief foreground fade, never fill.
+   kind==='text'?{opacity:tone.interpolate({
+    inputRange:[0,1],outputRange:[1,.68]
+   })}:undefined,
+   disabled&&{opacity:.42}]}>
   {rowOverlay&&<Animated.View pointerEvents="none" testID="grouped-press-overlay"
    style={{position:'absolute',top:0,bottom:0,left:0,right:0,
     backgroundColor:pressed,opacity:tone}}/>}

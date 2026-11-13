@@ -105,7 +105,7 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
      {field('recoveryQuality','Recovery quality (%)')}
     </View>
    </View>}
-   <MatteAction kind="row" feedback="darken" label="Reset to Current" onPress={onReset}
+   <MatteAction kind="text" immediate label="Reset to Current" onPress={onReset}
     style={{borderRadius:18,minHeight:48,paddingHorizontal:12,
      flexDirection:'row',alignItems:'center',justifyContent:'center',gap:9}}>
     <RotateCcw color={colors.accent} size={18}/>
@@ -178,9 +178,9 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Text style={{fontSize:12,fontWeight:'700',letterSpacing:1,color:colors.muted}}>SIMULATION OUTLOOK</Text>
      <MatteAction label="Export simulator PDF" testID="simulator-export-pdf"
-      disabled={exporting} immediate feedback="darken"
+      kind="text" disabled={exporting} immediate
       onPress={()=>{void exportReport();}}
-      style={{minHeight:42,paddingHorizontal:10,borderRadius:15,flexDirection:'row',
+      style={{minHeight:44,paddingHorizontal:10,borderRadius:15,flexDirection:'row',
        alignItems:'center',gap:6}}>
       <FileDown size={17} color={colors.accent}/>
       <Text style={{fontSize:13,fontWeight:'600',color:colors.accent}}>
@@ -217,7 +217,7 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
    </Surface>
    <Surface title="Scenario Summary" action={
     <MatteAction label="Edit simulator scenario" testID="simulator-edit-scenario"
-     immediate feedback="darken" onPress={()=>setEditing(true)}
+     kind="text" immediate onPress={()=>setEditing(true)}
      style={{minHeight:44,borderRadius:14,paddingHorizontal:10,gap:6,
       flexDirection:'row',alignItems:'center'}}>
      <Pencil size={17} color={colors.accent}/>

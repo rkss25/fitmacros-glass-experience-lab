@@ -76,7 +76,7 @@ export function metricColor(metric:string):string{
 }
 
 export type MatteSurface='content'|'modal-card'|'modal-sheet'|'floating';
-export type MatteKind='selection'|'confirmation'|'neutral'|'row'|'card'|'chip'|'accent'|'danger';
+export type MatteKind='selection'|'confirmation'|'neutral'|'row'|'card'|'chip'|'accent'|'danger'|'text';
 export type MatteFeedback='none'|'darken'|'lighten';
 /** Resting materials and temporary press feedback are independent.
  * No control gets a pressed fill without an explicit, approved opt-in. */
@@ -89,12 +89,13 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
  const down=surface==='modal-card'?colors.modalCardPressed:
   surface==='modal-sheet'?colors.sheetPressed:
   surface==='floating'?colors.floatingPressed:colors.cardPressed;
- const rest=kind==='selection'?(selected?(selectionTone==='accent'?colors.accent:flatSelectionColor):'transparent'):
+ const rest=kind==='text'?'transparent':kind==='selection'?(selected?(selectionTone==='accent'?colors.accent:flatSelectionColor):'transparent'):
   kind==='confirmation'||kind==='neutral'?flatSelectionColor:
   kind==='chip'?(selected?flatSelectionColor:colors.paper):
   kind==='card'?base:kind==='accent'?colors.accent:
   kind==='danger'?'#F9ECEB':'transparent';
- if(feedback==='none')return {rest,pressed:rest};
+ // A text-only action never paints a row-shaped background on press.
+ if(kind==='text'||feedback==='none')return {rest,pressed:rest};
  if(feedback==='lighten')return {rest,pressed:kind==='confirmation'?colors.confirmationLightPressed:rest};
  // Interactive dropdown options paint ONLY their transient press plane.
  // Persistent selection is shown by the option's check/typography, not a

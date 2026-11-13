@@ -35,7 +35,9 @@ test('all four tasks share the calendar and direct month/year selection',()=>{
  assert.match(swift,/setSelectedDates/);
  assert.doesNotMatch(swift,/LazyVGrid|visibleDates|yearBinding/);
  assert.match(fallback,/monthCells\(month\)/);
- assert.match(fallback,/calendar-direct-month-year-chooser/);
+ assert.match(fallback,/<MonthYearWheelPicker value={month} onChange={setMonth}\/>/);
+ assert.doesNotMatch(fallback,/TextInput|yearDraft/);
+ assert.match(src('src/ui/MonthYearWheelPicker.tsx'),/snapToInterval=\{ROW\}/);
  for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx',
   'src/ui/GoToDateSheet.tsx'])assert.match(src(path),/<DateCalendar /);
 });

@@ -1,10 +1,10 @@
 import React from 'react';
-import {Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {ArrowLeft,Plus} from 'lucide-react-native';
 import {GlassControl} from './GlassSurface';
+import {MatteAction} from './MatteAction';
 import {SystemGlassAction} from './SystemGlassAction';
 import {colors,spacing} from './tokens';
-import {pressFeedback} from './interactionMotion';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
 export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
@@ -26,11 +26,11 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
   {action?.icon==='plus'?<SystemGlassAction label={action.label} testID={action.testID}
    onPress={action.onPress} size={44}>
    <Plus size={23} color={colors.ink}/>
-  </SystemGlassAction>:action?<Pressable testID={action.testID} accessibilityRole="button" accessibilityLabel={action.label}
-   onPress={action.onPress} style={({pressed})=>[{minWidth:44,minHeight:44,
-    paddingHorizontal:spacing.xs,alignItems:'center',justifyContent:'center'},
-    pressFeedback(pressed,'control')]}>
+  </SystemGlassAction>:action?<MatteAction kind="text" testID={action.testID}
+   immediate label={action.label} onPress={action.onPress}
+   style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,
+    alignItems:'center',justifyContent:'center'}}>
    <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>{action.label}</Text>
-  </Pressable>:<View style={{width:44,height:44}}/>}
+  </MatteAction>:<View style={{width:44,height:44}}/>}
  </View>;
 }

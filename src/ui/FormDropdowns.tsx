@@ -5,7 +5,7 @@ import {FloatingModal} from './ModalPresentation';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {colors} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
+import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {MatteAction} from './MatteAction';
 import type {Rect} from './modalGeometry';
 import {DateCalendar} from './DateCalendar';
@@ -45,7 +45,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   </SelectionField>
   <FloatingModal visible={Platform.OS!=='ios'&&open} onClose={()=>setOpen(false)}
    placement="anchored" anchorRef={trigger} anchorRect={anchor}
-   estimatedHeight={options.length*49+12}
+   estimatedHeight={sharedMenuEstimatedHeight(options.length,49)}
    testID={testID?testID+'-options':undefined}>
    <GroupedMenu>{options.map((option,index)=><MatteAction grouped key={option.value}
     kind="selection" surface="floating" feedback="darken" pressMode="tap"

@@ -109,3 +109,6 @@ This is a **source consolidation and verification-readiness** pass. Source compa
 | Historical source recovery | pre-cleanup `4ccc85fc231ef31f4b836180f1bb18bc587f7a9d` and Phase 5 base `7209dec044e95fca9bfb003f4ebc086ddf75ad5b` remain in Git history |
 
 **Honest conclusion:** Phase 6 is a source audit and readiness gate only. It cannot prove the user has no remaining visual or tap inconsistencies. All 41 prior IDs have traceability, and outstanding actual-device evidence must be collected in the final integrated campaign.
+
+## Latest corrective supplement — 13 November 2026
+The source-level 41-ID matrix above **does not** imply final acceptance. After new user screenshots exposed issues missed by the audit, [12 independently found/mapped corrections and remaining native risk](POST_PHASE6_UI_CONSISTENCY_CORRECTIVE_2026-11-13.md) were added. Their C01–C12 entries cover cross-screen contextual separators, Add Food and other text-action backgrounds, vertical month/year wheel UX, native Library menu icon identity, chevron contrast, popup anchor height, Go to Date state reset and obsolete wrapper/tests. Recheck corresponding UI-001–UI-041 IDs with fresh screenshots/touch results rather than asserting they were already fixed. Same-run Xcode, iPhone, web/Android/PWA, accessibility and user visual acceptance remain outstanding.

@@ -7,7 +7,7 @@ import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {colors,spacing,radii,controlSizes,textRoles} from './tokens';
-import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
+import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 
 type Props={
  label:string;options:readonly Meal[];selected:readonly Meal[];
@@ -56,7 +56,7 @@ export function MealChoiceField({label,options,selected,multiple,
    </SelectionField>}
   {Platform.OS!=='ios'&&<FloatingModal visible={visible&&open}
    onClose={()=>setOpen(false)} placement="anchored" anchorRef={anchor}
-   estimatedHeight={Math.min(320,24+choices.length*46)}
+   estimatedHeight={Math.min(320,sharedMenuEstimatedHeight(choices.length,46))}
    scrollContent={choices.length>5} testID="meal-choice-floating-picker">
    <GroupedMenu>
     {choices.map((item,index)=>{

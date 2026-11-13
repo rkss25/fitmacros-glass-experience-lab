@@ -36,7 +36,9 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
    <Text numberOfLines={1} style={{...textRoles.pageRowLabel,color:colors.ink}}>{label}</Text>
    {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
-  {trailing===undefined?<ChevronRight size={19} color={colors.quiet}/>:trailing||null}
+  {trailing===undefined?
+   <ChevronRight size={19} color={colors.ink} opacity={.72}/>:
+   trailing||null}
  </MatteAction>;
 }
 /** Native-like centered empty content; all categories use one composition. */

@@ -15,6 +15,7 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  visible:boolean;selected:string;onClose:()=>void;onSelect:(day:string)=>void;
 }){
  const [draft,setDraft]=useState(selected);
+ const [calendarJump,setCalendarJump]=useState(0);
  // The sheet stays mounted after closing. Refresh only on a new opening,
  // not while the user edits a date; no effect-driven visual reset.
  const [wasVisible,setWasVisible]=useState(visible);
@@ -28,11 +29,12 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
   confirmLabel="Go to selected date" dismissLabel="Cancel date selection"
   testID="logs-go-to-date-sheet">
   <View style={{width:'100%',gap:spacing.sm}}>
-   <DateCalendar multiple={false} initialDay={selected} selectedDays={[draft]}
+   <DateCalendar key={calendarJump+(visible?'-open':'-closed')}
+    multiple={false} initialDay={draft} selectedDays={[draft]}
     onChange={dates=>{if(dates[0])setDraft(dates[0]);}}/>
    <View testID="go-to-date-today-action" style={{height:68,alignItems:'center',
     justifyContent:'center'}}>
-    <GlassControl variant="solidAccent" label="Today" onPress={()=>setDraft(localToday())}
+    <GlassControl variant="solidAccent" label="Today" onPress={()=>{setDraft(localToday());setCalendarJump(value=>value+1);}}
      style={{width:168,height:controlSizes.taskAction,borderRadius:controlSizes.taskAction/2}}>
      <Text style={{fontSize:16,fontWeight:'500',color:'#FFFFFF'}}>Today</Text>
     </GlassControl>
