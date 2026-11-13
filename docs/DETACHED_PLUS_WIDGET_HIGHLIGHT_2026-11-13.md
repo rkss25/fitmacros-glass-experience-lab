@@ -21,3 +21,6 @@ Nutrition and the 37 metric definitions, saved log identities, Copy/Move/Copy Da
 
 ## Scope and rollback
 Single bounded source+docs+governance release to the isolated Lab. The pinned starting Git commit remains the direct parent/rollback reference. Do not rerun obsolete source-shape tests to force the new design backward.
+
+## Exact-SHA web build correction
+Initial delivery `f14f3a6f797c01fc98e0219c9a019c31d334692d` produced TS2367 under Vercel typecheck because the platform guard was evaluated after an iOS early return and the desktop sidebar still filtered a route removed from the four-item nav array. These were source-only TypeScript mistakes, not revised design requirements. The follow-up modifies only `Shell.tsx` for proper platform guard ordering and `nav.map` over the four main routes. Require a new same-SHA READY deployment before accepting the web build gate; native and rendered evidence remain pending.

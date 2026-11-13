@@ -102,8 +102,8 @@ function PersistentBottomNav(){
  const {width}=useWindowDimensions();
  const logging=useLogging();
  // iOS keeps real system tabs plus one independent native-glass Log action.
- if(Platform.OS==='ios')return <NativeDetachedLogAction/>;
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
+ if(Platform.OS==='ios')return <NativeDetachedLogAction/>;
  if(!visible)return null;
  return <NavBar active={pathname}/>;
 }
@@ -506,7 +506,7 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.filter(item=>item.route!=='/log').map(item=><MatteAction key={item.route}
+   {nav.map(item=><MatteAction key={item.route}
     label={item.route==='/today'?'Logs':item.label} kind="selection" feedback="darken"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12}}>
