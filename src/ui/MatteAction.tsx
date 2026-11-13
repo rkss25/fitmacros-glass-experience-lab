@@ -3,6 +3,7 @@ import {Animated,Platform,Pressable,type ViewStyle} from 'react-native';
 import {useAppearance} from './appearance';
 import {mattePaint,radii,type MatteKind,type MatteSurface,type MatteFeedback} from './tokens';
 import {useMattePress,type MattePressMode} from './useMattePress';
+import {ContextualMenuSurface} from './ContextualMenu';
 export type {MatteKind,MatteSurface,MatteFeedback} from './tokens';
 
 /** Resting material does not imply pressed fill: feedback is opt-in only.
@@ -29,6 +30,7 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
  disabled=false,testID,immediate=false,grouped=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
  accessibilityRole='button',accessibilityState}:Props){
  useAppearance();
+ const isContextualMenu=React.useContext(ContextualMenuSurface);
  const isSelected=accessibilityState?.selected??accessibilityState?.checked??false;
  const {rest,pressed}=mattePaint(kind,surface,isSelected,selectionTone,feedback);
  // Selected/check state is independent from transient pressed feedback.
@@ -55,7 +57,9 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
    })}:undefined,
    disabled&&{opacity:.42}]}>
   {rowOverlay&&<Animated.View pointerEvents="none" testID="grouped-press-overlay"
-   style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+   style={{position:'absolute',
+    ...(isContextualMenu?{top:3,bottom:3,left:radii.floatingInset,right:radii.floatingInset,borderRadius:999}:
+      {top:0,bottom:0,left:0,right:0}),
     backgroundColor:pressed,opacity:tone}}/>}
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,

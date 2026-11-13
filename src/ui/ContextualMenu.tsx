@@ -5,8 +5,12 @@ import {radii} from './tokens';
 /** Contextual popup menu structure, independent of grouped page-list anatomy.
  * Individual actions/callbacks stay canonical in the shared feature model.
  */
+/** Context distinguishes native-like popup feedback from grouped page-list feedback. */
+export const ContextualMenuSurface=React.createContext(false);
 export function GroupedMenu({children}:{children:React.ReactNode}){
- return <View style={{borderRadius:radii.floating,overflow:'hidden'}}>{children}</View>;
+ return <ContextualMenuSurface.Provider value={true}>
+  <View style={{borderRadius:radii.floating,overflow:'hidden'}}>{children}</View>
+ </ContextualMenuSurface.Provider>;
 }
 /** A native Menu has uninterrupted action rows; only an actual Section
  * introduces a separator. Never borrow grouped-page list dividers. */
