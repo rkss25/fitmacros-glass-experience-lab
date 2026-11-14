@@ -1,3 +1,5 @@
+> **CURRENT SOURCE CLEANUP INDEX:** [Repository health, explicit removals and validation limits](REPOSITORY_CLEANUP_2026-11-14.md) and [current handoff](HANDOFF.md). This Apple-default policy remains the design authority; retiring fallback code does not complete native header/modal/device acceptance.
+
 > **14 NOV 2026 SOURCE-VERIFIED NATIVE ENGINEERING CHECKPOINT:** iOS-only platform config and the missing FitmacrosCalendar podspec have source-level corrections; `ios:prepare` now requires actual calendar CocoaPods linkage. The committed Podfile.lock still requires real macOS regeneration. Shell/headers, RN modal presentation, custom control feedback, keyboard/geometry and device accessibility remain **OPEN P1/P2**; no Swift/Xcode/iPhone/UI acceptance is implied. [Current issue register, ownership and honest gates](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md). Older contradictory fallback, custom glass/day, and premature PASS claims remain historical.
 
 # Native iOS: Apple system defaults — current design contract

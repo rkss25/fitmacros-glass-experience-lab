@@ -3,7 +3,7 @@ import {Text,View} from 'react-native';
 import {requireNativeViewManager,requireOptionalNativeModule} from 'expo-modules-core';
 import {DatePicker,Host} from '@expo/ui/swift-ui';
 import {datePickerStyle} from '@expo/ui/swift-ui/modifiers';
-import type {DateCalendarProps} from './DateCalendarFallback';
+import type {DateCalendarProps} from './DateCalendar.types';
 
 type DatesEvent={nativeEvent:{dates:string[]}};
 type CalendarViewProps={

@@ -3,28 +3,28 @@ name: adaptive-cross-platform-ui
 description: "Use for any destination on desktop, mobile browser, PWA, iOS or Android."
 ---
 
-> **LATEST USER-APPROVED iOS DEFAULTS — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
+> **CURRENT APPLE-STANDARD iOS POLICY — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
 
 
 > **CURRENT iOS-ONLY DIRECTIVE — 14 NOVEMBER 2026:** This Lab supports **native iOS ONLY** using React Native/Expo SDK 58 with genuine SwiftUI/UIKit system controls and Apple Liquid Glass. Web/Android/PWA fallback rendering, platform parity, web export, browser screenshot approval and Vercel preview are retired as active work. Native iOS is design authority, NEVER the fallback. Use existing shared React Native/domain/state logic; do not remove features or accessibility behavior. Three native tabs Logs | Insights | Library plus the untinted system-prominent Plus, and one real SwiftUI segmented owner for Insights/Simulator and metric details. Older cross-platform/tint/5-tab directives in this skill are historical, not implementation requirements. Read [active iOS-only contract](../../../docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md) and AGENTS.md. No native/device PASS without evidence.
 
 # Native iOS adaptive UI — web/Android deferred
 
-**Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `AGENTS.md`, active engineering/shared UX. Workflow A is the default; Workflow B requires explicit user selection.
+**Governing authority:** current Apple-standard native policy, `AGENTS.md`, active engineering/shared UX; the earlier `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is historical. Workflow A is the default; Workflow B requires explicit user selection.
 
-> **13 November 2026 latest user authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
+> **HISTORICAL/SUPERSEDED 13 November 2026 navigation authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
 
 
 ## Trigger
-Any desktop web, mobile browser, PWA, Android or native iOS surface.
+Any native iOS screen, SwiftUI host, system-control boundary or shared React Native iPhone layout.
 
 ## Procedure
 1. Pin actual source and map screen structure, action/data callbacks, typography/color/spacing semantics and platform consumers.
-2. Preserve SAME premium fitmacros identity and four native iOS destinations (Logs/Insights/Library/Outlook) plus one detached Plus with equivalent reachable destinations on fallback.
-3. Share useful ordinary screen/data transitions, chart motion, expand/collapse, regular tap feedback and selection/reorder behavior; keep functional state identical.
-4. Let iOS-native components own native menus/lists/sheets/pickers/system Liquid Glass and interactions. Use polished fallback components appropriate to pointer/touch/platform; never fake Apple glass optics or lock glass timing.
+2. Preserve fitmacros identity and the exact current native system navigation: Logs, Insights, Library, plus one separate system-prominent Plus. Simulator remains within Insights.
+3. Preserve app-owned content/data motion where needed; let Apple system controls exclusively own native press, selection, gestures and animation.
+4. Use supported Apple native menus, lists, sheets, pickers and Liquid Glass; do not add a non-iOS fallback or handmade Apple glass implementation.
 5. Treat floating contextual menus and grouped page lists as different semantic roles. Do not force identical pixels or bad component sharing.
-6. Check responsive layout, keyboard, focus, safe areas and controls in real viewports/devices where available. Report NOT TESTED otherwise.
+6. Check iPhone sizes, keyboard, focus, safe areas, Dynamic Type, Reduce Motion/Transparency and VoiceOver on real native builds; report NOT TESTED otherwise.
 
 ## Output
 Role/consumer/platform map, purposeful differences and genuine rendered evidence. No permanent experimental visual style tests before user acceptance.

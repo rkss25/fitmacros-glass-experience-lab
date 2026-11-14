@@ -20,6 +20,8 @@ The bottom bar is **Logs | Insights | Library** with a genuinely separate native
 
 The latest user direction retires custom date glass, selected-day styling, manual native spring physics and hardcoded iOS push timings. See [current Apple-default policy and open architecture gates](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md). Native Shell and complex modal/form owners still require migration and actual Xcode/iPhone verification.
 
+[Current cleanup inventory and issue register](docs/REPOSITORY_CLEANUP_2026-11-14.md) · [Current handoff](docs/HANDOFF.md). Historical cleanup notes are archived and are not active UI requirements.
+
 ## Design and engineering sources
 
 - [Active iOS-only execution contract](docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md)

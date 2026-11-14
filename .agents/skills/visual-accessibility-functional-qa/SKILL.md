@@ -3,27 +3,27 @@ name: visual-accessibility-functional-qa
 description: "Use after UI work or before release, independently from the maker."
 ---
 
-> **14 NOV 2026 NATIVE ENGINEERING SOURCE CHECKPOINT:** Pin main at `02b57195d0a390eae92cf65fee3681f8df90912f` for this review. iOS-only `app.json` and missing calendar podspec are corrected at source; `ios:prepare` must prove CocoaPods linkage. Do not conflate CocoaPods syntax with Swift/Xcode compilation, or source inspection with iPhone UI. Shell, native toolbar, modals, GlassControl interaction ownership and device/a11y remain unresolved. Historical web/Android custom-control rules are not active. [Current classified issue register](../../../docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
+> **14 NOV 2026 NATIVE ENGINEERING SOURCE CHECKPOINT:** Always re-pin and record the actual current GitHub main before each review. iOS-only `app.json` and missing calendar podspec are corrected at source; `ios:prepare` must prove CocoaPods linkage. Do not conflate CocoaPods syntax with Swift/Xcode compilation, or source inspection with iPhone UI. Shell, native toolbar, modals, GlassControl interaction ownership and device/a11y remain unresolved. Historical web/Android custom-control rules are not active. [Current classified issue register](../../../docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
 
 
-> **LATEST USER-APPROVED iOS DEFAULTS — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
+> **CURRENT APPLE-STANDARD iOS POLICY — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
 
 
 > **CURRENT iOS-ONLY DIRECTIVE — 14 NOVEMBER 2026:** This Lab supports **native iOS ONLY** using React Native/Expo SDK 58 with genuine SwiftUI/UIKit system controls and Apple Liquid Glass. Web/Android/PWA fallback rendering, platform parity, web export, browser screenshot approval and Vercel preview are retired as active work. Native iOS is design authority, NEVER the fallback. Use existing shared React Native/domain/state logic; do not remove features or accessibility behavior. Three native tabs Logs | Insights | Library plus the untinted system-prominent Plus, and one real SwiftUI segmented owner for Insights/Simulator and metric details. Older cross-platform/tint/5-tab directives in this skill are historical, not implementation requirements. Read [active iOS-only contract](../../../docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md) and AGENTS.md. No native/device PASS without evidence.
 
 # Visual / accessibility / functional QA: evidence first
 
-**Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `docs/QUALITY_GATES.md`, current source and explicit user acceptance. Workflow A is the default; Workflow B requires explicit selection.
+**Governing authority:** `docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md`, `docs/QUALITY_GATES.md`, current source and explicit user acceptance. Prior native-first plan is historical. Workflow A is the default; Workflow B requires explicit selection.
 
 ## Trigger
 After UI work or before release. Independently review if independent tester exists; otherwise label SAME-EXECUTOR.
 
 ## Procedure
 1. Validate actual data, actions, screens, keyboard/touch, console/a11y noise, focus, dynamic text, safe-area and dark/light. Native Liquid Glass evaluation requires a real iOS build/device.
-2. Compare structural/function parity and overall premium brand feeling. **Do not require matching system-native motion or fallback-glass optics**; verify intentional OS differences.
+2. Compare the same native iOS roles across their consumers, preserving branded content and Apple default control feedback; no web/Android parity review is active.
 3. Check genuine ordinary animations and tap feedback (fast tap, cancel, scroll, rapid taps), content transitions and reorder. Record sticky overlay/flicker with screenshot/video where available; a source regex cannot prove visual behavior.
-4. Preserve functional/domain/security tests and engineering build checks. During exploratory fallback restyling do NOT write new unit/snapshot tests fixing glow/radius/timing. Once user accepts stable design, propose targeted durable automation only when warranted.
-5. Report SOURCE, ACTUAL EXECUTED TEST, VERCEL, SWIFT, PHYSICAL IPHONE, ANDROID, BROWSER/PWA, A11Y, USER VISUAL ACCEPTANCE each separately as PASS, FAIL, NOT TESTED or PENDING. No fake second reviewer.
+4. Preserve functional/domain/security tests and engineering build checks. Do not write new unit/snapshot tests fixing unapproved visual geometry, glass animation or arbitrary implementation syntax.
+5. Report SOURCE, EXECUTED TEST, IOS JS BUNDLE, SWIFT/XCODE, PHYSICAL IPHONE, ACCESSIBILITY and USER VISUAL ACCEPTANCE separately. Unexecuted means NOT TESTED; do not invent a second reviewer.
 
 ## Output
 Repro-based finding register with actual evidence, priority and owner. Do not edit good production logic to satisfy obsolete fallback visual assertions.
@@ -39,3 +39,7 @@ Read [latest 12-finding source/acceptance report](../../../docs/POST_PHASE6_UI_C
 
 ## 13 November NF corrective verification
 Use the [NF acceptance ledger](../../../docs/NATIVE_FIRST_NF_CORRECTIVE_LEDGER_2026-11-13.md). Exercise all confirmation consumers incl Library, Food Log, Demo Reset, rapid repeat/cancel; DOB on onboarding and Profile with actual ages 19/100 boundary; shared goal pace validity; 44pt targets; text-only controls with no filled feedback; native single-select vs multi-select VoiceOver; fallback month/year touch and mousewheel without stale selection. Confirm native Library menu icons and header capsule on a physical iPhone before closing risks; distinguish Vercel web READY, source validation, native build, OS device, user-approved layout. No new unapproved geometry snapshot tests.
+
+## Historical authority note (14 November 2026)
+
+The earlier `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is preserved for provenance only where it conflicts with the active Apple-standard native iOS decision. See `docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md` before interpreting older platform or feedback guidance.

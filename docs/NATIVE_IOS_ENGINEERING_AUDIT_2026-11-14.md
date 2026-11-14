@@ -1,3 +1,5 @@
+> **14 NOV 2026 FOLLOW-ON REPOSITORY CLEANUP:** The initial source base recorded below predates [the cleanup register](REPOSITORY_CLEANUP_2026-11-14.md). The open P1/P2 native migration and Xcode/device gates remain unresolved. Cleanup of dormant legacy source or tests must not be credited as completing those issues.
+
 # Native iOS engineering audit and corrective status — 14 November 2026
 
 **Source base:** `02b57195d0a390eae92cf65fee3681f8df90912f` (`rkss25/fitmacros-glass-experience-lab`, main). **Authority:** [Apple-standard iOS reset](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md), [iOS-only contract](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md), [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), and the most recent explicit user direction.

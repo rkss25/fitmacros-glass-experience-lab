@@ -1,29 +1,31 @@
-# fitmacros Glass Experience Lab — active agent instructions (14 November 2026)
+# fitmacros Glass Experience Lab — active agent instructions
 
-> **14 NOV 2026 SOURCE-VERIFIED NATIVE ENGINEERING CHECKPOINT:** iOS-only platform config and the missing FitmacrosCalendar podspec have source-level corrections; `ios:prepare` now requires actual calendar CocoaPods linkage. The committed Podfile.lock still requires real macOS regeneration. Shell/headers, RN modal presentation, custom control feedback, keyboard/geometry and device accessibility remain **OPEN P1/P2**; no Swift/Xcode/iPhone/UI acceptance is implied. [Current issue register, ownership and honest gates](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md). Older contradictory fallback, custom glass/day, and premature PASS claims remain historical.
+**Effective 14 November 2026.** This is the isolated Lab repository, not the production fitmacros application. The only supported runtime and UX target is **native iOS**, using React Native / Expo SDK 58 with SwiftUI/UIKit. Apple's system controls, native Liquid Glass, animation, navigation and accessibility behavior are the design authority.
 
-**CURRENT PLATFORM:** native iOS ONLY. This lab uses React Native / Expo SDK 58 for screens, state and navigation, plus genuine SwiftUI/UIKit components for Apple system Liquid Glass controls. **Do not implement, test, maintain or use web/Android/PWA fallback as the design source of truth.**
+## Read order and precedence
 
-## Current product and visual authority
+1. The user's latest explicit decision.
+2. This file and [Apple-standard native policy](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md).
+3. [iOS-only execution contract](docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md), [architecture](docs/ARCHITECTURE.md), [engineering](docs/ACTIVE_ENGINEERING_CONTRACT.md) and [shared UX](docs/SHARED_UI_EXPERIENCE_CONTRACT.md).
+4. [Preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](docs/QUALITY_GATES.md), [current state](docs/CURRENT_STATE.md), [decisions](docs/DECISIONS.md), [handoff](docs/HANDOFF.md), and [native audit](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
+5. Relevant canonical .agents/skills/ files. The 11 November [native-first shared-experience plan](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) and dated reports are **historical context only** where they conflict with current iOS policy.
 
-**LATEST APPROVED RULE:** No custom native iOS controls or manually recreated Liquid Glass. Apple's native styling/motion/selected states are final authority. See [system-default native iOS policy and open gates](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); all earlier handcrafted date/bouncy-glass requirements are superseded.
+## Protected implementation
 
-- Native iOS 27/Xcode 27: Apple system `NativeTabs` with exactly three normal tabs — Logs, Insights, Library — plus the separate, untinted `prominent` Log Food action. The Plus opens the existing full-page logging flow; no overlay, tint workaround or fifth inline destination.
-- Insights contains **Insights | Simulator** as the native `SegmentedTabs` / `NativePeriodTabs` system segmented control. The very same owner is used for metric-detail Weekly/Monthly/Yearly. No hand-built RN sliding fallback for either screen.
-- Only genuine Apple system Liquid Glass, native control placement, native motion, menus, sheets, lists, segmented selectors and accessibility behavior are approved as implementation reference. Keep fitmacros content/branding and normal React Native shared layout/data state. iOS Reduce Transparency accessibility behavior is required, not a web fallback.
-- Logs date selection is now the standard Apple **compact DatePicker** (the custom seven-day lens is retired). Go to Date/Copy/Move use standard graphical DatePicker/MultiDatePicker. Metric/Goals period arrows are ordinary Apple Buttons; system owns all colors and motion. Goal rings remain fitmacros content. Simulator, links and PDF export remain.
-- Preserve all existing food/meal/portion, logging/camera/voice, persistence, 37-nutrient, goal, Simulator, and approved UI features; complete partially implemented functionality rather than deleting it. This Lab is not the production fitmacros repository.
+- Exactly three native destinations: Logs, Insights and Library. One separate native system-prominent Plus activates the existing full-page Log Food flow. No fake glass overlay or fourth content destination.
+- Insights | Simulator and metric detail periods use the same Apple system segmented-control owner.
+- Native dates use the Apple DatePicker and MultiDatePicker. Do not recreate day highlights, custom picker wheels, glass physics, press feedback or system transitions.
+- Keep React Native screen content and routing, native SwiftUI/UIKit presentation, and shared TypeScript domain logic in their correct layers. Maintain all 37 nutrients, persisted data, logging, Copy/Move/Copy Day, camera/voice, Goals, Simulator and export. Complete unfinished features; never delete them to simplify architecture.
+- Source-only changes cannot certify actual Swift compilation, iPhone layout, native menu behavior, VoiceOver or user visual acceptance.
 
-## Workflow and evidence
+## Repository procedure
 
-1. Pin the live `rkss25/fitmacros-glass-experience-lab/main` commit/tree. User's latest explicit decisions override old checkpoint documents. Search for and use the single canonical native control owner before changing any screen.
-2. Read [current native iOS-only implementation contract](docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md), [engineering contract](docs/ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](docs/QUALITY_GATES.md), and the [historical native-first audit plan](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) for prior context ONLY where compatible with current iOS-only direction.
-3. **Workflow A is the default**: use the unchanged [GitHub Workflow A](.agents/skills/github-direct-main-delivery/SKILL.md) to build a detached candidate tree/commit and publish one guarded non-force `main` update. **Workflow B requires explicit user selection** and follows the separate [connected local Git workflow](.agents/skills/github-connected-local-delivery/SKILL.md). Do not create a third workflow, unapproved branch/PR, force-push or modify production.
-4. Use `npm run typecheck`, `npm run lint`, native iOS JS bundle, focused domain/regression tests and, most importantly, actual Xcode/physical-iPhone UI and behavior validation. No Vercel/Playwright/browser screenshots as design acceptance; no artificial UI snapshot locks before approval.
-5. Separate SOURCE, TEST, iOS JS BUNDLE, SWIFT/XCODE, DEVICE, ACCESSIBILITY and USER VISUAL acceptance. Unrun = NOT TESTED. Do not claim a source or browser pass proves SwiftUI rendering.
+**Workflow A is the default**: follow [GitHub Direct Main Delivery](.agents/skills/github-direct-main-delivery/SKILL.md) exactly. **Workflow B requires explicit user selection** and uses [Connected Local Git Delivery](.agents/skills/github-connected-local-delivery/SKILL.md). Preserve both upstream skills byte-for-byte. Build and review one detached complete candidate, run available checks, re-pin main, and use one guarded non-force publication. Never incrementally edit main or introduce another release method.
 
-## Historical references
+Read [development alignment](.agents/skills/fitmacros-development-alignment/SKILL.md), [incremental delivery](.agents/skills/fitmacros-incremental-delivery/SKILL.md), the [engineering constitution](docs/dev-rule/engineering-constitution.md), and the relevant native/repository/accessibility skills. Keep eight canonical agents and twenty canonical skills. No duplicate agent mirrors or additional CI workflows.
 
-All past four/five-tab instructions, web/Android fallback parity requirements, browser-specific polish phases and duplicated style lock documents are **historical, not current implementation instructions**. They are retained for provenance only. The source of current truth is the live repository plus this file and the iOS-only contract.
+**iOS only:** no web, Android, PWA or Vercel testing/deployment work. Retain the existing Vercel ignore guard. A source, TypeScript or iOS JS bundle check is not a real-device pass.
 
-Read the [current Apple-standard policy](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md), [current state](docs/CURRENT_STATE.md), [handoff](docs/HANDOFF.md) and [decisions](docs/DECISIONS.md); earlier phases are historical.
+## Open risks and cleanup record
+
+[Current audit and unresolved P1/P2](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md) · [Repository cleanup ledger](docs/REPOSITORY_CLEANUP_2026-11-14.md). In particular, the native calendar requires linked CocoaPods/Xcode verification; Shell/header, RN modal, feedback and keyboard/native accessibility ownership remain open. See [handoff](docs/HANDOFF.md).

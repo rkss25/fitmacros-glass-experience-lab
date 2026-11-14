@@ -3,26 +3,26 @@ name: design-system-and-visual-craft
 description: "Use when adding tokens, components, typography, icons, motion or reviewing consistency."
 ---
 
-> **LATEST USER-APPROVED iOS DEFAULTS — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
+> **CURRENT APPLE-STANDARD iOS POLICY — 14 NOV 2026:** Apple's OS-standard native controls, shape, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheet behavior must be left to Apple. NO hand-crafted native glass capsule, custom day-highlighter/spring, forced blue selected day, custom picker wheel, hidden system indicators or native animation durations. Preserve the React Native/Expo + SwiftUI/UIKit hybrid and app-specific content, with iOS-only support, the existing three tabs + system-prominent Plus and shared native segmented controls. Older conflicting claims below are **HISTORICAL**. See [current owner map, code migration and P1 open shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); no Xcode/device PASS.
 
 
 > **CURRENT iOS-ONLY DIRECTIVE — 14 NOVEMBER 2026:** This Lab supports **native iOS ONLY** using React Native/Expo SDK 58 with genuine SwiftUI/UIKit system controls and Apple Liquid Glass. Web/Android/PWA fallback rendering, platform parity, web export, browser screenshot approval and Vercel preview are retired as active work. Native iOS is design authority, NEVER the fallback. Use existing shared React Native/domain/state logic; do not remove features or accessibility behavior. Three native tabs Logs | Insights | Library plus the untinted system-prominent Plus, and one real SwiftUI segmented owner for Insights/Simulator and metric details. Older cross-platform/tint/5-tab directives in this skill are historical, not implementation requirements. Read [active iOS-only contract](../../../docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md) and AGENTS.md. No native/device PASS without evidence.
 
 # Design system: one premium fitmacros identity
 
-**Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, active engineering/shared UX and latest user approval. Workflow A is the default; Workflow B requires explicit selection.
+**Governing authority:** current Apple-standard native policy and active engineering/shared UX; `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is historical context. Workflow A is the default; Workflow B requires explicit selection.
 
-> **13 November 2026 latest user authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
+> **HISTORICAL/SUPERSEDED 13 November 2026 authorization:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
 
 
 ## Trigger
 Tokens, typography, spacing, buttons, menus, list rows, motion, touch/focus and visual consistency.
 
 ## Procedure
-1. Share semantic accent, neutral surface, meal/nutrient colors, typography ROLES, meaningful spacing, layout hierarchy and accessible behavior across all platforms.
+1. Share semantic accent, neutral surface, meal/nutrient colors, typography roles, spacing, hierarchy and accessibility across native iOS screens and consumers.
 2. Preserve restrained FoodNoms-inspired hierarchy: a color difference is not permission to bold all labels. Avoid global font, radius and press changes.
-3. Keep polished ordinary motion and tap feedback shared when appropriate. Do not flatten all interactions or downgrade fallback just to eliminate glass.
-4. Native system components and Liquid Glass are owned by Apple. Do not manually recreate an iOS menu, sheet, toolbar, selected state or glass physics. Fallback uses premium non-glass alternatives without imitation bloom/halo/rim/refraction.
+3. Keep appropriate content motion but do not combine app-owned feedback with native system Button/Menu/Picker gestures or deformation.
+4. Native system components and Liquid Glass are owned by Apple. Do not manually recreate an iOS menu, sheet, toolbar, selected state or glass physics. Non-iOS fallback presentation is suspended.
 5. Distinguish page grouped rows with outer contour/inner separators from contextual floating action menus. Different semantic roles need not share anatomy.
 6. Audit all consumers before changing shared primitives. During iteration review actual screenshots/taps instead of adding new permanent visual-contract tests. Only user-approved durable behavior may later justify screenshot automation.
 7. Preserve fitmacros blue #007AFF light / #0A84FF dark and nutrient palette; respect safe area, text scaling, Reduce Motion, accessibility and no new console noise.

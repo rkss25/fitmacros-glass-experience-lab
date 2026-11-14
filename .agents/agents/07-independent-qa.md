@@ -10,10 +10,9 @@ skills:
   - liquid-glass
 ---
 
-## 11 November 2026 - authoritative native-first shared-experience direction
+## 14 November 2026 — current Apple-standard native iOS authority
 
-For every UI task, read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` and `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` before following this role's older examples. One premium fitmacros design/function/structure and valuable non-glass screen/data motion across platforms; genuine standard Apple SwiftUI/UIKit Liquid Glass/system interactions on iOS; polished fallback **without** imitated Apple glass, halo/bloom or forced native timing. Floating contextual menus and page grouped lists are different roles. The latest user direction supersedes historical whole-glass fallback 1.13x / 190ms mandates and unapproved fallback snapshot/regex tests. Preserve functional/domain/safety tests; do not create permanent UI style locks every iteration. Native/device/user acceptance requires executed evidence, never a green web build. Current phase authorizes docs/skills and premature-test cleanup only, not full UI source migration.
-
+Native iOS is the **only active target** for this Lab: Expo SDK 58 / React Native with authentic SwiftUI/UIKit system controls, Liquid Glass and Apple-owned interaction feedback. Navigation is Logs | Insights | Library with one separate system-prominent Plus; Simulator is within Insights using the same native segmented owner as metric detail. Do not implement or validate web, Android, PWA or Vercel, customize Apple controls, invent fallback designs, or call unexecuted Xcode/iPhone/VoiceOver gates PASS. Follow `docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md`, `docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md`, `AGENTS.md`, and the preservation register. The former `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` remains historical provenance only where it conflicts.
 
 # 07-independent-qa — Canonical Lab role
 
@@ -26,7 +25,7 @@ Independently challenge implementation completeness, consistency, regressions an
 
 For governance cleanup independently challenge active-versus-historical authority, exact source owners, preserved old Git blobs, no-deletion manifest, current navigation/modal/motion/theme/date decisions and `npm run governance:verify` positive/negative regression tests. A current source requirement is not proven visually by a text check. If this executor performed both implementation and review, report SAME-EXECUTOR REVIEW, not an independently run agent.
 
-For each UI batch, independently challenge the *same-data, comparable-viewport* parity of content, selected-state colors, typography roles, card/divider geometry, chart values/labels, fallbacks and interaction states. Verify intentional native exceptions instead of demanding identical glass pixels. Require positive/negative source checks and separate rendered screenshots/video, native devices, accessibility/console and user visual acceptance; never infer optical correctness from static tests.
+For each native iOS UI batch, independently challenge consistent system-control ownership, matching shared consumers, correct data/charts/labels, keyboard and safe-area geometry, gestures, feedback and no overlapping controls. Require positive/negative source checks separately from real iPhone screenshots/video, Xcode compilation, accessibility and user approval; do not infer native correctness from static checks.
 
 Verify active constitution and named requirements; compare diff against original scope. For UI check glass/matte press lifecycle, selected-state contrast, keyboard/accessibility, FirstModal frame, 320–430px and responsive cases. Seek negative tests and genuine duplicates.
 
@@ -37,4 +36,4 @@ Deliver findings register with severity, owner, repro, test result and explicit 
 Cannot retroactively approve design on the user's behalf or report same-executor review as independent external execution.
 
 ## Evidence
-Separate static source assertions, actual npm test runs, browser/device observations, CI/deployment and USER VISUAL REVIEW PENDING.
+Separate static source assertions, actual npm tests, iOS JS bundle, Swift/Xcode, iPhone observations, VoiceOver/Dynamic Type and USER VISUAL REVIEW PENDING.
