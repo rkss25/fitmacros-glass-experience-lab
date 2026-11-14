@@ -14,7 +14,7 @@ import {transitions} from '../src/ui/interactionMotion';
 function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
-  <Stack screenOptions={{headerShown:false,animation:Platform.OS==='ios'?'none':'fade'}}>
+  <Stack screenOptions={{headerShown:false}}>
    <Stack.Screen name="(main)" options={{headerShown:false}}/>
    <Stack.Screen name="metric" options={transitions.detailPage}/>
    <Stack.Screen name="food-log" options={transitions.detailPage}/>

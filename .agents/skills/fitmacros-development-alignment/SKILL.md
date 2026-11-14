@@ -3,6 +3,9 @@ name: fitmacros-development-alignment
 description: Shared Lab prerequisite for both exact-copied upstream GitHub workflows; reconcile source and architecture without importing production Preview rules.
 ---
 
+> **LATEST USER-APPROVED iOS DEFAULTS — 14 NOV 2026:** Apple's OS-standard native controls, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheets are authoritative. No app-authored native glass capsule/spring, day-highlighter, bespoke calendar, forced menu indicator state or native animation durations. Preserve the React Native/Expo+SwiftUI/UIKit hybrid, fitmacros functionality/content, native iOS-only target, native tabs+prominent Plus and one shared segmented owner. Older conflicting visual/parity requirements below are **HISTORICAL**. See [current policy, source owner migration and OPEN P1 Shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); never infer iPhone PASS from source.
+
+
 > **CURRENT iOS-ONLY DIRECTIVE — 14 NOVEMBER 2026:** This Lab supports **native iOS ONLY** using React Native/Expo SDK 58 with genuine SwiftUI/UIKit system controls and Apple Liquid Glass. Web/Android/PWA fallback rendering, platform parity, web export, browser screenshot approval and Vercel preview are retired as active work. Native iOS is design authority, NEVER the fallback. Use existing shared React Native/domain/state logic; do not remove features or accessibility behavior. Three native tabs Logs | Insights | Library plus the untinted system-prominent Plus, and one real SwiftUI segmented owner for Insights/Simulator and metric details. Older cross-platform/tint/5-tab directives in this skill are historical, not implementation requirements. Read [active iOS-only contract](../../../docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md) and AGENTS.md. No native/device PASS without evidence.
 
 ## Historical architectural context (11 November 2026; overridden for current iOS-only scope)

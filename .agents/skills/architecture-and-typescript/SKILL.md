@@ -3,6 +3,9 @@ name: architecture-and-typescript
 description: "Use for app scaffold, feature boundaries, typed data models or refactor review."
 ---
 
+> **LATEST USER-APPROVED iOS DEFAULTS — 14 NOV 2026:** Apple's OS-standard native controls, system Liquid Glass, animations, day selection, menu indicator, list dividers, navigation and sheets are authoritative. No app-authored native glass capsule/spring, day-highlighter, bespoke calendar, forced menu indicator state or native animation durations. Preserve the React Native/Expo+SwiftUI/UIKit hybrid, fitmacros functionality/content, native iOS-only target, native tabs+prominent Plus and one shared segmented owner. Older conflicting visual/parity requirements below are **HISTORICAL**. See [current policy, source owner migration and OPEN P1 Shell/modal/form gates](../../../docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md); never infer iPhone PASS from source.
+
+
 ## Current architectural authority (11 November 2026)
 
 Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.

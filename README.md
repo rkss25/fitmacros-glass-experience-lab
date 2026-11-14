@@ -1,6 +1,6 @@
 # fitmacros Glass Experience Lab
 
-**Active target: native iOS only** — React Native / Expo SDK 58 with real SwiftUI/UIKit Liquid Glass controls. Web/PWA/Android fallback and Vercel preview development are paused/disabled. Prior browser URLs are historical builds and are not evidence of the current app.
+**Active target: native iOS only, with Apple's standard controls and system behavior** — React Native / Expo SDK 58 with real SwiftUI/UIKit Liquid Glass controls. Web/PWA/Android fallback and Vercel preview development are paused/disabled. Prior browser URLs are historical builds and are not evidence of the current app.
 
 ## Native iOS development
 
@@ -17,6 +17,8 @@ npm run ios:prepare
 Open the existing Xcode workspace and build/run on the intended iOS 27 device with Xcode 27. The iOS JS bundle is not a native Swift/Xcode compile or physical-device acceptance result. `npm run ios:prepare` requires a locally present `ios/` folder and CocoaPods.
 
 The bottom bar is **Logs | Insights | Library** with a genuinely separate native system-prominent Plus. Inside Insights, **Insights | Simulator** uses the existing Apple system segmented component also used by metric detail. The Plus opens a full page. Existing Simulator and 37 nutrient/logging capabilities remain preserved.
+
+The latest user direction retires custom date glass, selected-day styling, manual native spring physics and hardcoded iOS push timings. See [current Apple-default policy and open architecture gates](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md). Native Shell and complex modal/form owners still require migration and actual Xcode/iPhone verification.
 
 ## Design and engineering sources
 

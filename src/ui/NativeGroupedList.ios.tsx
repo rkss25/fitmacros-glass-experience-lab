@@ -1,34 +1,26 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listRowInsets,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {accessibilityLabel,listStyle} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
 
-/** Apple List owns native scrolling, row interaction and grouped presentation.
- * RNHostView preserves the EXACT same approved Lucide icons as fallback.
- * The native row separator uses the group's full leading width, not a label inset.
+/** Native SwiftUI List and Section use Apple's normal row paddings,
+ * separators, colors, typography, highlighting and scrolling.
+ * The only custom row content is fitmacros text and the existing brand icon.
  */
 export function NativeGroupedList({sections}:{sections:readonly NativeGroupSection[]}){
  useAppearance();
  return <Host style={{flex:1}} testID="native-grouped-page-list">
   <List modifiers={[listStyle('insetGrouped')]}>
    {sections.map(section=><Section key={section.key}
-    header={section.title?<SwiftText modifiers={[
-     font({textStyle:section.headerStyle==='content'?'headline':'footnote',
-      weight:section.headerStyle==='content'?'medium':'regular'}),
-     foregroundColor(section.headerStyle==='content'?colors.ink:colors.muted)
-    ]}>{section.title}</SwiftText>:undefined}>
+    header={section.title?<SwiftText>{section.title}</SwiftText>:undefined}>
     {section.rows.map(row=>{
      const RowIcon=row.Icon;
      return <Button key={row.key} onPress={row.onPress}
-      modifiers={[
-       listRowInsets({top:12,bottom:12,leading:16,trailing:16}),
-       alignmentGuide('listRowSeparatorLeading',0),
-       accessibilityLabel(row.subtitle ? row.title + ", " + row.subtitle : row.title)
-      ]}>
-      <HStack spacing={13}>
+      modifiers={[accessibilityLabel(row.subtitle?row.title+', '+row.subtitle:row.title)]}>
+      <HStack spacing={12}>
        {RowIcon?<RNHostView matchContents>
         <View pointerEvents="none" accessible={false}
          accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
@@ -37,18 +29,16 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
         </View>
        </RNHostView>:null}
        <VStack alignment="leading" spacing={3}>
-        <SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{row.title}</SwiftText>
-        {row.subtitle?<SwiftText modifiers={[font({textStyle:'footnote',weight:'regular'}),foregroundColor(colors.muted)]}>{row.subtitle}</SwiftText>:null}
+        <SwiftText>{row.title}</SwiftText>
+        {row.subtitle?<SwiftText>{row.subtitle}</SwiftText>:null}
        </VStack>
        <Spacer/>
-       <Image systemName="chevron.right" size={13} color={colors.ink}/>
+       <Image systemName="chevron.right" size={13}/>
       </HStack>
      </Button>;
     })}
     {section.rows.length===0&&section.emptyMessage?
-     <SwiftText modifiers={[font({textStyle:'footnote'}),foregroundColor(colors.muted)]}>
-      {section.emptyMessage}
-     </SwiftText>:null}
+     <SwiftText>{section.emptyMessage}</SwiftText>:null}
    </Section>)}
   </List>
  </Host>;

@@ -1,3 +1,5 @@
+> **ACTIVE 14 NOV 2026 APPLE-STANDARD iOS OVERRIDE:** Apple system controls, default iOS colors, calendar selection, motion, buttons, menus, lists and sheets are the UI authority; do not customize Liquid Glass or restore former custom date/bouncy lens. Previous iOS-only custom-style and fallback instructions below are historical. Keep native tabs + prominent Plus, shared segments, React Native/Expo+SwiftUI/UIKit and feature/domain logic. Source migration is partial: native RN Shell/modal/form architecture still OPEN; no Xcode/device/user acceptance. [Current native policy and owner register](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md).
+
 # Native iOS-only integrated source and acceptance ledger — 14 November 2026
 
 **Authority:** latest user decision, AGENTS.md, IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md and Workflow A. **Pinned starting main:** ad790ac0e0a6fa90ba964e64f8fb84427cbcb57f. Earlier cross-platform and four/five-tab mandates are historical.

@@ -6,9 +6,7 @@ export type PressKind='icon'|'control'|'row'|'card'|'selection';
  * a role uses these same presets. Native platform navigation retains push/pop.
  */
 export const transitions={
- detailPage:Platform.OS==='ios'?
-  {animation:'simple_push' as const,animationDuration:290}:
-  {animation:'slide_from_right' as const},
+ detailPage:Platform.OS==='ios'?{}:{animation:'slide_from_right' as const},
  floating:{
   ios:{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105},
   // Contextual menus stay anchored; no rubbery scale or positional jump.
