@@ -16,7 +16,7 @@ export {useReduceTransparency} from './transparencyPreference';
  * Web/PWA/Android use solid premium surfaces and ordinary elevation,
  * not simulated Apple refraction, glass rims or blur. Ordinary cards stay flat.
  */
-export type GlassVariant='floating'|'navigation'|'quiet'|'selection'|'popup'|'accent'|'solidAccent'|'tabHighlight'|'destructive';
+export type GlassVariant='floating'|'navigation'|'quiet'|'selection'|'popup'|'accent'|'solidAccent'|'tabHighlight'|'dateLens'|'destructive';
 /** Ordinary fallback materials, deliberately distinct from Apple's Liquid Glass.
  * These roles own opaque surfaces and conventional elevation, never optics.
  */
@@ -26,6 +26,7 @@ const fallbackFinishes:Record<GlassVariant,{light:string;dark:string;raised:bool
  quiet:{light:'#FCFCFD',dark:'#242426',raised:true},
  selection:{light:'',dark:'',raised:false},
  tabHighlight:{light:'',dark:'',raised:false},
+ dateLens:{light:'',dark:'',raised:false},
  popup:{light:'#FFFFFF',dark:'#29292C',raised:true},
  accent:{light:'#E6F2FF',dark:'#20374C',raised:false},
  solidAccent:{light:'',dark:'',raised:false},
@@ -58,11 +59,11 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  const finish=fallbackFinishes[variant];
  const lifted=elevated??finish.raised;
  const rest=variant==='solidAccent'?colors.accent:
-  variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:
+  variant==='selection'||variant==='tabHighlight'||variant==='dateLens'?flatSelectionSolid:
   isDark?finish.dark:finish.light;
  const fallback:ViewStyle={
   backgroundColor:rest,borderRadius:radius,...curve,
-  borderWidth:variant==='solidAccent'||variant==='selection'||variant==='tabHighlight'?0:0.5,
+  borderWidth:variant==='solidAccent'||variant==='selection'||variant==='tabHighlight'||variant==='dateLens'?0:0.5,
   borderColor:colors.line,
   ...(lifted?(Platform.OS==='web'?({
    boxShadow:isDark?'0 8px 20px rgba(0,0,0,.23)':'0 8px 20px rgba(18,28,40,.11)'

@@ -85,8 +85,8 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
      overflow:'visible',
      transform:[{translateX:highlight.interpolate({inputRange:[0,6],
       outputRange:[0,slot*6],extrapolate:'clamp'})}]}}>
-     <GlassSurface testID="date-selection-fill" variant="solidAccent" radius={20}
-      interactive style={{flex:1,borderRadius:20,}}/>
+     <GlassSurface testID="date-selection-fill" variant="dateLens" radius={20}
+      style={{flex:1,borderRadius:20}}/>
     </Animated.View>
     {week.map((day,i)=>{
      const date=new Date(day+'T12:00:00Z'),highlighted=i===index;
@@ -97,11 +97,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       onPress={()=>{if(!moving)onSelect(day);}}
       style={({pressed})=>[{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3},pressFeedback(pressed,'selection')]}>
       <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
-       color:highlighted?'#FFFFFF':isToday?colors.accent:colors.muted}}>
+       color:highlighted?colors.ink:isToday?colors.accent:colors.muted}}>
        {date.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}
       </Text>
       <Text style={{fontSize:19,fontWeight:highlighted||isToday?'700':'500',
-       color:highlighted?'#FFFFFF':isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
+       color:highlighted?colors.ink:isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
      </Pressable>;
     })}
    </View>)}

@@ -1,5 +1,5 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {Platform,ScrollView,Text,TextInput,View} from 'react-native';
+import {BackHandler,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
@@ -11,11 +11,12 @@ import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {fixedModalCardFill,colors,searchFieldFill,radii} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii,spacing} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
-import {FixedModal} from './ModalPresentation';
+import {FloatingModal} from './ModalPresentation';
+import {ConfirmationActions} from './ConfirmationActions';
 import {SystemGlassAction} from './SystemGlassAction';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
@@ -29,9 +30,19 @@ type SpeechRecognizer={
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type LibraryTab='fitmacros'|'mine';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;openAfterTabReturn:()=>void;close:()=>void;isOpen:boolean};
+type LoggingContextType={open:(start?:Start)=>void;openAfterTabReturn:()=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
+/** Full-screen route consumes the existing LoggingProvider, never a parallel logging state. */
+export function LoggingPage(){
+ const {page,requestClose}=useLogging();
+ React.useEffect(()=>{
+  if(Platform.OS!=='android')return;
+  const subscription=BackHandler.addEventListener('hardwareBackPress',()=>{requestClose();return true;});
+  return ()=>subscription.remove();
+ },[requestClose]);
+ return <>{page}</>;
+}
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 export function LoggingProvider({children}:{children:React.ReactNode}){
@@ -39,21 +50,23 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [returnPending,setReturnPending]=useState(false);
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
- const [open,setOpen]=useState(false),[screen,setScreen]=useState<Source>('suggestions');
+ const open=pathname==='/log-entry';
+ const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
  const [items,setItems]=useState<ResolvedFood[]>([]),[grams,setGrams]=useState<string[]>([]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
+ const [discardOpen,setDiscardOpen]=useState(false);
  const [voicePhase,setVoicePhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
  const nativeSpeechDevice=Platform.OS==='ios'||Platform.OS==='android';
- // Wait for the native sheet to detach before mounting the camera's fullscreen Modal.
+ // A routed page remains under the fullscreen camera; no fixed sheet must detach.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
- const openCamera=()=>{if(nativeIos){setMessage('');setCameraPhase('waiting');}setScreen('photo');};
+ const openCamera=()=>{if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
   else setScreen(next);
@@ -73,18 +86,26 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
   setVoiceOpen(false);
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
- const hide=useCallback(()=>{closeVoice();setOpen(false);setMessage('');},[closeVoice]);
+ const hide=useCallback(()=>{
+  closeVoice();setMessage('');setDiscardOpen(false);
+  if(pathname==='/log-entry'){
+   if(router.canGoBack())router.back();else router.replace('/today');
+  }
+ },[closeVoice,pathname,router]);
+ const dirty=screen==='review'||query.trim().length>0||screen==='search';
+ const requestClose=useCallback(()=>{if(dirty)setDiscardOpen(true);else hide();},[dirty,hide]);
  const start=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setOpen(true);
- },[]);
+  setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
+  if(pathname!=='/log-entry')router.push('/log-entry');
+ },[pathname,router]);
  // NativeTabs tabPress cannot prevent selection in SDK 58. Restore the previous
  // tab FIRST and present the sheet only after its route is active. This avoids
  // opening a Modal while the tab navigator is switching screens.
  React.useEffect(()=>{
-  if(!returnPending||pathname==='/log')return;
+  if(!returnPending||pathname==='/log'||pathname==='/log-entry')return;
   // The route has returned to its real tab; present on the next render frame,
   // not during the same native navigation transaction.
   const frame=requestAnimationFrame(()=>{
@@ -134,8 +155,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const openVoice=()=>{
   setVoiceOpen(true);
   if(nativeIos){
-   // Wait for UIKit to finish dismissing the FixedModal before opening native voice.
-   setVoicePhase('waiting');
+   // The routed page remains mounted underneath the native voice presentation.
+   setVoicePhase('presented');
   }else startVoice();
  };
  const voiceDidDismiss=()=>{
@@ -149,20 +170,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   }
   void saveGate.current.run(()=>{
    items.forEach((part,i)=>addEntry(makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i)));
-   hide();router.replace({pathname:'/today',params:{day}});
+   closeVoice();setMessage('');router.replace({pathname:'/today',params:{day}});
   }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
  };
- return <Context.Provider value={{open:start,openAfterTabReturn:()=>setReturnPending(true),close:hide,isOpen:open}}>{children}
-  <FixedModal visible={open&&screen!=='photo'&&screen!=='barcode'&&(!nativeIos||voicePhase==='idle')}
-    onDismissComplete={()=>{
-     if(nativeIos&&cameraPhase==='waiting')setCameraPhase('presented');
-     if(nativeIos&&voicePhase==='waiting')setVoicePhase('presented');
-    }}
-   title={screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food'}
-   onClose={hide} onConfirm={screen==='review'?save:undefined}
-   confirmLabel={screen==='review'?'Confirm food log':'Save changes'}
-   dirty={screen==='review'||query.trim().length>0||screen==='search'}
-   scrollContent={false} testID="logging-fixed-modal">
+ return <Context.Provider value={{open:start,openAfterTabReturn:()=>setReturnPending(true),
+  close:hide,requestClose,isOpen:open,
+  pageTitle:screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food',
+  savePage:screen==='review'?save:undefined,page:
+  <>
+   <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
+    paddingHorizontal:spacing.screen,paddingTop:spacing.sm,gap:spacing.md}}
+    behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
@@ -198,7 +216,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         </MatteAction>)}
        </View>
        <MatteAction kind="chip" immediate accessibilityState={{selected:false}}
-        label="Manual Log" onPress={()=>{hide();router.push({pathname:'/manual',params:{day,meal}});}}
+        label="Manual Log" onPress={()=>{closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
         style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,paddingHorizontal:15}}>
         <Plus size={17} color={colors.accent}/><Text style={{fontSize:14,color:colors.ink}}>Manual</Text>
        </MatteAction>
@@ -245,7 +263,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>
       <SystemGlassAction size={44} label="Scan food or barcode" onPress={openCamera}><ScanBarcode size={22} color={colors.ink}/></SystemGlassAction>
      </View>}
-  </FixedModal>
+   </KeyboardAvoidingView>
+   <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"
+    onClose={()=>setDiscardOpen(false)} maxWidth={390} testID="logging-page-discard">
+    <ConfirmationActions visible={discardOpen}
+     message="Changes to this food log will not be saved."
+     cancelLabel="Continue editing" confirmLabel="Discard changes"
+     onCancel={()=>setDiscardOpen(false)}
+     onConfirm={()=>{setDiscardOpen(false);hide();}}/>
+   </FloatingModal>
+  </>
+  }}>{children}
   <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')&&(!nativeIos||cameraPhase==='presented')}
    mode={screen==='barcode'?'barcode':'photo'}
    onClose={()=>closeCameraTo(query.trim()?'search':'suggestions')}

@@ -1,5 +1,6 @@
 import React,{useLayoutEffect,useRef,useState} from 'react';
-import {Animated,Pressable,Text,View,type DimensionValue} from 'react-native';
+import {Animated,Pressable,Text,View} from 'react-native';
+import Svg,{Circle} from 'react-native-svg';
 import {useReducedMotion} from './motionPreference';
 import {useRouter} from 'expo-router';
 import type {LogEntry,WidgetMetric} from '../domain/types';
@@ -41,39 +42,53 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
  const dateEntrance=useDateEntrance(selectedDay);
  const color=metricColor(metric),unit=metricUnit(metric);
  const track=nutrientTracks[metric as keyof typeof nutrientTracks]??'#E6ECF8';
- const progress=goal&&goal>0&&value!==null?Math.max(0,Math.min(100,value/goal*100)):0;
+ const hasTarget=goal!==null&&goal>0;
+ const ratio=hasTarget&&value!==null?Math.max(0,Math.min(1,value/goal)):0;
+ const ringRadius=21,ringCircumference=2*Math.PI*ringRadius;
+ const valueLabel=displayNumber(value);
+ const goalLabel=hasTarget?' / '+displayNumber(goal)+' '+unit:unit;
+ const detail=value===null?'Not reported':hasTarget?
+  displayNumber(Math.abs(goal-value))+' '+unit+(value>goal?' over':' remaining'):
+  partial?'Partial nutrient data':'No daily target';
  return <View style={{width:'100%',height:widgetHeight.daily}}>
   <AnimatedPressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
-   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel} onPress={()=>{if(onPress)runAction(onPress);}}
+   accessibilityHint={valueLabel+goalLabel+'. '+detail}
+   onPressIn={trigger} onPressOut={release} onTouchCancel={cancel}
+   onPress={()=>{if(onPress)runAction(onPress);}}
    style={{...flatCardSurface,backgroundColor:pressedFill,flex:1,
-    paddingHorizontal:spacing.md,paddingVertical:spacing.sm,justifyContent:'space-between'}}>
-   <Animated.View style={{flex:1,justifyContent:'space-between',...dateEntrance}}>
-   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.xs}}>
-    <MetricGlyph metric={metric} size={17}/>
-    <Text numberOfLines={1} style={{fontSize:widgetText.title,fontWeight:'600',color:colors.ink,flex:1}}>
-     {widgetLabel(metric)}
-    </Text>
-   </View>
-   <View style={{flexDirection:'row',alignItems:'baseline',gap:spacing.xs}}>
-    <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:23,
-     fontWeight:'600',letterSpacing:-.5,color}}>{displayNumber(value)}</Text>
-    <Text numberOfLines={1} style={{fontSize:widgetText.unit,color:colors.muted,flexShrink:1}}>
-     {goal!=null?' / '+displayNumber(goal)+' '+unit:unit}
-    </Text>
-   </View>
-   <View style={{height:5,borderRadius:4,backgroundColor:track,overflow:'hidden'}}>
-    <View style={{height:5,borderRadius:4,width:(progress+'%') as DimensionValue,backgroundColor:color}}/>
-   </View>
-   <Text numberOfLines={1} style={{fontSize:widgetText.supporting,color:colors.muted}}>
-    {value===null?'Not reported':goal!=null&&goal>0?
-     displayNumber(Math.abs(goal-value))+' '+unit+(value>goal?' over':' remaining'):
-     partial?'Partial nutrient data':'No daily target'}
-   </Text>
+    paddingHorizontal:spacing.sm,paddingVertical:spacing.sm,justifyContent:'center'}}>
+   <Animated.View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm,...dateEntrance}}>
+    <View accessible={false} style={{width:54,height:54,alignItems:'center',justifyContent:'center'}}>
+     <Svg width={54} height={54} viewBox="0 0 54 54">
+      <Circle cx={27} cy={27} r={ringRadius} stroke={track} strokeWidth={5.5} fill="none"/>
+      {hasTarget&&value!==null&&ratio>0?<Circle cx={27} cy={27} r={ringRadius}
+       stroke={color} strokeWidth={5.5} fill="none" strokeLinecap="round"
+       strokeDasharray={ringCircumference+' '+ringCircumference}
+       strokeDashoffset={ringCircumference*(1-ratio)}
+       rotation={-90} origin="27, 27"/>:null}
+     </Svg>
+     <View pointerEvents="none" style={{position:'absolute'}}>
+      <MetricGlyph metric={metric} size={18}/>
+     </View>
+    </View>
+    <View style={{flex:1,minWidth:0,gap:3}}>
+     <Text numberOfLines={1} style={{fontSize:13,fontWeight:'500',color:colors.ink}}>
+      {widgetLabel(metric)}
+     </Text>
+     <View style={{flexDirection:'row',alignItems:'baseline',flexWrap:'nowrap'}}>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:18,
+       fontWeight:'600',color,fontVariant:['tabular-nums']}}>{valueLabel}</Text>
+      <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,
+       color:colors.muted,flexShrink:1}}>{goalLabel}</Text>
+     </View>
+     <Text numberOfLines={1} style={{fontSize:10.5,color:colors.muted}}>{detail}</Text>
+    </View>
    </Animated.View>
   </AnimatedPressable>
  </View>;
 }
+
 function InsightMetricTile({metric,value,history=[],partial=false,selectedDay,onPress,
  macroEntries=[]}:Props){
  const router=useRouter();

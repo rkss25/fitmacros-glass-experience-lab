@@ -21,7 +21,7 @@ export const radii={
  fixedModalTop:34,floating:23,floatingInset:6,floatingOption:17,
  field:16,innerCard:20,row:13,listRow:17,panel:24
 } as const;
-export const widgetHeight={daily:112,insights:174,combined:180} as const;
+export const widgetHeight={daily:92,insights:174,combined:180} as const;
 /** Compact metric-card typography. Shared across native/web without changing reading-page text. */
 export const widgetText={title:15,supporting:12,unit:12.5,micro:11.5} as const;
 /** Plot labels have a different density role from card titles and body copy. */
