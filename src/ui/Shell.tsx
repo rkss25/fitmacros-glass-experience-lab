@@ -2,7 +2,7 @@ import React,{createContext,memo,useCallback,useContext,useEffect,useLayoutEffec
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SlidersHorizontal,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
+import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,radii,textRoles} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface,SlidingSelectionFill} from './GlassSurface';
@@ -27,15 +27,14 @@ const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
- {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
 ];
 export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
-type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[]};
+type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[];actions?:HeaderAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
  getHeader:(route:string)=>HeaderConfig|undefined;
- lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/outlook'|'/library'>};
+ lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/library'>};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 const NavContext=createContext<NavMotion|null>(null);
@@ -54,8 +53,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const pathname=usePathname();
- const lastMainRoute=useRef<'/today'|'/insights'|'/outlook'|'/library'>('/today');
- useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/outlook'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
+ const lastMainRoute=useRef<'/today'|'/insights'|'/library'>('/today');
+ useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
  const openMore=useCallback(()=>router.push('/settings-hub'),[router]);
  const returnToMore=useCallback(()=>{
   if(router.canGoBack())router.back();else router.replace('/settings-hub');
@@ -99,7 +98,7 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // Native iOS owns the four regular destinations and system-prominent Plus.
+ // Native iOS owns the three regular destinations and system-prominent Plus.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(Platform.OS==='ios')return null;
  if(!visible)return null;
@@ -131,7 +130,7 @@ function NavBar({active}:{active:string}){
   <View pointerEvents="box-none" style={{width:'100%',maxWidth:560,height:65,
    flexDirection:'row',alignItems:'center',gap:navGap}}>
    <View pointerEvents="box-none" style={{flex:1,height:65}}>
-    {/* One four-route capsule with fixed hitboxes; Plus is a separate sibling. */}
+    {/* One three-route capsule with fixed hitboxes; Plus is a separate sibling. */}
     <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
      accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
      style={{width:'100%',height:65,
@@ -200,7 +199,6 @@ type HeaderAction='share'|'notifications'|'settings'|'more'|'edit'|'configure'|'
 const routeActions:Record<string,HeaderAction[]>={
  '/today':['share','notifications','settings','more'],
  '/insights':['edit'],
- '/outlook':['configure'],
  '/library':['create']
 };
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
@@ -218,7 +216,9 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  // Native SwiftUI owns Reduce Transparency, instead of the old RN-glass path.
  const showNativeActionGlass=nativeActionGlass;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
- const actions=useMemo(()=>routeActions[pathname]??[],[pathname]);
+ const [headerVersion,refreshHeaderActions]=useState(0);
+ const actions=useMemo(()=>getHeader(pathname)?.actions??routeActions[pathname]??[],
+  [pathname,getHeader,headerVersion]);
  const pillWidth=headerPillWidth(actions.length);
  // Fallback ONLY: RN animates the one glass capsule on web, PWA, Android
  // and reduced-transparency iOS. Normal iOS owns its capsule in SwiftUI.
@@ -258,7 +258,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   setMenuState({route:pathname,open:false});
  }
  const menuOpen=!showNativeActionGlass&&menuState.route===pathname&&menuState.open;
- const [,refreshHeaderActions]=useState(0);
  useLayoutEffect(()=>{
   const notify=()=>refreshHeaderActions(value=>value+1);
   const unsubscribe=subscribeHeader(notify);
@@ -455,7 +454,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  </View>;
 });
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction,menuActions}:{
- route:'/today'|'/insights'|'/library'|'/outlook';
+ route:'/today'|'/insights'|'/library';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
  contextAction?:{label:string;onPress:()=>void};menuActions?:HeaderMenuAction[];
@@ -466,13 +465,14 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
  // menu every time an inline callback/array is recreated by the screen.
  const latestHeader=useRef<HeaderConfig>({});
  useLayoutEffect(()=>{
-  latestHeader.current={onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions};
+  latestHeader.current={onEdit,onClose,onCompact:contextAction?.onPress,shareText,menuActions,actions};
  });
- const registrationKey=headerRegistrationKey(shareText,menuActions);
+ const registrationKey=headerRegistrationKey(shareText,menuActions)+'|'+actions.join(',');
  useLayoutEffect(()=>{
   if(!registerHeader)return;
   const snapshot=latestHeader.current;
   return registerHeader(route,{
+   actions:snapshot.actions,
    shareText:snapshot.shareText,
    onEdit:()=>latestHeader.current.onEdit?.(),
    onClose:()=>latestHeader.current.onClose?.(),

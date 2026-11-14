@@ -4,7 +4,7 @@ import {useAppearance} from '../../src/ui/appearance';
 import {colors} from '../../src/ui/tokens';
 import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
-/** The four destinations share Apple's tab capsule; on iOS 27/Xcode 27 the
+/** The three destinations share Apple's tab capsule; on iOS 27/Xcode 27 the
  * prominent Log action has its own system-managed Liquid Glass surface.
  * Never position a Plus overlay above the native bar. */
 export default function NativeMainTabLayout(){
@@ -22,10 +22,6 @@ export default function NativeMainTabLayout(){
   <NativeTabs.Trigger name="library">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/book-open.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
-  </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="outlook">
-   <NativeTabs.Trigger.Icon src={require('../../assets/nav/sliders-horizontal.png')} renderingMode="template"/>
-   <NativeTabs.Trigger.Label>Outlook</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
   <NativeTabs.Trigger name="log" prominent accessibilityLabel="Log food" testID="today-log-food">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/plus.png')} renderingMode="template"/>

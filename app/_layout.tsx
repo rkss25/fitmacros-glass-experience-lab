@@ -21,6 +21,7 @@ function Routes(){
    <Stack.Screen name="log-entry" options={{...transitions.detailPage,gestureEnabled:false}}/>
    <Stack.Screen name="manual" options={transitions.detailPage}/>
    <Stack.Screen name="simulator" options={transitions.detailPage}/>
+   <Stack.Screen name="outlook" options={transitions.detailPage}/>
    <Stack.Screen name="settings" options={transitions.detailPage}/>
    <Stack.Screen name="settings-hub" options={transitions.detailPage}/>
    <Stack.Screen name="profile" options={transitions.detailPage}/>

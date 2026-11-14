@@ -1,4 +1,4 @@
-import React,{useMemo,useRef,useState} from 'react';
+import React,{forwardRef,useImperativeHandle,useMemo,useRef,useState} from 'react';
 import {useRouter} from 'expo-router';
 import {Alert,Platform,Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
@@ -7,7 +7,7 @@ import {useDemo} from '../src/data/demo';
 import type {Activity as ActivityLevel} from '../src/domain/types';
 import {dateKey,targetsForDay} from '../src/domain/logic';
 import {projectScenario,scenarioFromProfile,sanitizeScenario,type ScenarioInputs} from '../src/domain/scenarioProjection';
-import {Shell,ScreenHeader} from '../src/ui/Shell';
+import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {ProjectionPathChart} from '../src/ui/ProjectionPathChart';
 import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
@@ -114,8 +114,9 @@ function ScenarioEditor({scenario,visible,onClose,onDismissComplete,onApply,onRe
   </View>
  </FixedModal>;
 }
-export default function Simulator({asTab=false}:{asTab?:boolean}={}){
- const router=useRouter();
+/** Shared simulator engine, presentation, scenario editor and PDF export. */
+export type SimulatorPanelHandle={openEditor:()=>void};
+export const SimulatorPanel=forwardRef<SimulatorPanelHandle>(function SimulatorPanel(_props,ref){
  useAppearance();
  const {state}=useDemo();
  const currentTargets=useMemo(()=>targetsForDay(state.targets,dateKey()),[state.targets]);
@@ -126,6 +127,7 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
  const scenario=scenarioDraft?.baseline===baseline?scenarioDraft.value:baseline;
  const setScenario=(value:ScenarioInputs)=>setScenarioDraft({baseline,value});
  const [editing,setEditing]=useState(false);
+ useImperativeHandle(ref,()=>({openEditor:()=>setEditing(true)}),[]);
  const [guideOpen,setGuideOpen]=useState(true);
  const [exporting,setExporting]=useState(false);
  const exportInFlight=useRef(false);
@@ -169,10 +171,7 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
    setExporting(false);
   }
  };
- return <Shell active={asTab?'/outlook':'/simulator'} stickyHeader={progress=>
-  asTab?<ScreenHeader route="/outlook" title="Outlook" subtitle="Scenarios & Projections" progress={progress}
-   actions={['configure']} contextAction={{label:'Configure Outlook',onPress:()=>setEditing(true)}}/>:
-   <PageHeader title="Simulator" progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/settings-hub')} backPreviewLabel="Settings"/>}>
+ return <>
   <View style={{gap:spacing.lg}}>
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -262,5 +261,15 @@ export default function Simulator({asTab=false}:{asTab?:boolean}={}){
    onDismissComplete={editor.onDismissComplete}
    onReset={()=>{setScenario(baseline);setEditing(false);}}
    onApply={next=>{setScenario(next);setEditing(false);}}/>}
+ </>;
+});
+
+/** Keep existing direct /simulator page fully functional. */
+export default function Simulator(){
+ const router=useRouter();
+ return <Shell active="/simulator" stickyHeader={progress=><PageHeader title="Simulator"
+  progress={progress} onBack={()=>router.canGoBack()?router.back():router.replace('/settings-hub')}
+  backPreviewLabel="Settings"/>}>
+  <SimulatorPanel/>
  </Shell>;
 }

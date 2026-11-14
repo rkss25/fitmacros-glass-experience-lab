@@ -72,18 +72,29 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  }
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','outlook','log'])||
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','log'])||
   !layout.includes('<NativeTabs.Trigger name="log" prominent')||
   !layout.includes('assets/nav/plus.png'))
-  fail('app/(main)/_layout.ios.tsx','native four-tab capsule plus one system-prominent Log trigger missing');
+  fail('app/(main)/_layout.ios.tsx','native three-tab capsule plus system-prominent Log trigger missing');
  const shell=src('src/ui/Shell.tsx');
+ const insights=src('app/(main)/insights.tsx');
+ const simulator=src('app/simulator.tsx');
+ const legacyOutlook=src('app/outlook.tsx');
+ if(!insights.includes('<InsightsSectionTabs')||
+  !insights.includes('<SimulatorPanel ref={simulator}/>')||
+  !simulator.includes('export const SimulatorPanel=forwardRef')||
+  !legacyOutlook.includes("view:'simulator'")||
+  !src('src/ui/InsightsSectionTabs.tsx').includes('NativePeriodTabs')||
+  exists('app/(main)/outlook.tsx'))
+  fail('app/(main)/insights.tsx','shared Insights and Simulator section or legacy Outlook redirect missing');
  if(shell.includes("{route:'/log' as const")||
+  shell.includes("{route:'/outlook' as const")||
   !shell.includes('testID="bottom-separated-log-action"')||
   !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
   shell.includes("nav.filter(item=>item.route!=='/log')")||
   shell.includes('<NativeDetachedLogAction/>')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','fallback four-route capsule plus independent Log action or Widget Manager feedback missing');
+  fail('src/ui/Shell.tsx','fallback three-route capsule plus independent Log action or Widget Manager feedback missing');
  if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
   fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){
@@ -122,5 +133,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only native-first authority, prominent Log, separated fallback action, workflow and no fallback visual locks; browser/device NOT TESTED');
+ else console.log('PASS source-only three tabs and prominent Plus, Insights Simulator, redirect and governance; device pending; browser/device NOT TESTED');
 }

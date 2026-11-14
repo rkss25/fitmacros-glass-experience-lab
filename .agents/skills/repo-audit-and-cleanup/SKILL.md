@@ -3,6 +3,9 @@ name: repo-audit-and-cleanup
 description: "Use for whole-repository health checks, source-to-decision preservation audits, governance/instruction conflict cleanup, dependency or file removal, and safe restoration."
 ---
 
+> **14 NOV 2026 LATEST EXPLICIT USER NAVIGATION:** Exactly three regular destinations **Logs, Insights, Library** plus one visually separate, untinted native system `prominent` Plus (iOS 27; no overlapping overlay). Fallback is a three-route capsule plus separate neutral Plus. **Outlook is not a main tab**; the existing Simulator is under Insights as `Insights | Simulator` section tabs (native SwiftUI segmented, shared fallback). Preserve one projection/scenario/chart/PDF owner, full-page Plus logging, old `/outlook` redirect and existing `/simulator` route. All earlier four-main-tab or five-in-one source instructions below are **HISTORICAL / SUPERSEDED FOR NAVIGATION**. Do not change unrelated UI, domain, motion or claim device visual PASS. [Current decision](../../../docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+
+
 > **14 NOV 2026 EXPLICIT USER DECISION — CURRENT OVER ALL 13 NOV FIVE-SLOT ASSERTIONS:** Keep Logs, Insights, Library and Outlook as the four regular destinations. On iOS 27/Xcode 27 use a trailing `NativeTabs.Trigger name="log" prominent` (system-owned, genuinely separate, untinted Plus Liquid Glass). The Log action is not a new permanent content destination: return to prior tab and open shared full-page logging. Web/Android use one ordinary four-route capsule plus its own *neutral* Plus control with separated hitbox; no Apple-glass imitation. Weekly Logs selected date weekday+numeral are accent blue over the borderless lens. Outlook relocation remains unapproved. Older five-in-one and detached-overlay advice is superseded; do not infer iPhone/visual PASS. Read [14 November corrective contract](../../../docs/NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
 
 

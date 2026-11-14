@@ -1,3 +1,5 @@
+> **HISTORICAL CHECKPOINT (14 NOV 2026):** This document predates the later approved removal of Outlook from bottom navigation. Current three destinations + separate Plus and Insights/Simulator placement are recorded in [the new current decision](INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md). Keep this historical explanation for context, not as active instructions.
+
 # 14 November 2026 — system-prominent Plus and selected-date blue
 
 **Source correction only; runtime/visual acceptance pending.** Pinned base: `969f16e2c6ae365577d03ecf2c3468f97aae30ae`. Isolated Glass Lab, not production. User screenshot on 14 Nov showed the browser still had five items inside one capsule and Saturday selected in black. Both contradicted the user's current design requirement.

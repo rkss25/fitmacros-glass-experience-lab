@@ -14,10 +14,15 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(detail,/fontWeight:selected\?'600':'500',color:colors.ink/);
 });
-test('routes keep application content; Outlook is a main tab while legacy Simulator remains a detail route',()=>{
+test('three native tabs keep Insights and Simulator together with legacy routes',()=>{
  for(const key of ['today','insights','log','library'])
   assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
- assert.match(src('app/(main)/outlook.tsx'),/Simulator asTab/);
+ assert.match(src('app/(main)/insights.tsx'),/InsightsSectionTabs selected/);
+ assert.match(src('app/(main)/insights.tsx'),/SimulatorPanel ref/);
+ assert.match(src('app/outlook.tsx'),/view:'simulator'/);
+ assert.ok(!existsSync('app/(main)/outlook.tsx'));
+ assert.match(src('app/(main)/_layout.ios.tsx'),/name="log" prominent/);
+ assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/name="outlook"/);
  assert.match(src('app/simulator.tsx'),/from '..\/src\//);
  assert.match(src('app/(main)/_layout.tsx'),/return <Slot\/>/);
  assert.match(src('app/_layout.tsx'),/<Stack.Screen name="simulator"/);
