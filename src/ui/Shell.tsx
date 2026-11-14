@@ -216,9 +216,9 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  // Native SwiftUI owns Reduce Transparency, instead of the old RN-glass path.
  const showNativeActionGlass=nativeActionGlass;
  const {width,height}=useWindowDimensions(),wide=isDesktopExperience(Platform.OS,width);
- const [headerVersion,refreshHeaderActions]=useState(0);
- const actions=useMemo(()=>getHeader(pathname)?.actions??routeActions[pathname]??[],
-  [pathname,getHeader,headerVersion]);
+ const [,refreshHeaderActions]=useState(0);
+ // Header registration notifies this host; read its current action every render.
+ const actions=getHeader(pathname)?.actions??routeActions[pathname]??[];
  const pillWidth=headerPillWidth(actions.length);
  // Fallback ONLY: RN animates the one glass capsule on web, PWA, Android
  // and reduced-transparency iOS. Normal iOS owns its capsule in SwiftUI.
