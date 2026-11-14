@@ -10,14 +10,18 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(native,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(native,/selectedIndex=\{selectedIndex\}/);
  assert.match(native,/onChange=\{event=>\{/);
- assert.match(detail,/<NativePeriodTabs items=\{horizons\}/);
+ assert.match(detail,/<SegmentedTabs testID="metric-period-tabs"/);
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
- assert.match(detail,/fontWeight:selected\?'600':'500',color:colors.ink/);
+ assert.match(src('src/ui/SegmentedTabs.tsx'),/fontWeight:index===selectedIndex\?'600':'500'/);
 });
 test('three native tabs keep Insights and Simulator together with legacy routes',()=>{
  for(const key of ['today','insights','log','library'])
   assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
- assert.match(src('app/(main)/insights.tsx'),/InsightsSectionTabs selected/);
+ assert.match(src('app/(main)/insights.tsx'),/<SegmentedTabs testID="insights-section-tabs"/);
+ assert.match(src('app/metric.tsx'),/<SegmentedTabs testID="metric-period-tabs"/);
+ assert.ok(!existsSync('src/ui/InsightsSectionTabs.tsx'));
+ assert.match(src('src/ui/SegmentedTabs.tsx'),/from '.\/NativePeriodTabs'/);
+ assert.match(src('src/ui/SegmentedTabs.tsx'),/SlidingSelectionFill/);
  assert.match(src('app/(main)/insights.tsx'),/SimulatorPanel ref/);
  assert.match(src('app/outlook.tsx'),/view:'simulator'/);
  assert.ok(!existsSync('app/(main)/outlook.tsx'));

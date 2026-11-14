@@ -11,9 +11,11 @@ import {MetricTile} from '../../src/ui/MetricTile';
 import {metricDaily} from '../../src/ui/metricMath';
 import {weekDates} from '../../src/ui/weekCalendar';
 import {spacing} from '../../src/ui/tokens';
-import {InsightsSectionTabs,type InsightsSection} from '../../src/ui/InsightsSectionTabs';
+import {SegmentedTabs} from '../../src/ui/SegmentedTabs';
 import {SimulatorPanel,type SimulatorPanelHandle} from '../simulator';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
+
+type InsightsSection='insights'|'simulator';
 
 export default function Insights(){
  useAppearance();
@@ -38,7 +40,9 @@ export default function Insights(){
    contextAction={active==='insights'?
     {label:'Edit widgets',onPress:()=>setEditing(true)}:
     {label:'Configure Simulator',onPress:()=>simulator.current?.openEditor()}}/>}>
-  <InsightsSectionTabs selected={active} onChange={changeSection}/>
+  <SegmentedTabs testID="insights-section-tabs" items={['Insights','Simulator']}
+   selectedIndex={active==='insights'?0:1}
+   onSelect={index=>changeSection(index===1?'simulator':'insights')}/>
   <View style={{display:active==='insights'?'flex':'none'}}>
   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
    {normalizeInsightMetrics(state.widgets.map(w=>w.metric)).map(metric=>{

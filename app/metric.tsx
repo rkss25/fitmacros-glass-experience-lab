@@ -1,19 +1,18 @@
 import {useAppearance} from '../src/ui/appearance';
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
-import {Animated,Platform,Pressable,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {useDemo} from '../src/data/demo';
 import {dateKey} from '../src/domain/logic';
 import {nutrientDisplayLabel} from '../src/domain/nutrientLabels';
 import {nutrientKeys,type NutrientKey,type WidgetMetric} from '../src/domain/types';
 import {Shell} from '../src/ui/Shell';
-import {SlidingSelectionFill} from '../src/ui/GlassSurface';
 import {MatteAction} from '../src/ui/MatteAction';
-import {NativePeriodTabs} from '../src/ui/NativePeriodTabs';
+import {SegmentedTabs} from '../src/ui/SegmentedTabs';
 import {PageHeader} from '../src/ui/PageHeader';
 import {dailyGoal,displayNumber,metricDaily,metricUnit,shiftDate} from '../src/ui/metricMath';
 import {MetricGlyph} from '../src/ui/MetricGlyph';
-import {cardFill,flatTrackFill,colors,metricColor,spacing,radii} from '../src/ui/tokens';
+import {cardFill,colors,metricColor,spacing,radii} from '../src/ui/tokens';
 import {TrendChart} from '../src/ui/TrendChart';
 import {PeriodNavPill} from '../src/ui/PeriodNavPill';
 import {formatSelectedMetricDate,periodRangeLabel,shiftPeriodAnchor} from '../src/ui/periodNavigation';
@@ -68,14 +67,6 @@ function ContributorsCard({entries,metric}:{entries:ReturnType<typeof entriesInR
   </Text>}
  </View>;
 }
-/** Period tabs keep only their existing persistent selection and glide. */
-function PeriodTab({name,selected,onPress}:{name:Period;selected:boolean;onPress:()=>void}){
- return <Pressable accessibilityRole="button" accessibilityLabel={name+' view'}
-  accessibilityState={{selected}} onPress={onPress}
-  style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center'}}>
-  <Text style={{fontSize:13,fontWeight:selected?'600':'500',color:colors.ink}}>{name}</Text>
- </Pressable>;
-}
 export default function MetricDetail(){
  useAppearance();
  const router=useRouter(),{state}=useDemo();
@@ -85,15 +76,6 @@ export default function MetricDetail(){
  const [period,setPeriod]=useState<Period>('Weekly');
  const [viewAnchor,setViewAnchor]=useState(anchor);
  const [selectedIndex,setSelectedIndex]=useState<number|null>(null);
- const [pillWidth,setPillWidth]=useState(0);
- const [slide]=useState(()=>new Animated.Value(0));
- const [indicatorMoving,setIndicatorMoving]=useState(false);
-  useEffect(()=>{
-  // The iOS native selector owns its own UI-thread motion.
-  if(Platform.OS==='ios')return;
-  Animated.spring(slide,{toValue:horizons.indexOf(period),useNativeDriver:true,
-   friction:10,tension:95}).start(({finished})=>{if(finished)setIndicatorMoving(false);});
- },[period,slide]);
  const intervals=useMemo(()=>chartIntervals(viewAnchor,period),[viewAnchor,period]);
  const points=useMemo(()=>intervals.map(interval=>{
   const end=interval.end>today?today:interval.end;
@@ -124,7 +106,6 @@ export default function MetricDetail(){
  const canTrend=metricKey!=='weight';
  const isNutrient=nutrientKeys.includes(metricKey as NutrientKey);
  const longName=nutrientDisplayLabel(metricKey,'full');
- const segmentWidth=Math.max(0,(pillWidth-8)/3);
  const combo=macroDistribution(intervalEntries);
  const nextAnchor=shiftPeriodAnchor(viewAnchor,period,1);
  const canNext=nextAnchor<=today;
@@ -142,29 +123,13 @@ export default function MetricDetail(){
  const selectedGoal=chosen?dailyGoal(state.targets,metricKey,chosen.end>today?today:chosen.end):null;
  return <Shell active="/metric" stickyHeader={progress=><PageHeader title={longName}
   onBack={()=>router.back()} backPreviewLabel="Insights" progress={progress}/>}>
-  {Platform.OS==='ios'?
-   <View testID="metric-period-tabs" style={{marginBottom:spacing.base}}>
-    <NativePeriodTabs items={horizons} selectedIndex={horizons.indexOf(period)}
-     onSelect={index=>{
-      const name=horizons[index];
-      if(!name||period===name)return;
-      setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);
-     }}/>
-   </View>:
-   <View testID="metric-period-tabs" onLayout={e=>setPillWidth(e.nativeEvent.layout.width)}
-   style={{height:44,borderRadius:22,paddingHorizontal:4,marginBottom:spacing.base,
-    backgroundColor:flatTrackFill,flexDirection:'row'}}>
-   {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',top:2,left:4,
-    height:40,width:segmentWidth,borderRadius:20,
-    transform:[{translateX:slide.interpolate({inputRange:[0,2],
-     outputRange:[0,segmentWidth*2]})}]}}>
-    <SlidingSelectionFill radius={20} moving={indicatorMoving} testID="period-active-selection"
-     style={{flex:1,borderRadius:20}}/>
-   </Animated.View>}
-   {horizons.map(name=><PeriodTab key={name} name={name} selected={period===name}
-    onPress={()=>{if(period!==name)setIndicatorMoving(true);setPeriod(name);
-     setViewAnchor(anchor);setSelectedIndex(null);}}/>)}
-  </View>}
+  <SegmentedTabs testID="metric-period-tabs" selectionTestID="period-active-selection"
+   items={horizons} selectedIndex={horizons.indexOf(period)}
+   onSelect={index=>{
+    const name=horizons[index];
+    if(!name||period===name)return;
+    setPeriod(name);setViewAnchor(anchor);setSelectedIndex(null);
+   }}/>
 
   <View style={{backgroundColor:cardFill,borderRadius:radii.panel,padding:spacing.base,gap:spacing.md}}>
    <View style={{gap:5,minHeight:145}}>

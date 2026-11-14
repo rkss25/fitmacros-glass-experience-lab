@@ -80,13 +80,16 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const insights=src('app/(main)/insights.tsx');
  const simulator=src('app/simulator.tsx');
  const legacyOutlook=src('app/outlook.tsx');
- if(!insights.includes('<InsightsSectionTabs')||
+ if(!insights.includes('<SegmentedTabs testID="insights-section-tabs"')||
+  !src('app/metric.tsx').includes('<SegmentedTabs testID="metric-period-tabs"')||
+  !src('src/ui/SegmentedTabs.tsx').includes('NativePeriodTabs')||
+  !src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
+  exists('src/ui/InsightsSectionTabs.tsx')||
   !insights.includes('<SimulatorPanel ref={simulator}/>')||
   !simulator.includes('export const SimulatorPanel=forwardRef')||
   !legacyOutlook.includes("view:'simulator'")||
-  !src('src/ui/InsightsSectionTabs.tsx').includes('NativePeriodTabs')||
   exists('app/(main)/outlook.tsx'))
-  fail('app/(main)/insights.tsx','shared Insights and Simulator section or legacy Outlook redirect missing');
+  fail('app/(main)/insights.tsx','shared segmented selector, Insights Simulator integration or legacy Outlook redirect missing');
  if(shell.includes("{route:'/log' as const")||
   shell.includes("{route:'/outlook' as const")||
   !shell.includes('testID="bottom-separated-log-action"')||
