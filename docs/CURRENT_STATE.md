@@ -1,30 +1,34 @@
-# Current state — native iOS Glass Experience Lab
+# Glass Experience Lab — current source and validation state
 
-**Source reviewed:** GitHub main `13aafb998331cc7fb11a8363ac56fde060b574ad` (14 November 2026). This file describes the resulting source-cleanup checkpoint, not an iPhone-accepted product. Re-pin live main before implementation.
+**Last verified input to this engineering-governance pass:** GitHub main `d94c14644a619a59405af0c218df78f4566d810e` on 14 November 2026. Always read live main and its newest commit before starting work; this is a review-base reference, not a permanently current HEAD.
 
 ## Active authority
 
-[Apple-standard system controls](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md) → [iOS-only execution](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md) → [engineering](ACTIVE_ENGINEERING_CONTRACT.md) / [architecture](ARCHITECTURE.md) → [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). The earlier [native-first shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) and older visual/fallback phase reports are historical.
+[AGENTS](../AGENTS.md) -> [Apple standard native iOS](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md) -> [architecture and shared owners](ARCHITECTURE.md) -> [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) / [shared UX](SHARED_UI_EXPERIENCE_CONTRACT.md) -> [preservation](IMPLEMENTATION_PRESERVATION_REGISTER.md) -> [quality gates](QUALITY_GATES.md) / [development workflows](DEVELOPMENT_WORKFLOWS.md). The [11 November cross-platform plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) and dated custom glass/fallback reports are historical unless explicitly reapproved.
 
-## Verified source architecture
+## Source-inspected facts
 
-- Expo SDK 58 and React Native 0.88.1 with SwiftUI/UIKit system controls; app.json targets iOS only.
-- Native bottom navigation: Logs, Insights, Library plus an independent system-prominent Log Food action. Existing full-screen LoggingProvider is preserved.
-- Simulator is inside Insights via shared SegmentedTabs / NativePeriodTabs; metric details use the same system owner. Old /outlook route redirects.
-- DatePicker / MultiDatePicker use native iOS owners. TypeScript-only generic companion modules are guards, not active fallback interfaces.
-- Business logic, stored diary, recipes, 37 nutrients, Copy/Move/Copy Day, camera/voice, goals, metrics, Simulator engine/report and external links are preserved.
-- Retired web E2E, custom date-wheel/date-strip and detached-Plus source islands are recorded in [the cleanup ledger](REPOSITORY_CLEANUP_2026-11-14.md). No full-app runtime regression PASS is implied.
+- Expo SDK 58 + React Native 0.88.1 with SwiftUI/UIKit and local Expo modules; app.json targets iOS only.
+- Three content destinations: Logs, Insights and Library; a separate native prominent Log Food trigger; the legacy Outlook route redirects.
+- Simulator is inside Insights, with a shared SegmentedTabs -> NativePeriodTabs.ios owner also serving metric detail.
+- Apple iOS DatePicker and local native calendar are source-present. The native calendar podspec exists; installed CocoaPods and resulting Swift/Xcode device build have **not** been verified.
+- Source retains food logging, persistence, all 37 nutrients, Copy Day/Copy Meal/Move/Delete, library, camera/voice, Goals, Insights, widget, Simulator and PDF paths.
+- The prior cleanup reduced tracked files to 439 and retired legacy renderers, old tests and broken browser E2E. [Cleanup ledger](REPOSITORY_CLEANUP_2026-11-14.md).
 
-## Open P1/P2
+## Governance hardening in this activity
 
-1. P1 native calendar: Podfile.lock still requires real CocoaPods regeneration, successful local-module autolinking and Xcode compilation.
-2. P1 Shell/PageHeader/HeaderChrome: RN title/header placement is not yet a native navigation-toolbar implementation.
-3. P1 ModalPresentation: custom RN sheets/gestures/animations and nested confirmation lifecycle still require coordinated Apple-native integration.
-4. P1 GlassSurface/GlassControl/MatteAction: verify and remove any competing RN/native feedback on system control roles.
-5. P2 keyboards/safe areas, hosted picker sizing, intrinsic Dynamic Type, VoiceOver and performance remain untested on device.
+This activity addresses previously observed contradictory skill/constitution text and the mismatched canonical skill-section validator. The governance check itself formerly used a historical 11 November plan as current authority; it is being aligned with the Apple-standard 14 November policy. Domain code, installed native dependencies and actual iOS UI are **not** redesigned by this documentation-focused activity.
 
-See [classified engineering audit](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md). No large UI-owner migration is part of this cleanup.
+Do not imply the resulting source changes have passed local npm or device tests until those commands are executed on the exact published SHA. The [development workflow](DEVELOPMENT_WORKFLOWS.md) explains responsible use of GitHub, Superpowers, Context7 and a concrete approved Figma file.
 
-## Evidence
+## Remaining P1/P2 (not resolved by governance changes)
 
-SOURCE INSPECTED for affected paths and import graph; Git object/candidate checks must be distinguished from executable tests. TypeScript, ESLint, domain suite, Expo iOS bundle, CocoaPods, Swift/Xcode, device, accessibility and user visual acceptance remain **NOT TESTED** unless a later exact-SHA report records actual execution. [Quality gates](QUALITY_GATES.md); [handoff](HANDOFF.md).
+- **P1** native calendar autolinking, Podfile.lock regeneration, CocoaPods and Swift compilation.
+- **P1** Shell / PageHeader / HeaderChrome ownership versus a genuine native toolbar and scrolling.
+- **P1** ModalPresentation custom RN sheet, gestures, overlays and keyboard/dismissal lifecycle.
+- **P1** React Native GlassSurface / MatteAction native-versus-JS press/selection feedback arbitration.
+- **P2** SwiftUI Host intrinsic size, accessibility, Dynamic Type, dark/light, Reduce Motion/Transparency and iPhone layout/focus/keyboard QA.
+
+## Evidence categories
+
+GitHub source inspection and exact detached diff are SOURCE checks only. TypeScript/lint/governance/npm tests, iOS JavaScript bundle, CocoaPods, Swift/Xcode, physical iPhone, accessibility and user's visual acceptance are separate gates. Set each to PASS only with an actual command/device record; otherwise NOT TESTED. See [quality gates](QUALITY_GATES.md) and [native engineering audit](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).

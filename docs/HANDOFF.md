@@ -1,24 +1,32 @@
-# Handoff — native iOS Lab, after source repository cleanup
+# Native iOS Lab — engineering and governance handoff
 
-**Entry point:** re-pin latest GitHub main of `rkss25/fitmacros-glass-experience-lab`. The cleanup based on `13aafb998331cc7fb11a8363ac56fde060b574ad` is described in [the repository cleanup register](REPOSITORY_CLEANUP_2026-11-14.md). The old handoff has been archived at [the pre-cleanup snapshot](archive/HANDOFF_PRE_CLEANUP_2026-11-14.md).
+**Repository:** rkss25/fitmacros-glass-experience-lab. The reviewed starting SHA for this pass was `d94c14644a619a59405af0c218df78f4566d810e`. **Re-pin actual live main** and use its exact commit as the next session's source of truth.
 
-## Read these in order
+## Start here
 
-1. [root AGENTS](../AGENTS.md) and [Apple-standard reset](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md).
-2. [iOS-only execution](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [architecture](ARCHITECTURE.md), [shared UX](SHARED_UI_EXPERIENCE_CONTRACT.md).
-3. [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](QUALITY_GATES.md), [current state](CURRENT_STATE.md), [decisions](DECISIONS.md), [native issue audit](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
-4. Relevant .agents/skills/ instructions and actual source files at pinned main. The older [11 November shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is historical when inconsistent with current direction.
+1. [AGENTS](../AGENTS.md) and [Apple-standard native policy](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md).
+2. [Architecture/current canonical owners](ARCHITECTURE.md), [engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UX](SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation](IMPLEMENTATION_PRESERVATION_REGISTER.md).
+3. [Current state](CURRENT_STATE.md), [decisions](DECISIONS.md), [quality gates](QUALITY_GATES.md), [native P1/P2 engineering audit](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
+4. [Development workflows and plugin roles](DEVELOPMENT_WORKFLOWS.md) plus relevant repository-owned .agents/skills. The [11 November native-first plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is historical where it conflicts.
 
-## Current boundaries
+## Protected iOS implementation
 
-The app is native iOS only (Expo SDK 58 + SwiftUI/UIKit), with Logs/Insights/Library and a system-prominent Plus. Simulator remains under Insights. Apple's system components own native control appearance/feedback. Business logic, all 37 nutrients, persistent diary, Copy/Move/Copy Day, library, camera/voice, Goals, charts, Simulator and PDF report must remain intact.
+React Native/Expo SDK 58 + real SwiftUI/UIKit is the approved hybrid. Only native iOS is active; no web/Android/PWA fallback or Vercel work. NativeTabs own Logs / Insights / Library plus one system-prominent Plus opening Log Food; Simulator is under Insights via the shared system segmented control. Preserve 37 nutrients, persistence, IDs/ISO dates, logging/copy/move/delete, camera/voice, Goals, widgets, Simulator engine/charts/PDF, settings and deep-link compatibility.
 
-Legacy custom date-strip, month-wheel and detached-Plus implementation islands were retired from iOS execution; generic TypeScript resolution guards remain where needed. Historical source-shape visual tests and a broken browser E2E fixture were removed without replacing them with premature geometry snapshots. This cleanup is a SOURCE action, not a device acceptance.
+Use Apple's standard control appearance, Liquid Glass and interaction behavior rather than custom React Native simulations. Figma, if an approved file is explicitly supplied, may guide product-specific content but not Apple's native control physics. Do not infer an approved design file from a connected Figma account.
 
-## Next engineering action
+## Engineering workflow for next ticket
 
-Reconcile the stale `ios/Podfile.lock` on a Mac by genuinely running `npm run ios:prepare`, verify local `FitmacrosCalendar` module registration, compile with Xcode, then exercise native date/month bounds, Copy/Move/Copy Day, Plus, native menus/lists/segments, camera/voice and Simulator export. The P1 Shell header/native toolbar, RN modal presentation and feedback ownership remain OPEN; address them as coordinated native migration, never by silent functionality deletion.
+Pin SHA -> identify affected route/component/native module and every consumer -> reproduce root cause -> confirm Expo SDK 58 / Apple API through version-matched docs -> modify one canonical owner -> run relevant meaningful regressions -> compare exact diff -> deliver once through the selected GitHub workflow. Preserve current/pending decision and acceptance status in docs without duplicating historical guidance.
 
-## Delivery and validation
+**Workflow A is the default:** [GitHub Direct Main](../.agents/skills/github-direct-main-delivery/SKILL.md), one detached candidate and guarded non-force publication. **Workflow B requires explicit user selection:** [Connected Local Git](../.agents/skills/github-connected-local-delivery/SKILL.md). Both upstream skills are preserved unchanged. Superpowers, Context7 and Figma tools are conditional helpers, not new publication workflows.
 
-**Workflow A is the default** [GitHub Direct Main](../.agents/skills/github-direct-main-delivery/SKILL.md); **Workflow B requires explicit user selection** [Connected Local Git](../.agents/skills/github-connected-local-delivery/SKILL.md). One complete guarded candidate; no browser/Vercel work and no production writes. Run TS, ESLint, domain/governance tests and iOS JS bundle wherever possible; native build, iPhone, Dynamic Type and VoiceOver have separate acceptance statuses. Do not promote unexecuted tests to PASS.
+## Open native corrective work
+
+Priority P1: (1) genuinely regenerate calendar CocoaPods link and compile Swift/Xcode, (2) coordinate Shell/header with native toolbar and scroll ownership, (3) coordinate fixed/floating modal sheet, confirm and dirty-state migration, (4) remove overlapping JS/native feedback without losing action callbacks. P2: iPhone safe areas, intrinsic host sizes, keyboard, VoiceOver/Dynamic Type, Reduce Motion/Transparency, and device performance.
+
+Keep these issues OPEN until runtime/device evidence. A source-only documentation pass cannot assert that the application is visually native or free from clipped layouts. No production release or Vercel deployment is authorized.
+
+## Validation report format
+
+State exact published main commit and diff; source review, governance validation, TypeScript, ESLint, functional tests, iOS JS bundle, CocoaPods, Swift/Xcode, device, accessibility and user acceptance with distinct PASS / FAIL / NOT TESTED. Do not claim a command was run if it was only read. No independent reviewer should be invented.

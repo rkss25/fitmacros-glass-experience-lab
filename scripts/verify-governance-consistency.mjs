@@ -8,7 +8,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const master='docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md';
+const master='docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md';
 const active=[
  'AGENTS.md','README.md',master,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
  'docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/PRODUCT_CONTRACT.md',
@@ -48,15 +48,17 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   try{return read(p)}catch(e){fail(p,'unreadable: '+e.message);return ''}};
  for(const path of [...active,...historicalSupersessions])src(path);
  const root=src(master);
- if(!root.includes('One premium fitmacros identity')||!root.includes('Native iOS'))
-  fail(master,'native-first policy or product identity missing');
- if(!root.includes('No routine visual-contract test')||!root.includes('Contextual')&& !root.includes('contextual'))
-  fail(master,'test-delock or contextual-menu separation missing');
+ if(!root.includes('Apple-native-controls-first iOS experience')||
+  !root.includes('SwiftUI/UIKit')||
+  !root.includes('Logs | Insights | Library'))
+  fail(master,'current Apple-standard iOS policy or native navigation missing');
+ if(!root.includes('NOT COMPLETE')||!root.includes('NOT TESTED'))
+  fail(master,'native P1 blockers or unexecuted acceptance gates missing');
  for(const p of active.filter(p=>p.endsWith('.md')&&p!==master)){
   const body=src(p);
-  if(!body.includes('NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md')&&
+  if(!body.includes('APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md')&&
    p!=='docs/PRODUCT_CONTRACT.md')
-    fail(p,'missing current native-first authority pointer');
+    fail(p,'missing current Apple-standard native authority pointer');
  }
  for(const p of active.filter(p=>p.endsWith('.md'))){
   const body=src(p);const links=/\[[^\]]*\]\(([^)]+)\)/g;
@@ -139,5 +141,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only three tabs and prominent Plus, Insights Simulator, redirect and governance; device pending; browser/device NOT TESTED');
+ else console.log('PASS source-only Apple-standard authority, three tabs plus Plus, Insights Simulator, redirects and governance; native build/device NOT TESTED');
 }

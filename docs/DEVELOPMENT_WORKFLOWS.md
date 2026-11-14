@@ -1,31 +1,41 @@
-> **CURRENT 14 NOV 2026 TARGET OVERRIDE:** Glass Lab supports native iOS ONLY. Workflow A/B procedures remain unchanged, but **Vercel web builds are intentionally ignored**, and browser deployment is no longer a source, build, release, or acceptance gate. Use Expo iOS JavaScript bundle checks and local Xcode/SwiftUI/physical-iPhone validation instead. See [iOS-only execution contract](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md). Previous web-build notes below are historical.
+# Glass Lab — development workflow and plugin responsibilities
 
-# Glass Lab — Development Workflows
+**Current native iOS-only operating procedure (14 November 2026).** Read [AGENTS](../AGENTS.md), [Apple-native design authority](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [architecture](ARCHITECTURE.md), [quality gates](QUALITY_GATES.md) and [preservation](IMPLEMENTATION_PRESERVATION_REGISTER.md). The historical [11 November shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is provenance, not current authority.
 
-## Workflow A — ChatGPT Direct GitHub (DEFAULT)
+## Select exactly one GitHub publication workflow
 
-**Single authoritative procedure:** [`.agents/skills/github-direct-main-delivery/SKILL.md`](../.agents/skills/github-direct-main-delivery/SKILL.md), copied byte-for-byte unchanged from `rkss25/fitmacros-prod`. The label `WORKFLOW_A_STRICT_DIRECT_MAIN` is a historical alias for this procedure, not an additional workflow. `fitmacros-prod` is always READ-ONLY here.
+**Workflow A is the default:** [GitHub Direct Main Delivery](../.agents/skills/github-direct-main-delivery/SKILL.md). The upstream procedure is immutable. Fetch real current main, pin source and review consumers; assemble complete updated Git blobs and one detached candidate; run available checks; compare the whole diff; recheck main; use one guarded non-force fast-forward; verify the published SHA. A shell checkout is not a prerequisite and a detached candidate is not a publication.
 
-Read its prerequisite paths in order: [Lab engineering alignment](dev-rule/engineering-constitution.md), [development alignment skill](../.agents/skills/fitmacros-development-alignment/SKILL.md), and [incremental delivery skill](../.agents/skills/fitmacros-incremental-delivery/SKILL.md). These are Lab-specific scope and architecture prerequisites, NOT rewritten versions of the upstream GitHub delivery skill.
+**Workflow B requires explicit user selection:** [GitHub Connected Local Delivery](../.agents/skills/github-connected-local-delivery/SKILL.md). The upstream procedure is immutable. It inspects the user's real local checkout and origin, preserves existing tracked/untracked work, verifies locally and uses a safe normal non-force push. Never automatically switch to B because A has limited execution capabilities.
 
-Follow **the original skill's complete 11-step transaction**: pin live GitHub `main`; declare authorized scope and owners; read full relevant source at the pinned SHA; produce complete updated files and Git blobs; perform available honest validation; build a Git candidate tree; create one detached candidate commit with pinned `main` as sole parent; compare candidate and inspect exact changes; recheck remote `main`; perform ONE guarded non-force fast-forward of `main`; verify published SHA and that any Git-linked Vercel web build is skipped (no GitHub Actions workflows exist).
+Both workflows use the [Lab constitution](dev-rule/engineering-constitution.md), [development alignment skill](../.agents/skills/fitmacros-development-alignment/SKILL.md), and [incremental delivery skill](../.agents/skills/fitmacros-incremental-delivery/SKILL.md). No competing release skills, branches, PRs, partial main edits, GitHub Actions or production repository updates.
 
-A shell-based `git clone`, `git push`, or laptop is NOT required. GitHub Direct is the established ChatGPT Workflow A. A detached candidate commit is not a published commit. CI/build/browser/native/user visual checks are distinct evidence classes. Unrun executable checks are NOT TESTED, not PASS; an actual known mandatory failure blocks publication.
+## Connected integrations and evidence
 
-**Prohibited:** branches, PRs, Vercel Sandbox/development VMs, alternate preview projects, multi-commit partial publications, file-by-file main edits, force pushes, stale source overwrite, unapproved application changes or prod writes.
+| Integration | Appropriate role | Proof of real use |
+| --- | --- | --- |
+| GitHub | Authoritative source; current SHA; full file/tree/diff; guarded candidate and publication | Exact returned SHA and changed-file list |
+| Superpowers | Optional installed process skills for planning, root cause, execution and verification | Name of skill successfully loaded and actual steps followed |
+| Context7 | Version-matched Expo SDK 58, React Native, Expo UI, Expo Modules and other library documentation | Library ID/version, query and referenced upstream URL; verify against installed dependencies |
+| Figma | Read an actual user-approved design file/node for shared layout/tokens when available | Exact file/node and inspected result, or NOT REVIEWED / unavailable |
 
-## Workflow B — Local GitHub-Connected Repo (EXPLICIT OPT-IN)
+Do not infer invocation from a plugin tag. Do not claim a Figma file was reviewed if no file key or accessible approved node exists. Figma never overrides Apple's native material, controls, system motion or accessibility. For Apple-specific APIs cross-check the official [SwiftUI documentation](https://developer.apple.com/documentation/swiftui) and [adopting Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass). Expo version-matched sources include the [SDK 58 Expo UI tutorial](https://github.com/expo/expo/blob/expo@58.0.22/docs/pages/tutorial/build-a-screen.mdx) and [local module autolinking](https://github.com/expo/expo/blob/expo@58.0.22/docs/pages/modules/autolinking.mdx). A documentation example does not establish a working native build.
 
-**Single authoritative B procedure:** [`.agents/skills/github-connected-local-delivery/SKILL.md`](../.agents/skills/github-connected-local-delivery/SKILL.md), copied byte-for-byte unchanged from `rkss25/fitmacros-prod`. Read its same three prerequisite paths in order: [Lab engineering alignment](dev-rule/engineering-constitution.md), [development alignment skill](../.agents/skills/fitmacros-development-alignment/SKILL.md), and [incremental delivery skill](../.agents/skills/fitmacros-incremental-delivery/SKILL.md).
+## One engineering cycle
 
-Only select B when the user explicitly requests local GitHub-connected development. Inspect the real local checkout, preserved tracked/untracked work and live `origin/main`, implement and test locally, review the complete diff and perform one safe normal non-force push. B is often useful for native/device work but is not restricted to it. **NEVER switch to B automatically** because A's GitHub connector, tests or environment encounter a problem. The upstream B skill controls its own execution; no alternative local procedure is authorized.
+1. **Ground:** pin main, read canonical docs, source files and all consumers, classify requested behavior and protected state.
+2. **Diagnose:** record root cause, exact existing owner, duplicated responsibility, negative/edge cases and API compatibility.
+3. **Implement:** make the smallest safe coherent change; share app/domain semantics and delegate genuine system UI to SwiftUI/UIKit.
+4. **Verify:** inspect changed files and full diff; run available TS/ESLint, functional/domain, governance/agent/workflow and iOS JS bundle checks. For native gates run CocoaPods, Xcode and actual iPhone interactions where available. Never infer a later gate from an earlier one.
+5. **Deliver:** use one selected upstream workflow; record exact commit and all unexecuted gates; update current state, architecture only when ownership changes, decisions only when a decision changes, and handoff.
+6. **Continue:** preserve pending P1/P2 and feature gates without duplicating historical handoffs.
 
-## Free-tier cost protection (user-authorized 25 October 2026)
+## iOS-only and cost boundaries
 
-The Glass Lab deliberately has **zero `.github/workflows/` files**. Workflow A continuous pushes must NOT launch paid GitHub-hosted runners, automated Playwright/Chromium, full app validation, release APKs, uploaded CI artifacts or workflow-run chained deployment checks. All four former workflows (`validate.yml`, `native-android-apk.yml`, `browser-qa.yml`, `verify-deploy.yml`) are retired completely rather than converted into cheaper automatic jobs. Do not recreate them or any other GitHub Actions workflows without the user's new explicit approval. Repo-wide quality cannot be called PASS merely because runners no longer execute. For Workflow A, use proportionate available source-level checks and be explicit about NOT TESTED runtime/browser/device evidence. Workflow B, only by explicit selection, can run the applicable tests on the user's own checkout without consuming GitHub-hosted Actions minutes.
+The active build/UX target is native iOS; fallback web/Android/PWA and Vercel preview/deployment are deferred. Keep the existing `vercel.json` ignore guard; do not start a deployment or rely on an old browser preview. GitHub-hosted Actions workflows intentionally remain absent for cost control; this absence is not a passing test.
 
-Preserve the existing Git-linked Vercel deployment and check its published SHA without Actions; **Vercel has its own quotas**, so do not create additional sandbox, preview projects or redundant deployments. Normal Git-linked Vercel builds remain subject to the account's free-tier allowance; do not claim zero Vercel charges without account billing evidence. Historical GitHub Actions artifacts and usage are not removed merely by deleting workflow definitions, and must be handled separately if needed.
+Use `npm run agents:verify`, `npm run workflow:verify`, `npm run governance:verify`, `npm run typecheck`, `npm run lint`, `npm run test:ios:core`, `npm run ios:bundle` and other relevant gates when an executable environment is actually available. Follow [quality gates](QUALITY_GATES.md) for separate iOS device/visual evidence. A connector-only session may establish source checks but not build or device PASS.
 
-## Agent routing
+## Governance maintenance
 
-Root `AGENTS.md` routes the 8 canonical roles and 20 focused skills under `.agents/`. There is NO `.claude/` mirror or `agents:sync` generation step. Existing validation commands `npm run agents:verify` and `npm run workflow:verify` enforce the canonical source when an executable Node environment exists. Both copied upstream A/B skills are canonical for their respective selected workflows. No third release skill is permitted.
+The repository has exactly eight canonical agent files and twenty canonical skill directories under .agents/. There is no .claude mirror and no generated agent adapter. Improve only repository-owned skills; never modify the two byte-identical upstream GitHub workflow skills or third-party plugin skills. Historical audits stay recoverable under docs/archive or Git history. Current rules must point to AGENTS, not another dated override.

@@ -3,9 +3,11 @@ name: food-catalog-and-ai-boundaries
 description: "Use when editing USDA local data, online index, barcode or provider AI invocation."
 ---
 
-## Current architectural authority (11 November 2026)
+> **Current authority:** Follow docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md, AGENTS.md and pinned native iOS source. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical where conflicting. Preserve the domain expertise below; no current web/Android/PWA/fallback or Vercel work.
 
-Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
+## Historical architectural context (11 November 2026; superseded by current Apple iOS policy)
+
+The earlier `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is retained for provenance only; do not follow its cross-platform visual requirements. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
 
 # Canonical food-catalog-and-ai-boundaries skill
 
@@ -18,7 +20,7 @@ Use when editing USDA local data, online index, barcode or provider AI invocatio
 Read storage/food architecture and provider attribution/licensing requirements.
 
 ## Procedure
-1. Define catalog schema/version/hash, native SQLite index and web IndexedDB/equivalent, download/integrity lifecycle.
+1. Define and inspect the actual curated catalog schema/version/hash and existing native iOS index; preserve download/integrity lifecycle without introducing a new web index.
 2. Implement deterministic local name search and online curated fallback, no AI.
 3. Barcode uses local cache of licensed sources before online shared indexed USDA, then OFF live on miss.
 4. Limit Gemini to explicit Photo, Text or Voice with consent, quota and server-side credentials.

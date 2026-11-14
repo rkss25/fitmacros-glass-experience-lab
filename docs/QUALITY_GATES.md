@@ -30,6 +30,12 @@ On macOS/Xcode: `npm run ios:prepare`, genuine CocoaPods resolution, calendar po
 
 On physical iPhone: verify full feature flows, title/navigation/safe area, camera/voice, calendar dates and multi-date behavior, Copy/Move/Copy Day/dirty edits, native tab/Plus, menus/lists/segmented controls, sheet dismissal/keyboard, text scaling, VoiceOver, Reduce Motion/Transparency and light/dark. Measure actual performance before claiming speedup.
 
+## Shared-component and integration review gates
+
+Before a shared UI change, list each existing consumer, canonical owning component, iOS-native versus React Native responsibility, preserved event/state contract, and risks from overlapping gestures or feedback. Review alignments, clipping, safe-area and keyboard interaction, menu versus grouped list anatomy, double taps, and accessibility/console warnings in the touched scope. Run an executable functional regression when possible, but do not add premature geometry/animation snapshots for unfinished visuals.
+
+For dependency/API changes, inspect the actual installed version and query version-compatible Expo/React Native docs (Context7 when accessible) plus official Apple references for SwiftUI/UIKit. Include the exact reference and access status. For approved design references, record the actual Figma file/node reviewed; absence of a file means NOT REVIEWED. Verify source docs and skills via the existing governance/agent/workflow scripts; avoid new duplicated validation frameworks.
+
 ## Evidence language
 
 Use SOURCE VERIFIED, TEST PASSED, IOS BUNDLE PASSED, SWIFT BUILD PASSED, DEVICE TESTED, ACCESSIBILITY VERIFIED and USER VISUALLY APPROVED only when that exact gate was performed. Otherwise use NOT TESTED or OPEN; never infer device results from TypeScript, browser output or repository checks.

@@ -9,10 +9,10 @@ const inspect=(path,mutate)=>checkGovernance({
  exists:existsSync
 });
 test('current native-first governance/source safety passes',()=>assert.deepEqual(checkGovernance(),[]));
-test('missing native-first policy is rejected',()=>{
- const issues=inspect('docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md',
-  s=>s.replace('One premium fitmacros identity','One generic experience'));
- assert.ok(issues.some(x=>x.includes('native-first policy or product identity missing')));
+test('missing current Apple-standard iOS policy is rejected',()=>{
+ const issues=inspect('docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md',
+  s=>s.replace('Apple-native-controls-first iOS experience','unapproved browser-first experience'));
+ assert.ok(issues.some(x=>x.includes('current Apple-standard iOS policy or native navigation missing')));
 });
 test('native navigation destinations remain reachable',()=>{
  const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="library"','name="obsolete"'));

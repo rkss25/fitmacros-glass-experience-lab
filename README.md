@@ -22,6 +22,10 @@ The latest user direction retires custom date glass, selected-day styling, manua
 
 [Current cleanup inventory and issue register](docs/REPOSITORY_CLEANUP_2026-11-14.md) · [Current handoff](docs/HANDOFF.md). Historical cleanup notes are archived and are not active UI requirements.
 
+## AI-assisted engineering
+
+Start with [AGENTS.md](AGENTS.md) and the [development workflow](docs/DEVELOPMENT_WORKFLOWS.md). GitHub is the code source of truth; Superpowers supports planning and verification; Context7 can supply version-matched Expo/React Native documentation; Figma is used only for an accessible, user-approved reference and never to imitate Apple's system Liquid Glass. Actual tool availability and usage must be reported. The eight repository agents and twenty skills remain the canonical local instructions.
+
 ## Design and engineering sources
 
 - [Active iOS-only execution contract](docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md)

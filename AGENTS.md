@@ -18,6 +18,12 @@
 - Keep React Native screen content and routing, native SwiftUI/UIKit presentation, and shared TypeScript domain logic in their correct layers. Maintain all 37 nutrients, persisted data, logging, Copy/Move/Copy Day, camera/voice, Goals, Simulator and export. Complete unfinished features; never delete them to simplify architecture.
 - Source-only changes cannot certify actual Swift compilation, iPhone layout, native menu behavior, VoiceOver or user visual acceptance.
 
+## Verification and connector discipline
+
+Follow the existing [development workflow](docs/DEVELOPMENT_WORKFLOWS.md) and [quality gates](docs/QUALITY_GATES.md). **Connected** never means **invoked**: record actual GitHub, Superpowers, Context7 and Figma calls separately. GitHub main and the approved user decisions are source authority, not tool-generated suggestions. Superpowers supplies process guidance when available, not a competing release workflow. For framework/API changes, use version-matched Context7 documentation and confirm Apple-specific behavior through official Apple documentation. Figma is optional and read-only for this engineering work: inspect a specific approved file/node only when actually supplied and accessible; no file means design reference NOT REVIEWED. Never make Figma a prerequisite for native Apple-standard system controls.
+
+Before each meaningful implementation, identify the single owner, all consumers, data/event semantics, shared and native boundaries, and evidence that would prove the fix. Update source-owner docs when owners change, decisions only when approved choices change, status/handoff after every delivery, and tests only to protect durable behavior. Do not copy the same authority statement into every historical report. Keep future instructions at the current canonical file paths.
+
 ## Repository procedure
 
 **Workflow A is the default**: follow [GitHub Direct Main Delivery](.agents/skills/github-direct-main-delivery/SKILL.md) exactly. **Workflow B requires explicit user selection** and uses [Connected Local Git Delivery](.agents/skills/github-connected-local-delivery/SKILL.md). Preserve both upstream skills byte-for-byte. Build and review one detached complete candidate, run available checks, re-pin main, and use one guarded non-force publication. Never incrementally edit main or introduce another release method.
