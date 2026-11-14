@@ -7,7 +7,7 @@
 - Native iOS 27/Xcode 27: Apple system `NativeTabs` with exactly three normal tabs — Logs, Insights, Library — plus the separate, untinted `prominent` Log Food action. The Plus opens the existing full-page logging flow; no overlay, tint workaround or fifth inline destination.
 - Insights contains **Insights | Simulator** as the native `SegmentedTabs` / `NativePeriodTabs` system segmented control. The very same owner is used for metric-detail Weekly/Monthly/Yearly. No hand-built RN sliding fallback for either screen.
 - Only genuine Apple system Liquid Glass, native control placement, native motion, menus, sheets, lists, segmented selectors and accessibility behavior are approved as implementation reference. Keep fitmacros content/branding and normal React Native shared layout/data state. iOS Reduce Transparency accessibility behavior is required, not a web fallback.
-- The Logs weekly date strip remains borderless with native glass selection and **blue selected weekday + numeral**; daily Goal tiles keep compact rings. Outlook is not a bottom tab, but the Simulator and existing deep links/calculations/PDF export remain intact.
+- The Logs seven-day strip is one native SwiftUI Liquid Glass capsule, smaller than the bottom bar: an **unselected current day shows blue text without a day fill**, while the **selected date has a blue fill with white weekday and numeral**. Metric/Goal period navigation shares one compact native glass capsule; daily Goal tiles keep compact rings. Outlook is not a bottom tab, but the Simulator and existing deep links/calculations/PDF export remain intact.
 - Preserve all existing food/meal/portion, logging/camera/voice, persistence, 37-nutrient, goal, Simulator, and approved UI features; complete partially implemented functionality rather than deleting it. This Lab is not the production fitmacros repository.
 
 ## Workflow and evidence
@@ -22,4 +22,4 @@
 
 All past four/five-tab instructions, web/Android fallback parity requirements, browser-specific polish phases and duplicated style lock documents are **historical, not current implementation instructions**. They are retained for provenance only. The source of current truth is the live repository plus this file and the iOS-only contract.
 
-Read [current state](docs/CURRENT_STATE.md), [handoff](docs/HANDOFF.md) and [decisions](docs/DECISIONS.md) for continuation.
+Read [current state](docs/CURRENT_STATE.md), [handoff](docs/HANDOFF.md), [decisions](docs/DECISIONS.md), and the [four-phase native source/evidence ledger](docs/IOS_NATIVE_INTEGRATED_PHASES_2026-11-14.md) for continuation.

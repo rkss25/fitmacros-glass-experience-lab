@@ -8,7 +8,7 @@
 - **Native presentation:** prefer SwiftUI/UIKit system controls and @expo/ui SwiftUI Host / NativeTabs / system-native menus/controls, as appropriate. Use authentic Liquid Glass rather than custom RN translucent simulations. Do not invent extra wrappers, different segment renderers or alternative modal/list implementations per screen.
 - **Shared ownership:** native segmented selection uses one `SegmentedTabs` component that delegates to `NativePeriodTabs.ios.tsx` across BOTH metric details and Insights/Simulator. Apple's SwiftUI owns its selection and motion. The fallback sliding selector has been removed.
 - **Bottom:** three ordinary native tabs Logs, Insights, Library; one trailing, untinted `prominent` Log trigger with a separate system surface on iOS 27. Full-page logging, no fifth inline content tab, no absolute Plus overlay.
-- **Content:** Simulator is under Insights as the second section, with existing scenarios, charts, editing, Guide, PDF export, and legacy route links. Streak/metric detailed views reuse the native segment owner. Date lens and compact goal rings stay in the existing UI, not redesigned.
+- **Content:** Simulator is under Insights as the second section, with existing scenarios, charts, editing, Guide, PDF export, and legacy route links. Streak/metric detailed views reuse the native segment owner. Logs uses one native SwiftUI seven-day glass capsule (unselected today blue text only; selected blue fill/white text), and both metric detail and Goal weekly detail share one compact SwiftUI glass period navigator. Compact goal rings and domain calculations remain unchanged.
 - **Accessibility:** iOS Reduce Transparency, Reduce Motion, VoiceOver, touch hitboxes, safe areas and contrast remain essential. Their iOS accessibility alternatives are **not** a web/Android fallback.
 
 ## Files and platform lifecycle
@@ -28,3 +28,7 @@
 **Xcode/iPhone:** fresh SDK 58 native build, then inspect native bottom tab/Plus geometry, native segmented control parity, header menu, modal sheets, calendar/date lens, Logging page, Goals rings, dark/light/Reduce Transparency, keyboard, camera/voice, Simulator exports and stable taps. No app-wide visual PASS without device evidence.
 
 **Historical:** The November 11 cross-platform shared-experience plan and November 13–14 five/four-tab/fallback decisions are superseded for the current iOS-only stage; preserve their details as historical evidence without treating them as current instructions.
+
+## Integrated follow-on source checkpoint (14 November)
+
+Read [native four-phase ownership and acceptance ledger](IOS_NATIVE_INTEGRATED_PHASES_2026-11-14.md). The iOS-specific DayCarousel and PeriodNavPill adapters replace custom RN presentation only on native iOS. Their source migration does not constitute Xcode/iPhone/VoiceOver/user acceptance; complex RN modal-shell exceptions are still explicitly classified for native review.
