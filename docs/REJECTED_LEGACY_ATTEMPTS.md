@@ -1,3 +1,5 @@
+> **HISTORICAL SNAPSHOT — 20 OCTOBER 2026:** The old 77-file-repository and 'current main is clean' statements below describe that October baseline, **not** today's native iOS Lab. For actual status see [current state](CURRENT_STATE.md), [Apple-native policy](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md), and [handoff](HANDOFF.md). Preserve this report as rejected-work provenance only.
+
 # Rejected legacy UI attempts — excluded from active build (20 October 2026)
 
 The user explicitly rejected previous login/onboarding/food-log attempts. Those designs, source patterns and old demo deployments **are not implementation sources or visual references**.

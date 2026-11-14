@@ -14,6 +14,16 @@ test('missing current Apple-standard iOS policy is rejected',()=>{
   s=>s.replace('Apple-native-controls-first iOS experience','unapproved browser-first experience'));
  assert.ok(issues.some(x=>x.includes('current Apple-standard iOS policy or native navigation missing')));
 });
+test('product router cannot restore obsolete visual authority',()=>{
+ const issues=inspect('docs/PRODUCT_CONTRACT.md',s=>s.replace(
+  'APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md','obsolete-visual-plan.md'));
+ assert.ok(issues.some(x=>x.includes('missing current Apple-standard native authority pointer')));
+});
+test('historical November 11 plan no longer governs Apple-native checks',()=>{
+ const issues=inspect('docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md',
+  s=>s.replace('One premium fitmacros identity','Historical plan'));
+ assert.deepEqual(issues,[]);
+});
 test('native navigation destinations remain reachable',()=>{
  const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="library"','name="obsolete"'));
  assert.ok(issues.some(x=>x.includes('native three-tab capsule plus system-prominent Log trigger missing')));

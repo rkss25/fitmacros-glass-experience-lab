@@ -56,10 +56,11 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail(master,'native P1 blockers or unexecuted acceptance gates missing');
  for(const p of active.filter(p=>p.endsWith('.md')&&p!==master)){
   const body=src(p);
-  if(!body.includes('APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md')&&
-   p!=='docs/PRODUCT_CONTRACT.md')
+  if(!body.includes('APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md'))
     fail(p,'missing current Apple-standard native authority pointer');
  }
+ if(src('docs/PRODUCT_CONTRACT.md').includes('Current visual/interaction authority (11 November 2026)'))
+  fail('docs/PRODUCT_CONTRACT.md','superseded visual authority claim remains active');
  for(const p of active.filter(p=>p.endsWith('.md'))){
   const body=src(p);const links=/\[[^\]]*\]\(([^)]+)\)/g;
   let hit;
