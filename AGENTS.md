@@ -1,5 +1,7 @@
 # fitmacros Glass Experience Lab — active agent instructions (14 November 2026)
 
+> **14 NOV 2026 SOURCE-VERIFIED NATIVE ENGINEERING CHECKPOINT:** iOS-only platform config and the missing FitmacrosCalendar podspec have source-level corrections; `ios:prepare` now requires actual calendar CocoaPods linkage. The committed Podfile.lock still requires real macOS regeneration. Shell/headers, RN modal presentation, custom control feedback, keyboard/geometry and device accessibility remain **OPEN P1/P2**; no Swift/Xcode/iPhone/UI acceptance is implied. [Current issue register, ownership and honest gates](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md). Older contradictory fallback, custom glass/day, and premature PASS claims remain historical.
+
 **CURRENT PLATFORM:** native iOS ONLY. This lab uses React Native / Expo SDK 58 for screens, state and navigation, plus genuine SwiftUI/UIKit components for Apple system Liquid Glass controls. **Do not implement, test, maintain or use web/Android/PWA fallback as the design source of truth.**
 
 ## Current product and visual authority

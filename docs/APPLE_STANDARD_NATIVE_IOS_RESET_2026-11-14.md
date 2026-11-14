@@ -1,3 +1,5 @@
+> **14 NOV 2026 SOURCE-VERIFIED NATIVE ENGINEERING CHECKPOINT:** iOS-only platform config and the missing FitmacrosCalendar podspec have source-level corrections; `ios:prepare` now requires actual calendar CocoaPods linkage. The committed Podfile.lock still requires real macOS regeneration. Shell/headers, RN modal presentation, custom control feedback, keyboard/geometry and device accessibility remain **OPEN P1/P2**; no Swift/Xcode/iPhone/UI acceptance is implied. [Current issue register, ownership and honest gates](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md). Older contradictory fallback, custom glass/day, and premature PASS claims remain historical.
+
 # Native iOS: Apple system defaults — current design contract
 **Approved 14 November 2026. Supersedes all custom Liquid Glass/date/highlighter/motion directives.**
 **Pinned base:** `cae8f841e5122fa7e9ceef9f60002bce42c0e87a`.
