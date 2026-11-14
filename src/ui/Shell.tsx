@@ -511,7 +511,7 @@ function DesktopSidebar({active}:{active:string}){
   borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
   <Logo/>
   <View style={{gap:5}}>
-   {nav.filter(item=>item.route!=='/log').map(item=><MatteAction key={item.route}
+   {nav.map(item=><MatteAction key={item.route}
     label={item.route==='/today'?'Logs':item.label} kind="selection" feedback="darken"
     accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
     style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12}}>

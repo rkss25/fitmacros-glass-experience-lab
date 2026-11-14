@@ -80,6 +80,7 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  if(shell.includes("{route:'/log' as const")||
   !shell.includes('testID="bottom-separated-log-action"')||
   !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
+  shell.includes("nav.filter(item=>item.route!=='/log')")||
   shell.includes('<NativeDetachedLogAction/>')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
   fail('src/ui/Shell.tsx','fallback four-route capsule plus independent Log action or Widget Manager feedback missing');
