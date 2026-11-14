@@ -18,6 +18,10 @@
 - Keep React Native screen content and routing, native SwiftUI/UIKit presentation, and shared TypeScript domain logic in their correct layers. Maintain all 37 nutrients, persisted data, logging, Copy/Move/Copy Day, camera/voice, Goals, Simulator and export. Complete unfinished features; never delete them to simplify architecture.
 - Source-only changes cannot certify actual Swift compilation, iPhone layout, native menu behavior, VoiceOver or user visual acceptance.
 
+## Foodnoms-referenced visual recovery (14 November 2026)
+
+The user's newer instruction elevates the ten user-supplied Foodnoms screenshots and their REFERENCE_MAP.md to **primary visual-structure references** for typography, content grouping, gutters, row anatomy, card proportions and sheet composition; `IMG_6736.jpeg` is a fitmacros comparator, not Foodnoms. Apply transferable patterns with real shared components and Apple-native behavior. Do not copy Foodnoms branding, assets, text, orange accent, navigation destinations or business logic. This supersedes earlier contradictory content-visual styling, **not** Apple-native system-control ownership or protected fitmacros behavior. See [visual recovery contract](docs/FOODNOMS_VISUAL_RECOVERY_2026-11-14.md). Screenshots are not runtime evidence.
+
 ## Verification and connector discipline
 
 Follow the existing [development workflow](docs/DEVELOPMENT_WORKFLOWS.md) and [quality gates](docs/QUALITY_GATES.md). **Connected** never means **invoked**: record actual GitHub, Superpowers, Context7 and Figma calls separately. GitHub main and the approved user decisions are source authority, not tool-generated suggestions. Superpowers supplies process guidance when available, not a competing release workflow. For framework/API changes, use version-matched Context7 documentation and confirm Apple-specific behavior through official Apple documentation. Figma is optional and read-only for this engineering work: inspect a specific approved file/node only when actually supplied and accessible; no file means design reference NOT REVIEWED. Never make Figma a prerequisite for native Apple-standard system controls.

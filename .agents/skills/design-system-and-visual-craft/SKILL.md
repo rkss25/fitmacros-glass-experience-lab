@@ -9,6 +9,10 @@ description: "Use for fitmacros visual consistency, shared product content, comp
 
 Current authority: root AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md, docs/ACTIVE_ENGINEERING_CONTRACT.md and actual pinned source. The former docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical, not an active fallback or visual specification. Workflow A is the default; Workflow B requires explicit user selection. Both upstream GitHub skills are immutable.
 
+## 14 November Foodnoms-reference recovery
+
+Use the user's ten screenshots and REFERENCE_MAP.md as the primary reference for screen content typography, layout, inset dividers, card proportions, grouped-list anatomy, empty states and sheet hierarchy. `IMG_6736.jpeg` is a **fitmacros** comparison. Implement roles through existing shared owners; do not turn screenshot coordinates into fixed device points or restyle SwiftUI system controls. Preserve fitmacros branding, accent and 37-nutrient semantics. The authoritative screen/source map and native-acceptance limits are recorded in `docs/FOODNOMS_VISUAL_RECOVERY_2026-11-14.md`. A Figma design is design evidence, never proof of running iOS behavior.
+
 ## Trigger
 
 Changes to typography, spacing, nutrition colors, component roles, hierarchy, icons, charts or shared visual primitives.

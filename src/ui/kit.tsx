@@ -59,17 +59,17 @@ export function Panel({children,style}:{children:React.ReactNode;style?:ViewStyl
  return <View style={[styles.panel,{backgroundColor:colors.paper},style]}>{children}</View>;
 }
 export const styles=StyleSheet.create({
- eyebrow:{fontSize:11,letterSpacing:1.7,color:colors.accent,fontWeight:'700'},
- title:{fontSize:31,letterSpacing:-1.1,color:colors.ink,fontWeight:'700'},
+ eyebrow:{fontSize:11,letterSpacing:1.2,color:colors.accent,fontWeight:'500'},
+ title:{fontSize:34,letterSpacing:-0.9,color:colors.ink,fontWeight:'700'},
  subtitle:{fontSize:14,lineHeight:21,color:colors.muted,maxWidth:600},
  button:{minHeight:46,paddingHorizontal:spacing.lg,borderRadius:13,alignItems:'center',justifyContent:'center',alignSelf:'stretch'},
  quiet:{backgroundColor:'transparent'},danger:{backgroundColor:'#F9ECEB'},
- buttonText:{fontSize:15,color:'#FFFFFF',fontWeight:'700'},
+ buttonText:{fontSize:16,color:'#FFFFFF',fontWeight:'500'},
  field:{minHeight:49,borderWidth:1,borderColor:colors.line,borderRadius:12,
    backgroundColor:colors.paper,fontSize:16,paddingHorizontal:spacing.md,color:colors.ink},
- fieldLabel:{fontSize:13,fontWeight:'600',color:colors.ink},
+ fieldLabel:{fontSize:15,fontWeight:'400',color:colors.ink},
  chip:{borderWidth:1,borderColor:colors.line,backgroundColor:colors.paper,
   borderRadius:25,paddingHorizontal:14,paddingVertical:10,minHeight:44,justifyContent:'center'},
- chipText:{fontSize:13,color:colors.muted},
+ chipText:{fontSize:14,fontWeight:'400',color:colors.muted},
  panel:{...flatCardSurface,padding:spacing.lg},
 });

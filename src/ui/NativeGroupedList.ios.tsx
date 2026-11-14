@@ -1,7 +1,7 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {accessibilityLabel,listStyle} from '@expo/ui/swift-ui/modifiers';
+import {accessibilityLabel,buttonStyle,foregroundStyle,listStyle} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -19,7 +19,7 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
     {section.rows.map(row=>{
      const RowIcon=row.Icon;
      return <Button key={row.key} onPress={row.onPress}
-      modifiers={[accessibilityLabel(row.subtitle?row.title+', '+row.subtitle:row.title)]}>
+      modifiers={[buttonStyle('plain'),accessibilityLabel(row.subtitle?row.title+', '+row.subtitle:row.title)]}>
       <HStack spacing={12}>
        {RowIcon?<RNHostView matchContents>
         <View pointerEvents="none" accessible={false}
@@ -30,10 +30,10 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
        </RNHostView>:null}
        <VStack alignment="leading" spacing={3}>
         <SwiftText>{row.title}</SwiftText>
-        {row.subtitle?<SwiftText>{row.subtitle}</SwiftText>:null}
+        {row.subtitle?<SwiftText modifiers={[foregroundStyle(colors.muted)]}>{row.subtitle}</SwiftText>:null}
        </VStack>
        <Spacer/>
-       <Image systemName="chevron.right" size={13}/>
+       <Image systemName="chevron.right" size={13} modifiers={[foregroundStyle(colors.quiet)]}/>
       </HStack>
      </Button>;
     })}

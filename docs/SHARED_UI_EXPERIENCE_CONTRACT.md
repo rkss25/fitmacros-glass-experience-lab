@@ -2,6 +2,10 @@
 
 The current authority is [Apple-standard native policy](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md) plus [iOS-only architecture](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md), [active engineering](ACTIVE_ENGINEERING_CONTRACT.md) and the [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). The [11 November shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is historical where its fallback styling, customized Liquid Glass or animation requirements conflict.
 
+## High-fidelity content visual recovery
+
+The 14 November 2026 [Foodnoms-referenced visual recovery](FOODNOMS_VISUAL_RECOVERY_2026-11-14.md) governs content typography, grouped rows, screen gutters, cards, dark/light content surfaces and layout comparisons. `IMG_6736.jpeg` is the fitmacros baseline comparator, not a Foodnoms reference. Keep Foodnoms visual structure as the reference but preserve native Apple-provided navigation, menus, picker behavior, motion and material; preserve fitmacros colors, content and product requirements.
+
 ## One product, appropriate owners
 
 - NativeTabs own Logs, Insights, Library and the one separate system-prominent Log Food action. Never add an overlay Plus or revive Outlook as a tab.
