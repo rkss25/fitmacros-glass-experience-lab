@@ -1,3 +1,5 @@
+> **14 NOV 2026 NAVIGATION/LOGS DATE OVERRIDE:** This dated plan describes historical source checkpoints, not the newly agreed architecture. Four ordinary tabs + one trailing system-prominent Plus (iOS 27), matching separate neutral fallback Plus; selected Logs date text blue. Refer to [current correction](NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md). Native/device acceptance still open.
+
 # Native iOS corrective implementation — 13 November 2026, Phase 1 source checkpoint
 
 > **Source implementation, NOT visual acceptance.** This checkpoint follows the user's 36-finding independent audit and 8 native iPhone screenshots (S01–S08). Earlier assertions that the detached 60pt blue Plus was accepted are superseded. The isolated Lab is not production.

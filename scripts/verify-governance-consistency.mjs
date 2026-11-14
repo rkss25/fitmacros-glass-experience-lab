@@ -72,15 +72,17 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  }
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','log','library','outlook'])||
-  !layout.includes('assets/nav/plus.png')||layout.includes('name="log" hidden'))
-  fail('app/(main)/_layout.ios.tsx','native five-tab system bar missing a destination or Log action');
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','outlook','log'])||
+  !layout.includes('<NativeTabs.Trigger name="log" prominent')||
+  !layout.includes('assets/nav/plus.png'))
+  fail('app/(main)/_layout.ios.tsx','native four-tab capsule plus one system-prominent Log trigger missing');
  const shell=src('src/ui/Shell.tsx');
- if(!shell.includes("{route:'/log' as const")||
-  !shell.includes("item.route==='/log'")||
-  shell.includes('<NativeDetachedLogAction/>')||shell.includes('<LiquidPlusAction')||
+ if(shell.includes("{route:'/log' as const")||
+  !shell.includes('testID="bottom-separated-log-action"')||
+  !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
+  shell.includes('<NativeDetachedLogAction/>')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','unified fallback five-slot layout or shared Widget Manager feedback owner missing');
+  fail('src/ui/Shell.tsx','fallback four-route capsule plus independent Log action or Widget Manager feedback missing');
  if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
   fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){
@@ -119,5 +121,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only native-first authority, active links, navigation, workflow and removal of experimental fallback visual locks; browser/device NOT TESTED');
+ else console.log('PASS source-only native-first authority, prominent Log, separated fallback action, workflow and no fallback visual locks; browser/device NOT TESTED');
 }

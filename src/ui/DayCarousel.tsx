@@ -97,11 +97,11 @@ export function DayCarousel({selected,onSelect}:{selected:string;onSelect:(day:s
       onPress={()=>{if(!moving)onSelect(day);}}
       style={({pressed})=>[{width:slot,height:66,alignItems:'center',justifyContent:'center',gap:3},pressFeedback(pressed,'selection')]}>
       <Text style={{fontSize:11.5,fontWeight:highlighted?'600':'500',
-       color:highlighted?colors.ink:isToday?colors.accent:colors.muted}}>
+       color:highlighted?colors.accent:isToday?colors.accent:colors.muted}}>
        {date.toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})}
       </Text>
       <Text style={{fontSize:19,fontWeight:highlighted||isToday?'700':'500',
-       color:highlighted?colors.ink:isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
+       color:highlighted?colors.accent:isToday?colors.accent:colors.ink}}>{date.getUTCDate()}</Text>
      </Pressable>;
     })}
    </View>)}

@@ -1,3 +1,5 @@
+> **14 NOV 2026 NAVIGATION/LOGS DATE OVERRIDE:** This dated plan describes historical source checkpoints, not the newly agreed architecture. Four ordinary tabs + one trailing system-prominent Plus (iOS 27), matching separate neutral fallback Plus; selected Logs date text blue. Refer to [current correction](NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md). Native/device acceptance still open.
+
 # Native iOS corrective — combined Phases 4–6 source delivery
 
 **Date:** 13 November 2026 · **Repo:** `rkss25/fitmacros-glass-experience-lab` (isolated Lab only) · **Pinned baseline:** `cb59688df4cc0c4111cf6cf7228f9473b2a1d1f2`. The final GitHub SHA is established only after the guarded Workflow A publication.

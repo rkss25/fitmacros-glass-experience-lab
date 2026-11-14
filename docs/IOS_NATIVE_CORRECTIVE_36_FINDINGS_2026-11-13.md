@@ -1,3 +1,5 @@
+> **14 NOV UX-01/04/34 NAV CORRECTION:** Five-in-one is superseded by the explicit separated prominent Plus decision; [current nav/date corrective authority](NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md). No native/browser visual acceptance yet.
+
 # fitmacros Glass Experience Lab — 36-finding independent audit status
 
 **13 November 2026.** Current independent audit is the 36-finding revised 13 November report, including the Copy Breakfast and Go to Date iPhone screenshots. This register maps those IDs to the current shared owners after the user-authorized corrective Phases 1–6. **Every finding remains unaccepted until physical native or comparable browser evidence is recorded.** This is NOT a list of 36 native PASS results.
@@ -10,10 +12,10 @@
 
 | ID | Audit finding | Canonical owner | Status | Disposition / next acceptance |
 | --- | --- | --- | --- | --- |
-| UX-01 | Native Plus / Outlook overlap | `Navigation` | SOURCE CORRECTED / RUNTIME OPEN | Phase 1: one native five-slot tab bar; iPhone geometry pending |
+| UX-01 | Native Plus / Outlook overlap | `Navigation` | SOURCE CORRECTED / RUNTIME OPEN | 14 Nov override: iOS 27 system prominent Log on own surface; fallback 4 routes + separate neutral Plus; device/browser geometry pending |
 | UX-02 | Logs vs Library selected tab material | `NativeTabs / OS` | SOURCE REVIEWED / RUNTIME OPEN | Open device comparison: OS-owned material cannot be certified from source |
 | UX-03 | Bottom bar / scroll content clearance | `Shell / NativeTabs` | SOURCE REVIEWED / RUNTIME OPEN | Conservative native scroll inset retained; inspect screenshots and hitboxes |
-| UX-04 | Contradictory four+detached approval | `Governance` | SOURCE CORRECTED / RUNTIME OPEN | Latest five-slot decision and historical supersession reconciled |
+| UX-04 | Contradictory navigation authority | `Governance` | SOURCE CORRECTED / RUNTIME OPEN | 14 Nov explicitly separated Plus supersedes five-in-one; older snapshot instructions remain historical |
 | UX-05 | Missing native Logs and Library menu icons | `NativeAdaptiveHeader` | SOURCE REVIEWED / RUNTIME OPEN | Supported SF Symbols in native Menu; exact category glyph parity still open |
 | UX-06 | Native header popup proportions | `NativeAdaptiveHeader` | SOURCE REVIEWED / RUNTIME OPEN | System Menu retained; geometry requires iPhone evidence |
 | UX-07 | Library Back/Create optical parity | `PageHeader / HeaderActionGlyph` | SOURCE CORRECTED / RUNTIME OPEN | Shared glyph and 44pt control; real optical parity pending |
@@ -43,13 +45,13 @@
 | UX-31 | Hitboxes/VoiceOver/Dynamic Type | `GlassControl / RN/Swift adapters` | SOURCE REVIEWED / RUNTIME OPEN | Semantic labels and 44pt roles; physical accessibility QA open |
 | UX-32 | Functional tap/data/voice/camera | `existing feature/domain owners` | SOURCE REVIEWED / RUNTIME OPEN | Business/domain source untouched; real functional/device QA open |
 | UX-33 | Historical docs and source-test conflict | `governing docs / skills / tests` | SOURCE CORRECTED / RUNTIME OPEN | Consolidated authority + historical warnings; no fake pixel locks |
-| UX-34 | Fallback native structural parity | `Shell / shared components` | SOURCE REVIEWED / RUNTIME OPEN | Five-slot structure and shared actions retained; rendered QA open |
+| UX-34 | Fallback native structural parity | `Shell / shared components` | SOURCE CORRECTED / RUNTIME OPEN | Four-tab capsule + separate neutral Plus, runtime browser/Android acceptance pending |
 | UX-35 | Constrained DOB selection validity | `DateOfBirthField / DateOfBirthPicker` | SOURCE CORRECTED / RUNTIME OPEN | Strict real-date validation; native date range unchanged |
 | UX-36 | Copy Breakfast vs Go to Date calendar chrome | `DateCalendar / Swift / fallback` | SOURCE CORRECTED / RUNTIME OPEN | Single date components; arrows both accent; native 42-cell anatomy |
 
 ## Grouped native acceptance journeys
 
-1. **Native tabs and headers:** Logs, Insights, Library, Outlook, center Log, then Library Foods secondary Back/Plus. Confirm no collision, matching tab selector material, unobstructed last food row, correct header icon scale/glass motion, first and repeated taps.
+1. **Native tabs and headers:** Logs, Insights, Library, Outlook, separate Log action, then Library Foods secondary Back/Plus. Confirm no collision, matching tab selector material, unobstructed last food row, correct header icon scale/glass motion, first and repeated taps.
 2. **Menus:** Logs More, Library Create, row long-press and meal actions. Check native icons actually render, menu position and stable action labels, semantic destructive color, no unsectioned separators and no accidental route press.
 3. **Calendars:** Go to Date, Copy Breakfast, Move Food, Copy Day, Date of Birth. With Nov 13 as today and Nov 10 selected, today must be blue text/no fill; selected blue circle/white numeral; month arrows blue; both calendars share typography/spacing; no keyboard for month/year; test year 1900 and 2100, leap days, out-of-bounds, cancel/reopen, multi-selection and timezone transitions.
 4. **Modals and confirmation:** Notifications with 0/1/3/15 items; Copy Day, Copy/Move, Nutrient Totals and fixed editors; Go to Date floating modal; dirty dismiss, X/Check/Share/Erase, keyboard, scrolling/drag; duplicate confirm/Cancel while pending, failure/retry and reopening.

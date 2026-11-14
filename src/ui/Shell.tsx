@@ -26,7 +26,6 @@ export {GlassSurface} from './GlassSurface';
 const nav=[
  {route:'/today' as const,label:'Logs',Icon:NotebookPen},
  {route:'/insights' as const,label:'Insights',Icon:BarChart3},
- {route:'/log' as const,label:'',Icon:Plus},
  {route:'/library' as const,label:'Library',Icon:BookOpen},
  {route:'/outlook' as const,label:'Outlook',Icon:SlidersHorizontal},
 ];
@@ -100,7 +99,7 @@ function PersistentBottomNav(){
  const pathname=usePathname();
  const {width}=useWindowDimensions();
  const logging=useLogging();
- // Native iOS owns all five positions through its system tab bar.
+ // Native iOS owns the four regular destinations and system-prominent Plus.
  const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
  if(Platform.OS==='ios')return null;
  if(!visible)return null;
@@ -114,12 +113,15 @@ function NavBar({active}:{active:string}){
  const sliding=motion?.moving??false;
  const [measured,setMeasured]=useState(0);
  const {scale:navPress,trigger:navDown,release:navUp,cancel:navCancel}=usePressPop({nativeGrowth:true});
+ const {scale:plusScale,trigger:plusDown,release:plusUp,cancel:plusCancel,runAction:runPlus}=usePressPop({nativeGrowth:true});
  const selected=nav.findIndex(n=>n.route===active);
  useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
  const mainWidth=Math.max(0,Math.min(560,width-24));
- const trackWidth=Math.max(176,mainWidth);
- const itemWidth=((measured||trackWidth)-6)/5;
- const translateX=position.interpolate({inputRange:[0,4],outputRange:[0,itemWidth*4],extrapolate:'clamp'});
+ const separatePlusWidth=64,navGap=16;
+ const trackWidth=Math.max(176,mainWidth-separatePlusWidth-navGap);
+ const itemWidth=((measured||trackWidth)-6)/nav.length;
+ const translateX=position.interpolate({inputRange:[0,nav.length-1],
+  outputRange:[0,itemWidth*(nav.length-1)],extrapolate:'clamp'});
  const navGrowthX=navPress.interpolate({inputRange:[1,1.025],
   outputRange:[1,1+16/(measured||trackWidth)],extrapolate:'clamp'});
  const navGrowthY=navPress.interpolate({inputRange:[1,1.025],
@@ -127,9 +129,9 @@ function NavBar({active}:{active:string}){
  return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
   left:12,right:12,alignItems:'center',zIndex:15}}>
   <View pointerEvents="box-none" style={{width:'100%',maxWidth:560,height:65,
-   flexDirection:'row',alignItems:'center'}}>
+   flexDirection:'row',alignItems:'center',gap:navGap}}>
    <View pointerEvents="box-none" style={{flex:1,height:65}}>
-    {/* The unified five-slot capsule grows; hitboxes remain stationary. */}
+    {/* One four-route capsule with fixed hitboxes; Plus is a separate sibling. */}
     <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
      accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
      style={{width:'100%',height:65,
@@ -160,16 +162,29 @@ function NavBar({active}:{active:string}){
      style={{position:'absolute',top:0,width:'100%',height:65}}>
      <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
       {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
-       accessibilityLabel={item.route==='/today'?'Food Log':item.route==='/log'?'Log food':item.label}
-       accessibilityState={{selected:item.route!=='/log'&&active===item.route}}
-       aria-current={item.route!=='/log'&&active===item.route?'page':undefined}
+       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
+       accessibilityState={{selected:active===item.route}}
+       aria-current={active===item.route?'page':undefined}
        onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
-       onPress={()=>{if(item.route==='/log'){logging.open();return;}
-        motionMove(index);if(active!==item.route)router.replace(item.route);}}
+       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
        style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>)}
      </View>
     </View>
    </View>
+   <Pressable testID="bottom-separated-log-action" accessibilityRole="button"
+    accessibilityLabel="Log food" accessibilityHint="Open the full-page food logger"
+    onPressIn={plusDown} onPressOut={plusUp} onTouchCancel={plusCancel}
+    onPress={()=>runPlus(()=>logging.open())}
+    style={{width:separatePlusWidth,height:65,alignItems:'center',justifyContent:'center'}}>
+    <Animated.View style={{width:separatePlusWidth,height:65,
+     transform:[{scale:plusScale}]}}>
+     <GlassSurface variant="navigation" radius={33}
+      style={{width:separatePlusWidth,height:65,borderRadius:33,
+       alignItems:'center',justifyContent:'center'}}>
+      <Plus size={28} strokeWidth={2.5} color={colors.ink}/>
+     </GlassSurface>
+    </Animated.View>
+   </Pressable>
   </View>
  </View>;
 }
