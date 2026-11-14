@@ -1,11 +1,4 @@
 {
-  "buildCommand": "npm run typecheck && npm run lint && npm run build:web",
-  "outputDirectory": "dist",
-  "framework": null,
-  "rewrites": [
-    {
-      "source": "/((?!_expo|assets|favicon.ico|manifest.json).*)",
-      "destination": "/index.html"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "node -e \"console.log('iOS-only Glass Lab: skip web deployment'); process.exit(0)\""
 }

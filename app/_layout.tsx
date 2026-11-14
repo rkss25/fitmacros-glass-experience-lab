@@ -34,8 +34,10 @@ function Routes(){
   </Stack>
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }
+/** Native iOS is the only active app. No web/Android presentation is mounted. */
 export default function RootLayout(){
- return <SafeAreaProvider>{Platform.OS==='ios'?
-  <GestureHandlerRootView style={{flex:1}}><AppearanceProvider><Routes/></AppearanceProvider></GestureHandlerRootView>:
-  <AppearanceProvider><Routes/></AppearanceProvider>}</SafeAreaProvider>;
+ if(Platform.OS!=='ios')throw new Error('Glass Lab is currently native iOS-only. Use the Expo/Xcode iOS target.');
+ return <SafeAreaProvider><GestureHandlerRootView style={{flex:1}}>
+  <AppearanceProvider><Routes/></AppearanceProvider>
+ </GestureHandlerRootView></SafeAreaProvider>;
 }

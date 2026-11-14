@@ -21,7 +21,8 @@ test('three native tabs keep Insights and Simulator together with legacy routes'
  assert.match(src('app/metric.tsx'),/<SegmentedTabs testID="metric-period-tabs"/);
  assert.ok(!existsSync('src/ui/InsightsSectionTabs.tsx'));
  assert.match(src('src/ui/SegmentedTabs.tsx'),/from '.\/NativePeriodTabs'/);
- assert.match(src('src/ui/SegmentedTabs.tsx'),/SlidingSelectionFill/);
+ assert.doesNotMatch(src('src/ui/SegmentedTabs.tsx'),/SlidingSelectionFill|Animated.spring|MatteAction/);
+ assert.match(src('src/ui/SegmentedTabs.tsx'),/<NativePeriodTabs/);
  assert.match(src('app/(main)/insights.tsx'),/SimulatorPanel ref/);
  assert.match(src('app/outlook.tsx'),/view:'simulator'/);
  assert.ok(!existsSync('app/(main)/outlook.tsx'));
@@ -42,7 +43,7 @@ test('obsolete pilot pages and links are completely gone',()=>{
  assert.doesNotMatch(src('app/pages.tsx'),/native-glass-pilot|native-tabs-pilot/);
  assert.doesNotMatch(src('app/_layout.tsx'),/native-glass-pilot/);
 });
-test('native glass uses small press growth, without changing web fallback material',()=>{
+test('native glass preserves system press behavior and platform-native material',()=>{
  const glass=src('src/ui/GlassSurface.tsx');
  const plus=src('src/ui/LiquidPlusAction.ios.tsx');
  assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);

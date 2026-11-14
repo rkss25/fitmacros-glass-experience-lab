@@ -48,8 +48,8 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   try{return read(p)}catch(e){fail(p,'unreadable: '+e.message);return ''}};
  for(const path of [...active,...historicalSupersessions])src(path);
  const root=src(master);
- if(!root.includes('One premium fitmacros identity')||!root.includes('Native iOS')||!root.includes('Fallback'))
-  fail(master,'premium cross-platform/native-first policy missing');
+ if(!root.includes('One premium fitmacros identity')||!root.includes('Native iOS'))
+  fail(master,'native-first policy or product identity missing');
  if(!root.includes('No routine visual-contract test')||!root.includes('Contextual')&& !root.includes('contextual'))
   fail(master,'test-delock or contextual-menu separation missing');
  for(const p of active.filter(p=>p.endsWith('.md')&&p!==master)){
@@ -83,21 +83,19 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  if(!insights.includes('<SegmentedTabs testID="insights-section-tabs"')||
   !src('app/metric.tsx').includes('<SegmentedTabs testID="metric-period-tabs"')||
   !src('src/ui/SegmentedTabs.tsx').includes('NativePeriodTabs')||
-  !src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
+  src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
   exists('src/ui/InsightsSectionTabs.tsx')||
   !insights.includes('<SimulatorPanel ref={simulator}/>')||
   !simulator.includes('export const SimulatorPanel=forwardRef')||
   !legacyOutlook.includes("view:'simulator'")||
   exists('app/(main)/outlook.tsx'))
   fail('app/(main)/insights.tsx','shared segmented selector, Insights Simulator integration or legacy Outlook redirect missing');
- if(shell.includes("{route:'/log' as const")||
-  shell.includes("{route:'/outlook' as const")||
-  !shell.includes('testID="bottom-separated-log-action"')||
-  !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
-  shell.includes("nav.filter(item=>item.route!=='/log')")||
-  shell.includes('<NativeDetachedLogAction/>')||
+ if(!src('app/_layout.tsx').includes("Platform.OS!=='ios'")||
+  !src('app/(main)/_layout.tsx').includes('fallback tab navigator has been retired')||
+  shell.includes('function PersistentBottomNav')||shell.includes('function NavBar(')||
+  shell.includes('function DesktopSidebar')||shell.includes('isDesktopExperience')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','fallback three-route capsule plus independent Log action or Widget Manager feedback missing');
+  fail('src/ui/Shell.tsx','iOS-only main shell includes a retired platform navigator or lost shared feedback');
  if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
   fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){
@@ -112,6 +110,11 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   if(!src(p).includes('IMPLEMENTATION_PRESERVATION_REGISTER.md'))
    fail(p,'preservation register pointer missing');
  }
+ const supported=JSON.parse(src('app.json')).expo;
+ if(JSON.stringify(supported.platforms)!==JSON.stringify(['ios'])||supported.web||supported.android)
+  fail('app.json','non-iOS platform configuration is active');
+ if(!src('vercel.json').includes('ignoreCommand'))
+  fail('vercel.json','web deployment skip not configured');
  const pkgString=src('package.json');
  let pkg;
  try{pkg=JSON.parse(pkgString)}catch(e){fail('package.json','invalid JSON');}

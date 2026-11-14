@@ -1,3 +1,5 @@
+> **CURRENT 14 NOV 2026 TARGET OVERRIDE:** Glass Lab supports native iOS ONLY. Workflow A/B procedures remain unchanged, but **Vercel web builds are intentionally ignored**, and browser deployment is no longer a source, build, release, or acceptance gate. Use Expo iOS JavaScript bundle checks and local Xcode/SwiftUI/physical-iPhone validation instead. See [iOS-only execution contract](IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md). Previous web-build notes below are historical.
+
 # Glass Lab — Development Workflows
 
 ## Workflow A — ChatGPT Direct GitHub (DEFAULT)
@@ -6,7 +8,7 @@
 
 Read its prerequisite paths in order: [Lab engineering alignment](dev-rule/engineering-constitution.md), [development alignment skill](../.agents/skills/fitmacros-development-alignment/SKILL.md), and [incremental delivery skill](../.agents/skills/fitmacros-incremental-delivery/SKILL.md). These are Lab-specific scope and architecture prerequisites, NOT rewritten versions of the upstream GitHub delivery skill.
 
-Follow **the original skill's complete 11-step transaction**: pin live GitHub `main`; declare authorized scope and owners; read full relevant source at the pinned SHA; produce complete updated files and Git blobs; perform available honest validation; build a Git candidate tree; create one detached candidate commit with pinned `main` as sole parent; compare candidate and inspect exact changes; recheck remote `main`; perform ONE guarded non-force fast-forward of `main`; verify published SHA and the existing Git-linked Vercel deployment (no GitHub Actions workflows exist).
+Follow **the original skill's complete 11-step transaction**: pin live GitHub `main`; declare authorized scope and owners; read full relevant source at the pinned SHA; produce complete updated files and Git blobs; perform available honest validation; build a Git candidate tree; create one detached candidate commit with pinned `main` as sole parent; compare candidate and inspect exact changes; recheck remote `main`; perform ONE guarded non-force fast-forward of `main`; verify published SHA and that any Git-linked Vercel web build is skipped (no GitHub Actions workflows exist).
 
 A shell-based `git clone`, `git push`, or laptop is NOT required. GitHub Direct is the established ChatGPT Workflow A. A detached candidate commit is not a published commit. CI/build/browser/native/user visual checks are distinct evidence classes. Unrun executable checks are NOT TESTED, not PASS; an actual known mandatory failure blocks publication.
 
