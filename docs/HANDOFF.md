@@ -1,3 +1,5 @@
+> **15 Nov 2026 source continuation:** Inspect the latest main for the Foodnoms Logs visual correction: SwiftUI week shortcut, grouped Apple glass actions, selected date beneath title, daily metric text/ring layout and meals-first cards. The system calendar and protected product flows remain intact at source. The real device/Swift/iOS bundle evidence and P1 native toolbar, ModalPresentation, keyboard and overlapping feedback work are still OPEN. No complete visual parity is claimed. See [recovery record](FOODNOMS_VISUAL_RECOVERY_2026-11-14.md).
+
 # Native iOS Lab — engineering and governance handoff
 
 **Repository:** rkss25/fitmacros-glass-experience-lab. The reviewed starting SHA for this pass was `d94c14644a619a59405af0c218df78f4566d810e`. **Re-pin actual live main** and use its exact commit as the next session's source of truth.

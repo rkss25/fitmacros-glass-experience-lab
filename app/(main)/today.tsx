@@ -1,8 +1,8 @@
 import {useAppearance} from '../../src/ui/appearance';
 import React,{useState} from 'react';
-import {useLocalSearchParams} from 'expo-router';
+import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
-import {CalendarDays,Copy,FileText,Trash2} from 'lucide-react-native';
+import {CalendarDays,Copy,FileText,Settings,Trash2} from 'lucide-react-native';
 import {useDemo} from '../../src/data/demo';
 import {normalizeGoalMetrics} from '../../src/ui/widgetPresets';
 import {dateKey,sumNutrient,targetsForDay} from '../../src/domain/logic';
@@ -46,6 +46,7 @@ export default function Today(){
 }
 function Diary({initialDay}:{initialDay:string}){
  const {state,deleteEntry,addEntries,deleteEntries,updateEntry,updateEntries}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
+ const router=useRouter();
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
@@ -64,6 +65,8 @@ function Diary({initialDay}:{initialDay:string}){
  const totals=aggregate(entries);
  const selectedDate=new Date(selected+'T12:00:00');
  const when=selectedDate.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ const headerDate=(selected===dateKey()?'Today, ':selectedDate.toLocaleDateString('en-US',{weekday:'short'})+', ')+
+  selectedDate.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
  const widgets=normalizeGoalMetrics(state.goalsWidgets);
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-300,1160)-60:width-34;
@@ -110,9 +113,10 @@ function Diary({initialDay}:{initialDay:string}){
  };
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
-  progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
-  actions={['share','notifications','settings','more']}
+  progress={progress} dateProgress={dateProgress} subtitle={headerDate} shareText={shareText}
+  actions={['share','notifications','more']}
   menuActions={[
+   {label:'Settings',Icon:Settings,systemImage:'gearshape',onPress:()=>router.push('/settings-hub')},
    {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
    {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
    {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
@@ -121,7 +125,7 @@ function Diary({initialDay}:{initialDay:string}){
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',marginBottom:6}}>
-    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Goals</Text>
+    <Text style={{fontSize:20,fontWeight:'600',color:colors.ink}}>Goals</Text>
     <MatteAction kind="text" immediate label="Edit daily goals" onPress={()=>setManage(true)}
      style={{minHeight:44,paddingHorizontal:7,borderRadius:12,justifyContent:'center'}}>
      <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Edit</Text>
@@ -140,10 +144,10 @@ function Diary({initialDay}:{initialDay:string}){
     })}
    </View>
    <MatteAction testID="nutrient-totals-button" kind="text" immediate label="Nutrient Totals"
-    onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',
-     alignItems:'center',gap:6,marginTop:4,borderRadius:12}}>
-    <FileText size={17} color={colors.accent}/>
-    <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
+    onPress={()=>setTotalsOpen(true)} style={{minHeight:32,alignSelf:'flex-end',flexDirection:'row',
+     alignItems:'center',gap:6,marginTop:2,borderRadius:12}}>
+    <FileText size={16} color={colors.accent}/>
+    <Text style={{fontSize:14,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
    </MatteAction>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>

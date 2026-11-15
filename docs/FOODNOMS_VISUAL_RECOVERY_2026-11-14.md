@@ -44,3 +44,15 @@ Editable foundation and initial Logs/Insights/Library frames were created with S
 
 ## Evidence and limitations
 The screenshot inventory and source owners were inspected. The Figma work is editable design evidence. This initial source recovery changes shared typography and list presentation only. **No iOS native build, Simulator or device, runtime visual comparison, full npm test suite or user acceptance is claimed.** Future iterations must not call the complete visual recovery finished merely because shared tokens were changed.
+
+## Logs visual correction — 15 November 2026 (source change; device pending)
+The actual screenshot `IMG_6753.png` showed the oversized standalone date selector, separate header-action bubbles, truncated daily-card text, and meal cards whose redundant Total/Entries preamble displaced logged food rows.
+
+- `app/(main)/today.tsx` displays the selected diary date below the Logs title at rest. Three visible actions remain Share, Notifications and More; Settings moves into the genuine SwiftUI More menu. Go to Date, Copy Day and Clear Day remain available.
+- `DayCarousel.ios.tsx` is now an app-specific seven-day shortcut implemented with native SwiftUI buttons, plus accessible previous/next-week actions. The full Go to Date calendar remains Apple's DatePicker. This newer user-directed layout requirement narrowly supersedes the prior retirement of a week strip, **not** native system date-picker ownership or Apple interaction physics.
+- `NativeAdaptiveHeader.ios.tsx` groups header actions within **one real SwiftUI glassEffect capsule**, retaining native Button/Menu feedback without synthetic React Native overlays.
+- `MetricTile.tsx` places the goal progress ring at the trailing side, giving the current amount, unit, and short remaining/over detail the leading text width. Original detail navigation, goal data and accessibility hints are retained.
+- `MealSection.tsx` lists food rows first and moves Total/nutrients to a compact footer. Empty meals show one Add Food row instead of a redundant zero-entry summary. All menu, edit, copy, move, delete and collapse callbacks remain.
+- `Shell.tsx` shares a restrained large-title/subtitle hierarchy. This is content-level correction, **not** full native toolbar migration.
+
+**Open acceptance:** npm typecheck, lint, tests, iOS JS bundle, CocoaPods/Swift/Xcode compilation, iPhone rendering, safe areas, Dynamic Type, VoiceOver, touch/long-press, full Foodnoms screen comparison and user visual review have not been executed by this source-only commit. Previous P1 native RN header/modal/feedback ownership remains unresolved.

@@ -7,13 +7,13 @@ import {fixedModalCardFill,colors,spacing,radii,textRoles} from './tokens';
 import {GlassSurface} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {useDemo} from '../data/demo';
-import {headerTransition,calendarDateProgress} from './headerTransition';
+import {calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
 import {motion} from './interactionMotion';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
-import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
+import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
@@ -21,7 +21,7 @@ import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
-export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'gearshape'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[];actions?:HeaderAction[]};
 type NavMotion={
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
@@ -86,7 +86,7 @@ export function Logo({small=false}:{small?:boolean}){
 type HeaderAction='share'|'notifications'|'settings'|'more'|'edit'|'configure'|'create'|'close';
 // The action pill stays mounted in NavMotionProvider while screen routes change.
 const routeActions:Record<string,HeaderAction[]>={
- '/today':['share','notifications','settings','more'],
+ '/today':['share','notifications','more'],
  '/insights':['edit'],
  '/library':['create']
 };
@@ -360,26 +360,23 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   });
  },[registerHeader,route,registrationKey]);
 
- const motionState=headerTransition((progress??0)*170);
- const {titleShiftY,taglineOpacity,taglineShiftY}=headerTitlePresentation(motionState.title);
- // Keep reserved subtitle space stable; at rest show only the centered title.
- // Shrinking and tagline reveal use the existing shared scroll progress.
+
+ const fraction=Math.max(0,Math.min(1,progress??0));
+ // Always show the selected diary date: scrolling can compact the title,
+ // but must not make the date entirely disappear at rest.
+ const titleSize=(compact?27:34)-(compact?3:8)*fraction;
  return <View testID={Platform.OS==='ios'?'native-main-header':'main-screen-header'}
   pointerEvents="auto"
   style={{height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row',alignItems:'center',gap:spacing.sm,
-    transform:Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
-  <View style={{flex:1,justifyContent:'center',gap:3,minWidth:0}}>
+   transform:Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
+  <View style={{flex:1,justifyContent:'center',gap:1,minWidth:0}}>
    <Text accessibilityRole="header" numberOfLines={1}
-    style={{fontSize:progress!==undefined?25-4*motionState.title:compact?21:25,
-     fontWeight:'600',letterSpacing:-.6,color:colors.ink,
-     transform:[{translateY:subtitle?titleShiftY:0}]}}>{title}</Text>
-   {subtitle&&<Text testID="compact-header-date" numberOfLines={1}
-    accessibilityElementsHidden={taglineOpacity<.02}
-    importantForAccessibility={taglineOpacity<.02?'no-hide-descendants':'auto'}
-    style={{fontSize:12.5,lineHeight:18,color:colors.muted,
-     opacity:taglineOpacity,transform:[{translateY:taglineShiftY}]}}>{subtitle}</Text>}
+    style={{fontSize:titleSize,fontWeight:'700',letterSpacing:-.9,color:colors.ink}}>{title}</Text>
+   {subtitle?<Text testID="compact-header-date" numberOfLines={1}
+    style={{fontSize:13,lineHeight:18,color:colors.muted}}>{subtitle}</Text>:null}
   </View>
-  {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
+  {actions.length>0&&<View pointerEvents="none"
+   style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
 export function Shell({active,children,stickyHeader,scrollContent=true}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean}){

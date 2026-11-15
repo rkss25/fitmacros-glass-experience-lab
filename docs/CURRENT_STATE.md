@@ -1,3 +1,5 @@
+> **15 Nov 2026 visual correction (native iOS Logs):** App-specific SwiftUI week shortcut; one real SwiftUI glass action group; visible selected date in header; more readable daily goal tiles; meal entries ahead of Total with compact empty meals. Apple DatePicker remains the full date selector. Native build/device, safe-area/keyboard, VoiceOver and user visual acceptance are **NOT TESTED**. See [Foodnoms recovery](FOODNOMS_VISUAL_RECOVERY_2026-11-14.md). Always re-pin current GitHub main.
+
 # Glass Experience Lab — current source and validation state
 
 **Last verified input to this engineering-governance pass:** GitHub main `d94c14644a619a59405af0c218df78f4566d810e` on 14 November 2026. Always read live main and its newest commit before starting work; this is a review-base reference, not a permanently current HEAD.
