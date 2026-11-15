@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
@@ -27,7 +27,9 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [saving,setSaving]=useState(false),[error,setError]=useState('');
  const [scrollRequest,setScrollRequest]=useState(0);
+ const [monthYearChooserOpen,setMonthYearChooserOpen]=useState(false);
  const gate=useRef(createSubmissionGate());
+ useEffect(()=>{if(!visible)setMonthYearChooserOpen(false);},[visible]);
  const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
@@ -46,14 +48,14 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
   setError('');
   setSelectedMeals(previous=>updateMealSelection(previous,mealOptions,meal,nextSelected,copy));
  };
- return <FixedModal scrollToEndSignal={scrollRequest} visible={visible}
+ return <FixedModal contentScrollEnabled={!monthYearChooserOpen} scrollToEndSignal={scrollRequest} visible={visible}
   onDismissComplete={onDismissComplete} title={title}
   onClose={close} onConfirm={confirm} confirmDisabled={!valid||saving}
   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Cancel"
   testID="meal-destination-fixed-modal">
   <View testID="meal-bottom-task-content" style={{width:'100%',gap:spacing.sm}}>
-   <DateCalendar multiple={copy} selectedDays={days} initialDay={sourceDay}
-    onChange={next=>{setDays(next);setError('');}}/>
+   <DateCalendar key={visible?'open':'closed'} multiple={copy} selectedDays={days} initialDay={sourceDay}
+    onMonthYearChooserChange={setMonthYearChooserOpen} onChange={next=>{setDays(next);setError('');}}/>
    <MealChoiceField label="Destination" options={mealOptions} selected={selectedMeals}
     visible={visible} multiple={copy} onSelect={selectMeal}
     testID="destination-selection-field"/>

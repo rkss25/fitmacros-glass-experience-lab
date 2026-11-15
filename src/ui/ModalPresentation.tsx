@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -176,7 +176,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  {width:contentWidth,maxHeight};
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
+ const calendarRadius=largeModalRadius(width);
  const calendarHeaderHeight=60;
  const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
  const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,HEADER_ACTION_SIZE,calendarHeaderTopPadding);
@@ -266,6 +266,8 @@ type FixedProps={
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
  /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
  contentHeightHint?:number;
+ /** Yield the sheet's vertical scrolling to an expanded nested month/year wheel. */
+ contentScrollEnabled?:boolean;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
  floatingOverlay?:React.ReactNode;
 };
@@ -282,8 +284,8 @@ export function useFixedModalRetention<T>(current:T|null){
 }
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
- const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
+ confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const headerPill=useHeaderPillBounds();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
@@ -340,7 +342,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
    (Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT)+
    16+Math.max(insets.bottom,8)+spacing.lg));
- const topRadius=radii.fixedModalTop;
+ const topRadius=Platform.OS==='ios'?largeModalRadius(width):radii.fixedModalTop;
  useEffect(()=>{
   if(!mounted)return;
   if(visible){
@@ -416,7 +418,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:topRadius,
       borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
-     {scrollContent?<ScrollView ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
+     {scrollContent?<ScrollView scrollEnabled={contentScrollEnabled} ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
       keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       style={{flex:1}} contentInsetAdjustmentBehavior="never"
       scrollEventThrottle={16}

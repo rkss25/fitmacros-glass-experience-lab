@@ -11,7 +11,7 @@ public final class FitmacrosCalendarModule: Module {
   public func definition() -> ModuleDefinition {
     Name("FitmacrosCalendar")
     View(FitmacrosCalendarView.self) {
-      Events("onDatesChange")
+      Events("onDatesChange", "onMonthYearChooserChange")
       Prop("multiple") { (view: FitmacrosCalendarView, value: Bool) in
         view.setMultiple(value)
       }
@@ -56,6 +56,7 @@ private struct NativeCalendarGrid: View {
   let minDay: String?
   let maxDay: String?
   let onSelect: (String) -> Void
+  let onMonthYearChooserChange: (Bool) -> Void
   @State private var year: Int
   @State private var month: Int
   @State private var choosingMonth = false
@@ -65,13 +66,15 @@ private struct NativeCalendarGrid: View {
   private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
   init(initialDay: String, selectedDays: Set<String>, multiple: Bool,
-       minDay: String?, maxDay: String?, onSelect: @escaping (String) -> Void) {
+       minDay: String?, maxDay: String?, onSelect: @escaping (String) -> Void,
+       onMonthYearChooserChange: @escaping (Bool) -> Void) {
     self.initialDay = initialDay
     self.selectedDays = selectedDays
     self.multiple = multiple
     self.minDay = minDay
     self.maxDay = maxDay
     self.onSelect = onSelect
+    self.onMonthYearChooserChange = onMonthYearChooserChange
     let start = dayComponents(initialDay)
     _year = State(initialValue: start?.year ?? Calendar.current.component(.year, from: Date()))
     _month = State(initialValue: start?.month ?? Calendar.current.component(.month, from: Date()))
@@ -147,6 +150,7 @@ private struct NativeCalendarGrid: View {
       HStack(spacing: 0) {
         Button {
           choosingMonth.toggle()
+          onMonthYearChooserChange(choosingMonth)
         } label: {
           HStack(spacing: 7) {
             Text("\(monthName(month)) \(year)")
@@ -160,7 +164,10 @@ private struct NativeCalendarGrid: View {
         .accessibilityLabel("Choose month and year")
         Spacer(minLength: 8)
         if choosingMonth {
-          Button("Done") { choosingMonth = false }
+          Button("Done") {
+            choosingMonth = false
+            onMonthYearChooserChange(false)
+          }
             .font(.system(size: 16, weight: .medium))
             .foregroundStyle(accent)
         } else {
@@ -256,6 +263,7 @@ private struct NativeCalendarGrid: View {
 
 public final class FitmacrosCalendarView: ExpoView {
   let onDatesChange = EventDispatcher()
+  let onMonthYearChooserChange = EventDispatcher()
   private var selected = Set<String>()
   private var initialDay = dayKey(Calendar.current.component(.year, from: Date()),
                                   Calendar.current.component(.month, from: Date()),
@@ -283,7 +291,10 @@ public final class FitmacrosCalendarView: ExpoView {
   private func nativeContent() -> NativeCalendarGrid {
     NativeCalendarGrid(initialDay: initialDay, selectedDays: selected, multiple: multiple,
       minDay: minDay, maxDay: maxDay,
-      onSelect: { [weak self] day in self?.selectDay(day) })
+      onSelect: { [weak self] day in self?.selectDay(day) },
+      onMonthYearChooserChange: { [weak self] open in
+        self?.onMonthYearChooserChange(["open": open])
+      })
   }
 
   private func render() {

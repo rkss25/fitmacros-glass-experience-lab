@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,MODAL_FALLBACK_ACTION_CLEARANCE,CALENDAR_HEADER_TOP_PADDING,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset} from '../../src/ui/headerMaterialMath';
+import {fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,MODAL_FALLBACK_ACTION_CLEARANCE,CALENDAR_HEADER_TOP_PADDING,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,largeModalRadius} from '../../src/ui/headerMaterialMath';
 import {applyAppearancePalette,colors,cardFill,fixedModalFill,fixedModalCardFill,nutrientColors,mealColors} from '../../src/ui/tokens';
 
 const source=(path:string)=>readFileSync(path,'utf8');
@@ -74,6 +74,8 @@ test('only modal shells have native Apple continuous corners; fallback and cards
  const day=source('src/ui/DayCarousel.tsx');
  assert.match(modal,/const modalCurve=Platform.OS==='ios'\?\{borderCurve:'continuous' as const\}:\{\}/);
  assert.match(modal,/modalShell/);
+ assert.match(modal,/calendarRadius=largeModalRadius\(width\)/);
+ assert.match(modal,/topRadius=Platform.OS==='ios'\?largeModalRadius\(width\):radii.fixedModalTop/);
  assert.match(glass,/borderCurve:modalShell\?'continuous' as const:'circular' as const/);
  assert.doesNotMatch(tokens,/borderCurve/);
  assert.doesNotMatch(day,/borderCurve:'continuous'/);
@@ -128,7 +130,7 @@ test('modal corner and action clearance remain equivalent across phone widths an
   assert.equal(fixedTop,expected);
   assert.equal(fixedSide,expected);
   for(const width of [320,375,390,428,560,768]){
-   const radius=Math.min(44,Math.max(32,Math.round(width*.10)));
+   const radius=largeModalRadius(width);
    const calendarPadding=modalHeaderVerticalPadding(ios,60,44,CALENDAR_HEADER_TOP_PADDING);
    const calendarRowHeight=60-calendarPadding.top-calendarPadding.bottom;
    const calendarTop=CALENDAR_HEADER_TOP_PADDING+calendarPadding.top+

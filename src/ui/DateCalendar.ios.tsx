@@ -4,9 +4,11 @@ import {DateCalendarFallback,type DateCalendarProps} from './DateCalendarFallbac
 import {colors} from './tokens';
 
 type DatesEvent={nativeEvent:{dates:string[]}};
+type ChooserEvent={nativeEvent:{open:boolean}};
 type CalendarViewProps={
  multiple:boolean;dates:string[];initialDay:string;minDay?:string;maxDay?:string;
  onDatesChange:(event:DatesEvent)=>void;
+ onMonthYearChooserChange:(event:ChooserEvent)=>void;
  style:{width:'100%';height:number};
 };
 
@@ -22,13 +24,14 @@ const NativeCalendarView=nativeAvailable?
  * whose uncustomizable selected/today colors contradict the approved UI.
  */
 export function DateCalendar(props:DateCalendarProps){
- const {multiple,selectedDays,initialDay,minDay,maxDay,onChange}=props;
+ const {multiple,selectedDays,initialDay,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
  if(!NativeCalendarView)return <DateCalendarFallback {...props}/>;
  return <View testID={multiple?'native-multi-date-calendar':'native-single-date-calendar'}
   style={{width:'100%',height:multiple?374:350}}>
   <NativeCalendarView multiple={multiple} dates={selectedDays} initialDay={initialDay}
    minDay={minDay} maxDay={maxDay}
    onDatesChange={event=>onChange(event.nativeEvent.dates)}
+   onMonthYearChooserChange={event=>onMonthYearChooserChange?.(event.nativeEvent.open)}
    style={{width:'100%',height:350}}/>
   {multiple?<Text accessibilityLabel={`${selectedDays.length} dates selected`}
    style={{fontSize:13,color:colors.muted,marginTop:6}}>{selectedDays.length} selected</Text>:null}

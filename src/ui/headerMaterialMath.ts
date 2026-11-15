@@ -83,6 +83,12 @@ export const IOS_FIXED_MODAL_HEADER_HEIGHT=78;
  */
 export const MODAL_FALLBACK_ACTION_CLEARANCE=16;
 export const CALENDAR_HEADER_TOP_PADDING=12;
+/** A single continuous-corner geometry for the large native iOS task sheet
+ * and Go to Date calendar. Retains the existing calendar size rule; small
+ * contextual popovers and fallback FixedModal keep their separate roles. */
+export function largeModalRadius(width:number){
+ return Math.min(44,Math.max(32,Math.round(width*0.10)));
+}
 export function modalHeaderVerticalPadding(ios:boolean,rowHeight:number,controlSize=44,externalTopPadding=0){
  const target=ios?centeredHeaderOffset(IOS_FIXED_MODAL_HEADER_HEIGHT,controlSize):MODAL_FALLBACK_ACTION_CLEARANCE;
  const unadjusted=externalTopPadding+centeredHeaderOffset(rowHeight,controlSize);

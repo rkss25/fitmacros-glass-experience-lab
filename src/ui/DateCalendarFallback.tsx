@@ -9,11 +9,13 @@ import {MonthYearWheelPicker} from './MonthYearWheelPicker';
 export type DateCalendarProps={
  multiple:boolean;selectedDays:string[];initialDay:string;onChange:(days:string[])=>void;
  minDay?:string;maxDay?:string;
+ /** The containing sheet may pause its scroll while this wheel is expanded. */
+ onMonthYearChooserChange?:(open:boolean)=>void;
 };
 /** One 42-cell calendar on web/Android and older iOS binaries. The month
  * title opens a direct month/year chooser without changing selected days.
  */
-export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,minDay,maxDay}:DateCalendarProps){
+export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,minDay,maxDay,onMonthYearChooserChange}:DateCalendarProps){
  const bounds=calendarBounds(minDay,maxDay);
  const {minMonth,maxMonth}=bounds;
  const clampMonth=(candidate:string)=>clampCalendarMonth(candidate,minMonth,maxMonth);
@@ -28,7 +30,8 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,
   onChange(selectedDays.includes(day)?
    selectedDays.filter(value=>value!==day):[...selectedDays,day].sort());
  };
- const openChooser=()=>setChooserOpen(value=>!value);
+ const setChooser=(open:boolean)=>{setChooserOpen(open);onMonthYearChooserChange?.(open);};
+ const openChooser=()=>setChooser(!chooserOpen);
  return <View testID="shared-date-calendar" style={{width:'100%',height:350,gap:spacing.xs}}>
   <View style={{height:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <MatteAction kind="row" immediate label="Choose month and year"
@@ -39,7 +42,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,
    </MatteAction>
    {chooserOpen?
     <MatteAction kind="text" immediate
-     label="Done choosing month and year" onPress={()=>setChooserOpen(false)}
+     label="Done choosing month and year" onPress={()=>setChooser(false)}
      style={{minWidth:58,height:44,alignItems:'flex-end',justifyContent:'center'}}>
      <Text style={{fontSize:16,fontWeight:'500',color:colors.accent}}>Done</Text>
     </MatteAction>:

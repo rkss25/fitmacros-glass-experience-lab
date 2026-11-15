@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
@@ -24,7 +24,9 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
  const [scrollRequest,setScrollRequest]=useState(0);
+ const [monthYearChooserOpen,setMonthYearChooserOpen]=useState(false);
  const gate=useRef(createSubmissionGate());
+ useEffect(()=>{if(!visible)setMonthYearChooserOpen(false);},[visible]);
  const source=entries.filter(entry=>selectedMeals.includes(entry.meal));
  const count=selectedDays.length*source.length;
  const confirm=async()=>{
@@ -38,14 +40,14 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   setError('');
   setSelectedMeals(current=>updateMealSelection(current,available,meal,nextSelected,true));
  };
- return <FixedModal scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
+ return <FixedModal contentScrollEnabled={!monthYearChooserOpen} scrollToEndSignal={scrollRequest} visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
   onDismissComplete={onDismissComplete} onConfirm={confirm}
   confirmDisabled={!count||saving} confirmLabel="Confirm Copy Day"
   dismissLabel="Cancel" testID="logs-copy-day-modal">
   <View testID="copy-day-task-content" style={{width:'100%',gap:spacing.sm}}>
-   <DateCalendar multiple initialDay={sourceDay} selectedDays={selectedDays}
-    onChange={days=>{setError('');setSelectedDays(days);}}/>
+   <DateCalendar key={visible?'open':'closed'} multiple initialDay={sourceDay} selectedDays={selectedDays}
+    onMonthYearChooserChange={setMonthYearChooserOpen} onChange={days=>{setError('');setSelectedDays(days);}}/>
    <MealChoiceField label="Source Meals" options={available} selected={selectedMeals}
     visible={visible} multiple onSelect={selectMeal}
     testID="copy-day-source-meal-selection"/>
