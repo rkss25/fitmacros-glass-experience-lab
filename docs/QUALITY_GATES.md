@@ -8,6 +8,17 @@ Pin the actual latest `main` and inspect full affected sources and consumers. Re
 
 Review detached candidate diff, files changed/deleted, no unauthorized package churn, preserved paths and accurate documentation. Use [cleanup ledger](REPOSITORY_CLEANUP_2026-11-14.md) for evidence. Do not add premature JSX regex, fixed geometry or pixel snapshots; source-shape tests do not establish visual native correctness.
 
+## Native build-script preflight (path-with-spaces regression)
+
+Run `npm test` to execute `tests/ios-bundle-script.test.mjs` alongside the
+existing repository governance tests. Before a physical-device build run
+`npm run ios:prepare`, which performs CocoaPods integration, native mods
+and `npm run ios:bundle-script:verify`'s equivalent gate against the actual
+Xcode project. This catches a regenerated/unquoted React Native bundle phase
+before it reaches Xcode. Passing this check does **not** prove Apple signing,
+Swift compilation, JavaScript bundling or iPhone installation. Account/profile
+problems must be resolved in the local Xcode Signing & Capabilities UI.
+
 ## Executable source gates, when available
 
 - `npm run typecheck`

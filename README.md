@@ -8,11 +8,48 @@ Use the existing iOS project, signing and native iOS build fixes. Do not run `ex
 
 ```sh
 npm install
+npm test
 npm run typecheck
 npm run lint
 npm run ios:bundle
 npm run ios:prepare
+npm run ios:bundle-script:verify
 ```
+
+## Mac iPhone-install blocker: native bundle phase and Apple signing
+
+An earlier real-device build log showed **two separate failures**: Xcode rejected the
+Apple account or could not find a development provisioning profile for
+`app.fitmacros.lab`; after another attempt progressed through compiling/linking,
+the React Native bundle phase failed at an unquoted executable path inside
+`Micro SaaS`. The source plugin now normalizes both older inline commands
+and newer prebuild scripts with an unsafe `$REACT_NATIVE_XCODE_SCRIPT`
+invocation. `ios:prepare` runs a verification check after applying native
+mods. `npm test` includes a regression reproducing the failure under a
+directory containing spaces. This protects *source generation*, not signing.
+
+Do **not** run `expo prebuild --clean`: `ios/` is a tracked project containing
+native module and signing/build changes. If Expo says “Created native directory,”
+verify that you are working in the current Git checkout and that the native
+files are present before proceeding. There is no tracked npm lockfile: use
+`npm install`, not `npm ci`, until a real reproducible lock is created and
+verified.
+
+If Xcode reports an Apple account login or provisioning error, open
+`ios/fitmacrosLab.xcworkspace` in Xcode. Under **Xcode → Settings → Accounts**,
+sign into your Apple ID again. Select the `fitmacrosLab` application target,
+open **Signing & Capabilities**, choose your valid development **Team**, and
+enable **Automatically manage signing** for bundle identifier
+`app.fitmacros.lab`. Connect the unlocked/trusted iPhone with Developer Mode
+enabled. Signing certificates and Apple login sessions belong in your local
+Xcode keychain/Apple account, never in this repository. These account steps
+cannot be completed by a GitHub source commit.
+
+After the account/team is valid and the tracked native project is present,
+run the preparation and preflight checks above, then use
+`npx expo run:ios --device` on the Mac. A green bundle-script check
+does **not** certify iOS compilation, valid signing or installation; record
+the complete new Xcode error output if a different failure remains.
 
 Open the existing Xcode workspace and build/run on the intended iOS 27 device with Xcode 27. The iOS JS bundle is not a native Swift/Xcode compile or physical-device acceptance result. `npm run ios:prepare` requires a locally present `ios/` folder and CocoaPods.
 

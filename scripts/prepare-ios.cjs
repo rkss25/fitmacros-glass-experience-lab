@@ -39,6 +39,10 @@ async function main() {
   config = withBuildProperties(config, options);
   config = withIosBuildFixes(config);
   await compileModsAsync(config, { projectRoot: root, platforms: ['ios'] });
-  console.log('Installed pods and applied scene support and native build fixes. Ready for Xcode.');
+  // Fail before Xcode if a freshly generated/modified bundle phase would split
+  // React Native script paths containing spaces (e.g. Micro SaaS).
+  execFileSync(process.execPath, ['scripts/verify-ios-bundle-script.cjs'],
+    { cwd: root, stdio: 'inherit' });
+  console.log('Installed pods and applied scene support and native build fixes. Ready for Xcode signing/build checks.');
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });

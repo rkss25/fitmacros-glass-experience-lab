@@ -8,6 +8,7 @@
     "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
   },
   "scripts": {
+    "ios:bundle-script:verify": "node scripts/verify-ios-bundle-script.cjs",
     "ios:prepare": "node scripts/prepare-ios.cjs",
     "start": "expo start",
     "typecheck": "tsc --noEmit",

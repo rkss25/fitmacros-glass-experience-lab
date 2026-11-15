@@ -1,4 +1,5 @@
 const { withXcodeProject, IOSConfig } = require('expo/config-plugins');
+const { normalizeBundleScript } = require('../scripts/lib/ios-bundle-script.cjs');
 
 // Keep native build corrections reproducible without changing app behavior or signing teams.
 module.exports = function withIosBuildFixes(config) {
@@ -11,10 +12,10 @@ module.exports = function withIosBuildFixes(config) {
     for (const phase of Object.values(phases)) {
       if (!phase.shellScript) continue;
       let script = JSON.parse(phase.shellScript);
-      if (script.includes('react-native-xcode.sh') && !script.includes('REACT_NATIVE_XCODE_SCRIPT=')) {
-        // SDK 57's template invokes a command substitution without quoting its result.
-        script = script.replace(/^.*react-native-xcode\.sh.*$/m,
-          'REACT_NATIVE_XCODE_SCRIPT="$("$NODE_BINARY" --print "require(\'path\').dirname(require.resolve(\'react-native/package.json\')) + \'/scripts/react-native-xcode.sh\'")"\n"$REACT_NATIVE_XCODE_SCRIPT"');
+      if (script.includes('react-native-xcode.sh')) {
+        // A generated or locally retained Xcode project must quote the bundle-script
+        // invocation even when the Expo template already declares its path variable.
+        script = normalizeBundleScript(script);
       }
       if (script.includes('expo-configure-project.sh')) {
         script = '/bin/bash "${PODS_ROOT}/Target Support Files/Pods-fitmacrosLab/expo-configure-project.sh"\n';
