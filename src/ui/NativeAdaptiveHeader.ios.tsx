@@ -7,7 +7,7 @@ import {HEADER_ACTION_SIZE,HEADER_ACTION_GAP,headerPillWidth} from './headerMate
 
 export type NativeHeaderItem={id:string;label:string;Icon:LucideIcon};
 type Props={items:NativeHeaderItem[];menuItems:readonly HeaderMenuAction[];
- onAction:(id:string)=>void};
+ onAction:(id:string)=>void;standalone?:boolean;testID?:string};
 
 const HOST_WIDTH=headerPillWidth(4);
 const SIZE=HEADER_ACTION_SIZE;
@@ -17,17 +17,19 @@ const GAP=HEADER_ACTION_GAP;
  * Its controls remain real SwiftUI Buttons/Menu, with native press feedback;
  * never draw separate bubbles or stack React Native glass over these controls.
  */
-export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
+export function NativeAdaptiveHeader({items,menuItems,onAction,standalone=false,testID}:Props){
  const width=headerPillWidth(items.length);
- return <View pointerEvents="box-none" testID="native-adaptive-header"
-  style={{width:HOST_WIDTH,height:SIZE,alignItems:'flex-end'}}>
+ return <View pointerEvents="box-none" testID={testID??'native-adaptive-header'}
+  style={{width:standalone?width:HOST_WIDTH,height:SIZE,alignItems:'flex-end'}}>
   <Host style={{width,height:SIZE}}>
    <HStack spacing={GAP} modifiers={[
     frame({width,height:SIZE}),
     glassEffect({shape:'capsule',glass:{variant:'regular'}})
    ]}>
     {items.map(item=>{
-     const symbol=item.id==='share'?'square.and.arrow.up':
+     const symbol=item.id==='back'?'chevron.left':
+      item.id==='add'?'plus':
+      item.id==='share'?'square.and.arrow.up':
       item.id==='notifications'?'bell':
       item.id==='settings'?'gearshape':
       item.id==='more'?'ellipsis':
@@ -47,5 +49,12 @@ export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
     })}
    </HStack>
   </Host>
+ </View>;
+}
+
+/** Native secondary-page text action without an RN press overlay. */
+export function NativeHeaderTextAction({label,onPress,testID}:{label:string;onPress:()=>void;testID?:string}){
+ return <View testID={testID} style={{minWidth:SIZE,height:SIZE,justifyContent:'center'}}>
+  <Host matchContents><Button label={label} onPress={onPress} modifiers={[buttonStyle('borderless'),frame({minHeight:SIZE})]}/></Host>
  </View>;
 }

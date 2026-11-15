@@ -1,7 +1,7 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {accessibilityLabel,buttonStyle,foregroundStyle,listStyle} from '@expo/ui/swift-ui/modifiers';
+import {accessibilityLabel,buttonStyle,contentShape,foregroundStyle,listStyle,shapes} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -20,7 +20,7 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
      const RowIcon=row.Icon;
      return <Button key={row.key} onPress={row.onPress}
       modifiers={[buttonStyle('plain'),accessibilityLabel(row.subtitle?row.title+', '+row.subtitle:row.title)]}>
-      <HStack spacing={12}>
+      <HStack spacing={12} modifiers={[contentShape(shapes.rectangle())]}>
        {RowIcon?<RNHostView matchContents>
         <View pointerEvents="none" accessible={false}
          accessibilityElementsHidden importantForAccessibility="no-hide-descendants"

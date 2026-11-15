@@ -18,7 +18,7 @@ export default function SettingsHub(){
   {native?<NativeGroupedList sections={moreNavigationSections.map(section=>({
    key:section.key,title:section.title,
    rows:section.rows.map(row=>({
-    key:row.route,title:row.title,subtitle:row.subtitle,
+    key:row.route,title:row.title,
     Icon:row.Icon,iconColor:colors.ink,onPress:()=>navigate(row.route)
    }))
   }))}/>:<MoreSheetContent onNavigate={navigate}/>} 

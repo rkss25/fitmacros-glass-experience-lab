@@ -25,7 +25,7 @@ export default function Library(){
  const native=Platform.OS==='ios';
  const nativeSections=[
   {key:'categories',rows:sections.map(kind=>({
-   key:kind,title:kind,subtitle:countFor(kind)+' saved',
+   key:kind,title:kind,
    Icon:categoryIcon[kind],onPress:()=>openCategory(kind)
   }))},
   {key:'recent',title:'Recently Added',headerStyle:'content' as const,rows:visibleItems.map(item=>({
