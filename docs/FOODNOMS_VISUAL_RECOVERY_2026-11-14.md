@@ -110,3 +110,7 @@ NOT TESTED — npm typecheck/lint/tests/governance, Expo iOS bundle, CocoaPods, 
 
 **Next:** Phase 2 editable Figma visual foundation/comparisons, then Phase 3 shared native ownership and full-row/toolbar corrections. Do not repair one screen in isolation, introduce new fallback renderers, replace Apple system pickers with image-based replicas, or repeat the previous unverified-complete claim.
 
+
+
+## Phase 2 — offline visual foundation / Figma rate-limit gate (15 November 2026)
+The six-screen visual board and full source-owned specification are recorded in [Phase 2 design handoff](FOODNOMS_PHASE2_FIGMA_VISUAL_FOUNDATION_2026-11-15.md). The original Figma file was accessed for page and library inventory, but the Starter-plan MCP quota blocked screenshots **and** writing. No Figma nodes were edited and no native app code was changed. Offline SVG/PNG chat attachments are a review aid only. Phase 2 **Figma implementation and user approval remain pending**, not passed. Proceed to editable components and screenshot review once access returns; then make shared native code corrections in the separately approved implementation phase.
