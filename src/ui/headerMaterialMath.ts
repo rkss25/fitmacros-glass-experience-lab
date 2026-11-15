@@ -83,11 +83,20 @@ export const IOS_FIXED_MODAL_HEADER_HEIGHT=78;
  */
 export const MODAL_FALLBACK_ACTION_CLEARANCE=16;
 export const CALENDAR_HEADER_TOP_PADDING=12;
-/** A single continuous-corner geometry for the large native iOS task sheet
- * and Go to Date calendar. Retains the existing calendar size rule; small
- * contextual popovers and fallback FixedModal keep their separate roles. */
+/** Preserve the established large floating-calendar radius on fallback. */
 export function largeModalRadius(width:number){
  return Math.min(44,Math.max(32,Math.round(width*0.10)));
+}
+/** iOS NativeTabs draws its system capsule, but RN task sheets cannot access
+ * that system-owned path. Give their continuous corners a concentric relationship
+ * to the phone's rounded screen edge instead of sizing by window width.
+ * The top safe-area is a device-specific proxy, not a private UIKit radius.
+ * A floating sheet inset from the screen receives a correspondingly smaller
+ * inner corner. Small anchored menus keep their separate compact shape. */
+export function iosModalCornerRadius(safeTop:number,horizontalInset=0){
+ const screenEdge=Math.max(44,Math.min(64,Number.isFinite(safeTop)?safeTop:0));
+ const inset=Number.isFinite(horizontalInset)?Math.max(0,horizontalInset):0;
+ return Math.max(28,Math.round(screenEdge-inset));
 }
 export function modalHeaderVerticalPadding(ios:boolean,rowHeight:number,controlSize=44,externalTopPadding=0){
  const target=ios?centeredHeaderOffset(IOS_FIXED_MODAL_HEADER_HEIGHT,controlSize):MODAL_FALLBACK_ACTION_CLEARANCE;

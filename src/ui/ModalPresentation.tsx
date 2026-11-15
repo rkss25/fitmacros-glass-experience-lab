@@ -3,7 +3,7 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
-import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,useHeaderPillBounds} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -176,7 +176,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  {width:contentWidth,maxHeight};
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const calendarRadius=largeModalRadius(width);
+ const calendarRadius=Platform.OS==='ios'?iosModalCornerRadius(insets.top,(width-calendarWidth)/2):largeModalRadius(width);
  const calendarHeaderHeight=60;
  const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
  const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,HEADER_ACTION_SIZE,calendarHeaderTopPadding);
@@ -184,6 +184,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,HEADER_ACTION_SIZE,
   calendarHeaderTopPadding+calendarHeaderVertical.top);
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
+ const floatingRadius=Platform.OS==='ios'&&!open?iosModalCornerRadius(insets.top,(width-contentWidth)/2):radii.floating;
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
@@ -230,12 +231,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
      if(open&&estimatedHeight===undefined&&e.nativeEvent.layout.height>0)
       setContentHeight(old=>old===e.nativeEvent.layout.height?old:e.nativeEvent.layout.height);
     }}
-    style={[position,{borderRadius:radii.floating,...modalCurve,
+    style={[position,{borderRadius:floatingRadius,...modalCurve,
      opacity:needsPosition?0:1,
      transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
-    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
+    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={floatingRadius} modalShell style={{width:'100%',borderRadius:floatingRadius,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
-     <View style={{borderRadius:radii.floating,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
+     <View style={{borderRadius:floatingRadius,...modalCurve,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
      {title?<View {...(!open?pan.panHandlers:{})}
       style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
@@ -342,7 +343,7 @@ export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,ch
   Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
    (Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT)+
    16+Math.max(insets.bottom,8)+spacing.lg));
- const topRadius=Platform.OS==='ios'?largeModalRadius(width):radii.fixedModalTop;
+ const topRadius=Platform.OS==='ios'?iosModalCornerRadius(insets.top):radii.fixedModalTop;
  useEffect(()=>{
   if(!mounted)return;
   if(visible){

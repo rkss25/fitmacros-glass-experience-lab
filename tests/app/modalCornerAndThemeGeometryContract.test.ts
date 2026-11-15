@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,MODAL_FALLBACK_ACTION_CLEARANCE,CALENDAR_HEADER_TOP_PADDING,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,largeModalRadius} from '../../src/ui/headerMaterialMath';
+import {fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,MODAL_FALLBACK_ACTION_CLEARANCE,CALENDAR_HEADER_TOP_PADDING,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,centeredHeaderOffset,largeModalRadius,iosModalCornerRadius} from '../../src/ui/headerMaterialMath';
 import {applyAppearancePalette,colors,cardFill,fixedModalFill,fixedModalCardFill,nutrientColors,mealColors} from '../../src/ui/tokens';
 
 const source=(path:string)=>readFileSync(path,'utf8');
@@ -74,8 +74,9 @@ test('only modal shells have native Apple continuous corners; fallback and cards
  const day=source('src/ui/DayCarousel.tsx');
  assert.match(modal,/const modalCurve=Platform.OS==='ios'\?\{borderCurve:'continuous' as const\}:\{\}/);
  assert.match(modal,/modalShell/);
- assert.match(modal,/calendarRadius=largeModalRadius\(width\)/);
- assert.match(modal,/topRadius=Platform.OS==='ios'\?largeModalRadius\(width\):radii.fixedModalTop/);
+ assert.match(modal,/calendarRadius=Platform\.OS==='ios'\?iosModalCornerRadius\(insets\.top,\(width-calendarWidth\)\/2\):largeModalRadius\(width\)/);
+ assert.match(modal,/topRadius=Platform.OS==='ios'\?iosModalCornerRadius\(insets\.top\):radii.fixedModalTop/);
+ assert.match(modal,/borderRadius:floatingRadius,\.\.\.modalCurve,overflow:'hidden'/);
  assert.match(glass,/borderCurve:modalShell\?'continuous' as const:'circular' as const/);
  assert.doesNotMatch(tokens,/borderCurve/);
  assert.doesNotMatch(day,/borderCurve:'continuous'/);
@@ -143,6 +144,10 @@ test('modal corner and action clearance remain equivalent across phone widths an
    assert.equal(calendarSide,fixedSide);
   }
   for(const safeTop of [0,20,44,47,59,62]){
+   if(ios){
+    assert.ok(iosModalCornerRadius(safeTop)>=iosModalCornerRadius(safeTop,17));
+    assert.ok(iosModalCornerRadius(safeTop,17)>=28);
+   }
    const sheetTop=fixedModalTop(safeTop,ios);
    assert.ok(sheetTop>=Math.max(8,safeTop)+8);
   }
