@@ -16,7 +16,7 @@ Exactly Logs | Insights | Library as ordinary native tabs, plus a separate untin
 
 ## D4 — cleanup versus unverified UI conversion
 
-Retire demonstrably inactive source/tests and document older implementation decisions as historical. Preserve compatibility/resolver/native integration and [all feature semantics](IMPLEMENTATION_PRESERVATION_REGISTER.md). Do not interpret source cleanup as completing P1 header/modal/feedback ownership. [Issue register](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md); [cleanup details](REPOSITORY_CLEANUP_2026-11-14.md).
+Retire demonstrably inactive source/tests and document older implementation decisions as historical. Preserve compatibility/resolver/native integration and [all feature semantics](IMPLEMENTATION_PRESERVATION_REGISTER.md). Following the 15 November source migration, do not interpret source ownership changes as device-verified header/modal/feedback acceptance; native compilation and iPhone/VoiceOver checks remain required. [Issue register](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md); [cleanup details](REPOSITORY_CLEANUP_2026-11-14.md).
 
 ## D5 — evidence and delivery
 

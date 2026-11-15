@@ -80,7 +80,9 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   !layout.includes('assets/nav/plus.png'))
   fail('app/(main)/_layout.ios.tsx','native three-tab capsule plus system-prominent Log trigger missing');
  const shell=src('src/ui/Shell.tsx');
- const insights=src('app/(main)/insights.tsx');
+ const nativeToolbar=src('src/ui/NativeMainToolbar.tsx');
+ const nativeSheets=src('src/ui/ModalPresentation.tsx');
+ const insights=src('app/(main)/insights/index.tsx');
  const simulator=src('app/simulator.tsx');
  const legacyOutlook=src('app/outlook.tsx');
  if(!insights.includes('<SegmentedTabs testID="insights-section-tabs"')||
@@ -99,8 +101,22 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   shell.includes('function DesktopSidebar')||shell.includes('isDesktopExperience')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
   fail('src/ui/Shell.tsx','iOS-only main shell includes a retired platform navigator or lost shared feedback');
- if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
-  fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
+ if(!shell.includes('NativeMainToolbar')||shell.includes('PersistentHeaderActions')||
+  !nativeToolbar.includes('Stack.Toolbar placement="right"')||
+  !nativeToolbar.includes('Stack.Toolbar.MenuAction')||
+  !nativeSheets.includes('presentationStyle="formSheet"')||
+  !nativeSheets.includes("presentationStyle={contentHeightHint!==undefined?'formSheet':'pageSheet'}")||
+  nativeSheets.includes('PanResponder.create('))
+  fail('src/ui/NativeMainToolbar.tsx','native navigation and sheet ownership regression');
+ for(const name of ['today','insights','library']){
+  const layout=src('app/(main)/'+name+'/_layout.tsx');
+  if(!layout.includes('headerLargeTitle:true')||
+   !src('app/(main)/'+name+'/index.tsx').includes('<ScreenHeader'))
+    fail('app/(main)/'+name,'native tab stack/header missing');
+ }
+ if(!src('src/ui/NativeMainToolbar.tsx').includes('Stack.Toolbar')||
+  !src('src/ui/PageHeader.tsx').includes('Stack.Toolbar'))
+  fail('src/ui/NativeMainToolbar.tsx','native system toolbar owners not located');
  for(const p of historicalSupersessions){
   const head=src(p).slice(0,750);
   if(!/HISTORICAL|SUPERSEDED/.test(head)||

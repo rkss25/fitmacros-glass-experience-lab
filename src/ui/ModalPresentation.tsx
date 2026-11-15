@@ -1,477 +1,203 @@
-import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
+import React,{useCallback,useRef,useState} from 'react';
+import {KeyboardAvoidingView,Modal,Pressable,ScrollView,Text,View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
-import {ModalHeaderBlur} from './HeaderChrome';
-import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,useHeaderPillBounds} from './headerMaterialMath';
-import {GlassControl,GlassSurface} from './GlassSurface';
+import {Check,Eraser,Share as ShareIcon,X} from 'lucide-react-native';
+import {SystemGlassAction} from './SystemGlassAction';
 import {ConfirmationActions} from './ConfirmationActions';
-import {positionAnchoredMenu,type Rect} from './modalGeometry';
-import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
+import type {Rect} from './modalGeometry';
+import {colors,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
-import {transitions} from './interactionMotion';
-import {useReducedMotion} from './motionPreference';
-import {isDesktopExperience} from './platformLayout';
-import {setBottomTaskTabHidden} from './modalChromeVisibility';
-import {createDismissGate} from './modalDismissGate';
 
-function useKeyboardHeight(enabled:boolean){
- const [height,setHeight]=useState(0);
- useEffect(()=>{
-  if(!enabled)return;
-  const show=Keyboard.addListener('keyboardDidShow',event=>setHeight(event.endCoordinates.height));
-  const hide=Keyboard.addListener('keyboardDidHide',()=>setHeight(0));
-  if(Platform.OS!=='web')return ()=>{show.remove();hide.remove();};
-  const viewport=typeof window!=='undefined'?window.visualViewport:null;
-  const measure=()=>{if(viewport)setHeight(Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop));};
-  viewport?.addEventListener('resize',measure);
-  viewport?.addEventListener('scroll',measure);
-  return ()=>{show.remove();hide.remove();viewport?.removeEventListener('resize',measure);viewport?.removeEventListener('scroll',measure);};
- },[enabled]);
- return height;
-}
-/** One icon vocabulary for the shared FixedModal and calendar FloatingModal.
- * Outer glass/button ownership and native platform feedback are unchanged.
- */
-function ModalActionGlyph({role,disabled=false}:{role:'close'|'confirm'|'share'|'erase';disabled?:boolean}){
- const ink=disabled?colors.quiet:colors.ink;
- switch(role){
-  case 'close':return <X color={ink} size={22} strokeWidth={2.35}/>;
-  case 'confirm':return <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>;
-  case 'share':return <ShareIcon color={ink} size={22} strokeWidth={2.35}/>;
-  case 'erase':return <Eraser color={ink} size={22} strokeWidth={2.35}/>;
- }
-}
 type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
- /** Go to Date is the only content-sized, non-scrollable large floating calendar. */
- variant?:'default'|'calendar';
- onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
- placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
- maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
- spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
- /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
- embedded?:boolean;
+ variant?:'default'|'calendar';onConfirm?:()=>void;confirmDisabled?:boolean;
+ confirmLabel?:string;dismissLabel?:string;placement?:'center'|'anchored';
+ anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
+ maxWidth?:number;scrollContent?:boolean;testID?:string;
+ titleAlign?:'left'|'center';estimatedHeight?:number;spotlight?:boolean;
+ onDismissComplete?:()=>void;onShow?:()=>void;embedded?:boolean;
 };
-export function FloatingModal({visible,title,onClose,children,variant='default',
- onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
- placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
- titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
- const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
- const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState<number|null>(null);
- const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
- const [appearScale]=useState(()=>new Animated.Value(1));
- const [scrollAtTop,setScrollAtTop]=useState(true);
- const focusBefore=useRef<{focus:()=>void}|null>(null);
- // Refs guard the whole dismissal transaction synchronously, even before a
- // React state flush. A stopped exit cannot later close a newly shown popup.
- const [dismissGate]=useState(()=>createDismissGate(visible));
- useLayoutEffect(()=>{
-  dismissGate.sync(visible);
-  if(!visible){
-   entrance.stopAnimation();appearScale.stopAnimation();drag.stopAnimation();
-  }
- },[visible,dismissGate,entrance,appearScale,drag]);
- useEffect(()=>{
-  if(!visible)return;
-  if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
-  const trigger=anchorRef?.current;
-  return ()=>{
-   if(Platform.OS==='web')focusBefore.current?.focus?.();
-   else if(trigger){const node=findNodeHandle(trigger);
-    if(node)AccessibilityInfo.setAccessibilityFocus(node);}
-  };
- },[visible,anchorRef]);
- const isCalendar=variant==='calendar';
- const calendarTabToken=useRef(Symbol('calendar-tab-visibility'));
- useLayoutEffect(()=>{
-  if(isCalendar&&visible)setBottomTaskTabHidden(calendarTabToken.current,true);
-  else if(Platform.OS!=='ios')setBottomTaskTabHidden(calendarTabToken.current,false);
- },[isCalendar,visible]);
- useEffect(()=>{
-  const token=calendarTabToken.current;
-  return ()=>setBottomTaskTabHidden(token,false);
- },[]);
- const completeDismiss=()=>{
-  // Native onDismiss for an older presentation must not finish a reopened one.
-  if(dismissGate.isVisible())return;
-  setAnchor(null);setContentHeight(null);
-  if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
-  onDismissComplete?.();
- };
- const open=!isCalendar&&placement==='anchored';
- const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
-  open?transitions.floating.anchored:transitions.floating.centered;
- const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
- useEffect(()=>{
-  if(!visible)return;
-  entrance.setValue(reduceMotion?0:floatingPreset.enterY);drag.setValue(0);
-  appearScale.setValue(reduceMotion?1:floatingPreset.enterScale);
-  Animated.parallel([
-   Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:floatingPreset.enterMs,
-    easing:Easing.out(Easing.cubic),useNativeDriver:true}),
-   Animated.timing(appearScale,{toValue:1,
-    duration:reduceMotion||Platform.OS==='ios'?0:floatingPreset.enterMs,
-    easing:Easing.out(Easing.cubic),useNativeDriver:true})
-  ]).start();
- },[visible,floatingPreset,reduceMotion,entrance,drag,appearScale]);
- useEffect(()=>{
-  if(!visible||!open||!anchorRef?.current)return;
-  const measure=()=>anchorRef.current?.measureInWindow?.((x,y,w,h)=>{
-   if(dismissGate.isVisible())setAnchor({x,y,width:w,height:h});
-  });
-  measure();
-  if(Platform.OS!=='web')return;
-  const update=()=>measure();
-  window.addEventListener('resize',update);window.addEventListener('scroll',update,true);
-  return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
- },[visible,open,anchorRef,width,height,keyboardHeight,dismissGate]);
- const requestClose=useCallback(()=>{
-  const cycle=dismissGate.begin();
-  if(cycle===null)return;
-  if(reduceMotion){onClose();return;}
-  Animated.parallel([
-   Animated.timing(entrance,{toValue:floatingPreset.exitY,
-    duration:floatingPreset.exitMs,useNativeDriver:true}),
-   Animated.timing(appearScale,{toValue:floatingPreset.exitScale,
-    duration:floatingPreset.exitMs,useNativeDriver:true})
-  ]).start(({finished})=>{
-   if(!finished){dismissGate.cancel(cycle);return;}
-   if(dismissGate.shouldComplete(cycle))onClose();
-  });
- },[dismissGate,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
- const pan=useMemo(()=>PanResponder.create({
-  // The title alone owns drag dismissal. Content, scroll, controls and
-  // anchored contextual options never enter this PanResponder.
-  onMoveShouldSetPanResponder:(_,g)=>!open&&scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
-  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
-  onPanResponderRelease:(_,g)=>{
-   if(g.dy>120||(g.dy>38&&g.vy>1.15)){
-    drag.setValue(0);requestClose();return;
-   }
-   if(reduceMotion)drag.setValue(0);
-   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
-  },
-  onPanResponderTerminate:()=>{
-   if(reduceMotion)drag.setValue(0);
-   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
-  }
- }),[drag,requestClose,scrollAtTop,open,reduceMotion]);
- const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
- const maxHeight=Math.max(180,usableHeight-24);
- const currentAnchor=anchorRect??anchor;
- // Measure the actual popup once before revealing the anchored surface.
- // A previously unmeasured anchor must never paint in the screen center.
- const placementInfo=currentAnchor&&open&&(estimatedHeight!==undefined||contentHeight!==null)?
-  positionAnchoredMenu(currentAnchor,{
-   width,height,top:insets.top,
-   bottom:Math.max(insets.bottom+keyboardHeight,
-    insets.bottom+(!isDesktopExperience(Platform.OS,width)?92:0))
-  },{width:contentWidth,height:Math.min(maxHeight,estimatedHeight??contentHeight??220)}):null;
- const needsPosition=open&&!placementInfo;
- const position:ViewStyle=open?(placementInfo?{
-  position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
-  maxHeight:placementInfo.height
- }:{position:'absolute',left:0,top:0,width:contentWidth,maxHeight}):
- {width:contentWidth,maxHeight};
- // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
- const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
- const calendarRadius=Math.min(44,Math.max(32,Math.round(width*0.10)));
- const calendarHeaderHeight=60;
- const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
- const calendarHeaderVertical=modalHeaderVerticalPadding(Platform.OS==='ios',calendarHeaderHeight,HEADER_ACTION_SIZE,calendarHeaderTopPadding);
- const calendarHeaderInset=modalHeaderSideInset(calendarRadius,
-  calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,HEADER_ACTION_SIZE,
-  calendarHeaderTopPadding+calendarHeaderVertical.top);
- const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
- const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
- const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
-  paddingTop:insets.top+8,paddingBottom:8}}>
-  <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
-   accessibilityLabel="Dismiss dialog" onPress={requestClose}
-   style={{position:'absolute',top:0,left:0,right:0,bottom:0,
-    backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
-  <Animated.View testID={testID??'floating-calendar'} style={{
-   width:calendarWidth,maxHeight:calendarMaxHeight,
-   borderRadius:calendarRadius,...modalCurve,overflow:'hidden',
-   transform:[{translateY:entrance}]}}>
-   <GlassSurface variant="popup" radius={calendarRadius} modalShell
-    style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
-    <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
-     paddingBottom:Math.max(insets.bottom,12),gap:10}}>
-     <View testID="floating-calendar-header" style={{height:calendarHeaderHeight,flexDirection:'row',
-       paddingTop:calendarHeaderVertical.top,paddingBottom:calendarHeaderVertical.bottom,
-      alignItems:'center',justifyContent:'space-between',gap:10}}>
-      <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
-       style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><ModalActionGlyph role="close"/></GlassControl>
-      <Text accessibilityRole="header" numberOfLines={1}
-       style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
-      {onConfirm?<GlassControl variant="solidAccent" testID="floating-calendar-confirm"
-       label={confirmLabel} disabled={confirmDisabled} onPress={onConfirm} holdPreview={false}
-       style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
-       <ModalActionGlyph role="confirm"/>
-      </GlassControl>:<View style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}/>}
-     </View>
-     <View testID="go-to-date-calendar-content">{children}</View>
-    </View>
-   </GlassSurface>
-  </Animated.View>
- </View>;
- const body=<View style={{flex:1,alignItems:'center',justifyContent:'center',
-   paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
-   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
-    accessibilityLabel="Dismiss dialog" onPress={requestClose}
-    style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-     backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
-   <Animated.View testID={testID??'floating-modal'} pointerEvents={needsPosition?'none':'auto'}
-    accessibilityRole="none" accessibilityElementsHidden={needsPosition}
-    importantForAccessibility={needsPosition?'no-hide-descendants':'auto'}
-    onLayout={e=>{
-     if(open&&estimatedHeight===undefined&&e.nativeEvent.layout.height>0)
-      setContentHeight(old=>old===e.nativeEvent.layout.height?old:e.nativeEvent.layout.height);
-    }}
-    style={[position,{borderRadius:radii.floating,...modalCurve,
-     opacity:needsPosition?0:1,
-     transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
-    <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={radii.floating} modalShell style={{width:'100%',borderRadius:radii.floating,...modalCurve,
-     maxHeight:placementInfo?.height??maxHeight}}>
-     <View style={{borderRadius:radii.floating,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
-     {title?<View {...(!open?pan.panHandlers:{})}
-      style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
-      <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
-      color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
-      paddingHorizontal:open?9:0,marginBottom:open?0:8}}>{title}</Text></View>:null}
-     {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-      style={{flexShrink:1}} onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)}
-      scrollEventThrottle={16}>{children}</ScrollView>:children}
-     </View>
-    </GlassSurface>
-   </Animated.View>
-  </View>;
- // Embedded presentation is retained for existing short-lived overlays
- // inside a FixedModal; the large calendar is always a standalone FloatingModal.
- if(embedded)return visible?<View testID={testID?testID+'-host':undefined}
-  accessibilityViewIsModal
-  style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
-  {body}
- </View>:null;
- return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
-  onShow={onShow} onDismiss={completeDismiss}
-  statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
-  {isCalendar?calendarBody:body}
- </Modal>;
-}
 type FixedProps={
- visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
- dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
- /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
- contentHeightHint?:number;
- rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
- floatingOverlay?:React.ReactNode;
+ visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;
+ onConfirm?:()=>void;children:React.ReactNode;dirty?:boolean;confirmDisabled?:boolean;
+ scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
+ contentHeightHint?:number;rightAction?:'check'|'share'|'none'|'erase';
+ onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;
+ dismissLabel?:string;confirmLabel?:string;floatingOverlay?:React.ReactNode;
 };
-/** Preserve conditional iOS FixedModal content until UIKit finishes the exit.
- * Non-iOS consumers retain immediate conditional unmount behavior.
+
+/** Native completion must follow UIKit dismissal, never a JS timeout.
+ * The visibility ref suppresses stale callbacks if a sheet reopens quickly.
+ */
+function useNativeDismiss(visible:boolean,onDismissComplete?:()=>void){
+ const visibleRef=useRef(visible);
+ const notified=useRef(!visible);
+ visibleRef.current=visible;
+ if(visible)notified.current=false;
+ return useCallback(()=>{
+  if(visibleRef.current||notified.current)return;
+  notified.current=true;
+  onDismissComplete?.();
+ },[onDismissComplete]);
+}
+
+/** Keep original editing data alive until the native page sheet has closed.
+ * This preserves Copy/Move, food, widget and Simulator draft lifecycles.
  */
 export function useFixedModalRetention<T>(current:T|null){
  const [retained,setRetained]=useState<T|null>(current);
  if(current!==null&&retained!==current)setRetained(current);
  const onDismissComplete=useCallback(()=>{
-  if(Platform.OS==='ios'&&current===null)setRetained(null);
+  if(current===null)setRetained(null);
  },[current]);
- return {value:Platform.OS==='ios'?retained:current,visible:current!==null,onDismissComplete};
+ return {value:retained,visible:current!==null,onDismissComplete};
 }
-/** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
-export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
- confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
- const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
- const {isDark}=useAppearance();
- const headerPill=useHeaderPillBounds();
- const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
- const [mounted,setMounted]=useState(visible),[discard,setDiscard]=useState(false);
- const [lastVisible,setLastVisible]=useState(visible);
- const dismissalPending=useRef(false),dismissalNotified=useRef(false);
- const [blurOffset,setBlurOffset]=useState(0);
- // Only explicitly compact fixed sheets (Notifications) measure their actual
- // intrinsic body. Other task sheets retain their full-height scrolling role.
- const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
- const onCompactBodyLayout=(nextHeight:number)=>{
-  if(contentHeightHint===undefined||!Number.isFinite(nextHeight)||nextHeight<=0)return;
-  setMeasuredCompactHeight(previous=>previous!==null&&Math.abs(previous-nextHeight)<1?previous:nextHeight);
- };
- // React-recommended guarded prop/state synchronization during render:
- // mount immediately on reopen; leave mounted while the exit animation completes.
+function HeaderButton({label,onPress,icon,disabled=false,accent=false,testID}:{
+ label:string;onPress:()=>void;icon:'close'|'confirm'|'share'|'erase';
+ disabled?:boolean;accent?:boolean;testID?:string;
+}){
+ const Icon=icon==='close'?X:icon==='confirm'?Check:icon==='erase'?Eraser:ShareIcon;
+ return <SystemGlassAction label={label} onPress={onPress} size={44}
+  disabled={disabled} accent={accent} testID={testID}>
+  <Icon size={22} color={accent?'#FFFFFF':disabled?colors.quiet:colors.ink}/>
+ </SystemGlassAction>;
+}
+function SheetHeader({title,onClose,closeLabel,confirm,confirmLabel,confirmDisabled,
+ rightAction,onShare,onErase,eraseDisabled}:{
+ title?:string;onClose:()=>void;closeLabel:string;
+ confirm?:()=>void;confirmLabel:string;confirmDisabled:boolean;
+ rightAction?:'check'|'share'|'none'|'erase';
+ onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;
+}){
+ return <View testID="native-sheet-header" style={{minHeight:64,
+  paddingHorizontal:spacing.screen,flexDirection:'row',alignItems:'center',
+  justifyContent:'space-between',gap:10}}>
+  <HeaderButton icon="close" label={closeLabel} onPress={onClose}/>
+  <Text accessibilityRole="header" numberOfLines={1} style={{flex:1,
+   fontSize:18,fontWeight:'600',color:colors.ink,textAlign:'center'}}>{title??''}</Text>
+  {rightAction==='check'&&confirm?
+   <HeaderButton testID="fixed-modal-confirm" icon="confirm" accent
+    label={confirmLabel} onPress={confirm} disabled={confirmDisabled}/>:
+   rightAction==='share'&&onShare?
+    <HeaderButton icon="share" label="Share Nutrient Totals" onPress={onShare}/>:
+   rightAction==='erase'&&onErase?
+    <HeaderButton icon="erase" label="Clear Notifications" disabled={eraseDisabled}
+     onPress={onErase}/>:
+    <View style={{width:44,height:44}}/>}
+ </View>;
+}
+
+/** UIKit form sheet owns presentation and dismiss animation for a native
+ * calendar, small confirmation, voice/dialog or other existing floating task.
+ * Anchored non-iOS menu callers already gate their visibility off on iOS.
+ */
+export function FloatingModal({visible,title,onClose,children,onConfirm,
+ confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
+ maxWidth=570,scrollContent=false,testID,onDismissComplete,onShow,embedded=false}:FloatingProps){
+ useAppearance();
+ const complete=useNativeDismiss(visible,onDismissComplete);
+ const insets=useSafeAreaInsets();
+ if(embedded)return visible?<View testID={testID??'embedded-confirmation'}
+  accessibilityViewIsModal style={{position:'absolute',top:0,bottom:0,left:0,right:0,zIndex:30,
+   alignItems:'center',justifyContent:'center',padding:spacing.screen}}>
+  <Pressable accessibilityLabel="Close confirmation" accessibilityRole="button"
+   onPress={onClose} style={{position:'absolute',top:0,right:0,bottom:0,left:0,
+    backgroundColor:'rgba(0,0,0,.35)'}}/>
+  <View style={{width:'100%',maxWidth,maxHeight:'90%',backgroundColor:colors.paper,
+   borderRadius:radii.panel,padding:spacing.lg,gap:spacing.base}}>
+   {title&&<Text accessibilityRole="header" style={{
+    fontSize:18,fontWeight:'600',color:colors.ink}}>{title}</Text>}
+   {children}
+  </View>
+ </View>:null;
+ return <Modal visible={visible} animationType="slide" presentationStyle="formSheet"
+  allowSwipeDismissal onRequestClose={onClose}
+  onDismiss={complete} onShow={onShow} accessibilityViewIsModal>
+  <KeyboardAvoidingView behavior="padding" style={{flex:1,backgroundColor:colors.canvas}}>
+   {title&&<SheetHeader title={title} onClose={onClose} closeLabel={dismissLabel}
+    confirm={onConfirm} confirmLabel={confirmLabel} confirmDisabled={confirmDisabled}
+    rightAction={onConfirm?'check':'none'}/>}
+   <View testID={testID??'native-floating-sheet'}
+    style={{flex:1,width:'100%',maxWidth,alignSelf:'center',
+     paddingHorizontal:spacing.screen,paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>
+    {scrollContent?<ScrollView keyboardShouldPersistTaps="handled"
+     contentInsetAdjustmentBehavior="automatic" showsVerticalScrollIndicator={false}
+     contentContainerStyle={{paddingTop:spacing.sm,paddingBottom:spacing.md}}>
+     {children}
+    </ScrollView>:
+    <View style={{flex:1,paddingTop:spacing.sm}}>{children}</View>}
+   </View>
+  </KeyboardAvoidingView>
+ </Modal>;
+}
+
+/** One UIKit page sheet replaces bespoke PanResponder, animated backdrop,
+ * fixed position, keyboard subtraction and nested motion owners. Existing
+ * task/editor content and dirty-confirmation state remain shared in React.
+ */
+export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,
+ dirty=false,confirmDisabled=false,scrollContent=true,scrollToEndSignal=0,
+ testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
+ confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ useAppearance();
+ const insets=useSafeAreaInsets();
+ const [discard,setDiscard]=useState(false),[lastVisible,setLastVisible]=useState(visible);
  if(lastVisible!==visible){
   setLastVisible(visible);
-  if(visible){setMounted(true);setDiscard(false);setBlurOffset(0);}
+  if(visible)setDiscard(false);
  }
- // React state detachment is not the same as native UIKit dismissal.
- // On iOS report completion ONLY when Modal.onDismiss confirms the native surface is gone.
- const reportDismiss=useCallback(()=>{
-  if(!dismissalPending.current||dismissalNotified.current)return;
-  dismissalPending.current=false;
-  dismissalNotified.current=true;
-  onDismissComplete?.();
- },[onDismissComplete]);
- useEffect(()=>{
-  if(visible){dismissalPending.current=false;dismissalNotified.current=false;}
-  else if(mounted){dismissalPending.current=true;}
-  else if(Platform.OS!=='ios')reportDismiss();
- },[visible,mounted,reportDismiss]);
- const wasOpen=useRef(false);
- const [drag]=useState(()=>new Animated.Value(0)),[sheetY]=useState(()=>new Animated.Value(height));
- const [scrollY]=useState(()=>new Animated.Value(0)),[scrollAtTop,setScrollAtTop]=useState(true);
- const focusBefore=useRef<{focus:()=>void}|null>(null);
- const contentScrollRef=useRef<ScrollView>(null);
- const lastScrollRequest=useRef(0);
- const onFixedContentSizeChange=()=>{
-  if(scrollToEndSignal>lastScrollRequest.current){
-   lastScrollRequest.current=scrollToEndSignal;
-   contentScrollRef.current?.scrollToEnd({animated:true});
-  }
+ const complete=useNativeDismiss(visible,onDismissComplete);
+ const scrollRef=useRef<ScrollView>(null);
+ const lastScrollSignal=useRef(0);
+ const onContentSizeChange=()=>{
+  if(scrollToEndSignal<=lastScrollSignal.current)return;
+  lastScrollSignal.current=scrollToEndSignal;
+  scrollRef.current?.scrollToEnd({animated:true});
  };
- const usable=Math.max(320,height-keyboardHeight);
- // Keep the original header mounted and interactive below the native modal.
- // The modal top follows its glass capsule and starts 1 point above its edge;
- // the safe-area minimum keeps it below the Dynamic Island or camera cutout.
- const modalTop=fixedModalTop(insets.top,Platform.OS==='ios',headerPill?.top);
- const maximumSheetHeight=Math.max(0,usable-modalTop);
- const compactBodyHeight=measuredCompactHeight??contentHeightHint??0;
- const sheetHeight=contentHeightHint===undefined?maximumSheetHeight:
-  Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
-   (Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT)+
-   16+Math.max(insets.bottom,8)+spacing.lg));
- const topRadius=radii.fixedModalTop;
- useEffect(()=>{
-  if(!mounted)return;
-  if(visible){
-   if(!wasOpen.current){
-    wasOpen.current=true;
-    scrollY.setValue(0);
-    sheetY.setValue(reduceMotion?0:sheetHeight);
-    Animated.timing(sheetY,{toValue:0,duration:reduceMotion?0:transitions.fixed.enterMs,
-     easing:Easing.out(Easing.cubic),useNativeDriver:true}).start();
-   }
-  }else{
-   wasOpen.current=false;
-   Animated.timing(sheetY,{toValue:sheetHeight,duration:reduceMotion?0:transitions.fixed.exitMs,useNativeDriver:true})
-    .start(({finished})=>{if(finished)setMounted(false);});
-  }
- },[visible,mounted,sheetY,sheetHeight,reduceMotion,scrollY]);
- useEffect(()=>{
-  if(visible)drag.setValue(0);
- },[visible,drag]);
- useEffect(()=>{
-  if(!visible)return;
-  if(Platform.OS==='web'&&typeof document!=='undefined')focusBefore.current=document.activeElement as HTMLElement;
-  return ()=>{if(Platform.OS==='web')focusBefore.current?.focus?.();};
- },[visible]);
- // Existing task sheet owns confirmation, on all platforms. Never stack
- // an iOS Alert over the React Native Modal containing the edited draft.
- const dismiss=useCallback(()=>{
-  if(dirty){setDiscard(true);return;}
-  onClose();
- },[dirty,onClose]);
- const pan=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
-  onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
-  onPanResponderRelease:(_,g)=>{
-   if(g.dy>145||(g.dy>55&&g.vy>1.2)){
-    // Reset the sheet before opening the inline dirty-edit confirmation:
-    // otherwise the entire task stays shifted beneath its own dialog.
-    drag.stopAnimation();drag.setValue(0);dismiss();return;
-   }
-   if(reduceMotion)drag.setValue(0);
-   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
-  },
-  onPanResponderTerminate:()=>{
-   if(reduceMotion)drag.setValue(0);
-   else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
-  }
- }),[drag,scrollAtTop,dismiss,reduceMotion]);
+ const dismiss=()=>{if(dirty){setDiscard(true);return;}onClose();};
  const action=rightAction??(onConfirm?'check':'none');
- const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
- const headerActionSize=HEADER_ACTION_SIZE;
- // Align the existing 68pt fallback/78pt native row without changing its
- // height or the sheet's absolute, measured cover position.
- const headerVertical=modalHeaderVerticalPadding(Platform.OS==='ios',headerHeight,headerActionSize);
- const headerSideInset=modalHeaderSideInset(topRadius,
-  headerHeight-headerVertical.top-headerVertical.bottom,headerActionSize,headerVertical.top);
- const contentInset=headerHeight+16;
- const headerTitleSize=scrollY.interpolate({inputRange:[0,95],outputRange:[19,16],extrapolate:'clamp'});
- return <>
-  <Modal visible={mounted} transparent animationType="none" statusBarTranslucent
-   navigationBarTranslucent onRequestClose={dismiss} onDismiss={Platform.OS==='ios'?reportDismiss:undefined} accessibilityViewIsModal>
-   <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
-    style={{flex:1,justifyContent:'flex-end'}}>
-    <Pressable testID="fixed-modal-backdrop" accessibilityRole="button" accessibilityLabel="Dismiss sheet"
-     onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-      backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
-    <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
-     borderTopLeftRadius:topRadius,borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
-     backgroundColor:fixedModalFill,
-     shadowColor:'#000000',shadowOffset:{width:0,height:-5},
-     shadowOpacity:isDark?fixedModalElevation.darkShadowOpacity:0,
-     shadowRadius:isDark?fixedModalElevation.darkShadowRadius:0,
-     elevation:isDark?10:0,
-     transform:[{translateY:Animated.add(sheetY,drag)}]}}>
-     <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:topRadius,
-      borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
-     {scrollContent?<ScrollView ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
-      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-      style={{flex:1}} contentInsetAdjustmentBehavior="never"
-      scrollEventThrottle={16}
-      onScroll={e=>{
-       const y=e.nativeEvent.contentOffset.y;
-       scrollY.setValue(y);
-       // The header veil saturates at 24pt on ALL platforms; never force
-       // thousands of component rerenders during a long native/web scroll.
-       const headerProgress=Math.min(24,Math.max(0,Math.round(y)));
-       setBlurOffset(previous=>previous===headerProgress?previous:headerProgress);
-       setScrollAtTop(y<=1);
-      }}
-      contentContainerStyle={{paddingHorizontal:spacing.screen,
-       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
-       paddingTop:contentInset,...(contentHeightHint===undefined?{flexGrow:1}:{})}}>{contentHeightHint===undefined?
-       children:<View onLayout={event=>onCompactBodyLayout(event.nativeEvent.layout.height)}>{children}</View>}</ScrollView>:
-      <View style={{flex:1,paddingHorizontal:spacing.screen,paddingBottom:Math.max(insets.bottom,8)+spacing.sm,paddingTop:contentInset}}>{children}</View>}
-     <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
-      <ModalHeaderBlur height={Platform.OS==='ios'?headerHeight+16:headerHeight+28}
-        strength={scrollBlurStrength(blurOffset,0,24)}/>
-      {/* Only the centered title owns drag-to-dismiss on both native and fallback.
-          Keep X and Check outside PanResponder so touch movement cannot steal their taps. */}
-      <View testID="fixed-modal-header" style={{
-       height:headerHeight,flexDirection:'row',alignItems:'center',
-        paddingTop:headerVertical.top,paddingBottom:headerVertical.bottom,
-       paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
-       <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
-        <ModalActionGlyph role="close"/>
-       </GlassControl>
-       <Animated.Text {...pan.panHandlers} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',
-        fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
-       {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
-        testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm} holdPreview={false}
-        disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}>
-        <ModalActionGlyph role="confirm"/>
-       </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare} holdPreview={false}
-        style={{width:headerActionSize,height:headerActionSize}}><ModalActionGlyph role="share"/></GlassControl>:
-        action==='erase'&&onErase?<GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}><ModalActionGlyph role="erase" disabled={eraseDisabled}/></GlassControl>:
-        <View style={{width:headerActionSize,height:headerActionSize}}/>}
-      </View>
-     </View>
-      <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
-       titleAlign="left" maxWidth={390} spotlight
-       onClose={()=>setDiscard(false)} testID="native-inline-discard-confirmation">
-       <ConfirmationActions visible={discard&&visible}
-        message="Your unsaved changes will be lost."
-        cancelLabel="Keep Editing" confirmLabel="Discard"
-        onCancel={()=>setDiscard(false)}
-        onConfirm={()=>{setDiscard(false);onClose();}}/>
-      </FloatingModal>
-     </View>
-    </Animated.View>
-    {floatingOverlay}
-   </KeyboardAvoidingView>
-  </Modal>
-  {/* Confirmation uses the same in-sheet owner on native iOS and fallback. */}
- </>;
+ return <Modal visible={visible} animationType="slide"
+  presentationStyle={contentHeightHint!==undefined?'formSheet':'pageSheet'}
+  allowSwipeDismissal={!dirty} onRequestClose={dismiss}
+  onDismiss={complete} accessibilityViewIsModal>
+  <KeyboardAvoidingView behavior="padding" style={{flex:1,backgroundColor:colors.canvas}}>
+   <SheetHeader title={title} onClose={dismiss} closeLabel={dismissLabel}
+    confirm={onConfirm} confirmLabel={confirmLabel} confirmDisabled={confirmDisabled}
+    rightAction={action} onShare={onShare} onErase={onErase} eraseDisabled={eraseDisabled}/>
+   {scrollContent?
+    <ScrollView ref={scrollRef} testID={testID??'native-fixed-sheet'}
+     keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+     contentInsetAdjustmentBehavior="automatic"
+     onContentSizeChange={onContentSizeChange}
+     contentContainerStyle={{paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
+      paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
+      ...(contentHeightHint===undefined?{flexGrow:1}:{})}}>
+     {children}
+    </ScrollView>:
+    <View testID={testID??'native-fixed-sheet'} style={{flex:1,
+     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
+     paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>
+     {children}
+    </View>}
+   {floatingOverlay}
+   {discard&&visible&&<View testID="native-inline-discard-confirmation"
+    accessibilityViewIsModal style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+     zIndex:40,justifyContent:'center',paddingHorizontal:spacing.screen}}>
+    <Pressable accessibilityLabel="Keep editing" accessibilityRole="button"
+     onPress={()=>setDiscard(false)}
+     style={{position:'absolute',left:0,top:0,right:0,bottom:0,
+      backgroundColor:'rgba(0,0,0,.45)'}}/>
+    <View style={{padding:spacing.lg,backgroundColor:colors.paper,
+     borderRadius:radii.panel,gap:spacing.base}}>
+     <Text accessibilityRole="header" style={{
+      fontSize:18,fontWeight:'600',color:colors.ink}}>Discard changes?</Text>
+     <ConfirmationActions visible={discard&&visible}
+      message="Your unsaved changes will be lost."
+      cancelLabel="Keep Editing" confirmLabel="Discard"
+      onCancel={()=>setDiscard(false)}
+      onConfirm={()=>{setDiscard(false);onClose();}}/>
+    </View>
+   </View>}
+  </KeyboardAvoidingView>
+ </Modal>;
 }

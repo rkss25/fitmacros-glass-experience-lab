@@ -1,9 +1,10 @@
 import {useState} from 'react';
-import {Text,View} from 'react-native';
+import {View} from 'react-native';
 import {FloatingModal} from './ModalPresentation';
-import {GlassControl} from './GlassSurface';
+import {Button as SwiftButton,Host} from '@expo/ui/swift-ui';
+import {buttonStyle,controlSize,tint} from '@expo/ui/swift-ui/modifiers';
 import {DateCalendar} from './DateCalendar';
-import {spacing,controlSizes} from './tokens';
+import {colors,spacing} from './tokens';
 
 const localToday=()=>new Date(new Date().getTime()-
  new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -34,10 +35,11 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
     onChange={dates=>{if(dates[0])setDraft(dates[0]);}}/>
    <View testID="go-to-date-today-action" style={{height:68,alignItems:'center',
     justifyContent:'center'}}>
-    <GlassControl variant="solidAccent" label="Today" onPress={()=>{setDraft(localToday());setCalendarJump(value=>value+1);}}
-     style={{width:168,height:controlSizes.taskAction,borderRadius:controlSizes.taskAction/2}}>
-     <Text style={{fontSize:16,fontWeight:'500',color:'#FFFFFF'}}>Today</Text>
-    </GlassControl>
+     <Host matchContents>
+      <SwiftButton label="Today"
+       onPress={()=>{setDraft(localToday());setCalendarJump(value=>value+1);}}
+       modifiers={[buttonStyle('borderedProminent'),controlSize('large'),tint(colors.accent)]}/>
+     </Host>
    </View>
   </View>
  </FloatingModal>;

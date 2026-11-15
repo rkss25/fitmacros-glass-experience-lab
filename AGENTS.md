@@ -2,6 +2,8 @@
 
 **Effective 14 November 2026.** This is the isolated Lab repository, not the production fitmacros application. The only supported runtime and UX target is **native iOS**, using React Native / Expo SDK 58 with SwiftUI/UIKit. Apple's system controls, native Liquid Glass, animation, navigation and accessibility behavior are the design authority.
 
+> **15 Nov 2026 remaining-phase source migration (device pending):** Expo SDK 58 nested native Stacks now own three tab headers and all secondary page navigation bars through \u0060Stack.Toolbar\u0060. Shared UIKit page/form sheets replace the previous RN PanResponder/Animated modal positioning and preserve dirty/confirmation/dismissal callbacks. The native tabs/Plus and domain remain unchanged. The user's original Foodnoms screenshots are the direct visual reference; Figma is optional and not an acceptance gate. These are **SOURCE changes**, not Xcode, device, VoiceOver, or visual PASS. See [the current full-phase implementation ledger](docs/FOODNOMS_VISUAL_RECOVERY_2026-11-14.md#remaining-phase-native-source-integration-15-november-2026).
+
 ## Read order and precedence
 
 1. The user's latest explicit decision.
@@ -14,7 +16,7 @@
 
 - Exactly three native destinations: Logs, Insights and Library. One separate native system-prominent Plus activates the existing full-page Log Food flow. No fake glass overlay or fourth content destination.
 - Insights | Simulator and metric detail periods use the same Apple system segmented-control owner.
-- Native dates use the Apple DatePicker and MultiDatePicker. Do not recreate day highlights, custom picker wheels, glass physics, press feedback or system transitions.
+- The Logs seven-day shortcut uses native SwiftUI buttons for a diary week; the full Go to Date and Copy/Move selectors use genuine Apple DatePicker/MultiDatePicker. Do not recreate OS picker wheels, glass physics, press feedback or system transitions.
 - Keep React Native screen content and routing, native SwiftUI/UIKit presentation, and shared TypeScript domain logic in their correct layers. Maintain all 37 nutrients, persisted data, logging, Copy/Move/Copy Day, camera/voice, Goals, Simulator and export. Complete unfinished features; never delete them to simplify architecture.
 - Source-only changes cannot certify actual Swift compilation, iPhone layout, native menu behavior, VoiceOver or user visual acceptance.
 
@@ -38,4 +40,4 @@ Read [development alignment](.agents/skills/fitmacros-development-alignment/SKIL
 
 ## Open risks and cleanup record
 
-[Current audit and unresolved P1/P2](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md) · [Repository cleanup ledger](docs/REPOSITORY_CLEANUP_2026-11-14.md). In particular, the native calendar requires linked CocoaPods/Xcode verification; Shell/header, RN modal, feedback and keyboard/native accessibility ownership remain open. See [handoff](docs/HANDOFF.md).
+[Current audit and unresolved P1/P2](docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md) · [Repository cleanup ledger](docs/REPOSITORY_CLEANUP_2026-11-14.md). In particular, the calendar still requires linked CocoaPods/Xcode verification; native header/sheet source integration requires real Xcode, iPhone, keyboard and accessibility review before its implementation can be accepted. See [handoff](docs/HANDOFF.md).

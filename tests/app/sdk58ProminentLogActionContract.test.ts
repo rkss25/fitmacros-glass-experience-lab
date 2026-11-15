@@ -36,13 +36,18 @@ test('tracked iOS native target supports iOS 27 scene lifecycle',()=>{
  assert.match(app,/ExpoReactNativeFactoryProvider/);
  assert.doesNotMatch(source('app.json'),/enableSceneSupport/);
 });
-test('native metric periods, modal header geometry and four original navigation glyphs are preserved',()=>{
+test('native metric segments, UIKit presentation and three tabs with prominent Plus remain',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
- const modal=source('src/ui/ModalPresentation.tsx');
+ const sheet=source('src/ui/ModalPresentation.tsx');
+ const toolbar=source('src/ui/NativeMainToolbar.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
- assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
+ assert.match(sheet,/presentationStyle="formSheet"/);
+ assert.match(sheet,/presentationStyle=\{contentHeightHint!==undefined/);
+ assert.match(sheet,/allowSwipeDismissal=\{!dirty\}/);
+ assert.doesNotMatch(sheet,/PanResponder\.create\(/);
+ assert.match(toolbar,/Stack\.Toolbar placement="right"/);
+ for(const name of ['notebook-pen','bar-chart-3','book-open','plus'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
+ assert.match(layout,/<NativeTabs\.Trigger name="log" prominent/);
 });
-

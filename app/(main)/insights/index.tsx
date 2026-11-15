@@ -1,19 +1,19 @@
-import {useAppearance} from '../../src/ui/appearance';
+import {useAppearance} from '../../../src/ui/appearance';
 import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Platform,View,useWindowDimensions} from 'react-native';
-import {useDemo} from '../../src/data/demo';
-import {normalizeInsightMetrics} from '../../src/ui/widgetPresets';
-import {dateKey} from '../../src/domain/logic';
-import {Shell,ScreenHeader} from '../../src/ui/Shell';
-import {WidgetManager} from '../../src/ui/WidgetManager';
-import {MetricTile} from '../../src/ui/MetricTile';
-import {metricDaily} from '../../src/ui/metricMath';
-import {weekDates} from '../../src/ui/weekCalendar';
-import {spacing} from '../../src/ui/tokens';
-import {SegmentedTabs} from '../../src/ui/SegmentedTabs';
-import {SimulatorPanel,type SimulatorPanelHandle} from '../simulator';
-import {isDesktopExperience} from '../../src/ui/platformLayout';
+import {useDemo} from '../../../src/data/demo';
+import {normalizeInsightMetrics} from '../../../src/ui/widgetPresets';
+import {dateKey} from '../../../src/domain/logic';
+import {Shell,ScreenHeader} from '../../../src/ui/Shell';
+import {WidgetManager} from '../../../src/ui/WidgetManager';
+import {MetricTile} from '../../../src/ui/MetricTile';
+import {metricDaily} from '../../../src/ui/metricMath';
+import {weekDates} from '../../../src/ui/weekCalendar';
+import {spacing} from '../../../src/ui/tokens';
+import {SegmentedTabs} from '../../../src/ui/SegmentedTabs';
+import {SimulatorPanel,type SimulatorPanelHandle} from '../../simulator';
+import {isDesktopExperience} from '../../../src/ui/platformLayout';
 
 type InsightsSection='insights'|'simulator';
 

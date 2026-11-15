@@ -32,7 +32,7 @@ test('Food Search and Food Details do not dismiss on failed async writes or dupl
  assert.match(details,/catch\{setError\('Could not save this edit\. Try again\.'\)/);
 });
 test('Move acknowledges successful storage only, and an error leaves the destination sheet open',()=>{
- const today=src('app/(main)/today.tsx');
+ const today=src('app/(main)/today/index.tsx');
  const sheet=src('src/ui/MealDestinationSheet.tsx');
  assert.match(today,/const performMove=async\(/);
  assert.match(today,/await updateEntries\(source\);\s*setCopyFeedback\(/);

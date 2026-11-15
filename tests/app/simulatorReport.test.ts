@@ -31,6 +31,6 @@ test('logging resolves meals through recipes and retains immutable nutrition sna
  const logging=readFileSync('src/ui/LoggingModal.tsx','utf8');
  assert.match(logging,/collectionAsFood\(item,\[\.\.\.\(state\.userFoods\?\?\[\]\),\.\.\.foodCatalog\],state\.userCollections\?\?\[\]\)/);
  assert.match(logging,/makeEntry\(/);
- const library=readFileSync('app/(main)/library.tsx','utf8');
+ const library=readFileSync('app/(main)/library/index.tsx','utf8');
  assert.match(library,/borderRadius:radii\.listRow,overflow:'hidden'/);
 });

@@ -12,7 +12,7 @@ Current navigation is Logs, Insights, Library plus one separate native system-pr
 
 Protect the [implementation preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md): 37 nutrients, null versus zero, stored IDs and timestamps, food/camera/barcode/voice, meals, Copy/Move/Copy Day, charts, goals and widget settings, Simulator state/report/export, settings and deep links. Do not change production services, account data, billing or signing.
 
-Consolidate only genuine duplicated ownership. Major native P1 work remains open for Shell/PageHeader, ModalPresentation, GlassControl/MatteAction and geometry/keyboard interactions. Review all consumers before a shared-owner change; do not pass off removal of dormant code as a native UI correction. [Audit and evidence](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
+Consolidate only genuine duplicated ownership. The source header/sheet owners now use native Stacks, Stack.Toolbar and UIKit form/page sheets, but implementation acceptance remains open for native compilation, native grouping, sheet keyboard/dismissal and UI validation. Remaining RN app-content feedback must be assessed per consumer rather than labeled native by default. Review all consumers before a shared-owner change; do not pass off removal of dormant code as a native UI correction. [Audit and evidence](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md).
 
 ## Delivery
 

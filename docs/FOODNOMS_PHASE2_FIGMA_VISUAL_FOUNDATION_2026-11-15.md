@@ -1,3 +1,5 @@
+> **15 NOV 2026 USER OVERRIDE:** The user explicitly removed the separate Figma visual foundation as a prerequisite. Foodnoms' original 10-image reference ZIP + REFERENCE_MAP.md now drive direct code implementation; this page remains an optional/historical design exploration only. Unfinished Figma work is NOT a development blocker, and there is no need to manufacture Figma acceptance. No Figma artboards were updated. See [direct implementation](FOODNOMS_VISUAL_RECOVERY_2026-11-14.md#remaining-phase-native-source-integration-15-november-2026).
+
 # Phase 2 — Foodnoms-referenced native iOS visual foundation
 **Date:** 15 November 2026  
 **State:** Offline review board/specification delivered; **Figma write blocked**, therefore the editable Figma implementation is **NOT COMPLETE**. Do not advertise Phase 2 as in-Figma accepted or move to source implementation on the assumption that these draft visuals were approved.

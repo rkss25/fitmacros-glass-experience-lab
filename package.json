@@ -25,7 +25,7 @@
     "governance:verify": "node scripts/verify-governance-consistency.mjs",
     "ios:bundle": "expo export --platform ios",
     "ios:dev": "expo start --dev-client --ios",
-    "test:ios:core": "tsx --test tests/app/domain.test.ts tests/app/demoDiaryPersistence.test.ts tests/app/scenarioProjection.test.ts tests/app/simulatorReport.test.ts tests/app/weekCalendar.test.ts tests/app/widgetMath.test.ts tests/app/submissionGate.test.ts tests/app/personalLibrary.test.ts"
+    "test:ios:core": "tsx --test tests/app/domain.test.ts tests/app/demoDiaryPersistence.test.ts tests/app/scenarioProjection.test.ts tests/app/simulatorReport.test.ts tests/app/weekCalendar.test.ts tests/app/widgetMath.test.ts tests/app/submissionGate.test.ts tests/app/personalLibrary.test.ts tests/app/nativeChromeOwnership.test.ts"
   },
   "dependencies": {
     "@expo/ui": "~58.0.25",

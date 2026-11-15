@@ -1,32 +1,32 @@
-import {useAppearance} from '../../src/ui/appearance';
+import {useAppearance} from '../../../src/ui/appearance';
 import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
 import {CalendarDays,Copy,FileText,Settings,Trash2} from 'lucide-react-native';
-import {useDemo} from '../../src/data/demo';
-import {normalizeGoalMetrics} from '../../src/ui/widgetPresets';
-import {dateKey,sumNutrient,targetsForDay} from '../../src/domain/logic';
-import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../../src/domain/types';
-import {Shell,ScreenHeader} from '../../src/ui/Shell';
-import {MealSection} from '../../src/ui/MealSection';
-import {MealDestinationSheet} from '../../src/ui/MealDestinationSheet';
-import {CopyDaySheet} from '../../src/ui/CopyDaySheet';
-import {copyDayEntriesForDates,copyMealEntriesForDestinations,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
-import {DayCarousel} from '../../src/ui/DayCarousel';
-import {MetricTile} from '../../src/ui/MetricTile';
-import {displayNumber} from '../../src/ui/metricMath';
-import {NutrientTotalsSheet} from '../../src/ui/NutritionFacts';
-import {FoodDetailsSheet} from '../../src/ui/FoodDetailsSheet';
-import {MatteAction} from '../../src/ui/MatteAction';
-import {FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
-import {ConfirmationActions} from '../../src/ui/ConfirmationActions';
-import {WidgetManager} from '../../src/ui/WidgetManager';
-import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
-import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
-import {useLogging} from '../../src/ui/LoggingModal';
-import {colors,spacing} from '../../src/ui/tokens';
-import {isDesktopExperience} from '../../src/ui/platformLayout';
-import {formatLogDate} from '../../src/ui/periodNavigation';
+import {useDemo} from '../../../src/data/demo';
+import {normalizeGoalMetrics} from '../../../src/ui/widgetPresets';
+import {dateKey,sumNutrient,targetsForDay} from '../../../src/domain/logic';
+import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../../../src/domain/types';
+import {Shell,ScreenHeader} from '../../../src/ui/Shell';
+import {MealSection} from '../../../src/ui/MealSection';
+import {MealDestinationSheet} from '../../../src/ui/MealDestinationSheet';
+import {CopyDaySheet} from '../../../src/ui/CopyDaySheet';
+import {copyDayEntriesForDates,copyMealEntriesForDestinations,mealEntryIds,moveMealEntries} from '../../../src/domain/mealBulk';
+import {DayCarousel} from '../../../src/ui/DayCarousel';
+import {MetricTile} from '../../../src/ui/MetricTile';
+import {displayNumber} from '../../../src/ui/metricMath';
+import {NutrientTotalsSheet} from '../../../src/ui/NutritionFacts';
+import {FoodDetailsSheet} from '../../../src/ui/FoodDetailsSheet';
+import {MatteAction} from '../../../src/ui/MatteAction';
+import {FloatingModal,useFixedModalRetention} from '../../../src/ui/ModalPresentation';
+import {ConfirmationActions} from '../../../src/ui/ConfirmationActions';
+import {WidgetManager} from '../../../src/ui/WidgetManager';
+import {GoalWeekSheet} from '../../../src/ui/GoalWeekSheet';
+import {GoToDateSheet} from '../../../src/ui/GoToDateSheet';
+import {useLogging} from '../../../src/ui/LoggingModal';
+import {colors,spacing} from '../../../src/ui/tokens';
+import {isDesktopExperience} from '../../../src/ui/platformLayout';
+import {formatLogDate} from '../../../src/ui/periodNavigation';
 
 
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
@@ -121,6 +121,8 @@ function Diary({initialDay}:{initialDay:string}){
    {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
    {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
+  <Text testID="logs-selected-date" style={{fontSize:15,fontWeight:'500',
+   color:colors.accent,marginBottom:spacing.xs}}>{headerDate}</Text>
   <DayCarousel selected={selected} onSelect={setSelected}/>
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
   <View testID="daily-nutrition-summary" style={{marginBottom:spacing.base,width:goalsWidth}}>

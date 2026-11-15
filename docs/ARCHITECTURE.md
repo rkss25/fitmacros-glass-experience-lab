@@ -15,12 +15,12 @@
 | --- | --- | --- |
 | iOS bottom navigation and separate system-prominent Plus | `app/(main)/_layout.ios.tsx` and `app/(main)/log.tsx` | Source owner verified; device behavior NOT TESTED |
 | Logs data and logging workflow | `src/data/demo.tsx`, `src/data/diaryEntries.ts`, `src/ui/LoggingModal.tsx` | Retain active functionality |
-| Insights and embedded Simulator | `app/(main)/insights.tsx`, `app/simulator.tsx` | One Simulator state and report path; no separate Outlook tab |
+| Insights and embedded Simulator | `app/(main)/insights/index.tsx`, `app/simulator.tsx` | One Simulator state and report path; no separate Outlook tab |
 | Insights and metric segmented content selector | `src/ui/SegmentedTabs.tsx` -> `src/ui/NativePeriodTabs.ios.tsx` | One Apple system segmented owner |
-| Logs date control | `src/ui/DayCarousel.ios.tsx` | Apple compact DatePicker; existing date callback |
+| Logs date control | `src/ui/DayCarousel.ios.tsx` | Native SwiftUI seven-day diary shortcut; full date selection remains DateCalendar |
 | Copy/Move/Go-to-Date multi-date picker | `src/ui/DateCalendar.ios.tsx`, `modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift` and local podspec | CocoaPods/Xcode integration still NOT TESTED |
 | Metric/Goal period navigation | `src/ui/PeriodNavPill.ios.tsx` | Standard SwiftUI buttons; device layout pending |
-| Native header action buttons | `src/ui/NativeAdaptiveHeader.ios.tsx` | Buttons native, full shell/toolbar ownership unresolved |
+| Native header action buttons | `src/ui/NativeMainToolbar.tsx`, nested `app/(main)/{today,insights,library}/_layout.tsx`, `src/ui/PageHeader.tsx` | Native Stack titles and system toolbars at source; iPhone build/render pending |
 | Native list/menu/value control hosts | `src/ui/NativeGroupedList.ios.tsx`, `NativeValueMenu.ios.tsx`, `NativeMealActionMenu.ios.tsx` | Consumer/host QA pending |
 | Shared domain and nutrition logic | `src/domain/*`, `src/data/*` | Protected, not reimplemented in Swift |
 | Simulator chart/report/export | `src/ui/ProjectionPathChart.tsx`, `src/ui/simulatorReport.ts`, `src/ui/simulatorPdfExport.ts` | Preserve existing calculations and output |
@@ -29,8 +29,8 @@
 
 | P1/P2 responsibility | Current source and observed architecture | Migration constraint |
 | --- | --- | --- |
-| P1 main navigation title/scroll chrome | `src/ui/Shell.tsx`, `PageHeader.tsx`, `HeaderChrome.tsx` own RN header/scroll layout | Coordinate native UINavigationBar/SwiftUI toolbar with all routes and action registration; no piecemeal overlay |
-| P1 fixed/floating modal lifecycle | `src/ui/ModalPresentation.tsx` owns RN Modal, PanResponder, dismissal and keyboard behavior | Preserve notifications, confirmation, Copy Day, Copy/Move, dirty/save/discard and nested menu semantics |
+| Native header system migration | SDK 58 Stack titles and toolbars replace Shell's RN absolute header; main tabs each own a nested native Stack | SOURCE IMPLEMENTED; test native bar grouping, collapse, back navigation, safe areas and dark/light on iPhone |
+| Native modal migration | `src/ui/ModalPresentation.tsx` delegates sheet presentation/dismiss physics to UIKit form/page sheets; retains RN task content, inline discard and callbacks | SOURCE IMPLEMENTED; run Copy/Move, editors, voice, keyboard and onDismiss device acceptance before PASS |
 | P1 competing visual/press feedback | `src/ui/GlassSurface.tsx`, `MatteAction.tsx`, `usePressPop.ts` and native hosts | Map each control's one gesture/feedback owner before removing any active path |
 | P2 layout, intrinsic native Host size and accessibility | Several forms, headers and native SwiftUI views use explicit dimensions and RN containers | Verify iPhone sizes, keyboard, VoiceOver, Reduce Motion/Transparency, Dynamic Type and dark/light |
 

@@ -10,9 +10,9 @@ The 14 November 2026 [Foodnoms-referenced visual recovery](FOODNOMS_VISUAL_RECOV
 
 - NativeTabs own Logs, Insights, Library and the one separate system-prominent Log Food action. Never add an overlay Plus or revive Outlook as a tab.
 - SegmentedTabs → NativePeriodTabs.ios owns both Insights | Simulator and metric-detail period selection. One system control, one selected-state callback; no JS animated indicator.
-- Logs date: DayCarousel.ios uses compact Apple DatePicker. Task dates: DateCalendar.ios and the local FitmacrosCalendar Swift module use standard DatePicker/MultiDatePicker. Birthday uses the system bounded date picker. Do not hand-fill today/selection colors.
+- Logs date: DayCarousel.ios uses an app-specific seven-day SwiftUI Button shortcut while the complete Go to Date calendar remains Apple DatePicker. Task dates: DateCalendar.ios and the local FitmacrosCalendar Swift module use standard DatePicker/MultiDatePicker. Birthday uses the system bounded date picker. Do not hand-fill today/selection colors.
 - Shared menus, grouped lists, value pickers and native buttons use genuine supported Apple controls. RN hosts remain responsible for appropriate app content and brand-specific nutrition charts/metrics, not additional native-feedback layers.
-- Shell/PageHeader custom title and layout, ModalPresentation RN sheet and dismiss responders, and GlassControl/MatteAction custom feedback remain **OPEN** native-ownership migrations. Do not classify them as finished because the active fallback source was retired.
+- Source migration now delegates main/secondary header titles and actions to nested native Stacks and SDK 58 Stack.Toolbar, and modal animation/presentation to UIKit page/form sheets. Retained task content, product-specific actions and inline dirty confirmations remain in React Native; full device/keyboard/VoiceOver/visual acceptance is **OPEN**. Ordinary app content controls still need consumer-by-consumer native-role review.
 
 ## Consistency and behavior
 
