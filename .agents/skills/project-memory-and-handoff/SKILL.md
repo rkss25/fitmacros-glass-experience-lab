@@ -1,47 +1,58 @@
 ---
 name: project-memory-and-handoff
-description: "Maintain the active engineering state, decisions, evidence, and complete next-session handoff without stale historical authority."
+description: "Use after every delivery or handoff; use at task start for orientation."
 ---
 
-# Source-backed engineering memory
+> **14 NOV 2026 LATEST EXPLICIT USER NAVIGATION:** Exactly three regular destinations **Logs, Insights, Library** plus one visually separate, untinted native system `prominent` Plus (iOS 27; no overlapping overlay). Fallback is a three-route capsule plus separate neutral Plus. **Outlook is not a main tab**; the existing Simulator is under Insights as `Insights | Simulator` section tabs (one shared `SegmentedTabs` for metric detail and Insights, using real native `NativePeriodTabs` on iOS and the original sliding selector on web/Android). Preserve one projection/scenario/chart/PDF owner, full-page Plus logging, old `/outlook` redirect and existing `/simulator` route. All earlier four-main-tab or five-in-one source instructions below are **HISTORICAL / SUPERSEDED FOR NAVIGATION**. Do not change unrelated UI, domain, motion or claim device visual PASS. [Current decision](../../../docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+> **SHARED FIRST — segmented controls:** Both metric detail and Insights must consume the SAME `SegmentedTabs` renderer. Native iOS uses the genuine system `NativePeriodTabs`; web/Android/PWA retain the original detailed-metric sliding selector. Do not introduce another per-screen `MatteAction` row, animation or material. Verify both consumers together.
 
-## Authority and provenance
 
-Read AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md and docs/ACTIVE_ENGINEERING_CONTRACT.md first. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical only where it conflicts. Workflow A is the default and Workflow B requires explicit user selection; preserve both exact upstream skills.
+
+> **HISTORICAL 14 NOV SNAPSHOT — SUPERSEDED:** The former four-regular-tab plan predates the current three regular destinations plus separate Plus. See [historical checkpoint](../../../docs/NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
+
+
+
+> **HISTORICAL 13 NOV 2026 PHASES 1–6 SOURCE CHECKPOINT (NAV SUPERSEDED):** This Lab's latest corrective plan has one Apple-owned five-position `NativeTabs` bar (Logs, Insights, center Log, Library, Outlook) with no mounted detached Plus; real SwiftUI headers/native Menu, one shared `FixedModal`, date calendar, confirmation, list and text-action semantics; premium non-glass fallback shares functionality/structure and normal motion. Phase 4 date constraints/42-cell calendar/wheel, Phase 5 list-arrow/text feedback and Phase 6 audit/governance are tracked in [the current combined corrective record](../../../docs/IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) and [the 36-finding acceptance matrix](../../../docs/IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md). Historical four+detached Plus rules below are SUPERSEDED, not instructions. Do not claim Swift compilation, native rendering, device gestures, accessibility or user approval from source/web builds.
+
+## Current architectural authority (11 November 2026)
+
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
+
+# Canonical project-memory-and-handoff skill
+
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
-
-Every meaningful delivery, governance correction, major finding or new-session continuation.
+Use after every delivery or handoff; use at task start for orientation.
 
 ## Prerequisites
+Read live branch SHA, the **maintained** `docs/CURRENT_STATE.md` and `docs/HANDOFF.md`, plus current `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` for UI tickets. Historical snapshots are preserved under `docs/archive/` and are not active decisions.
 
-Read actual GitHub main, docs/CURRENT_STATE.md, docs/DECISIONS.md, docs/HANDOFF.md, docs/ARCHITECTURE.md and docs/IMPLEMENTATION_PRESERVATION_REGISTER.md.
+## Preserve working and failed approaches
+For each user-reviewed screen release, record what worked, what failed, what was explicitly rejected, and which accepted elements stay locked. Update `docs/CURRENT_STATE.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md` and the dated session-learnings file, keeping actual CI/deployment and user aesthetic acceptance separate. Do not allow older “five-food catalog” or outdated Vercel ID notes to supersede current implementation facts.
 
 ## Procedure
-
-1. Record the exact starting and published SHA; source edits, candidate-only work and proposed changes must never be conflated.
-2. Update docs/DECISIONS.md only for a new explicit decision or verified supersession; include the source and business reason.
-3. Update docs/ARCHITECTURE.md only if owner/consumer contracts actually changed. Preserve existing product capabilities.
-4. Update docs/CURRENT_STATE.md with precisely implemented vs pending and SOURCE / TEST / IOS BUNDLE / SWIFT / DEVICE / ACCESSIBILITY / USER visual evidence.
-5. Update docs/HANDOFF.md with latest verified SHA, exact next work and outstanding blockers. Keep the record short; link to historical dated audits instead of duplicating them.
-6. Maintain one active source of truth. Historical screenshots, reports, phase promises and old fallback experiments do not become approved iOS behavior without a new decision.
+1. Record stable behavioral choices in `docs/DECISIONS.md` with authority and superseded rule.
+2. Update `docs/CURRENT_STATE.md` with implemented vs planned and PASS/FAIL/NOT TESTED by platform.
+3. Update `docs/HANDOFF.md` with minimal next ticket, exact test evidence, commit link, CI/deploy blockers.
 
 ## Output
-
-Concise current state, decision delta and handoff with direct source/commit references.
+Short accurate decisions/current-state/handoff documents without history dump.
 
 ## Acceptance
-
-A new agent can identify the current architecture, scope, tests and unknowns without treating historical claims or an unbuilt candidate as shipped.
+Latest SHA can be recovered; no untested gate labeled pass or unclear next action.
 
 ## Recovery
-
-Reconcile outdated statements with the live commit and actual user decision; retain original snapshots in Git history or docs/archive.
+Correct the claim against logs and commit; preserve prior baseline for forensic recovery.
 
 ## Anti-pattern
-
-Appending another conflicting 'latest' banner to every file, treating a mockup as reviewed without access, or recording imaginary independent QA.
+Do not rewrite a narrative about approval as proof of code or real agents.
 
 ## Example
+Vercel GET 403 is BLOCKED, not a deployment success.
 
-A new native calendar podspec is SOURCE VERIFIED only; its CocoaPods regeneration, Swift compilation, iPhone screenshots and accessibility stay NOT TESTED until executed.
+## Phase 6 continuation authority — 13 November 2026
+Current [source state](../../../docs/CURRENT_STATE.md), [handoff](../../../docs/HANDOFF.md), [preservation register](../../../docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), and [41-ID Phase 6 report](../../../docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md) supersede historical 'Phase 4 next' instructions. The 7 Foodnoms historical reference screenshots and 61 component inventory were reviewed in prior audits but have not been re-inspected during Phase 6. Record actual source/build/test/native/platform/user acceptance separately. Do not auto-switch to Workflow B, demand a local clone, create hosted CI, or modify either upstream workflow skill. Preserve precise full-SHA Git traceability.
+
+## 13 November shared design consistency correction
+Read [latest 12-finding source/acceptance report](../../../docs/POST_PHASE6_UI_CONSISTENCY_CORRECTIVE_2026-11-13.md), then check **all consumers** rather than a single screenshot. A contextual popup menu is not a grouped Settings/Library page list: no row dividers unless genuine sections, while page lists keep separators. Every text-only action uses `MatteAction kind="text"` for an opacity-only foreground response, no gray/colored rectangular press fill; filled buttons/chips/selectable options stay their own roles. Do not introduce another action wrapper, tiny button role or one-off pressed color. List chevrons must remain visible under the shared pressed row in both palettes. Use `sharedMenuEstimatedHeight` for anchored popup geometry. Fallback month/year navigation uses `MonthYearWheelPicker` with two independent vertical snapping wheels and no year keyboard, whereas linked iOS uses its genuine UIKit calendar. Native iOS Library creation menu MUST reuse the exact same Lucide `Icon` definitions as its category rows; the action stays a SwiftUI `Menu` and native hosted custom content requires real iPhone testing. Always preserve original menu/actions/data and platform-native interactions. Source passing does **not** mean cross-platform visual parity or approval.

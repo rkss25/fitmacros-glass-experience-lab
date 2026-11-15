@@ -7,7 +7,7 @@ import {colors,flatCardSurface,radii,spacing,textRoles} from './tokens';
 /** Canonical group silhouette and separators for Library, Settings and
  * manager-style lists. Density and controls vary without changing row anatomy. */
 export function ListGroup({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- return <View style={[flatCardSurface,{borderRadius:20,overflow:'hidden'},style]}>
+ return <View style={[flatCardSurface,{borderRadius:radii.panel,overflow:'hidden'},style]}>
   {children}
  </View>;
 }
@@ -21,6 +21,7 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
 export function sharedListRowStyle(index:number,density:'regular'|'compact'='regular'):ViewStyle{
  return {minHeight:density==='compact'?58:74,paddingHorizontal:16,
   paddingVertical:density==='compact'?10:13,
+  borderTopWidth:index===0?0:1,borderTopColor:colors.line,
   flexDirection:'row',alignItems:'center',gap:13};
 }
 export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
@@ -28,10 +29,7 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
  onPress:()=>void;trailing?:React.ReactNode|false;density?:'regular'|'compact';testID?:string;
 }){
- return <View style={{position:'relative'}}>
-  {index>0?<View pointerEvents="none" style={{position:'absolute',top:0,left:Icon?52:16,right:0,
-   height:1,backgroundColor:colors.line,zIndex:1}}/>:null}
-  <MatteAction grouped label={label} kind="row" feedback="darken"
+ return <MatteAction grouped label={label} kind="row" feedback="darken"
   testID={testID} onPress={onPress} style={sharedListRowStyle(index,density)}>
   {Icon&&<Icon size={23} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:3}}>
@@ -39,10 +37,9 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
    {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?
-   <ChevronRight size={17} color={colors.quiet}/>:
+   <ChevronRight size={19} color={colors.ink} opacity={.9}/>:
    trailing||null}
-  </MatteAction>
- </View>;
+ </MatteAction>;
 }
 /** Native-like centered empty content; all categories use one composition. */
 export function ListEmptyState({title,description,Icon,onCreate}:{

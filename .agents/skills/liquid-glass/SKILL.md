@@ -1,47 +1,54 @@
 ---
 name: liquid-glass
-description: "Use for genuine Apple Liquid Glass, SwiftUI/UIKit navigation, system controls and native interaction ownership."
+description: "Mandatory native-iOS Liquid Glass and shared UI ownership for tabs, menus, modals, calendars and interaction feedback."
 ---
 
-# Apple system Liquid Glass — native iOS
+> **14 NOV 2026 LATEST EXPLICIT USER NAVIGATION:** Exactly three regular destinations **Logs, Insights, Library** plus one visually separate, untinted native system `prominent` Plus (iOS 27; no overlapping overlay). Fallback is a three-route capsule plus separate neutral Plus. **Outlook is not a main tab**; the existing Simulator is under Insights as `Insights | Simulator` section tabs (one shared `SegmentedTabs` for metric detail and Insights, using real native `NativePeriodTabs` on iOS and the original sliding selector on web/Android). Preserve one projection/scenario/chart/PDF owner, full-page Plus logging, old `/outlook` redirect and existing `/simulator` route. All earlier four-main-tab or five-in-one source instructions below are **HISTORICAL / SUPERSEDED FOR NAVIGATION**. Do not change unrelated UI, domain, motion or claim device visual PASS. [Current decision](../../../docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+> **SHARED FIRST — segmented controls:** Both metric detail and Insights must consume the SAME `SegmentedTabs` renderer. Native iOS uses the genuine system `NativePeriodTabs`; web/Android/PWA retain the original detailed-metric sliding selector. Do not introduce another per-screen `MatteAction` row, animation or material. Verify both consumers together.
 
-## Authority and provenance
 
-Current authority: root AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md, docs/ACTIVE_ENGINEERING_CONTRACT.md and actual pinned source. The former docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical, not an active fallback or visual specification. Workflow A is the default; Workflow B requires explicit user selection. Both upstream GitHub skills are immutable.
 
-## Trigger
+> **HISTORICAL 14 NOV SNAPSHOT — SUPERSEDED:** The former four-regular-tab plan predates the current three regular destinations plus separate Plus. See [historical checkpoint](../../../docs/NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
 
-Native iOS controls, tab bars, toolbars, menus, popovers, segmented controls, calendars, sheets or feedback/motion.
 
-## Prerequisites
 
-Read docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md and docs/NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md. Verify the exact installed Expo UI and SwiftUI API against version-matched official docs; check actual native host and all consumers.
+> **HISTORICAL 13 NOV 2026 PHASES 1–6 SOURCE CHECKPOINT (NAV SUPERSEDED):** This Lab's latest corrective plan has one Apple-owned five-position `NativeTabs` bar (Logs, Insights, center Log, Library, Outlook) with no mounted detached Plus; real SwiftUI headers/native Menu, one shared `FixedModal`, date calendar, confirmation, list and text-action semantics; premium non-glass fallback shares functionality/structure and normal motion. Phase 4 date constraints/42-cell calendar/wheel, Phase 5 list-arrow/text feedback and Phase 6 audit/governance are tracked in [the current combined corrective record](../../../docs/IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) and [the 36-finding acceptance matrix](../../../docs/IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md). Historical four+detached Plus rules below are SUPERSEDED, not instructions. Do not claim Swift compilation, native rendering, device gestures, accessibility or user approval from source/web builds.
 
-## Procedure
+> **13 Nov 2026 Phase 3 shared native-modal authority:** [Phase 3 implementation and pending iPhone checks](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE3_2026-11-13.md). `ModalPresentation.FixedModal` is the only notifications/tasks fixed-sheet renderer; compact bodies measure intrinsic content under a viewport cap while full-height task forms still scroll. Fixed and Go to Date calendar floating headers reuse `ModalActionGlyph` and `HEADER_ACTION_SIZE` without changing genuine native `GlassControl` material/feedback. One native `NativeValueMenu` within `MealChoiceField` owns Source/Destination trigger dimensions and selection; shared `ConfirmationActions` owns the gated destructive action including pending button behavior. Do not introduce per-screen modal/confirmation clones or treat web builds as Swift/UI visual PASS.
 
-1. Prefer Apple-standard SwiftUI/UIKit controls and their automatic Liquid Glass appearance. Keep product-specific React Native content but do not add custom glass where the system already renders it.
-2. Preserve NativeTabs with three content destinations (Logs, Insights, Library) plus one separate system-prominent Log Food trigger. Simulator remains inside Insights via the shared system segmented owner.
-3. Let Apple own control geometry, press/selection states, menu disclosure, spring motion, scroll-edge effect, focus and dismissal. Do not overlay extra React Native feedback or hardcode native physics.
-4. Use genuine linked native DatePicker/MultiDatePicker for calendar tasks. Do not restore handcrafted day strips, custom selected-date lenses, old wheel pickers, or historically proposed blue fills.
-5. Investigate Header/Shell, modal, native/JS feedback, keyboard and fixed Host dimensions as unresolved ownership risks; cleanup does not mean these P1 defects are fixed.
-6. Verify dark/light, Reduce Transparency/Motion, VoiceOver and variable text sizes on actual device build, separately from source and JS bundle checks.
+> **13 Nov 2026 Phase 2 native-header ownership:** Read [current Phase 2 corrective](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE2_2026-11-13.md). Canonical 44pt action slot/capsule width and glyph geometry live in `headerMaterialMath.ts` + `HeaderActionGlyph.tsx`. The native SwiftUI Host occupies only the visible capsule width; its maximum-width reservation does not capture touches. Retain Apple's native glass, native Menu and system motion rather than adding artificial icon glow, dwell or glass physics. Secondary Back/Create reuse one glyph owner. Exact Library icon fidelity in supported native Menu rows still needs physical iPhone review; SF Symbol adaptation does not prove glyph identity. No device PASS from source or web builds.
 
-## Output
+> **HISTORICAL 13 NOV native correction (superseded by 14 Nov prominent Plus decision):** The latest source target is one authentic Apple-owned five-position `NativeTabs` bar (Logs / Insights / center Log action / Library / Outlook), with no overlapping floating Plus. Fallback shares five structural slots but not Apple glass imitation. Native menu SF icons are only semantic adapters, not glyph-identical Lucide assets; verify and seek explicit visual acceptance. Swift calendar day states, wheels/range, shared FixedModal Notifications, and NativeValueMenu/MealChoiceField require new iPhone build/evidence. See [Phase 1 corrective contract](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md). Do not infer device PASS from web source/build.
 
-Canonical source owners, supported Apple/Expo APIs, retained feature contracts, and precise unexecuted native gate list.
+> **13 Nov screenshot override (higher priority than earlier dated notes):** Native Notifications must use the same canonical `FixedModal` owner/geometry as other sustained sheets, not `NativeNotificationsSheet`. `PageHeader` Back/Create circles share 44pt `GlassControl`. The explicit today-versus-selected blue requirement is not achievable through UICalendarView's public styling alone: use the single SwiftUI day-grid module with native month/year wheel Pickers, and the graphical fallback on unlinked iOS builds; both preserve the same date callback and feature semantics. Detached blue Plus overlapping native Outlook is NOT ACCEPTED; earlier text calling it locked approval is historical and inaccurate. Require genuine iOS rebuild/screenshot evidence.
 
-## Acceptance
+# Liquid Glass: system-first platform ownership
 
-No synthetic native glass, no duplicate gesture/selection state and no claim of Xcode/device/user visual approval without evidence.
+**Governing authority:** current user decision -> `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `AGENTS.md`, `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/SHARED_UI_EXPERIENCE_CONTRACT.md`. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) requires explicit user selection. Never automatically switch workflows.
 
-## Recovery
+> **HISTORICAL 13 November detached-Plus experiment — SUPERSEDED:** Four native system tabs (Logs, Insights, Library, Outlook) and a separate Apple glass Plus; fallback four-route capsule + detached Plus. A hidden native `/log` trigger only preserves legacy routing. Reuse `InsetPressHighlight` for Widget Manager and contextual-menu pill feedback; do not fork highlight visuals. Earlier five-slot/center-Plus prose below is historical and superseded. Maintain single shared state/action owners and reserve runtime/device/visual acceptance until real evidence. [Correction ledger](../../../docs/DETACHED_PLUS_WIDGET_HIGHLIGHT_2026-11-13.md).
 
-Keep the existing feature workflow intact and document native-build dependency when a bridge or system API cannot be validated.
 
-## Anti-pattern
+## Trigger and prerequisites
+Use for native iOS navigation, controls, menus, modal sheets, visual materials, feedback, fallback adaptations or Liquid Glass. Read current real source/consumers at pinned main, the approved role, Apple HIG and Expo UI version-matched component APIs; review screenshots and actual supported native build.
 
-Copying an old five-tab or detached-plus design, recreating fallback glass physics, forced native radii/timing or treating a mockup as iOS runtime.
+## Rules and procedure
+1. Native iOS system controls own their natural shapes, Liquid Glass materials, highlight, pressed/selected transitions, menus, context menus, sheets, pickers, native lists, gestures and dismissal. Prefer SwiftUI/UIKit, not custom React Native imitation.
+2. Preserve THREE native destination tabs plus ONE trailing system `prominent` Log trigger on iOS 27/Xcode 27, and a separate neutral action alongside the three-route capsule in fallback. Never add an absolute-positioned native Plus overlay, custom glass physics, or a fifth inline fallback slot. Retain canonical SwiftUI day-grid/native wheel, supported menu controls and Copy/Move semantics.
+3. On fallback, DO NOT recreate Liquid Glass blur/refraction/halo/bloom/rim dynamics or mandate 1.13x/190ms feedback. Present the **same premium fitmacros application**, keeping branded visuals, same functional structure and PURPOSEFUL ordinary shared screen/data/selection/reorder/press motion.
+4. Never conflate contextual Menu with grouped Settings/Library page lists; two semantic roles can share action data without sharing renderer geometry.
+5. Preserve accessibility, safe area, Reduce Motion and Reduce Transparency; avoid custom backgrounds that obstruct system material; document platform-specific exceptions.
+6. During exploratory UI iterations, use evidence-based visual/device QA; do not generate tests locking unapproved fallback pixels/timing. Retain actual functional/domain tests and engineering gates.
 
-## Example
+## Output and acceptance
+Report exact source owners and consumers, system-native feasibility, justified exceptions and separately executed source, web, native/device and user visual gates. In Phase 0 only docs/test-governance are authorized; UI source migration belongs to master-plan Phases 1–6. Never call native screen PASS without real execution.
 
-Use the existing iOS system tab trigger for Plus instead of rendering a separate RN GlassView button over the bar.
+## Historical clarification
+Nov 6/7 fallback whole-capsule 1.13x bloom and 190ms dwell were once accepted and are preserved in Git, but **SUPERSEDED on 11 Nov**. Do not restore them because a dated log or regression test still mentions them.
+
+## Phase 4 source guard — 12 November 2026
+Use `src/ui/GlassSurface.tsx` as the single semantic native/fallback chrome surface, not another fallback glass effect. On web/PWA/Android it is opaque, role-aware and uses conventional offset depth, without handmade specular rims, centered halo, animated shine, CSS backdrop blur or glass-only spring timings. `HeaderChrome.tsx` owns scroll legibility through a neutral SVG veil on fallback and real native glass when iOS supports it. The obsolete `glassRimGeometry.ts` and its unapproved optical appearance tests were retired. Preserve shared callbacks/state, content, text, button hit targets, semantic roles, ordinary motion, iOS native controls and data. Do not restore old 7 November glass tests or demand native/device PASS before continuing Phase 5. [Phase 4 ledger](../../../docs/PHASE4_FALLBACK_MATERIAL_COMPLETION_2026-11-12.md).
+
+## Phase 5 interaction reliability integration — 12 November 2026
+Inspect [Phase 5 findings and proof limits](../../../docs/PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md). Reuse the shared `interactionLifecycle.ts` AppState/blur recovery and `transparencyPreference.ts` accessibility store; do not reinstall listeners per control. The fallback tab capsule can animate, but its five transparent 44pt Pressables must remain fixed outside the transformed visual and keep semantic labels/selected state. Floating popups use title-only drag; anchored menus must be positioned before reveal; modals must recover translation and ignore stale closes. Log commits use the existing submission gate, preserving data semantics. These are SOURCE correctness improvements; do not claim real tap success, FPS or native accessibility before executing the final campaign. Preserve Apple's genuine SwiftUI/GlassView, all domain tests, ordinary shared screen transitions and the user's chosen development-first sequencing.
+

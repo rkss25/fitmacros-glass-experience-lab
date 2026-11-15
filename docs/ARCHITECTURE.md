@@ -1,45 +1,21 @@
-# fitmacros Glass Experience Lab — active architecture
+> **14 NOV 2026 LATEST USER-APPROVED NAVIGATION — overriding all earlier four-destination and five-in-one notes:** Bottom navigation is exactly **Logs | Insights | Library** with a visually separate neutral Plus. On iOS 27/Xcode 27, Plus is the genuine native system `prominent` trigger; fallback uses one three-destination capsule and its own neutral Plus. **Outlook is removed from the main tab bar**, and the existing Simulator is a second top-level content section under Insights, selected by **Insights | Simulator**. The single `SegmentedTabs` owner serves metric-details and Insights section tabs: genuine system segmented UI on native iOS and the existing detailed-view sliding selector on fallback. The existing Simulator engine, scenario state, chart, editor and PDF export are not duplicated. Old `/outlook` links redirect to `/insights?view=simulator`; the existing `/simulator` standalone route remains. No other app redesign. Device and user visual acceptance remain pending. [Current implementation and acceptance record](INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+> **Canonical content-tab control:** Use `SegmentedTabs` for both metric detail and Insights/Simulator. Its native iOS renderer is the existing system `NativePeriodTabs`; its fallback renderer is the original metric-detail sliding selector. New screens must reuse it rather than introducing new segmented styles. [Current owner map](INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
 
-**Current target:** native iOS only. The [Apple-standard iOS design policy](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md), [engineering contract](ACTIVE_ENGINEERING_CONTRACT.md), [root instructions](../AGENTS.md) and [protected features](IMPLEMENTATION_PRESERVATION_REGISTER.md) govern all work. The [11 November native-first shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is historical wherever it conflicts.
+> **HISTORICAL 14 NOV NAVIGATION SNAPSHOT — SUPERSEDED:** The former four-destination plus prominent-Log implementation preceded the approved removal of Outlook. Do not treat it as a current requirement. [Prior history](NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
 
-## Architectural boundaries
+> **HISTORICAL 13 NOV 2026 SOURCE CHECKPOINT — SUPERSEDED FOR NAVIGATION:** Phases 1–6 have a combined source checkpoint: Apple-owned five-position native tab bar, shared headers/menu/calendar/fixed-modal/forms/confirmation, native day-grid/accessible controls and premium fallback. Reject obsolete four+detached Plus assertions as historical; retain their chronology only. The implementation remains **UNTESTED on a rebuilt iPhone** and needs the 36-finding integrated screenshot/device/user acceptance campaign. [Phase 4–6 source completion](IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) · [36-ID acceptance ledger](IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md).
 
-- **React Native / Expo SDK 58:** application routes, composition, product-specific content, integration and typed state contracts. Preserve existing custom nutrition charts and data views.
-- **SwiftUI/UIKit / Expo UI / local Expo modules:** genuine Apple navigation, system Liquid Glass, menus, lists, pickers, native control feedback, transitions, alerts/sheets where supported and platform accessibility.
-- **Shared TypeScript domain/data:** all 37 nutrients, diary persistence, entry IDs, ISO civil dates, meal/portion calculations, Copy/Move/Copy Day, Goals/Insights, Simulator scenarios and PDF report semantics. No duplicate native calculations.
-- **Unsupported for now:** web, Android, PWA and Vercel previews. Some generic .tsx files remain solely for TypeScript/Metro compatibility and are not permission to rebuild a fallback UI.
+> **13 Nov 2026 current iOS source correction / NOT native accepted:** Replace the unaccepted four+detached blue Plus experiment with one OS-owned five-slot native `NativeTabs` bar, center Log action, and matched five-slot fallback. Preserve routes, actions, nutrition, data and iOS-native material. Calendar, native menu icons, Notifications fixed-modal height, source/destination centering and plain text actions are in the Phase 1 corrective source; iPhone/Xcode/Swift/visual results are still PENDING. Older conflicting navigation approval claims are historical. See [Phase 1 authority and remaining issues](IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md).
 
-## Canonical current source owners
+# Glass Experience Lab - active architecture map
 
-| Responsibility | Current owner(s) | Verification status |
-| --- | --- | --- |
-| iOS bottom navigation and separate system-prominent Plus | `app/(main)/_layout.ios.tsx` and `app/(main)/log.tsx` | Source owner verified; device behavior NOT TESTED |
-| Logs data and logging workflow | `src/data/demo.tsx`, `src/data/diaryEntries.ts`, `src/ui/LoggingModal.tsx` | Retain active functionality |
-| Insights and embedded Simulator | `app/(main)/insights/index.tsx`, `app/simulator.tsx` | One Simulator state and report path; no separate Outlook tab |
-| Insights and metric segmented content selector | `src/ui/SegmentedTabs.tsx` -> `src/ui/NativePeriodTabs.ios.tsx` | One Apple system segmented owner |
-| Logs date control | `src/ui/DayCarousel.ios.tsx` | Native SwiftUI seven-day diary shortcut; full date selection remains DateCalendar |
-| Copy/Move/Go-to-Date multi-date picker | `src/ui/DateCalendar.ios.tsx`, `modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift` and local podspec | CocoaPods/Xcode integration still NOT TESTED |
-| Metric/Goal period navigation | `src/ui/PeriodNavPill.ios.tsx` | Standard SwiftUI buttons; device layout pending |
-| Native header action buttons | `src/ui/NativeMainToolbar.tsx`, nested `app/(main)/{today,insights,library}/_layout.tsx`, `src/ui/PageHeader.tsx` | Native Stack titles and system toolbars at source; iPhone build/render pending |
-| Native list/menu/value control hosts | `src/ui/NativeGroupedList.ios.tsx`, `NativeValueMenu.ios.tsx`, `NativeMealActionMenu.ios.tsx` | Consumer/host QA pending |
-| Shared domain and nutrition logic | `src/domain/*`, `src/data/*` | Protected, not reimplemented in Swift |
-| Simulator chart/report/export | `src/ui/ProjectionPathChart.tsx`, `src/ui/simulatorReport.ts`, `src/ui/simulatorPdfExport.ts` | Preserve existing calculations and output |
+**Governing policy:** [native-first + shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [engineering contract](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). GitHub `rkss25/fitmacros-glass-experience-lab/main` is current; do not use stale dated source SHA as truth.
 
-## Unresolved ownership — not accepted as native Apple system UI
+## Implementation as currently observed (not a final acceptance claim)
+Expo SDK58 / React Native 0.88 / TypeScript / Expo Router demo app. `app/(main)/_layout.ios.tsx` exposes real native five-tab `NativeTabs`; `NativeAdaptiveHeader.ios.tsx` presents one SwiftUI glass capsule and system Menu. `DateCalendar.ios.tsx`, `NativeValueMenu.ios.tsx` and `NativeMealActionMenu.ios.tsx` expose native platform capabilities. `Shell.tsx`, `GlassSurface.tsx`, `usePressPop.ts` and `MatteAction.tsx/useMattePress.ts` still include custom fallback glass / feedback and must be reviewed, not assumed correct. `SharedList.tsx` currently exports BOTH page-list and popup grouping helpers - architecture defect A-03. `ModalPresentation.tsx` hosts mixed RN/native-ish modal behaviors. `MoreSheet.ios.tsx` uses native sheet with shared RN content. `WidgetManager.tsx` owns reorder. Shared domain/data/simulator remain protected.
 
-| P1/P2 responsibility | Current source and observed architecture | Migration constraint |
-| --- | --- | --- |
-| Native header system migration | SDK 58 Stack titles and toolbars replace Shell's RN absolute header; main tabs each own a nested native Stack | SOURCE IMPLEMENTED; test native bar grouping, collapse, back navigation, safe areas and dark/light on iPhone |
-| Native modal migration | `src/ui/ModalPresentation.tsx` delegates sheet presentation/dismiss physics to UIKit form/page sheets; retains RN task content, inline discard and callbacks | SOURCE IMPLEMENTED; run Copy/Move, editors, voice, keyboard and onDismiss device acceptance before PASS |
-| P1 competing visual/press feedback | `src/ui/GlassSurface.tsx`, `MatteAction.tsx`, `usePressPop.ts` and native hosts | Map each control's one gesture/feedback owner before removing any active path |
-| P2 layout, intrinsic native Host size and accessibility | Several forms, headers and native SwiftUI views use explicit dimensions and RN containers | Verify iPhone sizes, keyboard, VoiceOver, Reduce Motion/Transparency, Dynamic Type and dark/light |
+## Target architecture
+Feature semantics and data/state shared -> semantic component/experience contract -> native iOS SwiftUI/UIKit system adapters where appropriate, and polished platform-appropriate fallback adapters elsewhere. Share normal screen/data transitions and feedback when genuinely shared; never force fallback glass physics or page-list anatomy onto a contextual menu. The target is not fully implemented by Phase 0 governance cleanup.
 
-These are implementation targets for separately validated native corrective work. Removing obsolete tests or generic renderers does not mean these P1/P2 items are fixed.
-
-## Shared ownership review rule
-
-For any future UI correction, trace **screen -> shared component -> native host -> callback -> state/data/persistence**, including cancellation, disabled state, timing/race and accessibility ownership. Compare every equivalent consumer before creating another component. Native Apple roles may use separate SwiftUI renderers without duplicating shared business logic. Figma references, when explicitly approved and accessible, inform product-specific structure and tokens, never system-controlled glass motion or OS geometry.
-
-## Evidence and maintenance
-
-Consult [quality gates](QUALITY_GATES.md), [development workflow](DEVELOPMENT_WORKFLOWS.md), [native P1/P2 audit](NATIVE_IOS_ENGINEERING_AUDIT_2026-11-14.md), [current state](CURRENT_STATE.md), and [handoff](HANDOFF.md). Change this owner map only when source owners actually change. Preserve historical source maps through Git history, not competing 'latest' banners.
+## Verification
+Workflow A is the default; Workflow B requires explicit user selection. Native Swift/device acceptance unverified until executed. Prior architecture and screenshots are historical source evidence in Git and archived documents.

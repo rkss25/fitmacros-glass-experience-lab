@@ -9,24 +9,14 @@ const inspect=(path,mutate)=>checkGovernance({
  exists:existsSync
 });
 test('current native-first governance/source safety passes',()=>assert.deepEqual(checkGovernance(),[]));
-test('missing current Apple-standard iOS policy is rejected',()=>{
- const issues=inspect('docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md',
-  s=>s.replace('Apple-native-controls-first iOS experience','unapproved browser-first experience'));
- assert.ok(issues.some(x=>x.includes('current Apple-standard iOS policy or native navigation missing')));
-});
-test('product router cannot restore obsolete visual authority',()=>{
- const issues=inspect('docs/PRODUCT_CONTRACT.md',s=>s.replace(
-  'APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md','obsolete-visual-plan.md'));
- assert.ok(issues.some(x=>x.includes('missing current Apple-standard native authority pointer')));
-});
-test('historical November 11 plan no longer governs Apple-native checks',()=>{
+test('missing native-first policy is rejected',()=>{
  const issues=inspect('docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md',
-  s=>s.replace('One premium fitmacros identity','Historical plan'));
- assert.deepEqual(issues,[]);
+  s=>s.replace('One premium fitmacros identity','One generic experience'));
+ assert.ok(issues.some(x=>x.includes('premium cross-platform/native-first')));
 });
 test('native navigation destinations remain reachable',()=>{
- const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="library"','name="obsolete"'));
- assert.ok(issues.some(x=>x.includes('native three-tab capsule plus system-prominent Log trigger missing')));
+ const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="outlook"','name="obsolete"'));
+ assert.ok(issues.some(x=>x.includes('native five-tab')));
 });
 test('broken active-doc pointers are reported',()=>{
  const issues=inspect('README.md',s=>s+'\n[Missing](docs/THIS_FILE_DOES_NOT_EXIST.md)\n');

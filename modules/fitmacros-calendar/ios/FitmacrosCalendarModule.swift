@@ -2,9 +2,10 @@ import ExpoModulesCore
 import UIKit
 import SwiftUI
 
-/** Standard Apple DatePicker / MultiDatePicker bridge. The application owns only
- * selected ISO dates and optional allowed bounds, never the calendar's cells,
- * highlights, month controls, animation, material or pressed behavior.
+/** Shared native date bridge. SwiftUI owns the day cells because Apple's
+ * UICalendarView does not offer public selected/today cell-style hooks.
+ * The month and year chooser remains genuine native wheel Pickers.
+ * One implementation serves single-day Go to Date and multi-day copy.
  */
 public final class FitmacrosCalendarModule: Module {
   public func definition() -> ModuleDefinition {
@@ -30,77 +31,224 @@ public final class FitmacrosCalendarModule: Module {
   }
 }
 
-private func validDay(_ key: String) -> DateComponents? {
-  let parts = key.split(separator: "-")
-  guard parts.count == 3, let year = Int(parts[0]),
-    let month = Int(parts[1]), let day = Int(parts[2]) else { return nil }
-  let values = DateComponents(year: year, month: month, day: day)
-  let calendar = Calendar(identifier: .gregorian)
-  guard let date = calendar.date(from: values),
-    calendar.dateComponents([.year, .month, .day], from: date) == values
+private func dayComponents(_ day: String) -> DateComponents? {
+  let parts = day.split(separator: "-")
+  guard parts.count == 3,
+    let year = Int(parts[0]), let month = Int(parts[1]), let dayNumber = Int(parts[2])
   else { return nil }
-  return values
+  var calendar = Calendar(identifier: .gregorian)
+  calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+  let components = DateComponents(year: year, month: month, day: dayNumber)
+  guard let date = calendar.date(from: components),
+    calendar.dateComponents([.year, .month, .day], from: date) == components
+  else { return nil }
+  return components
 }
 
 private func dayKey(_ year: Int, _ month: Int, _ day: Int) -> String {
   String(format: "%04d-%02d-%02d", year, month, day)
 }
 
-private struct SystemCalendar: View {
+private struct NativeCalendarGrid: View {
   let initialDay: String
   let selectedDays: Set<String>
   let multiple: Bool
   let minDay: String?
   let maxDay: String?
-  let onChange: ([String]) -> Void
+  let onSelect: (String) -> Void
+  @State private var year: Int
+  @State private var month: Int
+  @State private var choosingMonth = false
 
-  private var calendar: Calendar { Calendar(identifier: .gregorian) }
+  private let accent = Color(uiColor: UIColor.systemBlue)
+  private let weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
+  private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
-  private func dateFor(_ key: String) -> Date? {
-    guard var components = validDay(key) else { return nil }
-    components.hour = 12
-    return calendar.date(from: components)
+  init(initialDay: String, selectedDays: Set<String>, multiple: Bool,
+       minDay: String?, maxDay: String?, onSelect: @escaping (String) -> Void) {
+    self.initialDay = initialDay
+    self.selectedDays = selectedDays
+    self.multiple = multiple
+    self.minDay = minDay
+    self.maxDay = maxDay
+    self.onSelect = onSelect
+    let start = dayComponents(initialDay)
+    _year = State(initialValue: start?.year ?? Calendar.current.component(.year, from: Date()))
+    _month = State(initialValue: start?.month ?? Calendar.current.component(.month, from: Date()))
   }
-  private func keyFor(_ date: Date) -> String {
-    let components = calendar.dateComponents([.year, .month, .day], from: date)
-    return dayKey(components.year ?? 2000, components.month ?? 1, components.day ?? 1)
+
+  private func monthName(_ value: Int) -> String {
+    let symbols = DateFormatter().monthSymbols
+    return symbols.indices.contains(value - 1) ? symbols[value - 1] : String(value)
   }
-  private var lowerBound: Date { dateFor(minDay ?? "1900-01-01") ?? Date.distantPast }
-  private var upperBound: Date {
-    let end = dateFor(maxDay ?? "2100-12-31") ?? Date.distantFuture
-    return max(lowerBound, end)
+
+  private var today: String {
+    let components = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+    return dayKey(components.year ?? 0, components.month ?? 0, components.day ?? 0)
   }
-  private var dateSelection: Binding<Date> {
-    Binding(get: {
-      dateFor(selectedDays.sorted().first ?? initialDay) ?? Date()
-    }, set: { next in
-      onChange([keyFor(next)])
-    })
+
+  private var firstMonth: String { max("1900-01", String(minDay?.prefix(7) ?? "1900-01")) }
+  private var lastMonth: String { min("2100-12", String(maxDay?.prefix(7) ?? "2100-12")) }
+  private var displayedMonth: String { String(format: "%04d-%02d", year, month) }
+  private var allowedYears: [Int] {
+    let lower = max(1900, Int(firstMonth.prefix(4)) ?? 1900)
+    let upper = min(2100, Int(lastMonth.prefix(4)) ?? 2100)
+    return lower <= upper ? Array(lower...upper) : [year]
   }
-  private var multipleSelection: Binding<Set<DateComponents>> {
-    Binding(get: {
-      Set(selectedDays.compactMap(validDay))
-    }, set: { values in
-      let keys = values.compactMap { value -> String? in
-        guard let year = value.year, let month = value.month,
-          let day = value.day else { return nil }
-        return dayKey(year, month, day)
-      }
-      onChange(keys.sorted())
-    })
+  private var allowedMonths: [Int] {
+    let result = (1...12).filter { value in
+      let key = String(format: "%04d-%02d", year, value)
+      return key >= firstMonth && key <= lastMonth
+    }
+    return result.isEmpty ? [month] : result
+  }
+  private func canStepMonth(_ delta: Int) -> Bool {
+    let next = year * 12 + month - 1 + delta
+    let key = String(format: "%04d-%02d", next / 12, next % 12 + 1)
+    return key >= firstMonth && key <= lastMonth
+  }
+  private func clampDisplayedMonth() {
+    let destination = displayedMonth < firstMonth ? firstMonth :
+      displayedMonth > lastMonth ? lastMonth : displayedMonth
+    if destination != displayedMonth {
+      year = Int(destination.prefix(4)) ?? year
+      month = Int(destination.suffix(2)) ?? month
+    }
+  }
+
+  // The same 42 concrete ISO dates appear in both the native and fallback
+  // calendars. Adjacent-month cells are muted, not missing blank holes.
+  private var cells: [String] {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+    calendar.firstWeekday = 2
+    guard let first = calendar.date(from: DateComponents(year: year, month: month, day: 1))
+    else { return [] }
+    let offset = (calendar.component(.weekday, from: first) + 5) % 7
+    guard let start = calendar.date(byAdding: .day, value: -offset, to: first)
+    else { return [] }
+    return (0..<42).compactMap { index in
+      guard let date = calendar.date(byAdding: .day, value: index, to: start)
+      else { return nil }
+      let components = calendar.dateComponents([.year, .month, .day], from: date)
+      return dayKey(components.year ?? year, components.month ?? month, components.day ?? 1)
+    }
+  }
+
+  private func stepMonth(_ delta: Int) {
+    let next = year * 12 + month - 1 + delta
+    guard canStepMonth(delta) else { return }
+    year = next / 12
+    month = next % 12 + 1
   }
 
   var body: some View {
-    Group {
-      if multiple {
-        MultiDatePicker("Select dates", selection: multipleSelection,
-          in: lowerBound..<(calendar.date(byAdding: .day, value: 1, to: upperBound) ?? upperBound.addingTimeInterval(86400)))
-          .labelsHidden()
+    VStack(spacing: 6) {
+      HStack(spacing: 0) {
+        Button {
+          choosingMonth.toggle()
+        } label: {
+          HStack(spacing: 7) {
+            Text("\(monthName(month)) \(year)")
+              .font(.system(size: 18, weight: .semibold))
+              .foregroundStyle(Color.primary)
+            Image(systemName: choosingMonth ? "chevron.up" : "chevron.down")
+              .foregroundStyle(accent)
+          }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Choose month and year")
+        Spacer(minLength: 8)
+        if choosingMonth {
+          Button("Done") { choosingMonth = false }
+            .font(.system(size: 16, weight: .medium))
+            .foregroundStyle(accent)
+        } else {
+          Button { stepMonth(-1) } label: {
+            Image(systemName: "chevron.left").foregroundStyle(accent).frame(width: 44, height: 44)
+          }
+          .disabled(!canStepMonth(-1))
+          .accessibilityLabel("Previous month")
+          Button { stepMonth(1) } label: {
+            Image(systemName: "chevron.right").foregroundStyle(accent).frame(width: 44, height: 44)
+          }
+          .disabled(!canStepMonth(1))
+          .accessibilityLabel("Next month")
+        }
+      }
+      .frame(height: 46)
+
+      if choosingMonth {
+        HStack(spacing: 0) {
+          Picker("Month", selection: $month) {
+            ForEach(allowedMonths, id: \.self) { value in
+              Text(monthName(value)).tag(value)
+            }
+          }
+          Picker("Year", selection: $year) {
+            ForEach(allowedYears, id: \.self) { value in
+              Text(String(value)).tag(value)
+            }
+          }
+        }
+        .pickerStyle(.wheel)
+        .frame(height: 250)
+        .clipped()
       } else {
-        DatePicker("Select date", selection: dateSelection,
-          in: lowerBound...upperBound, displayedComponents: [.date])
-          .datePickerStyle(.graphical)
-          .labelsHidden()
+        HStack(spacing: 0) {
+          ForEach(weekdays, id: \.self) { weekday in
+            Text(weekday)
+              .font(.system(size: 11, weight: .medium))
+              .foregroundStyle(Color.secondary)
+              .frame(maxWidth: .infinity)
+          }
+        }
+        .frame(height: 28)
+
+        LazyVGrid(columns: columns, spacing: 0) {
+          ForEach(cells, id: \.self) { identifier in
+            let day = Int(identifier.suffix(2)) ?? 1
+            let outside = String(identifier.prefix(7)) != displayedMonth
+            let isSelected = selectedDays.contains(identifier)
+            let isToday = identifier == today
+            let unavailable = identifier < "1900-01-01" || identifier > "2100-12-31" ||
+              (minDay.map { identifier < $0 } ?? false) ||
+              (maxDay.map { identifier > $0 } ?? false)
+            Button {
+              if outside, let date = dayComponents(identifier) {
+                year = date.year ?? year
+                month = date.month ?? month
+              }
+              onSelect(identifier)
+            } label: {
+              Text(String(day))
+                .font(.system(size: 16, weight: isSelected ? .semibold : .regular))
+                .foregroundStyle(isSelected ? Color.white :
+                  isToday ? accent : outside ? Color.secondary : Color.primary)
+                .frame(width: 40, height: 40)
+                .background {
+                  if isSelected { Circle().fill(accent) }
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(unavailable)
+            .opacity(unavailable ? 0.35 : 1)
+            .accessibilityLabel(isToday ? "Today, " + identifier : identifier)
+            .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+          }
+        }
+      }
+      Spacer(minLength: 0)
+    }
+    .padding(.horizontal, 5)
+    .onChange(of: year) { _, _ in clampDisplayedMonth() }
+    .onChange(of: month) { _, _ in clampDisplayedMonth() }
+    .onChange(of: initialDay) { _, newValue in
+      if let date = dayComponents(newValue) {
+        year = date.year ?? year
+        month = date.month ?? month
       }
     }
   }
@@ -116,7 +264,7 @@ public final class FitmacrosCalendarView: ExpoView {
   private var multiple = false
   private var minDay: String? = nil
   private var maxDay: String? = nil
-  private var hostingController: UIHostingController<SystemCalendar>!
+  private var hostingController: UIHostingController<NativeCalendarGrid>!
 
   public required init(appContext: AppContext? = nil) {
     super.init(appContext: appContext)
@@ -132,51 +280,67 @@ public final class FitmacrosCalendarView: ExpoView {
     ])
   }
 
-  private func nativeContent() -> SystemCalendar {
-    SystemCalendar(initialDay: initialDay, selectedDays: selected, multiple: multiple,
+  private func nativeContent() -> NativeCalendarGrid {
+    NativeCalendarGrid(initialDay: initialDay, selectedDays: selected, multiple: multiple,
       minDay: minDay, maxDay: maxDay,
-      onChange: { [weak self] days in self?.selectDays(days) })
+      onSelect: { [weak self] day in self?.selectDay(day) })
   }
-  private func render() { hostingController?.rootView = nativeContent() }
+
+  private func render() {
+    hostingController?.rootView = nativeContent()
+  }
 
   func setInitialDay(_ value: String) {
-    guard !initialSet, validDay(value) != nil else { return }
+    guard !initialSet, dayComponents(value) != nil else { return }
     initialSet = true
     initialDay = value
     render()
   }
+
   func setMinDay(_ value: String?) {
-    let next = value.flatMap { validDay($0) != nil ? $0 : nil }
+    let next = value.flatMap { dayComponents($0) != nil ? $0 : nil }
     guard minDay != next else { return }
     minDay = next
     render()
   }
+
   func setMaxDay(_ value: String?) {
-    let next = value.flatMap { validDay($0) != nil ? $0 : nil }
+    let next = value.flatMap { dayComponents($0) != nil ? $0 : nil }
     guard maxDay != next else { return }
     maxDay = next
     render()
   }
+
   func setMultiple(_ value: Bool) {
     guard multiple != value else { return }
     multiple = value
-    if !multiple && selected.count > 1 { selected = Set(selected.sorted().prefix(1)) }
+    if !multiple, selected.count > 1 { selected = Set(selected.sorted().prefix(1)) }
     render()
   }
+
   func setDates(_ values: [String]) {
-    let next = Set(values.filter { isAllowed($0) })
+    let next = Set(values.filter { value in
+      dayComponents(value) != nil &&
+        value >= "1900-01-01" && value <= "2100-12-31" &&
+        (minDay.map { value >= $0 } ?? true) &&
+        (maxDay.map { value <= $0 } ?? true)
+    })
     guard next != selected else { return }
     selected = next
     render()
   }
-  private func isAllowed(_ day: String) -> Bool {
-    validDay(day) != nil && day >= "1900-01-01" && day <= "2100-12-31" &&
-      (minDay.map { day >= $0 } ?? true) && (maxDay.map { day <= $0 } ?? true)
-  }
-  private func selectDays(_ days: [String]) {
-    let next = Set(days.filter(isAllowed))
-    guard next != selected else { return }
-    selected = multiple ? next : Set(next.sorted().prefix(1))
+
+  private func selectDay(_ day: String) {
+    guard dayComponents(day) != nil,
+      day >= "1900-01-01", day <= "2100-12-31",
+      (minDay.map { day >= $0 } ?? true),
+      (maxDay.map { day <= $0 } ?? true) else { return }
+    if multiple {
+      if selected.contains(day) { selected.remove(day) }
+      else { selected.insert(day) }
+    } else {
+      selected = [day]
+    }
     render()
     onDatesChange(["dates": selected.sorted()])
   }

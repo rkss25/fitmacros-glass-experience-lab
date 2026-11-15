@@ -1,48 +1,42 @@
 ---
 name: fitmacros-development-alignment
-description: "Lab-specific architecture and scope prerequisite shared by the two unchanged upstream GitHub delivery workflows."
+description: Shared Lab prerequisite for both exact-copied upstream GitHub workflows; reconcile source and architecture without importing production Preview rules.
 ---
 
-# Development alignment — current native iOS Lab
+## Current architectural authority (11 November 2026)
 
-## Authority and provenance
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
 
-Read AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md and docs/ACTIVE_ENGINEERING_CONTRACT.md first. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical only where it conflicts. Workflow A is the default and Workflow B requires explicit user selection; preserve both exact upstream skills.
+# Glass Lab development alignment
 
 ## Trigger
-
-Before any feature implementation, bug fix, repository cleanup or governance change.
+Before any implementation, bug fix, architecture or governance change. This shared prerequisite serves both unchanged canonical workflows and is NOT another release method.
 
 ## Prerequisites
-
-Read docs/dev-rule/engineering-constitution.md, AGENTS.md, docs/ARCHITECTURE.md, docs/IMPLEMENTATION_PRESERVATION_REGISTER.md and relevant .agents/skills; pin current GitHub main.
+Read `docs/dev-rule/engineering-constitution.md`, `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `AGENTS.md` and the explicit user ticket. Pin live Glass Lab `main`.
 
 ## Procedure
-
-1. Declare scope, base SHA, canonical owner, all equivalent consumers and protected product functionality.
-2. Confirm native iOS-only Expo SDK 58 + React Native and real SwiftUI/UIKit, with shared TypeScript business/domain state. No web/Android/PWA fallback or Vercel work.
-3. Search before create: reuse the native tabs, native segmented owner, native calendar modules, logging/provider state and existing action/persistence contracts.
-4. For an actual bug, reproduce and trace root cause before editing. Avoid stacked JS/native feedback or parallel modal/list/button renderers.
-5. Use Superpowers methodology when accessible; use Context7 for version-matched framework APIs, official Apple documentation for system semantics, and Figma only when a specific approved accessible file/node is provided. State integration unavailability truthfully.
-6. Separate source checks from executed TypeScript/lint/tests, Expo iOS JS bundle, CocoaPods, Swift/Xcode, device, a11y and user visual acceptance.
-7. Follow one existing upstream release skill: github-direct-main-delivery by default (Workflow A); github-connected-local-delivery only with explicit Workflow B opt-in.
+1. Identify repository, base SHA, approved scope and protected areas.
+2. Declare responsibility, canonical owner, relevant consumers, any equivalent implementations, architectural layer and migration obligation.
+3. Search-before-create; favor single responsibility-based shared ownership with migrated in-scope consumers.
+4. Preserve Lab UI contracts, product/domain and data semantics; do not copy production-only Modernization Preview constraints.
+5. Distinguish SOURCE CHECK, EXECUTED TEST, CI, DEPLOYMENT, NATIVE, USER REVIEW statuses; unrun tests are NOT TESTED.
+6. Route publication to exactly one explicitly selected canonical skill: `../github-direct-main-delivery/SKILL.md` by default (A), or `../github-connected-local-delivery/SKILL.md` only if the user selected B. Never switch automatically.
 
 ## Output
-
-Pinned baseline, source/consumer map, bounded implementation plan, API/provenance notes and validation gates.
+Pinned baseline, ownership matrix, exact bounded paths and validation plan.
 
 ## Acceptance
-
-No parallel owner, invented native API, Figma approval claim, production write, fallback revival or false runtime PASS.
+No competing source owner, speculative feature change, false evidence claim or workflow change.
 
 ## Recovery
-
-On a failed gate or moved main, stop the unsafe publication and re-pin actual source; retain the exact candidate for investigation.
+Stop if live `main` changes; inspect/reconcile newer valid work and rebuild from its source.
 
 ## Anti-pattern
-
-Importing old Phase 6 'authoritative' fallback or menu geometry requirements, automatically changing workflow, or inventing a second specialist review.
+No shell Git clone prerequisite for Workflow A, Vercel Sandbox, PR, branch, production migration rule, force push or automatic Workflow B fallback. Explicitly selected B follows its own local Git checkout requirements.
 
 ## Example
+A governance change identifies its validators and consumers, changes only those paths, verifies candidate diff, then follows the user-selected canonical workflow (A by default, B only by explicit request).
 
-For a native form inconsistency, map every consumer, verify Expo SDK 58 Host/Picker API, identify the single owner, and test the native result before declaring acceptance.
+## Phase 6 shared responsibility guard — 13 November 2026
+Current owner register and [41-ID source/acceptance matrix](../../../docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md) are authoritative over historical design checkpoints. Single shared `ConfirmationActions` + existing `createSubmissionGate` serve Clear/Delete/Discard. Single active Settings via `app/settings-hub.tsx` + `MoreSheetContent` and native/fallback grouped page renderers replaces dormant MoreSheet presentation branches. Source consolidation does not imply a real Swift/iPhone/web/Android accessibility or user visual PASS. Preserve Workflow A canonical upstream skill byte-for-byte.

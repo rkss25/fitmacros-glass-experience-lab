@@ -1,47 +1,39 @@
 ---
 name: native-integrations
-description: "Use for Expo local native modules, SwiftUI/UIKit bridges, camera/voice, native permissions and device-lifecycle integration."
+description: "Use when implementing camera, barcode decoding, HealthKit/Health Connect, IAP or native permissions."
 ---
 
-# Native integrations — iOS only
+## Current architectural authority (11 November 2026)
 
-## Authority and provenance
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
 
-Read AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md and docs/ACTIVE_ENGINEERING_CONTRACT.md first. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical only where it conflicts. Workflow A is the default and Workflow B requires explicit user selection; preserve both exact upstream skills.
+# Canonical native-integrations skill
+
+**Governing authority:** `docs/ACTIVE_ENGINEERING_CONTRACT.md`, root `AGENTS.md`, and current explicit user scope. Workflow A (`github-direct-main-delivery`) is the default; Workflow B (`github-connected-local-delivery`) is available only by explicit user selection. Never switch workflows automatically. Dated session locks/status reports are evidence, not independently active commands. Never create a Vercel Sandbox or modify `fitmacros-prod`. No `.claude` mirror exists; ChatGPT/Codex use `.agents/` directly.
 
 ## Trigger
-
-Changes to iOS native module registration, Swift/ObjC bridge, Podfile/podspec, Apple system control hosts, permissions, camera, speech or native lifecycle.
+Use when implementing camera, barcode decoding, HealthKit/Health Connect, IAP or native permissions.
 
 ## Prerequisites
-
-Pin current main and inspect affected app consumer, Expo module.config, podspec, Swift implementation, Podfile.lock and ios:prepare. Verify API signatures against installed Expo SDK 58 via Context7 and official Expo source; consult Apple documentation for SwiftUI/UIKit behavior. Xcode/macOS is required for a native PASS.
+Native dev build and device/simulator required for PASS; original Health specification controls imported metrics.
 
 ## Procedure
-
-1. Build a source-to-native chain: React Native caller, Expo API, autolinking metadata, podspec, Swift class and emitted event contract.
-2. Preserve use of local Expo module discovery and actual CocoaPods linking. Do not hand-invent Podfile.lock content or regenerate the tracked ios project without authorization.
-3. Use genuine Apple controls for native interaction; keep native material/animation/gesture in SwiftUI/UIKit and shared domain/state in TypeScript.
-4. Preserve denied, restricted, canceled, backgrounded and unavailable paths for camera, image picker and voice. Avoid duplicate deliveries or stale async results.
-5. Run ios:prepare and Swift/Xcode build only in a suitable macOS environment. Separately check installed development client, permission prompts, recovery and VoiceOver on device.
-6. Keep Android, web and fallback implementation deferred. Do not add production entitlements, billing integrations or store release.
+1. Define typed platform adapter and supported permission-denied/restricted/unavailable states.
+2. Use HealthKit/Health Connect read-only for steps/workouts/duration/active energy/weight; weight becomes check-in observation.
+3. Isolate camera/billing/provider bridges and never call native-only module unguarded on web.
+4. Capture actual development build, permission flow, foreground/background and native device logs.
 
 ## Output
-
-Exact APIs with sources, native module linking trace, affected source list, failure modes and a per-gate verification report.
+Platform config, permission contract, real device evidence and limitations.
 
 ## Acceptance
-
-No invented API, no Podfile.lock fabrication, no broken business workflow and no native-linking PASS without actual CocoaPods/Xcode evidence.
+No misleading PASS if only web build; no extra Health imports or paid provider changes.
 
 ## Recovery
-
-If native linkage is missing, report the exact unsatisfied pod/module step and preserve feature state; do not replace multi-date behavior with custom RN calendar.
+Feature-detect native unavailable, surface graceful fallback and log exact simulator blocker.
 
 ## Anti-pattern
-
-Assuming that an iOS JS bundle or source grep proves native module registration, or treating Android Health Connect as an active iOS task.
+No production entitlements, unsupported Expo Go assumptions or premature store release.
 
 ## Example
-
-FitmacrosCalendar registration requires expo-module.config.json, a matching .podspec/Swift class, pod install and a successful Xcode build before the native calendar is accepted.
+Android deny Health Connect still permits manual food logging and Burn estimate display.

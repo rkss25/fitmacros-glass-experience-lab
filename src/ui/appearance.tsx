@@ -13,7 +13,7 @@ const AppearanceContext=createContext<AppearanceState|null>(null);
 /** Lab-only, persistent preference. Never writes to the user's demo nutrition domain. */
 export function AppearanceProvider({children}:{children:React.ReactNode}){
  const system=useColorScheme();
- const [mode,setPreference]=useState<AppearanceMode>('system');
+ const [mode,setPreference]=useState<AppearanceMode>('light');
  const [hydrated,setHydrated]=useState(false);
  const isDark=mode==='dark'||(mode==='system'&&system==='dark');
  useEffect(()=>{

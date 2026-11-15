@@ -1,47 +1,39 @@
 ---
 name: fitmacros-incremental-delivery
-description: "Safe scoped implementation and evidence prerequisite for the two existing unchanged GitHub workflows."
+description: Shared Lab prerequisite for safe scoped implementation under exactly one user-selected upstream delivery skill (A default; B explicit opt-in).
 ---
 
-# Coherent implementation and delivery
+## Current architectural authority (11 November 2026)
 
-## Authority and provenance
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
 
-Read AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md and docs/ACTIVE_ENGINEERING_CONTRACT.md first. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical only where it conflicts. Workflow A is the default and Workflow B requires explicit user selection; preserve both exact upstream skills.
+# Glass Lab incremental delivery
 
 ## Trigger
-
-After scope and ownership are established, for an authorized implementation, test or documentation correction.
+For explicitly authorized implementation after the development-alignment prerequisite.
 
 ## Prerequisites
-
-Read docs/ACTIVE_ENGINEERING_CONTRACT.md, docs/DEVELOPMENT_WORKFLOWS.md, docs/QUALITY_GATES.md and the selected upstream skill: github-direct-main-delivery by default (A), github-connected-local-delivery only on explicit user request (B).
+Read `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/dev-rule/engineering-constitution.md`, `../fitmacros-development-alignment/SKILL.md` and the selected unchanged canonical skill: `../github-direct-main-delivery/SKILL.md` by default (A) or `../github-connected-local-delivery/SKILL.md` only when explicitly requested (B).
 
 ## Procedure
-
-1. Pin latest main for Workflow A; inspect actual local checkout and origin for explicitly selected Workflow B.
-2. Design a minimal change with identified consumer impact, rollback path and appropriate meaningful regression tests. Preserve features and source authority.
-3. Build one complete candidate; avoid incremental edits to main or accumulating multiple speculative visual implementation paths.
-4. Run every available relevant source gate and review the full diff. Mark gates NOT TESTED when the execution environment is unavailable and block publication for known mandatory failures.
-5. For A, create blobs/tree and one detached commit, recheck main, update once using guarded non-force semantics, and verify exact resulting SHA. For B, follow the unchanged local-Git skill. Never automatically switch.
-6. Update the relevant docs/CURRENT_STATE.md, docs/HANDOFF.md and design/owner or decision records when their source truth changes.
+1. Reconcile complete relevant source under the selected skill: pin current GitHub `main` for A, or inspect the user's real local checkout plus live `origin/main` for explicitly selected B.
+2. Make only approved changes; preserve existing shared owner, consumers and unrelated Lab application behavior.
+3. Review exact file list and negative assertions for unwanted design, source, generated artifacts and schema drift.
+4. Run executable tests if a suitable execution environment exists. Do not report unrun local npm tests as PASS.
+5. Follow ONLY the selected upstream canonical skill: A uses complete Git blobs/tree, detached candidate, concurrency check and ONE guarded non-force ref update; explicitly selected B preserves local changes, validates locally and uses one safe ordinary non-force Git push. Never activate both or switch automatically.
+6. Report GitHub CI, existing Vercel deployment, native QA and user approval separately.
 
 ## Output
-
-Exact changes, confirmed source/gate results, remaining defects and published SHA or blocked-candidate reference.
+Proposed changes, owners, actual validation evidence and publication record.
 
 ## Acceptance
-
-One traceable authorized delivery, no production or Vercel deployment, no false native or user acceptance claims.
+Bounded, verified single safe commit to `main` through exactly the authorized workflow, without PR/branch, force push or product regressions.
 
 ## Recovery
-
-On mandatory failure, leave main untouched; investigate and repair candidate. On a moved head, rebuild against newer validated state.
+On a moved HEAD or known mandatory failure, halt publication; preserve newer valid source and revalidate.
 
 ## Anti-pattern
-
-Creating a new release workflow or GitHub Actions, PR/branch for default A, force-update, auto-B fallback or source-only claims of finished native UX.
+Do not define a third GitHub release method, demand a git clone for A, automatically activate Workflow B, or substitute sandbox development. B needs explicit user selection.
 
 ## Example
-
-A documentation/skill change is committed only after its complete candidate is compared to the pinned base and all available governance/source checks are reviewed.
+A governance-only correction updates agent routing and validators without touching app code and delivers via default A's guarded Git-object transaction, unless the user explicitly selected B's safe local-Git delivery.

@@ -1,47 +1,50 @@
 ---
 name: visual-accessibility-functional-qa
-description: "Use to verify iOS function, visual consistency, interaction ownership, accessibility, and reproducible defects."
+description: "Use after UI work or before release, independently from the maker."
 ---
 
-# Native iOS independent quality review
+> **14 NOV 2026 LATEST EXPLICIT USER NAVIGATION:** Exactly three regular destinations **Logs, Insights, Library** plus one visually separate, untinted native system `prominent` Plus (iOS 27; no overlapping overlay). Fallback is a three-route capsule plus separate neutral Plus. **Outlook is not a main tab**; the existing Simulator is under Insights as `Insights | Simulator` section tabs (one shared `SegmentedTabs` for metric detail and Insights, using real native `NativePeriodTabs` on iOS and the original sliding selector on web/Android). Preserve one projection/scenario/chart/PDF owner, full-page Plus logging, old `/outlook` redirect and existing `/simulator` route. All earlier four-main-tab or five-in-one source instructions below are **HISTORICAL / SUPERSEDED FOR NAVIGATION**. Do not change unrelated UI, domain, motion or claim device visual PASS. [Current decision](../../../docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+> **SHARED FIRST — segmented controls:** Both metric detail and Insights must consume the SAME `SegmentedTabs` renderer. Native iOS uses the genuine system `NativePeriodTabs`; web/Android/PWA retain the original detailed-metric sliding selector. Do not introduce another per-screen `MatteAction` row, animation or material. Verify both consumers together.
 
-## Authority and provenance
 
-Current authority: root AGENTS.md, docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md, docs/ACTIVE_ENGINEERING_CONTRACT.md and actual pinned source. The former docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical, not an active fallback or visual specification. Workflow A is the default; Workflow B requires explicit user selection. Both upstream GitHub skills are immutable.
+
+> **HISTORICAL 14 NOV SNAPSHOT — SUPERSEDED:** The former four-regular-tab plan predates the current three regular destinations plus separate Plus. See [historical checkpoint](../../../docs/NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
+
+
+
+> **HISTORICAL 13 NOV 2026 PHASES 1–6 SOURCE CHECKPOINT (NAV SUPERSEDED):** This Lab's latest corrective plan has one Apple-owned five-position `NativeTabs` bar (Logs, Insights, center Log, Library, Outlook) with no mounted detached Plus; real SwiftUI headers/native Menu, one shared `FixedModal`, date calendar, confirmation, list and text-action semantics; premium non-glass fallback shares functionality/structure and normal motion. Phase 4 date constraints/42-cell calendar/wheel, Phase 5 list-arrow/text feedback and Phase 6 audit/governance are tracked in [the current combined corrective record](../../../docs/IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) and [the 36-finding acceptance matrix](../../../docs/IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md). Historical four+detached Plus rules below are SUPERSEDED, not instructions. Do not claim Swift compilation, native rendering, device gestures, accessibility or user approval from source/web builds.
+
+> **13 Nov 2026 Phase 3 shared native-modal authority:** [Phase 3 implementation and pending iPhone checks](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE3_2026-11-13.md). `ModalPresentation.FixedModal` is the only Notifications/tasks fixed-sheet renderer; compact bodies measure intrinsic content under a viewport cap while full-height task forms still scroll. Fixed and Go to Date calendar floating headers reuse `ModalActionGlyph` and `HEADER_ACTION_SIZE` without changing native `GlassControl` material/feedback. One native `NativeValueMenu` within `MealChoiceField` owns Source/Destination trigger dimensions and selection; shared `ConfirmationActions` owns gated destructive actions with pending button behavior. Do not introduce per-screen modal/confirmation clones or treat web builds as Swift/UI visual PASS.
+
+> **HISTORICAL 13 NOV native correction (superseded by 14 Nov prominent Plus decision):** The latest source target is one authentic Apple-owned five-position `NativeTabs` bar (Logs / Insights / center Log action / Library / Outlook), with no overlapping floating Plus. Fallback shares five structural slots but not Apple glass imitation. Native menu SF icons are only semantic adapters, not glyph-identical Lucide assets; verify and seek explicit visual acceptance. Swift calendar day states, wheels/range, shared FixedModal Notifications, and NativeValueMenu/MealChoiceField require new iPhone build/evidence. See [Phase 1 corrective contract](../../../docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md). Do not infer device PASS from web source/build.
+
+> **13 Nov real-iPhone evidence gate:** The user's screenshots directly disprove source-only acceptance: native Plus overlays Outlook, Logs/Library selected tab treatments diverge, notification sheet differs from fixed-modal family, calendar today/selected colors are reversed, and Library secondary Plus is optically smaller than Back. Verify *rendered* size, layout, hitboxes, native Host ownership and first-tap paths—not just JSX size props or Vercel. Source corrections target Notification / Calendar / PageHeader; native rebuild and all screenshot rechecks still PENDING. See [current screenshot ledger](../../../docs/IPHONE_SCREENSHOT_COHERENCE_2026-11-13.md).
+
+# Visual / accessibility / functional QA: evidence first
+
+**Governing authority:** `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md`, `docs/QUALITY_GATES.md`, current source and explicit user acceptance. Workflow A is the default; Workflow B requires explicit selection.
 
 ## Trigger
-
-Every substantive UI, navigation, native bridge, modal, interaction, functional and accessibility corrective change.
-
-## Prerequisites
-
-Read docs/QUALITY_GATES.md, docs/IMPLEMENTATION_PRESERVATION_REGISTER.md, actual source and real reproduction steps. Distinguish source review by the implementer from a second independent review.
+After UI work or before release. Independently review if independent tester exists; otherwise label SAME-EXECUTOR.
 
 ## Procedure
-
-1. Reproduce defects first; capture actual screen, iOS build, selected state, device size, appearance and input sequence where available.
-2. Map canonical control owners and all affected consumers; check duplicate press feedback, native/JS gestures, transient overlays, safe areas, clipping, scrolling and keyboard lifecycle.
-3. Test protected food and logging paths, Copy/Move/Copy Day, 37 nutrients, data persistence, date integrity, Simulator/PDF, camera/voice and negative/error/cancel cases.
-4. Use meaningful domain and regression tests, not unapproved pixel, timing or JSX regex locks for unfinished visuals.
-5. Record separately SOURCE VERIFIED, TEST PASSED, IOS BUNDLE PASSED, SWIFT BUILD PASSED, DEVICE TESTED, ACCESSIBILITY VERIFIED and USER VISUALLY APPROVED; only mark a gate that actually ran.
-6. For native review, exercise Dynamic Type, VoiceOver, Reduce Motion/Transparency, dark/light, hit targets, rapid taps, focus and gesture cancellation on a real build.
+1. Validate actual data, actions, screens, keyboard/touch, console/a11y noise, focus, dynamic text, safe-area and dark/light. Native Liquid Glass evaluation requires a real iOS build/device.
+2. Compare structural/function parity and overall premium brand feeling. **Do not require matching system-native motion or fallback-glass optics**; verify intentional OS differences.
+3. Check genuine ordinary animations and tap feedback (fast tap, cancel, scroll, rapid taps), content transitions and reorder. Record sticky overlay/flicker with screenshot/video where available; a source regex cannot prove visual behavior.
+4. Preserve functional/domain/security tests and engineering build checks. During exploratory fallback restyling do NOT write new unit/snapshot tests fixing glow/radius/timing. Once user accepts stable design, propose targeted durable automation only when warranted.
+5. Report SOURCE, ACTUAL EXECUTED TEST, VERCEL, SWIFT, PHYSICAL IPHONE, ANDROID, BROWSER/PWA, A11Y, USER VISUAL ACCEPTANCE each separately as PASS, FAIL, NOT TESTED or PENDING. No fake second reviewer.
 
 ## Output
+Repro-based finding register with actual evidence, priority and owner. Do not edit good production logic to satisfy obsolete fallback visual assertions.
 
-Severity/owner/reproduction ledger, inspected code and consumers, checks with exact results, and deferred Xcode/iPhone evidence.
+## Phase 5 interaction reliability integration — 12 November 2026
+Inspect [Phase 5 findings and proof limits](../../../docs/PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md). Reuse the shared `interactionLifecycle.ts` AppState/blur recovery and `transparencyPreference.ts` accessibility store; do not reinstall listeners per control. The fallback tab capsule can animate, but its five transparent 44pt Pressables must remain fixed outside the transformed visual and keep semantic labels/selected state. Floating popups use title-only drag; anchored menus must be positioned before reveal; modals must recover translation and ignore stale closes. Log commits use the existing submission gate, preserving data semantics. These are SOURCE correctness improvements; do not claim real tap success, FPS or native accessibility before executing the final campaign. Preserve Apple's genuine SwiftUI/GlassView, all domain tests, ordinary shared screen transitions and the user's chosen development-first sequencing.
 
-## Acceptance
+## Phase 6 integrated verification campaign — 13 November 2026
+Use [the Phase 6 UI-001–UI-041 matrix](../../../docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md) as actual executable/native QA intake, not a claim that 41 findings were reproduced. For every item record current owner, observed browser/mobile/iOS evidence, functional test, screenshots/video and user decision independently. Priorities include quick action original icons, date current-vs-selected highlights, notification grouped rows/native detent, Copy Day meal selector alignment, multiple confirmations, 44pt modal X/Check/Plus, keyboard/cancellation, missing taps, popup jumping and dark/light visual structure. Compare Apple native system control *purpose*, not exact fallback optical physics. Preserve meaningful functional regression tests, and only create stable visual tests after explicit user acceptance.
 
-No fabricated visual PASS, no new console/a11y noise in touched scope and no unresolved regression disguised by a screenshot.
+## 13 November shared design consistency correction
+Read [latest 12-finding source/acceptance report](../../../docs/POST_PHASE6_UI_CONSISTENCY_CORRECTIVE_2026-11-13.md), then check **all consumers** rather than a single screenshot. A contextual popup menu is not a grouped Settings/Library page list: no row dividers unless genuine sections, while page lists keep separators. Every text-only action uses `MatteAction kind="text"` for an opacity-only foreground response, no gray/colored rectangular press fill; filled buttons/chips/selectable options stay their own roles. Do not introduce another action wrapper, tiny button role or one-off pressed color. List chevrons must remain visible under the shared pressed row in both palettes. Use `sharedMenuEstimatedHeight` for anchored popup geometry. Fallback month/year navigation uses `MonthYearWheelPicker` with two independent vertical snapping wheels and no year keyboard, whereas linked iOS uses its genuine UIKit calendar. Native iOS Library creation menu MUST reuse the exact same Lucide `Icon` definitions as its category rows; the action stays a SwiftUI `Menu` and native hosted custom content requires real iPhone testing. Always preserve original menu/actions/data and platform-native interactions. Source passing does **not** mean cross-platform visual parity or approval.
 
-## Recovery
-
-Preserve the failing reproduction, isolate the first broken ownership boundary, revert unsafe change and retest.
-
-## Anti-pattern
-
-Calling source assertions a native UI test, checking only a single screen, or signing off on another agent's undocumented claims.
-
-## Example
-
-A pressed row that hides its disclosure chevron needs actual dark/light and tap-state evidence before a shared renderer fix is approved.
+## 13 November NF corrective verification
+Use the [NF acceptance ledger](../../../docs/NATIVE_FIRST_NF_CORRECTIVE_LEDGER_2026-11-13.md). Exercise all confirmation consumers incl Library, Food Log, Demo Reset, rapid repeat/cancel; DOB on onboarding and Profile with actual ages 19/100 boundary; shared goal pace validity; 44pt targets; text-only controls with no filled feedback; native single-select vs multi-select VoiceOver; fallback month/year touch and mousewheel without stale selection. Confirm native Library menu icons and header capsule on a physical iPhone before closing risks; distinguish Vercel web READY, source validation, native build, OS device, user-approved layout. No new unapproved geometry snapshot tests.

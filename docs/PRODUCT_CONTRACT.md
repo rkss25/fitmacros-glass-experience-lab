@@ -1,6 +1,6 @@
 # Glass Lab — Product contract router
 
-> **Current visual/interaction authority (14 November 2026):** [Apple-standard native iOS reset](APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md). The [November 11 native-first shared-experience plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) is historical provenance, not live fallback design authority. Product/domain specifications remain protected.
+> **Current visual/interaction authority (11 November 2026):** [Native-first, shared premium fitmacros plan](NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md). Product/domain specifications remain protected; historical glass and fallback animation requirements must not be treated as current UX decisions.
 
 **Behavioral authority, not a UI theme or deployment approval.** Current user-approved product/domain requirements are separate from the Lab's actively reviewed interface. For visual/navigation/material rules use [active engineering](ACTIVE_ENGINEERING_CONTRACT.md), [shared UI contract](SHARED_UI_EXPERIENCE_CONTRACT.md) and the [latest decision-to-source preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). Older dated modal or styling reports are **historical**, not active implementation instructions.
 
@@ -21,6 +21,6 @@ Do not silently change nutrition snapshots, dated goals, weight observation rule
 
 ## Modal/navigation/appearance
 
-Current presentation and interaction requirements follow the **latest explicit approval, Apple-standard iOS policy and live source** described in [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). The earlier [modal presentation contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [October material/style report](GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md) remain source-history evidence only and cannot override FixedModal placement, tabs, native controls, blue accent or current motion.
+Current presentation and interaction requirements follow the **November 4 approved implementation** and live current source described in [preservation register](IMPLEMENTATION_PRESERVATION_REGISTER.md). The earlier [modal presentation contract](MODAL_PRESENTATION_CONTRACT_2026-10-22.md) and [October material/style report](GLASS_INTERACTION_THEME_CONSISTENCY_2026-10-24.md) remain source-history evidence only and cannot override FixedModal placement, tabs, native controls, blue accent or current motion.
 
-**Verification:** source review, executed tests, Expo iOS bundle, native Swift/Xcode build, physical iPhone, accessibility and user visual acceptance are separate evidence categories. Vercel/browser and fallback checks are deferred. A historical source approval is not a passed current device test.
+**Verification:** source review, actual tests, Vercel web build, native devices and user visual acceptance are separately reported. A historical source approval is not a passed current device test.

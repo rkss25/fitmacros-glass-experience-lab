@@ -3,10 +3,10 @@ import {type ViewStyle} from 'react-native';
 export const controlSizes={icon:44,taskAction:50,confirmation:48,field:54} as const;
 /** Existing restrained typography roles, shared without imposing numeric native SwiftUI fonts. */
 export const textRoles={
- pageRowLabel:{fontSize:17,fontWeight:'400' as const},
- pageRowSubtitle:{fontSize:13,lineHeight:18,fontWeight:'400' as const},
+ pageRowLabel:{fontSize:16,fontWeight:'400' as const},
+ pageRowSubtitle:{fontSize:13,lineHeight:18},
  contextualLabel:{fontSize:14.5,fontWeight:'400' as const},
- fieldLabel:{fontSize:15,fontWeight:'400' as const},
+ fieldLabel:{fontSize:15,fontWeight:'500' as const},
  confirmationBody:{fontSize:16,lineHeight:23,fontWeight:'400' as const},
  confirmationAction:{fontSize:16,fontWeight:'500' as const}
 } as const;

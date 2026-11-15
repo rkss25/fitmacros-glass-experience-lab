@@ -1,79 +1,29 @@
-# fitmacros Glass Experience Lab
+> **14 NOV 2026 LATEST USER-APPROVED NAVIGATION — overriding all earlier four-destination and five-in-one notes:** Bottom navigation is exactly **Logs | Insights | Library** with a visually separate neutral Plus. On iOS 27/Xcode 27, Plus is the genuine native system `prominent` trigger; fallback uses one three-destination capsule and its own neutral Plus. **Outlook is removed from the main tab bar**, and the existing Simulator is a second top-level content section under Insights, selected by **Insights | Simulator**. The single `SegmentedTabs` owner serves metric-details and Insights section tabs: genuine system segmented UI on native iOS and the existing detailed-view sliding selector on fallback. The existing Simulator engine, scenario state, chart, editor and PDF export are not duplicated. Old `/outlook` links redirect to `/insights?view=simulator`; the existing `/simulator` standalone route remains. No other app redesign. Device and user visual acceptance remain pending. [Current implementation and acceptance record](docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
+> **Canonical content-tab control:** Use `SegmentedTabs` for both metric detail and Insights/Simulator. Its native iOS renderer is the existing system `NativePeriodTabs`; its fallback renderer is the original metric-detail sliding selector. New screens must reuse it rather than introducing new segmented styles. [Current owner map](docs/INSIGHTS_SIMULATOR_NAVIGATION_2026-11-14.md).
 
-**Active target: native iOS only, with Apple's standard controls and system behavior** — React Native / Expo SDK 58 with real SwiftUI/UIKit Liquid Glass controls. Web/PWA/Android fallback and Vercel preview development are paused/disabled. Prior browser URLs are historical builds and are not evidence of the current app.
+> **HISTORICAL 14 NOV NAVIGATION SNAPSHOT — SUPERSEDED:** The former four-destination plus prominent-Log implementation preceded the approved removal of Outlook. Do not treat it as a current requirement. [Prior history](docs/NAV_PROMINENT_PLUS_AND_DATE_BLUE_2026-11-14.md).
 
-## Native iOS development
+> **HISTORICAL 13 NOV 2026 SOURCE CHECKPOINT — SUPERSEDED FOR NAVIGATION:** The live Lab uses a single native iOS five-position NativeTabs bar (Logs / Insights / center Log action / Library / Outlook), one shared header/menu/FixedModal/calendar/confirmation/control family and polished structurally matched fallback. Phase 4 normalized date bounds, 42 real calendar cells, wheel end-index and strict DOB dates; Phase 5 aligned grouped chevrons, text-action feedback and restrained typography; Phase 6 reconciled the 36-ID audit/governance. Historic four+detached "latest approved" claims below are **SUPERSEDED** and must not be followed. **NO native iPhone, Swift, VoiceOver or user visual PASS has been established.** Follow [combined phases and final gates](docs/IOS_NATIVE_CORRECTIVE_PHASES4_TO6_2026-11-13.md) and [36-finding source/device ledger](docs/IOS_NATIVE_CORRECTIVE_36_FINDINGS_2026-11-13.md).
 
-Use the existing iOS project, signing and native iOS build fixes. Do not run `expo prebuild --clean` or overwrite the existing native folder.
+> **13 November 2026 — Current Phase 3 native modal/form SOURCE checkpoint (device pending):** The existing `FixedModal` now measures intrinsically short Notifications bodies after an initial estimate, while full-height edit/Copy/Move sheets preserve scrolling. Fixed and calendar floating modals share one X/Check/Share/Erase glyph owner and canonical 44pt controls. The native Source/Destination SwiftUI trigger fills the 54pt field's inner height and shares text metrics; every destructive `ConfirmationActions` uses the existing single-submit gate with pending-action protection and reopening-state cleanup. No separate notification sheet or confirmation owner; calendar day-grid work remains Phase 4. Latest source [Phase 3 implementation and open iPhone QA](docs/IOS_NATIVE_CORRECTIVE_PHASE3_2026-11-13.md) supersedes contrary historical presentation claims. SOURCE or Vercel success is **not** native iOS visual/user acceptance.
 
-```sh
-npm install
-npm test
-npm run typecheck
-npm run lint
-npm run ios:bundle
-npm run ios:prepare
-npm run ios:bundle-script:verify
-```
+> **13 Nov 2026 — Current native corrective Phase 2 SOURCE checkpoint (not device approved):** Main and secondary headers share one 44pt action/glyph geometry owner. The native single-action SwiftUI Host now occupies only the visible capsule width, without an invisible four-action touch overlay; native first-paint menu registration uses layout effects. Real SwiftUI Liquid Glass, OS press/morph and native Menu remain authoritative; no visual acceptance until fresh iPhone evidence. Original Library Lucide artwork is preserved in lists/fallback; native Menu currently uses supported but not glyph-identical SF symbols, with exact fidelity still OPEN. Supersedes older contrary Phase 2/source-complete claims. See [Phase 2 scope, owners and native acceptance checks](docs/IOS_NATIVE_CORRECTIVE_PHASE2_2026-11-13.md).
 
-## Mac iPhone-install blocker: native bundle phase and Apple signing
+> **13 November 2026 active native iOS corrective (source-only):** Five-position genuine Apple `NativeTabs` with center Log action replaces the visually rejected four-tab + detached blue Plus overlay; web/Android share the five-position structure without faux glass. The native menu, calendar, Copy/Move field and Notifications receive shared-owner source corrections. This does **not** mean Xcode/iPhone visual acceptance. Follow [the current Phase 1 corrective and remaining verification gates](docs/IOS_NATIVE_CORRECTIVE_PHASE1_2026-11-13.md) instead of historical four+detached design descriptions.
 
-An earlier real-device build log showed **two separate failures**: Xcode rejected the
-Apple account or could not find a development provisioning profile for
-`app.fitmacros.lab`; after another attempt progressed through compiling/linking,
-the React Native bundle phase failed at an unquoted executable path inside
-`Micro SaaS`. The source plugin now normalizes both older inline commands
-and newer prebuild scripts with an unsafe `$REACT_NATIVE_XCODE_SCRIPT`
-invocation. `ios:prepare` runs a verification check after applying native
-mods. `npm test` includes a regression reproducing the failure under a
-directory containing spaces. This protects *source generation*, not signing.
+# fitmacros - Glass Experience Lab
 
-Do **not** run `expo prebuild --clean`: `ios/` is a tracked project containing
-native module and signing/build changes. If Expo says “Created native directory,”
-verify that you are working in the current Git checkout and that the native
-files are present before proceeding. There is no tracked npm lockfile: use
-`npm install`, not `npm ci`, until a real reproducible lock is created and
-verified.
+Expo SDK 58 / React Native isolated local-demo Lab. GitHub authority: `rkss25/fitmacros-glass-experience-lab/main`. It is NOT production `fitmacros-prod`.
 
-If Xcode reports an Apple account login or provisioning error, open
-`ios/fitmacrosLab.xcworkspace` in Xcode. Under **Xcode → Settings → Accounts**,
-sign into your Apple ID again. Select the `fitmacrosLab` application target,
-open **Signing & Capabilities**, choose your valid development **Team**, and
-enable **Automatically manage signing** for bundle identifier
-`app.fitmacros.lab`. Connect the unlocked/trusted iPhone with Developer Mode
-enabled. Signing certificates and Apple login sessions belong in your local
-Xcode keychain/Apple account, never in this repository. These account steps
-cannot be completed by a GitHub source commit.
+**Read [native-first Liquid Glass + shared premium experience master plan](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md) first.** Then [AGENTS](AGENTS.md), [engineering](docs/ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](docs/QUALITY_GATES.md) and [handoff](docs/HANDOFF.md).
 
-After the account/team is valid and the tracked native project is present,
-run the preparation and preflight checks above, then use
-`npx expo run:ios --device` on the Mac. A green bundle-script check
-does **not** certify iOS compilation, valid signing or installation; record
-the complete new Xcode error output if a different failure remains.
+**Direction:** same premium fitmacros layout/data/identity and purposeful non-glass motion on all platforms; iOS uses actual Apple system Liquid Glass and controls where appropriate; fallback remains polished but does NOT recreate Apple glass optical/feedback physics. Contextual menus are separate from grouped page lists. No unapproved fallback animation/geometry tests during exploratory development.
 
-Open the existing Xcode workspace and build/run on the intended iOS 27 device with Xcode 27. The iOS JS bundle is not a native Swift/Xcode compile or physical-device acceptance result. `npm run ios:prepare` requires a locally present `ios/` folder and CocoaPods.
+**Governance:** Workflow A is the default GitHub-direct guarded single-commit release; Workflow B requires explicit user selection and preserves local checkout rules. No GitHub Actions, branches/PRs/Vercel Sandbox or production edits. `npm run governance:verify`, `npm run agents:verify`, typecheck/lint, functional tests and web build where executable. Source checks and Vercel READY are NOT physical iOS validation.
 
-The bottom bar is **Logs | Insights | Library** with a genuinely separate native system-prominent Plus. Inside Insights, **Insights | Simulator** uses the existing Apple system segmented component also used by metric detail. The Plus opens a full page. Existing Simulator and 37 nutrient/logging capabilities remain preserved.
+Current [state](docs/CURRENT_STATE.md), [decisions](docs/DECISIONS.md), [cleanup/deletion ledger](docs/CLEANUP_LEDGER.md), [workflow instructions](docs/DEVELOPMENT_WORKFLOWS.md). Older dated correction instructions and archived [README](docs/archive/README_PRE_RECOVERY_2026-11-01.md) are historical only.
 
-The latest user direction retires custom date glass, selected-day styling, manual native spring physics and hardcoded iOS push timings. See [current Apple-default policy and open architecture gates](docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md). Native Shell and complex modal/form owners still require migration and actual Xcode/iPhone verification.
+**Current source readiness (13 November 2026):** [Phase 6 consolidated 41-finding audit and acceptance matrix](docs/PHASE6_ARCHITECTURE_INCONSISTENCY_ACCEPTANCE_2026-11-13.md). Phases 2–6 have source implementation/cleanup; final executed app/domain tests, iOS Swift build, browser/PWA/Android/iPhone, accessibility and user visual approval remain separately PENDING. [Current state](docs/CURRENT_STATE.md) and [handoff](docs/HANDOFF.md) are the authoritative continuation; historical documents do not set new approval gates.
 
-[Current cleanup inventory and issue register](docs/REPOSITORY_CLEANUP_2026-11-14.md) · [Current handoff](docs/HANDOFF.md). Historical cleanup notes are archived and are not active UI requirements.
+> **13 November post-Phase-6 corrective:** The [independent 12-finding design-consistency audit](docs/POST_PHASE6_UI_CONSISTENCY_CORRECTIVE_2026-11-13.md) is the newest source and consumer correction. Unsectioned contextual popup menus do NOT show page-list dividers; text-only actions use ONE shared foreground-opacity `MatteAction kind="text"` (no background fill); grouped-list chevrons stay visible on press; fallback month/year selections use ONE two-column vertical snap wheel instead of numeric typing; native Library menu icons use the same shared Lucide identities as its Library rows (SwiftUI menu runtime **not yet iPhone-verified**); anchored popup dimensions derive from a canonical shared row-height function. Do not create parallel controls or re-add fake fallback glass. The 41 original and 12 corrective issue IDs remain open for real screenshot/device/user acceptance. Follow all installed skills, including native-first/shared experience, design, audit and real QA, before publishing a guarded GitHub main commit.
 
-## AI-assisted engineering
-
-Start with [AGENTS.md](AGENTS.md) and the [development workflow](docs/DEVELOPMENT_WORKFLOWS.md). GitHub is the code source of truth; Superpowers supports planning and verification; Context7 can supply version-matched Expo/React Native documentation; Figma is used only for an accessible, user-approved reference and never to imitate Apple's system Liquid Glass. Actual tool availability and usage must be reported. The eight repository agents and twenty skills remain the canonical local instructions.
-
-## Design and engineering sources
-
-- [Active iOS-only execution contract](docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md)
-- [AGENTS instructions](AGENTS.md)
-- [Engineering contract](docs/ACTIVE_ENGINEERING_CONTRACT.md)
-- [Shared UI contract](docs/SHARED_UI_EXPERIENCE_CONTRACT.md)
-- [Implementation preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md)
-- [Historical native-first shared-experience audit](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md)
-- [Quality gates](docs/QUALITY_GATES.md)
-- [Workflow rules](.agents/skills/github-direct-main-delivery/SKILL.md)
-
-**Delivery governance:** **Workflow A is the default** direct-GitHub delivery path; **Workflow B requires explicit user selection** and follows [the connected-local delivery skill](.agents/skills/github-connected-local-delivery/SKILL.md). Neither workflow changes the iOS-only product scope.
-
-**Validation note:** actual Xcode/Swift compile, device interaction, accessibility and visual acceptance must be performed on a real native iOS build. This repository is an isolated Lab, not the production fitmacros application.

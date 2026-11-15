@@ -9,9 +9,10 @@ skills:
   - food-catalog-and-ai-boundaries
 ---
 
-## 14 November 2026 — current Apple-standard native iOS authority
+## 11 November 2026 - authoritative native-first shared-experience direction
 
-Native iOS is the **only active target** for this Lab: Expo SDK 58 / React Native with authentic SwiftUI/UIKit system controls, Liquid Glass and Apple-owned interaction feedback. Navigation is Logs | Insights | Library with one separate system-prominent Plus; Simulator is within Insights using the same native segmented owner as metric detail. Do not implement or validate web, Android, PWA or Vercel, customize Apple controls, invent fallback designs, or call unexecuted Xcode/iPhone/VoiceOver gates PASS. Follow `docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md`, `docs/IOS_ONLY_NATIVE_LIQUID_GLASS_2026-11-14.md`, `AGENTS.md`, and the preservation register. The former `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` remains historical provenance only where it conflicts.
+For every UI task, read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` and `docs/SHARED_UI_EXPERIENCE_CONTRACT.md` before following this role's older examples. One premium fitmacros design/function/structure and valuable non-glass screen/data motion across platforms; genuine standard Apple SwiftUI/UIKit Liquid Glass/system interactions on iOS; polished fallback **without** imitated Apple glass, halo/bloom or forced native timing. Floating contextual menus and page grouped lists are different roles. The latest user direction supersedes historical whole-glass fallback 1.13x / 190ms mandates and unapproved fallback snapshot/regex tests. Preserve functional/domain/safety tests; do not create permanent UI style locks every iteration. Native/device/user acceptance requires executed evidence, never a green web build. Current phase authorizes docs/skills and premature-test cleanup only, not full UI source migration.
+
 
 # 05-domain-data — Canonical Lab role
 

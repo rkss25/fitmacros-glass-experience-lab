@@ -8,7 +8,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const master='docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md';
+const master='docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md';
 const active=[
  'AGENTS.md','README.md',master,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
  'docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/PRODUCT_CONTRACT.md',
@@ -48,19 +48,16 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   try{return read(p)}catch(e){fail(p,'unreadable: '+e.message);return ''}};
  for(const path of [...active,...historicalSupersessions])src(path);
  const root=src(master);
- if(!root.includes('Apple-native-controls-first iOS experience')||
-  !root.includes('SwiftUI/UIKit')||
-  !root.includes('Logs | Insights | Library'))
-  fail(master,'current Apple-standard iOS policy or native navigation missing');
- if(!root.includes('NOT COMPLETE')||!root.includes('NOT TESTED'))
-  fail(master,'native P1 blockers or unexecuted acceptance gates missing');
+ if(!root.includes('One premium fitmacros identity')||!root.includes('Native iOS')||!root.includes('Fallback'))
+  fail(master,'premium cross-platform/native-first policy missing');
+ if(!root.includes('No routine visual-contract test')||!root.includes('Contextual')&& !root.includes('contextual'))
+  fail(master,'test-delock or contextual-menu separation missing');
  for(const p of active.filter(p=>p.endsWith('.md')&&p!==master)){
   const body=src(p);
-  if(!body.includes('APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md'))
-    fail(p,'missing current Apple-standard native authority pointer');
+  if(!body.includes('NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md')&&
+   p!=='docs/PRODUCT_CONTRACT.md')
+    fail(p,'missing current native-first authority pointer');
  }
- if(src('docs/PRODUCT_CONTRACT.md').includes('Current visual/interaction authority (11 November 2026)'))
-  fail('docs/PRODUCT_CONTRACT.md','superseded visual authority claim remains active');
  for(const p of active.filter(p=>p.endsWith('.md'))){
   const body=src(p);const links=/\[[^\]]*\]\(([^)]+)\)/g;
   let hit;
@@ -80,43 +77,29 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   !layout.includes('assets/nav/plus.png'))
   fail('app/(main)/_layout.ios.tsx','native three-tab capsule plus system-prominent Log trigger missing');
  const shell=src('src/ui/Shell.tsx');
- const nativeToolbar=src('src/ui/NativeMainToolbar.tsx');
- const nativeSheets=src('src/ui/ModalPresentation.tsx');
- const insights=src('app/(main)/insights/index.tsx');
+ const insights=src('app/(main)/insights.tsx');
  const simulator=src('app/simulator.tsx');
  const legacyOutlook=src('app/outlook.tsx');
  if(!insights.includes('<SegmentedTabs testID="insights-section-tabs"')||
   !src('app/metric.tsx').includes('<SegmentedTabs testID="metric-period-tabs"')||
   !src('src/ui/SegmentedTabs.tsx').includes('NativePeriodTabs')||
-  src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
+  !src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
   exists('src/ui/InsightsSectionTabs.tsx')||
   !insights.includes('<SimulatorPanel ref={simulator}/>')||
   !simulator.includes('export const SimulatorPanel=forwardRef')||
   !legacyOutlook.includes("view:'simulator'")||
   exists('app/(main)/outlook.tsx'))
   fail('app/(main)/insights.tsx','shared segmented selector, Insights Simulator integration or legacy Outlook redirect missing');
- if(!src('app/_layout.tsx').includes("Platform.OS!=='ios'")||
-  !src('app/(main)/_layout.tsx').includes('fallback tab navigator has been retired')||
-  shell.includes('function PersistentBottomNav')||shell.includes('function NavBar(')||
-  shell.includes('function DesktopSidebar')||shell.includes('isDesktopExperience')||
+ if(shell.includes("{route:'/log' as const")||
+  shell.includes("{route:'/outlook' as const")||
+  !shell.includes('testID="bottom-separated-log-action"')||
+  !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
+  shell.includes("nav.filter(item=>item.route!=='/log')")||
+  shell.includes('<NativeDetachedLogAction/>')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','iOS-only main shell includes a retired platform navigator or lost shared feedback');
- if(!shell.includes('NativeMainToolbar')||shell.includes('PersistentHeaderActions')||
-  !nativeToolbar.includes('Stack.Toolbar placement="right"')||
-  !nativeToolbar.includes('Stack.Toolbar.MenuAction')||
-  !nativeSheets.includes('presentationStyle="formSheet"')||
-  !nativeSheets.includes("presentationStyle={contentHeightHint!==undefined?'formSheet':'pageSheet'}")||
-  nativeSheets.includes('PanResponder.create('))
-  fail('src/ui/NativeMainToolbar.tsx','native navigation and sheet ownership regression');
- for(const name of ['today','insights','library']){
-  const layout=src('app/(main)/'+name+'/_layout.tsx');
-  if(!layout.includes('headerLargeTitle:true')||
-   !src('app/(main)/'+name+'/index.tsx').includes('<ScreenHeader'))
-    fail('app/(main)/'+name,'native tab stack/header missing');
- }
- if(!src('src/ui/NativeMainToolbar.tsx').includes('Stack.Toolbar')||
-  !src('src/ui/PageHeader.tsx').includes('Stack.Toolbar'))
-  fail('src/ui/NativeMainToolbar.tsx','native system toolbar owners not located');
+  fail('src/ui/Shell.tsx','fallback three-route capsule plus independent Log action or Widget Manager feedback missing');
+ if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
+  fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){
   const head=src(p).slice(0,750);
   if(!/HISTORICAL|SUPERSEDED/.test(head)||
@@ -129,11 +112,6 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   if(!src(p).includes('IMPLEMENTATION_PRESERVATION_REGISTER.md'))
    fail(p,'preservation register pointer missing');
  }
- const supported=JSON.parse(src('app.json')).expo;
- if(JSON.stringify(supported.platforms)!==JSON.stringify(['ios'])||supported.web||supported.android)
-  fail('app.json','non-iOS platform configuration is active');
- if(!src('vercel.json').includes('ignoreCommand'))
-  fail('vercel.json','web deployment skip not configured');
  const pkgString=src('package.json');
  let pkg;
  try{pkg=JSON.parse(pkgString)}catch(e){fail('package.json','invalid JSON');}
@@ -158,5 +136,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only Apple-standard authority, three tabs plus Plus, Insights Simulator, redirects and governance; native build/device NOT TESTED');
+ else console.log('PASS source-only three tabs and prominent Plus, Insights Simulator, redirect and governance; device pending; browser/device NOT TESTED');
 }

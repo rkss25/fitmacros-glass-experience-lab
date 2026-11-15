@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {monthCells} from '../../src/ui/monthCalendarMath';
+const src=(file:string)=>readFileSync(file,'utf8');
+test('FixedModal covers the mounted header from one point above its capsule, below safe area',()=>{
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const shell=src('src/ui/Shell.tsx');
+ const geometry=src('src/ui/headerMaterialMath.ts');
+ assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
+ assert.match(modal,/maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
+ assert.match(geometry,/headerPillTop-1/);
+ assert.match(geometry,/useSyncExternalStore\(subscribeHeaderPill,currentHeaderPill/);
+ assert.match(shell,/onLayout=\{event=>publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)\}/);
+ assert.match(geometry,/Math.max\(safeTop\+8,headerPillTop-1\)/);
+ assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
+ assert.doesNotMatch(modal,/setFixedModalHeaderHidden|chromeToken/);
+ assert.doesNotMatch(shell,/useFixedModalHeaderHidden|fixedModalHeaderHidden/);
+ assert.match(modal,/scrollContent\?<ScrollView/);
+ assert.match(modal,/borderCurve:'continuous'/);
+});
+test('Go to Date alone uses a content-sized calendar floating sheet; all Copy and Move tasks use FixedModal',()=>{
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const nativeTabs=src('app/(main)/_layout.ios.tsx');
+ const chrome=src('src/ui/modalChromeVisibility.ts');
+ const go=src('src/ui/GoToDateSheet.tsx');
+ assert.match(modal,/variant\?:'default'\|'calendar'/);
+ assert.match(modal,/const calendarMaxHeight=Math\.max/);
+ assert.match(modal,/width:calendarWidth,maxHeight:calendarMaxHeight/);
+ assert.match(modal,/<View testID="go-to-date-calendar-content">\{children\}<\/View>/);
+ assert.doesNotMatch(modal,/bottom-task-scroll-content|height:taskHeight/);
+ assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
+ assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
+ assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd/);
+ assert.match(nativeTabs,/hidden=\{taskPresented\}/);
+ assert.match(chrome,/useBottomTaskTabHidden/);
+ for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
+  assert.match(src(file),/<FixedModal scrollToEndSignal=\{scrollRequest\}/);
+  assert.doesNotMatch(src(file),/<FloatingModal/);
+ }
+ for(const month of ['2021-02','2026-10','2026-11','2026-12'])
+  assert.equal(monthCells(month).length,42);
+});
+test('Total is inline and uses the same Logs nutrient strip',()=>{
+ const sum=src('src/ui/LogTaskSummary.tsx');
+ assert.match(sum,/<NutrientStrip nutrients=\{logTaskNutrients\(entries\)\}/);
+ assert.match(sum,/<LogTaskSourceDetails entries=\{entries\}/);
+ assert.match(sum,/const \[expanded,setExpanded\]=useState\(false\)/);
+ assert.match(sum,/borderColor:colors.line,borderRadius:radii.field/);
+ assert.match(sum,/onExpand\?:\(\)=>void/);
+});

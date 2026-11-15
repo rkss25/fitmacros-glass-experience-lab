@@ -1,6 +1,6 @@
 import React from 'react';
 import {Platform} from 'react-native';
-import {Stack,ThemeProvider,DarkTheme,DefaultTheme} from 'expo-router';
+import {Stack} from 'expo-router';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {StatusBar} from 'expo-status-bar';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
@@ -14,9 +14,7 @@ import {transitions} from '../src/ui/interactionMotion';
 function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
-  <ThemeProvider value={isDark?DarkTheme:DefaultTheme}><Stack screenOptions={{headerShown:true}}>
-   <Stack.Screen name="index" options={{headerShown:false}}/>
-   <Stack.Screen name="onboarding" options={{headerShown:false}}/>
+  <Stack screenOptions={{headerShown:false,animation:Platform.OS==='ios'?'none':'fade'}}>
    <Stack.Screen name="(main)" options={{headerShown:false}}/>
    <Stack.Screen name="metric" options={transitions.detailPage}/>
    <Stack.Screen name="food-log" options={transitions.detailPage}/>
@@ -33,13 +31,11 @@ function Routes(){
    <Stack.Screen name="pages" options={transitions.detailPage}/>
    <Stack.Screen name="resources" options={transitions.detailPage}/>
    <Stack.Screen name="about" options={transitions.detailPage}/>
-  </Stack></ThemeProvider>
+  </Stack>
  </NavMotionProvider></LoggingProvider></DemoProvider>;
 }
-/** Native iOS is the only active app. No web/Android presentation is mounted. */
 export default function RootLayout(){
- if(Platform.OS!=='ios')throw new Error('Glass Lab is currently native iOS-only. Use the Expo/Xcode iOS target.');
- return <SafeAreaProvider><GestureHandlerRootView style={{flex:1}}>
-  <AppearanceProvider><Routes/></AppearanceProvider>
- </GestureHandlerRootView></SafeAreaProvider>;
+ return <SafeAreaProvider>{Platform.OS==='ios'?
+  <GestureHandlerRootView style={{flex:1}}><AppearanceProvider><Routes/></AppearanceProvider></GestureHandlerRootView>:
+  <AppearanceProvider><Routes/></AppearanceProvider>}</SafeAreaProvider>;
 }

@@ -1,13 +1,11 @@
 ---
 name: incident-debug-and-recovery
-description: "Use on native iOS UX faults, failed source/build gates or unexpected Lab regressions."
+description: "Use on broken web/native UX, failed CI or unexpected production-like incident."
 ---
 
-> **Current authority:** Follow docs/APPLE_STANDARD_NATIVE_IOS_RESET_2026-11-14.md, AGENTS.md and pinned native iOS source. docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md is historical where conflicting. Preserve the domain expertise below; no current web/Android/PWA/fallback or Vercel work.
+## Current architectural authority (11 November 2026)
 
-## Historical architectural context (11 November 2026; superseded by current Apple iOS policy)
-
-The earlier `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is retained for provenance only; do not follow its cross-platform visual requirements. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
+Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
 
 # Canonical incident-debug-and-recovery skill
 
@@ -22,7 +20,7 @@ Collect exact bad SHA, expected vs actual output, reproduction and previous know
 ## Procedure
 1. Reproduce with logs/test/screenshots; isolate first divergent commit and failing state.
 2. Fix smallest root cause, add regression test, run foundation and affected platform gates.
-3. After authorized Lab GitHub delivery, confirm published SHA; verify native route interaction only on a real device build.
+3. After authorized Lab release, confirm deployed SHA, route interaction and absence of regression.
 4. Update handoff with cause, rollback/restore reference and prevention check.
 
 ## Output

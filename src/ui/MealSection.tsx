@@ -87,7 +87,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  }));
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <Text style={{fontSize:20,fontWeight:'600',color:colors.ink}}>{meal}</Text>
+   <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
    {foods.length>0&&<MatteAction kind="row" label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
     style={{width:controlSizes.icon,height:controlSizes.icon,borderRadius:22,justifyContent:'center',alignItems:'center',
@@ -95,50 +95,54 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     <DisclosureChevron expanded={!collapsed} size={22}/>
    </MatteAction>}
   </View>
-
-  {foods.length>0?<View style={{...flatCardSurface,overflow:'visible',
-   paddingHorizontal:spacing.base,paddingTop:4,paddingBottom:spacing.md}}>
-   <CollapsibleContent expanded={!collapsed}><View>
+  <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
+   <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
+    <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
+     {foods.length>0&&(Platform.OS==='ios'?
+      <View style={{position:'absolute',right:0,top:-9,width:44,height:44}}>
+       <NativeMealActionMenu items={actionsFor(null)}>
+        <View testID={'meal-ellipsis-'+meal} accessible accessibilityRole="button"
+         accessibilityLabel={'More '+meal+' entry actions'}
+         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+         <Ellipsis size={21} color={colors.ink}/>
+        </View>
+       </NativeMealActionMenu>
+      </View>:<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
+      accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
+      onPressIn={moreDown} onPressOut={moreUp} onTouchCancel={moreCancel}
+      onPress={e=>{const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
+       moreAction(()=>openBulk(x,y));}}
+      style={{position:'absolute',right:0,top:-9,width:44,height:44,
+       alignItems:'center',justifyContent:'center'}}>
+      <Animated.View style={{width:44,height:44,alignItems:'center',justifyContent:'center',
+       transform:[{scale:smallMore}]}}>
+       <Ellipsis size={21} color={colors.ink}/>
+      </Animated.View>
+     </Pressable>)}
+    </View>
+    <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
+    <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
+     <NutrientStrip nutrients={totals??{}}/>
+    </View>
+   </View>
+   {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:spacing.xs}}>
+    <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
+     gap:spacing.md,minHeight:22}}>
+     <View testID={'entries-divider-left-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
+     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>Entries</Text>
+     <View testID={'entries-divider-right-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>
+    </View>
     {foods.map((entry,index)=><View key={entry.id}>
-     {index>0?<View style={{height:1,backgroundColor:colors.line,marginHorizontal:10}}/>:null}
+     {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
      <NativeMealActionMenu shouldOpenOnLongPress items={actionsFor(entry)}>
       <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
        onHold={(x,y)=>{setMenuOpen(false);
         setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>
      </NativeMealActionMenu>
     </View>)}
-   </View></CollapsibleContent>
-   <View testID={'meal-summary-'+meal} style={{borderTopWidth:collapsed?0:1,
-    borderTopColor:colors.line,marginTop:collapsed?0:6,paddingTop:collapsed?0:8,gap:5}}>
-    <View style={{height:38,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{fontSize:14,fontWeight:'600',color:colors.muted}}>Total</Text>
-     {Platform.OS==='ios'?
-      <NativeMealActionMenu items={actionsFor(null)}>
-       <View testID={'meal-ellipsis-'+meal} accessible accessibilityRole="button"
-        accessibilityLabel={'More '+meal+' entry actions'}
-        style={{width:44,height:38,alignItems:'center',justifyContent:'center'}}>
-        <Ellipsis size={21} color={colors.muted}/>
-       </View>
-      </NativeMealActionMenu>:
-      <Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
-       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}
-       onPressIn={moreDown} onPressOut={moreUp} onTouchCancel={moreCancel}
-       onPress={e=>{const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
-        moreAction(()=>openBulk(x,y));}}
-       style={{width:44,height:38,alignItems:'center',justifyContent:'center'}}>
-       <Animated.View style={{width:44,height:38,alignItems:'center',justifyContent:'center',
-        transform:[{scale:smallMore}]}}>
-        <Ellipsis size={21} color={colors.muted}/>
-       </Animated.View>
-      </Pressable>}
-    </View>
-    <NutrientStrip nutrients={totals??{}}/>
-   </View>
-  </View>:<MatteAction kind="card" feedback="darken" label={'Add food to '+meal}
-   onPress={onAdd} style={{...flatCardSurface,minHeight:54,paddingHorizontal:spacing.base,
-    alignItems:'flex-start',justifyContent:'center'}}>
-   <Text style={{fontSize:15,color:colors.accent}}>Add Food</Text>
-  </MatteAction>
+   </View></CollapsibleContent>}
+  </View>
   <FloatingModal visible={Platform.OS!=='ios'&&(menuOpen||entryMenu!==null)} placement="anchored"
    anchorRect={entryMenu?entryAnchor:menuAnchor} onClose={closeMenus}
    estimatedHeight={sharedMenuEstimatedHeight(menuItems.length,50)} testID={entryMenu?'meal-entry-actions-'+meal:'meal-actions-'+meal}>
@@ -146,10 +150,10 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     {menuItems.map((item,index)=><MenuAction key={item.id} {...item} index={index}/>)}
    </GroupedMenu>
   </FloatingModal>
-  {foods.length>0?<MatteAction kind="text" immediate label={'Add food to '+meal}
-   onPress={onAdd} style={{minHeight:38,alignSelf:'flex-end',justifyContent:'center',
+  <MatteAction kind="text" immediate label={'Add food to '+meal}
+   onPress={onAdd} style={{minHeight:44,alignSelf:'flex-end',justifyContent:'center',
     paddingHorizontal:spacing.sm}}>
-   <Text style={{fontSize:15,fontWeight:'400',color:colors.accent}}>Add Food</Text>
-  </MatteAction>:null}
+   <Text style={{fontSize:16,fontWeight:'400',color:colors.accent}}>Add Food</Text>
+  </MatteAction>
  </View>;
 }
