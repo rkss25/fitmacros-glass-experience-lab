@@ -1,6 +1,7 @@
 import {useRef,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
-import {Check,ChevronsUpDown} from 'lucide-react-native';
+import {Check} from 'lucide-react-native';
+import {DisclosureChevron} from './Disclosure';
 import type {Meal} from '../domain/types';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
@@ -50,7 +51,7 @@ export function MealChoiceField({label,options,selected,multiple,
        alignItems:'center',justifyContent:'flex-end'}}>
       <Text numberOfLines={1} style={{maxWidth:115,...textRoles.contextualLabel,
        color:colors.ink}}>{valueLabel}</Text>
-      <ChevronsUpDown size={16} color={colors.muted}/>
+      <DisclosureChevron expanded={open} size={16}/>
      </MatteAction>
     </View>
    </SelectionField>}

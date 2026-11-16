@@ -27,7 +27,8 @@ test('Review logging shares its one save handler with the header Check',()=>{
 test('Food Search editor preserves add/edit via Check and keeps Delete independent',()=>{
  const s=src('app/food-log.tsx');
  assert.match(s,/onClose=\{\(\)=>\{if\(!savePending\.current\)close\(\);\}\} onConfirm=\{save\}/);
- assert.match(s,/confirmDisabled=\{saving\} confirmLabel=\{editing\?'Save changes':'Add to diary'\}/);
+ assert.match(s,/confirmDisabled=\{saving\|\|!Number.isFinite\(enteredGrams\)/);
+ assert.match(s,/dirty=\{editing\?dirtySelection:undefined\}/);
  assert.doesNotMatch(s,/testID="save-food"|<Button title=\{editing\?'Save changes':'Add to diary'\}/);
  // The current save flow intentionally uses an awaited ID-preserving upsert
  // for both new and edited food entries. Guard rapid repeat submissions.

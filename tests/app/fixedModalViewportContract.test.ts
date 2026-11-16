@@ -11,13 +11,13 @@ test('native FixedModal delegates system geometry to SwiftUI; legacy viewport ma
  assert.match(modal,/Platform.OS==='ios'\?<NativeFixedModal/);
  assert.match(modal,/<BottomSheet isPresented=\{visible\}/);
  assert.match(modal,/<RNHostView>/);
- assert.match(modal,/interactiveDismissDisabled\(dirty\)/);
+ assert.match(modal,/interactiveDismissDisabled\(hasChanges\)/);
  assert.match(modal,/maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(geometry,/headerPillTop-1/);
  assert.match(geometry,/useSyncExternalStore\(subscribeHeaderPill,currentHeaderPill/);
  assert.match(shell,/onLayout=\{event=>publishHeaderPillBounds\(event.nativeEvent.layout.y,event.nativeEvent.layout.height\)\}/);
  assert.match(geometry,/Math.max\(safeTop\+8,headerPillTop-1\)/);
- assert.match(modal,/paddingHorizontal:headerSideInset,justifyContent:'space-between'/);
+ assert.match(modal,/const sideInset=spacing.screen/);
  assert.doesNotMatch(modal,/setFixedModalHeaderHidden|chromeToken/);
  assert.doesNotMatch(shell,/useFixedModalHeaderHidden|fixedModalHeaderHidden/);
  assert.match(modal,/scrollContent\?<ScrollView/);

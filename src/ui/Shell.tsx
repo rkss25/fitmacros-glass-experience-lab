@@ -2,8 +2,8 @@ import React,{createContext,memo,useCallback,useContext,useEffect,useLayoutEffec
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {Bell,ChevronRight,Ellipsis,Pen,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
-import {fixedModalCardFill,colors,spacing,radii,textRoles} from './tokens';
+import {ChevronRight,Ellipsis,Pen,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
+import {colors,spacing,radii,textRoles} from './tokens';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
@@ -16,7 +16,6 @@ import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
-import {FixedModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
@@ -95,10 +94,10 @@ export function Logo({small=false}:{small?:boolean}){
   {!small&&<Text style={{fontSize:19,fontWeight:'600',letterSpacing:-.7,color:colors.ink}}>fitmacros</Text>}
  </View>;
 }
-type HeaderAction='share'|'notifications'|'settings'|'more'|'edit'|'configure'|'create'|'close';
+type HeaderAction='share'|'settings'|'more'|'edit'|'configure'|'create'|'close';
 // The action pill stays mounted in NavMotionProvider while screen routes change.
 const routeActions:Record<string,HeaderAction[]>={
- '/today':['share','notifications','settings','more'],
+ '/today':['share','settings','more'],
  '/insights':['edit'],
  '/library':['create']
 };
@@ -182,12 +181,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   registerDismissRecovery(()=>cancelRef.current());
   return ()=>registerDismissRecovery(()=>{});
  },[registerDismissRecovery]);
- const [notice,setNotice]=useState<'notifications'|null>(null);
- const [notifications,setNotifications]=useState([
-  {id:'summary',title:'Your Daily Summary Is Ready',body:'Review your Food Log and nutrition progress.',when:'Today'},
-  {id:'streak',title:'Keep Your Logging Streak Going',body:'Your next meal log is only a few taps away.',when:'Yesterday'},
-  {id:'welcome',title:'Welcome to fitmacros',body:'Explore your goals, Insights and Food Log.',when:'Earlier'}
- ]);
  if(!actions.length)return null;
  const handle=(action:HeaderAction)=>{
   const header=getHeader(pathname);
@@ -195,7 +188,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
   if(action==='settings')router.push('/settings-hub');
   if(action==='edit'||action==='configure')header?.onCompact?.();
   if(action==='close')header?.onClose?.();
-  if(action==='notifications')setNotice('notifications');
   if(action==='share'){
    const message=header?.shareText??'https://fitmacros-glass-experience-lab.vercel.app';
    const share=async()=>{
@@ -219,7 +211,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  const buttonStyle={width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE,borderRadius:HEADER_ACTION_SIZE/2,justifyContent:'center' as const,alignItems:'center' as const};
  const allButtons:{action:HeaderAction;label:string;Icon:LucideIcon}[]=[
   {action:'share',label:'Share',Icon:ShareIcon},
-  {action:'notifications',label:'Notifications',Icon:Bell},
   {action:'settings',label:'Settings',Icon:Settings},
   {action:'more',label:'More actions',Icon:Ellipsis},
   {action:'edit',label:'Edit widgets',Icon:Pen},
@@ -251,26 +242,6 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     runAction(()=>{if(latestHeaderPath.current===pathname)handle(action);});
    }}
    style={buttonStyle}/>;
- const notificationContent=(<>
-  {notifications.length?<View style={{backgroundColor:fixedModalCardFill,
-   borderRadius:radii.row,overflow:'hidden',marginBottom:spacing.md}}>
-   {notifications.map((item,index)=><View key={item.id}>
-    {index>0?<View style={{height:1,backgroundColor:colors.line,marginHorizontal:spacing.md}}/>:null}
-    <View style={{paddingHorizontal:spacing.base,paddingVertical:spacing.md,gap:5}}>
-     <View style={{flexDirection:'row',alignItems:'flex-start',gap:spacing.sm}}>
-      <Text style={{flex:1,...textRoles.pageRowLabel,fontWeight:'500',color:colors.ink}}>{item.title}</Text>
-      <Text style={{fontSize:12,color:colors.quiet,marginTop:2,flexShrink:0}}>{item.when}</Text>
-     </View>
-     <Text style={{...textRoles.pageRowSubtitle,lineHeight:19,color:colors.muted}}>{item.body}</Text>
-    </View>
-   </View>)}
-  </View>:<View testID="notifications-empty" style={{alignItems:'center',
-   justifyContent:'center',minHeight:180,gap:10}}>
-   <Bell size={32} color={colors.muted}/>
-   <Text style={{fontSize:17,fontWeight:'500',color:colors.ink}}>All Caught Up</Text>
-   <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
-  </View>}
- </>);
  return <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
   height:menuOpen?height:Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT,zIndex:30,elevation:30}}>
   <Animated.View testID="header-action-pill" pointerEvents={showNativeActionGlass?'box-none':'auto'}
@@ -342,15 +313,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
     </View>
    </GlassSurface>
   </View>:null}
-  {<FixedModal visible={notice==='notifications'} title="Notifications" rightAction="erase"
-   contentHeightHint={notifications.length===0?180:
-    notifications.reduce((sum,item)=>sum+(item.title.length>30?110:88),28)}
-   onErase={()=>setNotifications([])} eraseDisabled={notifications.length===0}
-   onClose={()=>setNotice(null)}
-   onDismissComplete={cancel}
-   testID="notifications-fixed-modal">
-   {notificationContent}
-  </FixedModal>}
+
 
  </View>;
 });

@@ -1,15 +1,16 @@
 import React from 'react';
 import {View} from 'react-native';
-import {UserRound,Target,Palette,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
+import {UserRound,Target,Palette,Bell,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
 import {ListSection,ListRow} from './SharedList';
 import {colors,spacing} from './tokens';
 
-export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator';
+export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator'|'/notifications';
 export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
 const account:MoreRow[]=[
  {title:'Profile',subtitle:'Personal Information & Body Details',route:'/profile',Icon:UserRound},
  {title:'Goals',subtitle:'Goals & Nutrition Targets',route:'/goals',Icon:Target},
  {title:'Appearance',subtitle:'Light, Dark & System Themes',route:'/appearance',Icon:Palette},
+ {title:'Notifications',subtitle:'Notification Permissions & Alerts',route:'/notifications',Icon:Bell},
 ];
 const resources:MoreRow[]=[
  {title:'Pages',subtitle:'Explore Available Screens',route:'/pages',Icon:LayoutGrid},

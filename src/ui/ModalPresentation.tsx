@@ -16,6 +16,7 @@ import {useReducedMotion} from './motionPreference';
 import {isDesktopExperience} from './platformLayout';
 import {setBottomTaskTabHidden} from './modalChromeVisibility';
 import {createDismissGate} from './modalDismissGate';
+import {fixedModalCheckDisabled} from './fixedModalCheck';
 
 function useKeyboardHeight(enabled:boolean){
  const [height,setHeight]=useState(0);
@@ -195,12 +196,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
    accessibilityLabel="Dismiss dialog" onPress={requestClose}
    style={{position:'absolute',top:0,left:0,right:0,bottom:0,
-    backgroundColor:spotlight?'rgba(20,26,32,.18)':'rgba(0,0,0,.54)'}}/>
+    backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
   <Animated.View testID={testID??'floating-calendar'} style={{
    width:calendarWidth,maxHeight:calendarMaxHeight,
    borderRadius:calendarRadius,...modalCurve,overflow:'hidden',
    ...(Platform.OS==='ios'?{}:{transform:[{translateY:entrance}]})}}>
-   <GlassSurface variant="popup" radius={calendarRadius} modalShell
+   <GlassSurface variant="popup" radius={calendarRadius} modalShell interactive
     style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
     <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
      paddingBottom:Math.max(insets.bottom,12),gap:10}}>
@@ -260,7 +261,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
   {body}
  </View>:null;
- return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?(isCalendar?'slide':'fade'):'none'} onRequestClose={requestClose}
+ return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?'fade':'none'} onRequestClose={requestClose}
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {isCalendar?calendarBody:body}
@@ -303,7 +304,7 @@ export function useFixedModalRetention<T>(current:T|null){
  * position and shared action/confirmation content inside that native sheet.
  * Neither PanResponder nor guessed iPhone corner radii drive this presenter.
  */
-function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
+function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
  confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
@@ -321,8 +322,10 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   priorVisibility.current=visible;
   if(visible){dismissalNotified.current=false;setDiscard(false);}
  }
+ const hasChanges=dirty===true;
+ const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
  const dismiss=()=>{
-  if(dirty){setDiscard(true);return;}
+  if(hasChanges){setDiscard(true);return;}
   onClose();
  };
  const onNativeDismiss=()=>{
@@ -352,7 +355,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   scrollRef.current?.scrollToEnd({animated:true});
  },[scrollToEndSignal]);
  const action=rightAction??(onConfirm?'check':'none');
- const sideInset=modalHeaderSideInset(radii.fixedModalTop,headerHeight-HEADER_ACTION_SIZE,HEADER_ACTION_SIZE,0);
+ const sideInset=spacing.screen; // Native sheet owns outer curvature; controls align to the shared screen inset.
  const nativeHeader=<View testID="fixed-modal-header" style={{
   height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
   alignItems:'center',justifyContent:'space-between',gap:10,
@@ -366,7 +369,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     fontWeight:'600',color:colors.ink}}>{title}</Text>
   {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
    testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
-   disabled={confirmDisabled} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+   disabled={saveDisabled} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <ModalActionGlyph role="confirm"/>
   </GlassControl>:action==='share'&&onShare?
    <GlassControl label="Share Nutrient Totals" onPress={onShare}
@@ -380,11 +383,11 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  </View>;
  return <Host style={{width:1,height:1}}>
   <BottomSheet isPresented={visible} onDismiss={onNativeDismiss}
-   onIsPresentedChange={next=>{if(!next&&visible&&!dirty)onClose();}}>
+   onIsPresentedChange={next=>{if(!next&&visible&&!hasChanges)onClose();}}>
    <Group modifiers={[
     presentationDetents([{height:Math.round(sheetHeight)}]),
     presentationBackground(fixedModalFill),
-    interactiveDismissDisabled(dirty)
+    interactiveDismissDisabled(hasChanges)
    ]}>
     <RNHostView>
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
@@ -431,7 +434,7 @@ export function FixedModal(props:FixedProps){
 
 /** Historic non-iOS renderer, not reachable on the authorized iOS Lab. */
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
-function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
+function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
  const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
@@ -539,6 +542,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   }
  }),[drag,scrollAtTop,dismiss,reduceMotion]);
  const action=rightAction??(onConfirm?'check':'none');
+ const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
  const headerActionSize=HEADER_ACTION_SIZE;
  // Align the existing 68pt fallback/78pt native row without changing its
@@ -600,7 +604,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
         fontSize:headerTitleSize,fontWeight:'600',color:colors.ink}}>{title}</Animated.Text>
        {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
         testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm} holdPreview={false}
-        disabled={confirmDisabled} style={{width:headerActionSize,height:headerActionSize}}>
+        disabled={saveDisabled} style={{width:headerActionSize,height:headerActionSize}}>
         <ModalActionGlyph role="confirm"/>
        </GlassControl>:action==='share'&&onShare?<GlassControl label="Share Nutrient Totals" onPress={onShare} holdPreview={false}
         style={{width:headerActionSize,height:headerActionSize}}><ModalActionGlyph role="share"/></GlassControl>:

@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {Platform,Text,View} from 'react-native';
-import {Check,ChevronsUpDown} from 'lucide-react-native';
+import {Check} from 'lucide-react-native';
+import {DisclosureChevron} from './Disclosure';
 import {FloatingModal} from './ModalPresentation';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
@@ -39,7 +40,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
       <Text numberOfLines={1} style={{fontSize:14,color:colors.muted,flexShrink:1}}>
        {displayValue}
       </Text>
-      <ChevronsUpDown size={17} color={colors.muted}/>
+      <DisclosureChevron expanded={open} size={17}/>
      </MatteAction>
     </View>}
   </SelectionField>
@@ -72,7 +73,7 @@ export function DatePickerField({value,onChange,compact=false}:{
      {new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
       month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
     </Text>
-    <ChevronsUpDown size={17} color={colors.muted}/>
+    <DisclosureChevron expanded={open} size={17}/>
    </MatteAction>
   </SelectionField>
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={400}>

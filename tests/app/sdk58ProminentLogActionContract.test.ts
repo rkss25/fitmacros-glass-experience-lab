@@ -41,7 +41,7 @@ test('native metric periods, modal header geometry and three main-navigation gly
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
- assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/disabled=\{saveDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  for(const name of ['notebook-pen','bar-chart-3','book-open'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
 });

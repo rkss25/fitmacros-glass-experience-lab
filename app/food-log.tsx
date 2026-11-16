@@ -2,7 +2,8 @@ import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Text,TextInput,View} from 'react-native';
-import {ChevronDown,Plus,Search,ScanBarcode,X} from 'lucide-react-native';
+import {Plus,Search,ScanBarcode,X} from 'lucide-react-native';
+import {DisclosureChevron} from '../src/ui/Disclosure';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/domain/logic';
@@ -168,7 +169,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
    onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
-    confirmDisabled={saving} confirmLabel={editing?'Save changes':'Add to diary'} dirty={dirtySelection}
+    confirmDisabled={saving||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000}
+     confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:undefined}
    testID="food-serving-fixed-modal">
      <View style={{gap:16}}>
       <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
@@ -196,7 +198,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
         onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
         alignItems:'center',justifyContent:'space-between'}}>
         <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
-        <ChevronDown size={17} color={colors.accent} style={{transform:[{rotate:showFacts?'180deg':'0deg'}]}}/>
+        <DisclosureChevron expanded={showFacts} size={17}/>
        </MatteAction>
        {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
       </View>}

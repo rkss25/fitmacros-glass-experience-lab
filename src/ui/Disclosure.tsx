@@ -2,7 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Animated,View,type ViewStyle} from 'react-native';
 import {useReducedMotion} from './motionPreference';
 import {motion} from './interactionMotion';
-import {ChevronDown} from 'lucide-react-native';
+import {ChevronRight} from 'lucide-react-native';
 import {colors} from './tokens';
 
 /** Initially expanded sections use natural height on their first visible frame.
@@ -16,9 +16,9 @@ export function DisclosureChevron({expanded,size=20}:{expanded:boolean;size?:num
    useNativeDriver:true}).start();
  },[expanded,reduce,angle]);
  return <Animated.View pointerEvents="none" style={{transform:[{
-  rotate:angle.interpolate({inputRange:[0,1],outputRange:['0deg','180deg']})
+  rotate:angle.interpolate({inputRange:[0,1],outputRange:['0deg','90deg']})
  }]}}>
-  <ChevronDown size={size} color={colors.muted}/>
+  <ChevronRight size={size} color={colors.accent}/>
  </Animated.View>;
 }
 export function CollapsibleContent({expanded,children,style,testID}:{

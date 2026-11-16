@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {Text,View} from 'react-native';
-import {ChevronDown} from 'lucide-react-native';
+import {DisclosureChevron} from './Disclosure';
 import {dateKey} from '../domain/logic';
 import {isRealCalendarDay} from './monthCalendarMath';
 import {MatteAction} from './MatteAction';
@@ -39,7 +39,7 @@ export function DateOfBirthField({value,onChange,label='Date of Birth',testID}:{
     <Text style={{fontSize:16,color:valid(value)?colors.ink:colors.muted,flexShrink:1}}>
      {valid(value)?displayDate(value):'Select date'}
     </Text>
-    <ChevronDown size={18} color={colors.muted}/>
+    <DisclosureChevron size={18} expanded={open}/>
    </MatteAction>
    </View>
   </View>

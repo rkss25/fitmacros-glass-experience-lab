@@ -20,6 +20,10 @@ export default function ManualFood(){
  const [calories,setCalories]=useState(''),[protein,setProtein]=useState('');
  const [carbs,setCarbs]=useState(''),[fat,setFat]=useState('');
  const [meal,setMeal]=useState<Meal>(mealParam??'Breakfast'),[error,setError]=useState('');
+ const numbers=[grams,calories,protein,carbs,fat].map(Number);
+ const serving=numbers[0]??0;
+ const validInput=Boolean(name.trim())&&serving>0&&serving<=5000&&
+  numbers.every(value=>Number.isFinite(value)&&value>=0);
  function save(){
   const values=[grams,calories,protein,carbs,fat].map(Number),g=values[0]??0;
   if(!name.trim()||g<=0||g>5000||values.some(v=>!Number.isFinite(v)||v<0)){
@@ -36,7 +40,7 @@ export default function ManualFood(){
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Manual food"
   progress={progress} backPreviewLabel="Add Food" onBack={()=>router.back()}/>}>
   <FixedModal visible title="Manual food" onClose={()=>router.back()} onConfirm={save}
-   confirmLabel="Save manual food"
+   confirmLabel="Save manual food" confirmDisabled={!validInput}
    dirty={Boolean(name.trim()||calories||protein||carbs||fat||grams!=='100'||meal!==(mealParam??'Breakfast'))}
    testID="manual-food-fixed-modal">
    <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>

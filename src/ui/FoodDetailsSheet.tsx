@@ -75,7 +75,7 @@ function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
  }
  const currentSummary=valid?displayNumber(nutrients.calories):'—';
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete} title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
-  dirty={dirty} confirmDisabled={!valid||saving} testID="food-details-fixed-modal">
+  dirty={dirty} confirmDisabled={!valid||!validDay(date)||saving} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
    <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>
     <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>As Logged</Text>

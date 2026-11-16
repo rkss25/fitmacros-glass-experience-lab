@@ -54,11 +54,12 @@ test('Total expands inline and source data is untouched',()=>{
  assert.match(copy,/createSubmissionGate\(\)/);
  assert.doesNotMatch(copy,/showDetails|View Details|destinationMeals/);
 });
-test('Go to Date remains draft-only and Clear Day uses shared deletion controls',()=>{
+test('Go to Date navigates on selection and Clear Day uses shared deletion controls',()=>{
  const go=src('src/ui/GoToDateSheet.tsx');
  const today=src('app/(main)/today.tsx');
- assert.match(go,/const \[draft,setDraft\]=useState\(selected\)/);
- assert.match(go,/onConfirm=\{\(\)=>\{onSelect\(draft\);onClose\(\);\}\}/);
+ assert.match(go,/const select=/);
+ assert.doesNotMatch(go,/onConfirm=/);
+ assert.match(go,/onSelect\(day\)/);
  assert.match(go,/<GlassControl variant="solidAccent" label="Today"/);
  assert.match(today,/<FloatingModal visible=\{clearDayOpen\} title="Clear Day"/);
  assert.match(today,/<ConfirmationActions/);

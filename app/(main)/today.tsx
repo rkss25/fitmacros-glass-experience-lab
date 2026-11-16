@@ -111,7 +111,7 @@ function Diary({initialDay}:{initialDay:string}){
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
-  actions={['share','notifications','settings','more']}
+  actions={['share','settings','more']}
   menuActions={[
    {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
    {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
@@ -139,11 +139,12 @@ function Diary({initialDay}:{initialDay:string}){
      </View>;
     })}
    </View>
-   <MatteAction testID="nutrient-totals-button" kind="text" immediate label="Nutrient Totals"
-    onPress={()=>setTotalsOpen(true)} style={{minHeight:44,alignSelf:'flex-end',flexDirection:'row',
-     alignItems:'center',gap:6,marginTop:4,borderRadius:12}}>
-    <FileText size={17} color={colors.accent}/>
-    <Text style={{fontSize:16,color:colors.accent,fontWeight:'400'}}>Nutrient Totals</Text>
+   <MatteAction testID="nutrient-totals-button" kind="accent" feedback="darken"
+    immediate label="Nutrient Totals" onPress={()=>setTotalsOpen(true)}
+    style={{width:'100%',minHeight:50,flexDirection:'row',alignItems:'center',
+     justifyContent:'center',gap:9,marginTop:spacing.md,borderRadius:25}}>
+    <FileText size={18} color="#FFFFFF"/>
+    <Text style={{fontSize:16,color:'#FFFFFF',fontWeight:'600'}}>Nutrient Totals</Text>
    </MatteAction>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
@@ -164,7 +165,7 @@ function Diary({initialDay}:{initialDay:string}){
    <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
   </MatteAction>}
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
-  <GoToDateSheet key={selected} visible={datePickerOpen} selected={selected}
+  <GoToDateSheet visible={datePickerOpen} selected={selected}
    onClose={()=>setDatePickerOpen(false)} onSelect={setSelected}/>
   <CopyDaySheet key={'copy-day-'+selected+'-'+copyDayEpoch} visible={copyDayOpen}
    sourceDay={selected} entries={entries} onClose={()=>setCopyDayOpen(false)}

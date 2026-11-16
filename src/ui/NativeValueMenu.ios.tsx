@@ -30,7 +30,7 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
     {fieldLabel?<Spacer/>:null}
     <SwiftText modifiers={[font({textStyle:'subheadline',weight:'regular'}),
      foregroundColor(valueLabel==='Select meals'?colors.muted:colors.ink)]}>{valueLabel}</SwiftText>
-    <Image systemName="chevron.up.chevron.down" size={14} color={colors.muted}/>
+    <Image systemName="chevron.right" size={14} color={colors.accent}/>
    </HStack>;
  return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">
   {multiple?<Menu label={trigger}

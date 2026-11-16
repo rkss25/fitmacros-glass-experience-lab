@@ -49,6 +49,85 @@ private func dayKey(_ year: Int, _ month: Int, _ day: Int) -> String {
   String(format: "%04d-%02d-%02d", year, month, day)
 }
 
+/** One UIKit picker with TWO components. UIKit owns a single continuous
+ * selection indicator across the month/year wheels, not two competing pills.
+ * This stays inside the canonical calendar module for every date consumer.
+ */
+private struct CombinedMonthYearWheel: UIViewRepresentable {
+  @Binding var year: Int
+  @Binding var month: Int
+  let firstMonth: String
+  let lastMonth: String
+
+  private var years: [Int] {
+    let first = max(1900, Int(firstMonth.prefix(4)) ?? 1900)
+    let last = min(2100, Int(lastMonth.prefix(4)) ?? 2100)
+    return first <= last ? Array(first...last) : [year]
+  }
+  private func months(for chosenYear: Int) -> [Int] {
+    let values = (1...12).filter { value in
+      let key = String(format: "%04d-%02d", chosenYear, value)
+      return key >= firstMonth && key <= lastMonth
+    }
+    return values.isEmpty ? [month] : values
+  }
+  func makeCoordinator() -> Coordinator { Coordinator(self) }
+  func makeUIView(context: Context) -> UIPickerView {
+    let picker = UIPickerView()
+    picker.dataSource = context.coordinator
+    picker.delegate = context.coordinator
+    picker.backgroundColor = .clear
+    return picker
+  }
+  func updateUIView(_ picker: UIPickerView, context: Context) {
+    context.coordinator.parent = self
+    picker.reloadAllComponents()
+    let years = self.years
+    let months = self.months(for: year)
+    picker.selectRow(years.firstIndex(of: year) ?? 0, inComponent: 1, animated: false)
+    picker.selectRow(months.firstIndex(of: month) ?? 0, inComponent: 0, animated: false)
+  }
+  final class Coordinator: NSObject, UIPickerViewDataSource, UIPickerViewDelegate {
+    var parent: CombinedMonthYearWheel
+    init(_ parent: CombinedMonthYearWheel) { self.parent = parent }
+    func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+      component == 0 ? parent.months(for: parent.year).count : parent.years.count
+    }
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int,
+      forComponent component: Int) -> String? {
+      if component == 1 {
+        let values = parent.years
+        return values.indices.contains(row) ? String(values[row]) : nil
+      }
+      let values = parent.months(for: parent.year)
+      guard values.indices.contains(row) else { return nil }
+      let names = DateFormatter().monthSymbols ?? []
+      let monthIndex = values[row] - 1
+      return names.indices.contains(monthIndex) ? names[monthIndex] : String(values[row])
+    }
+    func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
+      pickerView.bounds.width * (component == 0 ? 0.56 : 0.40)
+    }
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+      if component == 1 {
+        let values = parent.years
+        guard values.indices.contains(row) else { return }
+        let newYear = values[row]
+        let months = parent.months(for: newYear)
+        if !months.contains(parent.month), let fallback = months.first {
+          parent.month = fallback
+        }
+        parent.year = newYear
+      } else {
+        let values = parent.months(for: parent.year)
+        guard values.indices.contains(row) else { return }
+        parent.month = values[row]
+      }
+    }
+  }
+}
+
 private struct NativeCalendarGrid: View {
   let initialDay: String
   let selectedDays: Set<String>
@@ -93,18 +172,6 @@ private struct NativeCalendarGrid: View {
   private var firstMonth: String { max("1900-01", String(minDay?.prefix(7) ?? "1900-01")) }
   private var lastMonth: String { min("2100-12", String(maxDay?.prefix(7) ?? "2100-12")) }
   private var displayedMonth: String { String(format: "%04d-%02d", year, month) }
-  private var allowedYears: [Int] {
-    let lower = max(1900, Int(firstMonth.prefix(4)) ?? 1900)
-    let upper = min(2100, Int(lastMonth.prefix(4)) ?? 2100)
-    return lower <= upper ? Array(lower...upper) : [year]
-  }
-  private var allowedMonths: [Int] {
-    let result = (1...12).filter { value in
-      let key = String(format: "%04d-%02d", year, value)
-      return key >= firstMonth && key <= lastMonth
-    }
-    return result.isEmpty ? [month] : result
-  }
   private func canStepMonth(_ delta: Int) -> Bool {
     let next = year * 12 + month - 1 + delta
     let key = String(format: "%04d-%02d", next / 12, next % 12 + 1)
@@ -149,35 +216,43 @@ private struct NativeCalendarGrid: View {
     VStack(spacing: 6) {
       HStack(spacing: 0) {
         Button {
-          choosingMonth.toggle()
+          withAnimation(.easeInOut(duration: 0.24)) { choosingMonth.toggle() }
           onMonthYearChooserChange(choosingMonth)
         } label: {
           HStack(spacing: 7) {
             Text("\(monthName(month)) \(year)")
               .font(.system(size: 18, weight: .semibold))
-              .foregroundStyle(Color.primary)
-            Image(systemName: choosingMonth ? "chevron.up" : "chevron.down")
+              .foregroundStyle(choosingMonth ? accent : Color.primary)
+            Image(systemName: "chevron.right")
               .foregroundStyle(accent)
+              .rotationEffect(.degrees(choosingMonth ? 90 : 0))
+              .animation(.easeInOut(duration: 0.26), value: choosingMonth)
           }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Choose month and year")
+        .accessibilityValue(choosingMonth ? "Expanded" : "Collapsed")
         Spacer(minLength: 8)
         if choosingMonth {
           Button("Done") {
-            choosingMonth = false
+            withAnimation(.easeInOut(duration: 0.24)) { choosingMonth = false }
             onMonthYearChooserChange(false)
           }
-            .font(.system(size: 16, weight: .medium))
-            .foregroundStyle(accent)
+          .font(.system(size: 16, weight: .medium))
+          .foregroundStyle(accent)
+          .frame(minWidth: 44, minHeight: 44)
         } else {
           Button { stepMonth(-1) } label: {
-            Image(systemName: "chevron.left").foregroundStyle(accent).frame(width: 44, height: 44)
+            Image(systemName: "chevron.left")
+              .foregroundStyle(Color.primary)
+              .frame(width: 44, height: 44)
           }
           .disabled(!canStepMonth(-1))
           .accessibilityLabel("Previous month")
           Button { stepMonth(1) } label: {
-            Image(systemName: "chevron.right").foregroundStyle(accent).frame(width: 44, height: 44)
+            Image(systemName: "chevron.right")
+              .foregroundStyle(Color.primary)
+              .frame(width: 44, height: 44)
           }
           .disabled(!canStepMonth(1))
           .accessibilityLabel("Next month")
@@ -185,90 +260,62 @@ private struct NativeCalendarGrid: View {
       }
       .frame(height: 46)
 
-      if choosingMonth {
-        // Stable equal-width native wheels with the same labels/height as fallback.
-        HStack(spacing: 16) {
-          VStack(spacing: 4) {
-            Text("Month")
-              .font(.system(size: 13, weight: .medium))
-              .foregroundStyle(Color.secondary)
-            Picker("Month", selection: $month) {
-              ForEach(allowedMonths, id: \.self) { value in
-                Text(monthName(value)).tag(value)
+      // Identical outer height for all months AND for the two-column wheel.
+      // Outside-month entries keep their slots but never display surplus dates.
+      Group {
+        if choosingMonth {
+          CombinedMonthYearWheel(year: $year, month: $month,
+            firstMonth: firstMonth, lastMonth: lastMonth)
+            .frame(height: 260)
+            .frame(maxWidth: .infinity)
+        } else {
+          VStack(spacing: 0) {
+            HStack(spacing: 0) {
+              ForEach(weekdays, id: \.self) { weekday in
+                Text(weekday)
+                  .font(.system(size: 11, weight: .medium))
+                  .foregroundStyle(Color.secondary)
+                  .frame(maxWidth: .infinity)
               }
             }
-            .labelsHidden()
-            .pickerStyle(.wheel)
-            .frame(maxWidth: .infinity)
-            .frame(height: 220)
-            .clipped()
-          }
-          .frame(maxWidth: .infinity)
-          VStack(spacing: 4) {
-            Text("Year")
-              .font(.system(size: 13, weight: .medium))
-              .foregroundStyle(Color.secondary)
-            Picker("Year", selection: $year) {
-              ForEach(allowedYears, id: \.self) { value in
-                Text(String(value)).tag(value)
-              }
-            }
-            .labelsHidden()
-            .pickerStyle(.wheel)
-            .frame(maxWidth: .infinity)
-            .frame(height: 220)
-            .clipped()
-          }
-          .frame(maxWidth: .infinity)
-        }
-        .frame(height: 260)
-        .clipped()
-      } else {
-        HStack(spacing: 0) {
-          ForEach(weekdays, id: \.self) { weekday in
-            Text(weekday)
-              .font(.system(size: 11, weight: .medium))
-              .foregroundStyle(Color.secondary)
-              .frame(maxWidth: .infinity)
-          }
-        }
-        .frame(height: 28)
-
-        LazyVGrid(columns: columns, spacing: 0) {
-          ForEach(cells, id: \.self) { identifier in
-            let day = Int(identifier.suffix(2)) ?? 1
-            let outside = String(identifier.prefix(7)) != displayedMonth
-            let isSelected = selectedDays.contains(identifier)
-            let isToday = identifier == today
-            let unavailable = identifier < "1900-01-01" || identifier > "2100-12-31" ||
-              (minDay.map { identifier < $0 } ?? false) ||
-              (maxDay.map { identifier > $0 } ?? false)
-            Button {
-              if outside, let date = dayComponents(identifier) {
-                year = date.year ?? year
-                month = date.month ?? month
-              }
-              onSelect(identifier)
-            } label: {
-              Text(String(day))
-                .font(.system(size: 16, weight: isSelected ? .semibold : .regular))
-                .foregroundStyle(isSelected ? Color.white :
-                  isToday ? accent : outside ? Color.secondary : Color.primary)
-                .frame(width: 40, height: 40)
-                .background {
-                  if isSelected { Circle().fill(accent) }
+            .frame(height: 28)
+            LazyVGrid(columns: columns, spacing: 0) {
+              ForEach(cells, id: \.self) { identifier in
+                let outside = String(identifier.prefix(7)) != displayedMonth
+                let isSelected = selectedDays.contains(identifier)
+                let isToday = identifier == today
+                let unavailable = outside ||
+                  identifier < "1900-01-01" || identifier > "2100-12-31" ||
+                  (minDay.map { identifier < $0 } ?? false) ||
+                  (maxDay.map { identifier > $0 } ?? false)
+                Button {
+                  onSelect(identifier)
+                } label: {
+                  Text(outside ? " " : String(Int(identifier.suffix(2)) ?? 1))
+                    .font(.system(size: 16, weight: isSelected ? .semibold : .regular))
+                    .foregroundStyle(isSelected ? Color.white :
+                      isToday ? accent : Color.primary)
+                    .frame(width: 40, height: 40)
+                    .background {
+                      if isSelected && !outside { Circle().fill(accent) }
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
                 }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .disabled(unavailable)
+                .opacity(unavailable && !outside ? 0.35 : 1)
+                .accessibilityHidden(outside)
+                .accessibilityLabel(isToday ? "Today, " + identifier : identifier)
+                .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+              }
             }
-            .buttonStyle(.plain)
-            .disabled(unavailable)
-            .opacity(unavailable ? 0.35 : 1)
-            .accessibilityLabel(isToday ? "Today, " + identifier : identifier)
-            .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+            .frame(height: 264)
           }
         }
       }
+      .frame(height: 292, alignment: .top)
+      .clipped()
       Spacer(minLength: 0)
     }
     .padding(.horizontal, 5)

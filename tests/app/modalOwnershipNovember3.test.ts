@@ -48,9 +48,9 @@ test('Go to Date alone uses a large, content-sized, non-scrollable floating cale
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
  assert.doesNotMatch(go,/<FixedModal/);
- assert.match(go,/setDraft\(selected\)/);
- assert.match(go,/onSelect\(draft\)/);
- assert.match(go,/<DateCalendar multiple=\{false\}/);
+ assert.match(go,/const select=/);
+ assert.match(go,/onSelect\(day\)/);
+ assert.match(go,/multiple=\{false\}/);
  assert.match(modal,/variant\?:'default'\|'calendar'/);
  assert.match(modal,/maxHeight:calendarMaxHeight/);
  assert.match(modal,/<View testID="go-to-date-calendar-content">\{children\}<\/View>/);

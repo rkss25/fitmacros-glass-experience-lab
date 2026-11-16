@@ -12,7 +12,7 @@ test('FixedModal actions and active Settings native list retain their canonical 
  assert.match(modal,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.match(modal,/<GlassControl variant="solidAccent"/);
  assert.match(modal,/testID="fixed-modal-confirm"/);
- assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
+ assert.match(modal,/disabled=\{saveDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
  assert.match(modal,/<GlassControl label="Share Nutrient Totals"/);
  assert.match(modal,/<GlassControl label="Clear Notifications"/);
  assert.match(modal,/<View style=\{\{width:headerActionSize,height:headerActionSize\}\}\/>/);
@@ -28,7 +28,7 @@ test('iOS system sheet retains dirty discard, scroll and nested consumers',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(modal,/if\(dirty\)\{setDiscard\(true\);return;\}/);
  assert.match(modal,/onDismiss=\{onNativeDismiss\}/);
- assert.match(modal,/interactiveDismissDisabled\(dirty\)/);
+ assert.match(modal,/interactiveDismissDisabled\(hasChanges\)/);
  assert.match(modal,/<RNHostView>/);
  assert.match(modal,/\{floatingOverlay\}/);
  assert.match(modal,/scrollContent\?<ScrollView/);

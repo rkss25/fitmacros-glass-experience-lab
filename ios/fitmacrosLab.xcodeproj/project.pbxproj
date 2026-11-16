@@ -378,6 +378,7 @@
 			baseConfigurationReference = FA99B1E6B9A2B9B854DAC807 /* Pods-fitmacrosLab.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = fitmacrosLab/fitmacrosLab.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
@@ -419,6 +420,7 @@
 			baseConfigurationReference = B035D5498601EA61F6D078E5 /* Pods-fitmacrosLab.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = fitmacrosLab/fitmacrosLab.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
