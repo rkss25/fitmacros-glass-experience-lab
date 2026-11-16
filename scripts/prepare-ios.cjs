@@ -18,9 +18,9 @@ async function main() {
     throw new Error('Local FitmacrosCalendar package manifest missing; Expo cannot discover this module.');
   }
   const resolved = JSON.parse(execFileSync('npx', [
-    '--no-install', 'expo-modules-autolinking', 'resolve', '--platform', 'apple'
+    '--no-install', 'expo-modules-autolinking', 'resolve', '--platform', 'apple', '--json'
   ], { cwd: root, encoding: 'utf8' }));
-  if (!resolved.modules?.some((entry) => entry.modules?.includes('FitmacrosCalendarModule'))) {
+  if (!resolved.modules?.some((entry) => entry.modules?.some((module) => module.class === 'FitmacrosCalendarModule'))) {
     throw new Error('FitmacrosCalendarModule was not discovered by Expo autolinking. Verify modules/fitmacros-calendar/expo-module.config.json before installing pods.');
   }
   const backup = fs.mkdtempSync(path.join(os.homedir(), '.fitmacros-native-backup-'));

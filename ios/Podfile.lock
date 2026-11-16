@@ -109,7 +109,7 @@ PODS:
     - ReactNativeDependencies
   - FBLazyVector (0.88.1):
     - React-Core-prebuilt
-  - FitmacrosBottomChrome (1.0.0):
+  - FitmacrosCalendar (1.0.0):
     - ExpoModulesCore
   - fmt (12.1.0):
     - ReactNativeDependencies
@@ -2293,7 +2293,7 @@ DEPENDENCIES:
   - "ExpoUI (from `../node_modules/@expo/ui/ios`)"
   - fast_float (from `build/rndeps-facades/fast_float`)
   - FBLazyVector (from `build/rncore-facades/FBLazyVector`)
-  - FitmacrosBottomChrome (from `../modules/fitmacros-bottom-chrome/ios`)
+  - FitmacrosCalendar (from `../modules/fitmacros-calendar/ios`)
   - fmt (from `build/rndeps-facades/fmt`)
   - glog (from `build/rndeps-facades/glog`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
@@ -2441,8 +2441,8 @@ EXTERNAL SOURCES:
     :path: build/rndeps-facades/fast_float
   FBLazyVector:
     :path: build/rncore-facades/FBLazyVector
-  FitmacrosBottomChrome:
-    :path: "../modules/fitmacros-bottom-chrome/ios"
+  FitmacrosCalendar:
+    :path: "../modules/fitmacros-calendar/ios"
   fmt:
     :path: build/rndeps-facades/fmt
   glog:
@@ -2653,7 +2653,7 @@ SPEC CHECKSUMS:
   ExpoUI: 94997b1c5e718d014a1ca18af2d0d7e13345be88
   fast_float: 7c925d1cebf8328d4018d061f49377e9f887e3b4
   FBLazyVector: 07cb4c5b92110c132f2bb73b908e87f35cbe0a19
-  FitmacrosBottomChrome: 4b0df5c128680ceb8cde1dc59e336f04b4131ef9
+  FitmacrosCalendar: 00a5cb3be473802bd7a16b59f81d0b17331a25e6
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: 79484fc4e58f328d01b9339ef899ca633d3702ee

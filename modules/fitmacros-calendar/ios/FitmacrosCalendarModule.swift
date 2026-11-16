@@ -81,7 +81,7 @@ private struct NativeCalendarGrid: View {
   }
 
   private func monthName(_ value: Int) -> String {
-    let symbols = DateFormatter().monthSymbols
+    let symbols = DateFormatter().monthSymbols ?? []
     return symbols.indices.contains(value - 1) ? symbols[value - 1] : String(value)
   }
 
@@ -272,9 +272,9 @@ private struct NativeCalendarGrid: View {
       Spacer(minLength: 0)
     }
     .padding(.horizontal, 5)
-    .onChange(of: year) { _, _ in clampDisplayedMonth() }
-    .onChange(of: month) { _, _ in clampDisplayedMonth() }
-    .onChange(of: initialDay) { _, newValue in
+    .onChange(of: year) { _ in clampDisplayedMonth() }
+    .onChange(of: month) { _ in clampDisplayedMonth() }
+    .onChange(of: initialDay) { newValue in
       if let date = dayComponents(newValue) {
         year = date.year ?? year
         month = date.month ?? month
