@@ -21,23 +21,12 @@
 5. **Separate validation classes.** Run available code/source/type/lint and meaningful functional checks; inspect genuine Swift/Xcode/native build, rendered iPhone UI, light/dark, a11y and real gestures when available. Unexecuted checks remain NOT TESTED/PENDING. A commit, regex, or Vercel deployment is not iPhone user acceptance. No premature visual-style tests for exploratory designs.
 6. **Every UI delivery must report:** baseline SHA; canonical owner; all consumers; duplicate resolution; exact changed files/commit; checks actually run; and unverified native/device/user-acceptance gates. **If ownership and consumers are not accounted for, do not claim the defect is fixed.**
 
-## Current owner map — recheck latest source each time
+## Current canonical component registry
 
-| Role | Canonical iOS owner | Consumers and boundaries |
-| --- | --- | --- |
-| Native tabs / Plus | `app/(main)/_layout.ios.tsx` Apple `NativeTabs`; `app/(main)/log.tsx` Log route | Logs, Insights, Library, system-prominent Plus; `src/ui/Shell.tsx` renders fallback navigation, not a second iOS tab bar |
-| Native calendar | `src/ui/DateCalendar.ios.tsx` -> `modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift` | `GoToDateSheet.tsx`, `CopyDaySheet.tsx`, `MealDestinationSheet.tsx` (Copy/Move), one single/multiple-select renderer. Existing `DateCalendarFallback.tsx` on iOS is an **OPEN VIOLATION**, not approved final architecture |
-| Fixed/floating modals | `src/ui/ModalPresentation.tsx` + `headerMaterialMath.ts` + `GlassSurface.tsx` | One presentation owner, distinct fixed and floating roles, shared geometry/actions; no screen-local shells |
-| Modal action controls | `GlassControl` and shared `ModalActionGlyph`, native system actions where owned | X/Check/Share/Erase and applicable header actions with stable hitboxes |
-| Meal selection | `MealChoiceField.tsx` + `NativeValueMenu.ios.tsx` + `mealSelection.ts` | Copy Day / Copy Food / Copy Meal / Move; preserve source/destination semantics |
-| Segmented selectors | `SegmentedTabs.tsx` + `NativePeriodTabs.ios.tsx` | Insights/Simulator and metric details |
-| Confirmations | `ConfirmationActions.tsx` + `submissionGate.ts` | Clear/Delete/Discard and other relevant destructive submissions |
-| Lists versus menus | `NativeGroupedList.ios.tsx` for iOS grouped page lists; native action/context menu owner for menus | Different roles, one action/semantic source when appropriate |
+The **single source of truth for active owners, consumers, semantic-role distinctions, and code consolidation** is the [Canonical Shared Component Registry](CANONICAL_SHARED_COMPONENT_REGISTRY.md). Do not create a separate per-screen or per-agent owner list. Recheck each row against the live GitHub `main` before editing.
 
-## Unresolved implementation facts (not closed by documentation)
+The current source-consolidation batch extracts the shared `DateCalendarProps` contract, keeps exactly one SwiftUI calendar renderer on iOS, preserves the separate Android/web renderer, and adds the missing CocoaPods podspec plus post-install integration checks. This **does not** establish native compilation or device acceptance. A missing calendar module now surfaces a visible integration error rather than silently substituting a second iOS calendar.
 
-- `DateCalendar.ios.tsx` **currently** switches to `DateCalendarFallback` if `FitmacrosCalendar` is missing. This must be corrected in a separately authorized **source implementation** with real Expo autolinking and native Swift build checks. The committed native integration has not been proven by an iPhone build.
-- Plus long-press icon behavior and exact modal edge curvature are **NOT DEVICE-VERIFIED**. The recent source patches cannot be treated as visual acceptance.
-- Go to Date, Copy Day and Copy/Move already share a calendar entry point, but native rendering and all-consumer consistency remain **PENDING iPhone evidence**.
+**Still open:** freshly installing CocoaPods, Xcode/Swift compilation, real iPhone calendar and Plus hold behavior, fixed/floating modal curvature, light/dark accessibility, and user visual acceptance. Treat every unexecuted native/build check as **NOT TESTED**.
 
-**This governance change alters the instructions and review gates only. It does not itself modify app UI, fix the calendar fallback, build an app, or resolve pending device acceptance.**
+**This policy names owners; the component registry inventories them. Neither is a substitute for actual native rendering, testing or evidence.**

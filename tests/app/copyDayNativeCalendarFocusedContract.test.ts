@@ -29,7 +29,13 @@ test('Go to Date and bulk-copy tasks share date selection and month/year navigat
  assert.match(ios,/requireNativeViewManager<CalendarViewProps>\('FitmacrosCalendar'\)/);
  assert.match(swift,/Name\("FitmacrosCalendar"\)/);
  assert.match(swift,/onDatesChange\(\["dates": selected.sorted\(\)\]\)/);
- assert.match(ios,/<DateCalendarFallback \{\.\.\.props\}\/>/);
+ assert.doesNotMatch(ios,/DateCalendarFallback/);
+ assert.match(ios,/native-calendar-module-unavailable/);
+ assert.match(ios,/from '.\/DateCalendar.types'/);
+ const podspec=src('modules/fitmacros-calendar/ios/FitmacrosCalendar.podspec');
+ assert.match(podspec,/s\.name\s*=\s*'FitmacrosCalendar'/);
+ assert.match(podspec,/s\.dependency 'ExpoModulesCore'/);
+ assert.match(src('scripts/prepare-ios.cjs'),/FitmacrosCalendarModule/);
  assert.match(fallback,/monthCells\(month\)/);
  assert.match(fallback,/<MonthYearWheelPicker value=\{month\}/);
  assert.doesNotMatch(fallback,/TextInput|yearDraft/);

@@ -27,6 +27,13 @@ async function main() {
   console.log(`Native source backup: ${backup}/ios.tar.gz`);
   // CocoaPods may rewrite Xcode build phases. Apply our fixes after integration.
   execFileSync('pod', ['install', '--no-repo-update'], { cwd: path.join(root, 'ios'), stdio: 'inherit' });
+  // Discovery alone is insufficient: the module must also be installed as a
+  // CocoaPod. Otherwise Expo silently omits the SwiftUI calendar from Xcode.
+  const podLockPath = path.join(root, 'ios/Podfile.lock');
+  const podLock = fs.existsSync(podLockPath) ? fs.readFileSync(podLockPath, 'utf8') : '';
+  if (!podLock.includes('  - FitmacrosCalendar (')) {
+    throw new Error('CocoaPods did not link FitmacrosCalendar. Verify the local iOS podspec and generated Podfile.lock before opening Xcode.');
+  }
   const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
   const options = app.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-build-properties')[1];
   // Apply only the approved build-property and Xcode mods. No template regeneration,

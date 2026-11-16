@@ -1,6 +1,6 @@
 import {Text,View} from 'react-native';
 import {requireNativeViewManager,requireOptionalNativeModule} from 'expo-modules-core';
-import {DateCalendarFallback,type DateCalendarProps} from './DateCalendarFallback';
+import type {DateCalendarProps} from './DateCalendar.types';
 import {colors} from './tokens';
 
 type DatesEvent={nativeEvent:{dates:string[]}};
@@ -16,16 +16,22 @@ const nativeAvailable=Boolean(requireOptionalNativeModule('FitmacrosCalendar'));
 const NativeCalendarView=nativeAvailable?
  requireNativeViewManager<CalendarViewProps>('FitmacrosCalendar'):null;
 
-/** One shared date selection contract for Go to Date, Copy, Move and Copy Day.
- * New iOS builds use the native SwiftUI day-grid + native month/year wheels so
- * today's accent text and blue/white selected day are independently styled.
- * Existing installed binaries without the local module use the same accessible
- * RN calendar and no-keyboard wheel as web/Android, not a system DatePicker
- * whose uncustomizable selected/today colors contradict the approved UI.
+/** The sole iOS calendar renderer for Go to Date, Copy, Move and Copy Day.
+ * A native build missing FitmacrosCalendar must expose its integration error,
+ * never silently substitute the Android/web calendar on iOS.
  */
 export function DateCalendar(props:DateCalendarProps){
  const {multiple,selectedDays,initialDay,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
- if(!NativeCalendarView)return <DateCalendarFallback {...props}/>;
+ if(!NativeCalendarView)return <View testID="native-calendar-module-unavailable"
+  accessibilityRole="alert" style={{width:'100%',minHeight:multiple?374:350,
+   justifyContent:'center',alignItems:'center',paddingHorizontal:24,gap:8}}>
+  <Text style={{fontSize:16,fontWeight:'600',textAlign:'center',color:colors.ink}}>
+   Native calendar unavailable in this iOS build
+  </Text>
+  <Text style={{fontSize:14,textAlign:'center',color:colors.muted}}>
+   Install an updated iOS build with FitmacrosCalendar linked to select dates.
+  </Text>
+ </View>;
  return <View testID={multiple?'native-multi-date-calendar':'native-single-date-calendar'}
   style={{width:'100%',height:multiple?374:350}}>
   <NativeCalendarView multiple={multiple} dates={selectedDays} initialDay={initialDay}

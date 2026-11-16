@@ -10,8 +10,9 @@ import {fileURLToPath} from 'node:url';
 
 const master='docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md';
 const ownership='docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md';
+const registry='docs/CANONICAL_SHARED_COMPONENT_REGISTRY.md';
 const active=[
- 'AGENTS.md','README.md',master,ownership,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
+ 'AGENTS.md','README.md',master,ownership,registry,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
  'docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/PRODUCT_CONTRACT.md',
  'docs/ARCHITECTURE.md','docs/CURRENT_STATE.md','docs/DECISIONS.md',
  'docs/HANDOFF.md','docs/CLEANUP_LEDGER.md','docs/QUALITY_GATES.md',
@@ -60,6 +61,12 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
     fail(p,'missing current native-first authority pointer');
  }
  const ownerPolicy=src(ownership);
+ const components=src(registry);
+ if(!ownerPolicy.includes('CANONICAL_SHARED_COMPONENT_REGISTRY.md')||
+  !components.includes('ONE SOURCE iOS RENDERER')||
+  !components.includes('DateCalendar.ios.tsx')||
+  !components.includes('ModalPresentation.tsx'))
+  fail(registry,'canonical shared component registry or ownership pointer missing');
  for(const rule of ['ONE CANONICAL COMPONENT PER SEMANTIC ROLE','No silent native-to-RN fallback','Migrate and verify all consumers','NOT DEVICE-VERIFIED']){
   // The owner contract is source governance, not a substitute for native QA.
   if(!ownerPolicy.toLowerCase().includes(rule.toLowerCase()))
@@ -95,6 +102,21 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
    if(!exists(dest))fail(p,'broken relative Markdown link '+uri);
   }
  }
+ // These are functional/native integration invariants, not experimental
+ // appearance or pixel-contract locks. Rendered iPhone QA remains separate.
+ const nativeCalendar=src('src/ui/DateCalendar.ios.tsx');
+ const otherCalendar=src('src/ui/DateCalendarFallback.tsx');
+ const calendarContract=src('src/ui/DateCalendar.types.ts');
+ const nativePodspec=src('modules/fitmacros-calendar/ios/FitmacrosCalendar.podspec');
+ if(nativeCalendar.includes('DateCalendarFallback')||
+  !nativeCalendar.includes("from './DateCalendar.types'")||
+  !nativeCalendar.includes('native-calendar-module-unavailable')||
+  !otherCalendar.includes("from './DateCalendar.types'")||
+  !calendarContract.includes('export type DateCalendarProps')||
+  !nativePodspec.includes("s.name           = 'FitmacrosCalendar'")||
+  !nativePodspec.includes("s.dependency 'ExpoModulesCore'")||
+  !src('scripts/prepare-ios.cjs').includes("podLock.includes('  - FitmacrosCalendar (')"))
+  fail('src/ui/DateCalendar.ios.tsx','shared native iOS calendar integration/one-owner contract missing');
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','log'])||

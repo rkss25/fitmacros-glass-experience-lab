@@ -5,15 +5,11 @@ import {calendarWeekdays,monthCells,shiftMonth,calendarBounds,clampCalendarMonth
 import {MatteAction} from './MatteAction';
 import {colors,spacing} from './tokens';
 import {MonthYearWheelPicker} from './MonthYearWheelPicker';
+import type {DateCalendarProps} from './DateCalendar.types';
+export type {DateCalendarProps} from './DateCalendar.types';
 
-export type DateCalendarProps={
- multiple:boolean;selectedDays:string[];initialDay:string;onChange:(days:string[])=>void;
- minDay?:string;maxDay?:string;
- /** The containing sheet may pause its scroll while this wheel is expanded. */
- onMonthYearChooserChange?:(open:boolean)=>void;
-};
-/** One 42-cell calendar on web/Android and older iOS binaries. The month
- * title opens a direct month/year chooser without changing selected days.
+/** Non-iOS rendering adapter for the same date contract. The month title
+ * opens a direct month/year chooser without changing selected days.
  */
 export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,minDay,maxDay,onMonthYearChooserChange}:DateCalendarProps){
  const bounds=calendarBounds(minDay,maxDay);
