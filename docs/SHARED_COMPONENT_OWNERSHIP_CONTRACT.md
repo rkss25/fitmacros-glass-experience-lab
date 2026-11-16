@@ -11,7 +11,7 @@
 - **Only native iOS UI is being actively refined**, while keeping the Expo/React Native application foundation, navigation integration, state, data and business logic: **hybrid**, not a full Swift rewrite.
 - **One authoritative iOS renderer per semantic role**, using native SwiftUI/UIKit system controls, materials, feedback and interactions where appropriate. A shared RN interface name does not establish single iOS rendering ownership.
 - **No silent native-to-RN fallback on iOS** for a control assigned to SwiftUI/UIKit. Missing native module/autolinking/compilation is an integration blocker, not permission to switch native appearance during runtime.
-- Android/web/PWA fallback implementations remain preserved but are **not the current visual redesign target**. Keep shared functionality; do not delete, restyle or synchronize fallback UI without explicit scope.
+- Android/web/PWA UI development is **retired** in the current Lab. Preserve Expo packages, source semantics and shared domain functionality required for iOS; do not reintroduce a second active iOS rendering path. A non-iOS compatibility implementation can remain only when documented and unreachable on iOS.
 - Distinct semantic roles (fixed sheet versus floating popup; page list versus contextual menu) may use appropriate different presentations from shared owners. Different platforms may use adapters. Neither justifies duplicate components for the *same native iOS role*.
 
 ## Mandatory workflow — every UI change
@@ -27,7 +27,7 @@
 
 The **single source of truth for active owners, consumers, semantic-role distinctions, and code consolidation** is the [Canonical Shared Component Registry](CANONICAL_SHARED_COMPONENT_REGISTRY.md). Do not create a separate per-screen or per-agent owner list. Recheck each row against the live GitHub `main` before editing.
 
-The current source-consolidation batch extracts the shared `DateCalendarProps` contract, keeps exactly one SwiftUI calendar renderer on iOS, preserves the separate Android/web renderer, and adds the missing CocoaPods podspec plus post-install integration checks. This **does not** establish native compilation or device acceptance. A missing calendar module now surfaces a visible integration error rather than silently substituting a second iOS calendar.
+The current source-consolidation work retains the sole SwiftUI calendar renderer, adds Expo calendar autolinking checks, selects a native SwiftUI fixed task sheet on iOS, and routes all isolated glass action consumers through the existing UIKit GlassView family. Non-iOS compatibility code is inactive under the iOS-only app configuration. This **does not** establish native compilation or device acceptance. A missing calendar module now surfaces a visible integration error rather than silently substituting a second iOS calendar.
 
 **Still open:** freshly installing CocoaPods, Xcode/Swift compilation, real iPhone calendar and Plus hold behavior, fixed/floating modal curvature, light/dark accessibility, and user visual acceptance. Treat every unexecuted native/build check as **NOT TESTED**.
 

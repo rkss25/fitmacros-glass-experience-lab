@@ -48,6 +48,8 @@ test('native glass controls preserve icons and use one interactive material',()=
  assert.match(glass,/isInteractive=\{interactive\}/);
  assert.match(glass,/\{native\?surface:/);
  assert.doesNotMatch(glass,/held\?null:children|grow\(true\)|consumedHold/);
- assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
+ assert.match(src('src/ui/SystemGlassAction.tsx'),/<GlassControl/);
+ assert.equal(existsSync('src/ui/NativeLiquidButton.ios.tsx'),false);
+ assert.equal(existsSync('src/ui/NativeLiquidButton.tsx'),false);
  assert.equal(existsSync('src/ui/LiquidPlusAction.ios.tsx'),false);
 });

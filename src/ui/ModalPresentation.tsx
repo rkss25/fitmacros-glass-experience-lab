@@ -1,6 +1,8 @@
 import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {BottomSheet,Group,Host,RNHostView} from '@expo/ui/swift-ui';
+import {interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {ModalHeaderBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
@@ -105,6 +107,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
  useEffect(()=>{
   if(!visible)return;
+  // UIKit owns iOS entrance, rather than a competing JS slide and scale.
+  if(Platform.OS==='ios'){entrance.setValue(0);appearScale.setValue(1);drag.setValue(0);return;}
   entrance.setValue(reduceMotion?0:floatingPreset.enterY);drag.setValue(0);
   appearScale.setValue(reduceMotion?1:floatingPreset.enterScale);
   Animated.parallel([
@@ -129,7 +133,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const requestClose=useCallback(()=>{
   const cycle=dismissGate.begin();
   if(cycle===null)return;
-  if(reduceMotion){onClose();return;}
+  if(Platform.OS==='ios'||reduceMotion){onClose();return;}
   Animated.parallel([
    Animated.timing(entrance,{toValue:floatingPreset.exitY,
     duration:floatingPreset.exitMs,useNativeDriver:true}),
@@ -195,7 +199,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   <Animated.View testID={testID??'floating-calendar'} style={{
    width:calendarWidth,maxHeight:calendarMaxHeight,
    borderRadius:calendarRadius,...modalCurve,overflow:'hidden',
-   transform:[{translateY:entrance}]}}>
+   ...(Platform.OS==='ios'?{}:{transform:[{translateY:entrance}]})}}>
    <GlassSurface variant="popup" radius={calendarRadius} modalShell
     style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
     <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
@@ -233,11 +237,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     }}
     style={[position,{borderRadius:floatingRadius,...modalCurve,
      opacity:needsPosition?0:1,
-     transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]}]}>
+     ...(Platform.OS==='ios'?{}:{transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]})}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={floatingRadius} modalShell style={{width:'100%',borderRadius:floatingRadius,...modalCurve,
      maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:floatingRadius,...modalCurve,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
-     {title?<View {...(!open?pan.panHandlers:{})}
+     {title?<View {...(!open&&Platform.OS!=='ios'?pan.panHandlers:{})}
       style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
@@ -256,7 +260,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
   {body}
  </View>:null;
- return <Modal visible={visible} transparent animationType="none" onRequestClose={requestClose}
+ return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?(isCalendar?'slide':'fade'):'none'} onRequestClose={requestClose}
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {isCalendar?calendarBody:body}
@@ -277,14 +281,157 @@ type FixedProps={
  */
 export function useFixedModalRetention<T>(current:T|null){
  const [retained,setRetained]=useState<T|null>(current);
- if(current!==null&&retained!==current)setRetained(current);
+ const [nativeDismissed,setNativeDismissed]=useState(false);
+ // Native sheet dismissal may arrive before parent state becomes null.
+ if(current!==null){
+  if(retained!==current)setRetained(current);
+  if(nativeDismissed)setNativeDismissed(false);
+ }else if(nativeDismissed){
+  if(retained!==null)setRetained(null);
+  setNativeDismissed(false);
+ }
  const onDismissComplete=useCallback(()=>{
-  if(Platform.OS==='ios'&&current===null)setRetained(null);
- },[current]);
+  if(Platform.OS==='ios')setNativeDismissed(true);
+ },[]);
  return {value:Platform.OS==='ios'?retained:current,visible:current!==null,onDismissComplete};
 }
+
+/**
+ * Canonical iOS fixed task presentation. Expo UI supplies a genuine SwiftUI
+ * sheet, its system corner/drag/transition and the matte sheet background.
+ * RNHostView preserves existing RN editors, date fields, draft state, scroll
+ * position and shared action/confirmation content inside that native sheet.
+ * Neither PanResponder nor guessed iPhone corner radii drive this presenter.
+ */
+function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
+ confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
+ rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
+ confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ const {height}=useWindowDimensions();
+ const insets=useSafeAreaInsets();
+ const headerPill=useHeaderPillBounds();
+ const [discard,setDiscard]=useState(false);
+ const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
+ const [compactTitle,setCompactTitle]=useState(false);
+ const scrollRef=useRef<ScrollView>(null);
+ const lastScrollRequest=useRef(0);
+ const dismissalNotified=useRef(false);
+ const priorVisibility=useRef(visible);
+ if(priorVisibility.current!==visible){
+  priorVisibility.current=visible;
+  if(visible){dismissalNotified.current=false;setDiscard(false);}
+ }
+ const dismiss=()=>{
+  if(dirty){setDiscard(true);return;}
+  onClose();
+ };
+ const onNativeDismiss=()=>{
+  if(dismissalNotified.current)return;
+  dismissalNotified.current=true;
+  // SwiftUI invokes this after the native transition finishes.
+  onDismissComplete?.();
+ };
+ const headerHeight=IOS_FIXED_MODAL_HEADER_HEIGHT;
+ const maximumSheetHeight=Math.max(320,height-fixedModalTop(insets.top,true,headerPill?.top));
+ const compactBodyHeight=measuredCompactHeight??contentHeightHint??0;
+ const sheetHeight=contentHeightHint===undefined?maximumSheetHeight:
+  Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
+   headerHeight+16+Math.max(insets.bottom,8)+spacing.lg));
+ const onContentHeight=(next:number)=>{
+  if(contentHeightHint===undefined||!Number.isFinite(next)||next<=0)return;
+  setMeasuredCompactHeight(old=>old!==null&&Math.abs(old-next)<1?old:next);
+ };
+ const scrollToEnd=()=>{
+  if(scrollToEndSignal<=lastScrollRequest.current)return;
+  lastScrollRequest.current=scrollToEndSignal;
+  scrollRef.current?.scrollToEnd({animated:true});
+ };
+ useEffect(()=>{
+  if(scrollToEndSignal<=lastScrollRequest.current)return;
+  lastScrollRequest.current=scrollToEndSignal;
+  scrollRef.current?.scrollToEnd({animated:true});
+ },[scrollToEndSignal]);
+ const action=rightAction??(onConfirm?'check':'none');
+ const sideInset=modalHeaderSideInset(radii.fixedModalTop,headerHeight-HEADER_ACTION_SIZE,HEADER_ACTION_SIZE,0);
+ const nativeHeader=<View testID="fixed-modal-header" style={{
+  height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
+  alignItems:'center',justifyContent:'space-between',gap:10,
+  backgroundColor:fixedModalFill}}>
+  <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}
+   style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+   <ModalActionGlyph role="close"/>
+  </GlassControl>
+  <Text accessibilityRole="header" numberOfLines={1}
+   style={{flex:1,textAlign:'center',fontSize:compactTitle?16:19,
+    fontWeight:'600',color:colors.ink}}>{title}</Text>
+  {action==='check'&&onConfirm?<GlassControl variant="solidAccent"
+   testID="fixed-modal-confirm" label={confirmLabel} onPress={onConfirm}
+   disabled={confirmDisabled} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+   <ModalActionGlyph role="confirm"/>
+  </GlassControl>:action==='share'&&onShare?
+   <GlassControl label="Share Nutrient Totals" onPress={onShare}
+    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+    <ModalActionGlyph role="share"/>
+   </GlassControl>:action==='erase'&&onErase?
+   <GlassControl label="Clear Notifications" onPress={onErase} disabled={eraseDisabled}
+    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+    <ModalActionGlyph role="erase" disabled={eraseDisabled}/>
+   </GlassControl>:<View style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}/>}
+ </View>;
+ return <Host style={{width:1,height:1}}>
+  <BottomSheet isPresented={visible} onDismiss={onNativeDismiss}
+   onIsPresentedChange={next=>{if(!next&&visible&&!dirty)onClose();}}>
+   <Group modifiers={[
+    presentationDetents([{height:Math.round(sheetHeight)}]),
+    presentationBackground(fixedModalFill),
+    interactiveDismissDisabled(dirty)
+   ]}>
+    <RNHostView>
+   <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
+    {scrollContent?<ScrollView ref={scrollRef} scrollEnabled={contentScrollEnabled}
+     keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+     contentInsetAdjustmentBehavior="never" onContentSizeChange={scrollToEnd}
+     scrollEventThrottle={16} onScroll={e=>{
+      const y=e.nativeEvent.contentOffset.y;
+      const next=y>60;
+      setCompactTitle(previous=>previous===next?previous:next);
+     }} style={{flex:1}} contentContainerStyle={{
+      paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
+      paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
+      ...(contentHeightHint===undefined?{flexGrow:1}:{})}}>
+     {contentHeightHint===undefined?children:
+      <View onLayout={e=>onContentHeight(e.nativeEvent.layout.height)}>{children}</View>}
+    </ScrollView>:
+    <View style={{flex:1,paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
+     paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>{children}</View>}
+    <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0}}>
+     {nativeHeader}
+    </View>
+    <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
+     titleAlign="left" maxWidth={390} spotlight onClose={()=>setDiscard(false)}
+     testID="native-inline-discard-confirmation">
+     <ConfirmationActions visible={discard&&visible}
+      message="Your unsaved changes will be lost." cancelLabel="Keep Editing"
+      confirmLabel="Discard" onCancel={()=>setDiscard(false)}
+      onConfirm={()=>{setDiscard(false);onClose();}}/>
+    </FloatingModal>
+    {floatingOverlay}
+   </View>
+    </RNHostView>
+   </Group>
+  </BottomSheet>
+ </Host>;
+}
+
+/** One semantic FixedModal API: native SwiftUI on iOS, retained legacy
+ * renderer only for non-iOS compatibility, never a parallel iOS route. */
+export function FixedModal(props:FixedProps){
+ return Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>;
+}
+
+/** Historic non-iOS renderer, not reachable on the authorized iOS Lab. */
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
-export function FixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
+function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty=false,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
  const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();

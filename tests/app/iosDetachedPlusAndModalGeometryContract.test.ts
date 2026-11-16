@@ -24,10 +24,12 @@ test('FixedModal actions and active Settings native list retain their canonical 
  assert.match(surface,/isInteractive=\{interactive\}/);
  assert.match(surface,/tintColor=\{nativeTint\}/);
 });
-test('modal sheet dirty discard, scroll, dismiss and nested menus still share same source',()=>{
+test('iOS system sheet retains dirty discard, scroll and nested consumers',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(modal,/if\(dirty\)\{setDiscard\(true\);return;\}/);
- assert.match(modal,/onDismiss=\{Platform\.OS==='ios'\?reportDismiss:undefined\}/);
+ assert.match(modal,/onDismiss=\{onNativeDismiss\}/);
+ assert.match(modal,/interactiveDismissDisabled\(dirty\)/);
+ assert.match(modal,/<RNHostView>/);
  assert.match(modal,/\{floatingOverlay\}/);
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(source('src/ui/MoreSheetContent.tsx'),/moreNavigationSections/);

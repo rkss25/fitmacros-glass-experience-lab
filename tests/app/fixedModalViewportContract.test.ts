@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {monthCells} from '../../src/ui/monthCalendarMath';
 const src=(file:string)=>readFileSync(file,'utf8');
-test('FixedModal covers the mounted header from one point above its capsule, below safe area',()=>{
+test('native FixedModal delegates system geometry to SwiftUI; legacy viewport math is isolated',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const shell=src('src/ui/Shell.tsx');
  const geometry=src('src/ui/headerMaterialMath.ts');
  assert.match(modal,/const modalTop=fixedModalTop\(insets.top,Platform.OS==='ios',headerPill\?\.top\)/);
+ assert.match(modal,/Platform.OS==='ios'\?<NativeFixedModal/);
+ assert.match(modal,/<BottomSheet isPresented=\{visible\}/);
+ assert.match(modal,/<RNHostView>/);
+ assert.match(modal,/interactiveDismissDisabled\(dirty\)/);
  assert.match(modal,/maximumSheetHeight=Math.max\(0,usable-modalTop\)/);
  assert.match(geometry,/headerPillTop-1/);
  assert.match(geometry,/useSyncExternalStore\(subscribeHeaderPill,currentHeaderPill/);
