@@ -186,20 +186,42 @@ private struct NativeCalendarGrid: View {
       .frame(height: 46)
 
       if choosingMonth {
-        HStack(spacing: 0) {
-          Picker("Month", selection: $month) {
-            ForEach(allowedMonths, id: \.self) { value in
-              Text(monthName(value)).tag(value)
+        // Stable equal-width native wheels with the same labels/height as fallback.
+        HStack(spacing: 16) {
+          VStack(spacing: 4) {
+            Text("Month")
+              .font(.system(size: 13, weight: .medium))
+              .foregroundStyle(Color.secondary)
+            Picker("Month", selection: $month) {
+              ForEach(allowedMonths, id: \.self) { value in
+                Text(monthName(value)).tag(value)
+              }
             }
+            .labelsHidden()
+            .pickerStyle(.wheel)
+            .frame(maxWidth: .infinity)
+            .frame(height: 220)
+            .clipped()
           }
-          Picker("Year", selection: $year) {
-            ForEach(allowedYears, id: \.self) { value in
-              Text(String(value)).tag(value)
+          .frame(maxWidth: .infinity)
+          VStack(spacing: 4) {
+            Text("Year")
+              .font(.system(size: 13, weight: .medium))
+              .foregroundStyle(Color.secondary)
+            Picker("Year", selection: $year) {
+              ForEach(allowedYears, id: \.self) { value in
+                Text(String(value)).tag(value)
+              }
             }
+            .labelsHidden()
+            .pickerStyle(.wheel)
+            .frame(maxWidth: .infinity)
+            .frame(height: 220)
+            .clipped()
           }
+          .frame(maxWidth: .infinity)
         }
-        .pickerStyle(.wheel)
-        .frame(height: 250)
+        .frame(height: 260)
         .clipped()
       } else {
         HStack(spacing: 0) {

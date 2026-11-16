@@ -11,6 +11,15 @@ async function main() {
   if (!fs.existsSync(path.join(root, 'ios/Podfile'))) {
     throw new Error('No native project. Generate it with npx expo prebuild --platform ios --no-install, then rerun this command.');
   }
+  // The shared iOS calendar must be linked into a fresh native build.
+  // Without it, DateCalendar.ios silently falls back to the RN renderer even
+  // though SwiftUI calendar sources exist in the repository.
+  const resolved = JSON.parse(execFileSync('npx', [
+    '--no-install', 'expo-modules-autolinking', 'resolve', '--platform', 'apple'
+  ], { cwd: root, encoding: 'utf8' }));
+  if (!resolved.modules?.some((entry) => entry.modules?.includes('FitmacrosCalendarModule'))) {
+    throw new Error('FitmacrosCalendarModule was not discovered by Expo autolinking. Verify modules/fitmacros-calendar/expo-module.config.json before installing pods.');
+  }
   const backup = fs.mkdtempSync(path.join(os.homedir(), '.fitmacros-native-backup-'));
   // Protect native source, signing configuration and lockfile before running any mods.
   // Pods/build are regenerable; the original full snapshot is kept separately.

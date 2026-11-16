@@ -32,7 +32,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,
  };
  const setChooser=(open:boolean)=>{setChooserOpen(open);onMonthYearChooserChange?.(open);};
  const openChooser=()=>setChooser(!chooserOpen);
- return <View testID="shared-date-calendar" style={{width:'100%',height:350,gap:spacing.xs}}>
+ return <View testID="shared-date-calendar" style={{width:'100%',height:multiple?374:350,gap:spacing.xs}}>
   <View style={{height:48,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <MatteAction kind="row" immediate label="Choose month and year"
     accessibilityState={{expanded:chooserOpen}} onPress={openChooser}
@@ -90,5 +90,7 @@ export function DateCalendarFallback({multiple,selectedDays,initialDay,onChange,
      })}
     </View>
    </>}
+  {multiple?<Text accessibilityLabel={`${selectedDays.length} dates selected`}
+   style={{fontSize:13,color:colors.muted,marginTop:6}}>{selectedDays.length} selected</Text>:null}
  </View>;
 }
