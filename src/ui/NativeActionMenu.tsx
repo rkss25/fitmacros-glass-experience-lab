@@ -3,7 +3,7 @@ import {MenuView} from '@expo/ui/community/menu';
 
 export type NativeActionItem={
  id:string;title:string;image?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'|
- 'doc.on.doc'|'arrow.left.arrow.right';
+ 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle';
  destructive?:boolean;onPress:()=>void;
 };
 

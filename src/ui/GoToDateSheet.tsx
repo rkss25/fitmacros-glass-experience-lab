@@ -15,7 +15,6 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  visible:boolean;selected:string;onClose:()=>void;onSelect:(day:string)=>void;
 }){
  const select=(day:string)=>{
-  onClose();
   onSelect(day);
  };
  return <FloatingModal variant="calendar" scrollContent={false} visible={visible} title="Go to Date"

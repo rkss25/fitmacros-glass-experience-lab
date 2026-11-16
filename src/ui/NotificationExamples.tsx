@@ -1,12 +1,11 @@
 import React,{useEffect,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {Bell,Settings} from 'lucide-react-native';
-import {Linking,Text,View} from 'react-native';
-import {FixedModal} from './ModalPresentation';
+import {Bell,Trash2} from 'lucide-react-native';
+import {Text,View} from 'react-native';
 import {MatteAction} from './MatteAction';
 import {colors,fixedModalCardFill,spacing,radii,textRoles} from './tokens';
 
-/** The notifications entry lives in Settings, never in the main header.
+/** Local-only illustrative alert list, explicitly separate from real notification settings.
  * The existing Lab demo announcements are preserved here; only iOS itself
  * can grant/revoke real notification permission. We do not fake a push toggle.
  */
@@ -17,7 +16,7 @@ const sampleAlerts=[
 ];
 const STORAGE_KEY='fitmacros-glass-lab-dismissed-notifications-v1';
 
-export function NotificationSettingsSheet({visible,onClose}:{visible:boolean;onClose:()=>void}){
+export function NotificationExamples(){
  const [dismissed,setDismissed]=useState<string[]>([]);
  useEffect(()=>{
   let active=true;
@@ -34,21 +33,16 @@ export function NotificationSettingsSheet({visible,onClose}:{visible:boolean;onC
   setDismissed(ids);
   void AsyncStorage.setItem(STORAGE_KEY,JSON.stringify(ids)).catch(()=>{});
  };
- const openSystemSettings=()=>{void Linking.openSettings().catch(()=>{});};
- return <FixedModal visible={visible} title="Notifications" rightAction="erase"
-  onErase={clear} eraseDisabled={!notifications.length} onClose={onClose}
-  contentHeightHint={notifications.reduce((sum,item)=>sum+(item.title.length>30?110:88),170)}
-  testID="notifications-fixed-modal">
-  <View style={{gap:spacing.md}}>
-   <MatteAction label="Open iOS notification settings" kind="accent" immediate
-    onPress={openSystemSettings} style={{minHeight:50,borderRadius:25,
-     flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}>
-    <Settings size={18} color="#FFFFFF"/>
-    <Text style={{fontSize:15,fontWeight:'600',color:'#FFFFFF'}}>Notification Settings</Text>
-   </MatteAction>
+ return <View testID="notification-lab-examples" style={{gap:spacing.md}}>
    <Text style={{fontSize:12.5,lineHeight:18,color:colors.muted}}>
-    Manage system notification permissions in iOS Settings. The alerts below are local Lab examples, not delivered push notifications.
+    These are local example messages, not scheduled, delivered, or push notifications.
    </Text>
+   <MatteAction label="Clear Lab example notifications" kind="accentTint" immediate
+    disabled={!notifications.length} onPress={clear}
+    style={{minHeight:50,borderRadius:25,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:8}}>
+    <Trash2 size={18} color={colors.accent}/>
+    <Text style={{fontSize:15,fontWeight:'600',color:colors.accent}}>Clear Examples</Text>
+   </MatteAction>
    {notifications.length?<View style={{backgroundColor:fixedModalCardFill,
     borderRadius:radii.row,overflow:'hidden'}}>
     {notifications.map((item,index)=><View key={item.id}>
@@ -67,6 +61,5 @@ export function NotificationSettingsSheet({visible,onClose}:{visible:boolean;onC
     <Text style={{fontSize:17,fontWeight:'500',color:colors.ink}}>All Caught Up</Text>
     <Text style={{fontSize:13,color:colors.muted}}>You have no notifications.</Text>
    </View>}
-  </View>
- </FixedModal>;
+ </View>;
 }

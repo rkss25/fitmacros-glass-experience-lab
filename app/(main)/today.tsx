@@ -139,12 +139,12 @@ function Diary({initialDay}:{initialDay:string}){
      </View>;
     })}
    </View>
-   <MatteAction testID="nutrient-totals-button" kind="accent" feedback="darken"
+   <MatteAction testID="nutrient-totals-button" kind="accentTint" feedback="darken"
     immediate label="Nutrient Totals" onPress={()=>setTotalsOpen(true)}
     style={{width:'100%',minHeight:50,flexDirection:'row',alignItems:'center',
      justifyContent:'center',gap:9,marginTop:spacing.md,borderRadius:25}}>
-    <FileText size={18} color="#FFFFFF"/>
-    <Text style={{fontSize:16,color:'#FFFFFF',fontWeight:'600'}}>Nutrient Totals</Text>
+    <FileText size={18} color={colors.accent}/>
+    <Text style={{fontSize:16,color:colors.accent,fontWeight:'600'}}>Nutrient Totals</Text>
    </MatteAction>
   </View>
   <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>

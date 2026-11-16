@@ -1,6 +1,7 @@
 import React from 'react';
-import {Text,View} from 'react-native';
-import {ArrowLeft,Plus} from 'lucide-react-native';
+import {Platform,Text,View} from 'react-native';
+import {ArrowDownUp,ArrowLeft,Plus} from 'lucide-react-native';
+import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {GlassControl} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {colors,spacing} from './tokens';
@@ -8,9 +9,10 @@ import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {HEADER_ACTION_SIZE} from './headerMaterialMath';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
-export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
+export function PageHeader({title,onBack,progress=0,action,actionGroup,backPreviewLabel}:{
  title:string;onBack:()=>void;progress?:number;backPreviewLabel?:string;
  action?:{label:string;onPress:()=>void;testID?:string;icon?:'plus'};
+ actionGroup?:{sortOptions:{label:string;onPress:()=>void}[];onCreate:()=>void};
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
@@ -24,7 +26,16 @@ export function PageHeader({title,onBack,progress=0,action,backPreviewLabel}:{
     fontSize:23-5*p,fontWeight:'600',color:colors.ink,textAlign:'center',
     transform:[{translateY:-5*p}]}}>{title}</Text>
   </View>
-  {action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
+  {actionGroup?(Platform.OS==='ios'?<NativeAdaptiveHeader fixedHostWidth={false}
+   items={[{id:'sort',label:'Sort library items',Icon:ArrowDownUp,menuItems:actionGroup.sortOptions},
+    {id:'plus',label:'Create library item',Icon:Plus}]} menuItems={[]}
+   onAction={id=>{if(id==='plus')actionGroup.onCreate();}}/>:
+   <View style={{flexDirection:'row',alignItems:'center',gap:4}}>
+    <GlassControl label="Sort library items" onPress={actionGroup.sortOptions[0]?.onPress??(()=>{})}
+     style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><HeaderActionGlyph Icon={ArrowDownUp}/></GlassControl>
+    <GlassControl label="Create library item" onPress={actionGroup.onCreate}
+     style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><HeaderActionGlyph Icon={Plus}/></GlassControl>
+   </View>):action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
    onPress={action.onPress} holdPreview={false} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <HeaderActionGlyph Icon={Plus}/>
   </GlassControl>:action?<MatteAction kind="text" testID={action.testID}

@@ -1,8 +1,8 @@
 import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
-import {ActivityIndicator,Text,TextInput,View} from 'react-native';
-import {Plus,Search,ScanBarcode,X} from 'lucide-react-native';
+import {ActivityIndicator,Text,View} from 'react-native';
+import {Plus,Search,ScanBarcode} from 'lucide-react-native';
 import {DisclosureChevron} from '../src/ui/Disclosure';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
@@ -14,8 +14,9 @@ import {Shell} from '../src/ui/Shell';
 import {MatteAction} from '../src/ui/MatteAction';
 import {FlatIconAction} from '../src/ui/FlatIconAction';
 import {PageHeader} from '../src/ui/PageHeader';
+import {SearchField} from '../src/ui/SearchField';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,searchFieldFill,radii} from '../src/ui/tokens';
+import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,radii} from '../src/ui/tokens';
 import {NutritionFacts} from '../src/ui/NutritionFacts';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
 import {ConfirmationActions} from '../src/ui/ConfirmationActions';
@@ -107,18 +108,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    <Chip label="Barcode" selected={mode==='barcode'} onPress={()=>{setMode('barcode');setBarcodeAsked(false);}}/>
   </View>
   {mode==='search'?<View>
-   <View style={{backgroundColor:searchFieldFill,borderRadius:15,paddingHorizontal:14,
-    minHeight:54,flexDirection:'row',alignItems:'center',gap:10,marginBottom:13}}>
-    <Search size={21} color={colors.muted}/>
-    <TextInput accessibilityLabel="Search food" testID="food-search" value={query}
-     onChangeText={s=>{setQuery(s);setLimit(30);}} placeholder="Search foods and ingredients"
-     placeholderTextColor={colors.muted} autoCapitalize="none" returnKeyType="search"
-     style={{minHeight:52,flex:1,color:colors.ink,fontSize:16}}/>
-    {query.length>0&&<FlatIconAction label="Clear search" onPress={()=>setQuery('')}
-     style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:radii.button}}>
-      <X color={colors.muted} size={19}/>
-    </FlatIconAction>}
-   </View>
+   <View style={{marginBottom:13}}><SearchField label="Search food" testID="food-search"
+    value={query} onChangeText={value=>{setQuery(value);setLimit(30);}}
+    placeholder="Search foods and ingredients"/></View>
    <View style={{flexDirection:'row',alignItems:'center',gap:18,marginBottom:15}}>
     {(['All','Ingredients','Prepared dishes'] as Filter[]).map(option=><MatteAction key={option} kind="text" immediate
      label={'Filter '+option} accessibilityState={{selected:filter===option}}

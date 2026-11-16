@@ -376,7 +376,9 @@ export function Shell({active,children,stickyHeader,scrollContent=true}:{active:
  const motion=useContext(NavContext);
  const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
  // The scrolling content starts below the COMPLETE header on every platform.
- const contentTop=stickyHeader?headerBottom+16:Math.max(8,insets.top);
+ // Native inset-grouped List already owns section-leading spacing; do not add
+ // the scroll-page's extra 16pt above it (visible as a second Library bar).
+ const contentTop=stickyHeader?headerBottom+(scrollContent?16:0):Math.max(8,insets.top);
  // Blur covers the safe-area, title, subtitle and action pill together.
  // The final 28pt is a soft fade into the content, not a second header row.
  const fadeBottom=headerBottom+28;

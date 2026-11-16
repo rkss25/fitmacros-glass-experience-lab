@@ -1,6 +1,6 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {BackHandler,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
-import {Mic,Plus,ScanBarcode,Search} from 'lucide-react-native';
+import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
+import {Mic,Plus,ScanBarcode,Search,Sparkles,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
@@ -18,6 +18,10 @@ import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FloatingModal} from './ModalPresentation';
 import {ConfirmationActions} from './ConfirmationActions';
 import {SystemGlassAction} from './SystemGlassAction';
+import {GlassSurface} from './GlassSurface';
+import {FlatIconAction} from './FlatIconAction';
+import {NativeActionMenu} from './NativeActionMenu';
+import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
 
@@ -67,6 +71,16 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
  const openCamera=()=>{if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};
+ const openScanner=()=>{if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('barcode');};
+ const choosePhoto=()=>{
+  void chooseFoodPhotoFromLibrary().then(uri=>{
+   if(uri)setMessage('Photo selected. AI image nutrition analysis is not connected; use Search or Manual Entry to log.');
+  }).catch(()=>setMessage('Unable to open the photo library. Check device permissions.'));
+ };
+ const resetSearch=()=>{
+  Keyboard.dismiss();
+  setInputFocused(false);setQuery('');setScreen('suggestions');setMessage('');
+ };
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
   else setScreen(next);
@@ -98,7 +112,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
-  setMessage('');setBarcode('');setVoiceOpen(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
+  setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
   if(pathname!=='/log-entry')router.push('/log-entry');
  },[pathname,router]);
  // NativeTabs tabPress cannot prevent selection in SDK 58. Restore the previous
@@ -205,22 +219,25 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
            </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
-      <View style={{gap:13}}>
+      <View style={{gap:spacing.base}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
-       <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
+       <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.sm,rowGap:spacing.sm}}>
         {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
          accessibilityState={{selected:false}} label={'Suggest '+food.name}
          onPress={()=>{setQuery(food.name);setScreen('search');}}
-         style={{width:'31%',flexDirection:'row',gap:4,borderRadius:23,minHeight:45,paddingHorizontal:7,alignItems:'center',justifyContent:'center'}}>
-         <Search size={13} color={colors.accent}/><Text numberOfLines={1} style={{fontSize:12,color:colors.ink}}>{food.name}</Text>
+         style={{flexDirection:'row',gap:7,borderRadius:24,minHeight:47,
+          paddingHorizontal:13,alignItems:'center',justifyContent:'center',maxWidth:'100%'}}>
+         <Search size={15} color={colors.accent}/>
+         <Text style={{fontSize:14,flexShrink:1,color:colors.ink}}>{food.name}</Text>
         </MatteAction>)}
        </View>
-       <MatteAction kind="chip" immediate accessibilityState={{selected:false}}
-        label="Manual Log" onPress={()=>{closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
-        style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7,minHeight:45,alignSelf:'flex-start',borderRadius:24,paddingHorizontal:15}}>
-        <Plus size={17} color={colors.accent}/><Text style={{fontSize:14,color:colors.ink}}>Manual</Text>
+       <MatteAction kind="accent" feedback="darken" immediate label="Manual Entry"
+        onPress={()=>{closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
+        style={{width:'100%',flexDirection:'row',alignItems:'center',justifyContent:'center',
+         gap:8,minHeight:52,borderRadius:26,marginTop:spacing.sm}}>
+        <Plus size={19} color="#FFFFFF"/>
+        <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Manual Entry</Text>
        </MatteAction>
-       
       </View>
      </View>:<View style={{flex:1,gap:10}}>
       <View style={{flexDirection:'row',gap:7}}>
@@ -243,25 +260,47 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </ScrollView>
      </View>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
-     {(screen==='suggestions'||screen==='search')&&<View style={{flexDirection:'row',alignItems:'center',gap:8}}>
-      <View style={{flex:1,minHeight:52,borderRadius:26,backgroundColor:colors.paper,
-        borderWidth:inputFocused?1:0,borderColor:colors.accent,
-       flexDirection:'row',alignItems:'center',gap:7,paddingLeft:13,paddingRight:8}}>
-       <Search size={19} color={colors.ink}/>
-       <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask" placeholderTextColor={colors.muted}
-        value={query} onFocus={()=>setInputFocused(true)} onBlur={()=>setInputFocused(false)}
-         onChangeText={text=>{setQuery(text);if(text)setScreen('search');}}
+     {(screen==='suggestions'||screen==='search')&&
+     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+      <GlassSurface variant="popup" radius={28} interactive style={{
+       flex:1,minHeight:56,borderRadius:28,flexDirection:'row',alignItems:'center',
+       paddingLeft:5,paddingRight:5,overflow:'hidden'}}>
+       <NativeActionMenu items={[
+        {id:'photo',title:'Take Photo',image:'camera',onPress:openCamera},
+        {id:'library',title:'Choose From Photo Library',image:'photo.on.rectangle',onPress:choosePhoto}
+       ]}>
+        <View accessible accessibilityRole="button" accessibilityLabel="Photo and library options"
+         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+         <Plus size={22} color={colors.accent}/>
+        </View>
+       </NativeActionMenu>
+       <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
+        placeholderTextColor={colors.muted} value={query}
+        onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
+        onBlur={()=>setInputFocused(false)}
+        onChangeText={text=>{setQuery(text);setScreen(text?'search':'suggestions');}}
+        autoCapitalize="none" returnKeyType="search"
         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
-          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
-       {!!query.trim()&&<MatteAction kind="neutral" immediate label="Ask to interpret food" onPress={interpret}
-        style={{borderRadius:19,paddingHorizontal:11,height:36,justifyContent:'center'}}>
+         ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
+       {!!query.trim()&&<MatteAction kind="accentTint" feedback="darken" immediate
+        label="Ask to interpret locally" onPress={interpret}
+        style={{borderRadius:18,paddingHorizontal:10,height:35,justifyContent:'center',
+         flexDirection:'row',alignItems:'center',gap:4}}>
+        <Sparkles size={15} color={colors.accent}/>
         <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
        </MatteAction>}
-       <SystemGlassAction size={44} label="Voice Log" onPress={openVoice}>
+       <FlatIconAction label="Voice Log" onPress={openVoice}
+        style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
         <Mic size={21} color={colors.ink}/>
-       </SystemGlassAction>
-      </View>
-      <SystemGlassAction size={44} label="Scan food or barcode" onPress={openCamera}><ScanBarcode size={22} color={colors.ink}/></SystemGlassAction>
+       </FlatIconAction>
+      </GlassSurface>
+      {inputFocused||screen==='search'?<SystemGlassAction size={48}
+       label="Close food search" onPress={resetSearch}>
+       <X size={21} color={colors.ink}/>
+      </SystemGlassAction>:
+      <SystemGlassAction size={48} label="Scan barcode" onPress={openScanner}>
+       <ScanBarcode size={22} color={colors.ink}/>
+      </SystemGlassAction>}
      </View>}
    </KeyboardAvoidingView>
    <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"

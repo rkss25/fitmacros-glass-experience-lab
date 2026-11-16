@@ -1,4 +1,6 @@
 import {useEffect,useRef} from 'react';
+import {View} from 'react-native';
+import {useAppearance} from '../../src/ui/appearance';
 import {useIsFocused,useRouter} from 'expo-router';
 import {useLogging} from '../../src/ui/LoggingModal';
 import {useLastMainRoute} from '../../src/ui/Shell';
@@ -8,6 +10,7 @@ import {useLastMainRoute} from '../../src/ui/Shell';
  */
 export default function LogActionRoute(){
  const router=useRouter();
+ const {isDark}=useAppearance();
  const isFocused=useIsFocused();
  const logging=useLogging();
  const lastRoute=useLastMainRoute();
@@ -19,5 +22,7 @@ export default function LogActionRoute(){
   logging.openAfterTabReturn();
   router.replace(lastRoute);
  },[isFocused,router,lastRoute,logging]);
- return null;
+ // The native tab can briefly become selected before the editor opens.
+ // Its first frame shares the theme so it cannot show a white surface.
+ return <View style={{flex:1,backgroundColor:isDark?'#000000':'#F2F2F6'}}/>;
 }

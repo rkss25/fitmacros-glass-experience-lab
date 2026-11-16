@@ -8,9 +8,9 @@ import type {HeaderMenuAction} from './Shell';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {HEADER_ACTION_SIZE,HEADER_ACTION_GAP,headerPillWidth} from './headerMaterialMath';
 
-export type NativeHeaderItem={id:string;label:string;Icon:LucideIcon};
+export type NativeHeaderItem={id:string;label:string;Icon:LucideIcon;menuItems?:readonly HeaderMenuAction[]};
 type Props={items:NativeHeaderItem[];menuItems:readonly HeaderMenuAction[];
- onAction:(id:string)=>void};
+ onAction:(id:string)=>void;fixedHostWidth?:boolean};
 
 const HOST_WIDTH=headerPillWidth(4);
 const SIZE=HEADER_ACTION_SIZE;
@@ -26,9 +26,9 @@ const SEPARATION=12;
  * has a real 44x44 label as well as its 44x44 frame. SwiftUI owns the feedback
  * and cross-screen spring; no delayed tap/hold arbitration is added in JS.
  */
-export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
- const grouped=items.filter(item=>item.id==='share'||item.id==='settings');
- const isolated=items.filter(item=>item.id!=='share'&&item.id!=='settings');
+export function NativeAdaptiveHeader({items,menuItems,onAction,fixedHostWidth=true}:Props){
+ const grouped=items.filter(item=>['share','settings','sort','plus'].includes(item.id));
+ const isolated=items.filter(item=>!['share','settings','sort','plus'].includes(item.id));
  const groupWidth=headerPillWidth(grouped.length);
  const width=groupWidth+(grouped.length&&isolated.length?SEPARATION:0)+
   isolated.length*SIZE+Math.max(0,isolated.length-1)*SEPARATION;
@@ -45,9 +45,9 @@ export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
  };
  const control=(item:NativeHeaderItem)=>{
   const modifiers=[buttonStyle('plain'),frame({width:SIZE,height:SIZE}),accessibilityLabel(item.label)];
-  if(item.id==='more'||item.id==='create')return <Menu key={item.id} label={glyph(item)}
+  if(item.menuItems||item.id==='more'||item.id==='create')return <Menu key={item.id} label={glyph(item)}
    modifiers={[...modifiers,menuStyle('button'),menuIndicator('hidden')]}>
-   {menuItems.map((action,i)=><Button key={action.label+i} label={action.label}
+   {(item.menuItems??menuItems).map((action,i)=><Button key={action.label+i} label={action.label}
     systemImage={action.systemImage} role={action.destructive?'destructive':undefined}
     onPress={action.onPress}/>)}
   </Menu>;
@@ -56,7 +56,7 @@ export function NativeAdaptiveHeader({items,menuItems,onAction}:Props){
  };
  if(!items.length)return null;
  return <View pointerEvents="box-none" testID="native-adaptive-header"
-  style={{width:HOST_WIDTH,height:SIZE,alignItems:'flex-end'}}>
+  style={{width:fixedHostWidth?HOST_WIDTH:width,height:SIZE,alignItems:'flex-end'}}>
   <Host style={{width,height:SIZE}}>
    <HStack spacing={SEPARATION} modifiers={[
     frame({width,height:SIZE}),

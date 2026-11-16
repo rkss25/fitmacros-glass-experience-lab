@@ -55,7 +55,7 @@ export let fixedModalCardFill=cardFill;
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 export const colors={
  cardPressed:neutralSilverSurface,selectionPressed:neutralSilverSurface,sheetPressed:neutralSilverSurface,floatingPressed:neutralSilverSurface,
- accentPressed:'#0066D6',dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
+ accentPressed:'#0066D6',accentTint:'rgba(0,122,255,.13)',accentTintPressed:'rgba(0,122,255,.23)',dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
  canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',
  line:'#E5E5E9',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
@@ -76,7 +76,7 @@ export function metricColor(metric:string):string{
 }
 
 export type MatteSurface='content'|'modal-card'|'modal-sheet'|'floating';
-export type MatteKind='selection'|'confirmation'|'neutral'|'row'|'card'|'chip'|'accent'|'danger'|'text';
+export type MatteKind='selection'|'confirmation'|'neutral'|'row'|'card'|'chip'|'accent'|'accentTint'|'danger'|'text';
 export type MatteFeedback='none'|'darken'|'lighten';
 /** Resting materials and temporary press feedback are independent.
  * No control gets a pressed fill without an explicit, approved opt-in. */
@@ -92,7 +92,7 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
  const rest=kind==='text'?'transparent':kind==='selection'?(selected?(selectionTone==='accent'?colors.accent:flatSelectionColor):'transparent'):
   kind==='confirmation'||kind==='neutral'?flatSelectionColor:
   kind==='chip'?(selected?flatSelectionColor:colors.paper):
-  kind==='card'?base:kind==='accent'?colors.accent:
+  kind==='card'?base:kind==='accent'?colors.accent:kind==='accentTint'?colors.accentTint:
   kind==='danger'?'#F9ECEB':'transparent';
  // A text-only action never paints a row-shaped background on press.
  if(kind==='text'||feedback==='none')return {rest,pressed:rest};
@@ -104,14 +104,15 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
  if(kind==='confirmation'||kind==='neutral')return {rest,pressed:colors.selectionPressed};
  if(kind==='chip')return {rest,pressed:selected?colors.selectionPressed:colors.cardPressed};
  if(kind==='accent')return {rest,pressed:colors.accentPressed};
+ if(kind==='accentTint')return {rest,pressed:colors.accentTintPressed};
  if(kind==='danger')return {rest,pressed:colors.dangerPressed};
  return {rest,pressed:down};
 }
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#0066D6',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',line:'#E5E5E9',danger:'#C12B38',accent:'#007AFF',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#006BDB',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#000000',paper:'#1C1C1D',ink:'#FFFFFF',muted:'#B3B3B8',quiet:'#98989E',line:'#3A3A3C',danger:'#FF727B',accent:'#0A84FF',glass:'rgba(44,44,45,0.91)'};
+const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#0066D6',accentTint:'rgba(0,122,255,.13)',accentTintPressed:'rgba(0,122,255,.23)',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',line:'#E5E5E9',danger:'#C12B38',accent:'#007AFF',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#006BDB',accentTint:'rgba(10,132,255,.16)',accentTintPressed:'rgba(10,132,255,.28)',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#000000',paper:'#1C1C1D',ink:'#FFFFFF',muted:'#B3B3B8',quiet:'#98989E',line:'#3A3A3C',danger:'#FF727B',accent:'#0A84FF',glass:'rgba(44,44,45,0.91)'};
 const lightTracks={...nutrientTracks};
 const lightNutrientColors={...nutrientColors};
 const lightMacroColors={...macroColors};

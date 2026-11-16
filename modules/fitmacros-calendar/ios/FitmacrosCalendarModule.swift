@@ -234,13 +234,15 @@ private struct NativeCalendarGrid: View {
         .accessibilityValue(choosingMonth ? "Expanded" : "Collapsed")
         Spacer(minLength: 8)
         if choosingMonth {
+          // Reserve the previous chevron slot so Done aligns with next chevron.
+          Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
           Button("Done") {
             withAnimation(.easeInOut(duration: 0.24)) { choosingMonth = false }
             onMonthYearChooserChange(false)
           }
           .font(.system(size: 16, weight: .medium))
           .foregroundStyle(accent)
-          .frame(minWidth: 44, minHeight: 44)
+          .frame(width: 44, height: 44)
         } else {
           Button { stepMonth(-1) } label: {
             Image(systemName: "chevron.left")

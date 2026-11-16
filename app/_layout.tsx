@@ -14,7 +14,9 @@ import {transitions} from '../src/ui/interactionMotion';
 function Routes(){
  const {isDark}=useAppearance();
  return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
-  <Stack screenOptions={{headerShown:false,animation:Platform.OS==='ios'?'none':'fade'}}>
+  <Stack screenOptions={{headerShown:false,
+   contentStyle:{backgroundColor:isDark?'#000000':'#F2F2F6'},
+   animation:Platform.OS==='ios'?'none':'fade'}}>
    <Stack.Screen name="(main)" options={{headerShown:false}}/>
    <Stack.Screen name="metric" options={transitions.detailPage}/>
    <Stack.Screen name="food-log" options={transitions.detailPage}/>
@@ -24,6 +26,8 @@ function Routes(){
    <Stack.Screen name="outlook" options={transitions.detailPage}/>
    <Stack.Screen name="settings" options={transitions.detailPage}/>
    <Stack.Screen name="settings-hub" options={transitions.detailPage}/>
+   <Stack.Screen name="notifications" options={transitions.detailPage}/>
+   <Stack.Screen name="notification-examples" options={transitions.detailPage}/>
    <Stack.Screen name="profile" options={transitions.detailPage}/>
    <Stack.Screen name="library/[category]" options={transitions.detailPage}/>
    <Stack.Screen name="goals" options={transitions.detailPage}/>

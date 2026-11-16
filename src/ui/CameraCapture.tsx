@@ -6,6 +6,7 @@ import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
 import {colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {SystemGlassAction} from './SystemGlassAction';
+import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 
 type Mode='photo'|'barcode';
 type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void};
@@ -79,9 +80,9 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
   if(Platform.OS==='ios')galleryPending.current=true;
   const started=session.current;
   try{
-   const picked=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],quality:.85});
-   if(!picked.canceled&&picked.assets[0]&&mounted.current&&session.current===started){
-    setImage(picked.assets[0].uri);onPhoto(picked.assets[0].uri);
+   const uri=await chooseFoodPhotoFromLibrary();
+   if(uri&&mounted.current&&session.current===started){
+    setImage(uri);onPhoto(uri);
    }
   }catch{if(mounted.current&&session.current===started)
    onMessage('Unable to open the photo library. Check device permissions.');}

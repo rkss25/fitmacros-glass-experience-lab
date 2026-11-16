@@ -193,10 +193,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:8}}>
-  <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
-   accessibilityLabel="Dismiss dialog" onPress={requestClose}
-   style={{position:'absolute',top:0,left:0,right:0,bottom:0,
-    backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
+  {/* Calendar is X-dismiss only; background never closes date browsing. */}
+  <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:0}}/>
   <Animated.View testID={testID??'floating-calendar'} style={{
    width:calendarWidth,maxHeight:calendarMaxHeight,
    borderRadius:calendarRadius,...modalCurve,overflow:'hidden',
@@ -261,7 +259,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
   {body}
  </View>:null;
- return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?'fade':'none'} onRequestClose={requestClose}
+ return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?'fade':'none'} onRequestClose={isCalendar?()=>{}:requestClose}
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {isCalendar?calendarBody:body}
