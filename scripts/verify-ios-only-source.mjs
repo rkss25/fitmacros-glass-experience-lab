@@ -23,6 +23,8 @@ assert.ok(calendar.includes("requireNativeViewManager<CalendarViewProps>('Fitmac
 assert.ok(!calendar.includes('DateCalendarFallback'),'No iOS fallback');
 assert.ok(read('src/ui/DateCalendar.tsx').includes('./DateCalendar.ios'));
 assert.ok(read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('wheel')"));
+assert.ok(!read('src/ui/NativeLiquidButton.ios.tsx').includes('onLongPressGesture(nativeHoldOnly'), 'No competing native long-press recognizer');
+assert.ok(read('src/ui/SystemGlassAction.tsx').includes("const nativeSystemGlass=Platform.OS==='ios';"), 'Standalone iOS glass action must not fall back to React Native');
 assert.ok(!read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('graphical')"));
 for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/FormDropdowns.tsx'])
  assert.ok(read(p).includes("from './DateCalendar'"),'General calendar consumer '+p);

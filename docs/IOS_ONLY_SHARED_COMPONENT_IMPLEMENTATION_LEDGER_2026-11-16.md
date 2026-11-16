@@ -65,3 +65,7 @@
 6. Run visual/accessibility matrix and obtain explicit user sign-off. Finally prune remaining dormant compatibility code where proven safe.
 
 **No functionality or installability PASS may be inferred from this document.**
+
+## Source corrective after concurrent-head reconciliation (16 November 2026)
+
+The source-level single-action native owner no longer attaches a no-op SwiftUI LongPressGesture to a Button. The existing `suppressLongPress` caller interface is retained for source compatibility, but native system gesture handling owns the long hold. `SystemGlassAction.tsx` selects `NativeLiquidButton.ios.tsx` for all iOS instead of silently switching to React Native material based on a glass API availability check. The iOS-only source doctor checks both invariants. **No Xcode/iPhone tests were executed; the prominent system Plus and native sheet issues remain open until real device verification.**
