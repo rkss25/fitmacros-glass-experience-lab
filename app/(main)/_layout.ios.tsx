@@ -24,7 +24,7 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
   <NativeTabs.Trigger name="log" prominent accessibilityLabel="Log food" testID="today-log-food">
-   <NativeTabs.Trigger.Icon sf={{default:'plus',selected:'plus'}} selectedColor={colors.ink}/>
+   <NativeTabs.Trigger.Icon sf={{default:'plus',selected:'plus'}}/>
    <NativeTabs.Trigger.Label hidden/>
   </NativeTabs.Trigger>
  </NativeTabs>;

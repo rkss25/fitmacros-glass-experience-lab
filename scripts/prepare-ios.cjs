@@ -12,8 +12,11 @@ async function main() {
     throw new Error('No native project. Generate it with npx expo prebuild --platform ios --no-install, then rerun this command.');
   }
   // The shared iOS calendar must be linked into a fresh native build.
-  // Without it, DateCalendar.ios silently falls back to the RN renderer even
-  // though SwiftUI calendar sources exist in the repository.
+  // Without it, the native-only DateCalendar.ios renders an explicit integration error.
+  // Do not silently substitute a React Native calendar.
+  if (!fs.existsSync(path.join(root, 'modules/fitmacros-calendar/package.json'))) {
+    throw new Error('Local FitmacrosCalendar package manifest missing; Expo cannot discover this module.');
+  }
   const resolved = JSON.parse(execFileSync('npx', [
     '--no-install', 'expo-modules-autolinking', 'resolve', '--platform', 'apple'
   ], { cwd: root, encoding: 'utf8' }));

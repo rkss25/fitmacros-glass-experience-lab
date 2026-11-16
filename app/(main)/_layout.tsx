@@ -1,7 +1,2 @@
-import React from 'react';
-import {Slot} from 'expo-router';
-
-/** Web, PWA and Android retain the existing Shell-owned navigation. */
-export default function MainFallbackLayout(){
- return <Slot/>;
-}
+/** iOS-only Lab: native system tabs are the sole navigation renderer. */
+export {default} from './_layout.ios';

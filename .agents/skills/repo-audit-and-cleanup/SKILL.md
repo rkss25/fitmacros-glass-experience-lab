@@ -3,6 +3,8 @@ name: repo-audit-and-cleanup
 description: "Use for whole-repository health checks, source-to-decision preservation audits, governance/instruction conflict cleanup, dependency or file removal, and safe restoration."
 ---
 
+> **ACTIVE iOS-ONLY LAB (16 NOV 2026).** Read `SHARED_COMPONENT_OWNERSHIP_CONTRACT.md` and `CANONICAL_SHARED_COMPONENT_REGISTRY.md` first. Work only on native iOS presentation, while preserving RN/Expo domain/data/routing and required Metro/pod/autolinking dependencies. The Android/web/PWA visual fallback and design parity workflow in historical `NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is superseded. Keep distinct calendar, Logs week, DOB wheel; three modal variants; grouped glass header, single glass Check/Today variants; three native tabs plus prominent Plus. No screen clones, parallel native feedback, detached Plus or silent iOS calendar fallback. Source-only work is not native build/device PASS; follow Workflow A guard and record outstanding gates.
+
 > **16 NOV 2026 — MANDATORY OWNER-FIRST RULE:** Read [Shared Component Ownership](../../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before changing any UI. On the current native iOS-first Expo/RN + SwiftUI/UIKit hybrid, one canonical iOS component per semantic role must serve all consumers. Inventory owner/callers/duplicates first; fix once and migrate all callers. No screen-local clones or silent React Native fallback on iOS; preserve other platforms without actively redesigning them. Source checks are not device/user acceptance. Historical contradictory text in this skill is superseded.
 
 

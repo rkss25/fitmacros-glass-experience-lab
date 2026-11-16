@@ -1,5 +1,5 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {Animated,Platform,Pressable,Text,View,type ViewProps,type ViewStyle} from 'react-native';
+import React,{useEffect,useState} from 'react';
+import {Animated,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {useReduceTransparency} from './transparencyPreference';
 import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint} from './tokens';
@@ -123,70 +123,37 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  return <FlatSelectionFill {...props} radius={radius} style={style}/>;
 }
 /** Shared 44pt action: native glass press on iOS, ordinary matte response elsewhere. */
-export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID,holdLabel,holdPreview=true}:{
+/** Canonical independent glass-action family: neutral, accented icon and pill.
+ * UIKit native GlassView owns visual feedback on iOS, and no long-press
+ * label substitution or competing React Native animation may hide its glyph.
+ */
+export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID}:{
  label:string;onPress:()=>void;children:React.ReactNode;
- variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;holdLabel?:string;holdPreview?:boolean;
+ variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;
+ /** Kept for existing consumers; not used for iOS icon replacement. */
+ holdLabel?:string;holdPreview?:boolean;
 }){
  const reducedTransparency=useReduceTransparency();
- const [held,setHeld]=useState(false);
- const heldRef=useRef(false),consumedHold=useRef(false);
- const [expansion]=useState(()=>new Animated.Value(0));
- // Supported native GlassView owns its own tactile response; React Native owns
- // the hit box and layout. Retain the existing spring only for fallback surfaces.
+ const native=canNativeGlass&&!reducedTransparency;
  const {scale,trigger,release,cancel,runAction}=usePressPop({
-  minimumMs:motion.pressRelease,nativeImmediate:canNativeGlass&&!reducedTransparency,
-  queueActions:true,nativeGrowth:!canNativeGlass||reducedTransparency,onRest:()=>{
-   // React's previous render may not yet contain the latest held state.
-   if(heldRef.current){
-    heldRef.current=false;setHeld(false);
-    expansion.stopAnimation();expansion.setValue(0);
-   }
-  }});
- const grow=(expanded:boolean)=>{
-  heldRef.current=expanded;
-  setHeld(expanded);
-  expansion.stopAnimation();
-  Animated.spring(expansion,{toValue:expanded?1:0,friction:expanded?12:10,
-   tension:expanded?175:200,useNativeDriver:false}).start();
- };
+  minimumMs:motion.pressRelease,nativeImmediate:native,
+  queueActions:true,nativeGrowth:!native
+ });
  const controlWidth=style?.width??44;
  const controlRadius=typeof style?.borderRadius==='number'?style.borderRadius:
-  typeof controlWidth==='number'&&typeof style?.height==='number'&&controlWidth===style.height?controlWidth/2:radii.button;
- const wide=controlWidth==='100%';
- // Only compact icon actions expand into a label. Full-width controls must never
- // shrink into a 44pt pill just because the user touches and holds them.
- const nativeLabel=holdPreview&&Platform.OS==='ios'&&variant!=='solidAccent'&&
-  !wide&&(typeof controlWidth!=='number'||controlWidth<=64)?(holdLabel??label):undefined;
- const subtleScale=scale.interpolate({inputRange:[1,1.13],outputRange:[1,1.03],extrapolate:'clamp'});
- // A FixedModal check must stay in the same React Native 44pt layout slot as X.
- // Never substitute a SwiftUI Host (which can remeasure its intrinsic button)
- // here. GlassSurface itself mounts the real interactive native GlassView.
- const material=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}
-  pointerEvents={canNativeGlass&&!reducedTransparency?'auto':'none'}
+  typeof controlWidth==='number'&&typeof style?.height==='number'&&controlWidth===style.height?
+   controlWidth/2:radii.button;
+ const surface=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}
+  pointerEvents={native?'auto':'none'}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
-   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'center',gap:7}}>
-    {Platform.OS==='ios'&&nativeLabel&&held?null:children}
-    {nativeLabel&&held&&<Text numberOfLines={1} style={{color:colors.ink,fontSize:13,fontWeight:'600'}}>
-     {nativeLabel}</Text>}
-   </View>
-  </GlassSurface>;
- const previewWidth=nativeLabel?expansion.interpolate({inputRange:[0,1],
-  outputRange:[Platform.OS==='ios'?(typeof controlWidth==='number'?controlWidth:44):44,Math.min(190,72+nativeLabel.length*7)]}):controlWidth;
+  {children}
+ </GlassSurface>;
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
-  accessibilityHint={nativeLabel?'Hold to preview: '+nativeLabel:undefined}
   accessibilityState={{disabled}} disabled={disabled}
-  onPress={()=>{if(Platform.OS==='ios'&&consumedHold.current)return;runAction(onPress);}}
-  onLongPress={nativeLabel?()=>{if(Platform.OS==='ios')consumedHold.current=true;grow(true);}:undefined}
-  delayLongPress={Platform.OS==='ios'?360:450}
-  onPressIn={()=>{consumedHold.current=false;trigger();}}
-  onPressOut={()=>{release();if(heldRef.current)grow(false);}}
-  onTouchCancel={()=>{cancel();if(heldRef.current)grow(false);consumedHold.current=false;}}
-  style={[{minWidth:44,minHeight:44,borderRadius:controlRadius,overflow:'visible',zIndex:held?20:0},style]}>
-  {/* Native iOS owns glass deformation. Fallback uses ordinary subtle press
-       feedback with fixed hit geometry; wide actions remain restrained. */}
-  <Animated.View style={{width:previewWidth,height:'100%',minHeight:44,
-   transform:canNativeGlass&&!reducedTransparency?undefined:[{scale:wide?subtleScale:scale}]}}>
-   {material}
-  </Animated.View>
+  onPressIn={native?undefined:trigger} onPressOut={native?undefined:release}
+  onTouchCancel={native?undefined:cancel}
+  onPress={()=>native?onPress():runAction(onPress)}
+  style={[{minWidth:44,minHeight:44,borderRadius:controlRadius},style]}>
+  {native?surface:<Animated.View style={{flex:1,transform:[{scale}]}}>{surface}</Animated.View>}
  </Pressable>;
 }

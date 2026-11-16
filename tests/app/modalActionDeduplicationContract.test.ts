@@ -39,27 +39,17 @@ test('Food Search editor preserves add/edit via Check and keeps Delete independe
  assert.doesNotMatch(s,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
  assert.match(s,/<Button title="Find barcode"/);
  assert.match(s,/<Button title="Delete this entry" kind="danger"/);
- const t=src('tests/browser/curated-ingredient-ranking.spec.ts');
- assert.match(t,/getByRole\('button',\{name:'Add to diary'\}\)\)\.toHaveCount\(1\)/);
 });
 
 test('original FixedModal Check, X and dirty-discard behavior remains authoritative',()=>{
  const s=src('src/ui/ModalPresentation.tsx');
  assert.match(s,/const action=rightAction\?\?\(onConfirm\?'check':'none'\)/);
  assert.match(s,/<GlassControl variant="solidAccent"[\s\S]*?testID="fixed-modal-confirm" label=\{confirmLabel\}/);
- assert.match(src('src/ui/LiquidAccentAction.tsx'),/variant="solidAccent"/);
  assert.match(s,/onPress=\{onConfirm\}/);
  assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.doesNotMatch(s,/<SystemGlassAction label=\{dismissLabel\}/);
  assert.match(s,/const dismiss=useCallback\(\(\)=>\{\s*if\(dirty\)\{setDiscard\(true\);return;\}\s*onClose\(\);/);
 });
-test('browser regressions exercise single header Check for both save flows',()=>{
- const s=src('tests/browser/demo.spec.ts');
- assert.match(s,/getByTestId\('logging-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
- assert.match(s,/getByTestId\('manual-food-fixed-modal'\)\.getByTestId\('fixed-modal-confirm'\)\.click\(\)/);
- assert.doesNotMatch(s,/getByTestId\('save-manual-food'\)|getByTestId\('logging-confirm-save'\)/);
-});
-
 test('destructive confirmation reuses the one submission gate and resets by dialog visibility',()=>{
  const confirm=src('src/ui/ConfirmationActions.tsx');
  const day=src('app/(main)/today.tsx');

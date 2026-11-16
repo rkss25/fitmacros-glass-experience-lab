@@ -1,5 +1,3 @@
-> **16 NOV 2026 — REQUIRED OWNER-FIRST REVIEW:** Read [Shared Component Ownership](../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before implementing or approving any UI changes. Current active work is native iOS-first within the Expo/React Native + SwiftUI/UIKit hybrid. Require named canonical owner, full consumer inventory, duplicate/alternative paths and one-owner correction; prohibit screen-local clones and silent RN calendar fallback on iOS. Keep Android/web fallback intact but outside current visual scope. Require native/device evidence separately from source checks. This overrides historical contrary examples.
-
 ---
 name: fitmacros-cross-platform
 description: "Implement Expo Router screens, responsive web/PWA/native states and platform keyboard/safe-area behavior under a scoped ticket."
@@ -12,6 +10,8 @@ skills:
   - nutrition-and-food-logging
   - liquid-glass
 ---
+
+> **ACTIVE 16 NOV 2026 — iOS-ONLY SHARED OWNER POLICY.** Follow `SHARED_COMPONENT_OWNERSHIP_CONTRACT.md` and `CANONICAL_SHARED_COMPONENT_REGISTRY.md` before any UI change. Expo/React Native stays as shared application foundation; native SwiftUI/UIKit controls, Liquid Glass and genuine system feedback own iOS visual presentation. Android, web and PWA visual renderers and parity are retired, not targets for this Lab. Distinguish Logs weekly navigation, native general calendar, native DOB wheels; three native tabs plus prominent Plus; three modal variants; glass Check/Today never matte. Do not reintroduce detached Plus, legacy date fallback, or per-screen controls. The old `NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` is historical where it conflicts. Keep domain logic and Expo native build mechanisms untouched unless necessary. Log source/tests/Pods/Swift/iPhone/user-approval gates separately and mark unexecuted gates NOT TESTED. Default Workflow A guarded main; never force-push or touch fitmacros-prod.
 
 ## 11 November 2026 - authoritative native-first shared-experience direction
 

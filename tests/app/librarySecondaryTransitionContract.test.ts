@@ -26,7 +26,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  assert.match(page,/testID=\{action.testID\}/);
  assert.doesNotMatch(detail,/<ScreenHeader|contextAction=|<PersistentBottomNav/);
  assert.match(page,/justifyContent:'center',alignItems:'center'/);
- assert.match(shell,/nav\.some\(item=>item\.route===pathname\)/);
+ assert.doesNotMatch(shell,/function PersistentBottomNav\(\)/);
  assert.match(shell,/const actions=routeActions\[pathname\]\?\?\[\]/);
  assert.match(source('src/ui/SettingsPage.tsx'),/stickyHeader=\{progress=><PageHeader/);
 });

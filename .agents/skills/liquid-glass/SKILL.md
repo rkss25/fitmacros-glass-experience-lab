@@ -3,6 +3,8 @@ name: liquid-glass
 description: "Mandatory native-iOS Liquid Glass and shared UI ownership for tabs, menus, modals, calendars and interaction feedback."
 ---
 
+> **ACTIVE iOS-ONLY LAB (16 NOV 2026).** The approved React Native/Expo + SwiftUI/UIKit hybrid is now iOS-only. Consult `SHARED_COMPONENT_OWNERSHIP_CONTRACT.md` and `CANONICAL_SHARED_COMPONENT_REGISTRY.md` before source changes. Retire Android/web/PWA renderers, design parity and Vercel deployment instructions from active scope; older `NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` fallback policy is historical. Preserve business data/persistence, native Expo modules, signing and RN infrastructure. One canonical UI owner per semantic responsibility: Logs week versus general calendar versus DOB wheel; three modal variants; grouped native header, glass single-action/Check/Today and ordinary matte controls; NativeTabs 3 destinations plus prominent Plus. No competing gestures, label swaps on press hold, or silent native-to-RN calendar fallback. Distinguish source review from actual CocoaPods/Xcode/iPhone install and user acceptance. Workflow A is guarded, no forced main edits.
+
 > **16 NOV 2026 — MANDATORY OWNER-FIRST RULE:** Read [Shared Component Ownership](../../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before changing any UI. On the current native iOS-first Expo/RN + SwiftUI/UIKit hybrid, one canonical iOS component per semantic role must serve all consumers. Inventory owner/callers/duplicates first; fix once and migrate all callers. No screen-local clones or silent React Native fallback on iOS; preserve other platforms without actively redesigning them. Source checks are not device/user acceptance. Historical contradictory text in this skill is superseded.
 
 

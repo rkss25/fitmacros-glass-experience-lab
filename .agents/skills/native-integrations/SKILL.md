@@ -3,6 +3,8 @@ name: native-integrations
 description: "Use when implementing camera, barcode decoding, HealthKit/Health Connect, IAP or native permissions."
 ---
 
+> **ACTIVE iOS-ONLY LAB (16 NOV 2026).** Read `SHARED_COMPONENT_OWNERSHIP_CONTRACT.md` and `CANONICAL_SHARED_COMPONENT_REGISTRY.md`. The current app target is iOS only: preserve all Expo/RN data, navigation, logic, persistence and native dependencies; render approved UI with genuine SwiftUI/UIKit. Android/web/PWA fallback UI and web release instructions in historical `NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` are superseded. Use one canonical component per semantic role; the general calendar, Logs week, DOB wheel, contextual/bottom glass/fixed non-glass modal variants and glass Check/Today are intentionally distinct. Do not make page-level copies, custom parallel glass springs or unsupported native module assumptions. Record source verification, Pods, Xcode, iPhone install/QA and user approval separately.
+
 > **16 NOV 2026 — MANDATORY OWNER-FIRST RULE:** Read [Shared Component Ownership](../../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before changing any UI. On the current native iOS-first Expo/RN + SwiftUI/UIKit hybrid, one canonical iOS component per semantic role must serve all consumers. Inventory owner/callers/duplicates first; fix once and migrate all callers. No screen-local clones or silent React Native fallback on iOS; preserve other platforms without actively redesigning them. Source checks are not device/user acceptance. Historical contradictory text in this skill is superseded.
 
 

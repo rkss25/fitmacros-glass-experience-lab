@@ -2,13 +2,12 @@ import React,{createContext,memo,useCallback,useContext,useEffect,useLayoutEffec
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
-import {BarChart3,Bell,BookOpen,ChevronRight,Ellipsis,NotebookPen,Pen,Plus,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
+import {Bell,ChevronRight,Ellipsis,Pen,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {fixedModalCardFill,colors,spacing,radii,textRoles} from './tokens';
 import {isDesktopExperience} from './platformLayout';
-import {GlassSurface,SlidingSelectionFill} from './GlassSurface';
+import {GlassSurface} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {useDemo} from '../data/demo';
-import {useLogging} from './LoggingModal';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
 import {usePressPop} from './usePressPop';
@@ -23,11 +22,6 @@ import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
-const nav=[
- {route:'/today' as const,label:'Logs',Icon:NotebookPen},
- {route:'/insights' as const,label:'Insights',Icon:BarChart3},
- {route:'/library' as const,label:'Library',Icon:BookOpen},
-];
 export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[];actions?:HeaderAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
@@ -90,102 +84,9 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
  return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute}}>
-  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} subscribeHeader={subscribeHeader} registerDismissRecovery={registerHeaderRecovery}/><PersistentBottomNav/>
+  <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} subscribeHeader={subscribeHeader} registerDismissRecovery={registerHeaderRecovery}/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;
-}
-function PersistentBottomNav(){
- const pathname=usePathname();
- const {width}=useWindowDimensions();
- const logging=useLogging();
- // Native iOS owns the three regular destinations and system-prominent Plus.
- const visible=Platform.OS!=='ios'&&nav.some(item=>item.route===pathname)&&!isDesktopExperience(Platform.OS,width)&&!logging.isOpen;
- if(Platform.OS==='ios')return null;
- if(!visible)return null;
- return <NavBar active={pathname}/>;
-}
-function NavBar({active}:{active:string}){
- const router=useRouter(),{width}=useWindowDimensions(),insets=useSafeAreaInsets(),logging=useLogging();
- const motion=useContext(NavContext),[fallback]=useState(()=>new Animated.Value(0));
- const move=useCallback((slot:number)=>fallback.setValue(slot),[fallback]);
- const position=motion?.position??fallback,motionMove=motion?.move??move;
- const sliding=motion?.moving??false;
- const [measured,setMeasured]=useState(0);
- const {scale:navPress,trigger:navDown,release:navUp,cancel:navCancel}=usePressPop({nativeGrowth:true});
- const {scale:plusScale,trigger:plusDown,release:plusUp,cancel:plusCancel,runAction:runPlus}=usePressPop({nativeGrowth:true});
- const selected=nav.findIndex(n=>n.route===active);
- useEffect(()=>{if(selected>=0)motionMove(selected);},[selected,motionMove]);
- const mainWidth=Math.max(0,Math.min(560,width-24));
- const separatePlusWidth=64,navGap=16;
- const trackWidth=Math.max(176,mainWidth-separatePlusWidth-navGap);
- const itemWidth=((measured||trackWidth)-6)/nav.length;
- const translateX=position.interpolate({inputRange:[0,nav.length-1],
-  outputRange:[0,itemWidth*(nav.length-1)],extrapolate:'clamp'});
- const navGrowthX=navPress.interpolate({inputRange:[1,1.025],
-  outputRange:[1,1+16/(measured||trackWidth)],extrapolate:'clamp'});
- const navGrowthY=navPress.interpolate({inputRange:[1,1.025],
-  outputRange:[1,1.018],extrapolate:'clamp'});
- return <View pointerEvents="box-none" style={{position:'absolute',bottom:Math.max(insets.bottom,8)+8,
-  left:12,right:12,alignItems:'center',zIndex:15}}>
-  <View pointerEvents="box-none" style={{width:'100%',maxWidth:560,height:65,
-   flexDirection:'row',alignItems:'center',gap:navGap}}>
-   <View pointerEvents="box-none" style={{flex:1,height:65}}>
-    {/* One three-route capsule with fixed hitboxes; Plus is a separate sibling. */}
-    <Animated.View testID="bottom-nav-grown-surface" pointerEvents="none" accessible={false}
-     accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-     style={{width:'100%',height:65,
-      transform:[{scaleX:navGrowthX},{scaleY:navGrowthY}]}}>
-     <GlassSurface radius={35} variant="navigation" interactive={false}
-      style={{flex:1,height:65,borderRadius:35}}>
-      <View testID="floating-bottom-nav" onLayout={e=>setMeasured(e.nativeEvent.layout.width)}
-       style={{flex:1,borderRadius:35,overflow:'hidden'}}>
-       <Animated.View testID="bottom-active-indicator" pointerEvents="none"
-        style={{position:'absolute',left:3,top:4,width:itemWidth,height:57,borderRadius:29,
-         transform:[{translateX}]}}>
-        <SlidingSelectionFill radius={29} moving={sliding} testID="bottom-indicator-glass"
-         style={{flex:1,borderRadius:29}}/>
-       </Animated.View>
-       <View pointerEvents="none" style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-        {nav.map(item=><View key={item.route} style={{flex:1,height:62,justifyContent:'center',
-         alignItems:'center',gap:1}}>
-         <item.Icon size={24} strokeWidth={2.55}
-          color={active===item.route?colors.accent:colors.ink}/>
-         {item.label?<Text numberOfLines={1} style={{fontSize:11.4,fontWeight:'500',
-          color:active===item.route?colors.accent:colors.ink}}>{item.label}</Text>:null}
-        </View>)}
-       </View>
-      </View>
-     </GlassSurface>
-    </Animated.View>
-    <View testID="bottom-nav-hit-targets" pointerEvents="box-none"
-     style={{position:'absolute',top:0,width:'100%',height:65}}>
-     <View style={{flex:1,flexDirection:'row',alignItems:'center',paddingHorizontal:3}}>
-      {nav.map((item,index)=><Pressable key={item.route} accessibilityRole="button"
-       accessibilityLabel={item.route==='/today'?'Food Log':item.label}
-       accessibilityState={{selected:active===item.route}}
-       aria-current={active===item.route?'page':undefined}
-       onPressIn={navDown} onPressOut={navUp} onTouchCancel={navCancel}
-       onPress={()=>{motionMove(index);if(active!==item.route)router.replace(item.route);}}
-       style={{flex:1,height:62,justifyContent:'center',alignItems:'center'}}/>)}
-     </View>
-    </View>
-   </View>
-   <Pressable testID="bottom-separated-log-action" accessibilityRole="button"
-    accessibilityLabel="Log food" accessibilityHint="Open the full-page food logger"
-    onPressIn={plusDown} onPressOut={plusUp} onTouchCancel={plusCancel}
-    onPress={()=>runPlus(()=>logging.open())}
-    style={{width:separatePlusWidth,height:65,alignItems:'center',justifyContent:'center'}}>
-    <Animated.View style={{width:separatePlusWidth,height:65,
-     transform:[{scale:plusScale}]}}>
-     <GlassSurface variant="navigation" radius={33}
-      style={{width:separatePlusWidth,height:65,borderRadius:33,
-       alignItems:'center',justifyContent:'center'}}>
-      <Plus size={28} strokeWidth={2.5} color={colors.ink}/>
-     </GlassSurface>
-    </Animated.View>
-   </Pressable>
-  </View>
- </View>;
 }
 export function Logo({small=false}:{small?:boolean}){
  return <View style={{flexDirection:'row',alignItems:'center',gap:9}}>
@@ -505,47 +406,21 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
-function DesktopSidebar({active}:{active:string}){
- const router=useRouter(),logging=useLogging();
- return <View style={{width:244,backgroundColor:colors.paper,paddingTop:35,paddingHorizontal:18,
-  borderRightWidth:1,borderRightColor:'rgba(24,44,32,.07)',gap:28}}>
-  <Logo/>
-  <View style={{gap:5}}>
-   {nav.map(item=><MatteAction key={item.route}
-    label={item.route==='/today'?'Logs':item.label} kind="selection" feedback="darken"
-    accessibilityState={{selected:active===item.route}} onPress={()=>router.replace(item.route)}
-    style={{minHeight:50,borderRadius:15,flexDirection:'row',alignItems:'center',paddingHorizontal:13,gap:12}}>
-    <item.Icon size={20} strokeWidth={2} color={colors.ink}/>
-    <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{item.route==='/today'?'Logs':item.label}</Text>
-   </MatteAction>)}
-  </View>
-  <MatteAction label="Log food" kind="accent" feedback="darken" onPress={()=>logging.open()}
-   style={{minHeight:49,borderRadius:16,flexDirection:'row',
-    alignItems:'center',justifyContent:'center',gap:9}}>
-   <Plus size={19} color="#FFFFFF"/>
-   <Text style={{fontSize:15,fontWeight:'600',color:'#FFFFFF'}}>Log Food</Text>
-  </MatteAction>
-  <View style={{flex:1}}/>
-  <Text style={{color:colors.muted,fontSize:12,marginBottom:20}}>fitmacros · Coach workspace preview</Text>
- </View>;
-}
 export function Shell({active,children,stickyHeader,scrollContent=true}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean}){
- const {width}=useWindowDimensions(),insets=useSafeAreaInsets(),{storageError}=useDemo();
+ const insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
- const wide=isDesktopExperience(Platform.OS,width);
  const [scrollY,setScrollY]=useState(0);
  const motion=useContext(NavContext);
  const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
  // The scrolling content starts below the COMPLETE header on every platform.
- const contentTop=stickyHeader?headerBottom+16:wide?34:Math.max(8,insets.top);
+ const contentTop=stickyHeader?headerBottom+16:Math.max(8,insets.top);
  // Blur covers the safe-area, title, subtitle and action pill together.
  // The final 28pt is a soft fade into the content, not a second header row.
  const fadeBottom=headerBottom+28;
  // No blur at rest. Gradually diffuse only when scrolling content reaches the header.
  const blurStrength=scrollBlurStrength(scrollY,0,28);
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);
- return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:wide?'row':'column'}}>
-  {wide&&<DesktopSidebar active={active}/>}
+ return <View style={{flex:1,backgroundColor:colors.canvas,flexDirection:'column'}}>
   <View style={{flex:1}}>
   {scrollContent?<ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
    style={{flex:1}}
@@ -561,16 +436,16 @@ export function Shell({active,children,stickyHeader,scrollContent=true}:{active:
      setScrollY(previous=>previous===next?previous:next);
      if(Platform.OS==='ios')motion?.setHeaderScroll(active,next/170);
     }}
-   contentContainerStyle={{paddingHorizontal:wide?30:spacing.screen,
+   contentContainerStyle={{paddingHorizontal:spacing.screen,
     paddingTop:contentTop,
-    paddingBottom:focused?spacing.xxl:wide?44:Math.max(insets.bottom,8)+(Platform.OS==='ios'?180:126),flexGrow:1,alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+    paddingBottom:focused?spacing.xxl:Math.max(insets.bottom,8)+180,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>:<View testID="screen-native-list-container" style={{
    flex:1,paddingTop:contentTop,paddingBottom:Math.max(insets.bottom,8),
-   alignSelf:'center',width:'100%',maxWidth:wide?1160:900}}>
+   alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
@@ -579,10 +454,10 @@ export function Shell({active,children,stickyHeader,scrollContent=true}:{active:
   </View>}
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),
-   paddingHorizontal:wide?30:spacing.screen}}
+   paddingHorizontal:spacing.screen}}
    pointerEvents="box-none">
    <EdgeBlur edge="top" height={fadeBottom} strength={blurStrength}/>
-   <View style={{width:'100%',maxWidth:wide?1160:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
+   <View style={{width:'100%',maxWidth:900,alignSelf:'center'}}>{typeof stickyHeader==='function'?stickyHeader(Math.max(0,Math.min(1,scrollY/170)),dateProgress):stickyHeader}</View>
   </View>}
    </View>
  </View>;

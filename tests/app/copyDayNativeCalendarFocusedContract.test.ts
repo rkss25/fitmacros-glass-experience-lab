@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 
 test('Copy Meal restores Destination; Copy Day filters available source meals',()=>{
@@ -25,7 +25,6 @@ test('Copy Meal restores Destination; Copy Day filters available source meals',(
 test('Go to Date and bulk-copy tasks share date selection and month/year navigation',()=>{
  const swift=src('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
  const ios=src('src/ui/DateCalendar.ios.tsx');
- const fallback=src('src/ui/DateCalendarFallback.tsx');
  assert.match(ios,/requireNativeViewManager<CalendarViewProps>\('FitmacrosCalendar'\)/);
  assert.match(swift,/Name\("FitmacrosCalendar"\)/);
  assert.match(swift,/onDatesChange\(\["dates": selected.sorted\(\)\]\)/);
@@ -36,9 +35,9 @@ test('Go to Date and bulk-copy tasks share date selection and month/year navigat
  assert.match(podspec,/s\.name\s*=\s*'FitmacrosCalendar'/);
  assert.match(podspec,/s\.dependency 'ExpoModulesCore'/);
  assert.match(src('scripts/prepare-ios.cjs'),/FitmacrosCalendarModule/);
- assert.match(fallback,/monthCells\(month\)/);
- assert.match(fallback,/<MonthYearWheelPicker value=\{month\}/);
- assert.doesNotMatch(fallback,/TextInput|yearDraft/);
+ assert.equal(existsSync('src/ui/DateCalendarFallback.tsx'),false);
+ assert.equal(existsSync('src/ui/MonthYearWheelPicker.tsx'),false);
+ assert.match(src('src/ui/DateCalendar.tsx'),/DateCalendar\.ios/);
  for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx',
   'src/ui/GoToDateSheet.tsx'])assert.match(src(path),/<DateCalendar /);
 });

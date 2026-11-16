@@ -36,13 +36,13 @@ test('tracked iOS native target supports iOS 27 scene lifecycle',()=>{
  assert.match(app,/ExpoReactNativeFactoryProvider/);
  assert.doesNotMatch(source('app.json'),/enableSceneSupport/);
 });
-test('native metric periods, modal header geometry and four original navigation glyphs are preserved',()=>{
+test('native metric periods, modal header geometry and three main-navigation glyphs are preserved',()=>{
  const layout=source('app/(main)/_layout.ios.tsx');
  const period=source('src/ui/NativePeriodTabs.ios.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(period,/from '@expo\/ui\/community\/segmented-control'/);
  assert.match(modal,/disabled=\{confirmDisabled\} style=\{\{width:headerActionSize,height:headerActionSize\}\}/);
- for(const name of ['notebook-pen','bar-chart-3','sliders-horizontal','book-open'])
+ for(const name of ['notebook-pen','bar-chart-3','book-open'])
   assert.match(layout,new RegExp('assets\\/nav\\/'+name+'\\.png'));
 });
 

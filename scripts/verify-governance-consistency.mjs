@@ -105,13 +105,11 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  // These are functional/native integration invariants, not experimental
  // appearance or pixel-contract locks. Rendered iPhone QA remains separate.
  const nativeCalendar=src('src/ui/DateCalendar.ios.tsx');
- const otherCalendar=src('src/ui/DateCalendarFallback.tsx');
  const calendarContract=src('src/ui/DateCalendar.types.ts');
  const nativePodspec=src('modules/fitmacros-calendar/ios/FitmacrosCalendar.podspec');
  if(nativeCalendar.includes('DateCalendarFallback')||
   !nativeCalendar.includes("from './DateCalendar.types'")||
   !nativeCalendar.includes('native-calendar-module-unavailable')||
-  !otherCalendar.includes("from './DateCalendar.types'")||
   !calendarContract.includes('export type DateCalendarProps')||
   !nativePodspec.includes("s.name           = 'FitmacrosCalendar'")||
   !nativePodspec.includes("s.dependency 'ExpoModulesCore'")||
@@ -140,8 +138,6 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail('app/(main)/insights.tsx','shared segmented selector, Insights Simulator integration or legacy Outlook redirect missing');
  if(shell.includes("{route:'/log' as const")||
   shell.includes("{route:'/outlook' as const")||
-  !shell.includes('testID="bottom-separated-log-action"')||
-  !shell.includes('onPress={()=>runPlus(()=>logging.open())}')||
   shell.includes("nav.filter(item=>item.route!=='/log')")||
   shell.includes('<NativeDetachedLogAction/>')||
   !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
@@ -172,6 +168,20 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
    Object.hasOwn(pkg.scripts||{},'parity:verify'))
    fail('package.json','obsolete fallback visual enforcement revived');
  }
+ const appConfig=JSON.parse(src('app.json')).expo;
+ if(JSON.stringify(appConfig.platforms)!==JSON.stringify(['ios'])||
+  Object.hasOwn(appConfig,'android')||Object.hasOwn(appConfig,'web'))
+  fail('app.json','iOS-only platform configuration missing or obsolete platform block active');
+ if(pkg&&(['web','build:web','serve:web','test:browser','test:e2e'].some(x=>Object.hasOwn(pkg.scripts||{},x))||
+  !pkg.scripts?.['ios:doctor']))
+  fail('package.json','iOS-only source validation or obsolete web workflow detected');
+ const dob=src('src/ui/DateOfBirthPicker.ios.tsx');
+ if(!dob.includes("datePickerStyle('wheel')")||dob.includes("datePickerStyle('graphical')"))
+  fail('src/ui/DateOfBirthPicker.ios.tsx','native wheel DOB must replace graphical calendar');
+ if(!src('modules/fitmacros-calendar/package.json').includes('"fitmacros-calendar"'))
+  fail('modules/fitmacros-calendar/package.json','Expo local calendar package manifest missing');
+ if(exists('src/ui/DateCalendarFallback.tsx')||exists('src/ui/MonthYearWheelPicker.tsx'))
+  fail('src/ui/DateCalendar.tsx','retired non-iOS calendar renderer still present');
  if(exists('scripts/verify-ui-parity-contract.mjs')||exists('tests/ui-parity-contract.test.mjs'))
   fail('tests/ui-parity-contract.test.mjs','obsolete experimental fallback visual lock revived');
  if(exists('.github/workflows'))fail('.github/workflows','GitHub Actions must remain disabled');

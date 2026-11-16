@@ -28,7 +28,7 @@ test('three native tabs keep Insights and Simulator together with legacy routes'
  assert.match(src('app/(main)/_layout.ios.tsx'),/name="log" prominent/);
  assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/name="outlook"/);
  assert.match(src('app/simulator.tsx'),/from '..\/src\//);
- assert.match(src('app/(main)/_layout.tsx'),/return <Slot\/>/);
+ assert.match(src('app/(main)/_layout.tsx'),/export \{default\} from '.\/_layout.ios'/);
  assert.match(src('app/_layout.tsx'),/<Stack.Screen name="simulator"/);
  assert.equal(JSON.parse(src('package.json')).dependencies['@expo/ui'],'~58.0.25');
 });
@@ -42,12 +42,12 @@ test('obsolete pilot pages and links are completely gone',()=>{
  assert.doesNotMatch(src('app/pages.tsx'),/native-glass-pilot|native-tabs-pilot/);
  assert.doesNotMatch(src('app/_layout.tsx'),/native-glass-pilot/);
 });
-test('native glass uses small press growth, without changing web fallback material',()=>{
+test('native glass controls preserve icons and use one interactive material',()=>{
  const glass=src('src/ui/GlassSurface.tsx');
- const plus=src('src/ui/LiquidPlusAction.ios.tsx');
- assert.match(glass,/nativeGrowth:!canNativeGlass\|\|reducedTransparency/);
- assert.match(glass,/outputRange:\[1,1\.03\]/);
- assert.doesNotMatch(plus,/smallNativeGrowth/);
+ assert.match(glass,/if\(canNativeGlass&&!reduced\)/);
+ assert.match(glass,/isInteractive=\{interactive\}/);
+ assert.match(glass,/\{native\?surface:/);
+ assert.doesNotMatch(glass,/held\?null:children|grow\(true\)|consumedHold/);
  assert.match(src('src/ui/NativeLiquidButton.ios.tsx'),/buttonStyle\(accent\?'glassProminent':'glass'\)/);
- assert.match(src('src/ui/LiquidPlusAction.tsx'),/LiquidAccentAction as LiquidPlusAction/);
+ assert.equal(existsSync('src/ui/LiquidPlusAction.ios.tsx'),false);
 });

@@ -15,8 +15,8 @@ test('missing native-first policy is rejected',()=>{
  assert.ok(issues.some(x=>x.includes('premium cross-platform/native-first')));
 });
 test('native navigation destinations remain reachable',()=>{
- const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="outlook"','name="obsolete"'));
- assert.ok(issues.some(x=>x.includes('native five-tab')));
+ const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="log"','name="obsolete"'));
+ assert.ok(issues.some(x=>x.includes('native three-tab')));
 });
 test('broken active-doc pointers are reported',()=>{
  const issues=inspect('README.md',s=>s+'\n[Missing](docs/THIS_FILE_DOES_NOT_EXIST.md)\n');
