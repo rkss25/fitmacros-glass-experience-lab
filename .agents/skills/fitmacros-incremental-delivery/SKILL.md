@@ -3,6 +3,9 @@ name: fitmacros-incremental-delivery
 description: Shared Lab prerequisite for safe scoped implementation under exactly one user-selected upstream delivery skill (A default; B explicit opt-in).
 ---
 
+> **16 NOV 2026 — MANDATORY OWNER-FIRST RULE:** Read [Shared Component Ownership](../../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before changing any UI. On the current native iOS-first Expo/RN + SwiftUI/UIKit hybrid, one canonical iOS component per semantic role must serve all consumers. Inventory owner/callers/duplicates first; fix once and migrate all callers. No screen-local clones or silent React Native fallback on iOS; preserve other platforms without actively redesigning them. Source checks are not device/user acceptance. Historical contradictory text in this skill is superseded.
+
+
 ## Current architectural authority (11 November 2026)
 
 Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
@@ -17,7 +20,7 @@ Read `docs/ACTIVE_ENGINEERING_CONTRACT.md`, `docs/dev-rule/engineering-constitut
 
 ## Procedure
 1. Reconcile complete relevant source under the selected skill: pin current GitHub `main` for A, or inspect the user's real local checkout plus live `origin/main` for explicitly selected B.
-2. Make only approved changes; preserve existing shared owner, consumers and unrelated Lab application behavior.
+2. Make only approved changes. Correct the canonical component once, migrate and verify every relevant consumer, and reject duplicate native iOS renderers or silent native-to-RN fallback. Preserve unrelated Lab behavior and Android/web fallback without redesign.
 3. Review exact file list and negative assertions for unwanted design, source, generated artifacts and schema drift.
 4. Run executable tests if a suitable execution environment exists. Do not report unrun local npm tests as PASS.
 5. Follow ONLY the selected upstream canonical skill: A uses complete Git blobs/tree, detached candidate, concurrency check and ONE guarded non-force ref update; explicitly selected B preserves local changes, validates locally and uses one safe ordinary non-force Git push. Never activate both or switch automatically.

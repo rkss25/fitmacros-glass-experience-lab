@@ -3,6 +3,9 @@ name: fitmacros-development-alignment
 description: Shared Lab prerequisite for both exact-copied upstream GitHub workflows; reconcile source and architecture without importing production Preview rules.
 ---
 
+> **16 NOV 2026 — MANDATORY OWNER-FIRST RULE:** Read [Shared Component Ownership](../../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before changing any UI. On the current native iOS-first Expo/RN + SwiftUI/UIKit hybrid, one canonical iOS component per semantic role must serve all consumers. Inventory owner/callers/duplicates first; fix once and migrate all callers. No screen-local clones or silent React Native fallback on iOS; preserve other platforms without actively redesigning them. Source checks are not device/user acceptance. Historical contradictory text in this skill is superseded.
+
+
 ## Current architectural authority (11 November 2026)
 
 Read `docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md` before any UI or cross-platform change. The user approves one premium shared fitmacros structure/function/branding and useful ordinary motion/feedback, with standard Apple native Liquid Glass/system controls on iOS and polished non-glass fallback. Any older instruction to simulate Apple glass, duplicate native animations, force contextual menus into page-list anatomy or write premature fallback styling tests is **SUPERSEDED**. This skill's domain-specific guidance remains active where it does not conflict. Protect product data, genuine functionality and authorized workflow; do not call source review native visual acceptance.
@@ -18,7 +21,7 @@ Read `docs/dev-rule/engineering-constitution.md`, `docs/ACTIVE_ENGINEERING_CONTR
 ## Procedure
 1. Identify repository, base SHA, approved scope and protected areas.
 2. Declare responsibility, canonical owner, relevant consumers, any equivalent implementations, architectural layer and migration obligation.
-3. Search-before-create; favor single responsibility-based shared ownership with migrated in-scope consumers.
+3. **Required UI owner-and-consumer gate:** before editing, identify the canonical owner and platform adapter, search every active caller and duplicate renderer, and record the exact consolidation/migration. Stop rather than invent a screen-local replacement when this map is incomplete. Fix shared ownership once and migrate/verify all relevant consumers.
 4. Preserve Lab UI contracts, product/domain and data semantics; do not copy production-only Modernization Preview constraints.
 5. Distinguish SOURCE CHECK, EXECUTED TEST, CI, DEPLOYMENT, NATIVE, USER REVIEW statuses; unrun tests are NOT TESTED.
 6. Route publication to exactly one explicitly selected canonical skill: `../github-direct-main-delivery/SKILL.md` by default (A), or `../github-connected-local-delivery/SKILL.md` only if the user selected B. Never switch automatically.

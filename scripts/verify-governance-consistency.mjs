@@ -9,8 +9,9 @@ import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const master='docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md';
+const ownership='docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md';
 const active=[
- 'AGENTS.md','README.md',master,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
+ 'AGENTS.md','README.md',master,ownership,'docs/ACTIVE_ENGINEERING_CONTRACT.md',
  'docs/SHARED_UI_EXPERIENCE_CONTRACT.md','docs/PRODUCT_CONTRACT.md',
  'docs/ARCHITECTURE.md','docs/CURRENT_STATE.md','docs/DECISIONS.md',
  'docs/HANDOFF.md','docs/CLEANUP_LEDGER.md','docs/QUALITY_GATES.md',
@@ -58,6 +59,30 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
    p!=='docs/PRODUCT_CONTRACT.md')
     fail(p,'missing current native-first authority pointer');
  }
+ const ownerPolicy=src(ownership);
+ for(const rule of ['ONE CANONICAL COMPONENT PER SEMANTIC ROLE','No silent native-to-RN fallback','Migrate and verify all consumers','NOT DEVICE-VERIFIED']){
+  // The owner contract is source governance, not a substitute for native QA.
+  if(!ownerPolicy.toLowerCase().includes(rule.toLowerCase()))
+   fail(ownership,'missing shared component principle: '+rule);
+ }
+ const ownershipReaders=[
+  'AGENTS.md','README.md','docs/dev-rule/engineering-constitution.md',
+  'docs/ACTIVE_ENGINEERING_CONTRACT.md','docs/SHARED_UI_EXPERIENCE_CONTRACT.md',
+  'docs/QUALITY_GATES.md','docs/IMPLEMENTATION_PRESERVATION_REGISTER.md',
+  'docs/CURRENT_STATE.md','docs/HANDOFF.md','docs/ARCHITECTURE.md',
+  'docs/DECISIONS.md',master,
+  ...['01-orchestrator','02-experience','03-design-system','04-cross-platform','07-independent-qa']
+   .map(x=>'.agents/agents/'+x+'.md'),
+  ...['fitmacros-development-alignment','fitmacros-incremental-delivery',
+   'liquid-glass','apple-hig-ux','architecture-and-typescript','native-integrations',
+   'design-system-and-visual-craft','adaptive-cross-platform-ui',
+   'repo-audit-and-cleanup','visual-accessibility-functional-qa']
+   .map(x=>'.agents/skills/'+x+'/SKILL.md')
+ ];
+ for(const p of ownershipReaders){
+  if(!src(p).includes('SHARED_COMPONENT_OWNERSHIP_CONTRACT.md'))
+   fail(p,'missing mandatory shared owner/consumer policy pointer');
+ }
  for(const p of active.filter(p=>p.endsWith('.md'))){
   const body=src(p);const links=/\[[^\]]*\]\(([^)]+)\)/g;
   let hit;
@@ -74,7 +99,8 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','log'])||
   !layout.includes('<NativeTabs.Trigger name="log" prominent')||
-  !layout.includes('assets/nav/plus.png'))
+  !layout.includes('<NativeTabs.Trigger.Icon sf=')||
+  layout.includes('assets/nav/plus.png'))
   fail('app/(main)/_layout.ios.tsx','native three-tab capsule plus system-prominent Log trigger missing');
  const shell=src('src/ui/Shell.tsx');
  const insights=src('app/(main)/insights.tsx');

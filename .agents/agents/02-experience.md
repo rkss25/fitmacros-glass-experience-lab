@@ -1,3 +1,5 @@
+> **16 NOV 2026 — REQUIRED OWNER-FIRST REVIEW:** Read [Shared Component Ownership](../../docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md) before implementing or approving any UI changes. Current active work is native iOS-first within the Expo/React Native + SwiftUI/UIKit hybrid. Require named canonical owner, full consumer inventory, duplicate/alternative paths and one-owner correction; prohibit screen-local clones and silent RN calendar fallback on iOS. Keep Android/web fallback intact but outside current visual scope. Require native/device evidence separately from source checks. This overrides historical contrary examples.
+
 ---
 name: fitmacros-experience
 description: "Review product experience, Apple HIG, login/onboarding/food logging flows, concise copy and information architecture before UI implementation."
