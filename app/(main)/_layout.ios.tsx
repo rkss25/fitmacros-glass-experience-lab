@@ -6,14 +6,12 @@ import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
 /** The SwiftUI/UITabBar accent is a dynamic native color. Unlike a JS palette
  * string, it resolves correctly while iOS changes Liquid Glass appearance.
- * Plus remains a genuine prominent system item, never a custom overlay.
- * The native tab bar owns its resting/pressed appearance; avoid icon-level
- * default/selected overrides that cannot express a press-and-hold state.
+ * Plus is a genuine UISearchTab with a custom plus symbol, not a fake button.
+ * Native search activation owns selected tint and detached glass feedback.
  */
 const nativeAccent=DynamicColorIOS({light:'#007AFF',dark:'#0A84FF'});
-/** The three destinations share Apple's tab capsule; on iOS 27/Xcode 27 the
- * prominent Log action has its own system-managed Liquid Glass surface.
- * Never position a Plus overlay above the native bar. */
+/** Native Search stays a real selected tab with an active header search field.
+ * Disabling automatic search activation would break its iOS 27 separation. */
 export default function NativeMainTabLayout(){
  useAppearance(); // Palette changes re-render the native system tint.
  const taskPresented=useBottomTaskTabHidden();
@@ -30,7 +28,7 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/book-open.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="log" prominent accessibilityLabel="Log food" testID="today-log-food">
+  <NativeTabs.Trigger name="log" role="search" accessibilityLabel="Search food" testID="today-log-food">
    <NativeTabs.Trigger.Icon sf="plus"/>
    <NativeTabs.Trigger.Label hidden/>
   </NativeTabs.Trigger>

@@ -13,7 +13,7 @@ import {transitions} from '../src/ui/interactionMotion';
 
 function Routes(){
  const {isDark}=useAppearance();
- return <DemoProvider><LoggingProvider><NavMotionProvider><StatusBar style={isDark?'light':'dark'}/>
+ return <DemoProvider><NavMotionProvider><LoggingProvider><StatusBar style={isDark?'light':'dark'}/>
   <Stack screenOptions={{headerShown:false,
    contentStyle:{backgroundColor:isDark?'#000000':'#F2F2F6'},
    animation:Platform.OS==='ios'?'none':'fade'}}>
@@ -36,7 +36,7 @@ function Routes(){
    <Stack.Screen name="resources" options={transitions.detailPage}/>
    <Stack.Screen name="about" options={transitions.detailPage}/>
   </Stack>
- </NavMotionProvider></LoggingProvider></DemoProvider>;
+ </LoggingProvider></NavMotionProvider></DemoProvider>;
 }
 export default function RootLayout(){
  return <SafeAreaProvider>{Platform.OS==='ios'?

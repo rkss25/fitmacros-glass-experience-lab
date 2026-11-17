@@ -24,6 +24,7 @@ import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
+import {useLastMainRoute} from './Shell';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -34,7 +35,7 @@ type SpeechRecognizer={
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type LibraryTab='fitmacros'|'mine';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;openAfterTabReturn:()=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
+type LoggingContextType={open:(start?:Start)=>void;searchQuery:string;setSearchQuery:(value:string)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 /** Full-screen route consumes the existing LoggingProvider, never a parallel logging state. */
@@ -51,10 +52,11 @@ const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 export function LoggingProvider({children}:{children:React.ReactNode}){
  const router=useRouter(),pathname=usePathname(),{state,addEntry}=useDemo();
- const [returnPending,setReturnPending]=useState(false);
+ const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
- const open=pathname==='/log-entry';
+ const nativeSearchTab=Platform.OS==='ios'&&pathname==='/log';
+ const open=pathname==='/log-entry'||pathname==='/log';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
@@ -70,9 +72,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  // A routed page remains under the fullscreen camera; no fixed sheet must detach.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
- const openCamera=()=>{if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};
- const openScanner=()=>{if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('barcode');};
+ const openCamera=()=>{Keyboard.dismiss();if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};
+ const openScanner=()=>{Keyboard.dismiss();if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('barcode');};
  const choosePhoto=()=>{
+  Keyboard.dismiss();
   void chooseFoodPhotoFromLibrary().then(uri=>{
    if(uri)setMessage('Photo selected. AI image nutrition analysis is not connected; use Search or Manual Entry to log.');
   }).catch(()=>setMessage('Unable to open the photo library. Check device permissions.'));
@@ -102,34 +105,33 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{
   closeVoice();setMessage('');setDiscardOpen(false);
-  if(pathname==='/log-entry'){
+  if(pathname==='/log')router.replace(lastMainRoute);
+  else if(pathname==='/log-entry'){
    if(router.canGoBack())router.back();else router.replace('/today');
   }
- },[closeVoice,pathname,router]);
+ },[closeVoice,pathname,router,lastMainRoute]);
  const dirty=screen==='review'||query.trim().length>0||screen==='search';
  const requestClose=useCallback(()=>{if(dirty)setDiscardOpen(true);else hide();},[dirty,hide]);
- const start=useCallback((input:Start={})=>{
+ const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
+ },[]);
+ const start=useCallback((input:Start={})=>{
+  resetDraft(input);
   if(pathname!=='/log-entry')router.push('/log-entry');
- },[pathname,router]);
- // NativeTabs tabPress cannot prevent selection in SDK 58. Restore the previous
- // tab FIRST and present the sheet only after its route is active. This avoids
- // opening a Modal while the tab navigator is switching screens.
+ },[pathname,router,resetDraft]);
+ // The search tab is a genuine destination, not a transient route redirect.
  React.useEffect(()=>{
-  if(!returnPending||pathname==='/log'||pathname==='/log-entry')return;
-  // The route has returned to its real tab; present on the next render frame,
-  // not during the same native navigation transaction.
-  const frame=requestAnimationFrame(()=>{
-   setReturnPending(false);
-   start();
-  });
-  return ()=>cancelAnimationFrame(frame);
- },[returnPending,pathname,start]);
+  if(pathname==='/log')resetDraft();
+ },[pathname,resetDraft]);
+ const setSearchQuery=useCallback((value:string)=>{
+  setQuery(value);setScreen(value.trim()?'search':'suggestions');setMessage('');
+ },[]);
  const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
   if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
+  Keyboard.dismiss();
   setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);if(fromCamera)closeCameraTo('review');else setScreen('review');setMessage('');};
  const interpret=()=>{
   if(!query.trim())return;
@@ -167,6 +169,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   try{rec.start();}catch{setListening(false);setMessage('Microphone could not start. Check browser permissions.');}
  };
  const openVoice=()=>{
+  Keyboard.dismiss();
   setVoiceOpen(true);
   if(nativeIos){
    // The routed page remains mounted underneath the native voice presentation.
@@ -187,8 +190,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    closeVoice();setMessage('');router.replace({pathname:'/today',params:{day}});
   }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
  };
- return <Context.Provider value={{open:start,openAfterTabReturn:()=>setReturnPending(true),
-  close:hide,requestClose,isOpen:open,
+ return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,
+  searchQuery:query,setSearchQuery,
   pageTitle:screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food',
   savePage:screen==='review'?save:undefined,page:
   <>
@@ -224,7 +227,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.sm,rowGap:spacing.sm}}>
         {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
          accessibilityState={{selected:false}} label={'Suggest '+food.name}
-         onPress={()=>{setQuery(food.name);setScreen('search');}}
+         onPress={()=>{if(nativeSearchTab)select(food);else{setQuery(food.name);setScreen('search');}}}
          style={{flexDirection:'row',gap:7,borderRadius:24,minHeight:47,
           paddingHorizontal:13,alignItems:'center',justifyContent:'center',maxWidth:'100%'}}>
          <Search size={15} color={colors.accent}/>
@@ -232,7 +235,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         </MatteAction>)}
        </View>
        <MatteAction kind="accent" feedback="darken" immediate label="Manual Entry"
-        onPress={()=>{closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
+        onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
         style={{width:'100%',flexDirection:'row',alignItems:'center',justifyContent:'center',
          gap:8,minHeight:52,borderRadius:26,marginTop:spacing.sm}}>
         <Plus size={19} color="#FFFFFF"/>
@@ -274,14 +277,19 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          <Plus size={22} color={colors.accent}/>
         </View>
        </NativeActionMenu>
-       <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
-        placeholderTextColor={colors.muted} value={query}
-        onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
-        onBlur={()=>setInputFocused(false)}
-        onChangeText={text=>{setQuery(text);setScreen(text?'search':'suggestions');}}
-        autoCapitalize="none" returnKeyType="search"
-        style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
-         ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
+       {nativeSearchTab?
+        <Text accessibilityLabel="Search foods through the native search bar"
+         numberOfLines={1} style={{flex:1,minWidth:0,color:colors.muted,fontSize:14}}>
+         {query.trim()?query:'Search, Ask, Voice or Photo'}
+        </Text>:
+        <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
+         placeholderTextColor={colors.muted} value={query}
+         onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
+         onBlur={()=>setInputFocused(false)}
+         onChangeText={setSearchQuery}
+         autoCapitalize="none" returnKeyType="search"
+         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
+          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>}
        {!!query.trim()&&<MatteAction kind="accentTint" feedback="darken" immediate
         label="Ask to interpret locally" onPress={interpret}
         style={{borderRadius:18,paddingHorizontal:10,height:35,justifyContent:'center',
@@ -294,7 +302,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <Mic size={21} color={colors.ink}/>
        </FlatIconAction>
       </GlassSurface>
-      {inputFocused||screen==='search'?<SystemGlassAction size={48}
+      {!nativeSearchTab&&(inputFocused||screen==='search')?<SystemGlassAction size={48}
        label="Close food search" onPress={resetSearch}>
        <X size={21} color={colors.ink}/>
       </SystemGlassAction>:
