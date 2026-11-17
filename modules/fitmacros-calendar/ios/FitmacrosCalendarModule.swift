@@ -49,50 +49,10 @@ private func dayKey(_ year: Int, _ month: Int, _ day: Int) -> String {
   String(format: "%04d-%02d-%02d", year, month, day)
 }
 
-/** Native front-facing wheel: two equally sized flat scrolling columns,
- * one continuous selection track and real iOS scroll-target snapping.
- * UIKit's cylindrical picker perspective was not the approved appearance.
+/** Two genuine SwiftUI wheel Pickers inside the SAME 292x324 calendar slot.
+ * The retired custom scrolling columns appeared as long lists on iPhone.
+ * No external modal height, gap, or screen vertical geometry is changed.
  */
-private struct FlatWheelColumn: View {
-  let values: [Int]
-  @Binding var selection: Int
-  let title: (Int) -> String
-  private let rowHeight: CGFloat = 44
-
-  var body: some View {
-    GeometryReader { geometry in
-      ScrollView(.vertical) {
-        LazyVStack(spacing: 0) {
-          ForEach(values, id: \.self) { value in
-            Text(title(value))
-              .font(.system(size: 22, weight: .regular))
-              .foregroundStyle(value == selection ? Color.primary : Color.secondary)
-              .opacity(value == selection ? 1 : max(0.36, 1 - Double(abs(value - selection)) * 0.16))
-              .frame(maxWidth: .infinity)
-              .frame(height: rowHeight)
-              .contentShape(Rectangle())
-              .id(value)
-              .onTapGesture {
-                withAnimation(.easeInOut(duration: 0.18)) { selection = value }
-              }
-          }
-        }
-        .scrollTargetLayout()
-      }
-      .contentMargins(.vertical, max(0, (geometry.size.height - rowHeight) / 2),
-        for: .scrollContent)
-      .scrollPosition(id: Binding<Int?>(
-        get: { selection },
-        set: { value in
-          if let value = value, value != selection { selection = value }
-        }
-      ), anchor: .center)
-      .scrollTargetBehavior(.viewAligned(limitBehavior: .always, anchor: .center))
-      .scrollIndicators(.hidden)
-    }
-  }
-}
-
 private struct CombinedMonthYearWheel: View {
   @Binding var year: Int
   @Binding var month: Int
@@ -117,17 +77,27 @@ private struct CombinedMonthYearWheel: View {
   }
 
   var body: some View {
-    ZStack {
-      RoundedRectangle(cornerRadius: 18, style: .continuous)
-        .fill(Color(uiColor: .tertiarySystemFill))
-        .frame(height: 44)
-        .allowsHitTesting(false)
-      HStack(spacing: 0) {
-        FlatWheelColumn(values: months(for: year), selection: $month,
-          title: { monthName($0) })
-        FlatWheelColumn(values: years, selection: $year,
-          title: { String($0) })
+    HStack(spacing: 0) {
+      Picker("Month", selection: $month) {
+        ForEach(months(for: year), id: \.self) { value in
+          Text(monthName(value)).tag(value)
+        }
       }
+      .pickerStyle(.wheel)
+      .labelsHidden()
+      .frame(width: 146, height: 324)
+      .clipped()
+      .accessibilityLabel("Month")
+      Picker("Year", selection: $year) {
+        ForEach(years, id: \.self) { value in
+          Text(String(value)).tag(value)
+        }
+      }
+      .pickerStyle(.wheel)
+      .labelsHidden()
+      .frame(width: 146, height: 324)
+      .clipped()
+      .accessibilityLabel("Year")
     }
     .frame(maxWidth: 292)
     .frame(height: 324)
@@ -232,7 +202,7 @@ private struct NativeCalendarGrid: View {
           onMonthYearChooserChange(choosingMonth)
         } label: {
           HStack(spacing: 7) {
-            Text("\(monthName(month)) \(year)")
+            Text("\(monthName(month)) \(String(year))")
               .font(.system(size: 18, weight: .semibold))
               .foregroundStyle(choosingMonth ? accent : Color.primary)
             Image(systemName: "chevron.right")

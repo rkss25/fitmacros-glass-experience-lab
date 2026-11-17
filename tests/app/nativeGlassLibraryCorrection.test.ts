@@ -58,7 +58,9 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
  assert.match(native,/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.doesNotMatch(native,/setTimeout|Animated.spring/);
  const header=src('src/ui/NativeAdaptiveHeader.ios.tsx');
- assert.match(header,/<Label title=\{action.label\} icon=\{menuGlyph\(action.Icon,action.destructive\)\}\/>/);
+ assert.match(header,/<Label title=\{action.label\} icon=\{menuGlyph\(action.nativeAssetName,action.destructive\)\}\/>/);
+ assert.match(header,/<Image assetName=\{assetName\} size=\{20\}/);
+ assert.doesNotMatch(header,/menuGlyph=\(Icon:LucideIcon/);
  assert.match(header,/systemImage=\{action.systemImage\}/);
  assert.match(src('src/ui/NativeMealActionMenu.ios.tsx'),/NativeActionMenu/);
 });

@@ -10,6 +10,7 @@ import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '.
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {colors,spacing} from '../../src/ui/tokens';
+import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 
 const sections=personalLibraryKinds;
 const categoryIcon={Foods:Apple,Recipes:CookingPot,Meals:UtensilsCrossed};
@@ -38,9 +39,9 @@ export default function Library(){
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[
-   {label:'New Food',Icon:categoryIcon.Foods,onPress:()=>create('Foods')},
-   {label:'New Recipe',Icon:categoryIcon.Recipes,onPress:()=>create('Recipes')},
-   {label:'New Meal',Icon:categoryIcon.Meals,onPress:()=>create('Meals')}
+   {label:'New Food',Icon:categoryIcon.Foods,nativeAssetName:nativeMenuGlyphAssets.apple,onPress:()=>create('Foods')},
+   {label:'New Recipe',Icon:categoryIcon.Recipes,nativeAssetName:nativeMenuGlyphAssets.cookingPot,onPress:()=>create('Recipes')},
+   {label:'New Meal',Icon:categoryIcon.Meals,nativeAssetName:nativeMenuGlyphAssets.utensilsCrossed,onPress:()=>create('Meals')}
   ]}/>}>
   {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:spacing.lg}}>
    <ListGroup>

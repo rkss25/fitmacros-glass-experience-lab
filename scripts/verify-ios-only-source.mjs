@@ -49,8 +49,8 @@ assert.ok(goToDate.includes('<GlassControl variant="solidAccent" label="Today"')
 assert.ok(!goToDate.includes('onConfirm='),'Go to Date must navigate immediately without a Check');
 assert.ok(goToDate.includes('onSelect(day)')&&goToDate.includes('onChange={dates=>'),'Immediate day selection is shared');
 const swiftCalendar=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
-assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includes('FlatWheelColumn'),'Native combined month/year wheel uses its current SwiftUI owner');
-assert.ok(!swiftCalendar.includes('UIPickerView'),'Do not reintroduce the retired UIKit picker');
+assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includes('Picker("Month", selection: $month)')&&swiftCalendar.includes('Picker("Year", selection: $year)')&&swiftCalendar.includes('.pickerStyle(.wheel)'),'Native month/year controls must be genuine SwiftUI wheel Pickers');
+assert.ok(!swiftCalendar.includes('FlatWheelColumn')&&!swiftCalendar.includes('UIPickerView'),'Do not restore the broken custom list or a separate UIKit picker');
 assert.ok(swiftCalendar.includes('Text(outside ? " " :'),'No surplus adjacent-month numbers');
 assert.ok(swiftCalendar.includes('onMonthYearChooserChange')&&swiftCalendar.includes('onDatesChange'),'Calendar month/year wheel and date selection preserve their native events');
 const shell=read('src/ui/Shell.tsx');

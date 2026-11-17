@@ -27,10 +27,20 @@ test('native action list follows header registration and retains original behavi
   assert.ok(library.includes("Icon:categoryIcon."+icon));
  }
  assert.equal((library.match(/systemImage:/g)||[]).length,0);
- // All three native Library menu actions share their exact Lucide components.
- assert.match(native,/action.Icon\?/);
+ // All three Library actions use native Image assets from the matching Lucide paths.
+ assert.match(native,/action.nativeAssetName\?/);
  assert.match(native,/<Label title=\{action.label\} icon=\{menuGlyph/);
- assert.match(native,/<Icon size=\{19\}/);
- assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
+ assert.match(native,/<Image assetName=\{assetName\} size=\{20\}/);
+ assert.doesNotMatch(native,/menuGlyph=\(Icon:LucideIcon|action.Icon\?/);
+ const assets=src('src/ui/nativeMenuGlyphAssets.ts');
+ for(const asset of ['apple','cookingPot','utensilsCrossed','calendarDays','copy','trash2'])
+  assert.ok(assets.includes(asset+':\x27FMMenu'));
+ assert.match(library,/nativeAssetName:nativeMenuGlyphAssets.apple/);
+ assert.match(library,/nativeAssetName:nativeMenuGlyphAssets.cookingPot/);
+ assert.match(library,/nativeAssetName:nativeMenuGlyphAssets.utensilsCrossed/);
+ assert.match(logs,/nativeAssetName:nativeMenuGlyphAssets.calendarDays/);
+ assert.match(logs,/nativeAssetName:nativeMenuGlyphAssets.copy/);
+ assert.match(logs,/nativeAssetName:nativeMenuGlyphAssets.trash2/);
+ assert.match(logs,/label:'Clear Day',[\s\S]+?destructive:true/);
  assert.match(insights,/actions=\{\[active==='insights'\?'edit':'configure'\]\}/);
 });

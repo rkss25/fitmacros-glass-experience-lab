@@ -1,5 +1,5 @@
 import {View} from 'react-native';
-import {Button,HStack,Host,Label,Menu,RNHostView} from '@expo/ui/swift-ui';
+import {Button,HStack,Host,Image,Label,Menu,RNHostView} from '@expo/ui/swift-ui';
 import {
  accessibilityLabel,animation,Animation,buttonStyle,frame,glassEffect,menuIndicator,menuStyle
 } from '@expo/ui/swift-ui/modifiers';
@@ -44,24 +44,20 @@ export function NativeAdaptiveHeader({items,menuItems,onAction,fixedHostWidth=tr
    </View>
   </RNHostView>;
  };
- // Use the exact shared Lucide component within SwiftUI's native Label.
- // RNHostView is already the canonical bridge for visible header/row artwork.
- // iOS Menu extraction of hosted glyphs requires on-device verification.
- const menuGlyph=(Icon:LucideIcon,destructive=false)=><RNHostView matchContents>
-  <View pointerEvents="none" accessible={false}
-   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-   style={{width:20,height:20,alignItems:'center',justifyContent:'center'}}>
-   <Icon size={19} color={destructive?colors.danger:colors.ink}/>
-  </View>
- </RNHostView>;
+ // SwiftUI Menu extracts native Text/Image content from action labels. It
+ // discards RNHostView icon content, leaving blank menu rows on actual iOS.
+ // Render the exact Lucide shapes as native catalog Image assets instead.
+ const menuGlyph=(assetName:string,destructive=false)=>
+  <Image assetName={assetName} size={20}
+   color={destructive?colors.danger:colors.ink}/>;
  const control=(item:NativeHeaderItem)=>{
   const modifiers=[buttonStyle('plain'),frame({width:SIZE,height:SIZE}),accessibilityLabel(item.label)];
   if(item.menuItems||item.id==='more'||item.id==='create')return <Menu key={item.id} label={glyph(item)}
    modifiers={[...modifiers,menuStyle('button'),menuIndicator('hidden')]}>
-   {(item.menuItems??menuItems).map((action,i)=>action.Icon?
+   {(item.menuItems??menuItems).map((action,i)=>action.nativeAssetName?
     <Button key={action.label+i} role={action.destructive?'destructive':undefined}
      onPress={action.onPress}>
-     <Label title={action.label} icon={menuGlyph(action.Icon,action.destructive)}/>
+     <Label title={action.label} icon={menuGlyph(action.nativeAssetName,action.destructive)}/>
     </Button>:
     <Button key={action.label+i} label={action.label}
      systemImage={action.systemImage} role={action.destructive?'destructive':undefined}

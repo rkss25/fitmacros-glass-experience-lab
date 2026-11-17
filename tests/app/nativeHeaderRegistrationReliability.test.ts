@@ -25,6 +25,11 @@ test('changed menu labels, destructive role and symbol re-register',()=>{
  assert.notEqual(original,headerRegistrationKey('Daily nutrition',
   [{...actions[0]!,systemImage:'trash'},actions[1]!]));
 });
+test('changing the native Lucide image asset re-registers a SwiftUI menu',()=>{
+ const original=headerRegistrationKey(undefined,actions);
+ assert.notEqual(original,headerRegistrationKey(undefined,
+  [{...actions[0]!,nativeAssetName:'FMMenuCalendarDays'},actions[1]!]));
+});
 test('added or removed menu items re-register',()=>{
  assert.notEqual(headerRegistrationKey(undefined,actions),
   headerRegistrationKey(undefined,[actions[0]!]));

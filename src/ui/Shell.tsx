@@ -10,6 +10,7 @@ import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {useDemo} from '../data/demo';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
+import type {NativeMenuAssetName} from './nativeMenuGlyphAssets';
 import {usePressPop} from './usePressPop';
 import {motion} from './interactionMotion';
 import {useAppearance} from './appearance';
@@ -21,7 +22,9 @@ import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
 
-export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
+export type HeaderMenuAction={label:string;onPress:()=>void;destructive?:boolean;Icon?:LucideIcon;
+ nativeAssetName?:NativeMenuAssetName;
+ systemImage?:'calendar'|'trash'|'doc.on.doc'|'carrot'|'frying.pan'|'fork.knife'|'plus'};
 type HeaderConfig={onEdit?:()=>void;onClose?:()=>void;onCompact?:()=>void;shareText?:string;menuActions?:HeaderMenuAction[];actions?:HeaderAction[]};
 type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;

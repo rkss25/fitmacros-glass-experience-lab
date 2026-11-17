@@ -24,6 +24,7 @@ import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
 import {useLogging} from '../../src/ui/LoggingModal';
+import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 import {colors,spacing,fullWidthAccentTintActionStyle} from '../../src/ui/tokens';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
 import {formatLogDate} from '../../src/ui/periodNavigation';
@@ -113,9 +114,12 @@ function Diary({initialDay}:{initialDay:string}){
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
   actions={['share','settings','more']}
   menuActions={[
-   {label:'Go to Date',Icon:CalendarDays,systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
-   {label:'Copy Day',Icon:Copy,systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
-   {label:'Clear Day',Icon:Trash2,systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
+   {label:'Go to Date',Icon:CalendarDays,nativeAssetName:nativeMenuGlyphAssets.calendarDays,
+    systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
+   {label:'Copy Day',Icon:Copy,nativeAssetName:nativeMenuGlyphAssets.copy,
+    systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
+   {label:'Clear Day',Icon:Trash2,nativeAssetName:nativeMenuGlyphAssets.trash2,
+    systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
   <DayCarousel selected={selected} onSelect={setSelected}/>
   <View style={{flexDirection:wide?'row':'column',alignItems:'flex-start',gap:wide?26:10}}>
