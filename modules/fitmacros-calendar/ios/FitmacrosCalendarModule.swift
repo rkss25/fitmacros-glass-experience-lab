@@ -107,7 +107,7 @@ private struct CombinedMonthYearWheel: UIViewRepresentable {
       return names.indices.contains(monthIndex) ? names[monthIndex] : String(values[row])
     }
     func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
-      pickerView.bounds.width * (component == 0 ? 0.56 : 0.40)
+      pickerView.bounds.width * 0.5
     }
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
       if component == 1 {
@@ -234,15 +234,15 @@ private struct NativeCalendarGrid: View {
         .accessibilityValue(choosingMonth ? "Expanded" : "Collapsed")
         Spacer(minLength: 8)
         if choosingMonth {
-          // Reserve the previous chevron slot so Done aligns with next chevron.
-          Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+          // Center Done over the entire previous/next chevron group.
+          // The collapsed state uses two 44-point arrow hit targets.
           Button("Done") {
             withAnimation(.easeInOut(duration: 0.24)) { choosingMonth = false }
             onMonthYearChooserChange(false)
           }
           .font(.system(size: 16, weight: .medium))
           .foregroundStyle(accent)
-          .frame(width: 44, height: 44)
+          .frame(width: 88, height: 44)
         } else {
           Button { stepMonth(-1) } label: {
             Image(systemName: "chevron.left")
