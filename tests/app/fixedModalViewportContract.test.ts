@@ -36,7 +36,8 @@ test('Go to Date alone uses a content-sized calendar floating sheet; all Copy an
  assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
  assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd/);
- assert.match(nativeTabs,/hidden=\{taskPresented\}/);
+ assert.match(nativeTabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(nativeTabs,/const fullScreenFoodSearch=pathname==='\/log'/);
  assert.match(chrome,/useBottomTaskTabHidden/);
  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
   assert.match(src(file),/<FixedModal scrollToEndSignal=\{scrollRequest\}/);

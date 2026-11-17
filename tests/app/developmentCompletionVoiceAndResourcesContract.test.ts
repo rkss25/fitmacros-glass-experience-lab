@@ -1,60 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 
 const source=(path:string)=>readFileSync(path,'utf8');
 
-test('Android voice uses the existing native speech module instead of the unavailable web adapter',()=>{
- const android=source('src/ui/NativeSpeech.android.ts');
+test('iOS-only scope retains the one native speech and permissions owner',()=>{
+ const config=JSON.parse(source('app.json')).expo;
+ assert.deepEqual(config.platforms,['ios']);
+ assert.equal(existsSync('src/ui/NativeSpeech.android.ts'),false);
+ const native=source('src/ui/NativeSpeech.ios.ts');
  const logging=source('src/ui/LoggingModal.tsx');
- const fallback=source('src/ui/NativeSpeech.ts');
- assert.match(android,/ExpoSpeechRecognitionModule/);
- assert.match(android,/export function useNativeSpeech\(\)/);
- assert.match(logging,/nativeSpeechDevice=Platform.OS==='ios'\|\|Platform.OS==='android'/);
- assert.match(logging,/const startVoice=\(\)=>\{\s*if\(nativeSpeechDevice\)/);
- assert.match(logging,/void startNativeSpeech\(\{/);
- assert.match(logging,/if\(Platform.OS!=='web'\|\|typeof window==='undefined'\)/);
- assert.match(fallback,/const unavailable=async/);
+ assert.match(native,/ExpoSpeechRecognitionModule/);
+ assert.match(native,/export function useNativeSpeech\(\)/);
+ assert.match(logging,/start:startNativeSpeech,stop:stopNativeSpeech/);
+ assert.match(source('app.json'),/"microphonePermission"/);
+ assert.match(source('app.json'),/"speechRecognitionPermission"/);
 });
 
-test('Android recognizer requests permission, waits for inactivity and cancels stale permission results',()=>{
- const s=source('src/ui/NativeSpeech.android.ts');
- assert.match(s,/requestGeneration=useRef\(0\)/);
- assert.match(s,/const generation=\+\+requestGeneration\.current/);
- assert.match(s,/ExpoSpeechRecognitionModule\.isRecognitionAvailable\(\)/);
- assert.match(s,/ExpoSpeechRecognitionModule\.requestPermissionsAsync\(\)/);
- assert.match(s,/requestGeneration\.current!==generation\|\|phase\.current!=='permission'/);
- assert.match(s,/ExpoSpeechRecognitionModule\.getStateAsync\(\)/);
- assert.match(s,/nativeState!=='inactive'/);
- assert.match(s,/ExpoSpeechRecognitionModule\.start\(\{lang:'en-US',interimResults:true,continuous:false\}\)/);
+test('iOS recognizer serializes permissions, native restart and background cleanup',()=>{
+ const native=source('src/ui/NativeSpeech.ios.ts');
+ assert.match(native,/requestGeneration=useRef\(0\)/);
+ assert.match(native,/requestGeneration\.current!==generation/);
+ assert.match(native,/ExpoSpeechRecognitionModule\.requestPermissionsAsync\(\)/);
+ assert.match(native,/ExpoSpeechRecognitionModule\.getStateAsync\(\)/);
+ assert.match(native,/phase\.current==='stopping'/);
+ assert.match(native,/queued\.current=handlers/);
+ assert.match(native,/ExpoSpeechRecognitionModule\.addListener\('end'/);
+ assert.match(native,/if\(wasStopping&&queued\.current\)/);
+ assert.match(native,/AppState\.addEventListener\('change'/);
+ assert.match(native,/listeners\.forEach\(listener=>listener\.remove\(\)\)/);
 });
 
-test('Android retries serialize after native end and speech callbacks cannot survive closing',()=>{
- const s=source('src/ui/NativeSpeech.android.ts');
- assert.match(s,/phase\.current==='stopping'/);
- assert.match(s,/queued\.current=handlers/);
- assert.match(s,/requestGeneration\.current\+\+/);
- assert.match(s,/ExpoSpeechRecognitionModule\.abort\(\)/);
- assert.match(s,/ExpoSpeechRecognitionModule\.addListener\('end'/);
- assert.match(s,/if\(wasStopping&&queued\.current\)/);
- assert.match(s,/const next=queued\.current;queued\.current=null;/);
- assert.match(s,/void start\(next\)/);
- assert.match(s,/AppState\.addEventListener\('change'/);
- assert.match(s,/if\(next==='background'&&phase\.current!=='idle'\)stop\(\)/);
- assert.match(s,/listeners\.forEach\(listener=>listener\.remove\(\)\)/);
- assert.match(s,/if\(event\.error==='aborted'/);
-});
-
-test('Android speech reuses existing permissions configuration and leaves iOS dismissal sequencing untouched',()=>{
- const config=source('app.json');
+test('shared Log Food defers native voice restart until modal dismissal',()=>{
  const logging=source('src/ui/LoggingModal.tsx');
- const ios=source('src/ui/NativeSpeech.ios.ts');
- assert.match(config,/"expo-speech-recognition"/);
- assert.match(config,/"microphonePermission"/);
- assert.match(config,/"speechRecognitionPermission"/);
- assert.match(logging,/if\(nativeIos\)\{\s*\/\/ Wait for UIKit to finish dismissing the FixedModal/);
+ const native=source('src/ui/NativeSpeech.ios.ts');
+ assert.match(logging,/const voiceDidDismiss=\(\)=>/);
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
- assert.match(ios,/ExpoSpeechRecognitionModule\.addListener\('end'/);
+ assert.match(logging,/onShown=\{nativeIos\?startVoice:undefined\}/);
+ assert.match(native,/if\(phase\.current==='idle'\|\|phase\.current==='permission'\)return/);
 });
 
 test('Pages offers actual primary and secondary routes rather than a partial placeholder',()=>{

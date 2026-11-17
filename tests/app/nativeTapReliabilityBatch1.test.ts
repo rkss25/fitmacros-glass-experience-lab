@@ -35,10 +35,12 @@ test('native Toggle selected boolean is forwarded through shared meal selection 
  assert.match(field,/onPress=\{\(\)=>pick\(item\.value,multiple\?!isSelected:true\)\}/);
  for(const owner of [copy,move])assert.match(owner,/updateMealSelection\(/);
 });
-test('Go to Date selects immediately and never stores a stale draft',()=>{
+test('Go to Date updates selection without dismissing until the Close action',()=>{
  const source=readFileSync('src/ui/GoToDateSheet.tsx','utf8');
  assert.match(source,/const select=\(day:string\)=>/);
- assert.match(source,/onClose\(\);\s*onSelect\(day\)/);
+ assert.match(source,/const select=\(day:string\)=>\{\s*onSelect\(day\);\s*\}/);
+ assert.doesNotMatch(source,/onClose\(\);\s*onSelect\(day\)/);
+ assert.match(source,/onClose=\{onClose\}/);
  assert.match(source,/onChange=\{dates=>\{if\(dates\[0\]\)select\(dates\[0\]\);\}\}/);
  assert.doesNotMatch(source,/setDraft|onConfirm=/);
 });

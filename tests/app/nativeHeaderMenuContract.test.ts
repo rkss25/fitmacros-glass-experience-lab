@@ -32,5 +32,5 @@ test('native action list follows header registration and retains original behavi
  assert.match(native,/<Label title=\{action.label\} icon=\{menuGlyph/);
  assert.match(native,/<Icon size=\{19\}/);
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
- assert.match(insights,/actions=\{\['edit'\]\}/);
+ assert.match(insights,/actions=\{\[active==='insights'\?'edit':'configure'\]\}/);
 });

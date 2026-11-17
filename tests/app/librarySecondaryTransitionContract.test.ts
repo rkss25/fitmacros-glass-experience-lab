@@ -20,14 +20,16 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  const detail=source('app/library/[category].tsx');
  const page=source('src/ui/PageHeader.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(detail,/<Shell active="\/library" stickyHeader=\{progress=><PageHeader/);
+ assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} stickyHeader=\{progress=><PageHeader/);
  assert.match(detail,/title=\{kind\} onBack=\{back\} backPreviewLabel="Library"/);
- assert.match(detail,/action=\{\{label:'Create',onPress:create,testID:'library-create',icon:'plus'\}\}/);
+ assert.match(detail,/actionGroup=\{\{sortOptions,onCreate:create\}\}/);
+ assert.match(page,/<NativeAdaptiveHeader fixedHostWidth=\{false\}/);
+ assert.match(page,/onAction=\{id=>\{if\(id==='plus'\)actionGroup.onCreate\(\);\}\}/);
  assert.match(page,/testID=\{action.testID\}/);
  assert.doesNotMatch(detail,/<ScreenHeader|contextAction=|<PersistentBottomNav/);
  assert.match(page,/justifyContent:'center',alignItems:'center'/);
  assert.doesNotMatch(shell,/function PersistentBottomNav\(\)/);
- assert.match(shell,/const actions=routeActions\[pathname\]\?\?\[\]/);
+ assert.match(shell,/const actions=getHeader\(pathname\)\?\.actions\?\?routeActions\[pathname\]\?\?\[\]/);
  assert.match(source('src/ui/SettingsPage.tsx'),/stickyHeader=\{progress=><PageHeader/);
 });
 
@@ -46,7 +48,9 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onSaveCollection=\{saveUserCollection\}/);
  assert.match(host,/onDeleteFood=\{deleteUserFood\}/);
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
- assert.match(detail,/<ListEmptyState title=\{'No '\+kind\}/);
+ assert.match(detail,/title=\{normalized\?'No Matching '\+kind:'No '\+kind\}/);
+ assert.match(detail,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
+ assert.match(detail,/<SearchField value=\{query\} onChangeText=\{setQuery\}/);
 });
 
 test('all secondary page routes consume the same transition preset, including Library',()=>{

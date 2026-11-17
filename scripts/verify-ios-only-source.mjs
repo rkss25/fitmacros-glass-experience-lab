@@ -49,15 +49,19 @@ assert.ok(goToDate.includes('<GlassControl variant="solidAccent" label="Today"')
 assert.ok(!goToDate.includes('onConfirm='),'Go to Date must navigate immediately without a Check');
 assert.ok(goToDate.includes('onSelect(day)')&&goToDate.includes('onChange={dates=>'),'Immediate day selection is shared');
 const swiftCalendar=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
-assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includes('UIPickerView'),'Native combined month/year indicator');
+assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includes('FlatWheelColumn'),'Native combined month/year wheel uses its current SwiftUI owner');
+assert.ok(!swiftCalendar.includes('UIPickerView'),'Do not reintroduce the retired UIKit picker');
 assert.ok(swiftCalendar.includes('Text(outside ? " " :'),'No surplus adjacent-month numbers');
-assert.ok(swiftCalendar.includes('.frame(height: 292, alignment: .top)'),'Stable date grid/wheel container');
+assert.ok(swiftCalendar.includes('onMonthYearChooserChange')&&swiftCalendar.includes('onDatesChange'),'Calendar month/year wheel and date selection preserve their native events');
 const shell=read('src/ui/Shell.tsx');
 assert.ok(!shell.includes("'notifications'"),'Notification bell removed from persistent header');
 assert.ok(read('src/ui/MoreSheetContent.tsx').includes("route:'/notifications'"),'Notifications moved to Settings');
-assert.ok(read('app/settings-hub.tsx').includes('<NotificationSettingsSheet'),'Only Settings hosts notification controls');
+assert.ok(read('app/settings-hub.tsx').includes('<NativeGroupedList sections={moreNavigationSections.map'),'Settings uses canonical native grouped navigation');
+assert.ok(read('app/notifications.tsx').includes('<NativeGroupedList sections={['),'Notifications also uses the canonical native grouped list');
+assert.ok(!read('app/notifications.tsx').includes('<NotificationSettingsSheet'),'Retired Notifications sheet must not return');
 const nativeHeader=read('src/ui/NativeAdaptiveHeader.ios.tsx');
-assert.ok(nativeHeader.includes("item.id==='share'||item.id==='settings'"),'Share and Settings grouped');
+assert.ok(nativeHeader.includes("const grouped=items.filter(item=>['share','settings','sort','plus'].includes(item.id))"),'Share and Settings remain in the shared native header group');
+assert.ok(nativeHeader.includes("const isolated=items.filter(item=>!['share','settings','sort','plus'].includes(item.id))"),'Unrelated header controls remain isolated');
 assert.ok(nativeHeader.includes('isolated.map('),'More remains isolated');
 assert.ok(read('app/(main)/_layout.ios.tsx').includes('DynamicColorIOS'),'App blue tint native dynamic on iOS');
 
@@ -68,9 +72,14 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','log']);
-assert.ok(tabs.includes('<NativeTabs.Trigger name="log" prominent'));
+assert.ok(tabs.includes('<NativeTabs.Trigger name="log" role="search"'),'Plus must remain the native Search-role tab');
+assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'),'Plus icon must remain the system SF glyph');
+assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
+assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');
+assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');
+assert.ok(read('app/(main)/log/_layout.tsx').includes('<Slot/>'),'Log tab must not inject a separate native SearchBar');
 assert.ok(!read('src/ui/Shell.tsx').includes('function PersistentBottomNav()'));
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');
-console.log('PASS static iOS-only shared-modal/button ownership/config checks; native build, install, gestures and device QA NOT TESTED');
+console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');

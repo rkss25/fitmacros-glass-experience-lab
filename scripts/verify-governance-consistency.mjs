@@ -118,10 +118,19 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','log'])||
-  !layout.includes('<NativeTabs.Trigger name="log" prominent')||
+  !layout.includes('<NativeTabs.Trigger name="log" role="search"')||
   !layout.includes('<NativeTabs.Trigger.Icon sf=')||
   layout.includes('assets/nav/plus.png'))
-  fail('app/(main)/_layout.ios.tsx','native three-tab capsule plus system-prominent Log trigger missing');
+  fail('app/(main)/_layout.ios.tsx','native three content tabs and system Search-role Plus missing');
+ const logTab=src('app/(main)/log/index.tsx');
+ const logEntry=src('app/log-entry.tsx');
+ const logLayout=src('app/(main)/log/_layout.tsx');
+ if(!layout.includes('<NativeTabs.Trigger.Icon sf="plus"/>')||
+  layout.includes('disableAutomaticSearchActivation')||
+  !logTab.includes("from '../../../src/ui/LogFoodScreen'")||
+  !logEntry.includes("from '../src/ui/LogFoodScreen'")||
+  !logLayout.includes('<Slot/>')||logLayout.includes('Stack.SearchBar'))
+  fail('app/(main)/log/index.tsx','one shared Log Food screen / native Search-role tab contract broken');
  const shell=src('src/ui/Shell.tsx');
  const insights=src('app/(main)/insights.tsx');
  const simulator=src('app/simulator.tsx');
@@ -194,5 +203,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only three tabs and prominent Plus, Insights Simulator, redirect and governance; device pending; browser/device NOT TESTED');
+ else console.log('PASS source-only three native tabs, Search-role Plus, shared Log Food, Insights Simulator, redirect and governance; native build/device NOT TESTED');
 }

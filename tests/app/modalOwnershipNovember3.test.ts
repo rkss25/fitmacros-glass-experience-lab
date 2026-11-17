@@ -66,5 +66,5 @@ test('native picker controls and app navigation remain untouched by modal owners
  assert.match(choices,/<Toggle key=\{option.value\}/);
  assert.match(choices,/onIsOnChange=\{nextSelected=>onSelect\(option.value,nextSelected\)\}/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.match(tabs,/<NativeTabs.Trigger name="log" prominent/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
 });

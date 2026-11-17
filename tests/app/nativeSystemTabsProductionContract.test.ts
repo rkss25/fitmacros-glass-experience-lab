@@ -15,7 +15,7 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(src('src/ui/SegmentedTabs.tsx'),/fontWeight:index===selectedIndex\?'600':'500'/);
 });
 test('three native tabs keep Insights and Simulator together with legacy routes',()=>{
- for(const key of ['today','insights','log','library'])
+ for(const key of ['today','insights','library'])
   assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
  assert.match(src('app/(main)/insights.tsx'),/<SegmentedTabs testID="insights-section-tabs"/);
  assert.match(src('app/metric.tsx'),/<SegmentedTabs testID="metric-period-tabs"/);
@@ -25,7 +25,13 @@ test('three native tabs keep Insights and Simulator together with legacy routes'
  assert.match(src('app/(main)/insights.tsx'),/SimulatorPanel ref/);
  assert.match(src('app/outlook.tsx'),/view:'simulator'/);
  assert.ok(!existsSync('app/(main)/outlook.tsx'));
- assert.match(src('app/(main)/_layout.ios.tsx'),/name="log" prominent/);
+ const tabs=src('app/(main)/_layout.ios.tsx');
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
+ assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);
+ assert.match(src('app/(main)/log/index.tsx'),/from '..\/..\/..\/src\/ui\/LogFoodScreen'/);
+ assert.match(src('app/log-entry.tsx'),/from '..\/src\/ui\/LogFoodScreen'/);
+ assert.match(src('app/(main)/log/_layout.tsx'),/<Slot\/>/);
  assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/name="outlook"/);
  assert.match(src('app/simulator.tsx'),/from '..\/src\//);
  assert.match(src('app/(main)/_layout.tsx'),/export \{default\} from '.\/_layout.ios'/);

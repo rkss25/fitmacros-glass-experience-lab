@@ -62,3 +62,23 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
  assert.match(header,/systemImage=\{action.systemImage\}/);
  assert.match(src('src/ui/NativeMealActionMenu.ios.tsx'),/NativeActionMenu/);
 });
+
+test('Library geometry is owned by shared native List, capsule SearchField and flexible empty-state composition',()=>{
+ const library=src('app/(main)/library.tsx');
+ const category=src('app/library/[category].tsx');
+ const field=src('src/ui/SearchField.tsx');
+ const empty=src('src/ui/SharedList.tsx');
+ const grouped=src('src/ui/NativeGroupedList.ios.tsx');
+ const notifications=src('app/notifications.tsx');
+ const settings=src('app/settings-hub.tsx');
+ assert.match(field,/borderRadius:controlSizes\.field\/2/);
+ assert.match(field,/minHeight:controlSizes\.field/);
+ assert.match(category,/<SearchField value=\{query\} onChangeText=\{setQuery\}/);
+ assert.match(category,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
+ assert.doesNotMatch(empty,/minHeight:390/);
+ assert.match(grouped,/listStyle\('insetGrouped'\)/);
+ assert.match(grouped,/listSectionMargins\(\{edges:'top',length:0\}\)/);
+ for(const screen of [library,category,notifications,settings])
+  assert.match(screen,/<NativeGroupedList/);
+ assert.doesNotMatch(library,/borderTopWidth|topListOffset|paddingTop:-/);
+});
