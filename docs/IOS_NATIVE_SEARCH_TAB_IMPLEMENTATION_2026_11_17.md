@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR SEARCH SCREEN (17 NOV 2026):** The previously described nested `Stack.SearchBar`, full-screen Search-tab header, replacement inline search label and separate Search-tab page were explicitly rejected by the user. Do not implement them. The bottom native `role="search"` Plus remains, but the approved original full-screen Log Food UI and its editable inline glass search dock are restored. Refer to [the current corrective implementation and verification ledger](IOS_QUICK_SEARCH_DOCK_CORRECTIVE_2026_11_17.md). This historical record is retained for traceability and is not an active UI instruction.
+
 # Native iOS Plus as Search role — food-search activation handoff (17 November 2026)
 
 ## User decision and baseline

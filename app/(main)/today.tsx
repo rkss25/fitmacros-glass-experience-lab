@@ -24,7 +24,7 @@ import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
 import {useLogging} from '../../src/ui/LoggingModal';
-import {colors,spacing} from '../../src/ui/tokens';
+import {colors,spacing,fullWidthAccentTintActionStyle} from '../../src/ui/tokens';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
 import {formatLogDate} from '../../src/ui/periodNavigation';
 
@@ -141,8 +141,7 @@ function Diary({initialDay}:{initialDay:string}){
    </View>
    <MatteAction testID="nutrient-totals-button" kind="accentTint" feedback="darken"
     immediate label="Nutrient Totals" onPress={()=>setTotalsOpen(true)}
-    style={{width:'100%',minHeight:50,flexDirection:'row',alignItems:'center',
-     justifyContent:'center',gap:9,marginTop:spacing.md,borderRadius:25}}>
+    style={{...fullWidthAccentTintActionStyle,marginTop:spacing.md}}>
     <FileText size={18} color={colors.accent}/>
     <Text style={{fontSize:16,color:colors.accent,fontWeight:'600'}}>Nutrient Totals</Text>
    </MatteAction>

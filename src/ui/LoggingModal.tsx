@@ -11,7 +11,7 @@ import type {Food,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {fixedModalCardFill,colors,searchFieldFill,radii,spacing} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -35,7 +35,7 @@ type SpeechRecognizer={
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type LibraryTab='fitmacros'|'mine';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;searchQuery:string;setSearchQuery:(value:string)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
+type LoggingContextType={open:(start?:Start)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 /** Full-screen route consumes the existing LoggingProvider, never a parallel logging state. */
@@ -55,7 +55,6 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
- const nativeSearchTab=Platform.OS==='ios'&&pathname==='/log';
  const open=pathname==='/log-entry'||pathname==='/log';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
@@ -191,12 +190,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
  };
  return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,
-  searchQuery:query,setSearchQuery,
   pageTitle:screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food',
   savePage:screen==='review'?save:undefined,page:
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
-    paddingHorizontal:spacing.screen,paddingTop:spacing.sm,gap:spacing.md}}
+    paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
+    paddingBottom:spacing.screen,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
@@ -227,19 +226,18 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.sm,rowGap:spacing.sm}}>
         {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
          accessibilityState={{selected:false}} label={'Suggest '+food.name}
-         onPress={()=>{if(nativeSearchTab)select(food);else{setQuery(food.name);setScreen('search');}}}
+         onPress={()=>{setQuery(food.name);setScreen('search');}}
          style={{flexDirection:'row',gap:7,borderRadius:24,minHeight:47,
           paddingHorizontal:13,alignItems:'center',justifyContent:'center',maxWidth:'100%'}}>
          <Search size={15} color={colors.accent}/>
          <Text style={{fontSize:14,flexShrink:1,color:colors.ink}}>{food.name}</Text>
         </MatteAction>)}
        </View>
-       <MatteAction kind="accent" feedback="darken" immediate label="Manual Entry"
+       <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
         onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
-        style={{width:'100%',flexDirection:'row',alignItems:'center',justifyContent:'center',
-         gap:8,minHeight:52,borderRadius:26,marginTop:spacing.sm}}>
-        <Plus size={19} color="#FFFFFF"/>
-        <Text style={{fontSize:16,fontWeight:'600',color:'#FFFFFF'}}>Manual Entry</Text>
+        style={{...fullWidthAccentTintActionStyle,marginTop:spacing.md}}>
+        <Plus size={18} color={colors.accent}/>
+        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
        </MatteAction>
       </View>
      </View>:<View style={{flex:1,gap:10}}>
@@ -265,50 +263,51 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-      <GlassSurface variant="popup" radius={28} interactive style={{
-       flex:1,minHeight:56,borderRadius:28,flexDirection:'row',alignItems:'center',
-       paddingLeft:5,paddingRight:5,overflow:'hidden'}}>
+      {/* Two real native glass surfaces only; no surrounding bordered dock. */}
+      <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
+       style={{flex:1,height:controlSizes.confirmation,
+        borderRadius:controlSizes.confirmation/2,flexDirection:'row',alignItems:'center',
+        paddingHorizontal:4}}>
        <NativeActionMenu items={[
         {id:'photo',title:'Take Photo',image:'camera',onPress:openCamera},
         {id:'library',title:'Choose From Photo Library',image:'photo.on.rectangle',onPress:choosePhoto}
        ]}>
         <View accessible accessibilityRole="button" accessibilityLabel="Photo and library options"
          style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-         <Plus size={22} color={colors.accent}/>
+         <Plus size={25} strokeWidth={2.15} color={colors.ink}/>
         </View>
        </NativeActionMenu>
-       {nativeSearchTab?
-        <Text accessibilityLabel="Search foods through the native search bar"
-         numberOfLines={1} style={{flex:1,minWidth:0,color:colors.muted,fontSize:14}}>
-         {query.trim()?query:'Search, Ask, Voice or Photo'}
-        </Text>:
-        <TextInput accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
-         placeholderTextColor={colors.muted} value={query}
-         onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
-         onBlur={()=>setInputFocused(false)}
-         onChangeText={setSearchQuery}
-         autoCapitalize="none" returnKeyType="search"
-         style={{flex:1,minWidth:0,height:49,color:colors.ink,fontSize:15,
-          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>}
-       {!!query.trim()&&<MatteAction kind="accentTint" feedback="darken" immediate
-        label="Ask to interpret locally" onPress={interpret}
-        style={{borderRadius:18,paddingHorizontal:10,height:35,justifyContent:'center',
-         flexDirection:'row',alignItems:'center',gap:4}}>
-        <Sparkles size={15} color={colors.accent}/>
-        <Text style={{fontWeight:'600',color:colors.accent,fontSize:12}}>Ask</Text>
-       </MatteAction>}
-       <FlatIconAction label="Voice Log" onPress={openVoice}
-        style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-        <Mic size={21} color={colors.ink}/>
-       </FlatIconAction>
+       <TextInput testID="food-quick-search-input"
+        accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
+        placeholderTextColor={colors.muted} value={query}
+        onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
+        onBlur={()=>setInputFocused(false)}
+        onChangeText={setSearchQuery}
+        autoCapitalize="none" returnKeyType="search"
+        style={{flex:1,minWidth:0,height:44,color:colors.ink,fontSize:15,
+         ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
+       {query.trim()?
+        <MatteAction testID="food-quick-ask" kind="accent" feedback="darken" immediate
+         label="Ask to interpret locally" onPress={interpret}
+         style={{borderRadius:17,paddingHorizontal:12,minHeight:34,
+          justifyContent:'center',flexDirection:'row',alignItems:'center',gap:5,marginRight:4}}>
+         <Sparkles size={14} color="#FFFFFF"/>
+         <Text style={{fontSize:13,fontWeight:'600',color:'#FFFFFF'}}>Ask</Text>
+        </MatteAction>:
+        <FlatIconAction label="Voice Log" onPress={openVoice}
+         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+         <Mic size={22} color={colors.ink}/>
+        </FlatIconAction>}
       </GlassSurface>
-      {!nativeSearchTab&&(inputFocused||screen==='search')?<SystemGlassAction size={48}
-       label="Close food search" onPress={resetSearch}>
-       <X size={21} color={colors.ink}/>
-      </SystemGlassAction>:
-      <SystemGlassAction size={48} label="Scan barcode" onPress={openScanner}>
-       <ScanBarcode size={22} color={colors.ink}/>
-      </SystemGlassAction>}
+      {inputFocused||screen==='search'?
+       <SystemGlassAction size={controlSizes.confirmation}
+        label="Close food search" onPress={resetSearch}>
+        <X size={21} color={colors.ink}/>
+       </SystemGlassAction>:
+       <SystemGlassAction size={controlSizes.confirmation}
+        label="Scan barcode" onPress={openScanner}>
+        <ScanBarcode size={22} color={colors.ink}/>
+       </SystemGlassAction>}
      </View>}
    </KeyboardAvoidingView>
    <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"

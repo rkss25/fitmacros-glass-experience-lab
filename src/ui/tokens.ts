@@ -1,6 +1,13 @@
 import {type ViewStyle} from 'react-native';
 /** Canonical functional control sizes; variants express roles, not screens. */
 export const controlSizes={icon:44,taskAction:50,confirmation:48,field:54} as const;
+/** One full-width accent-tinted secondary CTA shared by Nutrient Totals and
+ * Manual Entry. The source MatteAction owns the material and press feedback;
+ * consumers provide only icon/label and optional outer section spacing. */
+export const fullWidthAccentTintActionStyle:ViewStyle={
+ width:'100%',minHeight:50,borderRadius:25,flexDirection:'row',
+ alignItems:'center',justifyContent:'center',gap:9
+};
 /** Existing restrained typography roles, shared without imposing numeric native SwiftUI fonts. */
 export const textRoles={
  pageRowLabel:{fontSize:16,fontWeight:'400' as const},

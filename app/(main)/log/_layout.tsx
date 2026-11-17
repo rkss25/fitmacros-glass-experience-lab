@@ -1,16 +1,9 @@
-import {Stack} from 'expo-router';
-import {useAppearance} from '../../../src/ui/appearance';
+import {Slot} from 'expo-router';
 
-/** Apple native search tab has a nested stack to host the native search bar.
- * Keep opaque header layout here: the existing RN composer is not a root
- * ScrollView and should not be rendered beneath a translucent header.
+/** Stable native Search-role tab route boundary with no additional navigator,
+ * header or search field. The approved Log Food screen owns its own header,
+ * and all search input remains in the single LoggingProvider quick-search dock.
  */
-export default function FoodSearchTabLayout(){
- const {isDark}=useAppearance();
- return <Stack screenOptions={{
-  headerShown:true,headerTransparent:false,headerShadowVisible:false,
-  contentStyle:{backgroundColor:isDark?'#000000':'#F2F2F6'}
- }}>
-  <Stack.Screen name="index" options={{title:'Search Food'}}/>
- </Stack>;
+export default function LogFoodTabLayout(){
+ return <Slot/>;
 }

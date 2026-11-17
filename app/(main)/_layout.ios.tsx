@@ -1,21 +1,29 @@
 import React from 'react';
 import {DynamicColorIOS} from 'react-native';
 import {NativeTabs} from 'expo-router/native-tabs';
+import {usePathname} from 'expo-router';
 import {useAppearance} from '../../src/ui/appearance';
 import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
 /** The SwiftUI/UITabBar accent is a dynamic native color. Unlike a JS palette
  * string, it resolves correctly while iOS changes Liquid Glass appearance.
- * Plus is a genuine UISearchTab with a custom plus symbol, not a fake button.
- * Native search activation owns selected tint and detached glass feedback.
+ * Plus is the genuine iOS Search-role system tab with SF Plus artwork,
+ * not an overlay or a request for Apple's automatic search field.
  */
 const nativeAccent=DynamicColorIOS({light:'#007AFF',dark:'#0A84FF'});
-/** Native Search stays a real selected tab with an active header search field.
- * Disabling automatic search activation would break its iOS 27 separation. */
+/** The approved Log Food composer is a full-screen task, not a second
+ * native search header. Hide native tab chrome once that task is visible.
+ * The native Search-role control still owns the original touch interaction.
+ */
 export default function NativeMainTabLayout(){
  useAppearance(); // Palette changes re-render the native system tint.
  const taskPresented=useBottomTaskTabHidden();
- return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never" hidden={taskPresented}>
+ const pathname=usePathname();
+ // Only the approved full-screen Log Food destination temporarily conceals
+ // the native bar; direct Add Food continues to be owned by the root Stack.
+ const fullScreenFoodSearch=pathname==='/log';
+ return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never"
+  hidden={taskPresented||fullScreenFoodSearch}>
   <NativeTabs.Trigger name="today">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/notebook-pen.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Logs</NativeTabs.Trigger.Label>
