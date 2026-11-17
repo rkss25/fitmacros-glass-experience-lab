@@ -121,8 +121,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   resetDraft(input);
   if(pathname!=='/log-entry')router.push('/log-entry');
  },[pathname,router,resetDraft]);
- // The search tab is a genuine destination, not a transient route redirect.
- React.useEffect(()=>{
+ // Reset the shared Log Food draft before the Search-tab's first visible frame.
+ // A passive effect can reveal a previous draft during native navigation.
+ // The search tab remains a genuine destination, never a transient redirect.
+ React.useLayoutEffect(()=>{
   if(pathname==='/log')resetDraft();
  },[pathname,resetDraft]);
  const setSearchQuery=useCallback((value:string)=>{

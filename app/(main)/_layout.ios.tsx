@@ -22,8 +22,10 @@ export default function NativeMainTabLayout(){
  // Only the approved full-screen Log Food destination temporarily conceals
  // the native bar; direct Add Food continues to be owned by the root Stack.
  const fullScreenFoodSearch=pathname==='/log';
+ // Hide immediately: otherwise native tab-bar motion competes with the
+ // full-screen task's first frame during Search-role activation and dismissal.
  return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never"
-  hidden={taskPresented||fullScreenFoodSearch}>
+  disableHiddenAnimation hidden={taskPresented||fullScreenFoodSearch}>
   <NativeTabs.Trigger name="today">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/notebook-pen.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Logs</NativeTabs.Trigger.Label>

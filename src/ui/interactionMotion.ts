@@ -6,6 +6,10 @@ export type PressKind='icon'|'control'|'row'|'card'|'selection';
  * a role uses these same presets. Native platform navigation retains push/pop.
  */
 export const transitions={
+ // NativeTabs are Apple-owned (including the Search-role Plus). Never
+ // animate the root tab navigator as though it were a pushed detail page.
+ tabRoot:{animation:'none' as const},
+ // Every secondary page inherits this one native Stack push/pop preset.
  detailPage:Platform.OS==='ios'?
   {animation:'simple_push' as const,animationDuration:290}:
   {animation:'slide_from_right' as const},

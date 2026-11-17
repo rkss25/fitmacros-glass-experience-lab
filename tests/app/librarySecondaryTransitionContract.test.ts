@@ -55,13 +55,16 @@ test('category and home share listing/editor ownership and preserve creation and
 
 test('all secondary page routes consume the same transition preset, including Library',()=>{
  const layout=source('app/_layout.tsx'),motion=source('src/ui/interactionMotion.ts');
- assert.match(layout,/<Stack.Screen name="profile" options=\{transitions\.detailPage\}\/>/);
- assert.match(layout,/<Stack.Screen name="library\/\[category\]" options=\{transitions\.detailPage\}\/>/);
+ assert.match(layout,/<Stack.Screen name="profile"\/>/);
+ assert.match(layout,/<Stack.Screen name="library\/\[category\]"\/>/);
+ assert.match(layout,/screenOptions=\{\{headerShown:false,\.\.\.transitions\.detailPage,/);
+ assert.match(layout,/<Stack.Screen name="\(main\)" options=\{transitions\.tabRoot\}\/>/);
  assert.doesNotMatch(layout,/const detailTransition=|animationDuration:290/);
  assert.match(motion,/detailPage:Platform.OS==='ios'\?/);
  assert.match(motion,/animation:'simple_push' as const,animationDuration:290/);
  assert.match(motion,/animation:'slide_from_right' as const/);
- assert.match(layout,/screenOptions=\{\{headerShown:false,animation:Platform.OS==='ios'\?'none':'fade'\}\}/);
+ assert.doesNotMatch(layout,/animation:Platform.OS==='ios'\?'none':'fade'/);
+ assert.match(motion,/tabRoot:\{animation:'none' as const\}/);
 });
 
 test('FloatingModal and FixedModal consume centrally owned role-specific timing',()=>{
