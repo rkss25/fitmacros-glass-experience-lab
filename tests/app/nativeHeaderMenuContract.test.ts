@@ -26,8 +26,11 @@ test('native action list follows header registration and retains original behavi
   assert.ok(library.includes("label:'"+label+"'"));
   assert.ok(library.includes("Icon:categoryIcon."+icon));
  }
- assert.equal((library.match(/systemImage:/g)||[]).length,3);
- // Native menus use supported SF Symbols; original Lucide icons remain in shared action data.
+ assert.equal((library.match(/systemImage:/g)||[]).length,0);
+ // All three native Library menu actions share their exact Lucide components.
+ assert.match(native,/action.Icon\?/);
+ assert.match(native,/<Label title=\{action.label\} icon=\{menuGlyph/);
+ assert.match(native,/<Icon size=\{19\}/);
  assert.match(logs,/label:'Clear Day',[^\n]+destructive:true/);
  assert.match(insights,/actions=\{\['edit'\]\}/);
 });

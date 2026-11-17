@@ -1,7 +1,7 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listRowInsets,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,scrollEdgeEffectStyle,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -13,8 +13,9 @@ import type {NativeGroupSection} from './NativeGroupedList.types';
 export function NativeGroupedList({sections}:{sections:readonly NativeGroupSection[]}){
  useAppearance();
  return <Host style={{flex:1}} testID="native-grouped-page-list">
-  <List modifiers={[listStyle('insetGrouped')]}>
-   {sections.map(section=><Section key={section.key}
+  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),scrollEdgeEffectStyle('soft','top')]}>
+   {sections.map((section,index)=><Section key={section.key}
+    modifiers={index===0?[listSectionMargins({edges:'top',length:0})]:[]}
     header={section.title?<SwiftText modifiers={[
      font({textStyle:section.headerStyle==='content'?'headline':'footnote',
       weight:section.headerStyle==='content'?'medium':'regular'}),

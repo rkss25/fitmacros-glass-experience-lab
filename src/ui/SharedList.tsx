@@ -45,8 +45,7 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
 export function ListEmptyState({title,description,Icon,onCreate}:{
  title:string;description:string;Icon:LucideIcon;onCreate:()=>void;
 }){
- return <View testID="shared-list-empty-state" style={{flex:1,minHeight:390,
-  alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:15}}>
+ return <View testID="shared-list-empty-state" style={{alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:15}}>
   <Icon size={47} strokeWidth={1.8} color={colors.muted}/>
   <Text accessibilityRole="header" style={{fontSize:22,fontWeight:'600',color:colors.ink,
    textAlign:'center'}}>{title}</Text>

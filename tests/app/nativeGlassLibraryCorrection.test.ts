@@ -28,7 +28,7 @@ test('Library rows and empty states have one visual foundation reused by Setting
  assert.match(detail,/ListEmptyState/);
  assert.match(settings,/ListRow/);
  assert.match(manager,/sharedListRowStyle/);
- assert.match(detail,/icon:'plus'/);
+ assert.match(detail,/actionGroup=\{\{sortOptions,onCreate:create\}\}/);
  assert.match(primitives,/>Create<\/Text>/);
 });
 
@@ -37,7 +37,7 @@ test('native header uses system glass morph and direct system-managed button fee
  const native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(shell,/if\(!actions.length\)return null/);
- assert.match(native,/item.id==='share'\|\|item.id==='settings'/);
+ assert.match(native,/\['share','settings','sort','plus'\]\.includes/);
  assert.match(native,/<Host style=\{\{width,height:SIZE\}\}>/);
  assert.match(native,/glassEffect\(\{shape:'capsule',glass:\{variant:'regular',interactive:true\}\}\)/);
  assert.match(native,/buttonStyle\('plain'\)/);
@@ -57,6 +57,8 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
  assert.match(native,/MenuView shouldOpenOnLongPress/);
  assert.match(native,/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.doesNotMatch(native,/setTimeout|Animated.spring/);
- assert.match(src('src/ui/NativeAdaptiveHeader.ios.tsx'),/systemImage=\{action.systemImage\}/);
+ const header=src('src/ui/NativeAdaptiveHeader.ios.tsx');
+ assert.match(header,/<Label title=\{action.label\} icon=\{menuGlyph\(action.Icon,action.destructive\)\}\/>/);
+ assert.match(header,/systemImage=\{action.systemImage\}/);
  assert.match(src('src/ui/NativeMealActionMenu.ios.tsx'),/NativeActionMenu/);
 });

@@ -2,7 +2,7 @@ import React from 'react';
 import {TextInput,View} from 'react-native';
 import {Search,X} from 'lucide-react-native';
 import {FlatIconAction} from './FlatIconAction';
-import {colors,searchFieldFill,radii} from './tokens';
+import {colors,controlSizes,searchFieldFill,radii} from './tokens';
 
 /** Canonical field for local catalog and personal Library queries.
  * Search matching and filtering stay with each screen's existing data owner.
@@ -11,8 +11,8 @@ import {colors,searchFieldFill,radii} from './tokens';
 export function SearchField({value,onChangeText,placeholder,label='Search',testID}:{
  value:string;onChangeText:(value:string)=>void;placeholder:string;label?:string;testID?:string;
 }){
- return <View style={{backgroundColor:searchFieldFill,borderRadius:radii.field,
-  paddingHorizontal:12,minHeight:54,flexDirection:'row',alignItems:'center',gap:9}}>
+ return <View style={{backgroundColor:searchFieldFill,borderRadius:controlSizes.field/2,
+  paddingHorizontal:12,minHeight:controlSizes.field,flexDirection:'row',alignItems:'center',gap:9}}>
   <Search size={20} color={colors.muted}/>
   <TextInput accessibilityLabel={label} testID={testID} value={value}
    onChangeText={onChangeText} placeholder={placeholder}

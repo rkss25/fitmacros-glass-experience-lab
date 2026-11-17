@@ -56,17 +56,19 @@ export default function LibraryCategoryPage(){
    <SearchField value={query} onChangeText={setQuery}
     placeholder={'Search '+kind} label={'Search '+kind} testID="library-category-search"/>
   </View>
-  {native?(categoryItems.length?
+  {categoryItems.length?(native?
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
+   <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
+    <ListGroup>
+     {categoryItems.map((item,index)=><ListRow index={index} density="compact"
+      key={item.id} label={item.name} subtitle={item.subtitle}
+      onPress={()=>setEditing({kind,id:item.id})}/>)}
+    </ListGroup>
+   </View>):
    <View testID={'personal-library-category-'+kind.toLowerCase()}
-    style={{flex:1,justifyContent:'center',paddingBottom:spacing.xl}}>{emptyState}</View>):
-  <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
-   {categoryItems.length?<ListGroup>
-    {categoryItems.map((item,index)=><ListRow index={index} density="compact"
-     key={item.id} label={item.name} subtitle={item.subtitle}
-     onPress={()=>setEditing({kind,id:item.id})}/>)}
-   </ListGroup>:emptyState}
-  </View>}
+    style={{flex:1,justifyContent:'center',paddingHorizontal:native?spacing.screen:0}}>
+    {emptyState}
+   </View>}
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }
