@@ -49,11 +49,51 @@ private func dayKey(_ year: Int, _ month: Int, _ day: Int) -> String {
   String(format: "%04d-%02d-%02d", year, month, day)
 }
 
-/** One UIKit picker with TWO components. UIKit owns a single continuous
- * selection indicator across the month/year wheels, not two competing pills.
- * This stays inside the canonical calendar module for every date consumer.
+/** Native front-facing wheel: two equally sized flat scrolling columns,
+ * one continuous selection track and real iOS scroll-target snapping.
+ * UIKit's cylindrical picker perspective was not the approved appearance.
  */
-private struct CombinedMonthYearWheel: UIViewRepresentable {
+private struct FlatWheelColumn: View {
+  let values: [Int]
+  @Binding var selection: Int
+  let title: (Int) -> String
+  private let rowHeight: CGFloat = 44
+
+  var body: some View {
+    GeometryReader { geometry in
+      ScrollView(.vertical) {
+        LazyVStack(spacing: 0) {
+          ForEach(values, id: \.self) { value in
+            Text(title(value))
+              .font(.system(size: 22, weight: .regular))
+              .foregroundStyle(value == selection ? Color.primary : Color.secondary)
+              .opacity(value == selection ? 1 : max(0.36, 1 - Double(abs(value - selection)) * 0.16))
+              .frame(maxWidth: .infinity)
+              .frame(height: rowHeight)
+              .contentShape(Rectangle())
+              .id(value)
+              .onTapGesture {
+                withAnimation(.easeInOut(duration: 0.18)) { selection = value }
+              }
+          }
+        }
+        .scrollTargetLayout()
+      }
+      .contentMargins(.vertical, max(0, (geometry.size.height - rowHeight) / 2),
+        for: .scrollContent)
+      .scrollPosition(id: Binding<Int?>(
+        get: { selection },
+        set: { value in
+          if let value = value, value != selection { selection = value }
+        }
+      ), anchor: .center)
+      .scrollTargetBehavior(.viewAligned(limitBehavior: .always, anchor: .center))
+      .scrollIndicators(.hidden)
+    }
+  }
+}
+
+private struct CombinedMonthYearWheel: View {
   @Binding var year: Int
   @Binding var month: Int
   let firstMonth: String
@@ -71,58 +111,30 @@ private struct CombinedMonthYearWheel: UIViewRepresentable {
     }
     return values.isEmpty ? [month] : values
   }
-  func makeCoordinator() -> Coordinator { Coordinator(self) }
-  func makeUIView(context: Context) -> UIPickerView {
-    let picker = UIPickerView()
-    picker.dataSource = context.coordinator
-    picker.delegate = context.coordinator
-    picker.backgroundColor = .clear
-    return picker
+  private func monthName(_ value: Int) -> String {
+    let symbols = DateFormatter().monthSymbols ?? []
+    return symbols.indices.contains(value - 1) ? symbols[value - 1] : String(value)
   }
-  func updateUIView(_ picker: UIPickerView, context: Context) {
-    context.coordinator.parent = self
-    picker.reloadAllComponents()
-    let years = self.years
-    let months = self.months(for: year)
-    picker.selectRow(years.firstIndex(of: year) ?? 0, inComponent: 1, animated: false)
-    picker.selectRow(months.firstIndex(of: month) ?? 0, inComponent: 0, animated: false)
-  }
-  final class Coordinator: NSObject, UIPickerViewDataSource, UIPickerViewDelegate {
-    var parent: CombinedMonthYearWheel
-    init(_ parent: CombinedMonthYearWheel) { self.parent = parent }
-    func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }
-    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-      component == 0 ? parent.months(for: parent.year).count : parent.years.count
-    }
-    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int,
-      forComponent component: Int) -> String? {
-      if component == 1 {
-        let values = parent.years
-        return values.indices.contains(row) ? String(values[row]) : nil
+
+  var body: some View {
+    ZStack {
+      RoundedRectangle(cornerRadius: 18, style: .continuous)
+        .fill(Color(uiColor: .tertiarySystemFill))
+        .frame(height: 44)
+        .allowsHitTesting(false)
+      HStack(spacing: 0) {
+        FlatWheelColumn(values: months(for: year), selection: $month,
+          title: { monthName($0) })
+        FlatWheelColumn(values: years, selection: $year,
+          title: { String($0) })
       }
-      let values = parent.months(for: parent.year)
-      guard values.indices.contains(row) else { return nil }
-      let names = DateFormatter().monthSymbols ?? []
-      let monthIndex = values[row] - 1
-      return names.indices.contains(monthIndex) ? names[monthIndex] : String(values[row])
     }
-    func pickerView(_ pickerView: UIPickerView, widthForComponent component: Int) -> CGFloat {
-      pickerView.bounds.width * 0.5
-    }
-    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-      if component == 1 {
-        let values = parent.years
-        guard values.indices.contains(row) else { return }
-        let newYear = values[row]
-        let months = parent.months(for: newYear)
-        if !months.contains(parent.month), let fallback = months.first {
-          parent.month = fallback
-        }
-        parent.year = newYear
-      } else {
-        let values = parent.months(for: parent.year)
-        guard values.indices.contains(row) else { return }
-        parent.month = values[row]
+    .frame(maxWidth: 292)
+    .frame(height: 324)
+    .onChange(of: year) { _ in
+      let validMonths = months(for: year)
+      if !validMonths.contains(month), let replacement = validMonths.first {
+        month = replacement
       }
     }
   }
@@ -268,7 +280,7 @@ private struct NativeCalendarGrid: View {
         if choosingMonth {
           CombinedMonthYearWheel(year: $year, month: $month,
             firstMonth: firstMonth, lastMonth: lastMonth)
-            .frame(height: 260)
+            .frame(height: 324)
             .frame(maxWidth: .infinity)
         } else {
           VStack(spacing: 0) {
@@ -316,7 +328,7 @@ private struct NativeCalendarGrid: View {
           }
         }
       }
-      .frame(height: 292, alignment: .top)
+      .frame(height: choosingMonth ? 356 : 292, alignment: .top)
       .clipped()
       Spacer(minLength: 0)
     }

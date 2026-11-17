@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import {Text,View} from 'react-native';
 import {requireNativeViewManager,requireOptionalNativeModule} from 'expo-modules-core';
 import type {DateCalendarProps} from './DateCalendar.types';
@@ -22,6 +23,10 @@ const NativeCalendarView=nativeAvailable?
  */
 export function DateCalendar(props:DateCalendarProps){
  const {multiple,selectedDays,initialDay,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
+ const [monthYearExpanded,setMonthYearExpanded]=useState(false);
+ // Match the native SwiftUI content height so the containing glass modal
+ // has a real layout delta to animate (not just an internal crossfade).
+ const calendarHeight=monthYearExpanded?414:350;
  if(!NativeCalendarView)return <View testID="native-calendar-module-unavailable"
   accessibilityRole="alert" style={{width:'100%',minHeight:multiple?374:350,
    justifyContent:'center',alignItems:'center',paddingHorizontal:24,gap:8}}>
@@ -33,12 +38,18 @@ export function DateCalendar(props:DateCalendarProps){
   </Text>
  </View>;
  return <View testID={multiple?'native-multi-date-calendar':'native-single-date-calendar'}
-  style={{width:'100%',height:multiple?374:350}}>
+  style={{width:'100%',height:calendarHeight+(multiple?24:0)}}>
   <NativeCalendarView multiple={multiple} dates={selectedDays} initialDay={initialDay}
    minDay={minDay} maxDay={maxDay}
    onDatesChange={event=>onChange(event.nativeEvent.dates)}
-   onMonthYearChooserChange={event=>onMonthYearChooserChange?.(event.nativeEvent.open)}
-   style={{width:'100%',height:350}}/>
+   onMonthYearChooserChange={event=>{
+    const open=event.nativeEvent.open;
+    // The parent configures the next native layout animation before the
+    // expanded content and outer shell are measured in this React commit.
+    onMonthYearChooserChange?.(open);
+    setMonthYearExpanded(open);
+   }}
+   style={{width:'100%',height:calendarHeight}}/>
   {multiple?<Text accessibilityLabel={`${selectedDays.length} dates selected`}
    style={{fontSize:13,color:colors.muted,marginTop:6}}>{selectedDays.length} selected</Text>:null}
  </View>;
