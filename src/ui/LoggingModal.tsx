@@ -30,7 +30,7 @@ import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
-import {useLastMainRoute} from './Shell';
+import {ShellContentScrollView,useLastMainRoute} from './Shell';
 import {useAppearance} from './appearance';
 
 type SpeechRecognizer={
@@ -291,7 +291,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
     paddingBottom:inputFocused?taskDockKeyboardPadding():spacing.screen,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
-     {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
+     {screen==='review'?<ShellContentScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
@@ -326,8 +326,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </MatteAction>)}
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
-           </ScrollView>:screen==='suggestions'?
-     <ScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
+           </ShellContentScrollView>:screen==='suggestions'?
+     <ShellContentScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
       <View style={{gap:spacing.xs}}>
@@ -363,8 +363,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Plus size={18} color={colors.accent}/>
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
       </MatteAction>
-     </ScrollView>:
-     <ScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
+     </ShellContentScrollView>:
+     <ShellContentScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
@@ -386,7 +386,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          </Text>
         </MatteAction>}
       </View>)}
-     </ScrollView>}
+     </ShellContentScrollView>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>

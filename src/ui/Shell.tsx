@@ -1,7 +1,7 @@
 import React,{createContext,memo,useCallback,useContext,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {usePathname,useRouter,type Href} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
+import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions,type ScrollViewProps} from 'react-native';
 import {ChevronRight,Ellipsis,Pen,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {colors,spacing,radii,textRoles} from './tokens';
 import {taskDockSafeAreaCompensation} from './taskDockGeometry';
@@ -34,6 +34,23 @@ type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/library'>};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
+/** Native SwiftUI List and RN ScrollView feed the SAME main-header
+ * progress/blur owner; no independent Library top-edge effect or overlay.
+ */
+const ShellNativeScrollContext=createContext<((offsetY:number)=>void)|null>(null);
+export const useShellNativeScroll=()=>useContext(ShellNativeScrollContext);
+/** Nested full-screen task scrollers report to the same header as Logs,
+ * Insights and the SwiftUI Library List. Horizontal row scrollers are
+ * intentionally left alone.
+ */
+export function ShellContentScrollView({onScroll,scrollEventThrottle=16,...props}:ScrollViewProps){
+ const updateHeader=useShellNativeScroll();
+ return <ScrollView {...props} scrollEventThrottle={scrollEventThrottle}
+  onScroll={event=>{
+   updateHeader?.(event.nativeEvent.contentOffset.y);
+   onScroll?.(event);
+  }}/>;
+}
 const NavContext=createContext<NavMotion|null>(null);
 type MoreNavigation={openMore:()=>void;returnToMore:()=>void;};
 const MoreNavContext=createContext<MoreNavigation|null>(null);
@@ -378,6 +395,15 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const [scrollY,setScrollY]=useState(0);
  const motion=useContext(NavContext);
+ const hasHeader=Boolean(stickyHeader),setNativeHeaderScroll=motion?.setHeaderScroll;
+ const updateHeaderScroll=useCallback((offsetY:number)=>{
+  if(!hasHeader||!Number.isFinite(offsetY))return;
+  const y=Math.max(0,offsetY);
+  const step=y<32?2:4;
+  const next=Math.min(240,Math.round(y/step)*step);
+  setScrollY(previous=>previous===next?previous:next);
+  if(Platform.OS==='ios')setNativeHeaderScroll?.(active,next/170);
+ },[hasHeader,active,setNativeHeaderScroll]);
  const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
  // The scrolling content starts below the COMPLETE header on every platform.
  // Native inset-grouped List already owns section-leading spacing; do not add
@@ -393,18 +419,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
   <View style={{flex:1}}>
   {scrollContent?<ScrollView testID="screen-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
    style={{flex:1}}
-   scrollEventThrottle={16} onScroll={e=>{
-     if(!stickyHeader)return;
-     const y=e.nativeEvent.contentOffset.y;
-     // Native header state saturates before 240pt; stop long-scroll page re-renders.
-     // Scroll readability saturates near the header. Beyond that point a
-     // long list must not re-render an entire page on every finger movement.
-     // Use fine 2pt steps during the reveal and 4pt elsewhere.
-     const step=y<32?2:4;
-     const next=Math.min(240,Math.max(0,Math.round(y/step)*step));
-     setScrollY(previous=>previous===next?previous:next);
-     if(Platform.OS==='ios')motion?.setHeaderScroll(active,next/170);
-    }}
+   scrollEventThrottle={16} onScroll={e=>updateHeaderScroll(e.nativeEvent.contentOffset.y)}
    contentContainerStyle={{paddingHorizontal:spacing.screen,
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:Math.max(insets.bottom,8)+180,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:900}}>
@@ -422,7 +437,9 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
-   <ShellScrollContext.Provider value={0}>{children}</ShellScrollContext.Provider>
+   <ShellNativeScrollContext.Provider value={hasHeader?updateHeaderScroll:null}>
+    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
+   </ShellNativeScrollContext.Provider>
   </View>}
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,
    paddingTop:Math.max(insets.top,8),

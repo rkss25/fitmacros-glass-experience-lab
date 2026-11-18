@@ -1,9 +1,10 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,scrollEdgeEffectStyle,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
 import {colors} from './tokens';
 import {useAppearance} from './appearance';
+import {useShellNativeScroll} from './Shell';
 import type {NativeGroupSection} from './NativeGroupedList.types';
 
 /** Apple List owns native scrolling, row interaction and grouped presentation.
@@ -12,8 +13,14 @@ import type {NativeGroupSection} from './NativeGroupedList.types';
  */
 export function NativeGroupedList({sections}:{sections:readonly NativeGroupSection[]}){
  useAppearance();
+ const onShellScroll=useShellNativeScroll();
+ // SDK 58 SwiftUI List owns its scrolling; forward only its geometry to the
+ // already-existing Shell header. Do not create a second native edge gradient.
+ const geometryModifier=useScrollGeometryChange(geometry=>{
+  onShellScroll?.(geometry.contentOffsetY);
+ });
  return <Host style={{flex:1}} testID="native-grouped-page-list">
-  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),scrollEdgeEffectStyle('soft','top')]}>
+  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),geometryModifier]}>
    {sections.map((section,index)=><Section key={section.key}
     modifiers={index===0?[listSectionMargins({edges:'top',length:0})]:[]}
     header={section.title?<SwiftText modifiers={[

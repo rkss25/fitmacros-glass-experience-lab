@@ -6,17 +6,24 @@ import {GlassControl} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {colors,spacing} from './tokens';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
-import {HEADER_ACTION_SIZE} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,MAIN_SCREEN_HEADER_HEIGHT} from './headerMaterialMath';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
-export function PageHeader({title,onBack,progress=0,action,actionGroup,backPreviewLabel}:{
+export function PageHeader({title,onBack,progress=0,action,actionGroup,backPreviewLabel,mainShellChrome=false}:{
  title:string;onBack:()=>void;progress?:number;backPreviewLabel?:string;
+ /** Full-screen Plus is one of the four main experiences and must use the
+  * same 74pt header row and native optical alignment as Logs/Insights.
+  * Other secondary detail pages keep their established compact header.
+  */
+ mainShellChrome?:boolean;
  action?:{label:string;onPress:()=>void;testID?:string;icon?:'plus'};
  actionGroup?:{sortOptions:{label:string;onPress:()=>void}[];onCreate:()=>void};
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
-  style={{height:62,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+  style={{height:mainShellChrome?MAIN_SCREEN_HEADER_HEIGHT:62,
+   flexDirection:'row',alignItems:'center',justifyContent:'space-between',
+   transform:mainShellChrome&&Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
   <GlassControl label="Back to previous screen" holdLabel={backPreviewLabel} onPress={onBack} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <HeaderActionGlyph Icon={ArrowLeft}/>
   </GlassControl>
