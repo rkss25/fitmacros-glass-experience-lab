@@ -4,15 +4,18 @@ import {readFileSync} from 'node:fs';
 
 const read=(path:string)=>readFileSync(path,'utf8');
 
-test('one two-component native wheel draws only one selection band at fixed geometry',()=>{
+test('one compact two-column native wheel stays in the same calendar slot (device review pending)',()=>{
  const swift=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
  assert.equal((swift.match(/private struct CombinedMonthYearWheel:/g)||[]).length,1);
  assert.match(swift,/private struct CombinedMonthYearWheel: UIViewRepresentable/);
  assert.match(swift,/func makeUIView\(context: Context\) -> UIPickerView/);
  assert.match(swift,/func numberOfComponents\(in pickerView: UIPickerView\) -> Int \{ 2 \}/);
- assert.match(swift,/widthForComponent component: Int\) -> CGFloat \{ 146 \}/);
- assert.match(swift,/rowHeightForComponent component: Int\) -> CGFloat \{ 44 \}/);
+ assert.match(swift,/widthForComponent component: Int\) -> CGFloat \{ 135 \}/);
+ assert.match(swift,/rowHeightForComponent component: Int\) -> CGFloat \{ 36 \}/);
  assert.match(swift,/pickerView\.reloadComponent\(0\)/);
+ assert.match(swift,/else if previousYear != year \{/);
+ assert.match(swift,/UIFont\.preferredFont\(forTextStyle: \.title3\)/);
+ assert.match(swift,/\.frame\(width: 270, height: 224\)/);
  assert.match(swift,/\.frame\(width: 292, height: 292\)/);
  assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
  assert.doesNotMatch(swift,/\.pickerStyle\(\.wheel\)|FlatWheelColumn|picker\.subviews|selectionIndicator|showsSelectionIndicator/);

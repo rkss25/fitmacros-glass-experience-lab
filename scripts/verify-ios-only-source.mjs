@@ -49,7 +49,11 @@ assert.ok(goToDate.includes('<GlassControl variant="solidAccent" label="Today"')
 assert.ok(!goToDate.includes('onConfirm='),'Go to Date must navigate immediately without a Check');
 assert.ok(goToDate.includes('onSelect(day)')&&goToDate.includes('onChange={dates=>'),'Immediate day selection is shared');
 const swiftCalendar=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
-assert.ok(swiftCalendar.includes('private struct CombinedMonthYearWheel: UIViewRepresentable')&&swiftCalendar.includes('func makeUIView(context: Context) -> UIPickerView')&&swiftCalendar.includes('func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }'),'Month/year uses ONE native two-component picker with ONE selection band');
+assert.ok(swiftCalendar.includes('private struct CombinedMonthYearWheel')&&
+ swiftCalendar.includes('func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }')&&
+ swiftCalendar.includes('.frame(width: 270, height: 224)')&&
+ swiftCalendar.includes('.frame(width: 292, height: 292)'),
+ 'One compact native two-column wheel inside unchanged 292pt slot; device visual verification pending');
 assert.ok(!swiftCalendar.includes('FlatWheelColumn')&&!swiftCalendar.includes('.pickerStyle(.wheel)'),'Do not restore separate native wheel selectors or custom scrolling lists');
 assert.ok(swiftCalendar.includes('Text(outside ? " " :'),'No surplus adjacent-month numbers');
 assert.ok(swiftCalendar.includes('onMonthYearChooserChange')&&swiftCalendar.includes('onDatesChange'),'Calendar month/year wheel and date selection preserve their native events');

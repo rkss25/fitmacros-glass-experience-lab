@@ -66,9 +66,10 @@ private func sharedCalendarAccent(_ hex: String) -> Color {
                blue: Double(rgb & 0xFF) / 255.0)
 }
 
-/** One native two-component wheel, not two SwiftUI wheels with separate
- * selector pills. UIKit owns one selection indicator across the complete
- * 292 pt width. No custom highlights or private view hierarchy mutations.
+/** Shared compact native two-column wheel. UIKit supplies ONE continuous
+ * selection band; the narrower inner viewport restores the previous wheel's
+ * restrained proportions inside the UNCHANGED 292pt calendar-content slot.
+ * Real-iPhone visual acceptance remains pending.
  */
 private struct CombinedMonthYearWheel: UIViewRepresentable {
   @Binding var year: Int
@@ -113,9 +114,12 @@ private struct CombinedMonthYearWheel: UIViewRepresentable {
     let previousLast = context.coordinator.parent.lastMonth
     context.coordinator.parent = self
     // Never rebuild the picker during scroll momentum or normal parent refresh.
-    if previousYear != year || previousFirst != firstMonth ||
-       previousLast != lastMonth {
+    // Reload only the dependent month component when year changes.
+    // Rebuilding the year column itself interrupts native scroll momentum.
+    if previousFirst != firstMonth || previousLast != lastMonth {
       picker.reloadAllComponents()
+    } else if previousYear != year {
+      picker.reloadComponent(0)
     }
     let yearRow = years.firstIndex(of: year) ?? 0
     let monthRow = months(for: year).firstIndex(of: month) ?? 0
@@ -139,18 +143,25 @@ private struct CombinedMonthYearWheel: UIViewRepresentable {
     }
 
     func pickerView(_ pickerView: UIPickerView,
-                    widthForComponent component: Int) -> CGFloat { 146 }
+                    widthForComponent component: Int) -> CGFloat { 135 }
 
     func pickerView(_ pickerView: UIPickerView,
-                    rowHeightForComponent component: Int) -> CGFloat { 44 }
+                    rowHeightForComponent component: Int) -> CGFloat { 36 }
 
-    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int,
-                    forComponent component: Int) -> String? {
+    func pickerView(_ pickerView: UIPickerView, attributedTitleForRow row: Int,
+                    forComponent component: Int) -> NSAttributedString? {
+      let label: String?
       if component == 1 {
-        return parent.years.indices.contains(row) ? String(parent.years[row]) : nil
+        label = parent.years.indices.contains(row) ? String(parent.years[row]) : nil
+      } else {
+        let values = parent.months(for: parent.year)
+        label = values.indices.contains(row) ? parent.monthName(values[row]) : nil
       }
-      let values = parent.months(for: parent.year)
-      return values.indices.contains(row) ? parent.monthName(values[row]) : nil
+      guard let label else { return nil }
+      return NSAttributedString(string: label, attributes: [
+        .font: UIFont.preferredFont(forTextStyle: .title3),
+        .foregroundColor: UIColor.label
+      ])
     }
 
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int,
@@ -317,6 +328,8 @@ private struct NativeCalendarGrid: View {
         if choosingMonth {
           CombinedMonthYearWheel(year: $year, month: $month,
             firstMonth: firstMonth, lastMonth: lastMonth)
+            // One smaller wheel centered inside the same fixed calendar slot.
+            .frame(width: 270, height: 224)
             .frame(width: 292, height: 292)
             .frame(maxWidth: .infinity)
         } else {

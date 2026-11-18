@@ -42,8 +42,9 @@ test('Go to Date preserves normal modal dimensions while toggling native wheel',
  const sheet=read('src/ui/GoToDateSheet.tsx');
  assert.match(calendar,/const calendarHeight=350/);
  assert.doesNotMatch(calendar,/monthYearExpanded|calendarHeight=.*\?/);
- assert.match(swift,/private struct CombinedMonthYearWheel: UIViewRepresentable/);
+ assert.match(swift,/private struct CombinedMonthYearWheel/);
  assert.match(swift,/func numberOfComponents\(in pickerView: UIPickerView\) -> Int \{ 2 \}/);
+ assert.match(swift,/\.frame\(width: 270, height: 224\)/);
  assert.match(swift,/\.frame\(width: 292, height: 292\)/);
  assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
  assert.doesNotMatch(swift,/\.frame\(height: choosingMonth/);

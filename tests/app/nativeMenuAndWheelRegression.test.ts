@@ -34,7 +34,7 @@ test('SwiftUI Menu actions receive native Image assets, not hosted React Native 
  for(const path of ['app/(main)/today.tsx','app/(main)/library.tsx'])
   assert.match(read(path),/nativeAssetName:nativeMenuGlyphAssets/);
 });
-test('genuine SwiftUI month/year wheels preserve the outer calendar and modal heights',()=>{
+test('compact native month/year wheel preserves outer calendar and modal heights',()=>{
  const swift=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
  const calendar=read('src/ui/DateCalendar.ios.tsx');
  const modal=read('src/ui/GoToDateSheet.tsx');
@@ -45,9 +45,10 @@ test('genuine SwiftUI month/year wheels preserve the outer calendar and modal he
  assert.doesNotMatch(swift,/\.pickerStyle\(\.wheel\)/);
  assert.ok(swift.includes('Text("\\(monthName(month)) \\(String(year))")'));
  assert.doesNotMatch(swift,/FlatWheelColumn|\.scrollTargetBehavior|LazyVStack\(spacing: 0\)/);
+ assert.match(swift,/\.frame\(width: 270, height: 224\)/);
  assert.match(swift,/\.frame\(width: 292, height: 292\)/);
- assert.match(swift,/widthForComponent component: Int\) -> CGFloat \{ 146 \}/);
- assert.match(swift,/rowHeightForComponent component: Int\) -> CGFloat \{ 44 \}/);
+ assert.match(swift,/widthForComponent component: Int\) -> CGFloat \{ 135 \}/);
+ assert.match(swift,/rowHeightForComponent component: Int\) -> CGFloat \{ 36 \}/);
  assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
  assert.match(calendar,/const calendarHeight=350/);
  assert.doesNotMatch(calendar,/monthYearExpanded|calendarHeight=.*\?/);
