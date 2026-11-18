@@ -66,11 +66,11 @@ private func sharedCalendarAccent(_ hex: String) -> Color {
                blue: Double(rgb & 0xFF) / 255.0)
 }
 
-/** Two native SwiftUI wheel Pickers in the existing 292pt calendar-content
- * viewport. Both views share the 350pt overall calendar and modal geometry;
- * the wheel never asks the parent to grow.
+/** One native two-component wheel, not two SwiftUI wheels with separate
+ * selector pills. UIKit owns one selection indicator across the complete
+ * 292 pt width. No custom highlights or private view hierarchy mutations.
  */
-private struct CombinedMonthYearWheel: View {
+private struct CombinedMonthYearWheel: UIViewRepresentable {
   @Binding var year: Int
   @Binding var month: Int
   let firstMonth: String
@@ -93,35 +93,83 @@ private struct CombinedMonthYearWheel: View {
     return symbols.indices.contains(value - 1) ? symbols[value - 1] : String(value)
   }
 
-  var body: some View {
-    HStack(spacing: 0) {
-      Picker("Month", selection: $month) {
-        ForEach(months(for: year), id: \.self) { value in
-          Text(monthName(value)).tag(value)
-        }
-      }
-      .pickerStyle(.wheel)
-      .labelsHidden()
-      .frame(width: 146, height: 292)
-      .clipped()
-      .accessibilityLabel("Month")
-      Picker("Year", selection: $year) {
-        ForEach(years, id: \.self) { value in
-          Text(String(value)).tag(value)
-        }
-      }
-      .pickerStyle(.wheel)
-      .labelsHidden()
-      .frame(width: 146, height: 292)
-      .clipped()
-      .accessibilityLabel("Year")
+  func makeCoordinator() -> Coordinator { Coordinator(self) }
+
+  func makeUIView(context: Context) -> UIPickerView {
+    let picker = UIPickerView()
+    picker.backgroundColor = .clear
+    picker.dataSource = context.coordinator
+    picker.delegate = context.coordinator
+    picker.reloadAllComponents()
+    picker.selectRow(years.firstIndex(of: year) ?? 0, inComponent: 1, animated: false)
+    picker.selectRow(months(for: year).firstIndex(of: month) ?? 0,
+                     inComponent: 0, animated: false)
+    return picker
+  }
+
+  func updateUIView(_ picker: UIPickerView, context: Context) {
+    let previousYear = context.coordinator.parent.year
+    let previousFirst = context.coordinator.parent.firstMonth
+    let previousLast = context.coordinator.parent.lastMonth
+    context.coordinator.parent = self
+    // Never rebuild the picker during scroll momentum or normal parent refresh.
+    if previousYear != year || previousFirst != firstMonth ||
+       previousLast != lastMonth {
+      picker.reloadAllComponents()
     }
-    .frame(maxWidth: 292)
-    .frame(height: 292)
-    .onChange(of: year) { _ in
-      let validMonths = months(for: year)
-      if !validMonths.contains(month), let replacement = validMonths.first {
-        month = replacement
+    let yearRow = years.firstIndex(of: year) ?? 0
+    let monthRow = months(for: year).firstIndex(of: month) ?? 0
+    if picker.selectedRow(inComponent: 1) != yearRow {
+      picker.selectRow(yearRow, inComponent: 1, animated: false)
+    }
+    if picker.selectedRow(inComponent: 0) != monthRow {
+      picker.selectRow(monthRow, inComponent: 0, animated: false)
+    }
+  }
+
+  final class Coordinator: NSObject, UIPickerViewDataSource, UIPickerViewDelegate {
+    var parent: CombinedMonthYearWheel
+    init(_ parent: CombinedMonthYearWheel) { self.parent = parent }
+
+    func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }
+
+    func pickerView(_ pickerView: UIPickerView,
+                    numberOfRowsInComponent component: Int) -> Int {
+      component == 0 ? parent.months(for: parent.year).count : parent.years.count
+    }
+
+    func pickerView(_ pickerView: UIPickerView,
+                    widthForComponent component: Int) -> CGFloat { 146 }
+
+    func pickerView(_ pickerView: UIPickerView,
+                    rowHeightForComponent component: Int) -> CGFloat { 44 }
+
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int,
+                    forComponent component: Int) -> String? {
+      if component == 1 {
+        return parent.years.indices.contains(row) ? String(parent.years[row]) : nil
+      }
+      let values = parent.months(for: parent.year)
+      return values.indices.contains(row) ? parent.monthName(values[row]) : nil
+    }
+
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int,
+                    inComponent component: Int) {
+      if component == 1 {
+        guard parent.years.indices.contains(row) else { return }
+        let nextYear = parent.years[row]
+        let validMonths = parent.months(for: nextYear)
+        let nextMonth = validMonths.contains(parent.month) ?
+          parent.month : (validMonths.first ?? parent.month)
+        parent.year = nextYear
+        parent.month = nextMonth
+        pickerView.reloadComponent(0)
+        pickerView.selectRow(validMonths.firstIndex(of: nextMonth) ?? 0,
+                             inComponent: 0, animated: false)
+      } else {
+        let validMonths = parent.months(for: parent.year)
+        guard validMonths.indices.contains(row) else { return }
+        parent.month = validMonths[row]
       }
     }
   }
@@ -269,7 +317,7 @@ private struct NativeCalendarGrid: View {
         if choosingMonth {
           CombinedMonthYearWheel(year: $year, month: $month,
             firstMonth: firstMonth, lastMonth: lastMonth)
-            .frame(height: 292)
+            .frame(width: 292, height: 292)
             .frame(maxWidth: .infinity)
         } else {
           VStack(spacing: 0) {

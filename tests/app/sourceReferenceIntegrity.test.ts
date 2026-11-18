@@ -28,7 +28,7 @@ test('navigation source contracts reference the current native Search-role route
  const directRoute=readFileSync('app/log-entry.tsx','utf8');
  const tabLayout=readFileSync('app/(main)/log/_layout.tsx','utf8');
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation/);
  assert.match(tabRoute,/from '..\/..\/..\/src\/ui\/LogFoodScreen'/);
  assert.match(directRoute,/from '..\/src\/ui\/LogFoodScreen'/);

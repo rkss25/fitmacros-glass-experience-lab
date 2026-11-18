@@ -8,7 +8,7 @@ import {PageHeader} from './PageHeader';
  * Header, search dock, keyboard and save continue through shared owners. */
 export default function LogFoodScreen(){
  const {pageTitle,savePage,requestClose}=useLogging();
- return <Shell active="/log-entry" scrollContent={false}
+ return <Shell active="/log-entry" scrollContent={false} fullScreenTask
   stickyHeader={progress=><PageHeader title={pageTitle} progress={progress}
    backPreviewLabel="Logs" onBack={requestClose}
    action={savePage?{label:'Save',onPress:savePage}:undefined}/>}>

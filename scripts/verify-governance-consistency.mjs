@@ -125,7 +125,7 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const logTab=src('app/(main)/log/index.tsx');
  const logEntry=src('app/log-entry.tsx');
  const logLayout=src('app/(main)/log/_layout.tsx');
- if(!layout.includes('<NativeTabs.Trigger.Icon sf="plus"/>')||
+ if(!layout.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>')||
   layout.includes('disableAutomaticSearchActivation')||
   !logTab.includes("from '../../../src/ui/LogFoodScreen'")||
   !logEntry.includes("from '../src/ui/LogFoodScreen'")||

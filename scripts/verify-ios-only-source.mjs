@@ -49,8 +49,8 @@ assert.ok(goToDate.includes('<GlassControl variant="solidAccent" label="Today"')
 assert.ok(!goToDate.includes('onConfirm='),'Go to Date must navigate immediately without a Check');
 assert.ok(goToDate.includes('onSelect(day)')&&goToDate.includes('onChange={dates=>'),'Immediate day selection is shared');
 const swiftCalendar=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
-assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includes('Picker("Month", selection: $month)')&&swiftCalendar.includes('Picker("Year", selection: $year)')&&swiftCalendar.includes('.pickerStyle(.wheel)'),'Native month/year controls must be genuine SwiftUI wheel Pickers');
-assert.ok(!swiftCalendar.includes('FlatWheelColumn')&&!swiftCalendar.includes('UIPickerView'),'Do not restore the broken custom list or a separate UIKit picker');
+assert.ok(swiftCalendar.includes('private struct CombinedMonthYearWheel: UIViewRepresentable')&&swiftCalendar.includes('func makeUIView(context: Context) -> UIPickerView')&&swiftCalendar.includes('func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }'),'Month/year uses ONE native two-component picker with ONE selection band');
+assert.ok(!swiftCalendar.includes('FlatWheelColumn')&&!swiftCalendar.includes('.pickerStyle(.wheel)'),'Do not restore separate native wheel selectors or custom scrolling lists');
 assert.ok(swiftCalendar.includes('Text(outside ? " " :'),'No surplus adjacent-month numbers');
 assert.ok(swiftCalendar.includes('onMonthYearChooserChange')&&swiftCalendar.includes('onDatesChange'),'Calendar month/year wheel and date selection preserve their native events');
 assert.ok(calendar.includes('const calendarHeight=350;')&&!calendar.includes('monthYearExpanded'),'Calendar modal height must never follow month/year state');
@@ -79,7 +79,13 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','log']);
 assert.ok(tabs.includes('<NativeTabs.Trigger name="log" role="search"'),'Plus must remain the native Search-role tab');
-assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent}/>'),'Native SF Plus selected icon must use shared dynamic accent');
+assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>'),'Native SF Plus must use a monochrome selected glyph with shared dynamic accent');
+assert.ok(tabs.includes('listeners={{tabPress:()=>setBottomTaskTabHidden(logSearchEntryToken,true)}}'),'Pre-hide native tabs BEFORE search tab navigation renders Log Food');
+assert.ok(tabs.includes("if(!fullScreenFoodSearch)setBottomTaskTabHidden(logSearchEntryToken,false)"),'Release native tab pre-hide token after leaving Log Food');
+const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
+assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
+assert.ok(shellSource.includes('paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8)'),'No duplicate safe-area bottom padding for full-screen Log Food');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:spacing.screen,gap:spacing.md'),'Shared Log Food dock keeps exactly the screen-side gutter');
 assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
 assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');
 assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');

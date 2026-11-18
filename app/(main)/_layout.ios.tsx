@@ -1,10 +1,10 @@
-import React from 'react';
+import React,{useLayoutEffect} from 'react';
 import {DynamicColorIOS} from 'react-native';
 import {NativeTabs} from 'expo-router/native-tabs';
 import {usePathname} from 'expo-router';
 import {useAppearance} from '../../src/ui/appearance';
 import {accentColorForAppearance} from '../../src/ui/tokens';
-import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
+import {setBottomTaskTabHidden,useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
 /** The SwiftUI/UITabBar accent is a dynamic native color. Unlike a JS palette
  * string, it resolves correctly while iOS changes Liquid Glass appearance.
@@ -14,6 +14,9 @@ import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 const nativeAccent=DynamicColorIOS({
  light:accentColorForAppearance(false),dark:accentColorForAppearance(true)
 });
+// Stable shared lifecycle token; tabPress fires BEFORE the native tab
+// navigator dispatches navigation, so the bar can hide before Log Food mounts.
+const logSearchEntryToken=Symbol('log-food-native-search-entry');
 /** The approved Log Food composer is a full-screen task, not a second
  * native search header. Hide native tab chrome once that task is visible.
  * The native Search-role control still owns the original touch interaction.
@@ -25,8 +28,13 @@ export default function NativeMainTabLayout(){
  // Only the approved full-screen Log Food destination temporarily conceals
  // the native bar; direct Add Food continues to be owned by the root Stack.
  const fullScreenFoodSearch=pathname==='/log';
- // Hide immediately: otherwise native tab-bar motion competes with the
- // full-screen task's first frame during Search-role activation and dismissal.
+ useLayoutEffect(()=>{
+  if(!fullScreenFoodSearch)setBottomTaskTabHidden(logSearchEntryToken,false);
+ },[fullScreenFoodSearch]);
+ // Never leak a hidden tab bar if the entire main navigator unmounts.
+ useLayoutEffect(()=>()=>setBottomTaskTabHidden(logSearchEntryToken,false),[]);
+ // Hide on native tabPress, not only after pathname changes. The native
+ // bar must not affect the new Log Food page's first dock layout.
  return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never"
   disableHiddenAnimation hidden={taskPresented||fullScreenFoodSearch}>
   <NativeTabs.Trigger name="today">
@@ -41,8 +49,9 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/book-open.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="log" role="search" accessibilityLabel="Search food" testID="today-log-food">
-   <NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent}/>
+  <NativeTabs.Trigger name="log" role="search" accessibilityLabel="Search food" testID="today-log-food"
+   listeners={{tabPress:()=>setBottomTaskTabHidden(logSearchEntryToken,true)}}>
+   <NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>
    <NativeTabs.Trigger.Label hidden/>
   </NativeTabs.Trigger>
  </NativeTabs>;

@@ -35,7 +35,7 @@ test('search-role Plus owns native tab switching without a second hide animation
  const log=source('src/ui/LoggingModal.tsx');
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\}\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|Stack.SearchBar/);
  assert.match(log,/React\.useLayoutEffect\(\(\)=>\{\s*if\(pathname==='\/log'\)resetDraft\(\);/);
  assert.match(source('app/(main)/log/index.tsx'),/LogFoodScreen/);

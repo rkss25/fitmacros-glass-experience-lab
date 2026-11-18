@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=(path:string)=>readFileSync(path,'utf8');
+
+test('one two-component native wheel draws only one selection band at fixed geometry',()=>{
+ const swift=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
+ assert.equal((swift.match(/private struct CombinedMonthYearWheel:/g)||[]).length,1);
+ assert.match(swift,/private struct CombinedMonthYearWheel: UIViewRepresentable/);
+ assert.match(swift,/func makeUIView\(context: Context\) -> UIPickerView/);
+ assert.match(swift,/func numberOfComponents\(in pickerView: UIPickerView\) -> Int \{ 2 \}/);
+ assert.match(swift,/widthForComponent component: Int\) -> CGFloat \{ 146 \}/);
+ assert.match(swift,/rowHeightForComponent component: Int\) -> CGFloat \{ 44 \}/);
+ assert.match(swift,/pickerView\.reloadComponent\(0\)/);
+ assert.match(swift,/\.frame\(width: 292, height: 292\)/);
+ assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
+ assert.doesNotMatch(swift,/\.pickerStyle\(\.wheel\)|FlatWheelColumn|picker\.subviews|selectionIndicator|showsSelectionIndicator/);
+ assert.match(read('src/ui/DateCalendar.ios.tsx'),/const calendarHeight=350/);
+ assert.doesNotMatch(read('src/ui/GoToDateSheet.tsx'),/LayoutAnimation|resizePickerShell/);
+});
+
+test('native Search-role Plus draws a monochrome selected icon with the shared theme accent',()=>{
+ const native=read('app/(main)/_layout.ios.tsx');
+ const palette=read('src/ui/tokens.ts');
+ assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
+ assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
+ assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
+ assert.match(native,/<NativeTabs.Trigger name="log" role="search"/);
+ assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
+ assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
+});
+
+test('native tabPress pre-hides Log Food chrome and one dock inset matches side gutters',()=>{
+ const tabs=read('app/(main)/_layout.ios.tsx');
+ const shell=read('src/ui/Shell.tsx');
+ const screen=read('src/ui/LogFoodScreen.tsx');
+ const content=read('src/ui/LoggingModal.tsx');
+ assert.match(tabs,/listeners=\{\{tabPress:\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,true\)\}\}/);
+ assert.match(tabs,/if\(!fullScreenFoodSearch\)setBottomTaskTabHidden\(logSearchEntryToken,false\)/);
+ assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
+ assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:spacing\.screen,gap:spacing\.md/);
+ assert.match(content,/testID="quick-add-dock"/);
+ assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);
+ assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);
+});

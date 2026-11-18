@@ -20,7 +20,7 @@ test('one theme-adaptive accent palette supplies UI controls and native iOS tab 
  assert.match(tabs,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(tabs,/<NativeTabs tintColor=\{nativeAccent\}/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\}\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/#007AFF|#0A84FF/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);
 });
@@ -42,8 +42,9 @@ test('Go to Date preserves normal modal dimensions while toggling native wheel',
  const sheet=read('src/ui/GoToDateSheet.tsx');
  assert.match(calendar,/const calendarHeight=350/);
  assert.doesNotMatch(calendar,/monthYearExpanded|calendarHeight=.*\?/);
- assert.equal((swift.match(/\.frame\(width: 146, height: 292\)/g)||[]).length,2);
- assert.match(swift,/\.frame\(maxWidth: 292\)/);
+ assert.match(swift,/private struct CombinedMonthYearWheel: UIViewRepresentable/);
+ assert.match(swift,/func numberOfComponents\(in pickerView: UIPickerView\) -> Int \{ 2 \}/);
+ assert.match(swift,/\.frame\(width: 292, height: 292\)/);
  assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
  assert.doesNotMatch(swift,/\.frame\(height: choosingMonth/);
  assert.match(sheet,/<FloatingModal variant="calendar" scrollContent=\{false\}/);

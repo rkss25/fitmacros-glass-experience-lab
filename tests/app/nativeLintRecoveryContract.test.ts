@@ -31,6 +31,6 @@ test('native navigation retains three content tabs and the Search-role Plus with
  assert.match(readFileSync('app/(main)/log/index.tsx','utf8'),/from '..\/..\/..\/src\/ui\/LogFoodScreen'/);
  assert.match(readFileSync('app/log-entry.tsx','utf8'),/from '..\/src\/ui\/LogFoodScreen'/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4); // Three content destinations and one native Search-role Plus action.
 });

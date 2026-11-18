@@ -372,7 +372,7 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
-export function Shell({active,children,stickyHeader,scrollContent=true}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean}){
+export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean;fullScreenTask?:boolean}){
  const insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const [scrollY,setScrollY]=useState(0);
@@ -412,7 +412,9 @@ export function Shell({active,children,stickyHeader,scrollContent=true}:{active:
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>:<View testID="screen-native-list-container" style={{
-   flex:1,paddingTop:contentTop,paddingBottom:Math.max(insets.bottom,8),
+   // Full-screen tasks own their one bottom gutter inside their content.
+   // Applying a second Shell inset shifted the Log Food dock upward.
+   flex:1,paddingTop:contentTop,paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8),
    alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
