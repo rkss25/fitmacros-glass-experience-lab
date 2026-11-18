@@ -26,6 +26,9 @@ assert.ok(read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('wh
 const floating=read('src/ui/ModalPresentation.tsx');
 const bottomGeometry=read('src/ui/safeAreaGeometry.ts');
 assert.ok(bottomGeometry.includes('export function bottomFloatingModalInsets')&&
+ bottomGeometry.includes('calendarFloatingEdgeInset=spacing.sm')&&
+ floating.includes('const calendarWidth=calendarFloatingWidth(width)')&&
+ floating.includes('bottomFloatingModalInsets(insets.bottom,calendarSideInset)')&&
  floating.includes('paddingBottom:calendarInsets.outer')&&floating.includes('paddingBottom:calendarInsets.inner,gap:10'),
  'Floating calendar and task dock use shared inset-aware bottom clearance');
 const nativeFixed=floating.split('function NativeFixedModal(')[1]?.split('function LegacyFixedModal(')[0]??'';

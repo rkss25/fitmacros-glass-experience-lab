@@ -9,15 +9,24 @@ export function bottomFloatingClearance(bottomInset:number):number{
  return Math.max(spacing.screen,safe);
 }
 
-/** Content-sized floating modal: match its outer bottom clearance to the
- * SAME horizontal screen gutter. Reserve the balance of home-indicator
- * clearance *inside* the popup once, instead of adding safe area twice.
- * The action's own vertical centering remains independently owned.
+/** Calendar is a distinct floating surface: 8pt inset is narrower than
+ * the standard 17pt content-card gutter, so its edges stay visible.
+ * Preserve the existing 560pt maximum on wider devices.
  */
-export function bottomFloatingModalInsets(bottomInset:number):{
+export const calendarFloatingEdgeInset=spacing.sm;
+export function calendarFloatingWidth(viewportWidth:number):number{
+ return Math.min(560,Math.max(240,viewportWidth-2*calendarFloatingEdgeInset));
+}
+
+/** The calendar popup's bottom OUTER gap exactly matches its actual
+ * horizontal inset. The remaining home-indicator clearance is reserved
+ * only once INSIDE the popup. Unrelated floating modal variants are not
+ * consumers of this calendar-specific geometry.
+ */
+export function bottomFloatingModalInsets(bottomInset:number,sideInset=calendarFloatingEdgeInset):{
  outer:number;inner:number;
 }{
  const safe=Number.isFinite(bottomInset)?Math.max(0,bottomInset):0;
- return {outer:spacing.screen,
-  inner:Math.max(spacing.screen,safe-spacing.screen)};
+ const outer=Number.isFinite(sideInset)?Math.max(0,sideInset):calendarFloatingEdgeInset;
+ return {outer,inner:Math.max(spacing.screen,safe-outer)};
 }

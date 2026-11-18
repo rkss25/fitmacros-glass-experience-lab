@@ -11,7 +11,7 @@ import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
-import {bottomFloatingModalInsets} from './safeAreaGeometry';
+import {bottomFloatingModalInsets,calendarFloatingWidth} from './safeAreaGeometry';
 import {transitions} from './interactionMotion';
 import {useReducedMotion} from './motionPreference';
 import {isDesktopExperience} from './platformLayout';
@@ -181,7 +181,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  }:{position:'absolute',left:0,top:0,width:contentWidth,maxHeight}):
  {width:contentWidth,maxHeight};
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
- const calendarWidth=Math.min(560,Math.max(240,width-2*spacing.screen));
+ const calendarWidth=calendarFloatingWidth(width);
+ const calendarSideInset=(width-calendarWidth)/2;
  const calendarRadius=Platform.OS==='ios'?iosModalCornerRadius(insets.top,(width-calendarWidth)/2):largeModalRadius(width);
  const calendarHeaderHeight=60;
  const calendarHeaderTopPadding=CALENDAR_HEADER_TOP_PADDING;
@@ -192,7 +193,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const floatingRadius=Platform.OS==='ios'&&!open?iosModalCornerRadius(insets.top,(width-contentWidth)/2):radii.floating;
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
- const calendarInsets=bottomFloatingModalInsets(insets.bottom);
+ const calendarInsets=bottomFloatingModalInsets(insets.bottom,calendarSideInset);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
   paddingTop:insets.top+8,paddingBottom:calendarInsets.outer}}>
   {/* Calendar is X-dismiss only; background never closes date browsing. */}

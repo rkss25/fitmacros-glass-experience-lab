@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {taskDockSafeAreaCompensation,taskDockExtraSideInset,taskDockKeyboardPadding,taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
-import {bottomFloatingClearance,bottomFloatingModalInsets} from '../../src/ui/safeAreaGeometry';
+import {bottomFloatingClearance,bottomFloatingModalInsets,calendarFloatingWidth,calendarFloatingEdgeInset} from '../../src/ui/safeAreaGeometry';
 import {spacing} from '../../src/ui/tokens';
 
 const read=(p:string)=>readFileSync(p,'utf8');
@@ -42,8 +42,8 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  for(const inset of [0,8,17,34,47]){
   assert.equal(bottomFloatingClearance(inset),Math.max(spacing.screen,inset));
   const insets=bottomFloatingModalInsets(inset);
-  assert.equal(insets.outer,spacing.screen);
-  assert.equal(insets.inner,Math.max(spacing.screen,inset-spacing.screen));
+  assert.equal(insets.outer,calendarFloatingEdgeInset);
+  assert.equal(insets.inner,Math.max(spacing.screen,inset-calendarFloatingEdgeInset));
   assert.ok(insets.outer+insets.inner>=inset);
  }
  assert.match(page,/<BottomTaskDockTransition>/);
@@ -68,7 +68,20 @@ test('native tab visibility is controlled by exactly one owner across entry and 
 test('calendar floating popup and full-screen dock share one safe-area clearance contract',()=>{
  const floating=read('src/ui/ModalPresentation.tsx');
  assert.match(floating,/paddingTop:insets\.top\+8,paddingBottom:calendarInsets\.outer/);
- assert.match(floating,/const calendarWidth=Math\.min\(560,Math\.max\(240,width-2\*spacing\.screen\)\)/);
+ assert.match(floating,/const calendarWidth=calendarFloatingWidth\(width\)/);
+ assert.match(floating,/const calendarSideInset=\(width-calendarWidth\)\/2/);
+ assert.match(floating,/bottomFloatingModalInsets\(insets\.bottom,calendarSideInset\)/);
+ assert.equal(calendarFloatingEdgeInset,spacing.sm);
+ assert.ok(calendarFloatingEdgeInset<spacing.screen);
+ for(const width of [320,375,393,430]){
+  const calendarWidth=calendarFloatingWidth(width);
+  const side=(width-calendarWidth)/2;
+  const bottom=bottomFloatingModalInsets(34,side);
+  assert.equal(side,calendarFloatingEdgeInset);
+  assert.equal(bottom.outer,side,'Modal sides and outside bottom must have equal clearance');
+  assert.equal(bottom.outer+bottom.inner,34,'Preserve home-indicator clearance');
+ }
+ assert.equal(calendarFloatingWidth(1024),560,'Preserve existing large-screen maximum');
  assert.match(floating,/paddingBottom:calendarInsets\.inner,gap:10/);
  const safe=read('src/ui/safeAreaGeometry.ts');
  assert.match(safe,/export function bottomFloatingClearance\(bottomInset:number\):number/);
