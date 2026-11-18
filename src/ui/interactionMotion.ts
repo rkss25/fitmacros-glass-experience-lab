@@ -20,10 +20,7 @@ export const transitions={
   // A short ordinary confirmation entrance, not glass spring physics.
   centered:{enterY:12,enterScale:.97,enterMs:145,exitY:14,exitScale:.98,exitMs:170}
  },
- fixed:{enterMs:280,exitMs:230},
- // Delay the dock's opacity-only reveal until after the native search
- // layout settles; no separate system tabbar hide animation is introduced.
- taskDock:{revealMs:145}
+ fixed:{enterMs:280,exitMs:230}
 } as const;
 /** Legacy motion naming remains for current consumers without parallel values. */
 export const motion={floatingExit:transitions.floating.anchored.exitMs,nav:285,selection:190,content:220,reorder:270,pressRelease:150} as const;

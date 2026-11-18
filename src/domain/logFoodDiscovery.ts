@@ -1,0 +1,83 @@
+import type {Food,LogEntry,Meal} from './types';
+import {searchFoods} from './logic';
+
+/** Pure source-aware list model for the ONE two-page Log Food experience.
+ * Data is never seeded or fabricated here; missing/removed IDs are omitted.
+ * Selection into the existing review screen continues to use Food and its
+ * original per100 nutrition, with the most recent logged mass when relevant.
+ */
+export type LogFoodResult={food:Food;loggedEntry?:LogEntry};
+export type LogFoodSectionKey='previouslyLogged'|'topResults'|'foods'|'recipes'|'meals';
+export type LogFoodSection={key:LogFoodSectionKey;title:string;initialCount:number;items:LogFoodResult[]};
+export const LOG_FOOD_SECTION_CAPS={
+ previouslyLogged:4,topResults:8,foods:4,recipes:4,meals:4
+} as const;
+
+export function recentLoggedFoods(entries:readonly LogEntry[],foods:readonly Food[]):LogFoodResult[]{
+ const lookup=new Map(foods.map(food=>[food.id,food]));
+ const seen=new Set<string>();
+ // Demo history and built-in seed rows are not actual user logging events.
+ // The persisted Log Food and Manual Entry flows create ordinary log IDs.
+ return entries.filter(entry=>!entry.id.startsWith('demo-history-')&&
+  !entry.id.startsWith('seed-')).sort((a,b)=>b.createdAt-a.createdAt).flatMap(entry=>{
+  if(seen.has(entry.foodId))return [];
+  seen.add(entry.foodId);
+  const food=lookup.get(entry.foodId);
+  return food?[{food,loggedEntry:entry}]:[];
+ });
+}
+
+export function favoriteFoods(ids:readonly string[],foods:readonly Food[]):LogFoodResult[]{
+ const lookup=new Map(foods.map(food=>[food.id,food]));
+ return [...new Set(ids)].flatMap(id=>{
+  const food=lookup.get(id);
+  return food?[{food}]:[];
+ });
+}
+
+/** Preserve the established searchFoods matching and ranking for each data source.
+ * A section's Show More never changes another section's default cap.
+ */
+export function logFoodSearchSections(query:string,referenceFoods:Food[],
+ userFoods:Food[],recipes:Food[],meals:Food[],
+ logged:readonly LogFoodResult[]):LogFoodSection[]{
+ const matching=(items:Food[])=>searchFoods(items,query,500).map(food=>({food}));
+ const recentMatches=query.trim()?
+  new Set(searchFoods(logged.map(row=>row.food),query,500).map(food=>food.id)):null;
+ return [
+  {key:'previouslyLogged',title:'Previously Logged',
+   initialCount:LOG_FOOD_SECTION_CAPS.previouslyLogged,
+   items:logged.filter(row=>recentMatches===null||recentMatches.has(row.food.id))},
+  {key:'topResults',title:'Top Results',initialCount:LOG_FOOD_SECTION_CAPS.topResults,
+   items:matching(referenceFoods)},
+  {key:'foods',title:'Foods',initialCount:LOG_FOOD_SECTION_CAPS.foods,
+   items:matching(userFoods)},
+  {key:'recipes',title:'Recipes',initialCount:LOG_FOOD_SECTION_CAPS.recipes,
+   items:matching(recipes)},
+  {key:'meals',title:'Meals',initialCount:LOG_FOOD_SECTION_CAPS.meals,
+   items:matching(meals)}
+ ];
+}
+
+export function reviewHasUnsavedChanges(screen:string,meal:Meal,portions:readonly string[],
+ baseline:{meal:Meal;portions:readonly string[]}):boolean{
+ if(screen!=='review')return false;
+ if(meal!==baseline.meal||portions.length!==baseline.portions.length)return true;
+ return portions.some((portion,index)=>{
+  const before=baseline.portions[index]??'';
+  const current=portion.trim();
+  // Numeric presentation changes such as '100' -> '100.0' are not edits.
+  if(current===before.trim())return false;
+  const a=Number(current),b=Number(before.trim());
+  return current===''||!Number.isFinite(a)||!Number.isFinite(b)||a!==b;
+ });
+}
+
+/** One predictable Back decision for both native Search-role and /log-entry.
+ * Merely typing or browsing is NEVER a discard-worthy edit.
+ */
+export function logFoodBackTarget(screen:string,dirty:boolean):
+ 'discardReview'|'leaveReview'|'pageOne'|'close'{
+ if(screen==='review')return dirty?'discardReview':'leaveReview';
+ return screen==='search'?'pageOne':'close';
+}

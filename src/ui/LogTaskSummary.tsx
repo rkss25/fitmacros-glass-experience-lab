@@ -7,7 +7,7 @@ import {sumNutrient} from '../domain/logic';
 import {NutrientStrip} from './NutrientIcons';
 import {MatteAction} from './MatteAction';
 import {colors,spacing,radii} from './tokens';
-import {displayNumber} from './metricMath';
+import {FoodEntryContent} from './FoodEntryContent';
 
 const groups:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export function logTaskNutrients(entries:LogEntry[]):Nutrients{
@@ -45,7 +45,7 @@ export function LogTaskTotal({entries,subtitle,onExpand}:{entries:LogEntry[];sub
   {expanded?<LogTaskSourceDetails entries={entries}/>:null}
  </View>;
 }
-/** Compact meal separators; each food is vertically name / quantity / macros. */
+/** Task source detail reuses the exact Logs food-row content owner. */
 export function LogTaskSourceDetails({entries}:{entries:LogEntry[]}){
  const ordered=[...entries].sort((a,b)=>a.createdAt-b.createdAt);
  return <View testID="task-log-details" style={{gap:spacing.sm,paddingTop:spacing.sm}}>
@@ -58,14 +58,10 @@ export function LogTaskSourceDetails({entries}:{entries:LogEntry[]}){
      <Text style={{fontSize:12,fontWeight:'500',color:colors.muted}}>{meal}</Text>
      <View style={{height:1,flex:1,backgroundColor:colors.line}}/>
     </View>
-    {list.map(entry=><View key={entry.id} style={{paddingVertical:8,gap:5}}>
-     <Text numberOfLines={2} style={{color:colors.ink,fontSize:14,
-      fontWeight:'500'}}>{entry.foodName}</Text>
-     <Text style={{color:colors.muted,fontSize:12.5}}>
-      {displayNumber(entry.measureUnit==='mL'&&entry.gramsPerMl?
-       entry.grams/entry.gramsPerMl:entry.grams)} {entry.measureUnit==='mL'?'mL':'g'}
-     </Text>
-     <NutrientStrip nutrients={entry.nutrients}/>
+    {list.map(entry=><View key={entry.id} style={{paddingVertical:8}}>
+     <FoodEntryContent name={entry.foodName} grams={entry.grams}
+      measureUnit={entry.measureUnit} gramsPerMl={entry.gramsPerMl}
+      nutrients={entry.nutrients}/>
     </View>)}
    </View>;
   })}

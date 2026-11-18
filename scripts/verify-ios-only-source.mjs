@@ -90,10 +90,12 @@ assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8)'),'One safe-area compensated bottom gutter on Log Food');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:spacing.screen,gap:spacing.md'),'The dock owns the same base gutter as screen sides');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardGap:spacing.screen,gap:spacing.md'),'Only the focused dock uses keyboard clearance; unrelated content stays unchanged');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition>'),'The dock is revealed by the shared post-navigation transition owner');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
-assert.ok(dockTransitionSource.includes('requestIdleCallback')&&dockTransitionSource.includes('onLayout={scheduleReveal}'),'Dock waits for layout/idle before revealing after a native tab transition');
+assert.ok(dockTransitionSource.includes('return <View testID="bottom-task-dock-transition"')&&
+ !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing'),
+ 'Apple NativeTabs owns the transition; dock has no competing opacity/idle reveal');
 assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'),'React Native 0.88 removed InteractionManager');
 assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
 assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');

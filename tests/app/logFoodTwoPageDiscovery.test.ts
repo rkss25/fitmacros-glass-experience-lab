@@ -1,0 +1,126 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import type {Food,LogEntry,Meal} from '../../src/domain/types';
+import {makeNutrients} from '../../src/domain/logic';
+import {collectionAsFood,type LibraryCollection} from '../../src/domain/personalLibrary';
+import {gramsToMeasured,measuredToGrams} from '../../src/domain/servingAmount';
+import {favoriteFoods,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,
+ reviewHasUnsavedChanges,LOG_FOOD_SECTION_CAPS} from '../../src/domain/logFoodDiscovery';
+
+const food=(id:string,name:string,source='Personal food'):Food=>({
+ id,name,subtitle:'',source,sourceUrl:'',barcode:null,
+ per100:{calories:100,protein:10,carbohydrates:12,total_fat:2}
+});
+const entry=(item:Food,grams:number,createdAt:number):LogEntry=>({
+ id:'entry-'+item.id+'-'+createdAt,foodId:item.id,foodName:item.name,
+ date:'2026-11-18',meal:'Lunch',grams,createdAt,
+ measureUnit:'g',nutrients:makeNutrients(item,grams)
+});
+
+test('Favorites are explicit persisted IDs, never invented recent favorites',()=>{
+ const a=food('a','Apple'),b=food('b','Banana');
+ assert.deepEqual(favoriteFoods([], [a,b]),[]);
+ assert.deepEqual(favoriteFoods(['b','b','deleted','a'],[a,b]).map(row=>row.food.id),['b','a']);
+});
+
+test('Recent selections are distinct, newest first and retain the logged portion snapshot',()=>{
+ const a=food('a','Apple'),b=food('b','Banana');
+ const logged=[entry(a,100,2),entry(b,90,3),entry(a,185,4),
+  {...entry(a,500,400),id:'demo-history-1-1'},
+  {...entry(b,300,600),id:'seed-egg'}];
+ const rows=recentLoggedFoods(logged,[a,b]);
+ assert.deepEqual(rows.map(row=>row.food.id),['a','b']);
+ assert.equal(rows[0]?.loggedEntry?.grams,185);
+ assert.equal(rows[0]?.loggedEntry?.nutrients.calories,185);
+ assert.deepEqual(recentLoggedFoods(logged,[]),[],'Never construct missing foods from log snapshots');
+ assert.deepEqual(recentLoggedFoods(logged.filter(row=>row.id.startsWith('demo-history-')||
+  row.id.startsWith('seed-')),[a,b]),[],'Generated demo history cannot pose as Recents');
+});
+
+test('Page 2 keeps source identity and exact 4/8/4/4/4 initial caps',()=>{
+ assert.deepEqual(LOG_FOOD_SECTION_CAPS,{
+  previouslyLogged:4,topResults:8,foods:4,recipes:4,meals:4
+ });
+ const refs=Array.from({length:13},(_,i)=>food('ref-'+i,'Chicken '+i,'USDA'));
+ const own=Array.from({length:7},(_,i)=>food('my-'+i,'Chicken custom '+i));
+ const recipe=Array.from({length:6},(_,i)=>food('recipe-'+i,'Chicken recipe '+i,'Personal recipe'));
+ const meal=Array.from({length:6},(_,i)=>food('meal-'+i,'Chicken meal '+i,'Personal meal'));
+ const logs=recentLoggedFoods(own.map((v,i)=>entry(v,100+i,i+1)),own);
+ const sections=logFoodSearchSections('Chicken',refs,own,recipe,meal,logs);
+ assert.deepEqual(sections.map(section=>section.title),
+  ['Previously Logged','Top Results','Foods','Recipes','Meals']);
+ assert.deepEqual(sections.map(section=>section.initialCount),[4,8,4,4,4]);
+ assert.deepEqual(sections.map(section=>section.items.length),[7,13,7,6,6]);
+ assert.ok(sections[3]!.items.every(row=>row.food.source==='Personal recipe'));
+ assert.ok(sections[4]!.items.every(row=>row.food.source==='Personal meal'));
+ assert.ok(sections[0]!.items[0]!.loggedEntry,'Previously Logged retains log portion');
+ assert.deepEqual(logFoodSearchSections('unmatched',refs,own,recipe,meal,logs)
+  .map(section=>section.items.length),[0,0,0,0,0]);
+});
+
+test('Recipe and Meal results retain composition rather than fabricated flat nutrition',()=>{
+ const apple=food('apple','Apple'),rice=food('rice','Rice');
+ const recipe:LibraryCollection={id:'recipe-1',name:'Apple rice',kind:'recipe',
+  ingredients:[{foodId:'apple',grams:50},{foodId:'rice',grams:50}],updatedAt:1};
+ const meal:LibraryCollection={id:'meal-1',name:'Lunch combo',kind:'meal',
+  ingredients:[{recipeId:'recipe-1',grams:100},{foodId:'apple',grams:100}],updatedAt:2};
+ const one=collectionAsFood(recipe,[apple,rice],[recipe,meal]);
+ const two=collectionAsFood(meal,[apple,rice],[recipe,meal]);
+ if(!one||!two)throw new Error('Expected valid recipe and meal composition');
+ assert.equal(one.source,'Personal recipe');
+ assert.equal(two.source,'Personal meal');
+ assert.equal(one.defaultLogAmount,100);
+ assert.equal(two.defaultLogAmount,200);
+ assert.equal(two.per100.calories,100);
+});
+
+test('mL servings retain real mass for nutrient calculations and display',()=>{
+ const drink={...food('water','Water'),measureUnit:'mL' as const,gramsPerMl:1.05,defaultLogAmount:250};
+ const mass=measuredToGrams(250,'mL',drink.gramsPerMl);
+ assert.equal(mass,262.5);
+ assert.equal(gramsToMeasured(mass,'mL',drink.gramsPerMl),250);
+ assert.equal(makeNutrients(drink,mass).calories,262.5);
+ assert.ok(Number.isNaN(measuredToGrams(250,'mL',undefined)),'Never fabricate volume density');
+});
+
+test('Search and viewing never open discard; only real review portion/category edits do',()=>{
+ assert.equal(logFoodBackTarget('suggestions',false),'close');
+ assert.equal(logFoodBackTarget('search',false),'pageOne');
+ assert.equal(logFoodBackTarget('search',true),'pageOne','Query is never a draft');
+ assert.equal(logFoodBackTarget('review',false),'leaveReview');
+ assert.equal(logFoodBackTarget('review',true),'discardReview');
+ const baseline:{meal:Meal;portions:string[]}={meal:'Lunch',portions:['100']};
+ for(const screen of ['suggestions','search','barcode','photo'])
+  assert.equal(reviewHasUnsavedChanges(screen,'Dinner',['500'],baseline),false,screen);
+ assert.equal(reviewHasUnsavedChanges('review','Lunch',['100.0'],baseline),false);
+ assert.equal(reviewHasUnsavedChanges('review','Lunch',['110'],baseline),true);
+ assert.equal(reviewHasUnsavedChanges('review','Dinner',['100'],baseline),true);
+ assert.equal(reviewHasUnsavedChanges('review','Lunch',[''],baseline),true);
+});
+
+test('One active Log Food renderer, grouped sections, one Search field and shared row',()=>{
+ const src=(path:string)=>readFileSync(path,'utf8');
+ const modal=src('src/ui/LoggingModal.tsx');
+ const screen=src('src/ui/LogFoodScreen.tsx');
+ const row=src('src/ui/FoodEntryContent.tsx');
+ assert.match(modal,/testID="log-food-page-one"/);
+ assert.match(modal,/testID="log-food-page-two"/);
+ assert.match(modal,/sections\.map\(section=>/);
+ assert.match(modal,/expanded\[section\.key\]/);
+ assert.match(modal,/screen==='review'/);
+ assert.match(modal,/reviewHasUnsavedChanges\(/);
+ assert.doesNotMatch(modal,/LibraryTab|setTab\(|results\.slice\(0,24\)/);
+ assert.equal((modal.match(/testID="food-quick-search-input"/g)||[]).length,1);
+ assert.match(row,/<MetricGlyph metric="weight" size=\{19\} badge\/>/);
+ assert.match(row,/foodEntryRowLayout:ViewStyle/);
+ assert.match(modal,/style=\{foodEntryRowLayout\}/);
+ assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
+ assert.match(modal,/label=\{'Review '\+food\.name\}/);
+ assert.match(modal,/createSubmissionGate\(\)/);
+ assert.match(modal,/router\.replace\(\{pathname:'\/today',params:\{day\}\}\)/);
+ assert.match(src('src/ui/MealSection.tsx'),/FoodEntryContent/);
+ assert.match(src('src/ui/FoodResultContent.tsx'),/FoodEntryContent/);
+ assert.match(src('src/ui/LogTaskSummary.tsx'),/FoodEntryContent/);
+ assert.match(screen,/LoggingPage/);
+});

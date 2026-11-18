@@ -4,7 +4,8 @@ import {Ellipsis,type LucideIcon} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
-import {displayNumber} from './metricMath';
+import {entryMeasureUnit} from '../domain/servingAmount';
+import {FoodEntryContent,foodEntryRowLayout} from './FoodEntryContent';
 import {colors,flatCardSurface,spacing,textRoles,controlSizes} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
@@ -43,13 +44,11 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
   delayLongPress={400}
   onPressOut={release} onTouchCancel={cancel}
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
-  style={{width:'100%',minHeight:76,borderRadius:16,
-   paddingHorizontal:12,paddingVertical:11,gap:5,justifyContent:'center',
+  style={{...foodEntryRowLayout,gap:5,
    backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
-  <Text selectable={false} numberOfLines={2}
-   style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{entry.foodName}</Text>
-  <Text selectable={false} style={{fontSize:12,color:colors.muted}}>{displayNumber(entry.grams)} g</Text>
-  <NutrientStrip nutrients={entry.nutrients}/>
+  <FoodEntryContent name={entry.foodName} grams={entry.grams}
+   measureUnit={entryMeasureUnit(entry)} gramsPerMl={entry.gramsPerMl}
+   nutrients={entry.nutrients}/>
  </AnimatedPressable>;
 }
 function MenuAction({label,accessibilityLabel,color,Icon,onPress,index}:{

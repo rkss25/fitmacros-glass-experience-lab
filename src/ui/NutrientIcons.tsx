@@ -1,5 +1,5 @@
 import React from 'react';
-import {Text,View} from 'react-native';
+import {ScrollView,Text,View} from 'react-native';
 import {Carrot,Droplet,Droplets,Flame,Ham} from 'lucide-react-native';
 import type {NutrientKey} from '../domain/types';
 import {nutrientColors} from './tokens';
@@ -19,8 +19,16 @@ export function NutrientIcon({metric,size=21}:{metric:VisibleNutrient;size?:numb
   <Icon size={Math.round(size*.59)} strokeWidth={2.45} color="#FFFFFF"/>
  </View>;
 }
-export function NutrientStrip({nutrients,compact=true}:{nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean}){
- return <View style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',columnGap:compact?8:12,rowGap:6}}>
+/** When leading is supplied, the canonical food row keeps ALL KPIs on one
+ * horizontally pannable line at original icon sizes. All other usages retain
+ * their existing wrapping behavior and geometry.
+ */
+export function NutrientStrip({nutrients,compact=true,leading}:{
+ nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean;leading?:React.ReactNode;
+}){
+ const body=<View style={{flexDirection:'row',flexWrap:leading?'nowrap':'wrap',
+  alignItems:'center',columnGap:compact?8:12,rowGap:6}}>
+  {leading}
   {visibleNutrients.map(metric=><View key={metric} accessibilityLabel={nutrientDisplayLabel(metric,'full')+': '+(nutrients[metric]==null?'not reported':format(nutrients[metric])+(metric==='calories'?' kcal':metric==='water'?' mL':' g'))}
     style={{flexDirection:'row',alignItems:'center',gap:4}}>
    <NutrientIcon metric={metric} size={compact?19:23}/>
@@ -29,4 +37,8 @@ export function NutrientStrip({nutrients,compact=true}:{nutrients:Partial<Record
    </Text>
   </View>)}
  </View>;
+ if(!leading)return body;
+ return <ScrollView horizontal directionalLockEnabled showsHorizontalScrollIndicator={false}
+  style={{width:'100%'}}
+  contentContainerStyle={{alignItems:'center'}}>{body}</ScrollView>;
 }

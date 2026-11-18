@@ -17,29 +17,24 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  const shell=read('src/ui/Shell.tsx');
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\):Math\.max\(insets\.bottom,8\)/);
- assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:spacing\.screen,gap:spacing\.md/);
+ assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardGap:spacing\.screen,gap:spacing\.md/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?0:/);
  assert.match(page,/testID="quick-add-dock"/);
 });
 
-test('one shared post-navigation dock reveal cannot compete with tab-bar or keyboard positioning',()=>{
+test('dock has one constant width and native-tab-owned transition, without opacity delay',()=>{
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  const page=read('src/ui/LoggingModal.tsx');
+ const geometry=read('src/ui/taskDockGeometry.ts');
  const motion=read('src/ui/interactionMotion.ts');
- assert.match(dock,/requestIdleCallback/);
- assert.match(dock,/onLayout=\{scheduleReveal\}/);
- assert.doesNotMatch(dock,/InteractionManager\.runAfterInteractions/);
- assert.match(dock,/requestAnimationFrame/);
- assert.match(dock,/useReducedMotion\(\)/);
- assert.match(dock,/fromNativeSearchTab=Platform\.OS==='ios'&&pathname==='\/log'/);
- assert.match(dock,/Animated\.timing\(opacity,/);
- assert.match(dock,/useNativeDriver:true/);
- assert.match(dock,/transitions\.taskDock\.revealMs/);
- assert.match(dock,/return <Animated\.View testID="bottom-task-dock-transition" style=\{\{opacity\}\}>/);
- assert.match(motion,/taskDock:\{revealMs:145\}/);
+ assert.match(dock,/return <View testID="bottom-task-dock-transition"/);
+ assert.doesNotMatch(dock,/requestIdleCallback\(|requestAnimationFrame\(|Animated\.timing\(|style=\{\{opacity\}\}|onLayout=|setTimeout\(/);
+ assert.doesNotMatch(motion,/taskDock:\{revealMs:/);
+ assert.match(geometry,/export const taskDockExtraSideInset=spacing\.md/);
+ assert.match(geometry,/export const taskDockKeyboardGap=14/);
+ assert.match(page,/paddingHorizontal:taskDockExtraSideInset/);
+ assert.match(page,/paddingBottom:inputFocused\?taskDockKeyboardGap:spacing\.screen/);
  assert.match(page,/<BottomTaskDockTransition>/);
- assert.match(page,/<\/BottomTaskDockTransition>/);
- assert.doesNotMatch(dock,/translateY|translateX|scale|setTimeout|position:'absolute'|paddingBottom:/);
 });
 
 test('native tab visibility is controlled by exactly one owner across entry and dismissal',()=>{

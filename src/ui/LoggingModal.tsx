@@ -1,16 +1,19 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
-import {Mic,Plus,ScanBarcode,Search,Sparkles,X} from 'lucide-react-native';
+import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {Mic,Plus,ScanBarcode,Search,Sparkles,Star,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
 import {collectionAsFood} from '../domain/personalLibrary';
-import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../domain/logic';
-import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
-import type {Food,Meal} from '../domain/types';
+import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
+import {favoriteFoods,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
+ type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
+import {defaultLogAmount,entryMeasureUnit,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
+import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
+import {foodEntryRowLayout} from './FoodEntryContent';
 import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
@@ -21,11 +24,13 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
+import {taskDockExtraSideInset,taskDockKeyboardGap} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
 import {useLastMainRoute} from './Shell';
+import {useAppearance} from './appearance';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -34,7 +39,6 @@ type SpeechRecognizer={
  onend:(()=>void)|null;start:()=>void;stop:()=>void;
 };
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
-type LibraryTab='fitmacros'|'mine';
 type Start={day?:string;meal?:Meal};
 type LoggingContextType={open:(start?:Start)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void};
 const Context=createContext<LoggingContextType|null>(null);
@@ -51,15 +55,57 @@ export function LoggingPage(){
 }
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
+/** A Search suggestion is ONLY a stationary search glyph and a pannable
+ * name. The native horizontal ScrollView cancels its inner tap on dragging;
+ * the independent icon never moves. No marquee, extra subtitle or chip.
+ */
+function SearchSuggestionRow({name,onPress}:{name:string;onPress:()=>void}){
+ return <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:10}}>
+  <Pressable onPress={onPress} accessible={false}
+   accessibilityLabel={'Search for '+name}
+   style={{width:30,height:44,justifyContent:'center',alignItems:'center'}}>
+   <Search size={18} color={colors.accent}/>
+  </Pressable>
+  <ScrollView horizontal directionalLockEnabled showsHorizontalScrollIndicator={false}
+   keyboardShouldPersistTaps="handled" style={{flex:1}}
+   contentContainerStyle={{alignItems:'center'}}>
+   <Pressable onPress={onPress} accessibilityRole="button"
+    accessibilityLabel={'Search for '+name} style={{minHeight:44,justifyContent:'center'}}>
+    <Text style={{fontSize:15,color:colors.ink}}>{name}</Text>
+   </Pressable>
+  </ScrollView>
+ </View>;
+}
+
+/** Same FoodEntryContent as Logs: no second result-row design. This wrapper
+ * owns only the existing selection gesture and routes to food confirmation.
+ */
+function LogFoodResultRow({item,onPress}:{item:LogFoodResult;onPress:()=>void}){
+ const food=item.food;
+ const mass=item.loggedEntry?.grams??measuredToGrams(defaultLogAmount(food),
+  foodMeasureUnit(food),food.gramsPerMl);
+ const nutrients=item.loggedEntry?.nutrients??(
+  Number.isFinite(mass)?makeNutrients(food,mass):{});
+ return <MatteAction kind="card" feedback="darken" immediate
+  label={'Review '+food.name} onPress={onPress} style={foodEntryRowLayout}>
+  <FoodResultContent presentation="compact" food={food}
+   loggedEntry={item.loggedEntry} nutrients={nutrients}/>
+ </MatteAction>;
+}
+
 export function LoggingProvider({children}:{children:React.ReactNode}){
- const router=useRouter(),pathname=usePathname(),{state,addEntry}=useDemo();
+ useAppearance(); // Theme changes refresh search, review and row token colors.
+ const router=useRouter(),pathname=usePathname(),{state,addEntry,toggleFavoriteFood}=useDemo();
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
  const open=pathname==='/log-entry'||pathname==='/log';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
- const [query,setQuery]=useState(''),[tab,setTab]=useState<LibraryTab>('fitmacros');
+ const [query,setQuery]=useState('');
+ const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
+ const reviewBaseline=useRef<{meal:Meal;portions:string[]}>({meal:'Breakfast',portions:[]});
+ const reviewReturn=useRef<'suggestions'|'search'>('suggestions');
  const [items,setItems]=useState<ResolvedFood[]>([]),[grams,setGrams]=useState<string[]>([]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
@@ -91,13 +137,25 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const cameraDidDismiss=()=>{
   if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
  };
- const myFoods=useMemo(()=>[...(state.userFoods??[]),
-  ...(state.userCollections??[]).map(item=>collectionAsFood(item,[...(state.userFoods??[]),...foodCatalog],state.userCollections??[]))
-   .filter((food):food is Food=>food!==null)],[state.userFoods,state.userCollections]);
- const allFoods=useMemo(()=>[...myFoods,...foodCatalog],[myFoods]);
- const matching=useMemo(()=>tab==='mine'?myFoods:foodCatalog,[tab,myFoods]);
- const suggestions=useMemo(()=>suggestedFoods(allFoods,state.entries.slice(-20).reverse().map(e=>e.foodId),meal),[allFoods,meal,state.entries]);
- const results=useMemo(()=>searchFoods(matching,query,35),[matching,query]);
+ // Keep Personal Food, Recipe and Meal identities distinct at the source.
+ const userFoods=useMemo(()=>state.userFoods??[],[state.userFoods]);
+ const collectionFoods=useMemo(()=>(state.userCollections??[]).map(collection=>({
+  kind:collection.kind,
+  food:collectionAsFood(collection,[...userFoods,...foodCatalog],state.userCollections??[])
+ })).filter((row):row is {kind:'recipe'|'meal';food:Food}=>row.food!==null),
+ [userFoods,state.userCollections]);
+ const recipeFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='recipe').map(row=>row.food),[collectionFoods]);
+ const mealFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='meal').map(row=>row.food),[collectionFoods]);
+ const allFoods=useMemo(()=>[...userFoods,...recipeFoods,...mealFoods,...foodCatalog],
+  [userFoods,recipeFoods,mealFoods]);
+ const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods),[state.entries,allFoods]);
+ const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods).slice(0,4),
+  [state.favoriteFoodIds,allFoods]);
+ const suggestions=useMemo(()=>suggestedFoods(allFoods,
+  state.entries.slice(-20).reverse().map(e=>e.foodId),meal).slice(0,4),
+  [allFoods,meal,state.entries]);
+ const sections=useMemo(()=>logFoodSearchSections(query,foodCatalog,userFoods,
+  recipeFoods,mealFoods,recentRows),[query,userFoods,recipeFoods,mealFoods,recentRows]);
  const closeVoice=useCallback(()=>{
   stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
@@ -110,12 +168,25 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    if(router.canGoBack())router.back();else router.replace('/today');
   }
  },[closeVoice,pathname,router,lastMainRoute]);
- const dirty=screen==='review'||query.trim().length>0||screen==='search';
- const requestClose=useCallback(()=>{if(dirty)setDiscardOpen(true);else hide();},[dirty,hide]);
+ const dirty=reviewHasUnsavedChanges(screen,meal,grams,reviewBaseline.current);
+ const backFromReview=useCallback(()=>{
+  Keyboard.dismiss();setItems([]);setGrams([]);setMessage('');
+  setScreen(reviewReturn.current);
+ },[]);
+ const requestClose=useCallback(()=>{
+  const action=logFoodBackTarget(screen,dirty);
+  if(action==='discardReview')setDiscardOpen(true);
+  else if(action==='leaveReview')backFromReview();
+  else if(action==='pageOne'){
+   Keyboard.dismiss();setInputFocused(false);setScreen('suggestions');setMessage('');
+  }else hide();
+ },[screen,dirty,backFromReview,hide]);
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
-  setScreen('suggestions');setQuery('');setTab('fitmacros');setItems([]);setGrams([]);
+  setScreen('suggestions');setQuery('');setExpanded({});setItems([]);setGrams([]);
+  reviewBaseline.current={meal:input.meal??fallbackMeal(),portions:[]};
+  reviewReturn.current='suggestions';
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
  },[]);
  const start=useCallback((input:Start={})=>{
@@ -129,17 +200,37 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(pathname==='/log')resetDraft();
  },[pathname,resetDraft]);
  const setSearchQuery=useCallback((value:string)=>{
-  setQuery(value);setScreen(value.trim()?'search':'suggestions');setMessage('');
+  setQuery(value);setScreen('search');setExpanded({});setMessage('');
  },[]);
- const select=(food:Food,fromCamera=false)=>{const amount=defaultLogAmount(food),mass=measuredToGrams(amount,foodMeasureUnit(food),food.gramsPerMl);
-  if(!Number.isFinite(mass)){setMessage('This food needs verified density before volume logging.');return;}
+ const enterReview=(parts:ResolvedFood[],portions:string[],from:'suggestions'|'search',
+  activate=true)=>{
+  reviewBaseline.current={meal,portions:[...portions]};
+  reviewReturn.current=from;
+  setItems(parts);setGrams(portions);if(activate)setScreen('review');setMessage('');
+ };
+ const select=(food:Food,fromCamera=false,previous?:LogEntry)=>{
+  const unit=previous?entryMeasureUnit(previous):foodMeasureUnit(food);
+  const amount=previous?gramsToMeasured(previous.grams,unit,previous.gramsPerMl):
+   defaultLogAmount(food);
+  const mass=previous?.grams??measuredToGrams(amount,unit,food.gramsPerMl);
+  if(!Number.isFinite(mass)||!Number.isFinite(amount)){
+   setMessage('This food needs verified density before volume logging.');return;
+  }
   Keyboard.dismiss();
-  setItems([{food,grams:mass,source:'library',phrase:food.name}]);setGrams([String(amount)]);if(fromCamera)closeCameraTo('review');else setScreen('review');setMessage('');};
+  const portions=[numberText(amount)];
+  enterReview([{food,grams:mass,source:'library',phrase:food.name}],portions,
+   screen==='search'||!!query.trim()?'search':'suggestions',!fromCamera);
+  // Keep the native camera mounted until its dismissal callback completes.
+  if(fromCamera)closeCameraTo('review');
+ };
  const interpret=()=>{
   if(!query.trim())return;
   const result=libraryInterpret(query,allFoods);
-  if(result.status==='matched'){setItems(result.items);setGrams(result.items.map(v=>numberText(gramsToMeasured(v.grams,
-   foodMeasureUnit(v.food),v.food.gramsPerMl))));setScreen('review');setMessage('Matched using your food libraries. Review portions before saving.');}
+  if(result.status==='matched'){
+   enterReview(result.items,result.items.map(v=>numberText(gramsToMeasured(v.grams,
+    foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');
+   setMessage('Matched using your food libraries. Review portions before saving.');
+  }
   else if(result.status==='ambiguous'){setScreen('search');setMessage('Several foods may match. Choose the most accurate entry from the library.');}
   else{setScreen('search');setMessage('A reliable library match was not found. AI nutrition estimation is not connected in this Lab; refine the search or use Manual Log.');}
  };
@@ -198,13 +289,25 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
-    paddingBottom:spacing.screen,gap:spacing.md}}
+    paddingBottom:inputFocused?taskDockKeyboardGap:spacing.screen,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
-       <Text style={{fontSize:11,color:colors.muted}}>Source: {part.food.source}</Text>
+       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+        <Text style={{fontSize:11,color:colors.muted,flexShrink:1}}>Source: {part.food.source}</Text>
+        <MatteAction kind="text" immediate
+         label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
+         onPress={()=>toggleFavoriteFood(part.food.id)}
+         style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:5}}>
+         <Star size={16} color={colors.accent}
+          fill={(state.favoriteFoodIds??[]).includes(part.food.id)?colors.accent:'none'}/>
+         <Text style={{color:colors.accent,fontSize:12}}>
+          {(state.favoriteFoodIds??[]).includes(part.food.id)?'Favorited':'Favorite'}
+         </Text>
+        </MatteAction>
+       </View>
        <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
         <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
         <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
@@ -223,49 +326,70 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </MatteAction>)}
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
-           </ScrollView>:screen==='suggestions'?<View style={{flex:1,justifyContent:'space-between'}}>
-      <View style={{gap:spacing.base}}>
-       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Suggested searches</Text>
-       <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.sm,rowGap:spacing.sm}}>
-        {suggestions.slice(0,6).map(food=><MatteAction key={food.id} kind="chip" immediate
-         accessibilityState={{selected:false}} label={'Suggest '+food.name}
-         onPress={()=>{setQuery(food.name);setScreen('search');}}
-         style={{flexDirection:'row',gap:7,borderRadius:24,minHeight:47,
-          paddingHorizontal:13,alignItems:'center',justifyContent:'center',maxWidth:'100%'}}>
-         <Search size={15} color={colors.accent}/>
-         <Text style={{fontSize:14,flexShrink:1,color:colors.ink}}>{food.name}</Text>
-        </MatteAction>)}
-       </View>
-       <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
-        onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
-        style={{...fullWidthAccentTintActionStyle,marginTop:spacing.md}}>
-        <Plus size={18} color={colors.accent}/>
-        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
-       </MatteAction>
+           </ScrollView>:screen==='suggestions'?
+     <ScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
+      <View style={{gap:spacing.xs}}>
+       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Favorites</Text>
+       {favoriteRows.length?favoriteRows.map(item=>
+        <LogFoodResultRow key={item.food.id} item={item}
+         onPress={()=>select(item.food)}/>):
+        <Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
+         No favorite foods yet. Favorite an item from its confirmation screen.
+        </Text>}
       </View>
-     </View>:<View style={{flex:1,gap:10}}>
-      <View style={{flexDirection:'row',gap:7}}>
-       {(['fitmacros','mine'] as LibraryTab[]).map(t=><MatteAction key={t} kind="chip" immediate
-        label={t==='mine'?'My Library':'fitmacros Library'}
-        accessibilityState={{selected:tab===t}} onPress={()=>setTab(t)}
-        style={{minHeight:44,paddingHorizontal:15,borderRadius:23,justifyContent:'center'}}>
-        <Text style={{color:tab===t?colors.accent:colors.ink}}>{t==='mine'?'My Library':'fitmacros Library'}</Text>
-       </MatteAction>)}
+      <View style={{gap:spacing.xs}}>
+       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Recents</Text>
+       {recentRows.slice(0,4).length?recentRows.slice(0,4).map(item=>
+        <LogFoodResultRow key={item.food.id} item={item}
+         onPress={()=>select(item.food,false,item.loggedEntry)}/>):
+        <Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
+         Recently logged foods will appear here.
+        </Text>}
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-       {results.slice(0,24).map(food=><MatteAction key={food.id} kind="card" surface="modal-card" feedback="darken"
-        label={'Choose '+food.name} onPress={()=>select(food)}
-        style={{padding:12,minHeight:60,marginBottom:6,borderRadius:radii.listRow,justifyContent:'center',gap:4}}>
-        <FoodResultContent presentation="compact" food={food}
-         nutrients={makeNutrients(food,measuredToGrams(
-          defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
-       </MatteAction>)}
-       {tab==='mine'&&!results.length&&<Text style={{color:colors.muted,padding:15}}>Your saved custom foods will appear here. Use Manual Log to create one.</Text>}
-      </ScrollView>
-     </View>}
+      <View style={{gap:spacing.xs}}>
+       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Search</Text>
+       {suggestions.map(food=><SearchSuggestionRow key={food.id} name={food.name}
+        onPress={()=>setSearchQuery(food.name)}/>)}
+       {!suggestions.length&&<Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
+        Search suggestions will appear here.
+       </Text>}
+      </View>
+      <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
+       onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
+       style={{...fullWidthAccentTintActionStyle}}>
+       <Plus size={18} color={colors.accent}/>
+       <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
+      </MatteAction>
+     </ScrollView>:
+     <ScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
+      {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
+       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{section.title}</Text>
+       {section.items.length?
+        section.items.slice(0,expanded[section.key]?undefined:section.initialCount).map(item=>
+         <LogFoodResultRow key={item.food.id} item={item}
+          onPress={()=>select(item.food,false,item.loggedEntry)}/>):
+        <Text style={{fontSize:13,color:colors.muted,paddingVertical:8}}>
+         No matching {section.title.toLowerCase()}.
+        </Text>}
+       {section.items.length>section.initialCount&&
+        <MatteAction kind="text" immediate
+         label={(expanded[section.key]?'Show Less':'Show More')+' '+section.title}
+         onPress={()=>setExpanded(current=>({...current,[section.key]:!current[section.key]}))}
+         style={{minHeight:44,alignSelf:'flex-start',paddingHorizontal:4,justifyContent:'center'}}>
+         <Text style={{fontSize:14,color:colors.accent}}>
+          {expanded[section.key]?'Show Less':'Show More'}
+         </Text>
+        </MatteAction>}
+      </View>)}
+     </ScrollView>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>
+     <View style={{paddingHorizontal:taskDockExtraSideInset}}>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
@@ -313,6 +437,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <ScanBarcode size={22} color={colors.ink}/>
        </SystemGlassAction>}
      </View>
+     </View>
      </BottomTaskDockTransition>}
    </KeyboardAvoidingView>
    <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"
@@ -321,7 +446,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      message="Changes to this food log will not be saved."
      cancelLabel="Continue editing" confirmLabel="Discard changes"
      onCancel={()=>setDiscardOpen(false)}
-     onConfirm={()=>{setDiscardOpen(false);hide();}}/>
+     onConfirm={()=>{setDiscardOpen(false);backFromReview();}}/>
    </FloatingModal>
   </>
   }}>{children}
@@ -343,9 +468,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{
     closeVoice();const transcript=voiceText.trim();setQuery(transcript);const resolution=libraryInterpret(transcript,allFoods);
-    if(resolution.status==='matched'){setItems(resolution.items);setGrams(resolution.items.map(v=>numberText(gramsToMeasured(v.grams,
-     foodMeasureUnit(v.food),v.food.gramsPerMl))));setScreen('review');}
-    else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':'No reliable library match. Refine the search or add manually.');}
+    if(resolution.status==='matched'){
+     enterReview(resolution.items,resolution.items.map(v=>numberText(gramsToMeasured(v.grams,
+      foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');
+    }else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':'No reliable library match. Refine the search or add manually.');}
    }}/>
  </Context.Provider>;
 }

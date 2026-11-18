@@ -40,5 +40,7 @@ export type Targets = { effectiveDate: string; calories: number; protein: number
 export type WidgetMetric = NutrientKey|'weight'|'entries'|'streak'|'combined_macros';
 export type InsightWidget = { id: string; metric: WidgetMetric };
 export type DemoState = { goalsWidgets?: WidgetMetric[]; userFoods?: Food[];
+  /** Explicit user-owned favorite references; no inferred or fabricated favorites. */
+  favoriteFoodIds?: string[];
   userCollections?: import('./personalLibrary').LibraryCollection[]; deletedDemoEntryIds?:string[]; mode: 'welcome'|'active'|'onboarding'; profile: Profile; targets: Targets[];
   entries: LogEntry[]; widgets: InsightWidget[]; };

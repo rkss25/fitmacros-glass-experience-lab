@@ -34,7 +34,7 @@ test('native Search-role Plus draws a monochrome selected icon with the shared t
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });
 
-test('one native tab visibility owner, safe-area compensated dock and deferred dock reveal',()=>{
+test('one native tab visibility owner and stationary safe-area compensated dock',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const shell=read('src/ui/Shell.tsx');
  const screen=read('src/ui/LogFoodScreen.tsx');
@@ -45,9 +45,9 @@ test('one native tab visibility owner, safe-area compensated dock and deferred d
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
- assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/requestIdleCallback/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View testID="bottom-task-dock-transition"/);
  assert.match(content,/<BottomTaskDockTransition>/);
- assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:spacing\.screen,gap:spacing\.md/);
+ assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardGap:spacing\.screen,gap:spacing\.md/);
  assert.match(content,/testID="quick-add-dock"/);
  assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);
  assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);

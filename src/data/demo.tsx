@@ -26,7 +26,7 @@ export const demoProfile: Profile = {
 function initialState():DemoState {
  const today=dateKey();
  return {mode:'welcome',profile:{...demoProfile},targets:[estimateTargets(demoProfile,today)],
-   goalsWidgets:[...defaultGoalMetrics],userFoods:[],userCollections:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
+   goalsWidgets:[...defaultGoalMetrics],userFoods:[],userCollections:[],favoriteFoodIds:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
      makeEntry(foodCatalog[1]!,100,'Breakfast',today,'seed-egg',2)],
    widgets:defaultMetrics.map(metric=>({id:'default-'+metric,metric}))};
 }
@@ -42,6 +42,7 @@ type DemoContextValue={
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
  setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;
  saveUserFood:(food:Food)=>void;deleteUserFood:(id:string)=>void;
+ toggleFavoriteFood:(foodId:string)=>void;
  saveUserCollection:(collection:LibraryCollection)=>void;deleteUserCollection:(id:string)=>void;
 };
 const Context=createContext<DemoContextValue|null>(null);
@@ -61,6 +62,8 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
       parsed.widgets=normalizeInsights(parsed.widgets);
       parsed.userFoods??=[];
       parsed.userCollections??=[];
+      parsed.favoriteFoodIds=Array.isArray(parsed.favoriteFoodIds)?
+       [...new Set(parsed.favoriteFoodIds.filter((id:unknown):id is string=>typeof id==='string'))]:[];
       setState(parsed);
     }
   }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
@@ -118,10 +121,15 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   setGoalsWidgets:keys=>update(s=>({...s,goalsWidgets:normalizeGoalMetrics(keys)})),
   setInsightsWidgets:keys=>update(s=>({...s,widgets:normalizeInsights(keys.map((metric,i)=>({id:'managed-'+i+'-'+metric,metric})))})),
   saveUserFood:food=>update(s=>({...s,userFoods:[...(s.userFoods??[]).filter(f=>f.id!==food.id),food]})),
-  deleteUserFood:id=>update(s=>({...s,userFoods:(s.userFoods??[]).filter(f=>f.id!==id)})),
+  deleteUserFood:id=>update(s=>({...s,userFoods:(s.userFoods??[]).filter(f=>f.id!==id),
+   favoriteFoodIds:(s.favoriteFoodIds??[]).filter(value=>value!==id)})),
+  toggleFavoriteFood:foodId=>update(s=>({...s,
+   favoriteFoodIds:(s.favoriteFoodIds??[]).includes(foodId)?
+    (s.favoriteFoodIds??[]).filter(id=>id!==foodId):[...(s.favoriteFoodIds??[]),foodId]})),
   saveUserCollection:collection=>update(s=>({...s,userCollections:[
    ...(s.userCollections??[]).filter(item=>item.id!==collection.id),collection]})),
-  deleteUserCollection:id=>update(s=>({...s,userCollections:(s.userCollections??[]).filter(item=>item.id!==id)})),
+  deleteUserCollection:id=>update(s=>({...s,userCollections:(s.userCollections??[]).filter(item=>item.id!==id),
+   favoriteFoodIds:(s.favoriteFoodIds??[]).filter(value=>value!==id)})),
  };
  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
