@@ -60,13 +60,22 @@ export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:ra
 export let fixedModalFill='#F2F2F6';
 export let fixedModalCardFill=cardFill;
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
+/** One canonical blue accent for native iOS and React Native consumers.
+ * Theme variants live here only. Buttons, calendar, tabs and text read this. */
+export const accentPalette={
+ light:{accent:'#007AFF',pressed:'#0066D6',tint:'rgba(0,122,255,.13)',tintPressed:'rgba(0,122,255,.23)'},
+ dark:{accent:'#0A84FF',pressed:'#006BDB',tint:'rgba(10,132,255,.16)',tintPressed:'rgba(10,132,255,.28)'}
+} as const;
+export function accentColorForAppearance(dark:boolean):string{
+ return dark?accentPalette.dark.accent:accentPalette.light.accent;
+}
 export const colors={
  cardPressed:neutralSilverSurface,selectionPressed:neutralSilverSurface,sheetPressed:neutralSilverSurface,floatingPressed:neutralSilverSurface,
- accentPressed:'#0066D6',accentTint:'rgba(0,122,255,.13)',accentTintPressed:'rgba(0,122,255,.23)',dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
+ accentPressed:accentPalette.light.pressed,accentTint:accentPalette.light.tint,accentTintPressed:accentPalette.light.tintPressed,dangerPressed:'#EDD1D4',modalCardPressed:neutralSilverSurface,confirmationLightPressed:'rgba(232,236,239,.88)',
  canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',
  line:'#E5E5E9',
  orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0',danger:'#C12B38',
- accent:'#007AFF',glass:'rgba(255,255,255,0.77)',micro:'#5686D6',
+ accent:accentPalette.light.accent,glass:'rgba(255,255,255,0.77)',micro:'#5686D6',
 };
 export const nutrientColors={
  calories:'#FB3C43',protein:'#FF8725',carbohydrates:'#1BC65D',total_fat:'#E8B917',water:'#12BFF0',
@@ -118,8 +127,8 @@ export function mattePaint(kind:MatteKind,surface:MatteSurface='content',
 
 /** Shared appearance palette. Components rerender through AppearanceContext. */
 export let isDarkPalette=false;
-const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:'#0066D6',accentTint:'rgba(0,122,255,.13)',accentTintPressed:'rgba(0,122,255,.23)',dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',line:'#E5E5E9',danger:'#C12B38',accent:'#007AFF',glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
-const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:'#006BDB',accentTint:'rgba(10,132,255,.16)',accentTintPressed:'rgba(10,132,255,.28)',dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#000000',paper:'#1C1C1D',ink:'#FFFFFF',muted:'#B3B3B8',quiet:'#98989E',line:'#3A3A3C',danger:'#FF727B',accent:'#0A84FF',glass:'rgba(44,44,45,0.91)'};
+const LIGHT={cardPressed:LIGHT_SILVER.solid,selectionPressed:LIGHT_SILVER.solid,sheetPressed:LIGHT_SILVER.solid,floatingPressed:LIGHT_SILVER.solid,accentPressed:accentPalette.light.pressed,accentTint:accentPalette.light.tint,accentTintPressed:accentPalette.light.tintPressed,dangerPressed:'#EDD1D4',modalCardPressed:LIGHT_SILVER.solid,confirmationLightPressed:'rgba(232,236,239,.88)',canvas:'#F2F2F6',paper:'#FFFFFF',ink:'#000000',muted:'#727278',quiet:'#8A8A8D',line:'#E5E5E9',danger:'#C12B38',accent:accentPalette.light.accent,glass:'rgba(255,255,255,0.77)',orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'};
+const DARK={cardPressed:DARK_SILVER.solid,selectionPressed:DARK_SILVER.solid,sheetPressed:DARK_SILVER.solid,floatingPressed:DARK_SILVER.solid,accentPressed:accentPalette.dark.pressed,accentTint:accentPalette.dark.tint,accentTintPressed:accentPalette.dark.tintPressed,dangerPressed:'#EDD1D4',modalCardPressed:DARK_SILVER.solid,confirmationLightPressed:'rgba(104,107,116,.45)',canvas:'#000000',paper:'#1C1C1D',ink:'#FFFFFF',muted:'#B3B3B8',quiet:'#98989E',line:'#3A3A3C',danger:'#FF727B',accent:accentPalette.dark.accent,glass:'rgba(44,44,45,0.91)'};
 /** Exact scene color for native navigation and screen content on the same render. */
 export function navigationCanvasColor(dark:boolean){return dark?DARK.canvas:LIGHT.canvas;}
 const lightTracks={...nutrientTracks};

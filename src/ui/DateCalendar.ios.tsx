@@ -1,13 +1,13 @@
-import {useState} from 'react';
+import {useAppearance} from './appearance';
 import {Text,View} from 'react-native';
 import {requireNativeViewManager,requireOptionalNativeModule} from 'expo-modules-core';
 import type {DateCalendarProps} from './DateCalendar.types';
-import {colors} from './tokens';
+import {colors,accentColorForAppearance} from './tokens';
 
 type DatesEvent={nativeEvent:{dates:string[]}};
 type ChooserEvent={nativeEvent:{open:boolean}};
 type CalendarViewProps={
- multiple:boolean;dates:string[];initialDay:string;minDay?:string;maxDay?:string;
+ multiple:boolean;dates:string[];initialDay:string;minDay?:string;maxDay?:string;accentHex:string;
  onDatesChange:(event:DatesEvent)=>void;
  onMonthYearChooserChange:(event:ChooserEvent)=>void;
  style:{width:'100%';height:number};
@@ -23,10 +23,10 @@ const NativeCalendarView=nativeAvailable?
  */
 export function DateCalendar(props:DateCalendarProps){
  const {multiple,selectedDays,initialDay,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
- const [monthYearExpanded,setMonthYearExpanded]=useState(false);
- // Match the native SwiftUI content height so the containing glass modal
- // has a real layout delta to animate (not just an internal crossfade).
- const calendarHeight=monthYearExpanded?414:350;
+ const {isDark}=useAppearance();
+ // Keep original day-calendar geometry for both modes. The SwiftUI wheel
+ // swaps inside a fixed viewport; no modal-height or outer-spacing changes.
+ const calendarHeight=350;
  if(!NativeCalendarView)return <View testID="native-calendar-module-unavailable"
   accessibilityRole="alert" style={{width:'100%',minHeight:multiple?374:350,
    justifyContent:'center',alignItems:'center',paddingHorizontal:24,gap:8}}>
@@ -40,15 +40,9 @@ export function DateCalendar(props:DateCalendarProps){
  return <View testID={multiple?'native-multi-date-calendar':'native-single-date-calendar'}
   style={{width:'100%',height:calendarHeight+(multiple?24:0)}}>
   <NativeCalendarView multiple={multiple} dates={selectedDays} initialDay={initialDay}
-   minDay={minDay} maxDay={maxDay}
+   minDay={minDay} maxDay={maxDay} accentHex={accentColorForAppearance(isDark)}
    onDatesChange={event=>onChange(event.nativeEvent.dates)}
-   onMonthYearChooserChange={event=>{
-    const open=event.nativeEvent.open;
-    // The parent configures the next native layout animation before the
-    // expanded content and outer shell are measured in this React commit.
-    onMonthYearChooserChange?.(open);
-    setMonthYearExpanded(open);
-   }}
+   onMonthYearChooserChange={event=>onMonthYearChooserChange?.(event.nativeEvent.open)}
    style={{width:'100%',height:calendarHeight}}/>
   {multiple?<Text accessibilityLabel={`${selectedDays.length} dates selected`}
    style={{fontSize:13,color:colors.muted,marginTop:6}}>{selectedDays.length} selected</Text>:null}

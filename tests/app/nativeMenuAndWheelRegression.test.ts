@@ -45,9 +45,11 @@ test('genuine SwiftUI month/year wheels preserve the outer calendar and modal he
  assert.ok(swift.includes('Text("\\(monthName(month)) \\(String(year))")'));
  assert.doesNotMatch(swift,/FlatWheelColumn|\.scrollTargetBehavior|LazyVStack\(spacing: 0\)/);
  assert.match(swift,/\.frame\(maxWidth: 292\)/);
- assert.match(swift,/\.frame\(height: 324\)/);
- assert.match(swift,/\.frame\(height: choosingMonth \? 356 : 292, alignment: \.top\)/);
- assert.match(calendar,/calendarHeight=monthYearExpanded\?414:350/);
+ assert.equal((swift.match(/\.frame\(width: 146, height: 292\)/g)||[]).length,2);
+ assert.match(swift,/\.frame\(height: 292, alignment: \.top\)/);
+ assert.match(calendar,/const calendarHeight=350/);
+ assert.doesNotMatch(calendar,/monthYearExpanded|calendarHeight=.*\?/);
+ assert.doesNotMatch(modal,/LayoutAnimation|resizePickerShell/);
  assert.match(modal,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
  assert.match(modal,/<View style=\{\{width:'100%',gap:spacing.sm\}\}>/);
  assert.match(modal,/style=\{\{height:68,alignItems:'center',/);

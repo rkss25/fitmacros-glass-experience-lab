@@ -27,6 +27,9 @@ public final class FitmacrosCalendarModule: Module {
       Prop("maxDay") { (view: FitmacrosCalendarView, value: String?) in
         view.setMaxDay(value)
       }
+      Prop("accentHex") { (view: FitmacrosCalendarView, value: String) in
+        view.setAccentHex(value)
+      }
     }
   }
 }
@@ -49,9 +52,23 @@ private func dayKey(_ year: Int, _ month: Int, _ day: Int) -> String {
   String(format: "%04d-%02d-%02d", year, month, day)
 }
 
-/** Two genuine SwiftUI wheel Pickers inside the SAME 292x324 calendar slot.
- * The retired custom scrolling columns appeared as long lists on iPhone.
- * No external modal height, gap, or screen vertical geometry is changed.
+/** Native calendar glyphs and selected dates get the SAME accent palette
+ * passed from the React Native design tokens, not a separate system-blue
+ * default or Swift-local literal. Invalid or absent tokens use native tint.
+ */
+private func sharedCalendarAccent(_ hex: String) -> Color {
+  let raw = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+  guard raw.count == 6, let rgb = UInt64(raw, radix: 16) else {
+    return Color.accentColor
+  }
+  return Color(red: Double((rgb >> 16) & 0xFF) / 255.0,
+               green: Double((rgb >> 8) & 0xFF) / 255.0,
+               blue: Double(rgb & 0xFF) / 255.0)
+}
+
+/** Two native SwiftUI wheel Pickers in the existing 292pt calendar-content
+ * viewport. Both views share the 350pt overall calendar and modal geometry;
+ * the wheel never asks the parent to grow.
  */
 private struct CombinedMonthYearWheel: View {
   @Binding var year: Int
@@ -85,7 +102,7 @@ private struct CombinedMonthYearWheel: View {
       }
       .pickerStyle(.wheel)
       .labelsHidden()
-      .frame(width: 146, height: 324)
+      .frame(width: 146, height: 292)
       .clipped()
       .accessibilityLabel("Month")
       Picker("Year", selection: $year) {
@@ -95,12 +112,12 @@ private struct CombinedMonthYearWheel: View {
       }
       .pickerStyle(.wheel)
       .labelsHidden()
-      .frame(width: 146, height: 324)
+      .frame(width: 146, height: 292)
       .clipped()
       .accessibilityLabel("Year")
     }
     .frame(maxWidth: 292)
-    .frame(height: 324)
+    .frame(height: 292)
     .onChange(of: year) { _ in
       let validMonths = months(for: year)
       if !validMonths.contains(month), let replacement = validMonths.first {
@@ -122,13 +139,15 @@ private struct NativeCalendarGrid: View {
   @State private var month: Int
   @State private var choosingMonth = false
 
-  private let accent = Color(uiColor: UIColor.systemBlue)
+  private let accent: Color
   private let weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
   private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
   init(initialDay: String, selectedDays: Set<String>, multiple: Bool,
-       minDay: String?, maxDay: String?, onSelect: @escaping (String) -> Void,
+       minDay: String?, maxDay: String?, accentHex: String,
+       onSelect: @escaping (String) -> Void,
        onMonthYearChooserChange: @escaping (Bool) -> Void) {
+    self.accent = sharedCalendarAccent(accentHex)
     self.initialDay = initialDay
     self.selectedDays = selectedDays
     self.multiple = multiple
@@ -250,7 +269,7 @@ private struct NativeCalendarGrid: View {
         if choosingMonth {
           CombinedMonthYearWheel(year: $year, month: $month,
             firstMonth: firstMonth, lastMonth: lastMonth)
-            .frame(height: 324)
+            .frame(height: 292)
             .frame(maxWidth: .infinity)
         } else {
           VStack(spacing: 0) {
@@ -298,7 +317,7 @@ private struct NativeCalendarGrid: View {
           }
         }
       }
-      .frame(height: choosingMonth ? 356 : 292, alignment: .top)
+      .frame(height: 292, alignment: .top)
       .clipped()
       Spacer(minLength: 0)
     }
@@ -323,6 +342,7 @@ public final class FitmacrosCalendarView: ExpoView {
                                   Calendar.current.component(.day, from: Date()))
   private var initialSet = false
   private var multiple = false
+  private var accentHex = ""
   private var minDay: String? = nil
   private var maxDay: String? = nil
   private var hostingController: UIHostingController<NativeCalendarGrid>!
@@ -343,7 +363,7 @@ public final class FitmacrosCalendarView: ExpoView {
 
   private func nativeContent() -> NativeCalendarGrid {
     NativeCalendarGrid(initialDay: initialDay, selectedDays: selected, multiple: multiple,
-      minDay: minDay, maxDay: maxDay,
+      minDay: minDay, maxDay: maxDay, accentHex: accentHex,
       onSelect: { [weak self] day in self?.selectDay(day) },
       onMonthYearChooserChange: { [weak self] open in
         self?.onMonthYearChooserChange(["open": open])
@@ -358,6 +378,12 @@ public final class FitmacrosCalendarView: ExpoView {
     guard !initialSet, dayComponents(value) != nil else { return }
     initialSet = true
     initialDay = value
+    render()
+  }
+
+  func setAccentHex(_ value: String) {
+    guard accentHex != value else { return }
+    accentHex = value
     render()
   }
 

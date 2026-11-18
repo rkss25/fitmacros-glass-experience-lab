@@ -53,6 +53,10 @@ assert.ok(swiftCalendar.includes('CombinedMonthYearWheel')&&swiftCalendar.includ
 assert.ok(!swiftCalendar.includes('FlatWheelColumn')&&!swiftCalendar.includes('UIPickerView'),'Do not restore the broken custom list or a separate UIKit picker');
 assert.ok(swiftCalendar.includes('Text(outside ? " " :'),'No surplus adjacent-month numbers');
 assert.ok(swiftCalendar.includes('onMonthYearChooserChange')&&swiftCalendar.includes('onDatesChange'),'Calendar month/year wheel and date selection preserve their native events');
+assert.ok(calendar.includes('const calendarHeight=350;')&&!calendar.includes('monthYearExpanded'),'Calendar modal height must never follow month/year state');
+assert.ok(swiftCalendar.includes('.frame(height: 292, alignment: .top)')&&!swiftCalendar.includes('choosingMonth ? 356'),'Native wheel must fit existing day-calendar slot');
+assert.ok(swiftCalendar.includes('Prop("accentHex")')&&!swiftCalendar.includes('UIColor.systemBlue'),'Native selected dates must use shared accent bridge');
+assert.ok(!goToDate.includes('LayoutAnimation')&&!goToDate.includes('resizePickerShell'),'Go to Date must not animate outer modal dimensions');
 const shell=read('src/ui/Shell.tsx');
 assert.ok(!shell.includes("'notifications'"),'Notification bell removed from persistent header');
 assert.ok(read('src/ui/MoreSheetContent.tsx').includes("route:'/notifications'"),'Notifications moved to Settings');
@@ -64,6 +68,8 @@ assert.ok(nativeHeader.includes("const grouped=items.filter(item=>['share','sett
 assert.ok(nativeHeader.includes("const isolated=items.filter(item=>!['share','settings','sort','plus'].includes(item.id))"),'Unrelated header controls remain isolated');
 assert.ok(nativeHeader.includes('isolated.map('),'More remains isolated');
 assert.ok(read('app/(main)/_layout.ios.tsx').includes('DynamicColorIOS'),'App blue tint native dynamic on iOS');
+const nativeTabsSource=read('app/(main)/_layout.ios.tsx');
+assert.ok(nativeTabsSource.includes('accentColorForAppearance(false)')&&nativeTabsSource.includes('accentColorForAppearance(true)'),'Native tabs must derive both accent themes from shared tokens');
 
 assert.ok(!read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('graphical')"));
 for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/FormDropdowns.tsx'])
@@ -73,7 +79,7 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','log']);
 assert.ok(tabs.includes('<NativeTabs.Trigger name="log" role="search"'),'Plus must remain the native Search-role tab');
-assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'),'Plus icon must remain the system SF glyph');
+assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent}/>'),'Native SF Plus selected icon must use shared dynamic accent');
 assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
 assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');
 assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');

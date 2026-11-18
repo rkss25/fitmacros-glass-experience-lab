@@ -27,7 +27,7 @@ test('three native tabs keep Insights and Simulator together with legacy routes'
  assert.ok(!existsSync('app/(main)/outlook.tsx'));
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\}\/>/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);
  assert.match(src('app/(main)/log/index.tsx'),/from '..\/..\/..\/src\/ui\/LogFoodScreen'/);
  assert.match(src('app/log-entry.tsx'),/from '..\/src\/ui\/LogFoodScreen'/);

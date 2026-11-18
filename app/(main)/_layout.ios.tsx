@@ -3,6 +3,7 @@ import {DynamicColorIOS} from 'react-native';
 import {NativeTabs} from 'expo-router/native-tabs';
 import {usePathname} from 'expo-router';
 import {useAppearance} from '../../src/ui/appearance';
+import {accentColorForAppearance} from '../../src/ui/tokens';
 import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
 /** The SwiftUI/UITabBar accent is a dynamic native color. Unlike a JS palette
@@ -10,7 +11,9 @@ import {useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
  * Plus is the genuine iOS Search-role system tab with SF Plus artwork,
  * not an overlay or a request for Apple's automatic search field.
  */
-const nativeAccent=DynamicColorIOS({light:'#007AFF',dark:'#0A84FF'});
+const nativeAccent=DynamicColorIOS({
+ light:accentColorForAppearance(false),dark:accentColorForAppearance(true)
+});
 /** The approved Log Food composer is a full-screen task, not a second
  * native search header. Hide native tab chrome once that task is visible.
  * The native Search-role control still owns the original touch interaction.
@@ -39,7 +42,7 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
   <NativeTabs.Trigger name="log" role="search" accessibilityLabel="Search food" testID="today-log-food">
-   <NativeTabs.Trigger.Icon sf="plus"/>
+   <NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent}/>
    <NativeTabs.Trigger.Label hidden/>
   </NativeTabs.Trigger>
  </NativeTabs>;

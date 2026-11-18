@@ -1,5 +1,4 @@
-import {LayoutAnimation,Platform,Text,View} from 'react-native';
-import {useReducedMotion} from './motionPreference';
+import {Text,View} from 'react-native';
 import {FloatingModal} from './ModalPresentation';
 import {GlassControl} from './GlassSurface';
 import {DateCalendar} from './DateCalendar';
@@ -15,16 +14,6 @@ const localToday=()=>new Date(new Date().getTime()-
 export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  visible:boolean;selected:string;onClose:()=>void;onSelect:(day:string)=>void;
 }){
- const reduceMotion=useReducedMotion();
- const resizePickerShell=()=>{
-  // Animate the native layout, including the glass modal boundary and its
-  // bottom-anchored position, not merely the SwiftUI content swap. Collapse
-  // follows the same geometry path. Reduce Motion uses an immediate resize.
-  if(Platform.OS==='ios'&&!reduceMotion){
-   LayoutAnimation.configureNext({duration:260,
-    update:{type:LayoutAnimation.Types.easeInEaseOut}});
-  }
- };
  const select=(day:string)=>{
   onSelect(day);
  };
@@ -33,7 +22,6 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
   <View style={{width:'100%',gap:spacing.sm}}>
    <DateCalendar key={visible?'open':'closed'} multiple={false}
     initialDay={selected} selectedDays={[selected]}
-    onMonthYearChooserChange={resizePickerShell}
     onChange={dates=>{if(dates[0])select(dates[0]);}}/>
    <View testID="go-to-date-today-action" style={{height:68,alignItems:'center',
     justifyContent:'center'}}>
