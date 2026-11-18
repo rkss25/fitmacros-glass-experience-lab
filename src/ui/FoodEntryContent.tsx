@@ -14,6 +14,13 @@ export const foodEntryRowLayout:ViewStyle={
  width:'100%',minHeight:76,borderRadius:16,
  paddingHorizontal:12,paddingVertical:11,justifyContent:'center'
 };
+/** Logs already supplies a 16pt inset through its enclosing meal card.
+ * Do not add a second horizontal inset, and keep the same content compact.
+ * Other grouped-list callers continue using sharedListRowStyle.
+ */
+export const foodEntryLogRowLayout:ViewStyle={
+ ...foodEntryRowLayout,minHeight:54,paddingHorizontal:0,paddingVertical:4
+};
 
 /** One canonical compact food-entry presentation for Logs, Quick Log's
  * Favorites/Recents, Page 2 results and source/selection details.

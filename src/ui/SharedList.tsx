@@ -41,6 +41,32 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
    trailing||null}
  </MatteAction>;
 }
+/** Rows with arbitrary approved content reuse exactly the same grouped
+ * menu-list material, divider and press owner as canonical ListRow.
+ * This is for food/nutrient contents, not a separate card or shadow surface.
+ */
+export function ListContentRow({index,label,onPress,children,testID}:{
+ index:number;label:string;onPress:()=>void;children:React.ReactNode;testID?:string;
+}){
+ return <MatteAction grouped label={label} kind="row" feedback="darken"
+  immediate onPress={onPress} testID={testID} style={{
+   ...sharedListRowStyle(index,'compact'),width:'100%',gap:0
+  }}>
+  <View style={{flex:1,minWidth:0}}>{children}</View>
+ </MatteAction>;
+}
+/** The empty row stays INSIDE the same group silhouette, not floating as
+ * uncontained helper copy or an unrelated empty-state card.
+ */
+export function ListEmptyRow({message}:{message:string}){
+ return <View testID="shared-list-empty-row" style={{
+  ...sharedListRowStyle(0,'compact'),justifyContent:'center',minHeight:58
+ }}>
+  <Text style={{flex:1,textAlign:'center',fontSize:13,color:colors.muted}}>
+   {message}
+  </Text>
+ </View>;
+}
 /** Native-like centered empty content; all categories use one composition. */
 export function ListEmptyState({title,description,Icon,onCreate}:{
  title:string;description:string;Icon:LucideIcon;onCreate:()=>void;

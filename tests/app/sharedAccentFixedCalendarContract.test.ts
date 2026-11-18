@@ -54,5 +54,8 @@ test('Go to Date preserves normal modal dimensions while toggling native wheel',
  assert.match(sheet,/style=\{\{width:168,height:controlSizes.taskAction/);
  assert.doesNotMatch(sheet,/LayoutAnimation|resizePickerShell/);
  assert.match(sheet,/onSelect\(day\)/);
+ assert.match(sheet,/focusRequest=\{todayFocus\.revision\?/);
+ assert.match(calendar,/focusRequest=\{focusRequest\}/);
+ assert.match(swift,/\.onChange\(of: focusRequest\)/);
  assert.doesNotMatch(sheet,/onConfirm=/);
 });

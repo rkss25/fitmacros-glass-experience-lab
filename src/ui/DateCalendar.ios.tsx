@@ -7,7 +7,7 @@ import {colors,accentColorForAppearance} from './tokens';
 type DatesEvent={nativeEvent:{dates:string[]}};
 type ChooserEvent={nativeEvent:{open:boolean}};
 type CalendarViewProps={
- multiple:boolean;dates:string[];initialDay:string;minDay?:string;maxDay?:string;accentHex:string;
+ multiple:boolean;dates:string[];initialDay:string;focusRequest?:string;minDay?:string;maxDay?:string;accentHex:string;
  onDatesChange:(event:DatesEvent)=>void;
  onMonthYearChooserChange:(event:ChooserEvent)=>void;
  style:{width:'100%';height:number};
@@ -22,7 +22,7 @@ const NativeCalendarView=nativeAvailable?
  * never silently substitute the Android/web calendar on iOS.
  */
 export function DateCalendar(props:DateCalendarProps){
- const {multiple,selectedDays,initialDay,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
+ const {multiple,selectedDays,initialDay,focusRequest,minDay,maxDay,onChange,onMonthYearChooserChange}=props;
  const {isDark}=useAppearance();
  // Keep original day-calendar geometry for both modes. The SwiftUI wheel
  // swaps inside a fixed viewport; no modal-height or outer-spacing changes.
@@ -40,6 +40,7 @@ export function DateCalendar(props:DateCalendarProps){
  return <View testID={multiple?'native-multi-date-calendar':'native-single-date-calendar'}
   style={{width:'100%',height:calendarHeight+(multiple?24:0)}}>
   <NativeCalendarView multiple={multiple} dates={selectedDays} initialDay={initialDay}
+   focusRequest={focusRequest}
    minDay={minDay} maxDay={maxDay} accentHex={accentColorForAppearance(isDark)}
    onDatesChange={event=>onChange(event.nativeEvent.dates)}
    onMonthYearChooserChange={event=>onMonthYearChooserChange?.(event.nativeEvent.open)}

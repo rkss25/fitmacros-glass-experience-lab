@@ -24,6 +24,10 @@ assert.ok(!calendar.includes('DateCalendarFallback'),'No iOS fallback');
 assert.ok(read('src/ui/DateCalendar.tsx').includes('./DateCalendar.ios'));
 assert.ok(read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('wheel')"));
 const floating=read('src/ui/ModalPresentation.tsx');
+const bottomGeometry=read('src/ui/safeAreaGeometry.ts');
+assert.ok(bottomGeometry.includes('export function bottomFloatingClearance')&&
+ floating.includes('paddingBottom:bottomFloatingClearance(insets.bottom)'),
+ 'Floating calendar and task dock use shared inset-aware bottom clearance');
 const nativeFixed=floating.split('function NativeFixedModal(')[1]?.split('function LegacyFixedModal(')[0]??'';
 assert.ok(floating.includes("Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>"),'Exactly one active iOS fixed-modal presenter');
 assert.ok(nativeFixed.includes('<BottomSheet isPresented={visible}')&&nativeFixed.includes('<RNHostView>'),'Native fixed task sheets must use SwiftUI BottomSheet and keep RN draft content');
@@ -48,6 +52,10 @@ const goToDate=read('src/ui/GoToDateSheet.tsx');
 assert.ok(goToDate.includes('<GlassControl variant="solidAccent" label="Today"'));
 assert.ok(!goToDate.includes('onConfirm='),'Go to Date must navigate immediately without a Check');
 assert.ok(goToDate.includes('onSelect(day)')&&goToDate.includes('onChange={dates=>'),'Immediate day selection is shared');
+assert.ok(goToDate.includes('focusRequest={todayFocus.revision?')&&
+ calendar.includes('focusRequest={focusRequest}')&&
+ read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift').includes('Prop("focusRequest")'),
+ 'Today explicitly focuses native calendar even if its selected day was already today');
 const swiftCalendar=read('modules/fitmacros-calendar/ios/FitmacrosCalendarModule.swift');
 assert.ok(swiftCalendar.includes('private struct CombinedMonthYearWheel')&&
  swiftCalendar.includes('func numberOfComponents(in pickerView: UIPickerView) -> Int { 2 }')&&
@@ -90,7 +98,7 @@ assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8)'),'One safe-area compensated bottom gutter on Log Food');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardGap:spacing.screen,gap:spacing.md'),'Only the focused dock uses keyboard clearance; unrelated content stays unchanged');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardPadding(insets.bottom):spacing.screen,gap:spacing.md'),'Focused dock corrects for Shell safe area; unrelated content stays unchanged');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition>'),'The dock is revealed by the shared post-navigation transition owner');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(dockTransitionSource.includes('return <View testID="bottom-task-dock-transition"')&&

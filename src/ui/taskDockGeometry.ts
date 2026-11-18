@@ -1,18 +1,20 @@
 import {spacing} from './tokens';
+import {bottomFloatingClearance} from './safeAreaGeometry';
 
-/** One optically narrower dock role for the native Log Food composer.
- * The content gutter and other screens remain completely unchanged.
- * The same width applies with and without a software keyboard.
+/** Resting search dock is optically narrower; focused/Search mode expands
+ * to the app's standard side gutter. One owner for both page variants.
  */
-export const taskDockExtraSideInset=spacing.md;
+export function taskDockExtraSideInset(active:boolean):number{
+ return active?0:spacing.md;
+}
 export const taskDockKeyboardGap=14;
 
-/** The full-screen composer already owns spacing.screen inside its body.
- * The Shell adds only the remaining home-indicator clearance. In total,
- * bottom clearance is max(safe-area bottom, shared horizontal gutter).
- * Do NOT add the entire safe-area inset a second time.
+/** Shell already contributes the remaining safe-area part. Do not add
+ * that again when the software keyboard moves the composer.
  */
+export function taskDockKeyboardPadding(bottomInset:number):number{
+ return Math.max(0,taskDockKeyboardGap-taskDockSafeAreaCompensation(bottomInset));
+}
 export function taskDockSafeAreaCompensation(bottomInset:number):number{
- if(!Number.isFinite(bottomInset))return 0;
- return Math.max(0,bottomInset-spacing.screen);
+ return bottomFloatingClearance(bottomInset)-spacing.screen;
 }

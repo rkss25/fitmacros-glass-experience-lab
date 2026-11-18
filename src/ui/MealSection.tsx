@@ -5,7 +5,7 @@ import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {entryMeasureUnit} from '../domain/servingAmount';
-import {FoodEntryContent,foodEntryRowLayout} from './FoodEntryContent';
+import {FoodEntryContent,foodEntryLogRowLayout} from './FoodEntryContent';
 import {colors,flatCardSurface,spacing,textRoles,controlSizes} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
@@ -44,7 +44,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
   delayLongPress={400}
   onPressOut={release} onTouchCancel={cancel}
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
-  style={{...foodEntryRowLayout,gap:5,
+  style={{...foodEntryLogRowLayout,gap:0,
    backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
   <FoodEntryContent name={entry.foodName} grams={entry.grams}
    measureUnit={entryMeasureUnit(entry)} gramsPerMl={entry.gramsPerMl}
@@ -125,7 +125,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
      <NutrientStrip nutrients={totals??{}}/>
     </View>
    </View>
-   {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:spacing.xs}}>
+   {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:0}}>
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
      gap:spacing.md,minHeight:22}}>
      <View testID={'entries-divider-left-'+meal} style={{flex:1,height:1,backgroundColor:colors.line}}/>

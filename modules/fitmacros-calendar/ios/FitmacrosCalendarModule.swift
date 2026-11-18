@@ -18,6 +18,9 @@ public final class FitmacrosCalendarModule: Module {
       Prop("initialDay") { (view: FitmacrosCalendarView, value: String) in
         view.setInitialDay(value)
       }
+      Prop("focusRequest") { (view: FitmacrosCalendarView, value: String?) in
+        view.setFocusRequest(value)
+      }
       Prop("dates") { (view: FitmacrosCalendarView, values: [String]) in
         view.setDates(values)
       }
@@ -188,6 +191,7 @@ private struct CombinedMonthYearWheel: UIViewRepresentable {
 
 private struct NativeCalendarGrid: View {
   let initialDay: String
+  let focusRequest: String
   let selectedDays: Set<String>
   let multiple: Bool
   let minDay: String?
@@ -202,12 +206,13 @@ private struct NativeCalendarGrid: View {
   private let weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
   private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
-  init(initialDay: String, selectedDays: Set<String>, multiple: Bool,
+  init(initialDay: String, focusRequest: String, selectedDays: Set<String>, multiple: Bool,
        minDay: String?, maxDay: String?, accentHex: String,
        onSelect: @escaping (String) -> Void,
        onMonthYearChooserChange: @escaping (Bool) -> Void) {
     self.accent = sharedCalendarAccent(accentHex)
     self.initialDay = initialDay
+    self.focusRequest = focusRequest
     self.selectedDays = selectedDays
     self.multiple = multiple
     self.minDay = minDay
@@ -391,6 +396,15 @@ private struct NativeCalendarGrid: View {
         month = date.month ?? month
       }
     }
+    // Explicit focus is separate from the selection. The calendar may show
+    // October while Today in November is already selected, so a repeated
+    // Today press must still navigate the visible month. Do not close modal.
+    .onChange(of: focusRequest) { request in
+      if let date = dayComponents(String(request.prefix(10))) {
+        year = date.year ?? year
+        month = date.month ?? month
+      }
+    }
   }
 }
 
@@ -402,6 +416,7 @@ public final class FitmacrosCalendarView: ExpoView {
                                   Calendar.current.component(.month, from: Date()),
                                   Calendar.current.component(.day, from: Date()))
   private var initialSet = false
+  private var focusRequest = ""
   private var multiple = false
   private var accentHex = ""
   private var minDay: String? = nil
@@ -423,7 +438,8 @@ public final class FitmacrosCalendarView: ExpoView {
   }
 
   private func nativeContent() -> NativeCalendarGrid {
-    NativeCalendarGrid(initialDay: initialDay, selectedDays: selected, multiple: multiple,
+    NativeCalendarGrid(initialDay: initialDay, focusRequest: focusRequest,
+      selectedDays: selected, multiple: multiple,
       minDay: minDay, maxDay: maxDay, accentHex: accentHex,
       onSelect: { [weak self] day in self?.selectDay(day) },
       onMonthYearChooserChange: { [weak self] open in
@@ -439,6 +455,13 @@ public final class FitmacrosCalendarView: ExpoView {
     guard !initialSet, dayComponents(value) != nil else { return }
     initialSet = true
     initialDay = value
+    render()
+  }
+
+  func setFocusRequest(_ value: String?) {
+    let next = value ?? ""
+    guard focusRequest != next else { return }
+    focusRequest = next
     render()
   }
 

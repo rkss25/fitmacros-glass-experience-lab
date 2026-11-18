@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {taskDockSafeAreaCompensation} from '../../src/ui/taskDockGeometry';
+import {taskDockSafeAreaCompensation,taskDockExtraSideInset,taskDockKeyboardPadding,taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
+import {bottomFloatingClearance} from '../../src/ui/safeAreaGeometry';
 import {spacing} from '../../src/ui/tokens';
 
 const read=(p:string)=>readFileSync(p,'utf8');
@@ -10,14 +11,14 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  for(const inset of [0,8,spacing.screen,34,47]){
   const compensation=taskDockSafeAreaCompensation(inset);
   assert.equal(compensation,Math.max(0,inset-spacing.screen));
-  assert.equal(compensation+spacing.screen,Math.max(inset,spacing.screen));
+  assert.equal(compensation+spacing.screen,bottomFloatingClearance(inset));
  }
  assert.equal(taskDockSafeAreaCompensation(Number.NaN),0);
  assert.equal(taskDockSafeAreaCompensation(Number.POSITIVE_INFINITY),0);
  const shell=read('src/ui/Shell.tsx');
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\):Math\.max\(insets\.bottom,8\)/);
- assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardGap:spacing\.screen,gap:spacing\.md/);
+ assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardPadding\(insets\.bottom\):spacing\.screen,gap:spacing\.md/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?0:/);
  assert.match(page,/testID="quick-add-dock"/);
 });
@@ -30,10 +31,17 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(dock,/return <View testID="bottom-task-dock-transition"/);
  assert.doesNotMatch(dock,/requestIdleCallback\(|requestAnimationFrame\(|Animated\.timing\(|style=\{\{opacity\}\}|onLayout=|setTimeout\(/);
  assert.doesNotMatch(motion,/taskDock:\{revealMs:/);
- assert.match(geometry,/export const taskDockExtraSideInset=spacing\.md/);
+ assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);
  assert.match(geometry,/export const taskDockKeyboardGap=14/);
- assert.match(page,/paddingHorizontal:taskDockExtraSideInset/);
- assert.match(page,/paddingBottom:inputFocused\?taskDockKeyboardGap:spacing\.screen/);
+ assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
+ assert.match(page,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(insets\.bottom\):spacing\.screen/);
+ assert.equal(taskDockExtraSideInset(false),spacing.md);
+ assert.equal(taskDockExtraSideInset(true),0);
+ for(const inset of [0,8,17,34,47]){
+  assert.equal(taskDockKeyboardPadding(inset),
+   Math.max(0,taskDockKeyboardGap-taskDockSafeAreaCompensation(inset)));
+  assert.equal(bottomFloatingClearance(inset),Math.max(spacing.screen,inset));
+ }
  assert.match(page,/<BottomTaskDockTransition>/);
 });
 
@@ -51,4 +59,14 @@ test('native tab visibility is controlled by exactly one owner across entry and 
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(read('app/(main)/log/index.tsx'),/LogFoodScreen/);
  assert.match(read('app/log-entry.tsx'),/LogFoodScreen/);
+});
+
+test('calendar floating popup and full-screen dock share one safe-area clearance contract',()=>{
+ const floating=read('src/ui/ModalPresentation.tsx');
+ assert.match(floating,/paddingTop:insets\.top\+8,paddingBottom:bottomFloatingClearance\(insets\.bottom\)/);
+ assert.match(floating,/const calendarWidth=Math\.min\(560,Math\.max\(240,width-2\*spacing\.screen\)\)/);
+ assert.match(floating,/paddingBottom:Math\.max\(insets\.bottom,12\),gap:10/);
+ const safe=read('src/ui/safeAreaGeometry.ts');
+ assert.match(safe,/export function bottomFloatingClearance\(bottomInset:number\):number/);
+ assert.doesNotMatch(floating,/paddingTop:insets\.top\+8,paddingBottom:8\}\}>/);
 });

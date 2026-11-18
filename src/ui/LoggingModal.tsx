@@ -1,7 +1,8 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
+import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search,Sparkles,Star,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
 import {collectionAsFood} from '../domain/personalLibrary';
@@ -13,7 +14,7 @@ import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {foodEntryRowLayout} from './FoodEntryContent';
+import {ListContentRow,ListEmptyRow,ListGroup} from './SharedList';
 import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
@@ -24,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {taskDockExtraSideInset,taskDockKeyboardGap} from './taskDockGeometry';
+import {taskDockExtraSideInset,taskDockKeyboardPadding} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -55,46 +56,45 @@ export function LoggingPage(){
 }
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
-/** A Search suggestion is ONLY a stationary search glyph and a pannable
- * name. The native horizontal ScrollView cancels its inner tap on dragging;
- * the independent icon never moves. No marquee, extra subtitle or chip.
+/** A search suggestion is one shared menu-list row with a fixed glyph
+ * and horizontally scrollable name. Press cancels when the name is dragged.
  */
-function SearchSuggestionRow({name,onPress}:{name:string;onPress:()=>void}){
- return <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:10}}>
-  <Pressable onPress={onPress} accessible={false}
-   accessibilityLabel={'Search for '+name}
-   style={{width:30,height:44,justifyContent:'center',alignItems:'center'}}>
-   <Search size={18} color={colors.accent}/>
-  </Pressable>
-  <ScrollView horizontal directionalLockEnabled showsHorizontalScrollIndicator={false}
-   keyboardShouldPersistTaps="handled" style={{flex:1}}
-   contentContainerStyle={{alignItems:'center'}}>
-   <Pressable onPress={onPress} accessibilityRole="button"
-    accessibilityLabel={'Search for '+name} style={{minHeight:44,justifyContent:'center'}}>
-    <Text style={{fontSize:15,color:colors.ink}}>{name}</Text>
-   </Pressable>
-  </ScrollView>
- </View>;
+function SearchSuggestionRow({name,onPress,index}:{
+ name:string;onPress:()=>void;index:number;
+}){
+ return <ListContentRow index={index} label={'Search for '+name} onPress={onPress}>
+  <View style={{flexDirection:'row',alignItems:'center',gap:10}}>
+   <View accessible={false} style={{width:30,height:36,alignItems:'center',justifyContent:'center'}}>
+    <Search size={18} color={colors.accent}/>
+   </View>
+   <ScrollView horizontal directionalLockEnabled keyboardShouldPersistTaps="handled"
+    showsHorizontalScrollIndicator={false} style={{flex:1,minWidth:0}}
+    contentContainerStyle={{alignItems:'center',minHeight:36}}>
+    <Text selectable={false} style={{fontSize:15,color:colors.ink}}>{name}</Text>
+   </ScrollView>
+  </View>
+ </ListContentRow>;
 }
-
-/** Same FoodEntryContent as Logs: no second result-row design. This wrapper
- * owns only the existing selection gesture and routes to food confirmation.
+/** A result uses the exact same grouped-list press, divider, inset and
+ * shared food presentation as the other menu lists. No standalone cards.
  */
-function LogFoodResultRow({item,onPress}:{item:LogFoodResult;onPress:()=>void}){
+function LogFoodResultRow({item,onPress,index}:{
+ item:LogFoodResult;onPress:()=>void;index:number;
+}){
  const food=item.food;
  const mass=item.loggedEntry?.grams??measuredToGrams(defaultLogAmount(food),
   foodMeasureUnit(food),food.gramsPerMl);
  const nutrients=item.loggedEntry?.nutrients??(
   Number.isFinite(mass)?makeNutrients(food,mass):{});
- return <MatteAction kind="card" feedback="darken" immediate
-  label={'Review '+food.name} onPress={onPress} style={foodEntryRowLayout}>
+ return <ListContentRow index={index} label={'Review '+food.name} onPress={onPress}>
   <FoodResultContent presentation="compact" food={food}
    loggedEntry={item.loggedEntry} nutrients={nutrients}/>
- </MatteAction>;
+ </ListContentRow>;
 }
 
 export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
+ const insets=useSafeAreaInsets();
  const router=useRouter(),pathname=usePathname(),{state,addEntry,toggleFavoriteFood}=useDemo();
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
@@ -289,7 +289,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
-    paddingBottom:inputFocused?taskDockKeyboardGap:spacing.screen,gap:spacing.md}}
+    paddingBottom:inputFocused?taskDockKeyboardPadding(insets.bottom):spacing.screen,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
@@ -332,29 +332,30 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
       <View style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Favorites</Text>
-       {favoriteRows.length?favoriteRows.map(item=>
-        <LogFoodResultRow key={item.food.id} item={item}
-         onPress={()=>select(item.food)}/>):
-        <Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
-         No favorite foods yet. Favorite an item from its confirmation screen.
-        </Text>}
+       <ListGroup>
+        {favoriteRows.length?favoriteRows.map((item,index)=>
+         <LogFoodResultRow key={item.food.id} index={index} item={item}
+          onPress={()=>select(item.food)}/>):
+         <ListEmptyRow message="No favorites yet. Favorite foods from their confirmation screen."/>}
+       </ListGroup>
       </View>
       <View style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Recents</Text>
-       {recentRows.slice(0,4).length?recentRows.slice(0,4).map(item=>
-        <LogFoodResultRow key={item.food.id} item={item}
-         onPress={()=>select(item.food,false,item.loggedEntry)}/>):
-        <Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
-         Recently logged foods will appear here.
-        </Text>}
+       <ListGroup>
+        {recentRows.slice(0,4).length?recentRows.slice(0,4).map((item,index)=>
+         <LogFoodResultRow key={item.food.id} index={index} item={item}
+          onPress={()=>select(item.food,false,item.loggedEntry)}/>):
+         <ListEmptyRow message="Recently logged foods will appear here."/>}
+       </ListGroup>
       </View>
       <View style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Search</Text>
-       {suggestions.map(food=><SearchSuggestionRow key={food.id} name={food.name}
-        onPress={()=>setSearchQuery(food.name)}/>)}
-       {!suggestions.length&&<Text style={{color:colors.muted,fontSize:13,paddingVertical:8}}>
-        Search suggestions will appear here.
-       </Text>}
+       <ListGroup>
+        {suggestions.length?suggestions.map((food,index)=>
+         <SearchSuggestionRow key={food.id} index={index} name={food.name}
+          onPress={()=>setSearchQuery(food.name)}/>):
+         <ListEmptyRow message="Search suggestions will appear here."/>}
+       </ListGroup>
       </View>
       <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
        onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
@@ -368,13 +369,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{section.title}</Text>
-       {section.items.length?
-        section.items.slice(0,expanded[section.key]?undefined:section.initialCount).map(item=>
-         <LogFoodResultRow key={item.food.id} item={item}
-          onPress={()=>select(item.food,false,item.loggedEntry)}/>):
-        <Text style={{fontSize:13,color:colors.muted,paddingVertical:8}}>
-         No matching {section.title.toLowerCase()}.
-        </Text>}
+       <ListGroup>
+        {section.items.length?
+         section.items.slice(0,expanded[section.key]?undefined:section.initialCount).map((item,index)=>
+          <LogFoodResultRow key={item.food.id} index={index} item={item}
+           onPress={()=>select(item.food,false,item.loggedEntry)}/>):
+         <ListEmptyRow message={'No matching '+section.title.toLowerCase()+'.'}/>}
+       </ListGroup>
        {section.items.length>section.initialCount&&
         <MatteAction kind="text" immediate
          label={(expanded[section.key]?'Show Less':'Show More')+' '+section.title}
@@ -389,7 +390,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>
-     <View style={{paddingHorizontal:taskDockExtraSideInset}}>
+     <View style={{paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')}}>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
