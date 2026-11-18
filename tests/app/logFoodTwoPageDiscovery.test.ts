@@ -150,3 +150,22 @@ test('Go to Date Today refreshes native displayed month as well as Logs selectio
  assert.match(swift,/func setFocusRequest\(_ value: String\?\)/);
  assert.match(sheet,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
 });
+
+test('Log Food uses the actual Logs section spacing and appearance-aware list material',()=>{
+ const src=(path:string)=>readFileSync(path,'utf8');
+ const diary=src('app/(main)/today.tsx');
+ const quick=src('src/ui/LoggingModal.tsx');
+ const shared=src('src/ui/SharedList.tsx');
+ const appearance=src('src/ui/appearance.tsx');
+ const tokens=src('src/ui/tokens.ts');
+ assert.match(tokens,/export const sectionStackGap=14/);
+ assert.match(diary,/gap:sectionStackGap,flex:wide\?1/);
+ assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/g)||[]).length,2);
+ assert.match(shared,/const \{isDark\}=useAppearance\(\)/);
+ assert.match(shared,/backgroundColor:cardFillForAppearance\(isDark\)/);
+ assert.match(shared,/paddingVertical:8/);
+ assert.match(tokens,/export function cardFillForAppearance\(dark:boolean\)/);
+ assert.match(appearance,/applyAppearancePalette\(value==='dark'\|\|\(value==='system'&&Appearance\.getColorScheme\(\)==='dark'\)\)/);
+ assert.match(appearance,/useLayoutEffect\(\(\)=>\{\s*applyAppearancePalette\(isDark\)/);
+ assert.doesNotMatch(shared,/backgroundColor:'#FFFFFF'/);
+});

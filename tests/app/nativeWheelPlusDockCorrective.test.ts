@@ -47,7 +47,7 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View testID="bottom-task-dock-transition"/);
  assert.match(content,/<BottomTaskDockTransition>/);
- assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardPadding\(insets\.bottom\):spacing\.screen,gap:spacing\.md/);
+ assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardPadding\(\):spacing\.screen,gap:spacing\.md/);
  assert.match(content,/testID="quick-add-dock"/);
  assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);
  assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);

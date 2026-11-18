@@ -2,12 +2,17 @@ import React from 'react';
 import {Text,View,type ViewStyle} from 'react-native';
 import {ChevronRight,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
-import {colors,flatCardSurface,radii,spacing,textRoles} from './tokens';
+import {cardFillForAppearance,colors,flatCardSurface,radii,spacing,textRoles} from './tokens';
+import {useAppearance} from './appearance';
 
 /** Canonical group silhouette and separators for Library, Settings and
  * manager-style lists. Density and controls vary without changing row anatomy. */
 export function ListGroup({children,style}:{children:React.ReactNode;style?:ViewStyle}){
- return <View style={[flatCardSurface,{borderRadius:radii.panel,overflow:'hidden'},style]}>
+ const {isDark}=useAppearance();
+ // Derive directly from context; a previously painted light card must
+ // never survive the navigation/theme commit when its screen is dark.
+ return <View style={[flatCardSurface,{backgroundColor:cardFillForAppearance(isDark),
+  borderRadius:radii.panel,overflow:'hidden'},style]}>
   {children}
  </View>;
 }
@@ -50,7 +55,7 @@ export function ListContentRow({index,label,onPress,children,testID}:{
 }){
  return <MatteAction grouped label={label} kind="row" feedback="darken"
   immediate onPress={onPress} testID={testID} style={{
-   ...sharedListRowStyle(index,'compact'),width:'100%',gap:0
+   ...sharedListRowStyle(index,'compact'),width:'100%',gap:0,paddingVertical:8
   }}>
   <View style={{flex:1,minWidth:0}}>{children}</View>
  </MatteAction>;

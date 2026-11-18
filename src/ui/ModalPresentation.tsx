@@ -11,7 +11,7 @@ import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
-import {bottomFloatingClearance} from './safeAreaGeometry';
+import {bottomFloatingModalInsets} from './safeAreaGeometry';
 import {transitions} from './interactionMotion';
 import {useReducedMotion} from './motionPreference';
 import {isDesktopExperience} from './platformLayout';
@@ -192,8 +192,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
  const floatingRadius=Platform.OS==='ios'&&!open?iosModalCornerRadius(insets.top,(width-contentWidth)/2):radii.floating;
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
+ const calendarInsets=bottomFloatingModalInsets(insets.bottom);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
-  paddingTop:insets.top+8,paddingBottom:bottomFloatingClearance(insets.bottom)}}>
+  paddingTop:insets.top+8,paddingBottom:calendarInsets.outer}}>
   {/* Calendar is X-dismiss only; background never closes date browsing. */}
   <View pointerEvents="none" style={{position:'absolute',top:0,left:0,right:0,bottom:0}}/>
   <Animated.View testID={testID??'floating-calendar'} style={{
@@ -203,7 +204,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    <GlassSurface variant="popup" radius={calendarRadius} modalShell interactive
     style={{width:'100%',borderRadius:calendarRadius,...modalCurve}}>
     <View style={{paddingTop:calendarHeaderTopPadding,paddingHorizontal:calendarHeaderInset,
-     paddingBottom:Math.max(insets.bottom,12),gap:10}}>
+     paddingBottom:calendarInsets.inner,gap:10}}>
      <View testID="floating-calendar-header" style={{height:calendarHeaderHeight,flexDirection:'row',
        paddingTop:calendarHeaderVertical.top,paddingBottom:calendarHeaderVertical.bottom,
       alignItems:'center',justifyContent:'space-between',gap:10}}>

@@ -25,7 +25,7 @@ import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
 import {useLogging} from '../../src/ui/LoggingModal';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
-import {colors,spacing,fullWidthAccentTintActionStyle} from '../../src/ui/tokens';
+import {colors,spacing,sectionStackGap,fullWidthAccentTintActionStyle} from '../../src/ui/tokens';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
 import {formatLogDate} from '../../src/ui/periodNavigation';
 
@@ -150,7 +150,7 @@ function Diary({initialDay}:{initialDay:string}){
     <Text style={{fontSize:16,color:colors.accent,fontWeight:'600'}}>Nutrient Totals</Text>
    </MatteAction>
   </View>
-  <View style={{gap:14,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
+  <View style={{gap:sectionStackGap,flex:wide?1:undefined,width:wide?undefined:'100%'}}>
    {meals.map(meal=>{
     const foods=entries.filter(e=>e.meal===meal).sort((a,b)=>a.createdAt-b.createdAt);
     return <MealSection key={meal} meal={meal} foods={foods} totals={foods.length?aggregate(foods):null}

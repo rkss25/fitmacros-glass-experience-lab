@@ -7,13 +7,14 @@ import {bottomFloatingClearance} from './safeAreaGeometry';
 export function taskDockExtraSideInset(active:boolean):number{
  return active?0:spacing.md;
 }
-export const taskDockKeyboardGap=14;
+export const taskDockKeyboardGap=spacing.base;
 
-/** Shell already contributes the remaining safe-area part. Do not add
- * that again when the software keyboard moves the composer.
+/** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
+ * an independent, non-zero visual gap above the keyboard; the Shell's
+ * HOME INDICATOR compensation cannot be subtracted from this gap.
  */
-export function taskDockKeyboardPadding(bottomInset:number):number{
- return Math.max(0,taskDockKeyboardGap-taskDockSafeAreaCompensation(bottomInset));
+export function taskDockKeyboardPadding():number{
+ return taskDockKeyboardGap;
 }
 export function taskDockSafeAreaCompensation(bottomInset:number):number{
  return bottomFloatingClearance(bottomInset)-spacing.screen;

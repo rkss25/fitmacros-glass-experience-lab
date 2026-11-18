@@ -19,6 +19,8 @@ export const textRoles={
 } as const;
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
+/** Match the EXISTING 14pt Logs meal-section stack on other list screens. */
+export const sectionStackGap=14;
 /** Canonical semantic radii: sibling roles match across all screens while
  * circles and pills derive their curve from physical dimensions.
  * A floating option follows its 23pt parent inset by 6pt.
@@ -35,7 +37,10 @@ export const widgetText={title:15,supporting:12,unit:12.5,micro:11.5} as const;
 export const chartText={yAxis:12,compactYAxis:11,xAxis:12} as const;
 // Flat shared card surface for meal cards and clickable metric cards; no elevation or glass treatment.
 // Calm solid content planes intentionally sit below luminous floating glass in the hierarchy.
-export let cardFill='#FFFFFF';
+export function cardFillForAppearance(dark:boolean):string{
+ return dark?'#1C1C1D':'#FFFFFF';
+}
+export let cardFill=cardFillForAppearance(false);
 // Flat navigation tracks and date-range controls are NOT ordinary content cards.
 export let flatTrackFill=cardFill;
 /** Shared light silver: translucent resting selector, opaque matte press plane,
@@ -146,7 +151,7 @@ export function applyAppearancePalette(dark:boolean){
  Object.assign(colors,{orange:'#FF8725',rose:'#FB3C43',olive:'#1BC65D',violet:'#12BFF0'});
  Object.assign(nutrientColors,lightNutrientColors);
  Object.assign(macroColors,lightMacroColors);
- cardFill=dark?'#1C1C1D':'#FFFFFF';flatTrackFill=cardFill;
+ cardFill=cardFillForAppearance(dark);flatTrackFill=cardFill;
  const silver=dark?DARK_SILVER:LIGHT_SILVER;
  neutralSilverFill=silver.fill;neutralSilverSurface=silver.solid;
  neutralSilverGlassTint=silver.glassTint;

@@ -15,7 +15,7 @@ import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smart
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup} from './SharedList';
-import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,sectionStackGap,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -289,7 +289,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
     paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
-    paddingBottom:inputFocused?taskDockKeyboardPadding(insets.bottom):spacing.screen,gap:spacing.md}}
+    paddingBottom:inputFocused?taskDockKeyboardPadding():spacing.screen,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
@@ -329,7 +329,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
            </ScrollView>:screen==='suggestions'?
      <ScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
       <View style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Favorites</Text>
        <ListGroup>
@@ -366,7 +366,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ScrollView>:
      <ScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:spacing.md,paddingBottom:spacing.md}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{section.title}</Text>
        <ListGroup>

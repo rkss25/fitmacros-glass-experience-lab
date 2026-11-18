@@ -1,4 +1,4 @@
-import React,{createContext,useCallback,useContext,useEffect,useMemo,useState} from 'react';
+import React,{createContext,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {Appearance,Platform,useColorScheme} from 'react-native';
 import {applyAppearancePalette,colors} from './tokens';
@@ -19,7 +19,13 @@ export function AppearanceProvider({children}:{children:React.ReactNode}){
  useEffect(()=>{
   let live=true;
   AsyncStorage.getItem(STORAGE_KEY).then(value=>{
-   if(live&&(value==='light'||value==='dark'||value==='system'))setPreference(value);
+   if(!live)return;
+   if(value==='light'||value==='dark'||value==='system'){
+    // Update the shared palette before the restored preference triggers a
+    // re-render. Previously the effect applied theme AFTER the first frame.
+    applyAppearancePalette(value==='dark'||(value==='system'&&Appearance.getColorScheme()==='dark'));
+    setPreference(value);
+   }
   }).catch(()=>{}).finally(()=>{if(live)setHydrated(true);});
   return ()=>{live=false;};
  },[]);
@@ -29,7 +35,7 @@ export function AppearanceProvider({children}:{children:React.ReactNode}){
   if(Platform.OS!=='ios'||!hydrated)return;
   Appearance.setColorScheme(mode==='system'?'unspecified':mode);
  },[hydrated,mode]);
- useEffect(()=>{
+ useLayoutEffect(()=>{
   applyAppearancePalette(isDark);
   if(Platform.OS==='web'&&typeof document!=='undefined'){
    document.documentElement.style.backgroundColor=colors.canvas;

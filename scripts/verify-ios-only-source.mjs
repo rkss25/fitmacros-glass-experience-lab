@@ -25,8 +25,8 @@ assert.ok(read('src/ui/DateCalendar.tsx').includes('./DateCalendar.ios'));
 assert.ok(read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('wheel')"));
 const floating=read('src/ui/ModalPresentation.tsx');
 const bottomGeometry=read('src/ui/safeAreaGeometry.ts');
-assert.ok(bottomGeometry.includes('export function bottomFloatingClearance')&&
- floating.includes('paddingBottom:bottomFloatingClearance(insets.bottom)'),
+assert.ok(bottomGeometry.includes('export function bottomFloatingModalInsets')&&
+ floating.includes('paddingBottom:calendarInsets.outer')&&floating.includes('paddingBottom:calendarInsets.inner,gap:10'),
  'Floating calendar and task dock use shared inset-aware bottom clearance');
 const nativeFixed=floating.split('function NativeFixedModal(')[1]?.split('function LegacyFixedModal(')[0]??'';
 assert.ok(floating.includes("Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>"),'Exactly one active iOS fixed-modal presenter');
@@ -98,7 +98,7 @@ assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8)'),'One safe-area compensated bottom gutter on Log Food');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardPadding(insets.bottom):spacing.screen,gap:spacing.md'),'Focused dock corrects for Shell safe area; unrelated content stays unchanged');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardPadding():spacing.screen,gap:spacing.md'),'Focused dock corrects for Shell safe area; unrelated content stays unchanged');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition>'),'The dock is revealed by the shared post-navigation transition owner');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(dockTransitionSource.includes('return <View testID="bottom-task-dock-transition"')&&
