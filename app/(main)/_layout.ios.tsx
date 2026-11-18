@@ -25,18 +25,19 @@ export default function NativeMainTabLayout(){
  useAppearance(); // Palette changes re-render the native system tint.
  const taskPresented=useBottomTaskTabHidden();
  const pathname=usePathname();
- // Only the approved full-screen Log Food destination temporarily conceals
- // the native bar; direct Add Food continues to be owned by the root Stack.
+ // One visibility owner. The Search-role tabPress requests hiding ahead
+ // of the JS route dispatch; route reconciliation maintains that same token
+ // during deep links/back, rather than supplying a competing hidden prop.
  const fullScreenFoodSearch=pathname==='/log';
  useLayoutEffect(()=>{
-  if(!fullScreenFoodSearch)setBottomTaskTabHidden(logSearchEntryToken,false);
+  setBottomTaskTabHidden(logSearchEntryToken,fullScreenFoodSearch);
  },[fullScreenFoodSearch]);
  // Never leak a hidden tab bar if the entire main navigator unmounts.
  useLayoutEffect(()=>()=>setBottomTaskTabHidden(logSearchEntryToken,false),[]);
- // Hide on native tabPress, not only after pathname changes. The native
- // bar must not affect the new Log Food page's first dock layout.
+ // The system owns tabbar disappearance, with one Boolean and no second
+ // JS hide animation. The bottom dock reveals after native settling.
  return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never"
-  disableHiddenAnimation hidden={taskPresented||fullScreenFoodSearch}>
+  disableHiddenAnimation hidden={taskPresented}>
   <NativeTabs.Trigger name="today">
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/notebook-pen.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Logs</NativeTabs.Trigger.Label>

@@ -33,7 +33,9 @@ test('every secondary route inherits a single Stack push preset, while main tabs
 test('search-role Plus owns native tab switching without a second hide animation or search screen',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('src/ui/LoggingModal.tsx');
- assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
+ assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(source('src/ui/BottomTaskDockTransition.tsx'),/requestIdleCallback/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|Stack.SearchBar/);

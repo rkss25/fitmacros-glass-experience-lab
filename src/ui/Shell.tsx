@@ -4,6 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Animated,Easing,Platform,Pressable,ScrollView,Share,Text,View,useWindowDimensions} from 'react-native';
 import {ChevronRight,Ellipsis,Pen,Settings,Settings2,SquarePen,Share as ShareIcon,type LucideIcon} from 'lucide-react-native';
 import {colors,spacing,radii,textRoles} from './tokens';
+import {taskDockSafeAreaCompensation} from './taskDockGeometry';
 import {isDesktopExperience} from './platformLayout';
 import {GlassSurface} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
@@ -412,9 +413,10 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>:<View testID="screen-native-list-container" style={{
-   // Full-screen tasks own their one bottom gutter inside their content.
-   // Applying a second Shell inset shifted the Log Food dock upward.
-   flex:1,paddingTop:contentTop,paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8),
+   // LoggingModal owns spacing.screen. Add only the remaining safe-area
+   // clearance, not a second full inset or a change to ordinary screens.
+   flex:1,paddingTop:contentTop,
+   paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8),
    alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>

@@ -31,16 +31,19 @@ test('native Search-role Plus draws a monochrome selected icon with the shared t
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });
 
-test('native tabPress pre-hides Log Food chrome and one dock inset matches side gutters',()=>{
+test('one native tab visibility owner, safe-area compensated dock and deferred dock reveal',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const shell=read('src/ui/Shell.tsx');
  const screen=read('src/ui/LogFoodScreen.tsx');
  const content=read('src/ui/LoggingModal.tsx');
  assert.match(tabs,/listeners=\{\{tabPress:\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,true\)\}\}/);
- assert.match(tabs,/if\(!fullScreenFoodSearch\)setBottomTaskTabHidden\(logSearchEntryToken,false\)/);
- assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(tabs,/setBottomTaskTabHidden\(logSearchEntryToken,fullScreenFoodSearch\)/);
+ assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
+ assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
- assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/requestIdleCallback/);
+ assert.match(content,/<BottomTaskDockTransition>/);
  assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:spacing\.screen,gap:spacing\.md/);
  assert.match(content,/testID="quick-add-dock"/);
  assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);

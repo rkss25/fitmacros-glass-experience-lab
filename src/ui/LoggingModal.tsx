@@ -20,6 +20,7 @@ import {ConfirmationActions} from './ConfirmationActions';
 import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
+import {BottomTaskDockTransition} from './BottomTaskDockTransition';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -264,6 +265,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </View>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
+     <BottomTaskDockTransition>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
@@ -310,7 +312,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         label="Scan barcode" onPress={openScanner}>
         <ScanBarcode size={22} color={colors.ink}/>
        </SystemGlassAction>}
-     </View>}
+     </View>
+     </BottomTaskDockTransition>}
    </KeyboardAvoidingView>
    <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"
     onClose={()=>setDiscardOpen(false)} maxWidth={390} testID="logging-page-discard">
