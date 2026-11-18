@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const source=(path:string)=>readFileSync(path,'utf8');
+
+test('Logs remains the immutable source of truth for 14pt section spacing',()=>{
+ const tokens=source('src/ui/tokens.ts');
+ const logs=source('app/(main)/today.tsx');
+ assert.match(tokens,/export const sectionStackGap=14/);
+ assert.match(logs,/gap:sectionStackGap,flex:wide\?1/);
+ assert.match(logs,/marginBottom:spacing\.base,width:goalsWidth/);
+ assert.match(logs,/<MealSection key=\{meal\}/);
+});
+
+test('Apple inset-grouped List adopts the same inter-section rhythm without changing native row anatomy',()=>{
+ const sourceText=source('src/ui/NativeGroupedList.ios.tsx');
+ assert.match(sourceText,/import \{colors,sectionStackGap\} from '\.\/tokens'/);
+ assert.match(sourceText,/listSectionSpacing\(sectionStackGap\)/);
+ assert.match(sourceText,/listStyle\('insetGrouped'\)/);
+ assert.match(sourceText,/listSectionMargins\(\{edges:'top',length:0\}\)/);
+ assert.match(sourceText,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
+ assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-|scrollEdgeEffectStyle/);
+ for(const path of ['app/(main)/library.tsx','app/library/[category].tsx',
+  'app/notifications.tsx','app/settings-hub.tsx']){
+  assert.match(source(path),/NativeGroupedList/);
+ }
+});
+
+test('Shared outer section rhythm across Log Food, Library, Insights and settings; internal layout stays distinct',()=>{
+ const quick=source('src/ui/LoggingModal.tsx');
+ assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/g)||[]).length,2);
+ const library=source('app/(main)/library.tsx');
+ assert.match(library,/gap:sectionStackGap/);
+ assert.match(library,/gap:spacing\.xs/);
+ const more=source('src/ui/MoreSheetContent.tsx');
+ const settings=source('src/ui/SettingsPage.tsx');
+ const notifications=source('app/notifications.tsx');
+ const tabs=source('src/ui/SegmentedTabs.tsx');
+ const simulator=source('app/simulator.tsx');
+ const grouped=source('src/ui/SharedList.tsx');
+ assert.match(more,/gap:sectionStackGap,paddingBottom:spacing\.lg/);
+ assert.match(settings,/gap:sectionStackGap,paddingBottom:spacing\.xl/);
+ assert.match(notifications,/gap:sectionStackGap/);
+ assert.equal((tabs.match(/marginBottom:sectionStackGap/g)||[]).length,2);
+ assert.match(simulator,/return <>\s*<View style=\{\{gap:sectionStackGap\}\}>/);
+ assert.match(grouped,/export function ListSection[\s\S]*?return <View style=\{\{gap:spacing\.xs\}\}>/);
+ assert.match(simulator,/padding:spacing\.lg,gap:spacing\.md/);
+ assert.match(source('app/(main)/insights.tsx'),/rowGap:spacing\.widgetGap/);
+ assert.match(source('src/ui/MealSection.tsx'),/padding:spacing\.base,gap:spacing\.md/);
+});
+
+test('Native food row long press uses plain SwiftUI Menu primary action, NOT raised ContextMenu preview',()=>{
+ const owner=source('src/ui/NativeActionMenu.tsx');
+ const adapter=source('src/ui/NativeMealActionMenu.ios.tsx');
+ const meal=source('src/ui/MealSection.tsx');
+ assert.match(owner,/if\(Platform\.OS==='ios'&&longPress\)/);
+ assert.match(owner,/<Host matchContents style=\{\{width:'100%'\}\}>/);
+ assert.match(owner,/<Menu label=\{<RNHostView matchContents>/);
+ assert.match(owner,/onPrimaryAction=\{onPrimaryAction\}/);
+ assert.match(owner,/buttonStyle\('plain'\)/);
+ assert.match(owner,/menuIndicator\('hidden'\)/);
+ assert.match(owner,/item\.destructive\?'destructive':undefined/);
+ assert.match(adapter,/onPrimaryAction=\{onPrimaryAction\}/);
+ assert.match(meal,/shouldOpenOnLongPress items=\{actionsFor\(entry\)\}/);
+ assert.match(meal,/onPrimaryAction=\{\(\)=>onDetails\(entry\)\}/);
+ assert.match(meal,/if\(Platform\.OS==='ios'\)\{\s*return <View testID=\{'meal-entry-'/);
+ assert.doesNotMatch(owner,/<ContextMenu\b|contextMenu\(/);
+ assert.doesNotMatch(meal,/shadowOpacity|shadowRadius|elevation:|scale:1\.0[1-9]/);
+ assert.match(meal,/onLongPress=\{Platform\.OS==='ios'\?undefined:/);
+ assert.match(owner,/MenuView shouldOpenOnLongPress=\{longPress\}/);
+});
+
+test('Copy, Move, Delete and total ellipsis menu survive, with no duplicate native tap handler',()=>{
+ const native=source('src/ui/NativeActionMenu.tsx');
+ const meal=source('src/ui/MealSection.tsx');
+ const fallback=source('src/ui/NativeMealActionMenu.tsx');
+ const model=source('src/ui/mealActionModel.ts');
+ assert.match(meal,/<NativeMealActionMenu items=\{actionsFor\(null\)\}>/);
+ assert.match(meal,/onPress=\{\(\)=>\{if\(!didHold\.current\)runAction\(onDetails\);\}\}/);
+ assert.match(model,/id:'copy'/);
+ assert.match(model,/id:'move'/);
+ assert.match(model,/id:'delete'/);
+ assert.match(native,/onPress=\{item\.onPress\}/);
+ assert.match(native,/items\.find\(item=>item\.id===event\.nativeEvent\.event\)\?\.onPress\(\)/);
+ assert.match(fallback,/onPrimaryAction\?:\(\)=>void/);
+});

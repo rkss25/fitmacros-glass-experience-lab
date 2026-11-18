@@ -14,7 +14,7 @@ import {exportSimulatorPdf} from '../src/ui/simulatorPdfExport';
 import {FixedModal,useFixedModalRetention} from '../src/ui/ModalPresentation';
 import {ChoiceOptions,Field} from '../src/ui/kit';
 import {MatteAction} from '../src/ui/MatteAction';
-import {colors,flatCardSurface,spacing,radii} from '../src/ui/tokens';
+import {colors,flatCardSurface,spacing,radii,sectionStackGap} from '../src/ui/tokens';
 
 const activityOptions=[
  {value:'sedentary',label:'Sedentary'},{value:'light',label:'Light'},
@@ -172,7 +172,7 @@ export const SimulatorPanel=forwardRef<SimulatorPanelHandle>(function SimulatorP
   }
  };
  return <>
-  <View style={{gap:spacing.lg}}>
+  <View style={{gap:sectionStackGap}}>
    <View style={{...flatCardSurface,borderRadius:26,padding:spacing.lg,gap:spacing.lg}}>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Text style={{fontSize:12,fontWeight:'700',letterSpacing:1,color:colors.muted}}>SIMULATION OUTLOOK</Text>

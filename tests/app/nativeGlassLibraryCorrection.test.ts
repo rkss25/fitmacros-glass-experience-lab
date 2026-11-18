@@ -55,6 +55,9 @@ test('FixedModal has a full-height ScrollView with bottom-safe-area padding insi
 test('native action menus are shared and delegate feedback to SwiftUI rather than a timer',()=>{
  const native=src('src/ui/NativeActionMenu.tsx');
  assert.match(native,/MenuView shouldOpenOnLongPress/);
+ assert.match(native,/onPrimaryAction=\{onPrimaryAction\}/);
+ assert.match(native,/menuIndicator\('hidden'\)/);
+ assert.match(src('src/ui/MealSection.tsx'),/onPrimaryAction=\{\(\)=>onDetails\(entry\)\}/);
  assert.match(native,/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.doesNotMatch(native,/setTimeout|Animated.spring/);
  const header=src('src/ui/NativeAdaptiveHeader.ios.tsx');

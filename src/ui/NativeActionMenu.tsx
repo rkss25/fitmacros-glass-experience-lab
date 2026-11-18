@@ -1,5 +1,8 @@
 import React from 'react';
+import {Platform} from 'react-native';
 import {MenuView} from '@expo/ui/community/menu';
+import {Host,Menu,Button,RNHostView} from '@expo/ui/swift-ui';
+import {buttonStyle,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 
 export type NativeActionItem={
  id:string;title:string;image?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'|
@@ -7,12 +10,26 @@ export type NativeActionItem={
  destructive?:boolean;onPress:()=>void;
 };
 
-/** One SDK58 SwiftUI menu presentation/feedback owner for ALL iOS action menus.
- * The system provides press highlighting, touch dismissal and transition.
- * No React Native press timer or secondary visual overlay should be added here. */
-export function NativeActionMenu({items,longPress=false,children}:{
- items:NativeActionItem[];longPress?:boolean;children:React.ReactNode;
+/** ONE menu action/presentation owner. Long-pressed food rows use SwiftUI
+ * Menu(primaryAction:) instead of ContextMenu: tap opens details, hold opens
+ * Copy/Move/Delete WITHOUT the raised/blurred context-menu preview.
+ * Other native ellipsis menus keep their existing MenuView tap behavior.
+ */
+export function NativeActionMenu({items,longPress=false,onPrimaryAction,children}:{
+ items:NativeActionItem[];longPress?:boolean;
+ onPrimaryAction?:()=>void;children:React.ReactNode;
 }){
+ if(Platform.OS==='ios'&&longPress){
+  return <Host matchContents style={{width:'100%'}}>
+   <Menu label={<RNHostView matchContents>{children}</RNHostView>}
+    onPrimaryAction={onPrimaryAction}
+    modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden')]}>
+    {items.map(item=><Button key={item.id} label={item.title}
+     systemImage={item.image} role={item.destructive?'destructive':undefined}
+     onPress={item.onPress}/>)}
+   </Menu>
+  </Host>;
+ }
  return <MenuView shouldOpenOnLongPress={longPress}
   actions={items.map(item=>({
    id:item.id,title:item.title,

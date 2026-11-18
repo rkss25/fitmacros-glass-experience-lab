@@ -4,7 +4,7 @@ import {Shell,useMoreNavigation} from './Shell';
 import {useAppearance} from './appearance';
 import {PageHeader} from './PageHeader';
 import {ListRow} from './SharedList';
-import {colors,flatCardSurface,spacing,radii} from './tokens';
+import {colors,flatCardSurface,spacing,radii,sectionStackGap} from './tokens';
 
 export function SettingsPage({route,title,children,action}:{
  route:string;title:string;children:React.ReactNode;action?:{label:string;onPress:()=>void};
@@ -13,7 +13,7 @@ export function SettingsPage({route,title,children,action}:{
  const {returnToMore}=useMoreNavigation();
  return <Shell active={route} stickyHeader={progress=><PageHeader title={title}
   progress={progress} onBack={returnToMore} backPreviewLabel="More" action={action}/>}>
-  <View style={{gap:spacing.lg,paddingBottom:spacing.xl}}>{children}</View>
+  <View style={{gap:sectionStackGap,paddingBottom:spacing.xl}}>{children}</View>
  </Shell>;
 }
 export function SettingsCard({title,children}:{

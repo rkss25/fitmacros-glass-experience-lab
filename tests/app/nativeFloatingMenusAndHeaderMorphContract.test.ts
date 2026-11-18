@@ -14,10 +14,17 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  const native=src('src/ui/NativeMealActionMenu.ios.tsx');
  const fallback=src('src/ui/NativeMealActionMenu.tsx');
  assert.match(meal,/<NativeMealActionMenu items=\{actionsFor\(null\)\}>/);
- assert.match(meal,/<NativeMealActionMenu shouldOpenOnLongPress items=\{actionsFor\(entry\)\}>/);
+ assert.match(meal,/<NativeMealActionMenu shouldOpenOnLongPress items=\{actionsFor\(entry\)\}/);
+ assert.match(meal,/onPrimaryAction=\{\(\)=>onDetails\(entry\)\}/);
  assert.match(native,/from '.\/NativeActionMenu'/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/from '@expo\/ui\/community\/menu'/);
  assert.match(native,/longPress=\{shouldOpenOnLongPress\}/);
+ assert.match(native,/onPrimaryAction=\{onPrimaryAction\}/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/onPrimaryAction=\{onPrimaryAction\}/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/if\(Platform.OS==='ios'&&longPress\)/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/<Menu label=\{<RNHostView matchContents>/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/buttonStyle\('plain'\)/);
+ assert.doesNotMatch(src('src/ui/MealSection.tsx'),/onLongPress=\{Platform.OS==='ios'\?\(\)=>/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/attributes:\{destructive:true\}/);
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);

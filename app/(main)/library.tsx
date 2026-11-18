@@ -9,7 +9,7 @@ import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost'
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
-import {colors,spacing} from '../../src/ui/tokens';
+import {colors,spacing,sectionStackGap} from '../../src/ui/tokens';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 
 const sections=personalLibraryKinds;
@@ -43,7 +43,7 @@ export default function Library(){
    {label:'New Recipe',Icon:categoryIcon.Recipes,nativeAssetName:nativeMenuGlyphAssets.cookingPot,onPress:()=>create('Recipes')},
    {label:'New Meal',Icon:categoryIcon.Meals,nativeAssetName:nativeMenuGlyphAssets.utensilsCrossed,onPress:()=>create('Meals')}
   ]}/>}>
-  {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:spacing.lg}}>
+  {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:sectionStackGap}}>
    <ListGroup>
     {sections.map((kind,index)=>{
      const Icon=categoryIcon[kind];
@@ -52,7 +52,7 @@ export default function Library(){
       onPress={()=>openCategory(kind)}/>;
     })}
    </ListGroup>
-   <View style={{gap:spacing.sm}}>
+   <View style={{gap:spacing.xs}}>
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Recently Added</Text>
     <ListGroup>
      {visibleItems.length?visibleItems.map((item,index)=><ListRow index={index}

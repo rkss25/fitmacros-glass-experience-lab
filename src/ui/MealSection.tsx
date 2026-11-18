@@ -28,9 +28,23 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
  entry:LogEntry;onDetails:()=>void;onHold:(x:number,y:number)=>void;focused:boolean;
 }){
  const {color,trigger,release,cancel,runAction}=useMattePress();
- // React Native Pressability owns the hold timer and cancels it on scroll.
+ // The native SwiftUI Menu(primaryAction:) owns BOTH tap and hold on iOS.
+ // Its static RN label prevents competing RN press motion, zoom or shadow.
+ // The remaining RN Pressable is used only by the non-iOS fallback.
  const holdPoint=useRef({x:0,y:0});
  const didHold=useRef(false);
+ const content=<FoodEntryContent name={entry.foodName} grams={entry.grams}
+  measureUnit={entryMeasureUnit(entry)} gramsPerMl={entry.gramsPerMl}
+  nutrients={entry.nutrients}/>;
+ if(Platform.OS==='ios'){
+  return <View testID={'meal-entry-'+entry.id}
+   accessible accessibilityRole="button" accessibilityLabel={'Edit '+entry.foodName}
+   accessibilityHint="Tap to edit; hold for food actions"
+   style={{...foodEntryLogRowLayout,gap:0,
+    backgroundColor:focused?colors.cardPressed:'transparent'}}>
+   {content}
+  </View>;
+ }
  return <AnimatedPressable testID={'meal-entry-'+entry.id} accessibilityRole="button"
   accessibilityLabel={'Edit '+entry.foodName} accessibilityHint="Hold for food actions"
   onPressIn={e=>{
@@ -46,9 +60,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
   onPress={()=>{if(!didHold.current)runAction(onDetails);}}
   style={{...foodEntryLogRowLayout,gap:0,
    backgroundColor:focused?colors.cardPressed:color,...noSelection}}>
-  <FoodEntryContent name={entry.foodName} grams={entry.grams}
-   measureUnit={entryMeasureUnit(entry)} gramsPerMl={entry.gramsPerMl}
-   nutrients={entry.nutrients}/>
+  {content}
  </AnimatedPressable>;
 }
 function MenuAction({label,accessibilityLabel,color,Icon,onPress,index}:{
@@ -134,7 +146,8 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
     </View>
     {foods.map((entry,index)=><View key={entry.id}>
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
-     <NativeMealActionMenu shouldOpenOnLongPress items={actionsFor(entry)}>
+     <NativeMealActionMenu shouldOpenOnLongPress items={actionsFor(entry)}
+      onPrimaryAction={()=>onDetails(entry)}>
       <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
        onHold={(x,y)=>{setMenuOpen(false);
         setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>

@@ -18,7 +18,7 @@ export function ListGroup({children,style}:{children:React.ReactNode;style?:View
 }
 /** One section title and outer contour; inner list rows use straight dividers. */
 export function ListSection({title,children}:{title:string;children:React.ReactNode}){
- return <View style={{gap:11}}>
+ return <View style={{gap:spacing.xs}}>
   <Text style={{fontSize:13,fontWeight:'400',color:colors.muted,paddingLeft:4}}>{title}</Text>
   <ListGroup>{children}</ListGroup>
  </View>;

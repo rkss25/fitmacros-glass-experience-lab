@@ -1,8 +1,8 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
-import {colors} from './tokens';
+import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,listSectionSpacing,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {colors,sectionStackGap} from './tokens';
 import {useAppearance} from './appearance';
 import {useShellNativeScroll} from './Shell';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -20,7 +20,8 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
   onShellScroll?.(geometry.contentOffsetY);
  });
  return <Host style={{flex:1}} testID="native-grouped-page-list">
-  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),geometryModifier]}>
+  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),
+   listSectionSpacing(sectionStackGap),geometryModifier]}>
    {sections.map((section,index)=><Section key={section.key}
     modifiers={index===0?[listSectionMargins({edges:'top',length:0})]:[]}
     header={section.title?<SwiftText modifiers={[

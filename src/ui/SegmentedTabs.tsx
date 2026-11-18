@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View} from 'react-native';
 import {SlidingSelectionFill} from './GlassSurface';
 import {NativePeriodTabs} from './NativePeriodTabs';
-import {colors,flatTrackFill,spacing} from './tokens';
+import {colors,flatTrackFill,spacing,sectionStackGap} from './tokens';
 import {useReducedMotion} from './motionPreference';
 
 type Props={
@@ -36,13 +36,13 @@ export function SegmentedTabs({
  const segmentWidth=Math.max(0,(width-8)/Math.max(1,items.length));
  const maxIndex=Math.max(1,items.length-1);
  if(Platform.OS==='ios'){
-  return <View testID={testID} style={{marginBottom:spacing.base}}>
+  return <View testID={testID} style={{marginBottom:sectionStackGap}}>
    <NativePeriodTabs items={items} selectedIndex={selectedIndex} onSelect={onSelect}
     testID={testID+'-native'}/>
   </View>;
  }
  return <View testID={testID} onLayout={event=>setWidth(event.nativeEvent.layout.width)}
-  style={{height:44,borderRadius:22,paddingHorizontal:4,marginBottom:spacing.base,
+  style={{height:44,borderRadius:22,paddingHorizontal:4,marginBottom:sectionStackGap,
    backgroundColor:flatTrackFill,flexDirection:'row'}}>
   {segmentWidth>0&&<Animated.View pointerEvents="none" style={{position:'absolute',
    top:2,left:4,height:40,width:segmentWidth,borderRadius:20,

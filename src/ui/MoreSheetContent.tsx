@@ -2,7 +2,7 @@ import React from 'react';
 import {View} from 'react-native';
 import {UserRound,Target,Palette,Bell,LayoutGrid,BookOpen,Info,FlaskConical} from 'lucide-react-native';
 import {ListSection,ListRow} from './SharedList';
-import {colors,spacing} from './tokens';
+import {colors,spacing,sectionStackGap} from './tokens';
 
 export type MoreDestination='/profile'|'/goals'|'/appearance'|'/pages'|'/resources'|'/about'|'/settings'|'/simulator'|'/notifications';
 export type MoreRow={title:string;subtitle:string;route:MoreDestination;Icon:typeof UserRound};
@@ -29,7 +29,7 @@ export function MoreSheetContent({onNavigate}:{onNavigate:(route:MoreDestination
    key={route} label={label} subtitle={subtitle} Icon={Icon} iconColor={colors.ink}
    index={index} testID={'more-'+route.slice(1)} onPress={()=>onNavigate(route)}/>)}
  </ListSection>;
- return <View style={{gap:spacing.lg,paddingBottom:spacing.lg}}>
+ return <View style={{gap:sectionStackGap,paddingBottom:spacing.lg}}>
   {moreNavigationSections.map(section=>group(section.title,section.rows as MoreRow[]))}
  </View>;
 }

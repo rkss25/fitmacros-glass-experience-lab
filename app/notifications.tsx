@@ -6,7 +6,7 @@ import {Shell} from '../src/ui/Shell';
 import {PageHeader} from '../src/ui/PageHeader';
 import {NativeGroupedList} from '../src/ui/NativeGroupedList';
 import {ListSection,ListRow} from '../src/ui/SharedList';
-import {colors,spacing} from '../src/ui/tokens';
+import {colors,spacing,sectionStackGap} from '../src/ui/tokens';
 import {useAppearance} from '../src/ui/appearance';
 
 /** Full-page Notifications settings. There is no expo-notifications package or
@@ -36,7 +36,7 @@ export default function NotificationsPage(){
    {key:'other-alerts',title:'Other Alerts',rows:[],
     emptyMessage:'No Recent Logs, Warnings, Calibrated Energy and Fasting reminders require real scheduling and capability support before they can be enabled.'}
   ]}/>:
-  <View style={{gap:spacing.lg}}>
+  <View style={{gap:sectionStackGap}}>
    <ListSection title="Notification Settings">
     {rows.map((row,i)=><ListRow key={row.key} index={i} label={row.title}
      subtitle={row.subtitle} Icon={row.Icon} onPress={row.onPress}/>)}

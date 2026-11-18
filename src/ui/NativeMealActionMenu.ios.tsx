@@ -4,13 +4,16 @@ import {NativeActionMenu} from './NativeActionMenu';
 import type {NativeMealAction} from './mealActionModel';
 export type {NativeMealAction} from './mealActionModel';
 
-/** Native iOS Menu for the Total ellipsis, ContextMenu for a held food row.
- * React Native FloatingModal is deliberately NOT mounted for these triggers on iOS.
+/** All food actions reuse one canonical NativeActionMenu. Food rows opt into
+ * the SwiftUI Menu primaryAction/hold presentation (no raised preview);
+ * Total ellipsis continues to use the ordinary native tap menu.
  */
-export function NativeMealActionMenu({items,shouldOpenOnLongPress=false,children}:{
- items:NativeMealAction[];shouldOpenOnLongPress?:boolean;children:React.ReactNode;
+export function NativeMealActionMenu({items,shouldOpenOnLongPress=false,onPrimaryAction,children}:{
+ items:NativeMealAction[];shouldOpenOnLongPress?:boolean;
+ onPrimaryAction?:()=>void;children:React.ReactNode;
 }){
- return <NativeActionMenu longPress={shouldOpenOnLongPress} items={items}>
+ return <NativeActionMenu longPress={shouldOpenOnLongPress}
+  onPrimaryAction={onPrimaryAction} items={items}>
   {children}
  </NativeActionMenu>;
 }
