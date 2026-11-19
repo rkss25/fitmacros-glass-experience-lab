@@ -19,7 +19,7 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
-  /taskDockSafeAreaCompensation\(insets\.bottom\)/);
+  /taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.equal(0+taskDockSafeAreaCompensation(34),
   taskDockSafeAreaCompensation(34)+0,
   'Safe-area compensation moved from the clipping parent to the floating dock');
@@ -41,10 +41,10 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets.bottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
- assert.match(dock,/useSafeAreaInsets\(\)/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
  assert.doesNotMatch(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
  assert.equal(taskDockExtraSideInset(true),0);
@@ -57,7 +57,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
   assert.equal(insets.inner,Math.max(spacing.screen,inset-calendarFloatingEdgeInset));
   assert.ok(insets.outer+insets.inner>=inset);
  }
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets.bottom\}>/);
 });
 
 test('native tab visibility is controlled by exactly one owner across entry and dismissal',()=>{

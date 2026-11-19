@@ -43,8 +43,8 @@ test('Home-indicator clearance moved, not increased; keyboard separation is unto
  const shell=read('src/ui/Shell.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(shell,/paddingBottom:fullScreenTask\?0:/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(insets\.bottom\)/);
- assert.match(dock,/useSafeAreaInsets\(\)/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
  for(const bottom of [0,8,17,34,47]){
   const previous=taskDockSafeAreaCompensation(bottom)+0;
   const current=0+taskDockSafeAreaCompensation(bottom);

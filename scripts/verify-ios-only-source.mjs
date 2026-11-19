@@ -111,18 +111,22 @@ assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8)')&&
- read('src/ui/BottomTaskDockTransition.tsx').includes('taskDockSafeAreaCompensation(insets.bottom)'),
+ read('src/ui/BottomTaskDockTransition.tsx').includes('taskDockSafeAreaCompensation(rootBottomInset)'),
  'Full-screen scroll reaches bottom; transparent dock owns home-indicator clearance without a clipping footer');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
- read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused}>')&&
+ read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>')&&
  read('src/ui/BottomTaskDockTransition.tsx').includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
  !read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?taskDockKeyboardPadding():0'),
  'KAV resizes the ONE flexible inner viewport; absolute dock anchored inside it keeps 16pt keyboard gap');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused}>'),'One shared dock mounted inside KAV flexible viewport');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>'),'One shared dock mounted inside KAV flexible viewport');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
  !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing'),
  'Apple NativeTabs owns the transition; dock has no competing opacity/idle reveal');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('const insets=useSafeAreaInsets();')&&
+ dockTransitionSource.includes('rootBottomInset:number')&&
+ !dockTransitionSource.includes('useSafeAreaInsets'),
+ 'Floating dock takes physical safe-area inset from the provider above NativeTabs, not mutable tab-scene insets');
 assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'),'React Native 0.88 removed InteractionManager');
 assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
 assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');

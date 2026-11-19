@@ -9,11 +9,11 @@ test('quick search uses native glass controls in an absolutely floating transpar
  assert.match(dock,/pointerEvents="box-none" testID="bottom-task-dock-transition"/);
  assert.match(dock,/position:'absolute',left:0,right:0,/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
  assert.match(dock,/zIndex:1/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets.bottom\}>/);
  assert.match(log,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(log,/View pointerEvents="box-none" style=\{\{/);
  const dockRegion=log.slice(log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused}>'),log.indexOf('</BottomTaskDockTransition>'));
@@ -35,7 +35,7 @@ test('both logging pages scroll underneath the floating dock with adequate botto
  assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-full-page"/);
  assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);

@@ -403,7 +403,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
-     <BottomTaskDockTransition keyboardFocused={inputFocused}>
+     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>
      <View pointerEvents="box-none" style={{
       // Resting controls stay narrower. With Search focused, this extra
       // inset becomes zero and the dock fills the standard page gutter.
