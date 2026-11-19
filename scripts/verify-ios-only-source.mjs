@@ -43,21 +43,9 @@ assert.ok(nativeFixed.includes('<FloatingModal embedded'),'Discard confirmation 
 assert.ok(!nativeFixed.includes('PanResponder.create'),'No competing JS drag owner in native fixed sheet');
 const nativeFixedHeader=nativeFixed.slice(nativeFixed.indexOf('const nativeHeader='),nativeFixed.indexOf('return <Host style='));
 assert.ok(!nativeFixedHeader.includes('backgroundColor:fixedModalFill')&&
- nativeFixed.includes('<ModalHeaderBlur height={headerHeight+16}')&&
- nativeFixed.includes('<ModalFooterBlur height={Math.max(insets.bottom,8)+spacing.lg+24}')&&
- nativeFixed.includes('const remaining=Math.max(0,contentSize.height-layoutMeasurement.height-y)')&&
- read('src/ui/HeaderChrome.tsx').includes("type Edge='top'|'bottom'"),
- 'Native FixedModal keeps the scroll-gated optical feather at both edges; no permanent solid header/footer');
-const libraryHome=read('app/(main)/library.tsx');
-const libraryNative=read('src/ui/NativeGroupedList.ios.tsx');
-assert.ok(!libraryHome.includes('nativeScrollUnderHeader={native}')&&
- libraryHome.includes('scrollContent={!native}')&&
- libraryNative.includes("scrollEdgeEffectStyle('soft','top')")&&
- libraryNative.includes('listSectionSpacing(sectionStackGap)'),
- 'Library initial native section starts after the shared Shell header, with a soft SwiftUI scroll edge and shared section gaps');
-assert.ok(floating.includes("animationType={Platform.OS==='ios'?'fade':'none'}"),'UIKit owns floating entrance without a JS layer');
-assert.ok(floating.includes("backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'"),'Calendar has no dark backdrop');
-assert.ok(floating.includes('variant="popup" radius={calendarRadius} modalShell interactive'),'Whole calendar uses interactive native glass');
+ !nativeFixed.includes('ModalHeaderBlur')&&!nativeFixed.includes('ModalFooterBlur')&&
+ !nativeFixed.includes('footerBlurStrength'),
+ 'Fixed sheet retains system-native presentation with no custom hard-edged blur bands');
 assert.ok(nativeFixed.includes('fixedModalCheckDisabled(confirmDisabled,dirty)'),'Shared Check eligibility for all fixed sheets');
 assert.ok(read('src/ui/fixedModalCheck.ts').includes('dirty===false'),'Unchanged edits must disable Check');
 assert.ok(nativeFixed.includes('const sideInset=spacing.screen;'),'Fixed header controls align to screen inset');

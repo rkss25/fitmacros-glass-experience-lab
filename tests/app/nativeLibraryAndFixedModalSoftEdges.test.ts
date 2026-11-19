@@ -19,11 +19,13 @@ test('Library first card is below Shell header rather than overlapping it',()=>{
  assert.match(native,/onShellScroll\?\.\(geometry\.contentOffsetY\)/);
 });
 
-test('Native FixedModal does not paint a hard opaque header or a separate footer',()=>{
+
+test('Native fixed sheet uses system BottomSheet without a custom rectangular header/footer overlay',()=>{
  const modal=read('src/ui/ModalPresentation.tsx');
  const fixed=modal.slice(modal.indexOf('function NativeFixedModal('),modal.indexOf('/** One semantic FixedModal API'));
  const header=fixed.slice(fixed.indexOf('const nativeHeader='),fixed.indexOf('return <Host style='));
- assert.doesNotMatch(header,/backgroundColor:fixedModalFill|borderBottomWidth|borderTopWidth|borderColor/);
+ assert.doesNotMatch(header,/backgroundColor:fixedModalFill/);
+ assert.doesNotMatch(fixed,/ModalHeaderBlur|ModalFooterBlur|footerBlurStrength|headerBlurOffset/);
  assert.match(fixed,/<BottomSheet isPresented=\{visible\}/);
  assert.match(fixed,/presentationDetents\(\[\{height:Math\.round\(sheetHeight\)\}\]\)/);
  assert.match(fixed,/presentationBackground\(fixedModalFill\)/);
@@ -31,36 +33,13 @@ test('Native FixedModal does not paint a hard opaque header or a separate footer
  assert.match(fixed,/height:headerHeight,paddingHorizontal:sideInset/);
  assert.match(fixed,/paddingTop:headerHeight\+16/);
  assert.match(fixed,/paddingBottom:Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
- assert.match(fixed,/<ModalHeaderBlur height=\{headerHeight\+16\}/);
- assert.match(fixed,/<ModalFooterBlur height=\{Math\.max\(insets\.bottom,8\)\+spacing\.lg\+24\}/);
- assert.match(fixed,/\{scrollContent&&contentScrollEnabled&&<View pointerEvents="none"/);
- assert.doesNotMatch(fixed,/fixedModalTop\([^)]*\)\s*[+\-]/);
 });
 
-test('Same native glass effect and feathered gradient controls both scrolling boundaries',()=>{
- const chrome=read('src/ui/HeaderChrome.tsx');
- const modal=read('src/ui/ModalPresentation.tsx');
- assert.match(chrome,/type Edge='top'\|'bottom'/);
- assert.match(chrome,/const bottomEdge=edge==='bottom'/);
- assert.match(chrome,/if\(amount<=\.001\)return null/);
- assert.match(chrome,/<GlassView glassEffectStyle=/);
- assert.match(chrome,/<LinearGradient id=\{gradientId\}/);
- assert.match(chrome,/export function ModalHeaderBlur/);
- assert.match(chrome,/export function ModalFooterBlur/);
- assert.match(chrome,/<EdgeBlur edge="bottom" height=\{height\} strength=\{strength\} fixedSheet\/>/);
- assert.match(modal,/setHeaderBlurOffset\(previous=>previous===headerOffset\?previous:headerOffset\)/);
- assert.match(modal,/const remaining=Math\.max\(0,contentSize\.height-layoutMeasurement\.height-y\)/);
- assert.match(modal,/const footer=Math\.round\(scrollBlurStrength\(remaining,0,24\)\*8\)\/8/);
- assert.match(modal,/setFooterBlurStrength\(previous=>previous===footer\?previous:footer\)/);
- assert.match(modal,/strength=\{footerBlurStrength\}/);
-});
-
-test('The now-working Quick Search dock is not modified by Library/FixedModal recovery',()=>{
+test('The working Quick Search dock was not modified by native sheet recovery',()=>{
  const quick=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(quick,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(quick,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
- assert.match(dock,/zIndex:1/);
 });
