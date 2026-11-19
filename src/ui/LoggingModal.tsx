@@ -390,12 +390,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>
      <View pointerEvents="box-none" style={{
-      // This dock overlays scrolling content. Never reserve a flex footer or
-      // draw a rectangular material behind the two existing Glass controls.
-      position:'absolute',left:0,right:0,bottom:0,
+      // The outer BottomTaskDockTransition already owns ABSOLUTE placement.
+      // A second absolute child has no intrinsic height and collapses the
+      // 48pt glass controls; keep this sizing layer in normal flow.
       paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search'),
-      // RN KeyboardAvoidingView's 'padding' behavior REPLACES its own
-      // paddingBottom. Keep the physical keyboard gap on a child instead.
+      // Keep the visible keyboard gap on the child, not the KAV's padding.
       marginBottom:inputFocused?taskDockKeyboardPadding():0
      }}>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
