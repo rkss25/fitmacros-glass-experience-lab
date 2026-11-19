@@ -2,9 +2,9 @@ import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} fro
 import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,PanResponder,Platform,Pressable,findNodeHandle,ScrollView,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BottomSheet,Group,Host,RNHostView} from '@expo/ui/swift-ui';
-import {interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
+import {ignoreSafeArea,interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
-import {ModalHeaderBlur} from './HeaderChrome';
+import {EdgeBlur,ModalHeaderBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
@@ -315,13 +315,19 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const [discard,setDiscard]=useState(false);
  const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
  const [compactTitle,setCompactTitle]=useState(false);
+ // Only the existing shared top glass is scroll-gated. Never paint a
+ // second header surface or a bottom blur/gradient overlay.
+ const [nativeHeaderScroll,setNativeHeaderScroll]=useState(0);
  const scrollRef=useRef<ScrollView>(null);
  const lastScrollRequest=useRef(0);
  const dismissalNotified=useRef(false);
  const priorVisibility=useRef(visible);
  if(priorVisibility.current!==visible){
   priorVisibility.current=visible;
-  if(visible){dismissalNotified.current=false;setDiscard(false);}
+  if(visible){
+   dismissalNotified.current=false;setDiscard(false);
+   setNativeHeaderScroll(0);
+  }
  }
  const hasChanges=dirty===true;
  const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
@@ -360,6 +366,10 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const nativeHeader=<View testID="fixed-modal-header" style={{
   height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
   alignItems:'center',justifyContent:'space-between',gap:10}}>
+  {/* The SAME bounded shared top glass used by Logs; content remains
+      scrollable behind the title. No independent filled header wrapper. */}
+  <EdgeBlur edge="top" height={headerHeight}
+   strength={scrollBlurStrength(nativeHeaderScroll,0,28)} fixedSheet/>
   <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}
    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <ModalActionGlyph role="close"/>
@@ -387,6 +397,10 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
    <Group modifiers={[
     presentationDetents([{height:Math.round(sheetHeight)}]),
     presentationBackground(fixedModalFill),
+    // RNHostView must reach the physical bottom of the fixed sheet;
+    // otherwise its ScrollView is cut short at the container safe-area
+    // boundary, producing the straight black stripe in Edit Goals.
+    ignoreSafeArea({edges:'bottom',regions:'container'}),
     interactiveDismissDisabled(hasChanges)
    ]}>
     <RNHostView>
@@ -398,6 +412,8 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       const y=e.nativeEvent.contentOffset.y;
       const next=y>60;
       setCompactTitle(previous=>previous===next?previous:next);
+      const opticalOffset=Math.max(0,Math.min(28,Math.round(y/4)*4));
+      setNativeHeaderScroll(previous=>previous===opticalOffset?previous:opticalOffset);
      }} style={{flex:1}} contentContainerStyle={{
       paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,

@@ -116,6 +116,9 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(row,/foodEntryLogRowLayout:ViewStyle/);
  assert.match(src('src/ui/MealSection.tsx'),/style=\{\{\.\.\.foodEntryLogRowLayout,gap:0,/);
  assert.match(modal,/<ListGroup>/);
+ assert.equal((modal.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4);
+ assert.match(src('src/ui/MealSection.tsx'),/minHeight:sectionHeading\.minHeight/);
+ assert.match(src('src/ui/tokens.ts'),/export const sectionHeading=\{minHeight:44,fontSize:18/);
  assert.match(modal,/<ListContentRow index=\{index\}/);
  assert.match(modal,/<ListEmptyRow message=/);
  assert.match(src('src/ui/SharedList.tsx'),/export function ListContentRow/);

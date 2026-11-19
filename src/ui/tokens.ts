@@ -21,6 +21,8 @@ export const textRoles={
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
 /** Match the EXISTING 14pt Logs meal-section stack on other list screens. */
 export const sectionStackGap=14;
+/** Primary section heading geometry is shared by Logs and logging sheets. */
+export const sectionHeading={minHeight:44,fontSize:18,fontWeight:'500' as const};
 /** Canonical semantic radii: sibling roles match across all screens while
  * circles and pills derive their curve from physical dimensions.
  * A floating option follows its 23pt parent inset by 6pt.

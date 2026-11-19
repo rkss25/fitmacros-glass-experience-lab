@@ -31,6 +31,10 @@ test('Native fixed sheet uses system BottomSheet without a custom rectangular he
  assert.match(fixed,/height:headerHeight,paddingHorizontal:sideInset/);
  assert.match(fixed,/paddingTop:headerHeight\+16/);
  assert.match(fixed,/paddingBottom:Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
+ assert.match(fixed,/ignoreSafeArea\(\{edges:'bottom',regions:'container'\}\)/);
+ assert.match(fixed,/<EdgeBlur edge="top" height=\{headerHeight\}/);
+ assert.match(fixed,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,28\)\} fixedSheet/);
+ assert.doesNotMatch(fixed,/ModalFooterBlur|EdgeBlur edge="bottom"|shadowOpacity|borderBottomWidth/);
 });
 
 test('The working Quick Search dock was not modified by native sheet recovery',()=>{
@@ -38,6 +42,7 @@ test('The working Quick Search dock was not modified by native sheet recovery',(
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(quick,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(quick,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
 });

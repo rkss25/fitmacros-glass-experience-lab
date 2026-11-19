@@ -6,7 +6,7 @@ import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
 import {entryMeasureUnit} from '../domain/servingAmount';
 import {FoodEntryContent,foodEntryLogRowLayout} from './FoodEntryContent';
-import {colors,flatCardSurface,spacing,textRoles,controlSizes} from './tokens';
+import {colors,flatCardSurface,spacing,textRoles,controlSizes,sectionHeading} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
 import type {Rect} from './modalGeometry';
@@ -97,8 +97,8 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   onPress:()=>{closeMenus();item.onPress();}
  }));
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
-  <View style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>{meal}</Text>
+  <View style={{minHeight:sectionHeading.minHeight,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+   <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>{meal}</Text>
    {foods.length>0&&<MatteAction kind="row" label={(collapsed?'Expand ':'Collapse ')+meal}
     accessibilityState={{expanded:!collapsed}} onPress={()=>setCollapsed(v=>!v)}
     style={{width:controlSizes.icon,height:controlSizes.icon,borderRadius:22,justifyContent:'center',alignItems:'center',

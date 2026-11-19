@@ -15,7 +15,7 @@ import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smart
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup} from './SharedList';
-import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,sectionStackGap,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
+import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -337,7 +337,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       <View style={{gap:spacing.xs}}>
-       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Favorites</Text>
+       <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
+        <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Favorites</Text>
+       </View>
        <ListGroup>
         {favoriteRows.length?favoriteRows.map((item,index)=>
          <LogFoodResultRow key={item.food.id} index={index} item={item}
@@ -346,7 +348,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </ListGroup>
       </View>
       <View style={{gap:spacing.xs}}>
-       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Recents</Text>
+       <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
+        <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Recents</Text>
+       </View>
        <ListGroup>
         {recentRows.slice(0,4).length?recentRows.slice(0,4).map((item,index)=>
          <LogFoodResultRow key={item.food.id} index={index} item={item}
@@ -355,7 +359,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </ListGroup>
       </View>
       <View style={{gap:spacing.xs}}>
-       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Search</Text>
+       <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
+        <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Search</Text>
+       </View>
        <ListGroup>
         {suggestions.length?suggestions.map((food,index)=>
          <SearchSuggestionRow key={food.id} index={index} name={food.name}
@@ -374,7 +380,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
-       <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{section.title}</Text>
+       <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
+        <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>{section.title}</Text>
+       </View>
        <ListGroup>
         {section.items.length?
          section.items.slice(0,expanded[section.key]?undefined:section.initialCount).map((item,index)=>

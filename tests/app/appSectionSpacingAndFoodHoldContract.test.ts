@@ -8,6 +8,9 @@ test('Logs remains the immutable source of truth for 14pt section spacing',()=>{
  const tokens=source('src/ui/tokens.ts');
  const logs=source('app/(main)/today.tsx');
  assert.match(tokens,/export const sectionStackGap=14/);
+ assert.match(tokens,/export const sectionHeading=\{minHeight:44,fontSize:18,fontWeight:'500' as const\}/);
+ assert.match(source('src/ui/MealSection.tsx'),/minHeight:sectionHeading\.minHeight/);
+ assert.match(source('src/ui/MealSection.tsx'),/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/);
  assert.match(logs,/gap:sectionStackGap,flex:wide\?1/);
  assert.match(logs,/marginBottom:spacing\.base,width:goalsWidth/);
  assert.match(logs,/<MealSection key=\{meal\}/);
@@ -32,6 +35,9 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
 test('Shared outer section rhythm across Log Food, Library, Insights and settings; internal layout stays distinct',()=>{
  const quick=source('src/ui/LoggingModal.tsx');
  assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/g)||[]).length,2);
+ assert.equal((quick.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4,
+  'Favorites, Recents, Search and page-two categories must use Logs 44pt section headings');
+ assert.equal((quick.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);
  const library=source('app/(main)/library.tsx');
  assert.match(library,/gap:sectionStackGap/);
  assert.match(library,/<Shell active="\/library"/);
