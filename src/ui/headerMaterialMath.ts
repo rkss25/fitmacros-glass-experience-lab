@@ -76,6 +76,19 @@ export function modalHeaderSideInset(shellRadius:number,rowHeight:number,control
 }
 export const FIXED_MODAL_HEADER_HEIGHT=68;
 export const IOS_FIXED_MODAL_HEADER_HEIGHT=78;
+/** Same scroll chrome geometry for Logs and every FixedModal.
+ * Initial content starts past the header; the optical feather ends BELOW
+ * the header (never at its straight bottom edge). No extra layout wrapper.
+ */
+export const SCROLL_HEADER_FADE_TAIL=28;
+export function scrollHeaderGeometry(headerExtent:number,contentGap=16){
+ const safeExtent=Number.isFinite(headerExtent)?Math.max(0,headerExtent):0;
+ const safeGap=Number.isFinite(contentGap)?Math.max(0,contentGap):0;
+ return {
+  contentStart:safeExtent+safeGap,
+  fadeBottom:safeExtent+SCROLL_HEADER_FADE_TAIL
+ };
+}
 /** One cross-modal optical clearance, without changing either modal's height.
  * For native iOS we retain the existing 17pt clearance from the 78pt row.
  * Asymmetric *internal* padding centers controls at the same clearance

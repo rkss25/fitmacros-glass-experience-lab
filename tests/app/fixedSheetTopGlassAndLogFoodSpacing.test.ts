@@ -9,8 +9,14 @@ test('Native FixedModal shares Logs top glass only after scrolling; never render
  const file=read('src/ui/ModalPresentation.tsx');
  const native=file.slice(file.indexOf('function NativeFixedModal('),file.indexOf('/** One semantic FixedModal API'));
  const header=native.slice(native.indexOf('const nativeHeader='),native.indexOf('return <Host style='));
- assert.match(header,/<EdgeBlur edge="top" height=\{headerHeight\}/);
- assert.match(header,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,28\)\} fixedSheet/);
+ assert.doesNotMatch(header,/<EdgeBlur/, 'Native X/Check row contains no inset glass panel');
+ assert.match(native,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
+ assert.match(native,/glassHeight=\{headerHeight-16\}/);
+ assert.match(native,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
+ assert.match(native,/scrollHeaderGeometry\(headerHeight,spacing\.base\)/);
+ assert.match(native,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
+ assert.match(native,/scrollSession\.current\+=1/);
+ assert.match(native,/setCompactTitle\(false\)/);
  assert.match(native,/const \[nativeHeaderScroll,setNativeHeaderScroll\]=useState\(0\)/);
  assert.match(native,/setNativeHeaderScroll\(previous=>previous===opticalOffset\?previous:opticalOffset\)/);
  assert.match(native,/ignoreSafeArea\(\{edges:'bottom',regions:'container'\}\)/);
@@ -19,9 +25,13 @@ test('Native FixedModal shares Logs top glass only after scrolling; never render
  assert.doesNotMatch(header,/backgroundColor:fixedModalFill|borderBottomWidth|borderTopWidth/);
  assert.match(native,/presentationDetents\(\[\{height:Math\.round\(sheetHeight\)\}\]\)/);
  assert.match(native,/height:headerHeight,paddingHorizontal:sideInset/);
- assert.match(native,/paddingTop:headerHeight\+16/);
+ assert.equal((native.match(/paddingTop:scrollChrome\.contentStart/g)||[]).length,2);
+ assert.match(native,/scrollChrome\.contentStart\+Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
  assert.match(native,/paddingBottom:Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
  assert.match(read('src/ui/HeaderChrome.tsx'),/export function EdgeBlur/);
+ assert.match(read('src/ui/HeaderChrome.tsx'),/height:fixedSheet\?\(glassHeight\?\?height-16\):'78%'/);
+ assert.match(read('src/ui/Shell.tsx'),/const scrollChrome=scrollHeaderGeometry\(headerBottom,spacing\.base\)/);
+ assert.match(read('src/ui/Shell.tsx'),/const fadeBottom=scrollChrome\.fadeBottom/);
 });
 
 test('Log Food page-one and page-two section headers use identical Logs rhythm',()=>{

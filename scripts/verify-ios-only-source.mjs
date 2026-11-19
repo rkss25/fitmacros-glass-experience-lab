@@ -45,11 +45,15 @@ const nativeFixedHeader=nativeFixed.slice(nativeFixed.indexOf('const nativeHeade
 assert.ok(!nativeFixedHeader.includes('backgroundColor:fixedModalFill')&&
  !nativeFixed.includes('ModalHeaderBlur')&&!nativeFixed.includes('ModalFooterBlur')&&
  !nativeFixed.includes('footerBlurStrength')&&
- nativeFixed.includes('<EdgeBlur edge="top" height={headerHeight}')&&
- nativeFixed.includes('strength={scrollBlurStrength(nativeHeaderScroll,0,28)} fixedSheet')&&
+ nativeFixed.includes('<EdgeBlur edge="top" height={scrollChrome.fadeBottom}')&&
+ nativeFixed.includes('glassHeight={headerHeight-16}')&&
+ nativeFixed.includes('strength={scrollBlurStrength(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL)} fixedSheet')&&
+ nativeFixed.includes('scrollHeaderGeometry(headerHeight,spacing.base)')&&
+ nativeFixed.includes('key={scrollSession.current} ref={scrollRef}')&&
+ nativeFixed.includes('setCompactTitle(false)')&&
  nativeFixed.includes("ignoreSafeArea({edges:'bottom',regions:'container'})")&&
  !nativeFixed.includes('EdgeBlur edge="bottom"'),
- 'Native sheet: scroll-gated shared glass only at top, no bottom overlay, sheet contents extend past bottom safe area');
+ 'Native sheet: shared header content inset and 28pt fade, session scroll reset, one top glass, no bottom optical overlay');
 assert.ok(nativeFixed.includes('fixedModalCheckDisabled(confirmDisabled,dirty)'),'Shared Check eligibility for all fixed sheets');
 assert.ok(read('src/ui/fixedModalCheck.ts').includes('dirty===false'),'Unchanged edits must disable Check');
 assert.ok(nativeFixed.includes('const sideInset=spacing.screen;'),'Fixed header controls align to screen inset');

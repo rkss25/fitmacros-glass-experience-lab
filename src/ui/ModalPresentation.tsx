@@ -5,7 +5,7 @@ import {BottomSheet,Group,Host,RNHostView} from '@expo/ui/swift-ui';
 import {ignoreSafeArea,interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {EdgeBlur,ModalHeaderBlur} from './HeaderChrome';
-import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,scrollHeaderGeometry,SCROLL_HEADER_FADE_TAIL,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -303,9 +303,7 @@ export function useFixedModalRetention<T>(current:T|null){
  * sheet, its system corner/drag/transition and the matte sheet background.
  * RNHostView preserves existing RN editors, date fields, draft state, scroll
  * position and shared action/confirmation content inside that native sheet.
- * Neither PanResponder nor guessed iPhone corner radii drive this presenter.
- */
-function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
+ * Neither PanResponder nor guessed ifunction NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
  confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
@@ -319,13 +317,18 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  // second header surface or a bottom blur/gradient overlay.
  const [nativeHeaderScroll,setNativeHeaderScroll]=useState(0);
  const scrollRef=useRef<ScrollView>(null);
+ // Reset reused sheet ScrollView scroll state on each fresh presentation;
+ // do not retain old content coordinates beneath the header.
+ const scrollSession=useRef(0);
  const lastScrollRequest=useRef(0);
  const dismissalNotified=useRef(false);
  const priorVisibility=useRef(visible);
  if(priorVisibility.current!==visible){
   priorVisibility.current=visible;
   if(visible){
+   scrollSession.current+=1;
    dismissalNotified.current=false;setDiscard(false);
+   setCompactTitle(false);
    setNativeHeaderScroll(0);
   }
  }
@@ -342,11 +345,12 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   onDismissComplete?.();
  };
  const headerHeight=IOS_FIXED_MODAL_HEADER_HEIGHT;
+ const scrollChrome=scrollHeaderGeometry(headerHeight,spacing.base);
  const maximumSheetHeight=Math.max(320,height-fixedModalTop(insets.top,true,headerPill?.top));
  const compactBodyHeight=measuredCompactHeight??contentHeightHint??0;
  const sheetHeight=contentHeightHint===undefined?maximumSheetHeight:
   Math.min(maximumSheetHeight,Math.max(310,Math.ceil(compactBodyHeight)+
-   headerHeight+16+Math.max(insets.bottom,8)+spacing.lg));
+   scrollChrome.contentStart+Math.max(insets.bottom,8)+spacing.lg));
  const onContentHeight=(next:number)=>{
   if(contentHeightHint===undefined||!Number.isFinite(next)||next<=0)return;
   setMeasuredCompactHeight(old=>old!==null&&Math.abs(old-next)<1?old:next);
@@ -366,10 +370,6 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const nativeHeader=<View testID="fixed-modal-header" style={{
   height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
   alignItems:'center',justifyContent:'space-between',gap:10}}>
-  {/* The SAME bounded shared top glass used by Logs; content remains
-      scrollable behind the title. No independent filled header wrapper. */}
-  <EdgeBlur edge="top" height={headerHeight}
-   strength={scrollBlurStrength(nativeHeaderScroll,0,28)} fixedSheet/>
   <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}
    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <ModalActionGlyph role="close"/>
@@ -405,7 +405,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
    ]}>
     <RNHostView>
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
-    {scrollContent?<ScrollView ref={scrollRef} scrollEnabled={contentScrollEnabled}
+    {scrollContent?<ScrollView key={scrollSession.current} ref={scrollRef} scrollEnabled={contentScrollEnabled}
      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
      contentInsetAdjustmentBehavior="never" onContentSizeChange={scrollToEnd}
      scrollEventThrottle={16} onScroll={e=>{
@@ -415,15 +415,22 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       const opticalOffset=Math.max(0,Math.min(28,Math.round(y/4)*4));
       setNativeHeaderScroll(previous=>previous===opticalOffset?previous:opticalOffset);
      }} style={{flex:1}} contentContainerStyle={{
-      paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
+      paddingHorizontal:spacing.screen,paddingTop:scrollChrome.contentStart,
       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
       ...(contentHeightHint===undefined?{flexGrow:1}:{})}}>
      {contentHeightHint===undefined?children:
       <View onLayout={e=>onContentHeight(e.nativeEvent.layout.height)}>{children}</View>}
     </ScrollView>:
-    <View style={{flex:1,paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
+    <View style={{flex:1,paddingHorizontal:spacing.screen,paddingTop:scrollChrome.contentStart,
      paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>{children}</View>}
-    <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0}}>
+    <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
+     height:scrollChrome.fadeBottom,zIndex:10}}>
+     {/* Match Logs: native material stays at the existing 62pt extent,
+         while the optical fade continues smoothly 28pt BELOW the 78pt
+         header. No fill, second surface, hard rectangular footer or gap. */}
+     <EdgeBlur edge="top" height={scrollChrome.fadeBottom}
+      glassHeight={headerHeight-16}
+      strength={scrollBlurStrength(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL)} fixedSheet/>
      {nativeHeader}
     </View>
     <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
@@ -437,6 +444,12 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     {floatingOverlay}
    </View>
     </RNHostView>
+   </Group>
+  </BottomSheet>
+ </Host>;
+}
+
+w>
    </Group>
   </BottomSheet>
  </Host>;

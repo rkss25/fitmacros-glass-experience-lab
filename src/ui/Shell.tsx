@@ -15,7 +15,7 @@ import {usePressPop} from './usePressPop';
 import {motion} from './interactionMotion';
 import {useAppearance} from './appearance';
 import {EdgeBlur} from './HeaderChrome';
-import {scrollBlurStrength,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
+import {scrollBlurStrength,scrollHeaderGeometry,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {MatteAction} from './MatteAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
@@ -426,14 +426,15 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
  // A native List or full-screen task instead fills the entire viewport:
  // its FIRST scrollable section owns the header clearance, so content
  // scrolls beneath the fade rather than clipping against a padded parent.
- const contentTop=stickyHeader?headerBottom+(scrollContent?spacing.base:0):Math.max(8,insets.top);
+ const scrollChrome=scrollHeaderGeometry(headerBottom,spacing.base);
+ const contentTop=stickyHeader?(scrollContent?scrollChrome.contentStart:headerBottom):Math.max(8,insets.top);
  // Do not place a solid padded View between the header and the scrolling
  // content: the List/ScrollView must pass UNDER the shared fading header.
  const scrollingUnderHeader=!scrollContent&&(fullScreenTask||nativeScrollUnderHeader);
- const nativeContentInset=scrollingUnderHeader?headerBottom+spacing.base:0;
+ const nativeContentInset=scrollingUnderHeader?scrollChrome.contentStart:0;
  // Blur covers the safe-area, title, subtitle and action pill together.
  // The final 28pt is a soft fade into the content, not a second header row.
- const fadeBottom=headerBottom+28;
+ const fadeBottom=scrollChrome.fadeBottom;
  // No blur at rest. Gradually diffuse only when scrolling content reaches the header.
  const blurStrength=scrollBlurStrength(scrollY,0,28);
  const dateProgress=calendarDateProgress(scrollY,contentTop,72,fadeBottom);

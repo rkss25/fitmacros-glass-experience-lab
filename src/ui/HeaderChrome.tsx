@@ -11,7 +11,7 @@ type Edge='top';
 /** Scroll-gated readability. iOS retains genuine Apple optical material;
  * fallback uses only a neutral gradient veil, NOT a CSS backdrop blur or mask.
  */
-export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;height:number;strength?:number;fixedSheet?:boolean}){
+export function EdgeBlur({edge,height,strength=1,fixedSheet=false,glassHeight}:{edge:Edge;height:number;strength?:number;fixedSheet?:boolean;glassHeight?:number}){
  const {isDark}=useAppearance();
  const reduceTransparency=useReduceTransparency();
  const amount=Math.max(0,Math.min(1,strength));
@@ -39,7 +39,7 @@ export function EdgeBlur({edge,height,strength=1,fixedSheet=false}:{edge:Edge;he
      <GlassView glassEffectStyle={{style:amount>.2?'regular':'none',animate:true,animationDuration:0.16}}
       colorScheme={isDark?'dark':'light'}
       style={{position:'absolute',top:0,left:0,right:0,
-       height:fixedSheet?height-16:'78%'}}/>}
+       height:fixedSheet?(glassHeight??height-16):'78%'}}/>}
     <Svg width="100%" height="100%" style={{position:'absolute',top:0,left:0}}>
      <Defs>
       <LinearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
