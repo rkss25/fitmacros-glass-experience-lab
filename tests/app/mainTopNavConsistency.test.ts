@@ -29,7 +29,9 @@ test('Native Library list reports real scrolling into the same Shell header prog
  assert.match(native,/onShellScroll\?\.\(geometry\.contentOffsetY\)/);
  assert.match(native,/listStyle\('insetGrouped'\)/);
  assert.match(native,/scrollContentBackground\('hidden'\)/);
- assert.doesNotMatch(native,/scrollEdgeEffectStyle\('soft','top'\)/);
+ assert.match(native,/scrollEdgeEffectStyle\('soft','top'\)/);
+ assert.doesNotMatch(library,/nativeScrollUnderHeader=\{native\}/,
+  'Library restores Shell-owned header clearance; SwiftUI first-section margin did not work on device');
  assert.match(library,/scrollContent=\{!native\}/);
  assert.match(library,/<NativeGroupedList sections=\{nativeSections\}/);
 });

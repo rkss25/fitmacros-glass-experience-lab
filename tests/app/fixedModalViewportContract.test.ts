@@ -54,3 +54,28 @@ test('Total is inline and uses the same Logs nutrient strip',()=>{
  assert.match(sum,/borderColor:colors.line,borderRadius:radii.field/);
  assert.match(sum,/onExpand\?:\(\)=>void/);
 });
+
+test('Native FixedModal uses shared native optical scroll edges, not opaque rectangular header or footer bars',()=>{
+ const modal=src('src/ui/ModalPresentation.tsx');
+ const chrome=src('src/ui/HeaderChrome.tsx');
+ const native=modal.slice(modal.indexOf('function NativeFixedModal('),modal.indexOf('/** One semantic FixedModal API'));
+ assert.match(modal,/import \{ModalHeaderBlur,ModalFooterBlur\} from '\.\/HeaderChrome'/);
+ assert.match(native,/const \[headerBlurOffset,setHeaderBlurOffset\]=useState\(0\)/);
+ assert.match(native,/const \[footerBlurStrength,setFooterBlurStrength\]=useState\(0\)/);
+ assert.match(native,/<ModalHeaderBlur height=\{headerHeight\+16\}/);
+ assert.match(native,/<ModalFooterBlur height=\{Math\.max\(insets\.bottom,8\)\+spacing\.lg\+24\}/);
+ assert.match(native,/const remaining=Math\.max\(0,contentSize\.height-layoutMeasurement\.height-y\)/);
+ assert.match(native,/scrollBlurStrength\(remaining,0,24\)/);
+ assert.match(native,/onScroll=\{e=>\{/);
+ const header=native.slice(native.indexOf('const nativeHeader='),native.indexOf('return <Host style='));
+ assert.doesNotMatch(header,/backgroundColor:fixedModalFill/);
+ assert.match(chrome,/type Edge='top'\|'bottom'/);
+ assert.match(chrome,/<EdgeBlur edge="top" height=\{height\} strength=\{strength\} fixedSheet\/>/);
+ assert.match(chrome,/<EdgeBlur edge="bottom" height=\{height\} strength=\{strength\} fixedSheet\/>/);
+ assert.match(native,/presentationBackground\(fixedModalFill\)/);
+ assert.match(native,/<BottomSheet isPresented=\{visible\}/);
+ assert.match(native,/paddingTop:headerHeight\+16/);
+ assert.match(native,/paddingBottom:Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
+ assert.match(native,/height:headerHeight,paddingHorizontal:sideInset/);
+ assert.doesNotMatch(native,/shadowOpacity|borderTopWidth|borderBottomWidth/);
+});

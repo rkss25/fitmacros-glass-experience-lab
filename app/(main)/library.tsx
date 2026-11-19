@@ -35,8 +35,11 @@ export default function Library(){
    onPress:()=>setEditing({kind:item.kind,id:item.id})
   })),emptyMessage:'Your creations will appear here after you add them.'}
  ];
+ // SwiftUI List's Section top margin did not place the first card below
+ // the Library header on real devices. Use Shell's established header
+ // clearance, while the List handles only its own soft scroll edge.
  return <Shell active="/library" scrollContent={!native}
-  nativeScrollUnderHeader={native} stickyHeader={progress=><ScreenHeader route="/library" title="Library"
+  stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[

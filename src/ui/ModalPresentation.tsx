@@ -4,7 +4,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BottomSheet,Group,Host,RNHostView} from '@expo/ui/swift-ui';
 import {interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
 import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
-import {ModalHeaderBlur} from './HeaderChrome';
+import {ModalHeaderBlur,ModalFooterBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmationActions} from './ConfirmationActions';
@@ -315,13 +315,23 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const [discard,setDiscard]=useState(false);
  const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
  const [compactTitle,setCompactTitle]=useState(false);
+ const [headerBlurOffset,setHeaderBlurOffset]=useState(0);
+ const [footerBlurStrength,setFooterBlurStrength]=useState(0);
  const scrollRef=useRef<ScrollView>(null);
  const lastScrollRequest=useRef(0);
  const dismissalNotified=useRef(false);
  const priorVisibility=useRef(visible);
  if(priorVisibility.current!==visible){
   priorVisibility.current=visible;
-  if(visible){dismissalNotified.current=false;setDiscard(false);}
+  if(visible){
+   dismissalNotified.current=false;
+   setDiscard(false);
+   // A reused native sheet must never reopen showing the previous
+   // scroll position's optical veil before its new content is measured.
+   setCompactTitle(false);
+   setHeaderBlurOffset(0);
+   setFooterBlurStrength(0);
+  }
  }
  const hasChanges=dirty===true;
  const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
@@ -359,8 +369,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const sideInset=spacing.screen; // Native sheet owns outer curvature; controls align to the shared screen inset.
  const nativeHeader=<View testID="fixed-modal-header" style={{
   height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
-  alignItems:'center',justifyContent:'space-between',gap:10,
-  backgroundColor:fixedModalFill}}>
+  alignItems:'center',justifyContent:'space-between',gap:10}}>
   <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}
    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <ModalActionGlyph role="close"/>
@@ -399,6 +408,14 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       const y=e.nativeEvent.contentOffset.y;
       const next=y>60;
       setCompactTitle(previous=>previous===next?previous:next);
+      // Use the same scroll-gated optical treatment as the legacy
+      // FixedModal instead of a permanently filled rectangular header.
+      const headerOffset=Math.min(24,Math.max(0,Math.round(y)));
+      setHeaderBlurOffset(previous=>previous===headerOffset?previous:headerOffset);
+      const {contentSize,layoutMeasurement}=e.nativeEvent;
+      const remaining=Math.max(0,contentSize.height-layoutMeasurement.height-y);
+      const footer=Math.round(scrollBlurStrength(remaining,0,24)*8)/8;
+      setFooterBlurStrength(previous=>previous===footer?previous:footer);
      }} style={{flex:1}} contentContainerStyle={{
       paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,
@@ -408,9 +425,20 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     </ScrollView>:
     <View style={{flex:1,paddingHorizontal:spacing.screen,paddingTop:headerHeight+16,
      paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>{children}</View>}
-    <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0}}>
+    {/* Native glass is scroll-gated and softly feathered; the header and
+        underlying scroll retain their exact approved 78pt geometry. */}
+    <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,zIndex:10}}>
+     <ModalHeaderBlur height={headerHeight+16}
+      strength={scrollBlurStrength(headerBlurOffset,0,24)}/>
      {nativeHeader}
     </View>
+    {scrollContent&&contentScrollEnabled&&<View pointerEvents="none" style={{
+     position:'absolute',bottom:0,left:0,right:0,zIndex:9,
+     height:Math.max(insets.bottom,8)+spacing.lg+24
+    }}>
+     <ModalFooterBlur height={Math.max(insets.bottom,8)+spacing.lg+24}
+      strength={footerBlurStrength}/>
+    </View>}
     <FloatingModal embedded visible={discard&&visible} title="Discard changes?"
      titleAlign="left" maxWidth={390} spotlight onClose={()=>setDiscard(false)}
      testID="native-inline-discard-confirmation">

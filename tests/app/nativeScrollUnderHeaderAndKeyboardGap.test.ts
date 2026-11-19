@@ -17,7 +17,7 @@ test('Logs content stays the reference: 16pt below the 74pt shared header',()=>{
  assert.match(main,/scrollContent\?<ScrollView testID="screen-scroll"/);
 });
 
-test('Native Library/Settings/Notifications List fills viewport and owns scrollable first-section inset',()=>{
+test('Native Library starts below the main header; other native-list callers retain their scroll ownership',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeGroupedList.ios.tsx');
  assert.match(shell,/const scrollingUnderHeader=!scrollContent&&\(fullScreenTask\|\|nativeScrollUnderHeader\)/);
@@ -28,7 +28,10 @@ test('Native Library/Settings/Notifications List fills viewport and owns scrolla
  assert.match(native,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
  assert.match(native,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
  assert.match(native,/listSectionSpacing\(sectionStackGap\)/);
- for(const file of ['app/(main)/library.tsx','app/settings-hub.tsx','app/notifications.tsx']){
+ assert.doesNotMatch(source('app/(main)/library.tsx'),/nativeScrollUnderHeader=\{native\}/);
+ assert.match(source('app/(main)/library.tsx'),/scrollContent=\{!native\}/);
+ assert.match(native,/scrollEdgeEffectStyle\('soft','top'\)/);
+ for(const file of ['app/settings-hub.tsx','app/notifications.tsx']){
   assert.match(source(file),/nativeScrollUnderHeader=\{native\}/,file);
  }
  assert.doesNotMatch(source('app/library/[category].tsx'),/nativeScrollUnderHeader/,

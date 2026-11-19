@@ -21,7 +21,8 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
  assert.match(sourceText,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
  assert.match(sourceText,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
  assert.match(sourceText,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
- assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-|scrollEdgeEffectStyle/);
+ assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-/);
+ assert.match(sourceText,/scrollEdgeEffectStyle\('soft','top'\)/);
  for(const path of ['app/(main)/library.tsx','app/library/[category].tsx',
   'app/notifications.tsx','app/settings-hub.tsx']){
   assert.match(source(path),/NativeGroupedList/);
@@ -30,7 +31,7 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
 
 test('Shared outer section rhythm across Log Food, Library, Insights and settings; internal layout stays distinct',()=>{
  const quick=source('src/ui/LoggingModal.tsx');
- assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/g)||[]).length,2);
+ assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/g)||[]).length,2);
  const library=source('app/(main)/library.tsx');
  assert.match(library,/gap:sectionStackGap/);
  assert.match(library,/gap:spacing\.xs/);
