@@ -1,17 +1,23 @@
 import React from 'react';
 import {View} from 'react-native';
-import {spacing} from './tokens';
+import {taskDockKeyboardPadding} from './taskDockGeometry';
+import {controlSizes} from './tokens';
 
-/** Shared Log Food dock mount boundary. NativeTabs is the sole owner of
- * Search-role tab visibility and its native transition. No delayed opacity,
- * requestIdleCallback, onLayout timers or independent JS movement can flash
- * or relocate the dock after first paint. Native device QA remains open.
+/** One transparent floating dock anchored to the *flexible inner viewport*
+ * of KeyboardAvoidingView, not to its outer padding box. The inner viewport
+ * resizes above the iOS keyboard; this dock follows automatically.
+ *
+ * Do not place another absolute View inside this wrapper, attach a backing
+ * surface, move the keyboard gap to KeyboardAvoidingView padding, or reserve
+ * a non-scrolling footer. NativeTabs owns tab transition effects.
  */
-export function BottomTaskDockTransition({children}:{children:React.ReactNode}){
- // Explicitly match the main app content gutter. Absolute children do
- // not reliably inherit KeyboardAvoidingView padding on all iOS layouts.
+export function BottomTaskDockTransition({children,keyboardFocused=false}:{
+ children:React.ReactNode;keyboardFocused?:boolean;
+}){
  return <View pointerEvents="box-none" testID="bottom-task-dock-transition"
-  style={{position:'absolute',left:spacing.screen,right:spacing.screen,bottom:0}}>
+  style={{position:'absolute',left:0,right:0,zIndex:1,
+   minHeight:controlSizes.confirmation,
+   bottom:keyboardFocused?taskDockKeyboardPadding():0}}>
   {children}
  </View>;
 }

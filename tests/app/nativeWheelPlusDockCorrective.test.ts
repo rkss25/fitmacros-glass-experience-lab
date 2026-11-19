@@ -46,9 +46,13 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(content,/<BottomTaskDockTransition>/);
+ assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
+  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
- assert.match(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
+ assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(content,/testID="quick-add-dock"/);
  assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);
  assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);

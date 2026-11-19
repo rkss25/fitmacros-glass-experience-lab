@@ -35,7 +35,10 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
- assert.match(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.doesNotMatch(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
  assert.equal(taskDockExtraSideInset(true),0);
  assert.equal(taskDockKeyboardPadding(),spacing.base);
@@ -47,7 +50,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
   assert.equal(insets.inner,Math.max(spacing.screen,inset-calendarFloatingEdgeInset));
   assert.ok(insets.outer+insets.inner>=inset);
  }
- assert.match(page,/<BottomTaskDockTransition>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
 });
 
 test('native tab visibility is controlled by exactly one owner across entry and dismissal',()=>{

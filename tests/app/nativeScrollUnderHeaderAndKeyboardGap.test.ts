@@ -58,10 +58,19 @@ test('Keyboard avoidance cannot overwrite the 16pt dock-to-keyboard gap',()=>{
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-full-page" style=\{\{flex:1,\s*paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md\}\}/);
  assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
- assert.match(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(source('src/ui/BottomTaskDockTransition.tsx'),
+  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+ const viewportStart=log.indexOf('testID="logging-avoiding-viewport"');
+ const dockStart=log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused}>');
+ const viewportEnd=log.indexOf('</View>\n   </KeyboardAvoidingView>');
+ assert.ok(viewportStart>0&&dockStart>viewportStart&&viewportEnd>dockStart,
+  'Absolute dock must be INSIDE the flexible child that KAV resizes');
+ assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
- assert.match(log,/<BottomTaskDockTransition>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
  assert.match(source('src/ui/Shell.tsx'),/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\)/);
 });
 

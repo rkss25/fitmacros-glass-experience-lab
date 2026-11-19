@@ -7,12 +7,18 @@ test('quick search uses native glass controls in an absolutely floating transpar
  const log=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(dock,/pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(dock,/position:'absolute',left:spacing\.screen,right:spacing\.screen,bottom:0/);
+ assert.match(dock,/position:'absolute',left:0,right:0,/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(dock,/minHeight:controlSizes\.confirmation/);
+ assert.match(dock,/zIndex:1/);
+ assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(log,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(log,/View pointerEvents="box-none" style=\{\{/);
  const dockRegion=log.slice(log.indexOf('<BottomTaskDockTransition>'),log.indexOf('</BottomTaskDockTransition>'));
  assert.doesNotMatch(dockRegion,/position:'absolute'|bottom:0|height:0/,
   'One absolute dock owner only; the child must size in normal flow');
- assert.match(dockRegion,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'center',gap:spacing\.sm\}\}/);
+ assert.match(dockRegion,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'center',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
  assert.match(dockRegion,/height:controlSizes\.confirmation/);
  assert.match(log,/testID="quick-add-dock"/);
  assert.match(log,/<GlassSurface variant="floating"/);
@@ -25,7 +31,8 @@ test('both logging pages scroll underneath the floating dock with adequate botto
  const geometry=read('src/ui/taskDockGeometry.ts');
  assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,2);
  assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
- assert.match(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-full-page"/);
  assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);

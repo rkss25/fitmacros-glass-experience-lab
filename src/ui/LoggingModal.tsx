@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {taskDockExtraSideInset,taskDockKeyboardPadding,taskDockScrollClearance} from './taskDockGeometry';
+import {taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -290,7 +290,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
     paddingHorizontal:spacing.screen,paddingTop:0,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
-     {screen==='review'?<ShellContentScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
+    {/*
+      This single flexible content viewport is what KAV RESIZES when the
+      keyboard opens. The scroll view and absolute dock are both children
+      of it, so the dock cannot remain anchored below the keyboard.
+      No opaque footer, second glass layer, or nested absolute wrapper.
+    */}
+    <View testID="logging-avoiding-viewport" style={{flex:1}}>
+     {screen==='review'?<ShellContentScrollView style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
       {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
        <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
@@ -326,7 +333,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>
       <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
            </ShellContentScrollView>:screen==='suggestions'?
-     <ShellContentScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
+     <ShellContentScrollView testID="log-food-page-one" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       <View style={{gap:spacing.xs}}>
@@ -363,7 +370,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
       </MatteAction>
      </ShellContentScrollView>:
-     <ShellContentScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
+     <ShellContentScrollView testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
@@ -388,16 +395,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
-     <BottomTaskDockTransition>
+     <BottomTaskDockTransition keyboardFocused={inputFocused}>
      <View pointerEvents="box-none" style={{
-      // The outer BottomTaskDockTransition already owns ABSOLUTE placement.
-      // A second absolute child has no intrinsic height and collapses the
-      // 48pt glass controls; keep this sizing layer in normal flow.
-      paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search'),
-      // Keep the visible keyboard gap on the child, not the KAV's padding.
-      marginBottom:inputFocused?taskDockKeyboardPadding():0
+      // Resting controls stay narrower. With Search focused, this extra
+      // inset becomes zero and the dock fills the standard page gutter.
+      paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')
      }}>
-     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',
+      minHeight:controlSizes.confirmation,gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
        style={{flex:1,height:controlSizes.confirmation,
@@ -446,6 +451,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </View>
      </View>
      </BottomTaskDockTransition>}
+    </View>
    </KeyboardAvoidingView>
    <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"
     onClose={()=>setDiscardOpen(false)} maxWidth={390} testID="logging-page-discard">
