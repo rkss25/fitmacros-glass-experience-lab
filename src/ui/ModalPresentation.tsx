@@ -425,11 +425,12 @@ export function useFixedModalRetention<T>(current:T|null){
      paddingBottom:Math.max(insets.bottom,8)+spacing.sm}}>{children}</View>}
     <View pointerEvents="box-none" style={{position:'absolute',top:0,left:0,right:0,
      height:scrollChrome.fadeBottom,zIndex:10}}>
-     {/* Match Logs: native material stays at the existing 62pt extent,
-         while the optical fade continues smoothly 28pt BELOW the 78pt
-         header. No fill, second surface, hard rectangular footer or gap. */}
+     {/* The native glass covers the COMPLETE fixed 78pt header so the
+         centered 44pt buttons have equal top/bottom clearance (17pt).
+         The existing 28pt optical fade continues below without another
+         glass surface, background, or footer. */}
      <EdgeBlur edge="top" height={scrollChrome.fadeBottom}
-      glassHeight={headerHeight-16}
+      glassHeight={headerHeight}
       strength={scrollBlurStrength(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL)} fixedSheet/>
      {nativeHeader}
     </View>

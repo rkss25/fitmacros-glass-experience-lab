@@ -71,7 +71,7 @@ test('native fixed sheet has no fabricated full-width scroll-edge blur or painte
  // Top glass is one existing EdgeBlur, confined to the fixed 78pt native
  // header. SwiftUI bottom-safe-area expansion prevents a clipped footer.
  assert.match(fixed,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
- assert.match(fixed,/glassHeight=\{headerHeight-16\}/);
+ assert.match(fixed,/glassHeight=\{headerHeight\}/);
  assert.match(fixed,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
  assert.match(fixed,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
  assert.match(fixed,/ignoreSafeArea\(\{edges:'bottom',regions:'container'\}\)/);

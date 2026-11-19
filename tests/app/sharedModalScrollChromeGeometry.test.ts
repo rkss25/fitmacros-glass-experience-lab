@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {IOS_FIXED_MODAL_HEADER_HEIGHT,SCROLL_HEADER_FADE_TAIL,
- scrollHeaderGeometry} from '../../src/ui/headerMaterialMath';
+import {IOS_FIXED_MODAL_HEADER_HEIGHT,HEADER_ACTION_SIZE,SCROLL_HEADER_FADE_TAIL,
+ scrollHeaderGeometry,centeredHeaderOffset} from '../../src/ui/headerMaterialMath';
 import {spacing} from '../../src/ui/tokens';
 const read=(p:string)=>readFileSync(p,'utf8');
 
@@ -21,6 +21,22 @@ test('A single header geometry calculates correct content clearance and feather'
  }
  const invalid=scrollHeaderGeometry(Number.NaN,-50);
  assert.deepEqual(invalid,{contentStart:0,fadeBottom:28});
+});
+
+test('Native fixed glass bar vertically centers 44pt actions with symmetric top and bottom padding',()=>{
+ const headerHeight=IOS_FIXED_MODAL_HEADER_HEIGHT;
+ const actionHeight=HEADER_ACTION_SIZE;
+ const inset=centeredHeaderOffset(headerHeight,actionHeight);
+ assert.equal(headerHeight,78);
+ assert.equal(actionHeight,44);
+ assert.equal(inset,17);
+ assert.equal(headerHeight-actionHeight-inset,inset);
+ const modal=read('src/ui/ModalPresentation.tsx');
+ const native=modal.slice(modal.indexOf('function NativeFixedModal('),modal.indexOf('/** One semantic FixedModal API'));
+ assert.match(native,/glassHeight=\{headerHeight\}/);
+ assert.doesNotMatch(native,/glassHeight=\{headerHeight-16\}/);
+ // The optical fade stays outside the glass bar and remains unchanged.
+ assert.match(native,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
 });
 
 test('Logs and the native fixed sheet use the SAME geometry owner',()=>{
@@ -48,7 +64,7 @@ test('Scroll-responsive native glass is single, top-only, with no rectangular fo
  assert.doesNotMatch(header,/<EdgeBlur|backgroundColor:fixedModalFill/,
   'The title/control row must not embed a second glass layer');
  assert.match(native,/<View pointerEvents="box-none" style=\{\{position:'absolute',top:0,left:0,right:0,\s*height:scrollChrome\.fadeBottom,zIndex:10\}\}>/);
- assert.match(native,/glassHeight=\{headerHeight-16\}/);
+ assert.match(native,/glassHeight=\{headerHeight\}/);
  assert.match(chrome,/height:fixedSheet\?\(glassHeight\?\?height-16\):'78%'/);
  assert.doesNotMatch(native,/ModalFooterBlur|ModalHeaderBlur|EdgeBlur edge="bottom"|shadowOpacity|borderBottomWidth/);
  assert.match(native,/presentationBackground\(fixedModalFill\)/);

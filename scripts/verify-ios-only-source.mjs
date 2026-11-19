@@ -46,7 +46,7 @@ assert.ok(!nativeFixedHeader.includes('backgroundColor:fixedModalFill')&&
  !nativeFixed.includes('ModalHeaderBlur')&&!nativeFixed.includes('ModalFooterBlur')&&
  !nativeFixed.includes('footerBlurStrength')&&
  nativeFixed.includes('<EdgeBlur edge="top" height={scrollChrome.fadeBottom}')&&
- nativeFixed.includes('glassHeight={headerHeight-16}')&&
+ nativeFixed.includes('glassHeight={headerHeight}')&&
  nativeFixed.includes('strength={scrollBlurStrength(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL)} fixedSheet')&&
  nativeFixed.includes('scrollHeaderGeometry(headerHeight,spacing.base)')&&
  nativeFixed.includes('key={scrollSession.current} ref={scrollRef}')&&

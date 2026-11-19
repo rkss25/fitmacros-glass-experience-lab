@@ -34,7 +34,7 @@ test('Native fixed sheet uses system BottomSheet without a custom rectangular he
  assert.match(fixed,/paddingBottom:Math\.max\(insets\.bottom,8\)\+spacing\.lg/);
  assert.match(fixed,/ignoreSafeArea\(\{edges:'bottom',regions:'container'\}\)/);
  assert.match(fixed,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
- assert.match(fixed,/glassHeight=\{headerHeight-16\}/);
+ assert.match(fixed,/glassHeight=\{headerHeight\}/);
  assert.match(fixed,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
  assert.doesNotMatch(fixed,/ModalFooterBlur|EdgeBlur edge="bottom"|shadowOpacity|borderBottomWidth/);
 });

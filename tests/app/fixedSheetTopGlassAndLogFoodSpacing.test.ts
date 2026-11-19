@@ -11,7 +11,7 @@ test('Native FixedModal shares Logs top glass only after scrolling; never render
  const header=native.slice(native.indexOf('const nativeHeader='),native.indexOf('return <Host style='));
  assert.doesNotMatch(header,/<EdgeBlur/, 'Native X/Check row contains no inset glass panel');
  assert.match(native,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
- assert.match(native,/glassHeight=\{headerHeight-16\}/);
+ assert.match(native,/glassHeight=\{headerHeight\}/);
  assert.match(native,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
  assert.match(native,/scrollHeaderGeometry\(headerHeight,spacing\.base\)/);
  assert.match(native,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
