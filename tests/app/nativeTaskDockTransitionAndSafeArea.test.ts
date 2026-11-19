@@ -63,10 +63,13 @@ test('dock has one constant width and native-tab-owned transition, without opaci
 test('native tab visibility is controlled by exactly one owner across entry and dismissal',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/listeners=\{\{tabPress:\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,true\)\}\}/);
- assert.match(tabs,/setBottomTaskTabHidden\(logSearchEntryToken,fullScreenFoodSearch\)/);
+ assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
+ assert.match(tabs,/if\(pathname==='\/log'&&entryRequested\)\{/);
+ assert.doesNotMatch(tabs,/setBottomTaskTabHidden\(logSearchEntryToken,fullScreenFoodSearch\)/);
  assert.match(tabs,/useLayoutEffect\(\(\)=>\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,false\),\[\]\)/);
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.match(tabs,/setBottomTaskTabHidden\(logSearchEntryToken,false\)/);
  assert.doesNotMatch(tabs,/setTimeout|LayoutAnimation|Animated\.spring|<Stack\.SearchBar/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);

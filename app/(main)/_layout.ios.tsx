@@ -4,7 +4,7 @@ import {NativeTabs} from 'expo-router/native-tabs';
 import {usePathname} from 'expo-router';
 import {useAppearance} from '../../src/ui/appearance';
 import {accentColorForAppearance} from '../../src/ui/tokens';
-import {setBottomTaskTabHidden,useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
+import {bottomTaskTabChromeHidden,setBottomTaskTabHidden,useBottomTaskTabHidden} from '../../src/ui/modalChromeVisibility';
 
 /** The SwiftUI/UITabBar accent is a dynamic native color. Unlike a JS palette
  * string, it resolves correctly while iOS changes Liquid Glass appearance.
@@ -14,8 +14,8 @@ import {setBottomTaskTabHidden,useBottomTaskTabHidden} from '../../src/ui/modalC
 const nativeAccent=DynamicColorIOS({
  light:accentColorForAppearance(false),dark:accentColorForAppearance(true)
 });
-// Stable shared lifecycle token; tabPress fires BEFORE the native tab
-// navigator dispatches navigation, so the bar can hide before Log Food mounts.
+// One-shot pre-entry intent. Native tab selection cannot be suspended by a
+// tabPress listener, so the route also supplies the hidden prop at render.
 const logSearchEntryToken=Symbol('log-food-native-search-entry');
 /** The approved Log Food composer is a full-screen task, not a second
  * native search header. Hide native tab chrome once that task is visible.
@@ -23,19 +23,24 @@ const logSearchEntryToken=Symbol('log-food-native-search-entry');
  */
 export default function NativeMainTabLayout(){
  useAppearance(); // Palette changes re-render the native system tint.
- const taskPresented=useBottomTaskTabHidden();
+ const entryRequested=useBottomTaskTabHidden();
  const pathname=usePathname();
- // One visibility owner. The Search-role tabPress requests hiding ahead
- // of the JS route dispatch; route reconciliation maintains that same token
- // during deep links/back, rather than supplying a competing hidden prop.
- const fullScreenFoodSearch=pathname==='/log';
+ // One final visibility decision in this navigator render. The Plus press
+ // requests early hiding; a direct/deep-linked /log also hides the bar on
+ // its FIRST render instead of waiting for a post-navigation layout effect.
+ const taskPresented=bottomTaskTabChromeHidden(pathname,entryRequested);
+ // The pre-entry intent is one-shot. Once the route owns visibility, clear
+ // it while /log keeps the bar hidden. Back navigation then restores tabs
+ // without a stale request that could delay their return.
  useLayoutEffect(()=>{
-  setBottomTaskTabHidden(logSearchEntryToken,fullScreenFoodSearch);
- },[fullScreenFoodSearch]);
+  if(pathname==='/log'&&entryRequested){
+   setBottomTaskTabHidden(logSearchEntryToken,false);
+  }
+ },[pathname,entryRequested]);
  // Never leak a hidden tab bar if the entire main navigator unmounts.
  useLayoutEffect(()=>()=>setBottomTaskTabHidden(logSearchEntryToken,false),[]);
- // The system owns tabbar disappearance, with one Boolean and no second
- // JS hide animation. The bottom dock reveals after native settling.
+ // The system owns tabbar disappearance. The route and pre-entry signal
+ // resolve through ONE hidden prop with no delayed reveal or second animation.
  return <NativeTabs tintColor={nativeAccent} minimizeBehavior="never"
   disableHiddenAnimation hidden={taskPresented}>
   <NativeTabs.Trigger name="today">

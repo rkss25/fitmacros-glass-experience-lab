@@ -18,3 +18,12 @@ export function useBottomTaskTabHidden(){
   return ()=>{taskSubscribers.delete(listener);};
  },()=>bottomTasks.size>0,()=>false);
 }
+
+/** Resolve the native tab chrome in the SAME render that selects the task
+ * route. The press store is only an early signal; the route remains the
+ * authoritative state once Log Food is selected. This avoids an extra
+ * post-navigation render/effect before NativeTabs receives hidden=true.
+ */
+export function bottomTaskTabChromeHidden(pathname:string,entryRequested:boolean):boolean{
+ return pathname==='/log'||entryRequested;
+}

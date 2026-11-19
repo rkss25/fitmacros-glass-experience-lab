@@ -45,6 +45,7 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,2);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
+ assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
  assert.equal(taskDockKeyboardPadding(),16);
  assert.equal(controlSizes.confirmation,48);

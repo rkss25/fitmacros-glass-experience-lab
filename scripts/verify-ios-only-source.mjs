@@ -106,7 +106,10 @@ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(
 assert.ok(tabs.includes('<NativeTabs.Trigger name="log" role="search"'),'Plus must remain the native Search-role tab');
 assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>'),'Native SF Plus must use a monochrome selected glyph with shared dynamic accent');
 assert.ok(tabs.includes('listeners={{tabPress:()=>setBottomTaskTabHidden(logSearchEntryToken,true)}}'),'Native search role requests tab hide before JS navigation dispatch');
-assert.ok(tabs.includes('setBottomTaskTabHidden(logSearchEntryToken,fullScreenFoodSearch)'),'Same visibility token reconciles direct route and dismissal');
+assert.ok(tabs.includes('const taskPresented=bottomTaskTabChromeHidden(pathname,entryRequested)')&&
+ tabs.includes("if(pathname==='/log'&&entryRequested)")&&
+ !tabs.includes('setBottomTaskTabHidden(logSearchEntryToken,fullScreenFoodSearch)'),
+ 'Route drives NativeTabs.hidden during its own render; pre-entry tab-press signal is consumed after route handoff');
 assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.includes('hidden={taskPresented||fullScreenFoodSearch}'),'One shared native tab visibility owner without competing pathname boolean');
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
