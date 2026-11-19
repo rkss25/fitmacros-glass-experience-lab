@@ -44,12 +44,13 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
- assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
+ assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(insets\.bottom\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
  assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
  assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
-  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
  assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);

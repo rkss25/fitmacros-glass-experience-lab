@@ -102,10 +102,12 @@ assert.ok(tabs.includes('setBottomTaskTabHidden(logSearchEntryToken,fullScreenFo
 assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.includes('hidden={taskPresented||fullScreenFoodSearch}'),'One shared native tab visibility owner without competing pathname boolean');
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
-assert.ok(shellSource.includes('paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8)'),'One safe-area compensated bottom gutter on Log Food');
+assert.ok(shellSource.includes('paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8)')&&
+ read('src/ui/BottomTaskDockTransition.tsx').includes('taskDockSafeAreaCompensation(insets.bottom)'),
+ 'Full-screen scroll reaches bottom; transparent dock owns home-indicator clearance without a clipping footer');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
  read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused}>')&&
- read('src/ui/BottomTaskDockTransition.tsx').includes('bottom:keyboardFocused?taskDockKeyboardPadding():0')&&
+ read('src/ui/BottomTaskDockTransition.tsx').includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
  !read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?taskDockKeyboardPadding():0'),
  'KAV resizes the ONE flexible inner viewport; absolute dock anchored inside it keeps 16pt keyboard gap');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused}>'),'One shared dock mounted inside KAV flexible viewport');

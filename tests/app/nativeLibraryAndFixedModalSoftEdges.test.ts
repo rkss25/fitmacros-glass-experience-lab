@@ -4,21 +4,19 @@ import {readFileSync} from 'node:fs';
 
 const read=(path:string)=>readFileSync(path,'utf8');
 
-test('Library first card is below Shell header rather than overlapping it',()=>{
+test('Library uses the same full-scene ScrollView and section rhythm as Logs',()=>{
  const lib=read('app/(main)/library.tsx');
+ const logs=read('app/(main)/today.tsx');
  const shell=read('src/ui/Shell.tsx');
- const native=read('src/ui/NativeGroupedList.ios.tsx');
- assert.match(lib,/return <Shell active="\/library" scrollContent=\{!native\}/);
- assert.doesNotMatch(lib,/nativeScrollUnderHeader=\{native\}/);
- assert.match(shell,/const contentTop=stickyHeader\?headerBottom\+\(scrollContent\?spacing\.base:0\)/);
- assert.match(shell,/paddingTop:scrollingUnderHeader\?0:contentTop/);
- assert.match(native,/scrollEdgeEffectStyle\('soft','top'\)/);
- assert.match(native,/listSectionSpacing\(sectionStackGap\)/);
- assert.match(native,/listStyle\('insetGrouped'\)/);
- assert.match(native,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
- assert.match(native,/onShellScroll\?\.\(geometry\.contentOffsetY\)/);
+ assert.match(logs,/<Shell active="\/today" stickyHeader=/);
+ assert.match(lib,/<Shell active="\/library"/);
+ assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader|scrollContent=\{!native\}/);
+ assert.match(lib,/<ListGroup>/);
+ assert.match(lib,/gap:sectionStackGap/);
+ assert.match(shell,/<ScrollView testID="screen-scroll"/);
+ assert.match(shell,/paddingTop:contentTop/);
+ assert.match(shell,/<EdgeBlur edge="top" height=\{fadeBottom\} strength=\{blurStrength\}/);
 });
-
 
 test('Native fixed sheet uses system BottomSheet without a custom rectangular header/footer overlay',()=>{
  const modal=read('src/ui/ModalPresentation.tsx');

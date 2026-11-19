@@ -68,7 +68,7 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
  assert.match(src('src/ui/NativeMealActionMenu.ios.tsx'),/NativeActionMenu/);
 });
 
-test('Library geometry is owned by shared native List, capsule SearchField and flexible empty-state composition',()=>{
+test('Library home uses Logs shared scrolling; native grouped List remains on secondary screens',()=>{
  const library=src('app/(main)/library.tsx');
  const category=src('app/library/[category].tsx');
  const field=src('src/ui/SearchField.tsx');
@@ -84,7 +84,10 @@ test('Library geometry is owned by shared native List, capsule SearchField and f
  assert.match(grouped,/listStyle\('insetGrouped'\)/);
  assert.match(grouped,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
  assert.match(grouped,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
- for(const screen of [library,category,notifications,settings])
+ assert.doesNotMatch(library,/<NativeGroupedList|scrollContent=\{!native\}/);
+ assert.match(library,/<Shell active="\/library"/);
+ assert.match(library,/<ListGroup>/);
+ for(const screen of [category,notifications,settings])
   assert.match(screen,/<NativeGroupedList/);
  assert.doesNotMatch(library,/borderTopWidth|topListOffset|paddingTop:-/);
 });

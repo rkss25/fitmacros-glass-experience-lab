@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {useRouter} from 'expo-router';
-import {Platform,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {useAppearance} from '../../src/ui/appearance';
 import {Shell,ScreenHeader} from '../../src/ui/Shell';
@@ -8,7 +8,6 @@ import type {PersonalKind,PersonalSelection} from '../../src/ui/PersonalLibraryE
 import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost';
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
-import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {colors,spacing,sectionStackGap} from '../../src/ui/tokens';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 
@@ -23,22 +22,11 @@ export default function Library(){
  const countFor=(kind:PersonalKind)=>items.filter(item=>item.kind===kind).length;
  const create=(kind:PersonalKind)=>setEditing({kind});
  const openCategory=(kind:PersonalKind)=>router.push({pathname:'/library/[category]',params:{category:kind.toLowerCase()}});
- const native=Platform.OS==='ios';
- const nativeSections=[
-  {key:'categories',rows:sections.map(kind=>({
-   key:kind,title:kind,subtitle:countFor(kind)+' saved',
-   Icon:categoryIcon[kind],onPress:()=>openCategory(kind)
-  }))},
-  {key:'recent',title:'Recently Added',headerStyle:'content' as const,rows:visibleItems.map(item=>({
-   key:item.id,title:item.name,subtitle:item.kind+' · '+item.subtitle,
-   Icon:categoryIcon[item.kind],
-   onPress:()=>setEditing({kind:item.kind,id:item.id})
-  })),emptyMessage:'Your creations will appear here after you add them.'}
- ];
- // SwiftUI List's Section top margin did not place the first card below
- // the Library header on real devices. Use Shell's established header
- // clearance, while the List handles only its own soft scroll edge.
- return <Shell active="/library" scrollContent={!native}
+ // The native List had its OWN clipped viewport and persisted scroll
+ // offset, unlike Logs. Reuse the already-approved grouped menu rows inside
+ // Shell's ONE full-height scrolling viewport: content now passes behind
+ // the native-glass header with no solid clipping strip.
+ return <Shell active="/library"
   stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
@@ -47,7 +35,7 @@ export default function Library(){
    {label:'New Recipe',Icon:categoryIcon.Recipes,nativeAssetName:nativeMenuGlyphAssets.cookingPot,onPress:()=>create('Recipes')},
    {label:'New Meal',Icon:categoryIcon.Meals,nativeAssetName:nativeMenuGlyphAssets.utensilsCrossed,onPress:()=>create('Meals')}
   ]}/>}>
-  {native?<NativeGroupedList sections={nativeSections}/>:<View style={{gap:sectionStackGap}}>
+  <View style={{gap:sectionStackGap}}>
    <ListGroup>
     {sections.map((kind,index)=>{
      const Icon=categoryIcon[kind];
@@ -68,7 +56,7 @@ export default function Library(){
       </Text>}
     </ListGroup>
    </View>
-  </View>}
+  </View>
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }

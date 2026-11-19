@@ -23,7 +23,7 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
  assert.match(sourceText,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
  assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-/);
  assert.match(sourceText,/scrollEdgeEffectStyle\('soft','top'\)/);
- for(const path of ['app/(main)/library.tsx','app/library/[category].tsx',
+ for(const path of ['app/library/[category].tsx',
   'app/notifications.tsx','app/settings-hub.tsx']){
   assert.match(source(path),/NativeGroupedList/);
  }
@@ -34,6 +34,8 @@ test('Shared outer section rhythm across Log Food, Library, Insights and setting
  assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/g)||[]).length,2);
  const library=source('app/(main)/library.tsx');
  assert.match(library,/gap:sectionStackGap/);
+ assert.match(library,/<Shell active="\/library"/);
+ assert.doesNotMatch(library,/<NativeGroupedList|scrollContent=\{!native\}/);
  assert.match(library,/gap:spacing\.xs/);
  const more=source('src/ui/MoreSheetContent.tsx');
  const settings=source('src/ui/SettingsPage.tsx');

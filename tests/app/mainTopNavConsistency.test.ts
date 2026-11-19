@@ -16,24 +16,18 @@ test('Logs Insights and Library use the single main-screen header owner',()=>{
  assert.match(main,/paddingTop:Math\.max\(insets\.top,8\)/);
 });
 
-test('Native Library list reports real scrolling into the same Shell header progress',()=>{
+test('Library uses the exact Logs Shell scrolling and grouped menu primitives',()=>{
  const shell=read('src/ui/Shell.tsx');
- const native=read('src/ui/NativeGroupedList.ios.tsx');
  const library=read('app/(main)/library.tsx');
- assert.match(shell,/const ShellNativeScrollContext=createContext/);
- assert.match(shell,/export const useShellNativeScroll=/);
+ assert.match(shell,/<ScrollView testID="screen-scroll"/);
  assert.match(shell,/const updateHeaderScroll=useCallback/);
- assert.match(shell,/onScroll=\{e=>updateHeaderScroll\(e\.nativeEvent\.contentOffset\.y\)\}/);
- assert.match(shell,/<ShellNativeScrollContext\.Provider value=\{hasHeader\?updateHeaderScroll:null\}>/);
- assert.match(native,/useScrollGeometryChange\(geometry=>\{/);
- assert.match(native,/onShellScroll\?\.\(geometry\.contentOffsetY\)/);
- assert.match(native,/listStyle\('insetGrouped'\)/);
- assert.match(native,/scrollContentBackground\('hidden'\)/);
- assert.match(native,/scrollEdgeEffectStyle\('soft','top'\)/);
- assert.doesNotMatch(library,/nativeScrollUnderHeader=\{native\}/,
-  'Library restores Shell-owned header clearance; SwiftUI first-section margin did not work on device');
- assert.match(library,/scrollContent=\{!native\}/);
- assert.match(library,/<NativeGroupedList sections=\{nativeSections\}/);
+ assert.match(shell,/paddingTop:contentTop/);
+ assert.match(library,/return <Shell active="\/library"/);
+ assert.doesNotMatch(library,/NativeGroupedList|scrollContent=\{!native\}|nativeScrollUnderHeader/);
+ assert.match(library,/<ListGroup>/);
+ assert.match(library,/<ListRow/);
+ assert.match(library,/gap:sectionStackGap/);
+ assert.match(library,/<PersonalLibraryEditorHost selection=\{editing\}/);
 });
 
 test('Plus shares main-header vertical geometry but retains its own Back and Save',()=>{

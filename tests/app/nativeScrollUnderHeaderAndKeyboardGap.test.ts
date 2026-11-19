@@ -17,25 +17,23 @@ test('Logs content stays the reference: 16pt below the 74pt shared header',()=>{
  assert.match(main,/scrollContent\?<ScrollView testID="screen-scroll"/);
 });
 
-test('Native Library starts below the main header; other native-list callers retain their scroll ownership',()=>{
+test('Library and Logs use ONE full-scene Shell ScrollView; other native lists keep their owner',()=>{
  const shell=source('src/ui/Shell.tsx');
  const native=source('src/ui/NativeGroupedList.ios.tsx');
- assert.match(shell,/const scrollingUnderHeader=!scrollContent&&\(fullScreenTask\|\|nativeScrollUnderHeader\)/);
- assert.match(shell,/const nativeContentInset=scrollingUnderHeader\?headerBottom\+spacing\.base:0/);
- assert.match(shell,/paddingTop:scrollingUnderHeader\?0:contentTop/);
- assert.match(shell,/<ShellContentInsetContext\.Provider value=\{nativeContentInset\}>/);
- assert.match(native,/const topContentInset=useShellContentInset\(\)/);
- assert.match(native,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
- assert.match(native,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
- assert.match(native,/listSectionSpacing\(sectionStackGap\)/);
- assert.doesNotMatch(source('app/(main)/library.tsx'),/nativeScrollUnderHeader=\{native\}/);
- assert.match(source('app/(main)/library.tsx'),/scrollContent=\{!native\}/);
- assert.match(native,/scrollEdgeEffectStyle\('soft','top'\)/);
+ const lib=source('app/(main)/library.tsx');
+ const logs=source('app/(main)/today.tsx');
+ assert.match(logs,/<Shell active="\/today" stickyHeader=/);
+ assert.match(lib,/<Shell active="\/library"/);
+ assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader|scrollContent=\{!native\}/);
+ assert.match(lib,/<ListGroup>/);
+ assert.match(lib,/<ListRow key=\{kind\}/);
+ assert.match(shell,/scrollContent\?<ScrollView testID="screen-scroll"/);
+ assert.match(shell,/paddingTop:contentTop/);
+ assert.match(shell,/<EdgeBlur edge="top" height=\{fadeBottom\} strength=\{blurStrength\}/);
+ assert.match(native,/listStyle\('insetGrouped'\)/);
  for(const file of ['app/settings-hub.tsx','app/notifications.tsx']){
   assert.match(source(file),/nativeScrollUnderHeader=\{native\}/,file);
  }
- assert.doesNotMatch(source('app/library/[category].tsx'),/nativeScrollUnderHeader/,
-  'Library detail search currently has a separate fixed content owner; do not silently shift it');
 });
 
 test('All three Plus vertical scroll views travel behind the fading shared header',()=>{
@@ -74,7 +72,9 @@ test('Keyboard avoidance cannot overwrite the 16pt dock-to-keyboard gap',()=>{
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
  assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
- assert.match(source('src/ui/Shell.tsx'),/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(source('src/ui/Shell.tsx'),/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(source('src/ui/BottomTaskDockTransition.tsx'),
+  /taskDockSafeAreaCompensation\(insets\.bottom\)/);
 });
 
 test('No unrelated visual geometry, data logic or navigation was altered',()=>{
