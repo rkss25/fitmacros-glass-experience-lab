@@ -106,7 +106,7 @@ assert.ok(read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?ta
  'Dock keeps a real keyboard gap on its child, independent of KeyboardAvoidingView padding behavior');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition>'),'The dock is revealed by the shared post-navigation transition owner');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
-assert.ok(dockTransitionSource.includes('return <View testID="bottom-task-dock-transition"')&&
+assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
  !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing'),
  'Apple NativeTabs owns the transition; dock has no competing opacity/idle reveal');
 assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'),'React Native 0.88 removed InteractionManager');

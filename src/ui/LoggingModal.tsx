@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {taskDockExtraSideInset,taskDockKeyboardPadding} from './taskDockGeometry';
+import {taskDockExtraSideInset,taskDockKeyboardPadding,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -328,7 +328,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
            </ShellContentScrollView>:screen==='suggestions'?
      <ShellContentScrollView testID="log-food-page-one" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       <View style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>Favorites</Text>
        <ListGroup>
@@ -365,7 +365,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>:
      <ShellContentScrollView testID="log-food-page-two" keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:spacing.md}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
       {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
        <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{section.title}</Text>
        <ListGroup>
@@ -389,7 +389,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>
-     <View style={{
+     <View pointerEvents="box-none" style={{
+      // This dock overlays scrolling content. Never reserve a flex footer or
+      // draw a rectangular material behind the two existing Glass controls.
+      position:'absolute',left:0,right:0,bottom:0,
       paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search'),
       // RN KeyboardAvoidingView's 'padding' behavior REPLACES its own
       // paddingBottom. Keep the physical keyboard gap on a child instead.

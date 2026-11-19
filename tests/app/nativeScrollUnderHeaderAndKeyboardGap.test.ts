@@ -74,5 +74,5 @@ test('No unrelated visual geometry, data logic or navigation was altered',()=>{
  assert.match(native,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
  assert.match(native,/listStyle\('insetGrouped'\)/);
  assert.match(shell,/height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row'/);
- assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
 });

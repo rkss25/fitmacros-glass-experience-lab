@@ -29,7 +29,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  const page=read('src/ui/LoggingModal.tsx');
  const geometry=read('src/ui/taskDockGeometry.ts');
  const motion=read('src/ui/interactionMotion.ts');
- assert.match(dock,/return <View testID="bottom-task-dock-transition"/);
+ assert.match(dock,/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
  assert.doesNotMatch(dock,/requestIdleCallback\(|requestAnimationFrame\(|Animated\.timing\(|style=\{\{opacity\}\}|onLayout=|setTimeout\(/);
  assert.doesNotMatch(motion,/taskDock:\{revealMs:/);
  assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);

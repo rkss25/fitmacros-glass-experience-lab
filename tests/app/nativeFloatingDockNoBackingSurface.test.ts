@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=(path:string)=>readFileSync(path,'utf8');
+test('quick search uses native glass controls in an absolutely floating transparent dock',()=>{
+ const log=read('src/ui/LoggingModal.tsx');
+ const dock=read('src/ui/BottomTaskDockTransition.tsx');
+ assert.match(dock,/pointerEvents="box-none" testID="bottom-task-dock-transition"/);
+ assert.match(dock,/position:'absolute',left:0,right:0,bottom:0/);
+ assert.match(log,/View pointerEvents="box-none" style=\{\{/);
+ assert.match(log,/position:'absolute',left:0,right:0,bottom:0/);
+ assert.match(log,/testID="quick-add-dock"/);
+ assert.match(log,/<GlassSurface variant="floating"/);
+ assert.match(log,/<SystemGlassAction size=\{controlSizes\.confirmation\}/);
+ assert.doesNotMatch(dock,/backgroundColor|borderColor|borderWidth|blurRadius|GlassSurface/);
+ const dockRegion=log.slice(log.indexOf('<BottomTaskDockTransition>'),log.indexOf('</BottomTaskDockTransition>'));
+ assert.doesNotMatch(dockRegion,/backgroundColor|borderWidth|borderColor|shadowOpacity/);
+});
+test('both logging pages scroll underneath the floating dock with adequate bottom clearance',()=>{
+ const log=read('src/ui/LoggingModal.tsx');
+ const geometry=read('src/ui/taskDockGeometry.ts');
+ assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,2);
+ assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
+ assert.match(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
+ assert.match(log,/<KeyboardAvoidingView testID="logging-full-page"/);
+ assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
+});

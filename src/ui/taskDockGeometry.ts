@@ -8,6 +8,10 @@ export function taskDockExtraSideInset(active:boolean):number{
  return active?0:spacing.md;
 }
 export const taskDockKeyboardGap=spacing.base;
+/** Scroll clearance is content-only; the 48pt dock is a transparent overlay,
+ * never a solid footer below the scroll viewport.
+ */
+export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;
 
 /** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
  * an independent, non-zero visual gap above the keyboard; the Shell's

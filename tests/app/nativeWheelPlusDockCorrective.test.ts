@@ -45,7 +45,7 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets.bottom\):Math\.max\(insets.bottom,8\)/);
- assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View testID="bottom-task-dock-transition"/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
  assert.match(content,/<BottomTaskDockTransition>/);
  assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
