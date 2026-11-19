@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spacing} from '../../src/ui/tokens';
+import {taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
+import {MAIN_SCREEN_HEADER_HEIGHT} from '../../src/ui/headerMaterialMath';
+
+const source=(path:string)=>readFileSync(path,'utf8');
+
+test('Logs content stays the reference: 16pt below the 74pt shared header',()=>{
+ const main=source('src/ui/Shell.tsx');
+ const logs=source('app/(main)/today.tsx');
+ assert.equal(MAIN_SCREEN_HEADER_HEIGHT,74);
+ assert.equal(spacing.base,16);
+ assert.match(logs,/<Shell active="\/today" stickyHeader=/);
+ assert.match(main,/const contentTop=stickyHeader\?headerBottom\+\(scrollContent\?spacing\.base:0\)/);
+ assert.match(main,/scrollContent\?<ScrollView testID="screen-scroll"/);
+});
+
+test('Native Library/Settings/Notifications List fills viewport and owns scrollable first-section inset',()=>{
+ const shell=source('src/ui/Shell.tsx');
+ const native=source('src/ui/NativeGroupedList.ios.tsx');
+ assert.match(shell,/const scrollingUnderHeader=!scrollContent&&\(fullScreenTask\|\|nativeScrollUnderHeader\)/);
+ assert.match(shell,/const nativeContentInset=scrollingUnderHeader\?headerBottom\+spacing\.base:0/);
+ assert.match(shell,/paddingTop:scrollingUnderHeader\?0:contentTop/);
+ assert.match(shell,/<ShellContentInsetContext\.Provider value=\{nativeContentInset\}>/);
+ assert.match(native,/const topContentInset=useShellContentInset\(\)/);
+ assert.match(native,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
+ assert.match(native,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
+ assert.match(native,/listSectionSpacing\(sectionStackGap\)/);
+ for(const file of ['app/(main)/library.tsx','app/settings-hub.tsx','app/notifications.tsx']){
+  assert.match(source(file),/nativeScrollUnderHeader=\{native\}/,file);
+ }
+ assert.doesNotMatch(source('app/library/[category].tsx'),/nativeScrollUnderHeader/,
+  'Library detail search currently has a separate fixed content owner; do not silently shift it');
+});
+
+test('All three Plus vertical scroll views travel behind the fading shared header',()=>{
+ const shell=source('src/ui/Shell.tsx');
+ const log=source('src/ui/LoggingModal.tsx');
+ const screen=source('src/ui/LogFoodScreen.tsx');
+ assert.match(screen,/scrollContent=\{false\} fullScreenTask/);
+ assert.match(shell,/const ShellContentInsetContext=createContext\(0\)/);
+ assert.match(shell,/const inset=useShellContentInset\(\)/);
+ assert.match(shell,/contentContainerStyle=\{\[inset\?\{paddingTop:inset\}:null,contentContainerStyle\]\}/);
+ assert.equal((log.match(/<ShellContentScrollView/g)||[]).length,3);
+ assert.equal((log.match(/<\/ShellContentScrollView>/g)||[]).length,3);
+ assert.match(shell,/<EdgeBlur edge="top" height=\{fadeBottom\} strength=\{blurStrength\}/);
+ assert.match(shell,/zIndex:12/);
+ assert.doesNotMatch(log,/paddingTop:headerBottom|marginTop:headerBottom/,
+  'No page-specific header heights');
+});
+
+test('Keyboard avoidance cannot overwrite the 16pt dock-to-keyboard gap',()=>{
+ const log=source('src/ui/LoggingModal.tsx');
+ const geometry=source('src/ui/taskDockGeometry.ts');
+ assert.equal(taskDockKeyboardPadding(),16);
+ assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
+ assert.match(log,/<KeyboardAvoidingView testID="logging-full-page" style=\{\{flex:1,\s*paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md\}\}/);
+ assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
+ assert.match(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
+ assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
+ assert.match(log,/<BottomTaskDockTransition>/);
+ assert.match(source('src/ui/Shell.tsx'),/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\)/);
+});
+
+test('No unrelated visual geometry, data logic or navigation was altered',()=>{
+ const log=source('src/ui/LoggingModal.tsx');
+ const native=source('src/ui/NativeGroupedList.ios.tsx');
+ const shell=source('src/ui/Shell.tsx');
+ assert.match(log,/createSubmissionGate\(\)/);
+ assert.match(log,/onBarcodeLookup=/);
+ assert.match(native,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
+ assert.match(native,/listStyle\('insetGrouped'\)/);
+ assert.match(shell,/height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row'/);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/);
+});

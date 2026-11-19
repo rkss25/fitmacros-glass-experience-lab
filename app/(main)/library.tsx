@@ -35,7 +35,8 @@ export default function Library(){
    onPress:()=>setEditing({kind:item.kind,id:item.id})
   })),emptyMessage:'Your creations will appear here after you add them.'}
  ];
- return <Shell active="/library" scrollContent={!native} stickyHeader={progress=><ScreenHeader route="/library" title="Library"
+ return <Shell active="/library" scrollContent={!native}
+  nativeScrollUnderHeader={native} stickyHeader={progress=><ScreenHeader route="/library" title="Library"
   subtitle="Foods · Recipes · Meals" progress={progress}
   actions={['create']}
   menuActions={[

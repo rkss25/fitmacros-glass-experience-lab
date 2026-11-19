@@ -14,7 +14,8 @@ export default function SettingsHub(){
   router.push(route);
  };
  const native=Platform.OS==='ios';
- return <Shell active="/settings-hub" scrollContent={!native} stickyHeader={progress=>
+ return <Shell active="/settings-hub" scrollContent={!native}
+  nativeScrollUnderHeader={native} stickyHeader={progress=>
   <PageHeader title="Settings" progress={progress} backPreviewLabel="Logs"
    onBack={()=>router.canGoBack()?router.back():router.replace('/today')}/>}>
   {native?<NativeGroupedList sections={moreNavigationSections.map(section=>({

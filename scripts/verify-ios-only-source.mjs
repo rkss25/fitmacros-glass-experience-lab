@@ -101,7 +101,9 @@ assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8)'),'One safe-area compensated bottom gutter on Log Food');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardPadding():spacing.screen,gap:spacing.md'),'Focused dock corrects for Shell safe area; unrelated content stays unchanged');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?taskDockKeyboardPadding():0')&&
+ !read('src/ui/LoggingModal.tsx').includes('paddingBottom:inputFocused?taskDockKeyboardPadding()'),
+ 'Dock keeps a real keyboard gap on its child, independent of KeyboardAvoidingView padding behavior');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition>'),'The dock is revealed by the shared post-navigation transition owner');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(dockTransitionSource.includes('return <View testID="bottom-task-dock-transition"')&&

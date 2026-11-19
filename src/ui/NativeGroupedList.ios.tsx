@@ -4,7 +4,7 @@ import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RN
 import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,listSectionSpacing,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
 import {colors,sectionStackGap} from './tokens';
 import {useAppearance} from './appearance';
-import {useShellNativeScroll} from './Shell';
+import {useShellNativeScroll,useShellContentInset} from './Shell';
 import type {NativeGroupSection} from './NativeGroupedList.types';
 
 /** Apple List owns native scrolling, row interaction and grouped presentation.
@@ -14,16 +14,21 @@ import type {NativeGroupSection} from './NativeGroupedList.types';
 export function NativeGroupedList({sections}:{sections:readonly NativeGroupSection[]}){
  useAppearance();
  const onShellScroll=useShellNativeScroll();
+ const topContentInset=useShellContentInset();
  // SDK 58 SwiftUI List owns its scrolling; forward only its geometry to the
  // already-existing Shell header. Do not create a second native edge gradient.
  const geometryModifier=useScrollGeometryChange(geometry=>{
   onShellScroll?.(geometry.contentOffsetY);
  });
- return <Host style={{flex:1}} testID="native-grouped-page-list">
+ return <Host style={{flex:1}} ignoreSafeArea={topContentInset>0?'all':undefined}
+  testID="native-grouped-page-list">
   <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),
    listSectionSpacing(sectionStackGap),geometryModifier]}>
    {sections.map((section,index)=><Section key={section.key}
-    modifiers={index===0?[listSectionMargins({edges:'top',length:0})]:[]}
+    // A native Section otherwise adds its own heading top margin ON TOP of
+    // listSectionSpacing. Zero subsequent top margins; the first has only the
+    // scrollable header inset owned by Shell.
+    modifiers={[listSectionMargins({edges:'top',length:index===0?topContentInset:0})]}
     header={section.title?<SwiftText modifiers={[
      font({textStyle:section.headerStyle==='content'?'headline':'footnote',
       weight:section.headerStyle==='content'?'medium':'regular'}),

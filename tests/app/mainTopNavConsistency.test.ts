@@ -66,6 +66,10 @@ test('Header scroll is clamped and does not modify screen content insets',()=>{
  assert.match(shell,/const next=Math\.min\(240,Math\.round\(y\/step\)\*step\)/);
  assert.match(shell,/setScrollY\(previous=>previous===next\?previous:next\)/);
  assert.match(shell,/setNativeHeaderScroll\?\.\(active,next\/170\)/);
- assert.match(shell,/const contentTop=stickyHeader\?headerBottom\+\(scrollContent\?16:0\)/);
+ assert.match(shell,/const contentTop=stickyHeader\?headerBottom\+\(scrollContent\?spacing\.base:0\)/);
+ assert.match(shell,/const scrollingUnderHeader=!scrollContent&&\(fullScreenTask\|\|nativeScrollUnderHeader\)/);
+ assert.match(shell,/paddingTop:scrollingUnderHeader\?0:contentTop/);
+ assert.match(shell,/<ShellContentInsetContext\.Provider value=\{nativeContentInset\}>/);
+ assert.match(native,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
  assert.doesNotMatch(native,/paddingTop:-|marginTop:-|position:'absolute'/);
 });

@@ -18,7 +18,8 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  const shell=read('src/ui/Shell.tsx');
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation\(insets\.bottom\):Math\.max\(insets\.bottom,8\)/);
- assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:spacing\.sm,\s*paddingBottom:inputFocused\?taskDockKeyboardPadding\(\):spacing\.screen,gap:spacing\.md/);
+ assert.match(page,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
+ assert.doesNotMatch(page,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?0:/);
  assert.match(page,/testID="quick-add-dock"/);
 });
@@ -34,7 +35,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
- assert.match(page,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\):spacing\.screen/);
+ assert.match(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
  assert.equal(taskDockExtraSideInset(true),0);
  assert.equal(taskDockKeyboardPadding(),spacing.base);

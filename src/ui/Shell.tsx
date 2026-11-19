@@ -39,13 +39,22 @@ export const useShellScrollProgress=()=>useContext(ShellScrollContext);
  */
 const ShellNativeScrollContext=createContext<((offsetY:number)=>void)|null>(null);
 export const useShellNativeScroll=()=>useContext(ShellNativeScrollContext);
+/** A scrollable page's initial content inset must be INSIDE its scroller,
+ * never padding around its viewport. Otherwise the screen develops an opaque
+ * rectangular clipping edge at the bottom of the floating header.
+ */
+const ShellContentInsetContext=createContext(0);
+export const useShellContentInset=()=>useContext(ShellContentInsetContext);
 /** Nested full-screen task scrollers report to the same header as Logs,
  * Insights and the SwiftUI Library List. Horizontal row scrollers are
  * intentionally left alone.
  */
-export function ShellContentScrollView({onScroll,scrollEventThrottle=16,...props}:ScrollViewProps){
+export function ShellContentScrollView({onScroll,scrollEventThrottle=16,contentContainerStyle,...props}:ScrollViewProps){
  const updateHeader=useShellNativeScroll();
- return <ScrollView {...props} scrollEventThrottle={scrollEventThrottle}
+ const inset=useShellContentInset();
+ return <ScrollView {...props}
+  contentContainerStyle={[inset?{paddingTop:inset}:null,contentContainerStyle]}
+  scrollEventThrottle={scrollEventThrottle}
   onScroll={event=>{
    updateHeader?.(event.nativeEvent.contentOffset.y);
    onScroll?.(event);
@@ -390,7 +399,16 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
-export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false}:{active:string;children:React.ReactNode;stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);scrollContent?:boolean;fullScreenTask?:boolean}){
+export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false,nativeScrollUnderHeader=false}:{
+ active:string;children:React.ReactNode;
+ stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);
+ scrollContent?:boolean;fullScreenTask?:boolean;
+ /** Only for screens whose native List scrolls the COMPLETE content body.
+  * Secondary pages with separate fixed search fields retain their existing
+  * viewport until those fields become part of the same scroll owner.
+  */
+ nativeScrollUnderHeader?:boolean;
+}){
  const insets=useSafeAreaInsets(),{storageError}=useDemo();
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const [scrollY,setScrollY]=useState(0);
@@ -405,10 +423,15 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
   if(Platform.OS==='ios')setNativeHeaderScroll?.(active,next/170);
  },[hasHeader,active,setNativeHeaderScroll]);
  const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
- // The scrolling content starts below the COMPLETE header on every platform.
- // Native inset-grouped List already owns section-leading spacing; do not add
- // the scroll-page's extra 16pt above it (visible as a second Library bar).
- const contentTop=stickyHeader?headerBottom+(scrollContent?16:0):Math.max(8,insets.top);
+ // Logs/Insights keep their approved ordinary ScrollView content inset.
+ // A native List or full-screen task instead fills the entire viewport:
+ // its FIRST scrollable section owns the header clearance, so content
+ // scrolls beneath the fade rather than clipping against a padded parent.
+ const contentTop=stickyHeader?headerBottom+(scrollContent?spacing.base:0):Math.max(8,insets.top);
+ // Do not place a solid padded View between the header and the scrolling
+ // content: the List/ScrollView must pass UNDER the shared fading header.
+ const scrollingUnderHeader=!scrollContent&&(fullScreenTask||nativeScrollUnderHeader);
+ const nativeContentInset=scrollingUnderHeader?headerBottom+spacing.base:0;
  // Blur covers the safe-area, title, subtitle and action pill together.
  // The final 28pt is a soft fade into the content, not a second header row.
  const fadeBottom=headerBottom+28;
@@ -430,7 +453,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
   </ScrollView>:<View testID="screen-native-list-container" style={{
    // LoggingModal owns spacing.screen. Add only the remaining safe-area
    // clearance, not a second full inset or a change to ordinary screens.
-   flex:1,paddingTop:contentTop,
+   flex:1,paddingTop:scrollingUnderHeader?0:contentTop,
    paddingBottom:fullScreenTask?taskDockSafeAreaCompensation(insets.bottom):Math.max(insets.bottom,8),
    alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
@@ -438,7 +461,9 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
     <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
    </View>}
    <ShellNativeScrollContext.Provider value={hasHeader?updateHeaderScroll:null}>
-    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
+    <ShellContentInsetContext.Provider value={nativeContentInset}>
+     <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
+    </ShellContentInsetContext.Provider>
    </ShellNativeScrollContext.Provider>
   </View>}
   {stickyHeader&&<View style={{position:'absolute',top:0,left:0,right:0,zIndex:12,

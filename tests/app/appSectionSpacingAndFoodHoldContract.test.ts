@@ -18,7 +18,8 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
  assert.match(sourceText,/import \{colors,sectionStackGap\} from '\.\/tokens'/);
  assert.match(sourceText,/listSectionSpacing\(sectionStackGap\)/);
  assert.match(sourceText,/listStyle\('insetGrouped'\)/);
- assert.match(sourceText,/listSectionMargins\(\{edges:'top',length:0\}\)/);
+ assert.match(sourceText,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
+ assert.match(sourceText,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
  assert.match(sourceText,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
  assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-|scrollEdgeEffectStyle/);
  for(const path of ['app/(main)/library.tsx','app/library/[category].tsx',

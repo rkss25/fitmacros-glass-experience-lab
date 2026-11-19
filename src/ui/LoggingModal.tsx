@@ -288,8 +288,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   savePage:screen==='review'?save:undefined,page:
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
-    paddingHorizontal:spacing.screen,paddingTop:spacing.sm,
-    paddingBottom:inputFocused?taskDockKeyboardPadding():spacing.screen,gap:spacing.md}}
+    paddingHorizontal:spacing.screen,paddingTop:0,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
      {screen==='review'?<ShellContentScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
       <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
@@ -390,7 +389,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(screen==='suggestions'||screen==='search')&&
      <BottomTaskDockTransition>
-     <View style={{paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')}}>
+     <View style={{
+      paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search'),
+      // RN KeyboardAvoidingView's 'padding' behavior REPLACES its own
+      // paddingBottom. Keep the physical keyboard gap on a child instead.
+      marginBottom:inputFocused?taskDockKeyboardPadding():0
+     }}>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive

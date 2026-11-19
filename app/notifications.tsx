@@ -27,7 +27,7 @@ export default function NotificationsPage(){
  ];
  const native=Platform.OS==='ios';
  return <Shell active="/notifications" scrollContent={!native}
-  stickyHeader={progress=><PageHeader title="Notifications" progress={progress}
+  nativeScrollUnderHeader={native} stickyHeader={progress=><PageHeader title="Notifications" progress={progress}
    backPreviewLabel="Settings" onBack={back}/>}>
   {native?<NativeGroupedList sections={[
    {key:'permissions',title:'Notification Settings',rows},

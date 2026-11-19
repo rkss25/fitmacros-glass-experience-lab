@@ -82,7 +82,8 @@ test('Library geometry is owned by shared native List, capsule SearchField and f
  assert.match(category,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.doesNotMatch(empty,/minHeight:390/);
  assert.match(grouped,/listStyle\('insetGrouped'\)/);
- assert.match(grouped,/listSectionMargins\(\{edges:'top',length:0\}\)/);
+ assert.match(grouped,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
+ assert.match(grouped,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
  for(const screen of [library,category,notifications,settings])
   assert.match(screen,/<NativeGroupedList/);
  assert.doesNotMatch(library,/borderTopWidth|topListOffset|paddingTop:-/);
