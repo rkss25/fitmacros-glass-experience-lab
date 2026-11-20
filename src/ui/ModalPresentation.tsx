@@ -303,7 +303,9 @@ export function useFixedModalRetention<T>(current:T|null){
  * sheet, its system corner/drag/transition and the matte sheet background.
  * RNHostView preserves existing RN editors, date fields, draft state, scroll
  * position and shared action/confirmation content inside that native sheet.
- * Neither PanResponder nor guessed ifunction NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
+ * Neither PanResponder nor guessed iPhone corner radii drive this presenter.
+ */
+function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
  confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
@@ -445,12 +447,6 @@ export function useFixedModalRetention<T>(current:T|null){
     {floatingOverlay}
    </View>
     </RNHostView>
-   </Group>
-  </BottomSheet>
- </Host>;
-}
-
-w>
    </Group>
   </BottomSheet>
  </Host>;

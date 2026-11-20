@@ -2,9 +2,33 @@
  * Source-only iOS Lab gates; this does not build, install or render an app.
  * Never use this check in place of pod install, xcodebuild or physical iPhone QA.
  */
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import ts from 'typescript';
 import assert from 'node:assert/strict';
 const read=p=>readFileSync(p,'utf8');
+// Perform a REAL TypeScript/TSX syntax parse before source-string invariants.
+// A malformed unterminated comment in ModalPresentation previously swallowed
+// the native FixedModal function while all string-only checks still passed.
+let syntaxFileCount=0;
+function verifySyntaxDirectory(directory){
+ for(const entry of readdirSync(directory,{withFileTypes:true})){
+  const path=join(directory,entry.name);
+  if(entry.isDirectory()){verifySyntaxDirectory(path);continue;}
+  if(!entry.isFile()||!(/\.tsx?$/.test(entry.name)))continue;
+  const syntax=ts.createSourceFile(path,readFileSync(path,'utf8'),ts.ScriptTarget.Latest,true,
+   entry.name.endsWith('.tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
+  for(const issue of syntax.parseDiagnostics){
+   const location=syntax.getLineAndCharacterOfPosition(issue.start??0);
+   const details=ts.flattenDiagnosticMessageText(issue.messageText,' ');
+   throw new Error('TypeScript syntax invalid at '+path+':' +(location.line+1)+':'+(location.character+1)+' '+details);
+  }
+  syntaxFileCount+=1;
+ }
+}
+for(const dir of ['app','src','modules'])if(existsSync(dir))verifySyntaxDirectory(dir);
+console.log('PASS TypeScript/TSX syntax parsed '+syntaxFileCount+' app/src/modules files');
+
 const app=JSON.parse(read('app.json')).expo;
 const pkg=JSON.parse(read('package.json'));
 assert.deepEqual(app.platforms,['ios']);
