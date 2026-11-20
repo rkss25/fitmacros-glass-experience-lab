@@ -47,7 +47,7 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
  assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);

@@ -1,3 +1,5 @@
+> **21 NOV 2026 — CAP SUPERSEDED ONLY:** The user accepted the native, incremental line wrapping described below, then specifically requested **four visible rows**, internal scroll starting at row five, and a globally centered **No Results** state that does **not shift** as the editor height changes. The [four-line limit and stable empty-state corrective](IOS_QUICK_SEARCH_FOUR_LINE_CAP_AND_STABLE_EMPTY_2026_11_21.md) is the current source contract for row limits and empty-state scroll geometry. The historical five-line examples below are not the current cap; keep the rest of the approved native ownership and reflow unchanged.
+
 # Quick Search — native multiline geometry / single-row incremental growth
 
 **Date:** 21 November 2026  

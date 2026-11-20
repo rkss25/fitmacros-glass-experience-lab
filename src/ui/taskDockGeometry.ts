@@ -10,7 +10,7 @@ export function taskDockExtraSideInset(active:boolean):number{
 /** Inline Quick Search reserves the measured Plus/Ask hitboxes. The passive
  * text measure always uses this width, even while the visible editor occupies
  * a full-width row, so shrinking back never oscillates. Long drafts scroll
- * inside this SAME glass input beyond five lines, with no expand affordance.
+ * inside this SAME glass input after four visible lines, with no expand affordance.
  */
 /** One editor typography and inset contract, shared by the actual native
  * TextInput and the passive compact-width Text measure. Do not change one
@@ -50,7 +50,7 @@ export function quickSearchNeedsExpandedComposer(query:string,
  * Keep 2pt of baseline room without forcing a 44pt-tall editable region.
  */
 export const quickSearchInputMinHeight=30;
-export const quickSearchVisibleLineLimit=5;
+export const quickSearchVisibleLineLimit=4;
 export const quickSearchInputMaxHeight=quickSearchInputMinHeight+
  (quickSearchVisibleLineLimit-1)*quickSearchEditorMetrics.lineHeight;
 export function quickSearchInputGeometry(lines:readonly {height:number}[]):{
@@ -94,6 +94,14 @@ export function taskDockContentClearance(inputHeight:number,stacked=false):numbe
   quickSearchEditorMetrics.expandedActionGap;
  return taskDockScrollClearance+expandedHeight-compactHeight;
 }
+/** The global all-empty result is centered against a STABLE viewport reserve.
+ * It must not consume the live editor height, or the centered result shifts
+ * every time the user adds or deletes a line. Reserve the four-line maximum,
+ * while real populated results still use their live, adaptive clearance.
+ */
+export const taskDockEmptySearchClearance=
+ taskDockContentClearance(quickSearchInputMaxHeight,true);
+
 /** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
  * an independent, non-zero visual gap above the keyboard; the Shell's
  * HOME INDICATOR compensation cannot be subtracted from this gap.

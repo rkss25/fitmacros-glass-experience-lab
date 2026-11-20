@@ -209,14 +209,18 @@ assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&sear
  logFoodSource.includes('quickSearchExpandedTextWidth(composerWidth)')&&
  logFoodSource.includes('testID="quick-search-action-row"')&&
  logFoodSource.includes("composerStacked?{}:{position:'absolute'")&&
- logFoodSource.includes('paddingBottom:taskDockContentClearance(searchInputHeight,composerStacked)')&&
+ logFoodSource.includes('paddingBottom:allSearchSectionsEmpty?taskDockEmptySearchClearance:')&&
+ logFoodSource.includes('taskDockContentClearance(searchInputHeight,composerStacked)')&&
  !logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight')&&
  dockGeometrySource.includes('export function quickSearchInputGeometry(lines:')&&
  dockGeometrySource.includes('export function quickSearchCompactTextWidth(')&&
  dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
  dockGeometrySource.includes('export const quickSearchInputMinHeight=30')&&
- dockGeometrySource.includes('export const quickSearchVisibleLineLimit=5'),
- 'UIKit-backed Quick Search input is centered in the compact pill and gains one row for every native-text wrap');
+ dockGeometrySource.includes('export const quickSearchVisibleLineLimit=4')&&
+ dockGeometrySource.includes('export const taskDockEmptySearchClearance=')&&
+ dockGeometrySource.includes('taskDockContentClearance(quickSearchInputMaxHeight,true)')&&
+ logFoodSource.includes('...(allSearchSectionsEmpty?{flexGrow:1}:{})'),
+ 'UIKit-backed Quick Search centers compact text, grows to four visible lines, then scrolls; global empty results retain fixed centering');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
  dockGeometrySource.includes('fontSize:18,')&&
  dockGeometrySource.includes('lineHeight:26,')&&

@@ -45,7 +45,7 @@ test('both logging pages scroll underneath the floating dock with adequate botto
  const geometry=read('src/ui/taskDockGeometry.ts');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(log,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(log,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);

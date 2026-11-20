@@ -6,7 +6,7 @@ import {hasLogFoodSearchResults,logFoodSearchSections} from '../../src/domain/lo
 import {quickSearchCompactTextWidth,quickSearchEditorMetrics,quickSearchExpandedTextWidth,
  quickSearchInputGeometry,quickSearchInputMaxHeight,quickSearchInputMinHeight,
  quickSearchVisibleLineLimit,quickSearchNeedsExpandedComposer,
- taskDockContentClearance,taskDockScrollClearance,taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
+ taskDockContentClearance,taskDockEmptySearchClearance,taskDockScrollClearance,taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
 
 const read=(file:string)=>readFileSync(file,'utf8');
 const food:Food={
@@ -14,20 +14,21 @@ const food:Food={
  sourceUrl:'',barcode:null,per100:{calories:52,protein:0.3,carbohydrates:14,total_fat:0.2}
 };
 
-test('native multiline editor takes one line, then one extra row per actual wrapped line',()=>{
+test('native multiline editor grows one row at a time through four lines then scrolls',()=>{
  assert.equal(quickSearchEditorMetrics.fontSize,18);
  assert.equal(quickSearchEditorMetrics.lineHeight,26);
  assert.equal(quickSearchInputMinHeight,30,'compact native text frame is not 44pt tall');
- assert.equal(quickSearchInputMaxHeight,134);
- assert.equal(quickSearchVisibleLineLimit,5);
+ assert.equal(quickSearchInputMaxHeight,108);
+ assert.equal(quickSearchVisibleLineLimit,4);
  const lines=(n:number,h=26)=>Array.from({length:n},()=>({height:h}));
  assert.deepEqual(quickSearchInputGeometry([]),{height:30,scrollEnabled:false});
  assert.deepEqual(quickSearchInputGeometry(lines(1)),{height:30,scrollEnabled:false});
  assert.deepEqual(quickSearchInputGeometry(lines(2)),{height:56,scrollEnabled:false});
  assert.deepEqual(quickSearchInputGeometry(lines(3)),{height:82,scrollEnabled:false});
  assert.deepEqual(quickSearchInputGeometry(lines(4)),{height:108,scrollEnabled:false});
- assert.deepEqual(quickSearchInputGeometry(lines(5)),{height:134,scrollEnabled:false});
- assert.deepEqual(quickSearchInputGeometry(lines(6)),{height:134,scrollEnabled:true});
+ assert.deepEqual(quickSearchInputGeometry(lines(5)),{height:108,scrollEnabled:true},
+  'Fifth line scrolls inside the four-line editor instead of growing its glass');
+ assert.deepEqual(quickSearchInputGeometry(lines(6)),{height:108,scrollEnabled:true});
  assert.deepEqual(quickSearchInputGeometry(lines(3)),{height:82,scrollEnabled:false},
   'Backspace returns to three visible lines');
  assert.deepEqual(quickSearchInputGeometry(lines(1)),{height:30,scrollEnabled:false},
@@ -57,8 +58,17 @@ test('result scroll clearance reflects one full new action row and each native t
  assert.equal(taskDockContentClearance(30,true),taskDockScrollClearance+44);
  assert.equal(taskDockContentClearance(56,true),taskDockScrollClearance+70);
  assert.equal(taskDockContentClearance(82,true),taskDockScrollClearance+96);
- assert.equal(taskDockContentClearance(134,true),taskDockScrollClearance+148);
+ assert.equal(taskDockContentClearance(108,true),taskDockScrollClearance+122);
  assert.equal(taskDockContentClearance(30,false),taskDockScrollClearance);
+ assert.equal(taskDockEmptySearchClearance,taskDockScrollClearance+122,
+  'Empty search reserves the maximum four-line composer just once');
+ for(const actualHeight of [30,56,82,108]){
+  assert.equal(taskDockEmptySearchClearance,
+   taskDockContentClearance(quickSearchInputMaxHeight,true),
+   'The empty-state reserve never follows the current text height '+actualHeight);
+  assert.ok(taskDockEmptySearchClearance>=taskDockContentClearance(actualHeight,true),
+   'No empty-state overlap even at the longest four-line draft');
+ }
  assert.equal(taskDockKeyboardPadding(),16);
 });
 
@@ -74,6 +84,9 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  const shared=read('src/ui/SharedList.tsx');
  assert.match(page,/const allSearchSectionsEmpty=!!query\.trim\(\)&&!hasLogFoodSearchResults\(sections\)/);
  assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
+ assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(page,/\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)/);
+ assert.match(read('src/ui/taskDockGeometry.ts'),/export const taskDockEmptySearchClearance=\s*taskDockContentClearance\(quickSearchInputMaxHeight,true\)/);
  assert.match(page,/sections\.map\(section=><View key=\{section\.key\}/);
  assert.match(shared,/export function ListSearchEmptyState/);
  assert.match(shared,/testID="shared-list-search-empty-state"/);
@@ -106,7 +119,7 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.match(page,/submitBehavior="blurAndSubmit"/);
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
- assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);

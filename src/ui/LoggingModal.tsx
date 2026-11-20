@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -389,7 +389,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>:
      <ShellContentScrollView testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockContentClearance(searchInputHeight,composerStacked),
+      contentContainerStyle={{gap:sectionStackGap,
+       // Empty-state centering uses a fixed four-line reserve. Populated
+       // results alone follow the actual growing input height.
+       paddingBottom:allSearchSectionsEmpty?taskDockEmptySearchClearance:
+        taskDockContentClearance(searchInputHeight,composerStacked),
        ...(allSearchSectionsEmpty?{flexGrow:1}:{})}}>
       {allSearchSectionsEmpty?
        <ListSearchEmptyState title="No Results Found"
