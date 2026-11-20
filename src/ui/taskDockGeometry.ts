@@ -12,6 +12,19 @@ export function taskDockExtraSideInset(active:boolean):number{
  * a full-width row, so shrinking back never oscillates. Long drafts scroll
  * inside this SAME glass input beyond five lines, with no expand affordance.
  */
+/** One editor typography and inset contract, shared by the actual native
+ * TextInput and the passive compact-width Text measure. Do not change one
+ * without the other or the wrap threshold and visible text will disagree.
+ */
+export const quickSearchEditorMetrics={
+ fontSize:18,
+ lineHeight:26,
+ compactVerticalInset:spacing.hair,
+ expandedTopInset:spacing.sm,
+ expandedBottomInset:spacing.hair,
+ expandedHorizontalInset:spacing.md,
+ expandedActionGap:spacing.sm
+} as const;
 export const quickSearchLeadingActionWidth=44;
 export const quickSearchComposerInset=4;
 export function quickSearchCompactTextWidth(composerWidth:number,trailingWidth:number):number{
@@ -47,9 +60,14 @@ export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;
  * buttons move beneath the field, include that row and the added text height.
  */
 export function taskDockContentClearance(inputHeight:number,stacked=false):number{
- // Expanded composer keeps the same field above a 44pt action row.
- return taskDockScrollClearance+(stacked?quickSearchLeadingActionWidth:0)+
-  (stacked?quickSearchInputHeight(inputHeight)-quickSearchInputMinHeight:0);
+ if(!stacked)return taskDockScrollClearance;
+ // The expanded glass has its own writing-area insets and a gap before the
+ // action row. Account for its FULL physical height above the result list.
+ const compactHeight=quickSearchInputMinHeight+2*quickSearchEditorMetrics.compactVerticalInset;
+ const expandedHeight=quickSearchInputHeight(inputHeight)+quickSearchLeadingActionWidth+
+  quickSearchEditorMetrics.expandedTopInset+quickSearchEditorMetrics.expandedBottomInset+
+  quickSearchEditorMetrics.expandedActionGap;
+ return taskDockScrollClearance+expandedHeight-compactHeight;
 }
 /** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
  * an independent, non-zero visual gap above the keyboard; the Shell's

@@ -1,3 +1,5 @@
+> **21 November 2026 — typography/inner alignment corrective:** The two-row reflow described below worked on the user's actual iPhone, but the first shipped visual still used an undersized 15pt text field nearly flush against the top curve. The newer [shared typography and spacing correction](IOS_QUICK_SEARCH_EDITOR_TYPOGRAPHY_SPACING_2026_11_21.md) supersedes its *inner text geometry only*, using 18pt/26pt matching text and wrap measurement plus spacing that preserves the bottom button alignment. Preserve the two-row behavior described here; do not interpret this as approval of the previous typography.
+
 # Quick Search composer reflow — actual full-width writing area
 
 **Date:** 21 November 2026  

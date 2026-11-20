@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import type {Food} from '../../src/domain/types';
 import {hasLogFoodSearchResults,logFoodSearchSections} from '../../src/domain/logFoodDiscovery';
-import {quickSearchCompactTextWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,
+import {quickSearchCompactTextWidth,quickSearchEditorMetrics,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,
  taskDockContentClearance,taskDockScrollClearance,taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
 
 const read=(file:string)=>readFileSync(file,'utf8');
@@ -15,6 +15,11 @@ const food:Food={
 test('Quick Search input grows and shrinks with measured text while remaining inside a bounded floating dock',()=>{
  assert.equal(quickSearchInputMinHeight,44);
  assert.equal(quickSearchInputMaxHeight,132);
+ assert.deepEqual(quickSearchEditorMetrics,{
+  fontSize:18,lineHeight:26,compactVerticalInset:2,
+  expandedTopInset:8,expandedBottomInset:2,
+  expandedHorizontalInset:12,expandedActionGap:8
+ });
  assert.equal(quickSearchInputHeight(0),44);
  assert.equal(quickSearchInputHeight(36),44);
  assert.equal(quickSearchInputHeight(73.1),74);
@@ -24,9 +29,9 @@ test('Quick Search input grows and shrinks with measured text while remaining in
  assert.equal(quickSearchInputHeight(NaN),44);
  assert.equal(taskDockContentClearance(44),taskDockScrollClearance);
  assert.equal(taskDockContentClearance(80),taskDockScrollClearance,'Compact mode keeps its original clearance');
- assert.equal(taskDockContentClearance(44,true),taskDockScrollClearance+44);
- assert.equal(taskDockContentClearance(80,true),taskDockScrollClearance+80);
- assert.equal(taskDockContentClearance(132,true),taskDockScrollClearance+132);
+ assert.equal(taskDockContentClearance(44,true),taskDockScrollClearance+58);
+ assert.equal(taskDockContentClearance(80,true),taskDockScrollClearance+94);
+ assert.equal(taskDockContentClearance(132,true),taskDockScrollClearance+146);
  assert.equal(taskDockContentClearance(44,false),taskDockScrollClearance,'Deleting back into compact mode reclaims the extra row');
  assert.equal(quickSearchCompactTextWidth(300,44),196);
  assert.equal(quickSearchCompactTextWidth(300,80),160);
@@ -77,14 +82,23 @@ test('one TextInput reflows from compact inline to full-width row above controls
  assert.match(page,/onContentSizeChange=\{event=>setSearchInputHeight\(previous=>/);
  assert.match(page,/const next=quickSearchInputHeight\(event\.nativeEvent\.contentSize\.height\)/);
  assert.match(page,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
+ assert.match(page,/paddingTop:composerStacked\?quickSearchEditorMetrics\.expandedTopInset:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(page,/paddingBottom:composerStacked\?quickSearchEditorMetrics\.expandedBottomInset:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(page,/marginBottom:composerStacked\?quickSearchEditorMetrics\.expandedActionGap:0/);
+ assert.match(page,/color:colors\.ink,fontSize:quickSearchEditorMetrics\.fontSize,/);
+ assert.match(page,/lineHeight:quickSearchEditorMetrics\.lineHeight,paddingVertical:0/);
+ assert.match(page,/style=\{\{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics\.fontSize,/);
+ assert.match(page,/lineHeight:quickSearchEditorMetrics\.lineHeight,color:colors\.ink/);
+ assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);
+
  assert.match(page,/const composerStacked=query\.length>0&&compactTextWraps/);
  assert.match(page,/const compactMeasureWidth=quickSearchCompactTextWidth\(composerWidth,trailingActionWidth\)/);
  assert.match(page,/onTextLayout=\{event=>\{/);
  assert.match(page,/quickSearchNeedsExpandedComposer\(query,event\.nativeEvent\.lines,compactMeasureWidth\)/);
  assert.match(page,/testID="quick-search-action-row"/);
  assert.match(page,/composerStacked\?\{\}:\{position:'absolute'/);
- assert.match(page,/paddingLeft:composerStacked\?spacing\.md:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
- assert.match(page,/paddingRight:composerStacked\?spacing\.md:Math\.max\(44,trailingActionWidth\)\+quickSearchComposerInset/);
+ assert.match(page,/paddingLeft:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
+ assert.match(page,/paddingRight:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:Math\.max\(44,trailingActionWidth\)\+quickSearchComposerInset/);
  assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
  assert.match(page,/submitBehavior="blurAndSubmit"/);
  assert.match(page,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);

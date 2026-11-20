@@ -213,6 +213,16 @@ assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&sear
  dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
  dockGeometrySource.includes('export const quickSearchInputMaxHeight=132'),
  'Quick Search changes from compact line to full-width text ABOVE actions, then shrinks without remounting');
+assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
+ dockGeometrySource.includes('fontSize:18,')&&
+ dockGeometrySource.includes('lineHeight:26,')&&
+ logFoodSource.includes('style={{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,')&&
+ logFoodSource.includes('color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,')&&
+ logFoodSource.includes('paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset')&&
+ logFoodSource.includes('paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset')&&
+ logFoodSource.includes('marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0')&&
+ dockGeometrySource.includes('const expandedHeight=quickSearchInputHeight(inputHeight)+quickSearchLeadingActionWidth+'),
+ 'Expanded Quick Search uses readable typography, identical wrap metrics, proper glass insets and accurate scroll clearance');
 assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
  logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
  listEmptySource.includes('export function ListSearchEmptyState')&&

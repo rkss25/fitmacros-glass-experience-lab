@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -435,7 +435,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        }}
        style={{flex:1,minHeight:controlSizes.confirmation,
         borderRadius:controlSizes.confirmation/2,paddingHorizontal:quickSearchComposerInset,
-        paddingVertical:2}}>
+        paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset,
+        paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset}}>
        {/* Measure ALWAYS at the compact text width, including while expanded,
            so deleting text collapses reliably and never oscillates.
            This is passive text, NOT another editor or tappable surface. */}
@@ -446,7 +447,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          <Text onTextLayout={event=>{
           const next=quickSearchNeedsExpandedComposer(query,event.nativeEvent.lines,compactMeasureWidth);
           setCompactTextWraps(previous=>previous===next?previous:next);
-         }} style={{width:compactMeasureWidth,fontSize:15,lineHeight:21,color:colors.ink}}>{query}</Text>
+         }} style={{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,
+          lineHeight:quickSearchEditorMetrics.lineHeight,color:colors.ink}}>{query}</Text>
         </View>:null}
        <TextInput testID="food-quick-search-input"
         accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
@@ -462,9 +464,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         submitBehavior="blurAndSubmit" autoCapitalize="none" returnKeyType="search"
         textAlignVertical={composerStacked?'top':'center'}
         style={{width:'100%',minWidth:0,height:composerStacked?searchInputHeight:quickSearchInputMinHeight,
-         paddingLeft:composerStacked?spacing.md:quickSearchLeadingActionWidth+quickSearchComposerInset,
-         paddingRight:composerStacked?spacing.md:Math.max(44,trailingActionWidth)+quickSearchComposerInset,
-         color:colors.ink,fontSize:15,lineHeight:21,paddingVertical:0,
+         paddingLeft:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:quickSearchLeadingActionWidth+quickSearchComposerInset,
+         paddingRight:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:Math.max(44,trailingActionWidth)+quickSearchComposerInset,
+         marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0,
+         color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,
+         lineHeight:quickSearchEditorMetrics.lineHeight,paddingVertical:0,
          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
        <View pointerEvents="box-none" testID="quick-search-action-row"
         style={{height:quickSearchLeadingActionWidth,flexDirection:'row',
