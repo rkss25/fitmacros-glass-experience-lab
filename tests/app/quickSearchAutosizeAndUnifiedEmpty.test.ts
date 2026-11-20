@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import type {Food} from '../../src/domain/types';
 import {hasLogFoodSearchResults,logFoodSearchSections} from '../../src/domain/logFoodDiscovery';
-import {quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,
+import {quickSearchCompactTextWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,
  taskDockContentClearance,taskDockScrollClearance,taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
 
 const read=(file:string)=>readFileSync(file,'utf8');
@@ -23,10 +23,30 @@ test('Quick Search input grows and shrinks with measured text while remaining in
  assert.equal(quickSearchInputHeight(60),60,'Deleting text contracts the same composer');
  assert.equal(quickSearchInputHeight(NaN),44);
  assert.equal(taskDockContentClearance(44),taskDockScrollClearance);
- assert.equal(taskDockContentClearance(80),taskDockScrollClearance+36);
- assert.equal(taskDockContentClearance(132),taskDockScrollClearance+88);
- assert.equal(taskDockContentClearance(44),taskDockScrollClearance,'Results regain space on deletion');
+ assert.equal(taskDockContentClearance(80),taskDockScrollClearance,'Compact mode keeps its original clearance');
+ assert.equal(taskDockContentClearance(44,true),taskDockScrollClearance+44);
+ assert.equal(taskDockContentClearance(80,true),taskDockScrollClearance+80);
+ assert.equal(taskDockContentClearance(132,true),taskDockScrollClearance+132);
+ assert.equal(taskDockContentClearance(44,false),taskDockScrollClearance,'Deleting back into compact mode reclaims the extra row');
+ assert.equal(quickSearchCompactTextWidth(300,44),196);
+ assert.equal(quickSearchCompactTextWidth(300,80),160);
+ assert.equal(quickSearchCompactTextWidth(0,80),0);
  assert.equal(taskDockKeyboardPadding(),16,'Existing keyboard clearance must not change');
+});
+
+test('compact-width wrapping triggers two-row layout, deletion returns one row without hysteresis',()=>{
+ const width=quickSearchCompactTextWidth(300,80);
+ assert.equal(width,160);
+ assert.equal(quickSearchNeedsExpandedComposer('',[],width),false);
+ assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],width),false);
+ assert.equal(quickSearchNeedsExpandedComposer('Very long food name',[{width:90},{width:120}],width),true);
+ assert.equal(quickSearchNeedsExpandedComposer('Long unbrokenword',[{width:180}],width),true,
+  'A single unbreakable line that exceeds the available width also expands');
+ assert.equal(quickSearchNeedsExpandedComposer('apple\npie',[{width:42}],width),true);
+ assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],width),false,
+  'Deleting to fit the ORIGINAL inline width collapses');
+ assert.equal(quickSearchNeedsExpandedComposer('Long', [{width:200}], 0),false,
+  'A not-yet-measured screen never forces a false expansion');
 });
 
 test('Only a complete no-match search uses one shared centered unboxed empty state',()=>{
@@ -48,24 +68,33 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  assert.doesNotMatch(shared.slice(shared.indexOf('export function ListSearchEmptyState'),shared.indexOf('/** Native-like centered empty content')),/<ListGroup|backgroundColor|onCreate/);
 });
 
-test('one multiline TextInput controls dock height without an expansion button or alternate search component',()=>{
+test('one TextInput reflows from compact inline to full-width row above controls without losing identity',()=>{
  const page=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.equal((page.match(/testID="food-quick-search-input"/g)||[]).length,1);
  assert.equal((page.match(/testID="quick-add-dock"/g)||[]).length,1);
- assert.match(page,/multiline scrollEnabled=\{searchInputHeight>=quickSearchInputMaxHeight\}/);
+ assert.match(page,/multiline scrollEnabled=\{composerStacked&&searchInputHeight>=quickSearchInputMaxHeight\}/);
  assert.match(page,/onContentSizeChange=\{event=>setSearchInputHeight\(previous=>/);
  assert.match(page,/const next=quickSearchInputHeight\(event\.nativeEvent\.contentSize\.height\)/);
- assert.match(page,/height:searchInputHeight,color:colors\.ink/);
+ assert.match(page,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
+ assert.match(page,/const composerStacked=query\.length>0&&compactTextWraps/);
+ assert.match(page,/const compactMeasureWidth=quickSearchCompactTextWidth\(composerWidth,trailingActionWidth\)/);
+ assert.match(page,/onTextLayout=\{event=>\{/);
+ assert.match(page,/quickSearchNeedsExpandedComposer\(query,event\.nativeEvent\.lines,compactMeasureWidth\)/);
+ assert.match(page,/testID="quick-search-action-row"/);
+ assert.match(page,/composerStacked\?\{\}:\{position:'absolute'/);
+ assert.match(page,/paddingLeft:composerStacked\?spacing\.md:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
+ assert.match(page,/paddingRight:composerStacked\?spacing\.md:Math\.max\(44,trailingActionWidth\)\+quickSearchComposerInset/);
+ assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
  assert.match(page,/submitBehavior="blurAndSubmit"/);
  assert.match(page,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
  assert.match(page,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end'/);
  assert.doesNotMatch(page,/height:44,color:colors\.ink/);
  assert.doesNotMatch(page,/label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
- assert.match(page,/setQuery\(''\);setSearchInputHeight\(quickSearchInputMinHeight\)/);
+ assert.match(page,/setQuery\(''\);setCompactTextWraps\(false\);setSearchInputHeight\(quickSearchInputMinHeight\)/);
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
- assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight\)/);
+ assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|GlassSurface/);

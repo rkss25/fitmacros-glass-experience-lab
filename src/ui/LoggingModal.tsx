@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -104,6 +104,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState('');
  const [searchInputHeight,setSearchInputHeight]=useState(quickSearchInputMinHeight);
+ const [composerWidth,setComposerWidth]=useState(0);
+ const [trailingActionWidth,setTrailingActionWidth]=useState(44);
+ const [compactTextWraps,setCompactTextWraps]=useState(false);
  const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
  const reviewBaseline=useRef<{meal:Meal;portions:string[]}>({meal:'Breakfast',portions:[]});
  const reviewReturn=useRef<'suggestions'|'search'>('suggestions');
@@ -129,7 +132,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const resetSearch=()=>{
   Keyboard.dismiss();
-  setInputFocused(false);setQuery('');setSearchInputHeight(quickSearchInputMinHeight);setScreen('suggestions');setMessage('');
+  setInputFocused(false);setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setScreen('suggestions');setMessage('');
  };
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
@@ -158,6 +161,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const sections=useMemo(()=>logFoodSearchSections(query,foodCatalog,userFoods,
   recipeFoods,mealFoods,recentRows),[query,userFoods,recipeFoods,mealFoods,recentRows]);
  const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
+ const composerStacked=query.length>0&&compactTextWraps;
+ const compactMeasureWidth=quickSearchCompactTextWidth(composerWidth,trailingActionWidth);
  const closeVoice=useCallback(()=>{
   stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
@@ -186,7 +191,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
-  setScreen('suggestions');setQuery('');setSearchInputHeight(quickSearchInputMinHeight);setExpanded({});setItems([]);setGrams([]);
+  setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setExpanded({});setItems([]);setGrams([]);
   reviewBaseline.current={meal:input.meal??fallbackMeal(),portions:[]};
   reviewReturn.current='suggestions';
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
@@ -202,7 +207,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(pathname==='/log')resetDraft();
  },[pathname,resetDraft]);
  const setSearchQuery=useCallback((value:string)=>{
-  setQuery(value);setScreen('search');setExpanded({});setMessage('');
+  setQuery(value);if(!value.length)setCompactTextWraps(false);
+  setScreen('search');setExpanded({});setMessage('');
  },[]);
  const enterReview=(parts:ResolvedFood[],portions:string[],from:'suggestions'|'search',
   activate=true)=>{
@@ -380,7 +386,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>:
      <ShellContentScrollView testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockContentClearance(searchInputHeight),
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockContentClearance(searchInputHeight,composerStacked),
        ...(allSearchSectionsEmpty?{flexGrow:1}:{})}}>
       {allSearchSectionsEmpty?
        <ListSearchEmptyState title="No Results Found"
@@ -419,20 +425,29 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      }}>
      <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
-      {/* Two real native glass surfaces only; no surrounding bordered dock. */}
+      {/* One genuine glass shell and ONE persistent TextInput. When compact
+           text no longer fits beside Plus and Ask/Mic, it becomes a full-width
+           writing row ABOVE the same controls, without an expand button. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
+       onLayout={event=>{
+        const width=Math.round(event.nativeEvent.layout.width);
+        setComposerWidth(previous=>previous===width?previous:width);
+       }}
        style={{flex:1,minHeight:controlSizes.confirmation,
-        borderRadius:controlSizes.confirmation/2,flexDirection:'row',alignItems:'flex-end',
-        paddingHorizontal:4,paddingVertical:2}}>
-       <NativeActionMenu items={[
-        {id:'photo',title:'Take Photo',image:'camera',onPress:openCamera},
-        {id:'library',title:'Choose From Photo Library',image:'photo.on.rectangle',onPress:choosePhoto}
-       ]}>
-        <View accessible accessibilityRole="button" accessibilityLabel="Photo and library options"
-         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-         <Plus size={25} strokeWidth={2.15} color={colors.ink}/>
-        </View>
-       </NativeActionMenu>
+        borderRadius:controlSizes.confirmation/2,paddingHorizontal:quickSearchComposerInset,
+        paddingVertical:2}}>
+       {/* Measure ALWAYS at the compact text width, including while expanded,
+           so deleting text collapses reliably and never oscillates.
+           This is passive text, NOT another editor or tappable surface. */}
+       {query.length>0&&compactMeasureWidth>0?
+        <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+         importantForAccessibility="no-hide-descendants"
+         style={{position:'absolute',top:0,left:0,opacity:0}}>
+         <Text onTextLayout={event=>{
+          const next=quickSearchNeedsExpandedComposer(query,event.nativeEvent.lines,compactMeasureWidth);
+          setCompactTextWraps(previous=>previous===next?previous:next);
+         }} style={{width:compactMeasureWidth,fontSize:15,lineHeight:21,color:colors.ink}}>{query}</Text>
+        </View>:null}
        <TextInput testID="food-quick-search-input"
         accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
         placeholderTextColor={colors.muted} value={query}
@@ -443,24 +458,46 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          const next=quickSearchInputHeight(event.nativeEvent.contentSize.height);
          return previous===next?previous:next;
         })}
-        multiline scrollEnabled={searchInputHeight>=quickSearchInputMaxHeight}
+        multiline scrollEnabled={composerStacked&&searchInputHeight>=quickSearchInputMaxHeight}
         submitBehavior="blurAndSubmit" autoCapitalize="none" returnKeyType="search"
-        textAlignVertical={searchInputHeight>quickSearchInputMinHeight?'top':'center'}
-        style={{flex:1,minWidth:0,height:searchInputHeight,color:colors.ink,
-         fontSize:15,lineHeight:21,paddingVertical:0,
+        textAlignVertical={composerStacked?'top':'center'}
+        style={{width:'100%',minWidth:0,height:composerStacked?searchInputHeight:quickSearchInputMinHeight,
+         paddingLeft:composerStacked?spacing.md:quickSearchLeadingActionWidth+quickSearchComposerInset,
+         paddingRight:composerStacked?spacing.md:Math.max(44,trailingActionWidth)+quickSearchComposerInset,
+         color:colors.ink,fontSize:15,lineHeight:21,paddingVertical:0,
          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
-       {query.trim()?
-        <MatteAction testID="food-quick-ask" kind="accent" feedback="darken" immediate
-         label="Ask to interpret locally" onPress={interpret}
-         style={{borderRadius:17,paddingHorizontal:12,minHeight:34,
-          justifyContent:'center',flexDirection:'row',alignItems:'center',gap:5,marginRight:4}}>
-         <Sparkles size={14} color="#FFFFFF"/>
-         <Text style={{fontSize:13,fontWeight:'600',color:'#FFFFFF'}}>Ask</Text>
-        </MatteAction>:
-        <FlatIconAction label="Voice Log" onPress={openVoice}
-         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-         <Mic size={22} color={colors.ink}/>
-        </FlatIconAction>}
+       <View pointerEvents="box-none" testID="quick-search-action-row"
+        style={{height:quickSearchLeadingActionWidth,flexDirection:'row',
+         alignItems:'center',justifyContent:'space-between',
+         ...(composerStacked?{}:{position:'absolute',
+          left:quickSearchComposerInset,right:quickSearchComposerInset,bottom:2})}}>
+        <NativeActionMenu items={[
+         {id:'photo',title:'Take Photo',image:'camera',onPress:openCamera},
+         {id:'library',title:'Choose From Photo Library',image:'photo.on.rectangle',onPress:choosePhoto}
+        ]}>
+         <View accessible accessibilityRole="button" accessibilityLabel="Photo and library options"
+          style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+          <Plus size={25} strokeWidth={2.15} color={colors.ink}/>
+         </View>
+        </NativeActionMenu>
+        <View onLayout={event=>{
+         const width=Math.ceil(event.nativeEvent.layout.width);
+         setTrailingActionWidth(previous=>previous===width?previous:width);
+        }}>
+         {query.trim()?
+          <MatteAction testID="food-quick-ask" kind="accent" feedback="darken" immediate
+           label="Ask to interpret locally" onPress={interpret}
+           style={{borderRadius:17,paddingHorizontal:12,minHeight:34,
+            justifyContent:'center',flexDirection:'row',alignItems:'center',gap:5,marginRight:4}}>
+           <Sparkles size={14} color="#FFFFFF"/>
+           <Text style={{fontSize:13,fontWeight:'600',color:'#FFFFFF'}}>Ask</Text>
+          </MatteAction>:
+          <FlatIconAction label="Voice Log" onPress={openVoice}
+           style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+           <Mic size={22} color={colors.ink}/>
+          </FlatIconAction>}
+        </View>
+       </View>
       </GlassSurface>
       {inputFocused||screen==='search'?
        <SystemGlassAction size={controlSizes.confirmation}

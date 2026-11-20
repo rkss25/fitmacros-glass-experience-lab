@@ -39,11 +39,15 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.doesNotMatch(dock,/setTimeout|requestAnimationFrame|requestIdleCallback|Animated\.|transform:|opacity:|backgroundColor|borderWidth/);
  assert.equal((page.match(/<BottomTaskDockTransition /g)||[]).length,1);
  const dockChild=page.slice(page.indexOf('<BottomTaskDockTransition '),page.indexOf('</BottomTaskDockTransition>'));
- assert.doesNotMatch(dockChild,/position:'absolute'|backgroundColor|borderWidth|shadowOpacity/);
+ // The compact action controls may overlay their RESERVED input padding
+ // inside the ONE original GlassSurface; they never create a second dock.
+ assert.doesNotMatch(dockChild,/backgroundColor|borderWidth|shadowOpacity/);
+ assert.match(dockChild,/testID="quick-search-action-row"/);
+ assert.equal((dockChild.match(/<GlassSurface variant="floating"/g)||[]).length,1);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight\)/);
+ assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
  assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);

@@ -201,13 +201,18 @@ const logFoodSource=read('src/ui/LoggingModal.tsx');
 const dockGeometrySource=read('src/ui/taskDockGeometry.ts');
 const listEmptySource=read('src/ui/SharedList.tsx');
 const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
-assert.ok(logFoodSource.includes('multiline scrollEnabled={searchInputHeight>=quickSearchInputMaxHeight}')&&
+assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&searchInputHeight>=quickSearchInputMaxHeight}')&&
  logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight(previous=>')&&
- logFoodSource.includes('height:searchInputHeight,color:colors.ink')&&
- logFoodSource.includes("alignItems:'flex-end'")&&
- dockGeometrySource.includes('export function quickSearchInputHeight(contentHeight:number)')&&
+ logFoodSource.includes('height:composerStacked?searchInputHeight:quickSearchInputMinHeight')&&
+ logFoodSource.includes('onTextLayout={event=>')&&
+ logFoodSource.includes('quickSearchCompactTextWidth(composerWidth,trailingActionWidth)')&&
+ logFoodSource.includes('testID="quick-search-action-row"')&&
+ logFoodSource.includes("composerStacked?{}:{position:'absolute'")&&
+ logFoodSource.includes('paddingBottom:taskDockContentClearance(searchInputHeight,composerStacked)')&&
+ dockGeometrySource.includes('export function quickSearchCompactTextWidth(')&&
+ dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
  dockGeometrySource.includes('export const quickSearchInputMaxHeight=132'),
- 'Single Quick Search glass input grows and contracts without a second field or expand button');
+ 'Quick Search changes from compact line to full-width text ABOVE actions, then shrinks without remounting');
 assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
  logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
  listEmptySource.includes('export function ListSearchEmptyState')&&

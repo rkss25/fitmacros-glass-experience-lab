@@ -40,14 +40,14 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  const screen=read('src/ui/LogFoodScreen.tsx');
  const content=read('src/ui/LoggingModal.tsx');
  assert.match(tabs,/listeners=\{\{tabPress:\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,true\)\}\}/);
- assert.match(tabs,/setBottomTaskTabHidden\(logSearchEntryToken,fullScreenFoodSearch\)/);
+ assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
  assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
- assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
+ assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
  assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
   /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
@@ -55,6 +55,8 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
  assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(content,/testID="quick-add-dock"/);
- assert.doesNotMatch(content,/position:'absolute'|bottom:\d+,\s*position:'absolute'/);
+ assert.match(content,/testID="quick-search-action-row"/);
+ assert.match(content,/composerStacked\?\{\}:\{position:'absolute'/);
+ assert.doesNotMatch(content,/bottom:\d+,\s*position:'absolute'/);
  assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);
 });

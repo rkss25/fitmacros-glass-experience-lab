@@ -1,3 +1,5 @@
+> **Superseded composition detail, 21 November 2026:** The height-only implementation described below did NOT provide the user-requested full-width writing row; it kept the input squeezed beside Plus and Ask. Its all-source empty result handler remains approved and intact. The accepted corrective source candidate is documented at [Quick Search composer reflow](IOS_QUICK_SEARCH_COMPOSER_REFLOW_CORRECTIVE_2026_11_21.md). Consult that document for the current auto-reflow, measurement and scroll-clearance contract. This note preserves the original implementation history rather than silently rewriting it.
+
 # Quick Search — auto-growing composer + one global no-results state
 
 **Date:** 20 November 2026  
