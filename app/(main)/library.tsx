@@ -8,7 +8,7 @@ import type {PersonalKind,PersonalSelection} from '../../src/ui/PersonalLibraryE
 import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost';
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
 import {ListGroup,ListRow} from '../../src/ui/SharedList';
-import {colors,spacing,sectionStackGap} from '../../src/ui/tokens';
+import {colors,spacing,sectionHeading,sectionStackGap} from '../../src/ui/tokens';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 
 const sections=personalLibraryKinds;
@@ -45,7 +45,9 @@ export default function Library(){
     })}
    </ListGroup>
    <View style={{gap:spacing.xs}}>
-    <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Recently Added</Text>
+    <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
+     <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Recently Added</Text>
+    </View>
     <ListGroup>
      {visibleItems.length?visibleItems.map((item,index)=><ListRow index={index}
       key={item.id} label={item.name}

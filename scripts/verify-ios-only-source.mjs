@@ -237,6 +237,19 @@ assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!
  logDiscoverySource.includes('return sections.some(section=>section.items.length>0)'),
  'Only completely empty multi-source searches show one centered shared no-results state');
 
+// Library home must adopt the SAME heading rhythm as Logs and Log Food,
+// while keeping its first grouped menu first beneath the existing Shell.
+const libraryHome=read('app/(main)/library.tsx');
+const sharedSectionTokens=read('src/ui/tokens.ts');
+assert.ok(sharedSectionTokens.includes('export const sectionStackGap=14')&&
+ sharedSectionTokens.includes("export const sectionHeading={minHeight:44,fontSize:18,fontWeight:'500' as const}")&&
+ libraryHome.includes("import {colors,spacing,sectionHeading,sectionStackGap} from '../../src/ui/tokens'")&&
+ libraryHome.includes('<View style={{gap:sectionStackGap}}>\n   <ListGroup>')&&
+ libraryHome.includes("<View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>")&&
+ libraryHome.includes("<Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Recently Added</Text>")&&
+ libraryHome.includes('<View style={{gap:spacing.xs}}>'),
+ 'Library Recently Added must share the Logs 44pt centered heading with 14pt outer and 4pt inner spacing');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

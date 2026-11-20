@@ -41,10 +41,16 @@ test('Shared outer section rhythm across Log Food, Library, Insights and setting
   'Favorites, Recents, Search and page-two categories must use Logs 44pt section headings');
  assert.equal((quick.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);
  const library=source('app/(main)/library.tsx');
- assert.match(library,/gap:sectionStackGap/);
+ assert.match(library,/import \{colors,spacing,sectionHeading,sectionStackGap\} from '\.\.\/\.\.\/src\/ui\/tokens'/);
+ assert.match(library,/<View style=\{\{gap:sectionStackGap\}\}>\s*<ListGroup>/,
+  'The first Library menu remains the first group beneath the shared Shell header');
  assert.match(library,/<Shell active="\/library"/);
  assert.doesNotMatch(library,/<NativeGroupedList|scrollContent=\{!native\}/);
- assert.match(library,/gap:spacing\.xs/);
+ assert.match(library,/<View style=\{\{gap:spacing\.xs\}\}>\s*<View style=\{\{minHeight:sectionHeading\.minHeight,justifyContent:'center'\}\}>\s*<Text style=\{\{fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight,color:colors\.ink\}\}>Recently Added<\/Text>/,
+  'Library Recently Added uses exactly the canonical Logs 44pt heading rhythm with 4pt internal gap');
+ assert.equal((library.match(/minHeight:sectionHeading\.minHeight/g)||[]).length,1,
+  'Only the headed Recently Added section needs the standard heading wrapper');
+ assert.doesNotMatch(library,/marginTop:-|paddingTop:-|paddingBottom:-/);
  const more=source('src/ui/MoreSheetContent.tsx');
  const settings=source('src/ui/SettingsPage.tsx');
  const notifications=source('app/notifications.tsx');
