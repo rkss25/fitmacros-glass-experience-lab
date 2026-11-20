@@ -2,11 +2,12 @@ import React from 'react';
 import {Text,View,type ViewStyle} from 'react-native';
 import {ChevronRight,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
-import {cardFillForAppearance,colors,flatCardSurface,radii,spacing,textRoles} from './tokens';
+import {cardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
 import {useAppearance} from './appearance';
 
-/** Canonical group silhouette and separators for Library, Settings and
- * manager-style lists. Density and controls vary without changing row anatomy. */
+/** Canonical grouped silhouette and separators for Library, Settings and
+ * manager-style lists. Page-menu rows use one shared minimum geometry;
+ * richer approved contents can grow without a competing density variant. */
 export function ListGroup({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  const {isDark}=useAppearance();
  // Derive directly from context; a previously painted light card must
@@ -23,21 +24,21 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
   <ListGroup>{children}</ListGroup>
  </View>;
 }
-export function sharedListRowStyle(index:number,density:'regular'|'compact'='regular'):ViewStyle{
- return {minHeight:density==='compact'?58:74,paddingHorizontal:16,
-  paddingVertical:density==='compact'?10:13,
+export function sharedListRowStyle(index:number):ViewStyle{
+ return {minHeight:groupedMenuRow.minHeight,paddingHorizontal:groupedMenuRow.horizontalInset,
+  paddingVertical:groupedMenuRow.verticalInset,
   borderTopWidth:index===0?0:1,borderTopColor:colors.line,
-  flexDirection:'row',alignItems:'center',gap:13};
+  flexDirection:'row',alignItems:'center',gap:groupedMenuRow.contentGap};
 }
 export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
- trailing,density='regular',testID}:{
+ trailing,testID}:{
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
- onPress:()=>void;trailing?:React.ReactNode|false;density?:'regular'|'compact';testID?:string;
+ onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;
 }){
  return <MatteAction grouped label={label} kind="row" feedback="darken"
-  testID={testID} onPress={onPress} style={sharedListRowStyle(index,density)}>
-  {Icon&&<Icon size={23} color={iconColor??colors.accent}/>}
-  <View style={{flex:1,minWidth:0,gap:3}}>
+  testID={testID} onPress={onPress} style={sharedListRowStyle(index)}>
+  {Icon&&<Icon size={groupedMenuRow.iconSize} color={iconColor??colors.accent}/>}
+  <View style={{flex:1,minWidth:0,gap:groupedMenuRow.labelGap}}>
    <Text numberOfLines={1} style={{...textRoles.pageRowLabel,color:colors.ink}}>{label}</Text>
    {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
@@ -55,7 +56,7 @@ export function ListContentRow({index,label,onPress,children,testID}:{
 }){
  return <MatteAction grouped label={label} kind="row" feedback="darken"
   immediate onPress={onPress} testID={testID} style={{
-   ...sharedListRowStyle(index,'compact'),width:'100%',gap:0,paddingVertical:8
+   ...sharedListRowStyle(index),width:'100%',gap:0
   }}>
   <View style={{flex:1,minWidth:0}}>{children}</View>
  </MatteAction>;
@@ -65,7 +66,7 @@ export function ListContentRow({index,label,onPress,children,testID}:{
  */
 export function ListEmptyRow({message}:{message:string}){
  return <View testID="shared-list-empty-row" style={{
-  ...sharedListRowStyle(0,'compact'),justifyContent:'center',minHeight:58
+  ...sharedListRowStyle(0),justifyContent:'center'
  }}>
   <Text style={{flex:1,textAlign:'center',fontSize:13,color:colors.muted}}>
    {message}

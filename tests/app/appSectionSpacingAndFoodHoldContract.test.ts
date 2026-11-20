@@ -18,12 +18,13 @@ test('Logs remains the immutable source of truth for 14pt section spacing',()=>{
 
 test('Apple inset-grouped List adopts the same inter-section rhythm without changing native row anatomy',()=>{
  const sourceText=source('src/ui/NativeGroupedList.ios.tsx');
- assert.match(sourceText,/import \{colors,sectionStackGap\} from '\.\/tokens'/);
+ assert.match(sourceText,/import \{colors,groupedMenuRow,sectionStackGap\} from '\.\/tokens'/);
  assert.match(sourceText,/listSectionSpacing\(sectionStackGap\)/);
  assert.match(sourceText,/listStyle\('insetGrouped'\)/);
  assert.match(sourceText,/listSectionMargins\(\{edges:'top',length:index===0\?topContentInset:0\}\)/);
  assert.match(sourceText,/ignoreSafeArea=\{topContentInset>0\?'all':undefined\}/);
- assert.match(sourceText,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
+ assert.match(sourceText,/listRowInsets\(\{top:groupedMenuRow\.verticalInset,bottom:groupedMenuRow\.verticalInset,/);
+ assert.match(sourceText,/frame\(\{minHeight:groupedMenuRow\.minHeight-2\*groupedMenuRow\.verticalInset\}\)/);
  assert.doesNotMatch(sourceText,/marginTop:-|paddingTop:-/);
  assert.match(sourceText,/scrollEdgeEffectStyle\('soft','top'\)/);
  for(const path of ['app/library/[category].tsx',

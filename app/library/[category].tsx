@@ -60,7 +60,7 @@ export default function LibraryCategoryPage(){
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
    <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
     <ListGroup>
-     {categoryItems.map((item,index)=><ListRow index={index} density="compact"
+     {categoryItems.map((item,index)=><ListRow index={index}
       key={item.id} label={item.name} subtitle={item.subtitle}
       onPress={()=>setEditing({kind,id:item.id})}/>)}
     </ListGroup>

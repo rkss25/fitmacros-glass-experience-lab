@@ -35,6 +35,6 @@ export function SettingsNavigationRow({title,onPress,testID,index=0}:{
  title:string;onPress:()=>void;testID?:string;index?:number;
 }){
  useAppearance();
- return <ListRow label={title} index={index} density="compact"
+ return <ListRow label={title} index={index}
   testID={testID} onPress={onPress}/>;
 }

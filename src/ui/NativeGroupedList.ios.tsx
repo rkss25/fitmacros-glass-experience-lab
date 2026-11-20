@@ -1,8 +1,8 @@
 import React from 'react';
 import {View} from 'react-native';
 import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RNHostView} from '@expo/ui/swift-ui';
-import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,scrollContentBackground,listSectionSpacing,scrollEdgeEffectStyle,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
-import {colors,sectionStackGap} from './tokens';
+import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,frame,scrollContentBackground,listSectionSpacing,scrollEdgeEffectStyle,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
+import {colors,groupedMenuRow,sectionStackGap} from './tokens';
 import {useAppearance} from './appearance';
 import {useShellNativeScroll,useShellContentInset} from './Shell';
 import type {NativeGroupSection} from './NativeGroupedList.types';
@@ -38,19 +38,21 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
      const RowIcon=row.Icon;
      return <Button key={row.key} onPress={row.onPress}
       modifiers={[
-       listRowInsets({top:12,bottom:12,leading:16,trailing:16}),
+       listRowInsets({top:groupedMenuRow.verticalInset,bottom:groupedMenuRow.verticalInset,
+        leading:groupedMenuRow.horizontalInset,trailing:groupedMenuRow.horizontalInset}),
        alignmentGuide('listRowSeparatorLeading',0),
        accessibilityLabel(row.subtitle ? row.title + ", " + row.subtitle : row.title)
       ]}>
-      <HStack spacing={13}>
+      <HStack spacing={groupedMenuRow.contentGap}
+       modifiers={[frame({minHeight:groupedMenuRow.minHeight-2*groupedMenuRow.verticalInset})]}>
        {RowIcon?<RNHostView matchContents>
         <View pointerEvents="none" accessible={false}
          accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
-         style={{width:23,height:23,alignItems:'center',justifyContent:'center'}}>
-         <RowIcon size={23} color={row.iconColor??colors.accent}/>
+         style={{width:groupedMenuRow.iconSize,height:groupedMenuRow.iconSize,alignItems:'center',justifyContent:'center'}}>
+         <RowIcon size={groupedMenuRow.iconSize} color={row.iconColor??colors.accent}/>
         </View>
        </RNHostView>:null}
-       <VStack alignment="leading" spacing={3}>
+       <VStack alignment="leading" spacing={groupedMenuRow.labelGap}>
         <SwiftText modifiers={[font({textStyle:'body',weight:'regular'}),foregroundColor(colors.ink)]}>{row.title}</SwiftText>
         {row.subtitle?<SwiftText modifiers={[font({textStyle:'footnote',weight:'regular'}),foregroundColor(colors.muted)]}>{row.subtitle}</SwiftText>:null}
        </VStack>

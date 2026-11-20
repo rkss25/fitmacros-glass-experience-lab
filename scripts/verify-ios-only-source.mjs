@@ -136,6 +136,24 @@ assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFo
 assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');
 assert.ok(read('app/(main)/log/_layout.tsx').includes('<Slot/>'),'Log tab must not inject a separate native SearchBar');
 assert.ok(!read('src/ui/Shell.tsx').includes('function PersistentBottomNav()'));
+// One grouped-page menu row geometry across RN and native SwiftUI; rich food
+// content may grow, while system contextual menus keep their native density.
+const rowSource=read('src/ui/SharedList.tsx');
+const nativeRowsSource=read('src/ui/NativeGroupedList.ios.tsx');
+const rowTokens=read('src/ui/tokens.ts');
+assert.ok(rowTokens.includes('export const groupedMenuRow={minHeight:64,verticalInset:10,horizontalInset:16,')&&
+ rowSource.includes('export function sharedListRowStyle(index:number)')&&
+ rowSource.includes('minHeight:groupedMenuRow.minHeight')&&
+ rowSource.includes('paddingVertical:groupedMenuRow.verticalInset')&&
+ nativeRowsSource.includes('frame({minHeight:groupedMenuRow.minHeight-2*groupedMenuRow.verticalInset})')&&
+ nativeRowsSource.includes('top:groupedMenuRow.verticalInset,bottom:groupedMenuRow.verticalInset'),
+ 'RN and native grouped navigation/menu rows share one standard min height and insets');
+assert.ok(!rowSource.includes("density==='compact'")&&
+ !read('app/(main)/library.tsx').includes('density="compact"')&&
+ !read('app/library/[category].tsx').includes('density="compact"')&&
+ !read('src/ui/SettingsPage.tsx').includes('density="compact"'),
+ 'No compact/regular grouped page-menu row height overrides survive');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

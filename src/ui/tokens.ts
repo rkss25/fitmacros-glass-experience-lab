@@ -20,6 +20,12 @@ export const textRoles={
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
 /** Match the EXISTING 14pt Logs meal-section stack on other list screens. */
+/** Canonical grouped page-menu row geometry for RN and SwiftUI renderers.
+ * Rich food/nutrient rows can grow to fit their approved contents; contextual
+ * system pop-up menus are a separate Apple-owned interaction role.
+ */
+export const groupedMenuRow={minHeight:64,verticalInset:10,horizontalInset:16,
+ iconSize:23,contentGap:13,labelGap:3} as const;
 export const sectionStackGap=14;
 /** Primary section heading geometry is shared by Logs and logging sheets. */
 export const sectionHeading={minHeight:44,fontSize:18,fontWeight:'500' as const};

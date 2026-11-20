@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {groupedMenuRow,sectionStackGap} from '../../src/ui/tokens';
+
+const read=(p:string)=>readFileSync(p,'utf8');
+
+test('all ordinary grouped menu rows share one canonical iOS-first layout rhythm',()=>{
+ const shared=read('src/ui/SharedList.tsx');
+ assert.match(shared,/minHeight:groupedMenuRow\.minHeight,paddingHorizontal:groupedMenuRow\.horizontalInset/);
+ assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);
+ assert.match(shared,/borderTopWidth:index===0\?0:1/);
+ assert.ok(groupedMenuRow.minHeight>=44,'preserve ordinary touch accessibility');
+ assert.equal(sectionStackGap,14,'outer section rhythm is not a row-height adjustment');
+});
+
+test('RN and SwiftUI page menus consume shared row geometry without compact/regular variants',()=>{
+ const shared=read('src/ui/SharedList.tsx');
+ const native=read('src/ui/NativeGroupedList.ios.tsx');
+ const lib=read('app/(main)/library.tsx');
+ const category=read('app/library/[category].tsx');
+ const settings=read('src/ui/SettingsPage.tsx');
+ const widget=read('src/ui/WidgetManager.tsx');
+ assert.match(shared,/export function sharedListRowStyle\(index:number\)/);
+ assert.match(shared,/minHeight:groupedMenuRow\.minHeight/);
+ assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);
+ assert.match(shared,/style=\{sharedListRowStyle\(index\)\}/);
+ assert.match(shared,/\.\.\.sharedListRowStyle\(index\),width:'100%',gap:0/);
+ assert.match(shared,/\.\.\.sharedListRowStyle\(0\),justifyContent:'center'/);
+ assert.doesNotMatch(shared,/density:'regular'\|'compact'|density==='compact'/);
+ assert.match(native,/listRowInsets\(\{top:groupedMenuRow\.verticalInset,bottom:groupedMenuRow\.verticalInset,/);
+ assert.match(native,/leading:groupedMenuRow\.horizontalInset,trailing:groupedMenuRow\.horizontalInset/);
+ assert.match(native,/frame\(\{minHeight:groupedMenuRow\.minHeight-2\*groupedMenuRow\.verticalInset\}\)/);
+ for(const path of [lib,category,settings,widget])assert.doesNotMatch(path,/density="compact"|sharedListRowStyle\(index,'compact'\)/);
+ assert.match(native,/listSectionSpacing\(sectionStackGap\)/);
+ assert.match(native,/listStyle\('insetGrouped'\)/);
+});
+
+test('food detail rows remain content-adaptive; native pop-up menus retain their separate role',()=>{
+ const shared=read('src/ui/SharedList.tsx');
+ const logging=read('src/ui/LoggingModal.tsx');
+ const food=read('src/ui/FoodEntryContent.tsx');
+ const pop=read('src/ui/ContextualMenu.tsx');
+ assert.match(shared,/<View style=\{\{flex:1,minWidth:0\}\}>\{children\}<\/View>/);
+ assert.match(logging,/<FoodResultContent presentation="compact"/);
+ assert.match(food,/<NutrientStrip compact nutrients=\{nutrients\} leading=/);
+ assert.match(pop,/export function sharedMenuRowStyle\(_index:number,minHeight=50\)/);
+ const contentRow=shared.slice(shared.indexOf('export function ListContentRow'),shared.indexOf('/** The empty row'));
+ assert.doesNotMatch(contentRow,/height:groupedMenuRow\.minHeight|maxHeight:groupedMenuRow\.minHeight|overflow:'hidden'/);
+});

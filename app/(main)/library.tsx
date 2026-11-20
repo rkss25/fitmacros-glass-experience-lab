@@ -48,7 +48,7 @@ export default function Library(){
     <Text style={{fontSize:18,fontWeight:'500',color:colors.ink}}>Recently Added</Text>
     <ListGroup>
      {visibleItems.length?visibleItems.map((item,index)=><ListRow index={index}
-      key={item.id} density="compact" label={item.name}
+      key={item.id} label={item.name}
       subtitle={item.kind+' · '+item.subtitle}
       Icon={categoryIcon[item.kind]} onPress={()=>setEditing({kind:item.kind,id:item.id})}/>):
       <Text style={{paddingHorizontal:16,paddingVertical:20,fontSize:14,lineHeight:21,color:colors.muted}}>
