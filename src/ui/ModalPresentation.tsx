@@ -49,7 +49,8 @@ function ModalActionGlyph({role,disabled=false}:{role:'close'|'confirm'|'share'|
 type FloatingProps={
  visible:boolean;title?:string;titleIcon?:React.ReactNode;onClose:()=>void;children:React.ReactNode;
  /** Go to Date is the only content-sized, non-scrollable large floating calendar. */
- variant?:'default'|'calendar';
+ variant?:'default'|'calendar'|'bottomTask';
+ fixedHeight?:number;
  onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
@@ -60,7 +61,7 @@ type FloatingProps={
 export function FloatingModal({visible,title,onClose,children,variant='default',
  onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
  placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
- titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false}:FloatingProps){
+ titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false,fixedHeight}:FloatingProps){
  const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState<number|null>(null);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
@@ -87,6 +88,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   };
  },[visible,anchorRef]);
  const isCalendar=variant==='calendar';
+ const isBottomTask=variant==='bottomTask';
  const calendarTabToken=useRef(Symbol('calendar-tab-visibility'));
  useLayoutEffect(()=>{
   if(isCalendar&&visible)setBottomTaskTabHidden(calendarTabToken.current,true);
@@ -103,7 +105,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
   onDismissComplete?.();
  };
- const open=!isCalendar&&placement==='anchored';
+ const open=!isCalendar&&!isBottomTask&&placement==='anchored';
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
   open?transitions.floating.anchored:transitions.floating.centered;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
@@ -163,8 +165,12 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   }
  }),[drag,requestClose,scrollAtTop,open,reduceMotion]);
- const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*spacing.screen);
+ const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*(isBottomTask?spacing.sm:spacing.screen));
  const maxHeight=Math.max(180,usableHeight-24);
+ // Voice has one fixed task height, independent of transcript size or keyboard
+ // dismiss animation; clamp solely when the physical viewport is smaller.
+ const bottomTaskHeight=isBottomTask?Math.min(fixedHeight??352,
+  Math.max(180,height-insets.top-insets.bottom-2*spacing.sm)):undefined;
  const currentAnchor=anchorRect??anchor;
  // Measure the actual popup once before revealing the anchored surface.
  // A previously unmeasured anchor must never paint in the screen center.
@@ -179,7 +185,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   position:'absolute',left:placementInfo.left,top:placementInfo.top,width:contentWidth,
   maxHeight:placementInfo.height
  }:{position:'absolute',left:0,top:0,width:contentWidth,maxHeight}):
- {width:contentWidth,maxHeight};
+ {width:contentWidth,...(isBottomTask?{height:bottomTaskHeight}:{maxHeight})};
  // Go to Date is bottom-floating and content-sized instead of viewport-percentage sized.
  const calendarWidth=calendarFloatingWidth(width);
  const calendarSideInset=(width-calendarWidth)/2;
@@ -224,8 +230,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    </GlassSurface>
   </Animated.View>
  </View>;
- const body=<View style={{flex:1,alignItems:'center',justifyContent:'center',
-   paddingTop:insets.top,paddingBottom:insets.bottom+keyboardHeight}}>
+ const body=<View style={{flex:1,alignItems:'center',justifyContent:isBottomTask?'flex-end':'center',
+   paddingTop:insets.top,paddingBottom:isBottomTask?spacing.sm:insets.bottom+keyboardHeight}}>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,
@@ -241,8 +247,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
      opacity:needsPosition?0:1,
      ...(Platform.OS==='ios'?{}:{transform:[{translateY:Animated.add(entrance,drag)},{scale:appearScale}]})}]}>
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={floatingRadius} modalShell style={{width:'100%',borderRadius:floatingRadius,...modalCurve,
-     maxHeight:placementInfo?.height??maxHeight}}>
-     <View style={{borderRadius:floatingRadius,...modalCurve,overflow:'hidden',paddingVertical:open?radii.floatingInset:spacing.base,paddingHorizontal:open?0:spacing.base}}>
+     height:isBottomTask?'100%':undefined,maxHeight:placementInfo?.height??maxHeight}}>
+     <View style={{borderRadius:floatingRadius,...modalCurve,overflow:'hidden',...(isBottomTask?{flex:1}:{}),
+      paddingTop:open?radii.floatingInset:spacing.base,
+      paddingBottom:isBottomTask?Math.max(spacing.base,insets.bottom-spacing.sm):open?radii.floatingInset:spacing.base,
+      paddingHorizontal:open?0:spacing.base}}>
      {title?<View {...(!open&&Platform.OS!=='ios'?pan.panHandlers:{})}
       style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',

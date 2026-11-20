@@ -178,6 +178,23 @@ assert.ok(!rowSource.includes("density==='compact'")&&
  !read('src/ui/SettingsPage.tsx').includes('density="compact"'),
  'No compact/regular grouped page-menu row height overrides survive');
 
+// Voice bottom-task is a fixed-height variant of the ONE FloatingModal.
+// The Quick Search dock is not present until the native dismissal finishes.
+const voiceModal=read('src/ui/VoiceRecorderModal.tsx');
+const modalShell=read('src/ui/ModalPresentation.tsx');
+const logging=read('src/ui/LoggingModal.tsx');
+assert.ok(voiceModal.includes('variant="bottomTask" fixedHeight={voiceSheetHeight}')&&
+ voiceModal.includes('export const voiceSheetHeight=352')&&
+ modalShell.includes("const isBottomTask=variant==='bottomTask'")&&
+ modalShell.includes("justifyContent:isBottomTask?'flex-end':'center'")&&
+ modalShell.includes("paddingBottom:isBottomTask?spacing.sm:insets.bottom+keyboardHeight")&&
+ modalShell.includes("height:isBottomTask?'100%':undefined"),
+ 'Voice uses the existing floating shell, bottom-anchored with one fixed 352pt height');
+assert.ok(logging.includes("(screen==='suggestions'||screen==='search')&&!voiceOpen&&voicePhase==='idle'&&")&&
+ logging.includes('onDismissComplete={nativeIos?voiceDidDismiss:undefined}')&&
+ logging.includes("if(nativeIos&&voicePhase==='closing')setVoicePhase('idle')"),
+ 'Quick Search is hidden through the native voice dismissal rather than behind the sheet');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

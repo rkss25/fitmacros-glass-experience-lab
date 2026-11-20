@@ -402,7 +402,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       </View>)}
      </ShellContentScrollView>}
      {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
-     {(screen==='suggestions'||screen==='search')&&
+     {/* Voice exclusively owns the bottom task area until its native modal
+         dismissal completes; never reveal Quick Search behind the glass. */}
+     {(screen==='suggestions'||screen==='search')&&!voiceOpen&&voicePhase==='idle'&&
      <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>
      <View pointerEvents="box-none" style={{
       // Resting controls stay narrower. With Search focused, this extra
