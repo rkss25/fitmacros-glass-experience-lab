@@ -1,3 +1,5 @@
+> **Superseded sizing behavior, 21 November 2026:** The old height-only `onContentSizeChange` contract described here did NOT fully solve the real-device problem: the compact native multiline text remained top-aligned and long text remained on a single visible line. The succeeding [native multiline one-row-per-wrap corrective](IOS_QUICK_SEARCH_NATIVE_LINE_BY_LINE_2026_11_21.md) retains the approved 18pt/26pt typography and glass spacing but changes **only text-frame sizing and vertical centering**. Its current editing-frame minimum is 30pt (not 44pt); the outer compact glass pill remains 48pt. Preserve this earlier design history rather than silently overwriting it.
+
 # Quick Search full-width composer — typography and inner-spacing correction
 
 **Date:** 21 November 2026  

@@ -43,11 +43,37 @@ export function quickSearchNeedsExpandedComposer(query:string,
  return query.includes('\n')||lines.length>1||
   lines.some(line=>Number.isFinite(line.width)&&line.width>compactWidth+1);
 }
-export const quickSearchInputMinHeight=44;
-export const quickSearchInputMaxHeight=132;
-export function quickSearchInputHeight(contentHeight:number):number{
- if(!Number.isFinite(contentHeight))return quickSearchInputMinHeight;
- return Math.min(quickSearchInputMaxHeight,Math.max(quickSearchInputMinHeight,Math.ceil(contentHeight)));
+/** Native iOS TextInput is a UITextView; only its *visible frame* is sized
+ * here. A passive native Text layout supplies actual wrapped line heights at
+ * the FULL expanded width. Never use the current TextInput frame height as
+ * the basis for its next size — that caused a perpetually one-line editor.
+ * Keep 2pt of baseline room without forcing a 44pt-tall editable region.
+ */
+export const quickSearchInputMinHeight=30;
+export const quickSearchVisibleLineLimit=5;
+export const quickSearchInputMaxHeight=quickSearchInputMinHeight+
+ (quickSearchVisibleLineLimit-1)*quickSearchEditorMetrics.lineHeight;
+export function quickSearchInputGeometry(lines:readonly {height:number}[]):{
+ height:number;scrollEnabled:boolean;
+}{
+ const first=lines[0]?.height;
+ const measured=typeof first==='number'&&Number.isFinite(first)&&first>0?
+  first:quickSearchEditorMetrics.lineHeight;
+ const lineHeight=Math.max(quickSearchEditorMetrics.lineHeight,Math.ceil(measured));
+ const count=Math.max(1,lines.length);
+ return {
+  height:lineHeight*Math.min(quickSearchVisibleLineLimit,count)+
+   (quickSearchInputMinHeight-quickSearchEditorMetrics.lineHeight),
+  scrollEnabled:count>quickSearchVisibleLineLimit
+ };
+}
+/** Measure at the actual expanded field width (including UIKit TextInput's
+ * same 12pt side padding) rather than the narrow compact-text width.
+ */
+export function quickSearchExpandedTextWidth(composerWidth:number):number{
+ if(!Number.isFinite(composerWidth)||composerWidth<=0)return 0;
+ return Math.max(1,composerWidth-2*(quickSearchComposerInset+
+  quickSearchEditorMetrics.expandedHorizontalInset));
 }
 export const taskDockKeyboardGap=spacing.base;
 /** Scroll clearance is content-only; the 48pt dock is a transparent overlay,
@@ -55,16 +81,15 @@ export const taskDockKeyboardGap=spacing.base;
  */
 export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;
 
-/** Results must be scrollable beyond the grown composer, not hidden by it.
- * The baseline 48pt dock keeps its approved clearance; once the action
- * buttons move beneath the field, include that row and the added text height.
+/** The result list must scroll fully above the actual growing composer.
+ * The compact bar still consumes only its original 48pt clearance.
  */
 export function taskDockContentClearance(inputHeight:number,stacked=false):number{
  if(!stacked)return taskDockScrollClearance;
  // The expanded glass has its own writing-area insets and a gap before the
  // action row. Account for its FULL physical height above the result list.
- const compactHeight=quickSearchInputMinHeight+2*quickSearchEditorMetrics.compactVerticalInset;
- const expandedHeight=quickSearchInputHeight(inputHeight)+quickSearchLeadingActionWidth+
+ const compactHeight=48;
+ const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+quickSearchLeadingActionWidth+
   quickSearchEditorMetrics.expandedTopInset+quickSearchEditorMetrics.expandedBottomInset+
   quickSearchEditorMetrics.expandedActionGap;
  return taskDockScrollClearance+expandedHeight-compactHeight;

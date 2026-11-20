@@ -201,18 +201,22 @@ const logFoodSource=read('src/ui/LoggingModal.tsx');
 const dockGeometrySource=read('src/ui/taskDockGeometry.ts');
 const listEmptySource=read('src/ui/SharedList.tsx');
 const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
-assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&searchInputHeight>=quickSearchInputMaxHeight}')&&
- logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight(previous=>')&&
+assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&searchInputScrollEnabled}')&&
  logFoodSource.includes('height:composerStacked?searchInputHeight:quickSearchInputMinHeight')&&
- logFoodSource.includes('onTextLayout={event=>')&&
- logFoodSource.includes('quickSearchCompactTextWidth(composerWidth,trailingActionWidth)')&&
+ logFoodSource.includes("justifyContent:composerStacked?'flex-start':'center'")&&
+ logFoodSource.includes('textAlignVertical="top"')&&
+ logFoodSource.includes('quickSearchInputGeometry(event.nativeEvent.lines)')&&
+ logFoodSource.includes('quickSearchExpandedTextWidth(composerWidth)')&&
  logFoodSource.includes('testID="quick-search-action-row"')&&
  logFoodSource.includes("composerStacked?{}:{position:'absolute'")&&
  logFoodSource.includes('paddingBottom:taskDockContentClearance(searchInputHeight,composerStacked)')&&
+ !logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight')&&
+ dockGeometrySource.includes('export function quickSearchInputGeometry(lines:')&&
  dockGeometrySource.includes('export function quickSearchCompactTextWidth(')&&
  dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
- dockGeometrySource.includes('export const quickSearchInputMaxHeight=132'),
- 'Quick Search changes from compact line to full-width text ABOVE actions, then shrinks without remounting');
+ dockGeometrySource.includes('export const quickSearchInputMinHeight=30')&&
+ dockGeometrySource.includes('export const quickSearchVisibleLineLimit=5'),
+ 'UIKit-backed Quick Search input is centered in the compact pill and gains one row for every native-text wrap');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
  dockGeometrySource.includes('fontSize:18,')&&
  dockGeometrySource.includes('lineHeight:26,')&&
@@ -221,7 +225,7 @@ assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')
  logFoodSource.includes('paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset')&&
  logFoodSource.includes('paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset')&&
  logFoodSource.includes('marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0')&&
- dockGeometrySource.includes('const expandedHeight=quickSearchInputHeight(inputHeight)+quickSearchLeadingActionWidth+'),
+ dockGeometrySource.includes('const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+quickSearchLeadingActionWidth+'),
  'Expanded Quick Search uses readable typography, identical wrap metrics, proper glass insets and accurate scroll clearance');
 assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
  logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&

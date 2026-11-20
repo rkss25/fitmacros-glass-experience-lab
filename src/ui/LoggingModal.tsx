@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -104,6 +104,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState('');
  const [searchInputHeight,setSearchInputHeight]=useState(quickSearchInputMinHeight);
+ const [searchInputScrollEnabled,setSearchInputScrollEnabled]=useState(false);
  const [composerWidth,setComposerWidth]=useState(0);
  const [trailingActionWidth,setTrailingActionWidth]=useState(44);
  const [compactTextWraps,setCompactTextWraps]=useState(false);
@@ -132,7 +133,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const resetSearch=()=>{
   Keyboard.dismiss();
-  setInputFocused(false);setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setScreen('suggestions');setMessage('');
+  setInputFocused(false);setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setScreen('suggestions');setMessage('');
  };
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
@@ -163,6 +164,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
  const composerStacked=query.length>0&&compactTextWraps;
  const compactMeasureWidth=quickSearchCompactTextWidth(composerWidth,trailingActionWidth);
+ const expandedMeasureWidth=quickSearchExpandedTextWidth(composerWidth);
  const closeVoice=useCallback(()=>{
   stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
@@ -191,7 +193,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
-  setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setExpanded({});setItems([]);setGrams([]);
+  setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setExpanded({});setItems([]);setGrams([]);
   reviewBaseline.current={meal:input.meal??fallbackMeal(),portions:[]};
   reviewReturn.current='suggestions';
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
@@ -207,7 +209,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(pathname==='/log')resetDraft();
  },[pathname,resetDraft]);
  const setSearchQuery=useCallback((value:string)=>{
-  setQuery(value);if(!value.length)setCompactTextWraps(false);
+  setQuery(value);if(!value.length){setCompactTextWraps(false);
+   setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);}
   setScreen('search');setExpanded({});setMessage('');
  },[]);
  const enterReview=(parts:ResolvedFood[],portions:string[],from:'suggestions'|'search',
@@ -435,6 +438,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        }}
        style={{flex:1,minHeight:controlSizes.confirmation,
         borderRadius:controlSizes.confirmation/2,paddingHorizontal:quickSearchComposerInset,
+        justifyContent:composerStacked?'flex-start':'center',
         paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset,
         paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset}}>
        {/* Measure ALWAYS at the compact text width, including while expanded,
@@ -447,8 +451,25 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          <Text onTextLayout={event=>{
           const next=quickSearchNeedsExpandedComposer(query,event.nativeEvent.lines,compactMeasureWidth);
           setCompactTextWraps(previous=>previous===next?previous:next);
+          if(!next){setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);}
          }} style={{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,
           lineHeight:quickSearchEditorMetrics.lineHeight,color:colors.ink}}>{query}</Text>
+        </View>:null}
+       {/* The native TextInput stays mounted and receives ONE measured line at
+           a time. Measure its actual full-width wrapping with the same iOS
+           text engine; a 44pt-tall editable frame is NOT the line size. */}
+       {composerStacked&&expandedMeasureWidth>0?
+        <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+         importantForAccessibility="no-hide-descendants"
+         style={{position:'absolute',top:0,left:0,opacity:0}}>
+         <Text onTextLayout={event=>{
+          const next=quickSearchInputGeometry(event.nativeEvent.lines);
+          setSearchInputHeight(previous=>previous===next.height?previous:next.height);
+          setSearchInputScrollEnabled(previous=>previous===next.scrollEnabled?previous:next.scrollEnabled);
+         }} style={{width:expandedMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,
+          lineHeight:quickSearchEditorMetrics.lineHeight,color:colors.ink}}>
+          {query.endsWith('\n')?query+'\u200b':query}
+         </Text>
         </View>:null}
        <TextInput testID="food-quick-search-input"
         accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
@@ -456,13 +477,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
         onBlur={()=>setInputFocused(false)}
         onChangeText={setSearchQuery}
-        onContentSizeChange={event=>setSearchInputHeight(previous=>{
-         const next=quickSearchInputHeight(event.nativeEvent.contentSize.height);
-         return previous===next?previous:next;
-        })}
-        multiline scrollEnabled={composerStacked&&searchInputHeight>=quickSearchInputMaxHeight}
+        multiline scrollEnabled={composerStacked&&searchInputScrollEnabled}
         submitBehavior="blurAndSubmit" autoCapitalize="none" returnKeyType="search"
-        textAlignVertical={composerStacked?'top':'center'}
+        textAlignVertical="top"
         style={{width:'100%',minWidth:0,height:composerStacked?searchInputHeight:quickSearchInputMinHeight,
          paddingLeft:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:quickSearchLeadingActionWidth+quickSearchComposerInset,
          paddingRight:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:Math.max(44,trailingActionWidth)+quickSearchComposerInset,

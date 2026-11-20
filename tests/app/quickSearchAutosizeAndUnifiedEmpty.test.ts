@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import type {Food} from '../../src/domain/types';
 import {hasLogFoodSearchResults,logFoodSearchSections} from '../../src/domain/logFoodDiscovery';
-import {quickSearchCompactTextWidth,quickSearchEditorMetrics,quickSearchNeedsExpandedComposer,quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,
+import {quickSearchCompactTextWidth,quickSearchEditorMetrics,quickSearchExpandedTextWidth,
+ quickSearchInputGeometry,quickSearchInputMaxHeight,quickSearchInputMinHeight,
+ quickSearchVisibleLineLimit,quickSearchNeedsExpandedComposer,
  taskDockContentClearance,taskDockScrollClearance,taskDockKeyboardPadding} from '../../src/ui/taskDockGeometry';
 
 const read=(file:string)=>readFileSync(file,'utf8');
@@ -12,46 +14,52 @@ const food:Food={
  sourceUrl:'',barcode:null,per100:{calories:52,protein:0.3,carbohydrates:14,total_fat:0.2}
 };
 
-test('Quick Search input grows and shrinks with measured text while remaining inside a bounded floating dock',()=>{
- assert.equal(quickSearchInputMinHeight,44);
- assert.equal(quickSearchInputMaxHeight,132);
- assert.deepEqual(quickSearchEditorMetrics,{
-  fontSize:18,lineHeight:26,compactVerticalInset:2,
-  expandedTopInset:8,expandedBottomInset:2,
-  expandedHorizontalInset:12,expandedActionGap:8
- });
- assert.equal(quickSearchInputHeight(0),44);
- assert.equal(quickSearchInputHeight(36),44);
- assert.equal(quickSearchInputHeight(73.1),74);
- assert.equal(quickSearchInputHeight(124),124);
- assert.equal(quickSearchInputHeight(500),132);
- assert.equal(quickSearchInputHeight(60),60,'Deleting text contracts the same composer');
- assert.equal(quickSearchInputHeight(NaN),44);
- assert.equal(taskDockContentClearance(44),taskDockScrollClearance);
- assert.equal(taskDockContentClearance(80),taskDockScrollClearance,'Compact mode keeps its original clearance');
- assert.equal(taskDockContentClearance(44,true),taskDockScrollClearance+58);
- assert.equal(taskDockContentClearance(80,true),taskDockScrollClearance+94);
- assert.equal(taskDockContentClearance(132,true),taskDockScrollClearance+146);
- assert.equal(taskDockContentClearance(44,false),taskDockScrollClearance,'Deleting back into compact mode reclaims the extra row');
- assert.equal(quickSearchCompactTextWidth(300,44),196);
- assert.equal(quickSearchCompactTextWidth(300,80),160);
- assert.equal(quickSearchCompactTextWidth(0,80),0);
- assert.equal(taskDockKeyboardPadding(),16,'Existing keyboard clearance must not change');
+test('native multiline editor takes one line, then one extra row per actual wrapped line',()=>{
+ assert.equal(quickSearchEditorMetrics.fontSize,18);
+ assert.equal(quickSearchEditorMetrics.lineHeight,26);
+ assert.equal(quickSearchInputMinHeight,30,'compact native text frame is not 44pt tall');
+ assert.equal(quickSearchInputMaxHeight,134);
+ assert.equal(quickSearchVisibleLineLimit,5);
+ const lines=(n:number,h=26)=>Array.from({length:n},()=>({height:h}));
+ assert.deepEqual(quickSearchInputGeometry([]),{height:30,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(1)),{height:30,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(2)),{height:56,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(3)),{height:82,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(4)),{height:108,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(5)),{height:134,scrollEnabled:false});
+ assert.deepEqual(quickSearchInputGeometry(lines(6)),{height:134,scrollEnabled:true});
+ assert.deepEqual(quickSearchInputGeometry(lines(3)),{height:82,scrollEnabled:false},
+  'Backspace returns to three visible lines');
+ assert.deepEqual(quickSearchInputGeometry(lines(1)),{height:30,scrollEnabled:false},
+  'Backspace returns to one visible line');
+ assert.deepEqual(quickSearchInputGeometry(lines(2,39)),{height:82,scrollEnabled:false},
+  'Larger native text size also grows by actual line height');
 });
 
-test('compact-width wrapping triggers two-row layout, deletion returns one row without hysteresis',()=>{
- const width=quickSearchCompactTextWidth(300,80);
- assert.equal(width,160);
- assert.equal(quickSearchNeedsExpandedComposer('',[],width),false);
- assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],width),false);
- assert.equal(quickSearchNeedsExpandedComposer('Very long food name',[{width:90},{width:120}],width),true);
- assert.equal(quickSearchNeedsExpandedComposer('Long unbrokenword',[{width:180}],width),true,
-  'A single unbreakable line that exceeds the available width also expands');
- assert.equal(quickSearchNeedsExpandedComposer('apple\npie',[{width:42}],width),true);
- assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],width),false,
-  'Deleting to fit the ORIGINAL inline width collapses');
- assert.equal(quickSearchNeedsExpandedComposer('Long', [{width:200}], 0),false,
-  'A not-yet-measured screen never forces a false expansion');
+test('the actual expanded text width, not the narrow compact width, owns line wrapping',()=>{
+ assert.equal(quickSearchCompactTextWidth(300,44),196);
+ assert.equal(quickSearchCompactTextWidth(300,80),160);
+ assert.equal(quickSearchExpandedTextWidth(300),268);
+ assert.ok(quickSearchExpandedTextWidth(300)>quickSearchCompactTextWidth(300,80));
+ assert.equal(quickSearchExpandedTextWidth(0),0);
+ const narrow=quickSearchCompactTextWidth(300,80);
+ assert.equal(quickSearchNeedsExpandedComposer('',[],narrow),false);
+ assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],narrow),false);
+ assert.equal(quickSearchNeedsExpandedComposer('Long phrase',[{width:90},{width:120}],narrow),true);
+ assert.equal(quickSearchNeedsExpandedComposer('Unbroken',[{width:180}],narrow),true);
+ assert.equal(quickSearchNeedsExpandedComposer('apple\npie',[{width:42}],narrow),true);
+ assert.equal(quickSearchNeedsExpandedComposer('Apple',[{width:42}],narrow),false,
+  'After deletion the entire composer returns to the one-line pill');
+});
+
+test('result scroll clearance reflects one full new action row and each native text line',()=>{
+ assert.equal(taskDockContentClearance(30),taskDockScrollClearance);
+ assert.equal(taskDockContentClearance(30,true),taskDockScrollClearance+44);
+ assert.equal(taskDockContentClearance(56,true),taskDockScrollClearance+70);
+ assert.equal(taskDockContentClearance(82,true),taskDockScrollClearance+96);
+ assert.equal(taskDockContentClearance(134,true),taskDockScrollClearance+148);
+ assert.equal(taskDockContentClearance(30,false),taskDockScrollClearance);
+ assert.equal(taskDockKeyboardPadding(),16);
 });
 
 test('Only a complete no-match search uses one shared centered unboxed empty state',()=>{
@@ -73,43 +81,37 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  assert.doesNotMatch(shared.slice(shared.indexOf('export function ListSearchEmptyState'),shared.indexOf('/** Native-like centered empty content')),/<ListGroup|backgroundColor|onCreate/);
 });
 
-test('one TextInput reflows from compact inline to full-width row above controls without losing identity',()=>{
+test('one persistent native iOS TextInput is vertically centered compact and adds exactly one line per wrap expanded',()=>{
  const page=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
+ const geometry=read('src/ui/taskDockGeometry.ts');
  assert.equal((page.match(/testID="food-quick-search-input"/g)||[]).length,1);
  assert.equal((page.match(/testID="quick-add-dock"/g)||[]).length,1);
- assert.match(page,/multiline scrollEnabled=\{composerStacked&&searchInputHeight>=quickSearchInputMaxHeight\}/);
- assert.match(page,/onContentSizeChange=\{event=>setSearchInputHeight\(previous=>/);
- assert.match(page,/const next=quickSearchInputHeight\(event\.nativeEvent\.contentSize\.height\)/);
+ assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
+ assert.match(page,/justifyContent:composerStacked\?'flex-start':'center'/);
  assert.match(page,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
+ assert.match(page,/textAlignVertical="top"/);
+ assert.match(page,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
+ assert.match(page,/const expandedMeasureWidth=quickSearchExpandedTextWidth\(composerWidth\)/);
+ assert.match(page,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
+ assert.match(page,/setSearchInputHeight\(previous=>previous===next\.height\?previous:next\.height\)/);
+ assert.match(page,/setSearchInputScrollEnabled\(previous=>previous===next\.scrollEnabled\?previous:next\.scrollEnabled\)/);
+ assert.match(page,/query\.endsWith\('\\n'\)\?query\+'\\u200b':query/);
+ assert.match(page,/quickSearchNeedsExpandedComposer\(query,event\.nativeEvent\.lines,compactMeasureWidth\)/);
  assert.match(page,/paddingTop:composerStacked\?quickSearchEditorMetrics\.expandedTopInset:quickSearchEditorMetrics\.compactVerticalInset/);
  assert.match(page,/paddingBottom:composerStacked\?quickSearchEditorMetrics\.expandedBottomInset:quickSearchEditorMetrics\.compactVerticalInset/);
- assert.match(page,/marginBottom:composerStacked\?quickSearchEditorMetrics\.expandedActionGap:0/);
- assert.match(page,/color:colors\.ink,fontSize:quickSearchEditorMetrics\.fontSize,/);
- assert.match(page,/lineHeight:quickSearchEditorMetrics\.lineHeight,paddingVertical:0/);
- assert.match(page,/style=\{\{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics\.fontSize,/);
- assert.match(page,/lineHeight:quickSearchEditorMetrics\.lineHeight,color:colors\.ink/);
- assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);
-
- assert.match(page,/const composerStacked=query\.length>0&&compactTextWraps/);
- assert.match(page,/const compactMeasureWidth=quickSearchCompactTextWidth\(composerWidth,trailingActionWidth\)/);
- assert.match(page,/onTextLayout=\{event=>\{/);
- assert.match(page,/quickSearchNeedsExpandedComposer\(query,event\.nativeEvent\.lines,compactMeasureWidth\)/);
+ assert.match(page,/paddingLeft:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
  assert.match(page,/testID="quick-search-action-row"/);
  assert.match(page,/composerStacked\?\{\}:\{position:'absolute'/);
- assert.match(page,/paddingLeft:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
- assert.match(page,/paddingRight:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:Math\.max\(44,trailingActionWidth\)\+quickSearchComposerInset/);
- assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
  assert.match(page,/submitBehavior="blurAndSubmit"/);
- assert.match(page,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
- assert.match(page,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end'/);
- assert.doesNotMatch(page,/height:44,color:colors\.ink/);
- assert.doesNotMatch(page,/label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
- assert.match(page,/setQuery\(''\);setCompactTextWraps\(false\);setSearchInputHeight\(quickSearchInputMinHeight\)/);
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
  assert.match(page,/paddingBottom:taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);
+ assert.doesNotMatch(page,/onContentSizeChange=\{event=>setSearchInputHeight/);
+ assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);
+ assert.doesNotMatch(page,/label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|GlassSurface/);
 });

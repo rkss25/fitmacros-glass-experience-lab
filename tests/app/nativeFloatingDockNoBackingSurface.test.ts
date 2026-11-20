@@ -28,7 +28,10 @@ test('quick search uses native glass controls in an absolutely floating transpar
  assert.match(dockRegion,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
  assert.match(dockRegion,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
  assert.doesNotMatch(dockRegion,/flex:1,height:controlSizes\.confirmation/);
- assert.match(dockRegion,/onContentSizeChange=\{event=>setSearchInputHeight/);
+ assert.match(dockRegion,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
+ assert.match(dockRegion,/justifyContent:composerStacked\?'flex-start':'center'/);
+ assert.match(dockRegion,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
+ assert.doesNotMatch(dockRegion,/onContentSizeChange=\{event=>setSearchInputHeight/);
  assert.match(dockRegion,/onTextLayout=\{event=>/);
  assert.match(dockRegion,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
  assert.match(log,/testID="quick-add-dock"/);
