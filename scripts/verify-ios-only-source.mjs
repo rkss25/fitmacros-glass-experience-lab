@@ -195,6 +195,25 @@ assert.ok(logging.includes("(screen==='suggestions'||screen==='search')&&!voiceO
  logging.includes("if(nativeIos&&voicePhase==='closing')setVoicePhase('idle')"),
  'Quick Search is hidden through the native voice dismissal rather than behind the sheet');
 
+// One growing Quick Search TextInput, and one unboxed global no-results
+// state only if every source fails to match; no extra modal/input owner.
+const logFoodSource=read('src/ui/LoggingModal.tsx');
+const dockGeometrySource=read('src/ui/taskDockGeometry.ts');
+const listEmptySource=read('src/ui/SharedList.tsx');
+const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
+assert.ok(logFoodSource.includes('multiline scrollEnabled={searchInputHeight>=quickSearchInputMaxHeight}')&&
+ logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight(previous=>')&&
+ logFoodSource.includes('height:searchInputHeight,color:colors.ink')&&
+ logFoodSource.includes("alignItems:'flex-end'")&&
+ dockGeometrySource.includes('export function quickSearchInputHeight(contentHeight:number)')&&
+ dockGeometrySource.includes('export const quickSearchInputMaxHeight=132'),
+ 'Single Quick Search glass input grows and contracts without a second field or expand button');
+assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
+ logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
+ listEmptySource.includes('export function ListSearchEmptyState')&&
+ logDiscoverySource.includes('return sections.some(section=>section.items.length>0)'),
+ 'Only completely empty multi-source searches show one centered shared no-results state');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

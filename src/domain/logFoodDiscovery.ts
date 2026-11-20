@@ -59,6 +59,13 @@ export function logFoodSearchSections(query:string,referenceFoods:Food[],
  ];
 }
 
+/** Empty results belong to the complete search, not each individual source.
+ * Keep existing sections unchanged when even one source has a match.
+ */
+export function hasLogFoodSearchResults(sections:readonly LogFoodSection[]):boolean{
+ return sections.some(section=>section.items.length>0);
+}
+
 export function reviewHasUnsavedChanges(screen:string,meal:Meal,portions:readonly string[],
  baseline:{meal:Meal;portions:readonly string[]}):boolean{
  if(screen!=='review')return false;

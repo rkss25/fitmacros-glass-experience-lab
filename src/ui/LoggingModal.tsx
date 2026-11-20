@@ -7,14 +7,14 @@ import {useDemo} from '../data/demo';
 import {foodCatalog} from '../data/catalog';
 import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
-import {favoriteFoods,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
+import {favoriteFoods,hasLogFoodSearchResults,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
  type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
 import {defaultLogAmount,entryMeasureUnit,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodResultContent} from './FoodResultContent';
-import {ListContentRow,ListEmptyRow,ListGroup} from './SharedList';
+import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
 import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchInputHeight,quickSearchInputMaxHeight,quickSearchInputMinHeight,taskDockContentClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -103,6 +103,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState('');
+ const [searchInputHeight,setSearchInputHeight]=useState(quickSearchInputMinHeight);
  const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
  const reviewBaseline=useRef<{meal:Meal;portions:string[]}>({meal:'Breakfast',portions:[]});
  const reviewReturn=useRef<'suggestions'|'search'>('suggestions');
@@ -128,7 +129,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const resetSearch=()=>{
   Keyboard.dismiss();
-  setInputFocused(false);setQuery('');setScreen('suggestions');setMessage('');
+  setInputFocused(false);setQuery('');setSearchInputHeight(quickSearchInputMinHeight);setScreen('suggestions');setMessage('');
  };
  const closeCameraTo=(next:Source)=>{
   if(nativeIos){cameraReturn.current=next;setCameraPhase('closing');}
@@ -156,6 +157,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   [allFoods,meal,state.entries]);
  const sections=useMemo(()=>logFoodSearchSections(query,foodCatalog,userFoods,
   recipeFoods,mealFoods,recentRows),[query,userFoods,recipeFoods,mealFoods,recentRows]);
+ const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
  const closeVoice=useCallback(()=>{
   stopNativeSpeech();recognizer?.stop();setRecognizer(null);setListening(false);
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
@@ -184,7 +186,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
-  setScreen('suggestions');setQuery('');setExpanded({});setItems([]);setGrams([]);
+  setScreen('suggestions');setQuery('');setSearchInputHeight(quickSearchInputMinHeight);setExpanded({});setItems([]);setGrams([]);
   reviewBaseline.current={meal:input.meal??fallbackMeal(),portions:[]};
   reviewReturn.current='suggestions';
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
@@ -378,8 +380,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </ShellContentScrollView>:
      <ShellContentScrollView testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
-      {sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockContentClearance(searchInputHeight),
+       ...(allSearchSectionsEmpty?{flexGrow:1}:{})}}>
+      {allSearchSectionsEmpty?
+       <ListSearchEmptyState title="No Results Found"
+        description="No foods match your search. Try another name or use Manual Entry."/>:
+       sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
        <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
         <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>{section.title}</Text>
        </View>
@@ -411,13 +417,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       // inset becomes zero and the dock fills the standard page gutter.
       paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')
      }}>
-     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'center',
+     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
       {/* Two real native glass surfaces only; no surrounding bordered dock. */}
       <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
-       style={{flex:1,height:controlSizes.confirmation,
-        borderRadius:controlSizes.confirmation/2,flexDirection:'row',alignItems:'center',
-        paddingHorizontal:4}}>
+       style={{flex:1,minHeight:controlSizes.confirmation,
+        borderRadius:controlSizes.confirmation/2,flexDirection:'row',alignItems:'flex-end',
+        paddingHorizontal:4,paddingVertical:2}}>
        <NativeActionMenu items={[
         {id:'photo',title:'Take Photo',image:'camera',onPress:openCamera},
         {id:'library',title:'Choose From Photo Library',image:'photo.on.rectangle',onPress:choosePhoto}
@@ -433,8 +439,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
         onBlur={()=>setInputFocused(false)}
         onChangeText={setSearchQuery}
-        autoCapitalize="none" returnKeyType="search"
-        style={{flex:1,minWidth:0,height:44,color:colors.ink,fontSize:15,
+        onContentSizeChange={event=>setSearchInputHeight(previous=>{
+         const next=quickSearchInputHeight(event.nativeEvent.contentSize.height);
+         return previous===next?previous:next;
+        })}
+        multiline scrollEnabled={searchInputHeight>=quickSearchInputMaxHeight}
+        submitBehavior="blurAndSubmit" autoCapitalize="none" returnKeyType="search"
+        textAlignVertical={searchInputHeight>quickSearchInputMinHeight?'top':'center'}
+        style={{flex:1,minWidth:0,height:searchInputHeight,color:colors.ink,
+         fontSize:15,lineHeight:21,paddingVertical:0,
          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
        {query.trim()?
         <MatteAction testID="food-quick-ask" kind="accent" feedback="darken" immediate

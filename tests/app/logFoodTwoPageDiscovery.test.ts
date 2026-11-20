@@ -163,10 +163,11 @@ test('Log Food uses the actual Logs section spacing and appearance-aware list ma
  const tokens=src('src/ui/tokens.ts');
  assert.match(tokens,/export const sectionStackGap=14/);
  assert.match(diary,/gap:sectionStackGap,flex:wide\?1/);
- assert.equal((quick.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:spacing\.md\}\}/g)||[]).length,2);
+ assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
+ assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockContentClearance\(searchInputHeight\),\s*\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)\}\}/);
  assert.match(shared,/const \{isDark\}=useAppearance\(\)/);
  assert.match(shared,/backgroundColor:cardFillForAppearance\(isDark\)/);
- assert.match(shared,/paddingVertical:8/);
+ assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);
  assert.match(tokens,/export function cardFillForAppearance\(dark:boolean\)/);
  assert.match(appearance,/applyAppearancePalette\(value==='dark'\|\|\(value==='system'&&Appearance\.getColorScheme\(\)==='dark'\)\)/);
  assert.match(appearance,/useLayoutEffect\(\(\)=>\{\s*applyAppearancePalette\(isDark\)/);

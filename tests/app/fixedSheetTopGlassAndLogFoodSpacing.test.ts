@@ -47,7 +47,8 @@ test('Log Food page-one and page-two section headers use identical Logs rhythm',
  assert.match(meal,/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/);
  assert.equal((log.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4);
  assert.equal((log.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);
- assert.equal((log.match(/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/g)||[]).length,2);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockContentClearance\(searchInputHeight\),\s*\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)\}\}/);
  assert.equal((log.match(/<ListGroup>/g)||[]).length,4); 
  assert.match(log,/label="Manual Entry"/);
 });

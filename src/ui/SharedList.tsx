@@ -1,6 +1,6 @@
 import React from 'react';
 import {Text,View,type ViewStyle} from 'react-native';
-import {ChevronRight,type LucideIcon} from 'lucide-react-native';
+import {ChevronRight,Search,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
 import {cardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
 import {useAppearance} from './appearance';
@@ -71,6 +71,22 @@ export function ListEmptyRow({message}:{message:string}){
   <Text style={{flex:1,textAlign:'center',fontSize:13,color:colors.muted}}>
    {message}
   </Text>
+ </View>;
+}
+/** One unboxed, centered no-results presentation for an ENTIRE empty search.
+ * Never repeat it as a grouped row in each empty category.
+ */
+export function ListSearchEmptyState({title,description}:{
+ title:string;description:string;
+}){
+ return <View testID="shared-list-search-empty-state"
+  style={{flex:1,alignItems:'center',justifyContent:'center',
+   paddingHorizontal:spacing.lg,gap:12}}>
+  <Search size={42} strokeWidth={1.8} color={colors.muted}/>
+  <Text accessibilityRole="header" style={{fontSize:20,fontWeight:'600',
+   color:colors.ink,textAlign:'center'}}>{title}</Text>
+  <Text style={{fontSize:15,lineHeight:22,color:colors.muted,textAlign:'center',
+   maxWidth:335}}>{description}</Text>
  </View>;
 }
 /** Native-like centered empty content; all categories use one composition. */
