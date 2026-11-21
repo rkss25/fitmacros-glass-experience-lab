@@ -250,6 +250,23 @@ assert.ok(sharedSectionTokens.includes('export const sectionStackGap=14')&&
  libraryHome.includes('<View style={{gap:spacing.xs}}>'),
  'Library Recently Added must share the Logs 44pt centered heading with 14pt outer and 4pt inner spacing');
 
+// Only the Quick Search pill + Scan/X action share a native iOS glass
+// grouping. This changes native optical coordination, NEVER their layout.
+const glassOwnerSource=read('src/ui/GlassSurface.tsx');
+const quickSearchGlassSource=read('src/ui/LoggingModal.tsx');
+assert.ok(glassOwnerSource.includes('GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable')&&
+ glassOwnerSource.includes('export function GlassInteractionGroup(')&&
+ glassOwnerSource.includes('canNativeGlass&&!reduced?')&&
+ glassOwnerSource.includes('<GlassContainer {...props} spacing={mergeDistance}>')&&
+ glassOwnerSource.includes('<View {...props}>{children}</View>'),
+ 'Native GlassInteractionGroup must use Apple glass availability and reduced-transparency fallback');
+assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={spacing.md} testID="quick-add-dock" style={{flexDirection:\'row\',alignItems:\'flex-end\',')&&
+ quickSearchGlassSource.includes('minHeight:controlSizes.confirmation,gap:spacing.sm}}>')&&
+ quickSearchGlassSource.includes('</GlassInteractionGroup>')&&
+ quickSearchGlassSource.includes('<GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive')&&
+ quickSearchGlassSource.includes('<SystemGlassAction size={controlSizes.confirmation}'),
+ 'Quick Search groups both existing native glass surfaces without altering their geometry or actions');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

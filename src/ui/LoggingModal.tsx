@@ -22,7 +22,7 @@ import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FloatingModal} from './ModalPresentation';
 import {ConfirmationActions} from './ConfirmationActions';
 import {SystemGlassAction} from './SystemGlassAction';
-import {GlassSurface} from './GlassSurface';
+import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
 import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
@@ -430,7 +430,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       // inset becomes zero and the dock fills the standard page gutter.
       paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')
      }}>
-     <View testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
+     <GlassInteractionGroup spacing={spacing.md} testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
       {/* One genuine glass shell and ONE persistent TextInput. When compact
            text no longer fits beside Plus and Ask/Mic, it becomes a full-width
@@ -533,7 +533,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         label="Scan barcode" onPress={openScanner}>
         <ScanBarcode size={22} color={colors.ink}/>
        </SystemGlassAction>}
-     </View>
+     </GlassInteractionGroup>
      </View>
      </BottomTaskDockTransition>}
     </View>

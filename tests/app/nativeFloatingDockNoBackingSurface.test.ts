@@ -22,10 +22,13 @@ test('quick search uses native glass controls in an absolutely floating transpar
  // The only inner absolute element is the compact action row (and an
  // inert measuring Text). This is NOT another absolute dock or backdrop.
  assert.equal((dockRegion.match(/<GlassSurface variant="floating"/g)||[]).length,1);
+ assert.equal((dockRegion.match(/<GlassInteractionGroup /g)||[]).length,1);
+ assert.equal((dockRegion.match(/<\/GlassInteractionGroup>/g)||[]).length,1);
+ assert.doesNotMatch(dockRegion,/<View testID="quick-add-dock"/);
  assert.match(dockRegion,/testID="quick-search-action-row"/);
  assert.match(dockRegion,/composerStacked\?\{\}:\{position:'absolute'/);
  assert.doesNotMatch(dockRegion,/backgroundColor|borderWidth|borderColor|shadowOpacity/);
- assert.match(dockRegion,/testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
+ assert.match(dockRegion,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
  assert.match(dockRegion,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
  assert.doesNotMatch(dockRegion,/flex:1,height:controlSizes\.confirmation/);
  assert.match(dockRegion,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);

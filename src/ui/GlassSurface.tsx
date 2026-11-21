@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {Animated,Platform,Pressable,View,type ViewProps,type ViewStyle} from 'react-native';
 import {useReduceTransparency} from './transparencyPreference';
-import {GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
+import {GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 import {colors,radii,flatSelectionColor,flatSelectionSolid,neutralSilverGlassTint} from './tokens';
 import {useAppearance} from './appearance';
 import {usePressPop} from './usePressPop';
@@ -75,6 +75,19 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  return <View {...props} style={[fallback,style]}>{children}</View>;
 }
 
+
+/** Group existing sibling GlassViews so iOS can optically merge them.
+ * This component does NOT supply a surface, layout styling or animation:
+ * the caller's original ViewProps (including gap, flex and hitboxes) are
+ * forwarded unchanged. Only native glass availability changes the host.
+ */
+export function GlassInteractionGroup({spacing:mergeDistance,children,...props}:
+ ViewProps&{spacing:number;children?:React.ReactNode}){
+ const reduced=useReduceTransparency();
+ return canNativeGlass&&!reduced?
+  <GlassContainer {...props} spacing={mergeDistance}>{children}</GlassContainer>:
+  <View {...props}>{children}</View>;
+}
 
 /** A content-only neutral selection: no nested glass, rim or halo. */
 export function FlatSelectionFill({radius=radii.button,style,...props}:ViewProps&{radius?:number}){

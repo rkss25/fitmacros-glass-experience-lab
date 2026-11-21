@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=(path:string)=>readFileSync(path,'utf8');
+
+test('Quick Search alone groups its two unchanged native glass controls for optical merging',()=>{
+ const log=read('src/ui/LoggingModal.tsx');
+ const glass=read('src/ui/GlassSurface.tsx');
+ const action=read('src/ui/SystemGlassAction.tsx');
+ assert.match(glass,/import \{GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable\} from 'expo-glass-effect'/);
+ assert.match(glass,/export function GlassInteractionGroup\(\{spacing:mergeDistance,children,\.\.\.props\}:/);
+ assert.match(glass,/return canNativeGlass&&!reduced\?\s*<GlassContainer \{\.\.\.props\} spacing=\{mergeDistance\}>\{children\}<\/GlassContainer>:\s*<View \{\.\.\.props\}>\{children\}<\/View>/);
+ assert.match(log,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock"/);
+ assert.equal((log.match(/<GlassInteractionGroup /g)||[]).length,1);
+ assert.equal((log.match(/<\/GlassInteractionGroup>/g)||[]).length,1);
+ assert.match(log,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
+ assert.equal((log.match(/<SystemGlassAction size=\{controlSizes\.confirmation\}/g)||[]).length,2);
+ assert.match(action,/return <GlassControl label=\{label\}/);
+ assert.match(glass,/return <GlassView \{\.\.\.props\}/);
+});
+
+test('glass grouping does not change Quick Search sizing, spacing, button actions or keyboard owner',()=>{
+ const log=read('src/ui/LoggingModal.tsx');
+ const glass=read('src/ui/GlassSurface.tsx');
+ const dock=read('src/ui/BottomTaskDockTransition.tsx');
+ const region=log.slice(log.indexOf('<GlassInteractionGroup spacing={spacing.md}'),log.indexOf('</GlassInteractionGroup>')+'</GlassInteractionGroup>'.length);
+ assert.match(region,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}>/);
+ assert.match(region,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
+ assert.match(region,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
+ assert.match(region,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
+ assert.match(region,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
+ assert.match(region,/onPress=\{resetSearch\}/);
+ assert.match(region,/onPress=\{openScanner\}/);
+ assert.match(region,/onPress=\{openVoice\}/);
+ assert.match(region,/onPress=\{interpret\}/);
+ assert.match(region,/gap:spacing\.sm/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.doesNotMatch(region,/backgroundColor|borderColor|borderWidth|setTimeout|Animated\.|transform:/);
+ assert.doesNotMatch(glass.slice(glass.indexOf('export function GlassInteractionGroup'),glass.indexOf('/** A content-only neutral selection')),/backgroundColor|shadowOpacity|borderWidth|transform:|setTimeout/);
+ assert.equal((region.match(/testID="food-quick-search-input"/g)||[]).length,1);
+});
+
+test('native GlassContainer is reduced-transparency aware and has plain View fallback with identical props',()=>{
+ const glass=read('src/ui/GlassSurface.tsx');
+ const group=glass.slice(glass.indexOf('export function GlassInteractionGroup'),glass.indexOf('/** A content-only neutral selection'));
+ assert.match(group,/const reduced=useReduceTransparency\(\)/);
+ assert.match(group,/canNativeGlass&&!reduced/);
+ assert.match(group,/<GlassContainer \{\.\.\.props\} spacing=\{mergeDistance\}>/);
+ assert.match(group,/<View \{\.\.\.props\}>\{children\}<\/View>/);
+ assert.doesNotMatch(group,/padding|margin|gap|height:|width:|borderRadius|opacity|zIndex/);
+});
