@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import type {Food} from '../../src/domain/types';
 import {hasLogFoodSearchResults,logFoodSearchSections} from '../../src/domain/logFoodDiscovery';
+import {logFoodNoMatchFeedback,shouldShowLogFoodFeedback} from '../../src/ui/logFoodFeedback';
 import {quickSearchCompactTextWidth,quickSearchEditorMetrics,quickSearchExpandedTextWidth,
  quickSearchInputGeometry,quickSearchInputMaxHeight,quickSearchInputMinHeight,
  quickSearchVisibleLineLimit,quickSearchNeedsExpandedComposer,
@@ -129,4 +130,30 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);
  assert.doesNotMatch(page,/label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|GlassSurface/);
+});
+
+test('centered no-results state suppresses only duplicate Ask and voice no-match statuses',()=>{
+ for(const message of Object.values(logFoodNoMatchFeedback)){
+  assert.equal(shouldShowLogFoodFeedback(message,'search',true),false,
+   'No second red no-match message beneath the dock when the center is empty');
+  assert.equal(shouldShowLogFoodFeedback(message,'search',false),true,
+   'A failed interpretation can still be explained when food results exist');
+  assert.equal(shouldShowLogFoodFeedback(message,'suggestions',true),true,
+   'Non-search screens retain their original status visibility');
+ }
+ for(const message of ['Microphone: Permission denied','Unable to save this food log. Please review the entries and retry.',
+  'No verified barcode match in this demo.','This food needs verified density before volume logging.',
+  'Several foods may match. Choose the most accurate entry from the library.',
+  'Matched using your food libraries. Review portions before saving.']){
+  assert.equal(shouldShowLogFoodFeedback(message,'search',true),true,
+   'Actionable warning/confirmation must never be silenced: '+message);
+ }
+ assert.equal(shouldShowLogFoodFeedback('','search',true),false);
+ const page=read('src/ui/LoggingModal.tsx');
+ assert.match(page,/const showLogFoodFeedback=shouldShowLogFoodFeedback\(message,screen,allSearchSectionsEmpty\)/);
+ assert.match(page,/\{showLogFoodFeedback\?<Text accessibilityRole="alert"/);
+ assert.match(page,/setMessage\(logFoodNoMatchFeedback\.ask\)/);
+ assert.match(page,/resolution\.status==='ambiguous'\?'Choose the closest match in the library\.':logFoodNoMatchFeedback\.voice/);
+ assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
+ assert.doesNotMatch(page,/\{message\?<Text accessibilityRole="alert"/);
 });

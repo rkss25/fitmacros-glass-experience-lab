@@ -32,6 +32,7 @@ import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
 import {ShellContentScrollView,useLastMainRoute} from './Shell';
 import {useAppearance} from './appearance';
+import {logFoodNoMatchFeedback,shouldShowLogFoodFeedback} from './logFoodFeedback';
 
 type SpeechRecognizer={
  lang:string;interimResults:boolean;continuous:boolean;
@@ -162,6 +163,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const sections=useMemo(()=>logFoodSearchSections(query,foodCatalog,userFoods,
   recipeFoods,mealFoods,recentRows),[query,userFoods,recipeFoods,mealFoods,recentRows]);
  const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
+ // Centered no-results content owns routine search misses; keep actual errors.
+ const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty);
  const composerStacked=query.length>0&&compactTextWraps;
  const compactMeasureWidth=quickSearchCompactTextWidth(composerWidth,trailingActionWidth);
  const expandedMeasureWidth=quickSearchExpandedTextWidth(composerWidth);
@@ -243,7 +246,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    setMessage('Matched using your food libraries. Review portions before saving.');
   }
   else if(result.status==='ambiguous'){setScreen('search');setMessage('Several foods may match. Choose the most accurate entry from the library.');}
-  else{setScreen('search');setMessage('A reliable library match was not found. AI nutrition estimation is not connected in this Lab; refine the search or use Manual Log.');}
+  else{setScreen('search');setMessage(logFoodNoMatchFeedback.ask);}
  };
  const startVoice=()=>{
   if(nativeSpeechDevice){
@@ -420,7 +423,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         </MatteAction>}
       </View>)}
      </ShellContentScrollView>}
-     {message?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
+     {showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {/* Voice exclusively owns the bottom task area until its native modal
          dismissal completes; never reveal Quick Search behind the glass. */}
      {(screen==='suggestions'||screen==='search')&&!voiceOpen&&voicePhase==='idle'&&
@@ -569,7 +572,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     if(resolution.status==='matched'){
      enterReview(resolution.items,resolution.items.map(v=>numberText(gramsToMeasured(v.grams,
       foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');
-    }else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':'No reliable library match. Refine the search or add manually.');}
+    }else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':logFoodNoMatchFeedback.voice);}
    }}/>
  </Context.Provider>;
 }

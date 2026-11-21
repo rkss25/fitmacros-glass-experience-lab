@@ -250,7 +250,11 @@ assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')
 assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
  logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
  listEmptySource.includes('export function ListSearchEmptyState')&&
- logDiscoverySource.includes('return sections.some(section=>section.items.length>0)'),
+ logDiscoverySource.includes('return sections.some(section=>section.items.length>0)')&&
+ logFoodSource.includes('const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty)')&&
+ logFoodSource.includes('{showLogFoodFeedback?<Text accessibilityRole="alert"')&&
+ !logFoodSource.includes('{message?<Text accessibilityRole="alert"')&&
+ read('src/ui/logFoodFeedback.ts').includes("screen==='search'&&allSearchSectionsEmpty&&routineNoMatchMessages.has(message)"),
  'Only completely empty multi-source searches show one centered shared no-results state');
 
 // Library home must adopt the SAME heading rhythm as Logs and Log Food,
