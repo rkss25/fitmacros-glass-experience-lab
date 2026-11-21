@@ -1,3 +1,5 @@
+> **21 NOV 2026 — KEYBOARD-OPEN CENTER CORRECTIVE:** The earlier constant *maximum-four-line* empty-state padding kept the result stationary while typing, but the user's actual iPhone screenshot shows it **too high when the keyboard is open**. The subsequent [keyboard-open empty-center correction](IOS_QUICK_SEARCH_KEYBOARD_OPEN_EMPTY_CENTER_CORRECTIVE_2026_11_21.md) replaces only that oversized reserve with the standard fixed dock clearance, moving the centered empty state about 61pt lower at the same viewport size. The four-line input limit, unboxed content, constant positioning relative to typing and populated-results dynamic clearance remain the active contract. Historical maximum-reserve assertions below are superseded.
+
 # Quick Search — four-line cap and fixed No Results position
 
 **Date:** 21 November 2026  

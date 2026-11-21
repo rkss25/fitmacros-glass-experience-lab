@@ -217,8 +217,9 @@ assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&sear
  dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
  dockGeometrySource.includes('export const quickSearchInputMinHeight=30')&&
  dockGeometrySource.includes('export const quickSearchVisibleLineLimit=4')&&
- dockGeometrySource.includes('export const taskDockEmptySearchClearance=')&&
- dockGeometrySource.includes('taskDockContentClearance(quickSearchInputMaxHeight,true)')&&
+ dockGeometrySource.includes('export const taskDockEmptySearchClearance=taskDockScrollClearance;')&&
+ !dockGeometrySource.includes('taskDockEmptySearchClearance=\n taskDockContentClearance(quickSearchInputMaxHeight,true)')&&
+ dockGeometrySource.includes('export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;')&&
  logFoodSource.includes('...(allSearchSectionsEmpty?{flexGrow:1}:{})'),
  'UIKit-backed Quick Search centers compact text, grows to four visible lines, then scrolls; global empty results retain fixed centering');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&

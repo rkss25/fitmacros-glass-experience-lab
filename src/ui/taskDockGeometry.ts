@@ -94,13 +94,15 @@ export function taskDockContentClearance(inputHeight:number,stacked=false):numbe
   quickSearchEditorMetrics.expandedActionGap;
  return taskDockScrollClearance+expandedHeight-compactHeight;
 }
-/** The global all-empty result is centered against a STABLE viewport reserve.
- * It must not consume the live editor height, or the centered result shifts
- * every time the user adds or deletes a line. Reserve the four-line maximum,
- * while real populated results still use their live, adaptive clearance.
+/** Empty search centers within the keyboard-RESIZED visible ScrollView.
+ * Keep only the standard dock clearance here: reserving the maximum four-line
+ * editor steals another 122pt from this already shortened viewport and pushes
+ * "No Results Found" unnecessarily high when the keyboard is shown.
+ * This value stays constant while typing or deleting. Populated results still
+ * use taskDockContentClearance(actualInputHeight,stacked) to scroll clear of
+ * the full dock. Never tie this empty-state center to the live composer height.
  */
-export const taskDockEmptySearchClearance=
- taskDockContentClearance(quickSearchInputMaxHeight,true);
+export const taskDockEmptySearchClearance=taskDockScrollClearance;
 
 /** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
  * an independent, non-zero visual gap above the keyboard; the Shell's

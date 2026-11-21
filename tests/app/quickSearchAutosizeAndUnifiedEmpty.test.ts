@@ -60,14 +60,16 @@ test('result scroll clearance reflects one full new action row and each native t
  assert.equal(taskDockContentClearance(82,true),taskDockScrollClearance+96);
  assert.equal(taskDockContentClearance(108,true),taskDockScrollClearance+122);
  assert.equal(taskDockContentClearance(30,false),taskDockScrollClearance);
- assert.equal(taskDockEmptySearchClearance,taskDockScrollClearance+122,
-  'Empty search reserves the maximum four-line composer just once');
+ assert.equal(taskDockEmptySearchClearance,taskDockScrollClearance,
+  'Keyboard-open empty state uses standard dock clearance instead of maximum four-line padding');
+ assert.equal(taskDockContentClearance(quickSearchInputMaxHeight,true)-
+  taskDockEmptySearchClearance,122,
+  'The retired maximum-height reserve had shifted the centered empty state upward by 61pt');
  for(const actualHeight of [30,56,82,108]){
-  assert.equal(taskDockEmptySearchClearance,
-   taskDockContentClearance(quickSearchInputMaxHeight,true),
-   'The empty-state reserve never follows the current text height '+actualHeight);
-  assert.ok(taskDockEmptySearchClearance>=taskDockContentClearance(actualHeight,true),
-   'No empty-state overlap even at the longest four-line draft');
+  assert.equal(taskDockEmptySearchClearance,taskDockScrollClearance,
+   'Typing/deleting never changes the empty-state position: '+actualHeight);
+  assert.ok(taskDockContentClearance(actualHeight,true)>=taskDockEmptySearchClearance,
+   'Populated results alone use extra clearance for the growing composer');
  }
  assert.equal(taskDockKeyboardPadding(),16);
 });
@@ -86,7 +88,7 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
  assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
  assert.match(page,/\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)/);
- assert.match(read('src/ui/taskDockGeometry.ts'),/export const taskDockEmptySearchClearance=\s*taskDockContentClearance\(quickSearchInputMaxHeight,true\)/);
+ assert.match(read('src/ui/taskDockGeometry.ts'),/export const taskDockEmptySearchClearance=taskDockScrollClearance/);
  assert.match(page,/sections\.map\(section=><View key=\{section\.key\}/);
  assert.match(shared,/export function ListSearchEmptyState/);
  assert.match(shared,/testID="shared-list-search-empty-state"/);
