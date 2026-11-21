@@ -120,7 +120,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
  const nativeSpeechDevice=Platform.OS==='ios'||Platform.OS==='android';
- // A routed page remains under the fullscreen camera; no fixed sheet must detach.
+ // The routed Log Food page remains mounted beneath the native immersive camera FixedModal.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
  const openCamera=()=>{Keyboard.dismiss();if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};

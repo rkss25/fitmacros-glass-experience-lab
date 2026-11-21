@@ -3,20 +3,34 @@ import {Modal,Platform,Pressable,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
+import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {colors,flatSelectionColor,spacing} from './tokens';
 type Mode='photo'|'barcode';
-/** Fullscreen media capture is not a configurable sheet or short-interaction popup. */
+/** One camera entry point: native iOS immersive FixedModal, existing legacy full-screen fallback. */
 export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,onPhoto,onBarcode,onMessage,feedback='',barcode='',onBarcodeChange,onBarcodeLookup}:{
  visible:boolean;mode:Mode;onClose:()=>void;onDismiss?:()=>void;onModeChange:(mode:Mode)=>void;
  onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void;
  feedback?:string;barcode?:string;onBarcodeChange?:(value:string)=>void;onBarcodeLookup?:()=>void;
 }){
  const [nativeNotice,setNativeNotice]=React.useState('');
+ const cameraRetention=useFixedModalRetention(visible?'camera':null);
  const report=(value:string)=>{
   if(Platform.OS==='ios')setNativeNotice(value);
   onMessage(value);
  };
+ React.useEffect(()=>{if(visible&&Platform.OS==='ios')setNativeNotice('');},[visible]);
+ // The iOS camera is an immersive CONTENT variant of the SAME canonical
+ // native FixedModal. It never presents a competing full-screen UIKit Modal.
+ if(Platform.OS==='ios')return <FixedModal visible={visible} title="Camera"
+  immersive scrollContent={false} testID="camera-fixed-modal"
+  onClose={onClose} onDismissComplete={()=>{cameraRetention.onDismissComplete();onDismiss?.();}}>
+  {cameraRetention.value?<CameraCapture mode={mode} immersive onClose={onClose} onModeChange={onModeChange}
+   feedback={feedback||nativeNotice} barcode={barcode}
+   onBarcodeChange={onBarcodeChange} onBarcodeLookup={onBarcodeLookup}
+   onPhoto={uri=>{setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');onPhoto(uri);}}
+   onBarcode={onBarcode} onMessage={report}/>:null}
+ </FixedModal>;
  return <Modal visible={visible} transparent={false} animationType={Platform.OS==='ios'?'none':'slide'}
   presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}
   onShow={Platform.OS==='ios'?()=>setNativeNotice(''):undefined}>

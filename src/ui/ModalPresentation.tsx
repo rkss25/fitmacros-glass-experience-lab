@@ -282,6 +282,8 @@ type FixedProps={
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
  /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
  contentHeightHint?:number;
+ /** Camera alone renders full-bleed content inside the same native fixed sheet. */
+ immersive?:boolean;
  /** Yield the sheet's vertical scrolling to an expanded nested month/year wheel. */
  contentScrollEnabled?:boolean;
  rightAction?:'check'|'share'|'none'|'erase';onShare?:()=>void;onErase?:()=>void;eraseDisabled?:boolean;dismissLabel?:string;confirmLabel?:string;
@@ -317,7 +319,7 @@ export function useFixedModalRetention<T>(current:T|null){
 function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
- confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ confirmLabel='Save changes',floatingOverlay,contentHeightHint,immersive=false}:FixedProps){
  const {height}=useWindowDimensions();
  const insets=useSafeAreaInsets();
  const headerPill=useHeaderPillBounds();
@@ -415,6 +417,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     interactiveDismissDisabled(hasChanges)
    ]}>
     <RNHostView>
+   {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}</View>:
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
     {scrollContent?<ScrollView key={scrollSession.current} ref={scrollRef} scrollEnabled={contentScrollEnabled}
      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
@@ -454,7 +457,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       onConfirm={()=>{setDiscard(false);onClose();}}/>
     </FloatingModal>
     {floatingOverlay}
-   </View>
+   </View>}
     </RNHostView>
    </Group>
   </BottomSheet>

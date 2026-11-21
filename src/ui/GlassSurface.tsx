@@ -34,8 +34,8 @@ const fallbackFinishes:Record<GlassVariant,{light:string;dark:string;raised:bool
 };
 const canNativeGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
 /** One shared glass-material authority for floating chrome, dialogs and selections. */
-export function GlassSurface({variant='floating',radius=radii.button,interactive=false,elevated,style,modalShell=false,children,...props}:ViewProps&{
- variant?:GlassVariant;radius?:number;interactive?:boolean;elevated?:boolean;modalShell?:boolean;children?:React.ReactNode;
+export function GlassSurface({variant='floating',radius=radii.button,interactive=false,elevated,style,modalShell=false,colorSchemeOverride,children,...props}:ViewProps&{
+ variant?:GlassVariant;radius?:number;interactive?:boolean;elevated?:boolean;modalShell?:boolean;colorSchemeOverride?:'light'|'dark';children?:React.ReactNode;
 }){
  const reduced=useReduceTransparency();
  const {isDark}=useAppearance();
@@ -51,7 +51,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  }
  if(canNativeGlass&&!reduced){
   return <GlassView {...props} glassEffectStyle={variant==='selection'||variant==='tabHighlight'?'clear':'regular'}
-   colorScheme={isDark?'dark':'light'} tintColor={nativeTint} isInteractive={interactive}
+   colorScheme={colorSchemeOverride??(isDark?'dark':'light')} tintColor={nativeTint} isInteractive={interactive}
    style={[{borderRadius:radius,...curve},style]}>{children}</GlassView>;
  }
  // Web/PWA/Android and Reduce Transparency: opaque role-specific chrome.

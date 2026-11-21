@@ -267,6 +267,35 @@ assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={spaci
  quickSearchGlassSource.includes('<SystemGlassAction size={controlSizes.confirmation}'),
  'Quick Search groups both existing native glass surfaces without altering their geometry or actions');
 
+// Quick Search camera is one immersive content variant of the canonical
+// native FixedModal. Preserve real Expo camera/barcode/capture behavior.
+const cameraSheetOwner=read('src/ui/ModalPresentation.tsx');
+const cameraEntryOwner=read('src/ui/FullscreenCamera.tsx');
+const cameraCaptureOwner=read('src/ui/CameraCapture.tsx');
+const cameraChromeOwner=read('src/ui/CameraChrome.tsx');
+const cameraGlassOwner=read('src/ui/GlassSurface.tsx');
+assert.ok(cameraSheetOwner.includes('immersive?:boolean;')&&
+ cameraSheetOwner.includes("{immersive?<View testID={testID??'fixed-modal-immersive'}")&&
+ cameraSheetOwner.includes('presentationDetents([{height:Math.round(sheetHeight)}])')&&
+ cameraSheetOwner.includes('presentationBackground(fixedModalFill)')&&
+ cameraEntryOwner.includes("if(Platform.OS==='ios')return <FixedModal visible={visible} title=\"Camera\"")&&
+ cameraEntryOwner.includes('immersive scrollContent={false} testID="camera-fixed-modal"')&&
+ cameraEntryOwner.includes("useFixedModalRetention(visible?'camera':null)")&&
+ cameraEntryOwner.includes('cameraRetention.onDismissComplete();onDismiss?.()'),
+ 'Quick Search iOS camera must use the existing rounded FixedModal and retain until native dismissal');
+assert.ok(cameraCaptureOwner.includes('const cameraPreview=<>')&&
+ cameraCaptureOwner.includes('if(immersive)return <View testID="camera-immersive-capture"')&&
+ cameraCaptureOwner.includes("onBarcodeScanned={mode==='barcode'&&!scanned?")&&
+ cameraCaptureOwner.includes('takePictureAsync({quality:.82})')&&
+ cameraCaptureOwner.includes('testID="camera-scan-again"')&&
+ cameraChromeOwner.includes("photo?'Snap Your Meal':'Searching for Barcode...'")&&
+ cameraChromeOwner.includes('testID="camera-mode-selector"')&&
+ cameraChromeOwner.includes('testID="camera-barcode-guide"')&&
+ cameraChromeOwner.includes('testID="camera-meal-shutter"')&&
+ !cameraChromeOwner.includes('7 FREE USAGES REMAINING')&&
+ cameraGlassOwner.includes("colorScheme={colorSchemeOverride??(isDark?'dark':'light')}"),
+ 'Shared immersive camera chrome must preserve photo capture, scanning and native glass without fake credits');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

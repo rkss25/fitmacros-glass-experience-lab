@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {AppState,Image,Platform,Pressable,Text,View} from 'react-native';
+import {AppState,Image,Platform,Pressable,Text,TextInput,View} from 'react-native';
 import {CameraView,useCameraPermissions} from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import {Camera,Flashlight,ImagePlus,RefreshCw} from 'lucide-react-native';
@@ -7,10 +7,14 @@ import {colors} from './tokens';
 import {pressFeedback} from './interactionMotion';
 import {SystemGlassAction} from './SystemGlassAction';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
+import {CameraChrome} from './CameraChrome';
 
 type Mode='photo'|'barcode';
-type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void};
-export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
+type Props={mode:Mode;onPhoto:(uri:string)=>void;onBarcode:(code:string)=>void;onMessage:(message:string)=>void;
+ immersive?:boolean;onClose?:()=>void;onModeChange?:(mode:Mode)=>void;feedback?:string;
+ barcode?:string;onBarcodeChange?:(value:string)=>void;onBarcodeLookup?:()=>void;};
+export function CameraCapture({mode,onPhoto,onBarcode,onMessage,immersive=false,onClose,onModeChange,
+ feedback='',barcode='',onBarcodeChange,onBarcodeLookup}:Props){
  const [permission,requestPermission]=useCameraPermissions();
  const camera=useRef<CameraView>(null);
  const [ready,setReady]=useState(false);
@@ -21,6 +25,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
  const [cameraError,setCameraError]=useState('');
  const [previewGeneration,setPreviewGeneration]=useState(0);
  const [usingSystemCamera,setUsingSystemCamera]=useState(false);
+ const [manualEntryOpen,setManualEntryOpen]=useState(false);
  // Physical iPhone buttons can be tapped again before React commits a busy state.
  // Only the native capture actions need these synchronous invocation guards.
  const capturePending=useRef(false),galleryPending=useRef(false),systemCameraPending=useRef(false);
@@ -74,6 +79,7 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
   setLastMode(mode);
   setScanned(false);
   setImage(null);
+  setManualEntryOpen(false);
  }
  const gallery=async()=>{
   if(Platform.OS==='ios'&&galleryPending.current)return;
@@ -102,9 +108,8 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
    onMessage('Camera capture failed. You can choose a photo from your gallery.');}
   finally{capturePending.current=false;}
  };
- return <View style={{flex:1,gap:10}}>
-  <View style={{flex:1,minHeight:180,borderRadius:23,overflow:'hidden',backgroundColor:'#111A16'}}>
-   {image&&mode==='photo'?<Image source={{uri:image}} resizeMode="contain" style={{flex:1}}/>:
+ const cameraPreview=<>
+{image&&mode==='photo'?<Image source={{uri:image}} resizeMode={immersive?'cover':'contain'} style={{flex:1}}/>:
     !permission?<Text style={{color:'#FFFFFF',padding:20}}>Checking camera permissions…</Text>:
     !permission.granted?<View style={{flex:1,justifyContent:'center',alignItems:'center',padding:20,gap:15}}>
      <Text style={{color:'#FFFFFF',textAlign:'center',fontSize:14}}>
@@ -128,10 +133,47 @@ export function CameraCapture({mode,onPhoto,onBarcode,onMessage}:Props){
      onCameraReady={()=>{setReady(true);setCameraError('');}}
      onBarcodeScanned={mode==='barcode'&&!scanned?({data})=>{setScanned(true);onBarcode(data);}:undefined}
      barcodeScannerSettings={{barcodeTypes:['ean13','ean8','upc_a','upc_e']}}>
-     {mode==='barcode'&&<View pointerEvents="none" style={{flex:1,justifyContent:'center',alignItems:'center'}}>
+     {mode==='barcode'&&!immersive&&<View pointerEvents="none" style={{flex:1,justifyContent:'center',alignItems:'center'}}>
       <View style={{width:'70%',height:120,borderWidth:2,borderColor:'rgba(255,255,255,.9)',borderRadius:16}}/>
      </View>}
     </CameraView>}
+ </>;
+ if(immersive)return <View testID="camera-immersive-capture" style={{flex:1,backgroundColor:'#08090B'}}>
+  <View style={{flex:1,minHeight:0}}>{cameraPreview}</View>
+  <CameraChrome mode={mode} torch={torch} captured={!!image} feedback={feedback}
+   onClose={onClose??(()=>{})} onModeChange={onModeChange??(()=>{})}
+   onTorch={()=>setTorch(v=>!v)} onGallery={()=>void gallery()}
+   onFlip={()=>{setReady(false);setScanned(false);setFacing(v=>v==='back'?'front':'back');}}
+   onCapture={()=>{if(image){setImage(null);setReady(false);}else void take();}}
+   onSystemCamera={()=>void openSystemCamera()}
+   onManualBarcode={()=>setManualEntryOpen(true)}/>
+  {mode==='barcode'&&manualEntryOpen&&onBarcodeChange&&onBarcodeLookup?
+   <View testID="camera-manual-barcode" style={{position:'absolute',bottom:92,left:24,right:24,
+    backgroundColor:'rgba(0,0,0,.82)',borderRadius:22,padding:11,flexDirection:'row',gap:8}}>
+    <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN"
+     placeholderTextColor="#B9B9B9" keyboardType="number-pad" value={barcode}
+     onChangeText={onBarcodeChange} style={{flex:1,height:44,backgroundColor:'#303033',
+      color:'#FFFFFF',paddingHorizontal:12,borderRadius:12}}/>
+    <Pressable accessibilityRole="button" accessibilityLabel="Look up barcode"
+     onPress={onBarcodeLookup} style={{height:44,paddingHorizontal:10,justifyContent:'center'}}>
+     <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Look up</Text>
+    </Pressable>
+    <Pressable accessibilityRole="button" accessibilityLabel="Close manual barcode entry"
+     onPress={()=>setManualEntryOpen(false)} style={{height:44,justifyContent:'center'}}>
+     <Text style={{color:'#FFFFFF'}}>✕</Text>
+    </Pressable>
+   </View>:null}
+  {mode==='barcode'&&scanned&&!manualEntryOpen?
+   <Pressable testID="camera-scan-again" accessibilityRole="button" accessibilityLabel="Scan another barcode"
+    onPress={()=>setScanned(false)} style={{position:'absolute',bottom:96,alignSelf:'center',
+     paddingHorizontal:18,minHeight:40,borderRadius:22,backgroundColor:'rgba(0,0,0,.72)',
+     alignItems:'center',justifyContent:'center'}}>
+    <Text style={{color:'#FFFFFF',fontWeight:'600'}}>Scan Again</Text>
+   </Pressable>:null}
+ </View>;
+ return <View style={{flex:1,gap:10}}>
+  <View style={{flex:1,minHeight:180,borderRadius:23,overflow:'hidden',backgroundColor:'#111A16'}}>
+   {cameraPreview}
   </View>
   <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:9}}>
    {mode==='photo'?<SystemGlassAction label="Choose gallery photo" size={48} onPress={()=>void gallery()}>
