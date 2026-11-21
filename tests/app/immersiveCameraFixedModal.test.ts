@@ -37,13 +37,14 @@ test('camera chrome follows photo and barcode reference modes without inventing 
  const capture=src('src/ui/CameraCapture.tsx');
  const glass=src('src/ui/GlassSurface.tsx');
  assert.match(chrome,/photo\?'Snap Your Meal':'Searching for Barcode\.\.\.'/);
- assert.match(chrome,/accessibilityLabel="Close camera"/);
+ assert.match(chrome,/<GlassControl label="Close camera" onPress=\{onClose\} colorSchemeOverride="light"/);
  assert.match(chrome,/accessibilityLabel=\{torch\?'Turn flash off':'Turn flash on'\}/);
  assert.match(chrome,/accessibilityLabel="Choose photo from gallery"/);
  assert.match(chrome,/testID="camera-meal-shutter"/);
  assert.match(chrome,/position:'absolute',top:12,left:14,right:14/);
  assert.match(chrome,/position:'absolute',bottom:122,alignSelf:'center'/);
- assert.match(chrome,/width:80,height:80,borderRadius:40,borderWidth:3/);
+ assert.match(chrome,/style=\{\{width:80,height:80,borderRadius:40\}\}/);
+ assert.match(chrome,/<GlassControl testID="camera-meal-shutter" colorSchemeOverride="light"/);
  assert.match(chrome,/height:'26%',top:'35%',alignSelf:'center'/);
  assert.match(chrome,/bottom:30,alignSelf:'center'/);
  assert.match(chrome,/width:'70%',minWidth:250,maxWidth:360,height:50/);
@@ -51,8 +52,9 @@ test('camera chrome follows photo and barcode reference modes without inventing 
  assert.match(chrome,/testID="camera-barcode-guide"/);
  assert.match(chrome,/backgroundColor:'rgba\(255,255,255,\.26\)'/);
  assert.match(chrome,/testID="camera-mode-selector"/);
- assert.match(chrome,/\{value==='photo'\?'Meal Scan':'Barcode'\}/);
- assert.match(chrome,/backgroundColor:active\?'#FFFFFF':'transparent'/);
+ assert.match(chrome,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
+ assert.match(src('src/ui/CameraModeSelector.tsx'),/backgroundColor:active\?'#FFFFFF':'transparent'/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/pickerStyle\('segmented'\)/);
  assert.match(chrome,/colorSchemeOverride="light"/);
  assert.match(chrome,/colorSchemeOverride="dark"/);
  assert.match(glass,/colorScheme=\{colorSchemeOverride\?\?\(isDark\?'dark':'light'\)\}/);

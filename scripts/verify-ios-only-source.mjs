@@ -297,6 +297,33 @@ assert.ok(cameraCaptureOwner.includes('const cameraPreview=<>')&&
  cameraGlassOwner.includes("colorScheme={colorSchemeOverride??(isDark?'dark':'light')}"),
  'Shared immersive camera chrome must preserve photo capture, scanning and native glass without fake credits');
 
+// Camera's shutter and close are canonical native GlassControl actions.
+// Barcode/Meal Scan uses system SwiftUI segmented selection rather than
+// switching opaque RN fills or adding a second handmade animation.
+const cameraNativeModes=read('src/ui/CameraModeSelector.ios.tsx');
+const cameraFallbackModes=read('src/ui/CameraModeSelector.tsx');
+assert.ok(cameraChromeOwner.includes('<GlassControl label="Close camera" onPress={onClose} colorSchemeOverride="light"')&&
+ cameraChromeOwner.includes('<GlassControl testID="camera-meal-shutter" colorSchemeOverride="light"')&&
+ cameraChromeOwner.includes('onPress={onCapture} onLongPress={onSystemCamera}')&&
+ cameraChromeOwner.includes('style={{width:80,height:80,borderRadius:40}}')&&
+ cameraGlassOwner.includes('onLongPress={onLongPress}')&&
+ cameraGlassOwner.includes('colorSchemeOverride={colorSchemeOverride}')&&
+ cameraChromeOwner.includes('<CameraModeSelector mode={mode} onModeChange={onModeChange}')&&
+ cameraChromeOwner.includes("width:'70%',minWidth:250,maxWidth:360,height:50"),
+ 'Camera shutter/close must use shared native glass control without changing the reference geometry');
+assert.ok(cameraNativeModes.includes("import {Host,Label,Picker} from '@expo/ui/swift-ui'")&&
+ cameraNativeModes.includes("pickerStyle('segmented')")&&
+ cameraNativeModes.includes('<Host colorScheme="light" style={{width:\'100%\',height:44}}>')&&
+ cameraNativeModes.includes('<Label title="Barcode" systemImage="barcode.viewfinder"')&&
+ cameraNativeModes.includes('<Label title="Meal Scan" systemImage="camera.fill"')&&
+ cameraNativeModes.includes("next!==mode)onModeChange(next)")&&
+ cameraNativeModes.includes("onLongPressGesture(()=>{if(mode==='barcode')onManualBarcode();})")&&
+ cameraFallbackModes.includes("onLongPress={value==='barcode'?onManualBarcode:undefined}")&&
+ !cameraNativeModes.includes('Animated.spring')&&
+ !cameraNativeModes.includes('withSpring')&&
+ !cameraChromeOwner.includes('backgroundColor:active?'),
+ 'Camera mode switching must use native SwiftUI selection animation without custom competing motion');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');

@@ -1,3 +1,5 @@
+> **21 NOV 2026 — CAMERA GLASS/MOTION CORRECTIVE:** Actual device screenshots exposed a plain shutter ring and an abrupt white tab-selection jump in the implementation described below. [Native glass-button and segmented-mode motion correction](IOS_CAMERA_NATIVE_GLASS_PRESS_AND_SEGMENTED_MOTION_2026_11_21.md) supersedes only those interactive elements: shutter/close share canonical native `GlassControl`, and the existing 50pt glass camera selector hosts Apple's segmented SwiftUI Picker. All prior camera geometry, sheet, scan/capture and callback decisions remain. Do not restore the original opaque Pressable selection swap or JS animations.
+
 # Quick Search camera — immersive native FixedModal, photo and barcode modes
 
 **Date:** 21 November 2026  

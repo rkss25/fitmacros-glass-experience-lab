@@ -140,8 +140,9 @@ export function SlidingSelectionFill({moving,persistent:_persistent=false,radius
  * UIKit native GlassView owns visual feedback on iOS, and no long-press
  * label substitution or competing React Native animation may hide its glyph.
  */
-export function GlassControl({label,onPress,children,variant='floating',style,disabled=false,testID}:{
+export function GlassControl({label,onPress,onLongPress,accessibilityHint,colorSchemeOverride,children,variant='floating',style,disabled=false,testID}:{
  label:string;onPress:()=>void;children:React.ReactNode;
+ onLongPress?:()=>void;accessibilityHint?:string;colorSchemeOverride?:'light'|'dark';
  variant?:GlassVariant;style?:ViewStyle;disabled?:boolean;testID?:string;
  /** Kept for existing consumers; not used for iOS icon replacement. */
  holdLabel?:string;holdPreview?:boolean;
@@ -157,12 +158,14 @@ export function GlassControl({label,onPress,children,variant='floating',style,di
   typeof controlWidth==='number'&&typeof style?.height==='number'&&controlWidth===style.height?
    controlWidth/2:radii.button;
  const surface=<GlassSurface variant={variant} radius={controlRadius} interactive={!disabled}
+  colorSchemeOverride={colorSchemeOverride}
   pointerEvents={native?'auto':'none'}
   style={{flex:1,borderRadius:controlRadius,alignItems:'center',justifyContent:'center'}}>
   {children}
  </GlassSurface>;
  return <Pressable testID={testID} accessibilityRole="button" accessibilityLabel={label}
-  accessibilityState={{disabled}} disabled={disabled}
+  accessibilityHint={accessibilityHint} accessibilityState={{disabled}} disabled={disabled}
+  onLongPress={onLongPress}
   onPressIn={native?undefined:trigger} onPressOut={native?undefined:release}
   onTouchCancel={native?undefined:cancel}
   onPress={()=>native?onPress():runAction(onPress)}
