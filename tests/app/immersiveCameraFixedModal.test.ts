@@ -54,7 +54,10 @@ test('camera chrome follows photo and barcode reference modes without inventing 
  assert.match(chrome,/testID="camera-mode-selector"/);
  assert.match(chrome,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
  assert.match(src('src/ui/CameraModeSelector.tsx'),/backgroundColor:active\?'#FFFFFF':'transparent'/);
- assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/pickerStyle\('segmented'\)/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/testID="camera-mode-original-selector"/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/testID="camera-mode-sliding-white-fill"/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/backgroundColor:segmentWidth===0&&active\?'#FFFFFF':'transparent'/);
+ assert.doesNotMatch(src('src/ui/CameraModeSelector.ios.tsx'),/Picker|@expo\/ui|SwiftUI/);
  assert.match(chrome,/colorSchemeOverride="light"/);
  assert.match(chrome,/colorSchemeOverride="dark"/);
  assert.match(glass,/colorScheme=\{colorSchemeOverride\?\?\(isDark\?'dark':'light'\)\}/);

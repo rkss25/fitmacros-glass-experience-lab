@@ -20,29 +20,42 @@ test('camera shutter and close share canonical native glass press with unchanged
  assert.match(g,/onPress=\{\(\)=>native\?onPress\(\):runAction\(onPress\)\}/);
  assert.doesNotMatch(c,/borderWidth:3|backgroundColor:'rgba\(220,219,214,\.35\)'/);
 });
-test('camera mode tabs have system-owned native selection, preserving labels and actions',()=>{
+test('camera mode tabs restore exact original icons/color labels, animating ONLY the white fill',()=>{
  const c=read('src/ui/CameraChrome.tsx'),
   ios=read('src/ui/CameraModeSelector.ios.tsx'),
-  fallback=read('src/ui/CameraModeSelector.tsx');
+  fallback=read('src/ui/CameraModeSelector.tsx'),
+  shared=read('src/ui/interactionMotion.ts');
  assert.match(c,/<GlassSurface colorSchemeOverride="dark" variant="floating" radius=\{30\}/);
  assert.match(c,/testID="camera-mode-selector" style=\{\{position:'absolute',bottom:30,alignSelf:'center',/);
  assert.match(c,/width:'70%',minWidth:250,maxWidth:360,height:50,borderRadius:30,padding:3,/);
  assert.match(c,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
  assert.match(c,/onManualBarcode=\{onManualBarcode\}\/>/);
- assert.match(ios,/import \{Host,Label,Picker\} from '@expo\/ui\/swift-ui'/);
- assert.match(ios,/import \{onLongPressGesture,pickerStyle,tag\} from '@expo\/ui\/swift-ui\/modifiers'/);
- assert.match(ios,/<Host colorScheme="light" style=\{\{width:'100%',height:44\}\}>/);
- assert.match(ios,/<Picker label="Camera mode" selection=\{mode\}/);
- assert.match(ios,/modifiers=\{\[pickerStyle\('segmented'\),/);
- assert.match(ios,/if\(\(next==='barcode'\|\|next==='photo'\)&&next!==mode\)onModeChange\(next\)/);
- assert.match(ios,/<Label title="Barcode" systemImage="barcode\.viewfinder"/);
- assert.match(ios,/<Label title="Meal Scan" systemImage="camera\.fill"/);
- assert.match(ios,/onLongPressGesture\(\(\)=>\{if\(mode==='barcode'\)onManualBarcode\(\);\}\)/);
- assert.match(fallback,/onLongPress=\{value==='barcode'\?onManualBarcode:undefined\}/);
+ assert.match(ios,/import \{Camera,ScanBarcode\} from 'lucide-react-native'/);
+ assert.match(ios,/testID="camera-mode-original-selector"/);
+ assert.match(ios,/testID="camera-mode-sliding-white-fill"/);
+ assert.match(ios,/width:segmentWidth,borderRadius:27,backgroundColor:'#FFFFFF'/);
+ assert.match(ios,/pointerEvents="none"/);
+ assert.match(ios,/style=\{\{flex:1,borderRadius:27,flexDirection:'row',alignItems:'center',/);
+ assert.match(ios,/justifyContent:'center',gap:7,backgroundColor:segmentWidth===0&&active\?'#FFFFFF':'transparent'/);
+ assert.match(ios,/<Camera size=\{17\} color=\{active\?'#151515':'#FFFFFF'\}/);
+ assert.match(ios,/<ScanBarcode size=\{18\} color=\{active\?'#151515':'#FFFFFF'\}/);
+ assert.match(ios,/fontSize:15,fontWeight:active\?'600':'500'/);
+ assert.match(ios,/color:active\?'#151515':'#FFFFFF'/);
+ assert.match(ios,/\{value==='photo'\?'Meal Scan':'Barcode'\}/);
+ assert.match(ios,/onPress=\{\(\)=>onModeChange\(value\)\}/);
+ assert.match(ios,/onLongPress=\{value==='barcode'\?onManualBarcode:undefined\}/);
+ assert.match(ios,/accessibilityState=\{\{selected:active\}\}/);
  assert.match(fallback,/backgroundColor:active\?'#FFFFFF':'transparent'/);
- assert.doesNotMatch(c,/return <Pressable key=\{value\}/);
- assert.doesNotMatch(ios,/Animated|Easing|PanResponder|setTimeout|withSpring|withTiming|useSharedValue|translateX|LayoutAnimation/);
+ assert.match(shared,/selection:190/);
+ assert.match(ios,/duration:motion\.selection/);
+ assert.match(ios,/easing:Easing\.inOut\(Easing\.cubic\),useNativeDriver:true/);
+ assert.match(ios,/const reducedMotion=useReducedMotion\(\)/);
+ assert.match(ios,/if\(reducedMotion\)\{\s*slide\.stopAnimation\(\);\s*slide\.setValue\(selected\)/);
+ assert.match(ios,/useState\(\(\)=>new Animated\.Value\(mode==='photo'\?1:0\)\)/);
+ assert.match(ios,/outputRange:\[0,segmentWidth\],extrapolate:'clamp'/);
+ assert.doesNotMatch(ios,/@expo\/ui|<Host|<Picker|SwiftUI|Animated\.spring|withSpring|setTimeout/);
 });
+
 test('camera controls do not introduce competing native press animation or alter preview behavior',()=>{
  const c=read('src/ui/CameraChrome.tsx'),
   preview=read('src/ui/CameraCapture.tsx'),

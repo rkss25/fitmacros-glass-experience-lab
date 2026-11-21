@@ -297,11 +297,12 @@ assert.ok(cameraCaptureOwner.includes('const cameraPreview=<>')&&
  cameraGlassOwner.includes("colorScheme={colorSchemeOverride??(isDark?'dark':'light')}"),
  'Shared immersive camera chrome must preserve photo capture, scanning and native glass without fake credits');
 
-// Camera's shutter and close are canonical native GlassControl actions.
-// Barcode/Meal Scan uses system SwiftUI segmented selection rather than
-// switching opaque RN fills or adding a second handmade animation.
+// Preserve the original camera Barcode | Meal Scan selector pixel-for-pixel.
+// Only its single WHITE selection fill receives the existing shared 190ms
+// selection timing; never replace the Lucide labels with a SwiftUI Picker.
 const cameraNativeModes=read('src/ui/CameraModeSelector.ios.tsx');
 const cameraFallbackModes=read('src/ui/CameraModeSelector.tsx');
+const cameraMotionOwner=read('src/ui/interactionMotion.ts');
 assert.ok(cameraChromeOwner.includes('<GlassControl label="Close camera" onPress={onClose} colorSchemeOverride="light"')&&
  cameraChromeOwner.includes('<GlassControl testID="camera-meal-shutter" colorSchemeOverride="light"')&&
  cameraChromeOwner.includes('onPress={onCapture} onLongPress={onSystemCamera}')&&
@@ -310,19 +311,22 @@ assert.ok(cameraChromeOwner.includes('<GlassControl label="Close camera" onPress
  cameraGlassOwner.includes('colorSchemeOverride={colorSchemeOverride}')&&
  cameraChromeOwner.includes('<CameraModeSelector mode={mode} onModeChange={onModeChange}')&&
  cameraChromeOwner.includes("width:'70%',minWidth:250,maxWidth:360,height:50"),
- 'Camera shutter/close must use shared native glass control without changing the reference geometry');
-assert.ok(cameraNativeModes.includes("import {Host,Label,Picker} from '@expo/ui/swift-ui'")&&
- cameraNativeModes.includes("pickerStyle('segmented')")&&
- cameraNativeModes.includes('<Host colorScheme="light" style={{width:\'100%\',height:44}}>')&&
- cameraNativeModes.includes('<Label title="Barcode" systemImage="barcode.viewfinder"')&&
- cameraNativeModes.includes('<Label title="Meal Scan" systemImage="camera.fill"')&&
- cameraNativeModes.includes("next!==mode)onModeChange(next)")&&
- cameraNativeModes.includes("onLongPressGesture(()=>{if(mode==='barcode')onManualBarcode();})")&&
- cameraFallbackModes.includes("onLongPress={value==='barcode'?onManualBarcode:undefined}")&&
- !cameraNativeModes.includes('Animated.spring')&&
- !cameraNativeModes.includes('withSpring')&&
- !cameraChromeOwner.includes('backgroundColor:active?'),
- 'Camera mode switching must use native SwiftUI selection animation without custom competing motion');
+ 'Camera glass shutter and track geometry must remain unchanged');
+assert.ok(cameraNativeModes.includes("import {Camera,ScanBarcode} from 'lucide-react-native'")&&
+ cameraNativeModes.includes('testID="camera-mode-original-selector"')&&
+ cameraNativeModes.includes('testID="camera-mode-sliding-white-fill"')&&
+ cameraNativeModes.includes("backgroundColor:'#FFFFFF'")&&
+ cameraNativeModes.includes("gap:7,backgroundColor:segmentWidth===0&&active?'#FFFFFF':'transparent'")&&
+ cameraNativeModes.includes("value==='photo'?'Meal Scan':'Barcode'")&&
+ cameraNativeModes.includes("onLongPress={value==='barcode'?onManualBarcode:undefined}")&&
+ cameraNativeModes.includes("easing:Easing.inOut(Easing.cubic),useNativeDriver:true")&&
+ cameraNativeModes.includes("duration:motion.selection")&&
+ cameraNativeModes.includes('const reducedMotion=useReducedMotion()')&&
+ cameraMotionOwner.includes('selection:190')&&
+ cameraFallbackModes.includes("backgroundColor:active?'#FFFFFF':'transparent'")&&
+ !cameraNativeModes.includes('@expo/ui')&&
+ !cameraNativeModes.includes('Animated.spring'),
+ 'Camera selector must retain original design and animate only the white pill with shared selection timing');
 
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))

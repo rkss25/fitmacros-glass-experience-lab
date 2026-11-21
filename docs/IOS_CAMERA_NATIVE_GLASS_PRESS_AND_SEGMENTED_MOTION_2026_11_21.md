@@ -1,3 +1,5 @@
+> **21 NOV 2026 — SUPERSEDED TAB OWNER, SHUTTER STILL APPROVED:** Real-device screenshot `IMG_6863.jpeg` shows this document's new SwiftUI Picker changed the originally approved Barcode | Meal Scan appearance. The user explicitly requires the **original two Lucide-labelled tabs**, with **only the white selected pill sliding smoothly**. [Original visuals with shared 190ms sliding fill](IOS_CAMERA_ORIGINAL_TAB_VISUAL_SMOOTH_SLIDE_2026_11_21.md) replaces ONLY the SwiftUI Picker subsection below; keep the existing camera glass shutter/close, 50pt track, fixed sheet and all other controls unchanged. The older Picker assertions and native system-thumb claims below are historical, not current acceptance.
+
 # Camera — native glass-button response and segmented-mode motion correction
 
 **Date:** 21 November 2026  
