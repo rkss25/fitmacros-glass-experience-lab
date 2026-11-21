@@ -20,23 +20,28 @@ test('camera shutter and close share canonical native glass press with unchanged
  assert.match(g,/onPress=\{\(\)=>native\?onPress\(\):runAction\(onPress\)\}/);
  assert.doesNotMatch(c,/borderWidth:3|backgroundColor:'rgba\(220,219,214,\.35\)'/);
 });
-test('camera mode tabs restore exact original icons/color labels, animating ONLY the white fill',()=>{
+test('camera mode tabs keep the original graphics while UIKit moves the single white fill',()=>{
  const c=read('src/ui/CameraChrome.tsx'),
   ios=read('src/ui/CameraModeSelector.ios.tsx'),
   fallback=read('src/ui/CameraModeSelector.tsx'),
-  shared=read('src/ui/interactionMotion.ts');
+  native=read('modules/fitmacros-camera-selector/ios/FitmacrosCameraSelectorModule.swift'),
+  module=JSON.parse(read('modules/fitmacros-camera-selector/expo-module.config.json')),
+  prep=read('scripts/prepare-ios.cjs');
  assert.match(c,/<GlassSurface colorSchemeOverride="dark" variant="floating" radius=\{30\}/);
  assert.match(c,/testID="camera-mode-selector" style=\{\{position:'absolute',bottom:30,alignSelf:'center',/);
  assert.match(c,/width:'70%',minWidth:250,maxWidth:360,height:50,borderRadius:30,padding:3,/);
  assert.match(c,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
  assert.match(c,/onManualBarcode=\{onManualBarcode\}\/>/);
  assert.match(ios,/import \{Camera,ScanBarcode\} from 'lucide-react-native'/);
+ assert.match(ios,/import \{requireNativeViewManager,requireOptionalNativeModule\} from 'expo-modules-core'/);
+ assert.match(ios,/requireOptionalNativeModule\('FitmacrosCameraSelector'\)/);
+ assert.match(ios,/requireNativeViewManager<NativeSelectionFillProps>\('FitmacrosCameraSelector'\)/);
  assert.match(ios,/testID="camera-mode-original-selector"/);
- assert.match(ios,/testID="camera-mode-sliding-white-fill"/);
- assert.match(ios,/width:segmentWidth,borderRadius:27,backgroundColor:'#FFFFFF'/);
- assert.match(ios,/pointerEvents="none"/);
- assert.match(ios,/style=\{\{flex:1,borderRadius:27,flexDirection:'row',alignItems:'center',/);
- assert.match(ios,/justifyContent:'center',gap:7,backgroundColor:segmentWidth===0&&active\?'#FFFFFF':'transparent'/);
+ assert.match(ios,/testID="camera-mode-native-fill-holder" pointerEvents="none"/);
+ assert.match(ios,/<NativeSelectionFill selectedIndex=\{mode==='photo'\?1:0\}/);
+ assert.match(ios,/style=\{\{position:'absolute',left:0,right:0,top:0,bottom:0\}\}/);
+ assert.match(ios,/borderRadius:27,flexDirection:'row',alignItems:'center'/);
+ assert.match(ios,/justifyContent:'center',gap:7,backgroundColor:!NativeSelectionFill&&active\?'#FFFFFF':'transparent'/);
  assert.match(ios,/<Camera size=\{17\} color=\{active\?'#151515':'#FFFFFF'\}/);
  assert.match(ios,/<ScanBarcode size=\{18\} color=\{active\?'#151515':'#FFFFFF'\}/);
  assert.match(ios,/fontSize:15,fontWeight:active\?'600':'500'/);
@@ -46,14 +51,26 @@ test('camera mode tabs restore exact original icons/color labels, animating ONLY
  assert.match(ios,/onLongPress=\{value==='barcode'\?onManualBarcode:undefined\}/);
  assert.match(ios,/accessibilityState=\{\{selected:active\}\}/);
  assert.match(fallback,/backgroundColor:active\?'#FFFFFF':'transparent'/);
- assert.match(shared,/selection:190/);
- assert.match(ios,/duration:motion\.selection/);
- assert.match(ios,/easing:Easing\.inOut\(Easing\.cubic\),useNativeDriver:true/);
- assert.match(ios,/const reducedMotion=useReducedMotion\(\)/);
- assert.match(ios,/if\(reducedMotion\)\{\s*slide\.stopAnimation\(\);\s*slide\.setValue\(selected\)/);
- assert.match(ios,/useState\(\(\)=>new Animated\.Value\(mode==='photo'\?1:0\)\)/);
- assert.match(ios,/outputRange:\[0,segmentWidth\],extrapolate:'clamp'/);
- assert.doesNotMatch(ios,/@expo\/ui|<Host|<Picker|SwiftUI|Animated\.spring|withSpring|setTimeout/);
+ assert.deepEqual(module.platforms,['ios']);
+ assert.ok(module.apple.modules.includes('FitmacrosCameraSelectorModule'));
+ assert.match(native,/Name\("FitmacrosCameraSelector"\)/);
+ assert.match(native,/View\(FitmacrosCameraSelectionFillView\.self\)/);
+ assert.match(native,/Prop\("selectedIndex"\)/);
+ assert.match(native,/private let fill = UIView\(frame: \.zero\)/);
+ assert.match(native,/fill\.backgroundColor = \.white/);
+ assert.match(native,/fill\.layer\.cornerRadius = 27/);
+ assert.match(native,/isUserInteractionEnabled = false/);
+ assert.match(native,/UIViewPropertyAnimator\(/);
+ assert.match(native,/UISpringTimingParameters\(/);
+ assert.match(native,/duration: 0\.42/);
+ assert.match(native,/dampingRatio: 0\.84/);
+ assert.match(native,/UIAccessibility\.isReduceMotionEnabled/);
+ assert.match(native,/fill\.layer\.presentation\(\)\?\.frame/);
+ assert.match(native,/previousSize != bounds\.size/);
+ assert.match(native,/targetFrame\(\)/);
+ assert.match(prep,/FitmacrosCameraSelectorModule was not discovered by Expo autolinking/);
+ assert.match(prep,/CocoaPods did not link FitmacrosCameraSelector/);
+ assert.doesNotMatch(ios,/@expo\/ui|<Host|<Picker|SwiftUI|Animated\.|Easing\.|withSpring|withTiming|setTimeout|LayoutAnimation|useSharedValue/);
 });
 
 test('camera controls do not introduce competing native press animation or alter preview behavior',()=>{

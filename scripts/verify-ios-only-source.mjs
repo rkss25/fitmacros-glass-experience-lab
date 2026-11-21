@@ -42,6 +42,21 @@ assert.deepEqual(modules.platforms,['ios']);
 assert.ok(modules.apple.modules.includes('FitmacrosCalendarModule'));
 assert.ok(existsSync('modules/fitmacros-calendar/package.json'));
 assert.ok(read('modules/fitmacros-calendar/ios/FitmacrosCalendar.podspec').includes("s.dependency 'ExpoModulesCore'"));
+// Camera tab's movement is a real UIKit ExpoView in its OWN local pod.
+const cameraModuleConfig=JSON.parse(read('modules/fitmacros-camera-selector/expo-module.config.json'));
+const cameraSwift=read('modules/fitmacros-camera-selector/ios/FitmacrosCameraSelectorModule.swift');
+assert.deepEqual(cameraModuleConfig.platforms,['ios']);
+assert.ok(cameraModuleConfig.apple.modules.includes('FitmacrosCameraSelectorModule'));
+assert.ok(existsSync('modules/fitmacros-camera-selector/package.json'));
+assert.ok(read('modules/fitmacros-camera-selector/ios/FitmacrosCameraSelector.podspec').includes("s.dependency 'ExpoModulesCore'"));
+assert.ok(cameraSwift.includes('Name("FitmacrosCameraSelector")')&&
+ cameraSwift.includes('View(FitmacrosCameraSelectionFillView.self)')&&
+ cameraSwift.includes('UIViewPropertyAnimator(')&&
+ cameraSwift.includes('UISpringTimingParameters(')&&
+ cameraSwift.includes('UIAccessibility.isReduceMotionEnabled')&&
+ cameraSwift.includes('fill.layer.presentation()?.frame')&&
+ cameraSwift.includes('isUserInteractionEnabled = false'),
+ 'Camera selected-pill motion must be native UIKit and stay non-interactive beneath the original buttons');
 const calendar=read('src/ui/DateCalendar.ios.tsx');
 assert.ok(calendar.includes("requireNativeViewManager<CalendarViewProps>('FitmacrosCalendar')"));
 assert.ok(!calendar.includes('DateCalendarFallback'),'No iOS fallback');
@@ -297,38 +312,36 @@ assert.ok(cameraCaptureOwner.includes('const cameraPreview=<>')&&
  cameraGlassOwner.includes("colorScheme={colorSchemeOverride??(isDark?'dark':'light')}"),
  'Shared immersive camera chrome must preserve photo capture, scanning and native glass without fake credits');
 
-// Preserve the original camera Barcode | Meal Scan selector pixel-for-pixel.
-// Only its single WHITE selection fill receives the existing shared 190ms
-// selection timing; never replace the Lucide labels with a SwiftUI Picker.
+// Preserve the original camera tab design. The native ExpoView alone owns
+// the highlight's position/timing; labels/icons and hit targets remain RN.
 const cameraNativeModes=read('src/ui/CameraModeSelector.ios.tsx');
 const cameraFallbackModes=read('src/ui/CameraModeSelector.tsx');
-const cameraMotionOwner=read('src/ui/interactionMotion.ts');
 assert.ok(cameraChromeOwner.includes('<GlassControl label="Close camera" onPress={onClose} colorSchemeOverride="light"')&&
  cameraChromeOwner.includes('<GlassControl testID="camera-meal-shutter" colorSchemeOverride="light"')&&
  cameraChromeOwner.includes('onPress={onCapture} onLongPress={onSystemCamera}')&&
  cameraChromeOwner.includes('style={{width:80,height:80,borderRadius:40}}')&&
  cameraGlassOwner.includes('onLongPress={onLongPress}')&&
- cameraGlassOwner.includes('colorSchemeOverride={colorSchemeOverride}')&&
  cameraChromeOwner.includes('<CameraModeSelector mode={mode} onModeChange={onModeChange}')&&
  cameraChromeOwner.includes("width:'70%',minWidth:250,maxWidth:360,height:50"),
- 'Camera glass shutter and track geometry must remain unchanged');
+ 'Camera shutter and original glass track geometry must remain unchanged');
 assert.ok(cameraNativeModes.includes("import {Camera,ScanBarcode} from 'lucide-react-native'")&&
+ cameraNativeModes.includes("requireOptionalNativeModule('FitmacrosCameraSelector')")&&
+ cameraNativeModes.includes("requireNativeViewManager<NativeSelectionFillProps>('FitmacrosCameraSelector')")&&
  cameraNativeModes.includes('testID="camera-mode-original-selector"')&&
- cameraNativeModes.includes('testID="camera-mode-sliding-white-fill"')&&
- cameraNativeModes.includes("backgroundColor:'#FFFFFF'")&&
- cameraNativeModes.includes("gap:7,backgroundColor:segmentWidth===0&&active?'#FFFFFF':'transparent'")&&
+ cameraNativeModes.includes('testID="camera-mode-native-fill-holder" pointerEvents="none"')&&
+ cameraNativeModes.includes("selectedIndex={mode==='photo'?1:0}")&&
+ cameraNativeModes.includes("gap:7,backgroundColor:!NativeSelectionFill&&active?'#FFFFFF':'transparent'")&&
  cameraNativeModes.includes("value==='photo'?'Meal Scan':'Barcode'")&&
  cameraNativeModes.includes("onLongPress={value==='barcode'?onManualBarcode:undefined}")&&
- cameraNativeModes.includes("easing:Easing.inOut(Easing.cubic),useNativeDriver:true")&&
- cameraNativeModes.includes("duration:motion.selection")&&
- cameraNativeModes.includes('const reducedMotion=useReducedMotion()')&&
- cameraMotionOwner.includes('selection:190')&&
  cameraFallbackModes.includes("backgroundColor:active?'#FFFFFF':'transparent'")&&
+ !cameraNativeModes.includes('Animated.')&&
  !cameraNativeModes.includes('@expo/ui')&&
- !cameraNativeModes.includes('Animated.spring'),
- 'Camera selector must retain original design and animate only the white pill with shared selection timing');
+ !cameraNativeModes.includes('withSpring'),
+ 'Camera tab must preserve approved original graphics while UIKit animates only the native white fill');
 
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');
+if(!lock.includes('  - FitmacrosCameraSelector ('))
+ console.log('NATIVE LINK NOT VERIFIED: camera selection UIKit pod is absent in this source Podfile.lock. On Mac run npm run ios:prepare before building.');
 console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');

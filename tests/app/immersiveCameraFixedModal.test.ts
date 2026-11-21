@@ -55,9 +55,10 @@ test('camera chrome follows photo and barcode reference modes without inventing 
  assert.match(chrome,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
  assert.match(src('src/ui/CameraModeSelector.tsx'),/backgroundColor:active\?'#FFFFFF':'transparent'/);
  assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/testID="camera-mode-original-selector"/);
- assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/testID="camera-mode-sliding-white-fill"/);
- assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/backgroundColor:segmentWidth===0&&active\?'#FFFFFF':'transparent'/);
- assert.doesNotMatch(src('src/ui/CameraModeSelector.ios.tsx'),/Picker|@expo\/ui|SwiftUI/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/testID="camera-mode-native-fill-holder"/);
+ assert.match(src('src/ui/CameraModeSelector.ios.tsx'),/requireNativeViewManager<NativeSelectionFillProps>\('FitmacrosCameraSelector'\)/);
+ assert.match(src('modules/fitmacros-camera-selector/ios/FitmacrosCameraSelectorModule.swift'),/UIViewPropertyAnimator\(/);
+ assert.doesNotMatch(src('src/ui/CameraModeSelector.ios.tsx'),/Picker|@expo\/ui|SwiftUI|Animated\./);
  assert.match(chrome,/colorSchemeOverride="light"/);
  assert.match(chrome,/colorSchemeOverride="dark"/);
  assert.match(glass,/colorScheme=\{colorSchemeOverride\?\?\(isDark\?'dark':'light'\)\}/);

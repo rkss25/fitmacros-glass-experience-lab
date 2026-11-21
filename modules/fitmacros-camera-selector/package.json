@@ -1,0 +1,6 @@
+{
+  "name": "fitmacros-camera-selector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native UIKit selection motion for the existing fitmacros camera tabs"
+}

@@ -1,3 +1,5 @@
+> **21 NOV 2026 — NATIVE MOTION SUPERSEDES ONLY THIS ANIMATION OWNER:** Real-device feedback confirms the React Native 190ms `Animated.timing` slider is not sufficiently fluid. The [UIKit-owned camera selection fill corrective](IOS_CAMERA_NATIVE_UIKIT_SELECTION_MOTION_CORRECTIVE_2026_11_21.md) now owns the white pill's movement using a local native ExpoView, while keeping **every original visual detail and all RN tap/long-press actions** in this document. The previous JS-timing assertions below are historical, not current implementation requirements.
+
 # Camera — restore original tab visuals and smooth only the white selection pill
 
 **Date:** 21 November 2026  
