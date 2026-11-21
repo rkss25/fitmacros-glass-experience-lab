@@ -45,12 +45,16 @@ test('camera chrome follows photo and barcode reference modes without inventing 
  assert.match(chrome,/position:'absolute',bottom:122,alignSelf:'center'/);
  assert.match(chrome,/style=\{\{width:80,height:80,borderRadius:40\}\}/);
  assert.match(chrome,/<GlassControl testID="camera-meal-shutter" colorSchemeOverride="light"/);
- assert.match(chrome,/height:'26%',top:'35%',alignSelf:'center'/);
+ assert.match(chrome,/barcodeOutsideDimPath\(viewport\.width,viewport\.height\)/);
+ assert.match(chrome,/fillOpacity=\{0\.55\} fillRule="evenodd"/);
+ assert.match(chrome,/onLayout=\{onViewportLayout\}/);
+ assert.doesNotMatch(chrome,/backgroundColor:'rgba\(255,255,255,\.26\)'/);
  assert.match(chrome,/bottom:30,alignSelf:'center'/);
  assert.match(chrome,/width:'70%',minWidth:250,maxWidth:360,height:50/);
 
  assert.match(chrome,/testID="camera-barcode-guide"/);
- assert.match(chrome,/backgroundColor:'rgba\(255,255,255,\.26\)'/);
+ assert.match(chrome,/fill="#000000" fillOpacity=\{0\.55\} fillRule="evenodd"/);
+ assert.doesNotMatch(chrome,/backgroundColor:'rgba\(255,255,255,\.26\)'/);
  assert.match(chrome,/testID="camera-mode-selector"/);
  assert.match(chrome,/<CameraModeSelector mode=\{mode\} onModeChange=\{onModeChange\}/);
  assert.match(src('src/ui/CameraModeSelector.tsx'),/backgroundColor:active\?'#FFFFFF':'transparent'/);

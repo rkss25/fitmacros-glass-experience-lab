@@ -1,8 +1,10 @@
-import React from 'react';
-import {Pressable,Text,View} from 'react-native';
+import React,{useState} from 'react';
+import {Pressable,Text,View,type LayoutChangeEvent} from 'react-native';
+import Svg,{Path} from 'react-native-svg';
 import {Images,RefreshCw,X,Zap,ZapOff} from 'lucide-react-native';
 import {GlassControl,GlassSurface} from './GlassSurface';
 import {CameraModeSelector} from './CameraModeSelector';
+import {barcodeOutsideDimPath} from './barcodeScanMaskGeometry';
 
 export type CameraMode='photo'|'barcode';
 
@@ -30,8 +32,22 @@ type Props={
 export function CameraChrome({mode,torch,captured,feedback,onClose,onModeChange,
  onTorch,onGallery,onFlip,onCapture,onSystemCamera,onManualBarcode}:Props){
  const photo=mode==='photo';
+ const [viewport,setViewport]=useState({width:0,height:0});
+ const onViewportLayout=(event:LayoutChangeEvent)=>{
+  const {width,height}=event.nativeEvent.layout;
+  setViewport(previous=>previous.width===width&&previous.height===height?previous:{width,height});
+ };
  return <View pointerEvents="box-none" testID="camera-immersive-chrome"
+  onLayout={onViewportLayout}
   style={{position:'absolute',left:0,right:0,top:0,bottom:0}}>
+  {/* Noninteractive inverse mask behind the existing header and glass tabs. */}
+  {!photo&&viewport.width>0&&viewport.height>0?
+   <Svg testID="camera-barcode-guide" pointerEvents="none"
+    width={viewport.width} height={viewport.height}
+    style={{position:'absolute',left:0,top:0}}>
+    <Path d={barcodeOutsideDimPath(viewport.width,viewport.height)}
+     fill="#000000" fillOpacity={0.55} fillRule="evenodd"/>
+   </Svg>:null}
   {/* The iOS sheet's native corners clip the preview; this chrome does not
       create a second card, fake edge, header sheet or backdrop. */}
   <View pointerEvents="box-none" style={{position:'absolute',top:12,left:14,right:14,
@@ -76,10 +92,7 @@ export function CameraChrome({mode,torch,captured,feedback,onClose,onModeChange,
      {captured?<RefreshCw size={32} color="#FFFFFF"/>:
       <View style={{width:66,height:66,borderRadius:33,backgroundColor:'#FFFFFF'}}/>}
     </GlassControl>
-   </View>:
-   <View testID="camera-barcode-guide" pointerEvents="none"
-    style={{position:'absolute',width:'76%',height:'26%',top:'35%',alignSelf:'center',
-     borderRadius:26,backgroundColor:'rgba(255,255,255,.26)'}}/>}
+   </View>:null}
   <GlassSurface colorSchemeOverride="dark" variant="floating" radius={30}
    testID="camera-mode-selector" style={{position:'absolute',bottom:30,alignSelf:'center',
     width:'70%',minWidth:250,maxWidth:360,height:50,borderRadius:30,padding:3,

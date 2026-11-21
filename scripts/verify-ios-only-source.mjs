@@ -307,6 +307,12 @@ assert.ok(cameraCaptureOwner.includes('const cameraPreview=<>')&&
  cameraChromeOwner.includes("photo?'Snap Your Meal':'Searching for Barcode...'")&&
  cameraChromeOwner.includes('testID="camera-mode-selector"')&&
  cameraChromeOwner.includes('testID="camera-barcode-guide"')&&
+ cameraChromeOwner.includes('barcodeOutsideDimPath(viewport.width,viewport.height)')&&
+ cameraChromeOwner.includes('fillRule="evenodd"')&&
+ !cameraChromeOwner.includes("backgroundColor:'rgba(255,255,255,.26)'")&&
+ cameraSwift.includes('fill.layer.cornerCurve = .continuous')&&
+ cameraSwift.includes('self.fill.layer.cornerRadius = self.fill.bounds.height / 2')&&
+ cameraSwift.includes('visibleFrame.minX / (previousSize.width / 2)')&&
  cameraChromeOwner.includes('testID="camera-meal-shutter"')&&
  !cameraChromeOwner.includes('7 FREE USAGES REMAINING')&&
  cameraGlassOwner.includes("colorScheme={colorSchemeOverride??(isDark?'dark':'light')}"),

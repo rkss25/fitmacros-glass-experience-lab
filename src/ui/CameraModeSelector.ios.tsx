@@ -35,7 +35,7 @@ export function CameraModeSelector({mode,onModeChange,onManualBarcode}:{
     accessibilityLabel={value==='photo'?'Meal Scan':'Barcode'}
     accessibilityState={{selected:active}}
     accessibilityHint={value==='barcode'?'Touch and hold to enter a barcode manually':undefined}
-    onPress={()=>onModeChange(value)}
+    onPress={()=>{if(value!==mode)onModeChange(value);}}
     onLongPress={value==='barcode'?onManualBarcode:undefined}
     style={{flex:1,borderRadius:27,flexDirection:'row',alignItems:'center',
      justifyContent:'center',gap:7,backgroundColor:!NativeSelectionFill&&active?'#FFFFFF':'transparent'}}>

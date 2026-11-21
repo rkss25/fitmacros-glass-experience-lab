@@ -30,7 +30,8 @@ public final class FitmacrosCameraSelectionFillView: ExpoView {
     isUserInteractionEnabled = false
     clipsToBounds = true
     fill.backgroundColor = .white
-    fill.layer.cornerRadius = 27
+    fill.layer.cornerCurve = .continuous
+    fill.layer.masksToBounds = true
     fill.isUserInteractionEnabled = false
     addSubview(fill)
   }
@@ -44,46 +45,47 @@ public final class FitmacrosCameraSelectionFillView: ExpoView {
   public override func layoutSubviews() {
     super.layoutSubviews()
     guard bounds.width > 0 && bounds.height > 0 else { return }
-    // A camera sheet may change width during presentation or rotation.
-    // Lay out at the selected position, never spring from a stale width.
-    if !hasLayout || previousSize != bounds.size {
-      animator?.stopAnimation(true)
-      animator = nil
+    if !hasLayout {
       hasLayout = true
       previousSize = bounds.size
-      UIView.performWithoutAnimation { self.fill.frame = self.targetFrame() }
+      UIView.performWithoutAnimation {
+        self.fill.frame = self.targetFrame()
+        self.fill.layer.cornerRadius = self.fill.bounds.height / 2
+      }
+      return
+    }
+    guard previousSize != bounds.size else { return }
+    // Native layout changes preserve visible progress rather than teleporting.
+    let visibleFrame = fill.layer.presentation()?.frame ?? fill.frame
+    let progress = previousSize.width > 0
+      ? max(0, min(1, visibleFrame.minX / (previousSize.width / 2)))
+      : CGFloat(selectedIndex)
+    animator?.stopAnimation(true)
+    animator = nil
+    previousSize = bounds.size
+    UIView.performWithoutAnimation {
+      let half = self.bounds.width / 2
+      self.fill.frame = CGRect(x: progress * half, y: 0,
+                               width: half, height: self.bounds.height)
+      self.fill.layer.cornerRadius = self.fill.bounds.height / 2
+    }
+    if abs(progress - CGFloat(selectedIndex)) > 0.001 {
+      animateToSelected()
     }
   }
 
-  func setSelectedIndex(_ value: Int) {
-    let next = value == 1 ? 1 : 0
-    guard next != selectedIndex else { return }
-    selectedIndex = next
-    guard hasLayout, bounds.width > 0 else { return }
-
-    // Starting from the presentation position makes a rapidly reversed
-    // selection continuous instead of jumping to its previous target.
-    let visibleFrame = fill.layer.presentation()?.frame
-    animator?.stopAnimation(true)
-    animator = nil
-    if let visibleFrame {
-      UIView.performWithoutAnimation { self.fill.frame = visibleFrame }
-    }
-
+  private func animateToSelected() {
     let destination = targetFrame()
     if UIAccessibility.isReduceMotionEnabled {
       UIView.performWithoutAnimation { self.fill.frame = destination }
       return
     }
-
-    // Real UIKit spring timing, driven on the main/UI thread.
-    // The parent native GlassView still owns the material and radius.
     let spring = UISpringTimingParameters(
-      dampingRatio: 0.84,
+      dampingRatio: 0.92,
       initialVelocity: CGVector(dx: 0, dy: 0)
     )
     let nextAnimator = UIViewPropertyAnimator(
-      duration: 0.42,
+      duration: 0.36,
       timingParameters: spring
     )
     nextAnimator.addAnimations { [weak self] in
@@ -91,6 +93,18 @@ public final class FitmacrosCameraSelectionFillView: ExpoView {
     }
     animator = nextAnimator
     nextAnimator.startAnimation()
+  }
+
+  func setSelectedIndex(_ value: Int) {
+    let next = value == 1 ? 1 : 0
+    guard next != selectedIndex else { return }
+    selectedIndex = next
+    guard hasLayout, bounds.width > 0 else { return }
+    let visibleFrame = fill.layer.presentation()?.frame ?? fill.frame
+    animator?.stopAnimation(true)
+    animator = nil
+    UIView.performWithoutAnimation { self.fill.frame = visibleFrame }
+    animateToSelected()
   }
 
   deinit {
