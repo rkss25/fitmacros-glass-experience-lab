@@ -29,7 +29,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
  return <View>
   <SelectionField label={label} compact={compact} testID={testID} groupIndex={groupIndex}>
    {Platform.OS==='ios'?
-    <NativeValueMenu valueLabel={displayValue} selected={[value]}
+    <NativeValueMenu groupedValue={groupIndex!==undefined} valueLabel={displayValue} selected={[value]}
      options={options} onSelect={onChange} accessibilityName={label+': '+displayValue}/>:
     <View ref={trigger} collapsable={false}>
      <MatteAction kind="row" immediate

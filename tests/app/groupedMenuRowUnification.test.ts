@@ -24,7 +24,7 @@ test('RN and SwiftUI page menus consume shared row geometry without compact/regu
  assert.match(shared,/export function sharedListRowStyle\(index:number\)/);
  assert.match(shared,/minHeight:groupedMenuRow\.minHeight/);
  assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);
- assert.match(shared,/style=\{sharedListRowStyle\(index\)\}/);
+ assert.match(shared,/style=\{manager\?managerListRowStyle\(index\):sharedListRowStyle\(index\)\}/);
  assert.match(shared,/\.\.\.sharedListRowStyle\(index\),width:'100%',gap:0/);
  assert.match(shared,/\.\.\.sharedListRowStyle\(0\),justifyContent:'center'/);
  assert.doesNotMatch(shared,/density:'regular'\|'compact'|density==='compact'/);
@@ -47,4 +47,21 @@ test('food detail rows remain content-adaptive; native pop-up menus retain their
  assert.match(pop,/export function sharedMenuRowStyle\(_index:number,minHeight=50\)/);
  const contentRow=shared.slice(shared.indexOf('export function ListContentRow'),shared.indexOf('/** The empty row'));
  assert.doesNotMatch(contentRow,/height:groupedMenuRow\.minHeight|maxHeight:groupedMenuRow\.minHeight|overflow:'hidden'/);
+});
+
+test('food details reuse manager row geometry and the native grouped value trigger',()=>{
+ const shared=read('src/ui/SharedList.tsx');
+ const widget=read('src/ui/WidgetManager.tsx');
+ const details=read('src/ui/FoodDetailsContent.tsx');
+ const portion=read('src/ui/PortionFields.tsx');
+ const picker=read('src/ui/NativeValueMenu.ios.tsx');
+ assert.match(shared,/managerMenuRow=\{minHeight:54,/);
+ assert.match(widget,/widgetRowHeight=managerMenuRow.minHeight/);
+ assert.match(details,/<ListValueRow manager/);
+ assert.match(portion,/managerListRowStyle\(index\)/);
+ assert.match(portion,/>Portion<\/Text>/);
+ assert.match(picker,/groupedValue&&!multiple/);
+ assert.match(picker,/numberOfLines=\{1\} adjustsFontSizeToFit style=\{\{fontSize:14,color:colors.muted/);
+ assert.match(read('src/ui/LogFoodScreen.tsx'),/icon:'check'/);
+ assert.match(read('src/ui/PageHeader.tsx'),/action\?\.icon==='check'\?<GlassControl variant="solidAccent"/);
 });

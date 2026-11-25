@@ -3,10 +3,11 @@ import {AccessibilityInfo,Animated,Easing,Keyboard,KeyboardAvoidingView,Modal,Pa
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BottomSheet,Group,Host,RNHostView} from '@expo/ui/swift-ui';
 import {ignoreSafeArea,interactiveDismissDisabled,presentationBackground,presentationDetents} from '@expo/ui/swift-ui/modifiers';
-import {Check,Share as ShareIcon,X,Eraser} from 'lucide-react-native';
+import {Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {EdgeBlur,ModalHeaderBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,scrollHeaderGeometry,SCROLL_HEADER_FADE_TAIL,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
+import {ConfirmActionGlyph} from './HeaderActionGlyph';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
@@ -41,7 +42,7 @@ function ModalActionGlyph({role,disabled=false}:{role:'close'|'confirm'|'share'|
  const ink=disabled?colors.quiet:colors.ink;
  switch(role){
   case 'close':return <X color={ink} size={22} strokeWidth={2.35}/>;
-  case 'confirm':return <Check color="#FFFFFF" size={23} strokeWidth={2.6}/>;
+  case 'confirm':return <ConfirmActionGlyph/>;
   case 'share':return <ShareIcon color={ink} size={22} strokeWidth={2.35}/>;
   case 'erase':return <Eraser color={ink} size={22} strokeWidth={2.35}/>;
  }

@@ -6,7 +6,7 @@ import {Plus,Search,ScanBarcode} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/domain/logic';
-import {defaultLogAmount,entryReferenceAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,parsePortion} from '../src/domain/servingAmount';
+import {defaultLogAmount,entryReferenceAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
@@ -55,9 +55,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [mode,setMode]=useState<'search'|'barcode'>('search');
  const [query,setQuery]=useState(''),[barcode,setBarcode]=useState('');
  const [barcodeAsked,setBarcodeAsked]=useState(false),[filter,setFilter]=useState<Filter>('All');
- const [limit,setLimit]=useState(30),[grams,setGrams]=useState(initialEntry?
-  numberText(gramsToMeasured(initialEntry.grams,loggedMeasureUnit(initialEntry),initialEntry.gramsPerMl)):
-  initialFood?String(defaultLogAmount(initialFood)):'100');
+ const [limit,setLimit]=useState(30),[portion,setPortion]=useState(initialEntry?
+  entryPortionDraft(initialEntry,loggedMeasureUnit(initialEntry)):
+  newPortion(initialFood?defaultLogAmount(initialFood):100));
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
  const [selectedDay,setSelectedDay]=useState(initialEntry?.date??today);
  const [confirmDelete,setConfirmDelete]=useState(false);
@@ -65,12 +65,11 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
  const activeUnit=selected?foodMeasureUnit(selected):'g';
- const baselineAmount=editing?
-  numberText(gramsToMeasured(editing.grams,loggedMeasureUnit(editing),editing.gramsPerMl)):
-  selected?String(defaultLogAmount(selected)):'100';
- const enteredGrams=editing&&parsePortion(grams)===parsePortion(baselineAmount)?editing.grams:
-  measuredToGrams(parsePortion(grams),activeUnit,selected?.gramsPerMl);
- const dirtySelection=Boolean(selected&&(grams!==baselineAmount||
+ const baselinePortion=editing?entryPortionDraft(editing,loggedMeasureUnit(editing)):
+  newPortion(selected?defaultLogAmount(selected):100);
+ const unchanged=samePortion(portion,baselinePortion);
+ const enteredGrams=editing&&unchanged?editing.grams:portionMass(portion,activeUnit,selected?.gramsPerMl);
+ const dirtySelection=Boolean(selected&&(!unchanged||
   meal!==(editing?.meal??mealParam??'Breakfast')||selectedDay!==(editing?.date??today)));
  const results=useMemo(()=>{
   if(mode==='barcode')return barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((f):f is Food=>Boolean(f)):[];
@@ -78,19 +77,19 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   return batch.filter(f=>filter==='All'||(filter==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));
  },[barcode,barcodeAsked,filter,limit,mode,query]);
  const shown=results.slice(0,limit);
- function choose(food:Food){setSelected(food);setEditing(null);setGrams(String(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
+ function choose(food:Food){setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
   setSelectedDay(today);setConfirmDelete(false);setFormError('');}
  function close(){setSelected(null);setEditing(null);setConfirmDelete(false);setFormError('');}
  function done(){const returnDay=selectedDay;close();router.replace({pathname:'/today',params:{day:returnDay}});}
  async function save(){
   if(!selected||savePending.current)return;
   const n=enteredGrams;
-  if(!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
+  if(!validPortion(portion,activeUnit,selected.gramsPerMl)||!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
   savePending.current=true;setSaving(true);setFormError('');
   try{
    const stamp=newLogStamp();
-   const entry=makeEntry(selected,n,meal,selectedDay,
-    editing?.id??stamp.id,editing?.createdAt??stamp.createdAt);
+   const entry={...makeEntry(selected,n,meal,selectedDay,
+    editing?.id??stamp.id,editing?.createdAt??stamp.createdAt),portion:portionSnapshot(portion)};
    // updateEntry upserts new and existing IDs; only navigate after durable acknowledgement.
    await updateEntry(editing&&n===editing.grams?{...entry,nutrients:editing.nutrients}:entry);
    done();
@@ -158,12 +157,12 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
    onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
-    confirmDisabled={saving||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000}
+    confirmDisabled={saving||!validPortion(portion,activeUnit,selected?.gramsPerMl)||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000}
      confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:undefined}
    testID="food-serving-fixed-modal">
      <View style={{gap:spacing.md}}>
-      {selected&&<FoodDetailsContent food={selected} amount={grams} reference={defaultLogAmount(selected)}
-       onAmountChange={setGrams} context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}}
+      {selected&&<FoodDetailsContent food={selected} portion={portion} reference={defaultLogAmount(selected)}
+       onPortionChange={setPortion} context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}}
        amountTestID="serving-grams"/>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
       {editing&&<Button title="Delete this entry" kind="danger"

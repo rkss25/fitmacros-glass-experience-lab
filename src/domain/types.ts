@@ -32,7 +32,9 @@ export type LogEntry = { id: string; foodId: string; foodName: string; date: str
   /** Older saved entry compatibility only. */
   servingGrams?: number;
   /** Optional immutable reference-portion snapshot for newly logged items. */
-  referenceAmount?: number; composition?: FoodCompositionItem[]; };
+  referenceAmount?: number; composition?: FoodCompositionItem[];
+  /** Chosen serving count and per-serving amount in measureUnit, not the USDA reference. */
+  portion?: {serving:number;weight:number}; };
 export type Goal = 'lose'|'maintain'|'gain';
 export type Activity = 'sedentary'|'light'|'moderate'|'very';
 export type Profile = {

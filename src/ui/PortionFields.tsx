@@ -1,65 +1,49 @@
-import React,{useState} from 'react';
+import React from 'react';
 import {Text,TextInput,View} from 'react-native';
 import {Minus,Plus} from 'lucide-react-native';
-import {amountFromServing,MIN_SERVING,numberText,parsePortion,servingFromAmount,stepServingAmount,measuredToGrams,type MeasureUnit} from '../domain/servingAmount';
+import {MIN_SERVING,parsePortion,stepServing,validPortion,type MeasureUnit,type PortionDraft} from '../domain/servingAmount';
 import {colors,controlSizes,spacing,fixedModalCardFill} from './tokens';
 import {FlatIconAction} from './FlatIconAction';
-import {sharedListRowStyle} from './SharedList';
+import {managerListRowStyle,managerMenuRow} from './SharedList';
 
 type NumericPillProps={label:string;value:string;onChange:(value:string)=>void;
- onFocus?:()=>void;onBlur?:()=>void;leading?:React.ReactNode;trailing?:React.ReactNode;testID?:string};
-/** Reusable compact outlined numeric field, with a centered floating label
- * and one optional accessory on each side. Inputs never share a press target. */
-export function FloatingNumberPill({label,value,onChange,onFocus,onBlur,leading,trailing,testID}:NumericPillProps){
- return <View style={{flex:1,minWidth:0,minHeight:controlSizes.icon,borderRadius:controlSizes.icon/2,
+ leading?:React.ReactNode;trailing?:React.ReactNode;testID?:string;flex?:number;minWidth?:number};
+/** Shared outlined number control. The label notch and the actual input stay
+ * on one compact pill; the adjacent controls retain 44pt touch targets. */
+export function FloatingNumberPill({label,value,onChange,leading,trailing,testID,flex=1,minWidth=0}:NumericPillProps){
+ return <View style={{flex,minWidth,height:controlSizes.icon,borderRadius:controlSizes.icon/2,
   borderWidth:1,borderColor:colors.line,flexDirection:'row',alignItems:'center',justifyContent:'center'}}>
   {leading}
   <TextInput accessibilityLabel={label} testID={testID} keyboardType="decimal-pad"
-   value={value} onChangeText={onChange} onFocus={onFocus} onBlur={onBlur}
-   selectTextOnFocus style={{flex:1,minWidth:0,height:controlSizes.icon-2,paddingHorizontal:0,
-    paddingVertical:0,textAlign:'center',color:colors.ink,fontSize:16,fontVariant:['tabular-nums']}}/>
+   value={value} onChangeText={onChange} selectTextOnFocus
+   style={{flex:1,minWidth:0,height:controlSizes.icon-2,paddingHorizontal:0,
+    paddingVertical:0,textAlign:'center',color:colors.ink,fontSize:15,fontVariant:['tabular-nums']}}/>
   {trailing}
   <View pointerEvents="none" accessible={false} style={{position:'absolute',left:0,right:0,top:-8,alignItems:'center'}}>
-   <Text style={{backgroundColor:fixedModalCardFill,paddingHorizontal:spacing.xs,fontSize:11,
+   <Text numberOfLines={1} style={{backgroundColor:fixedModalCardFill,paddingHorizontal:spacing.xs,fontSize:10,
     color:colors.muted,textAlign:'center'}}>{label}</Text>
   </View>
  </View>;
 }
 const inputDraft=(text:string)=>text.replace(',','.');
-export function PortionFields({amount,onChange,reference,unit,gramsPerMl,index=0,amountTestID='food-details-amount'}:{
- amount:string;onChange:(amount:string)=>void;reference:number;unit:MeasureUnit;gramsPerMl?:number;index?:number;amountTestID?:string;
+export function PortionFields({portion,onChange,unit,gramsPerMl,index=0,amountTestID='food-details-amount'}:{
+ portion:PortionDraft;onChange:(portion:PortionDraft)=>void;unit:MeasureUnit;gramsPerMl?:number;index?:number;amountTestID?:string;
 }){
- const [servingDraft,setServingDraft]=useState<string|null>(null);
- const numeric=parsePortion(amount);
- const serving=servingFromAmount(numeric,reference);
- const step=(direction:-1|1)=>stepServingAmount(numeric,reference,direction);
- const allowed=(value:number)=>{
-  const mass=measuredToGrams(value,unit,gramsPerMl);
-  return Number.isFinite(mass)&&mass>0&&mass<=5000;
- };
- const changeServing=(text:string)=>{
-  const next=inputDraft(text);
-  setServingDraft(next);
-  const measured=amountFromServing(parsePortion(next),reference);
-  onChange(Number.isFinite(measured)?numberText(measured):'');
- };
- const adjust=(direction:-1|1)=>{
-  const next=step(direction);
-  if(!allowed(next))return;
-  setServingDraft(null);onChange(numberText(next));
- };
- return <View style={{...sharedListRowStyle(index),gap:spacing.sm}}>
-  <FloatingNumberPill label="Serving" value={servingDraft??numberText(serving)} onChange={changeServing}
-   onFocus={()=>setServingDraft(numberText(serving))} onBlur={()=>setServingDraft(null)}
-   testID="food-details-serving"
-   leading={<FlatIconAction immediate label="Decrease serving by 0.25"
-    disabled={!Number.isFinite(serving)||serving<=MIN_SERVING||!allowed(step(-1))}
-    onPress={()=>adjust(-1)}><Minus size={17} color={colors.accent}
-     opacity={!Number.isFinite(serving)||serving<=MIN_SERVING||!allowed(step(-1)) ? 0.35 : 1}/></FlatIconAction>}
-   trailing={<FlatIconAction immediate label="Increase serving by 0.25"
-    disabled={!allowed(step(1))} onPress={()=>adjust(1)}>
-    <Plus size={17} color={colors.accent} opacity={!allowed(step(1)) ? 0.35 : 1}/></FlatIconAction>}/>
-  <FloatingNumberPill label={unit==='mL'?'Volume (ml)':'Weight (g)'} value={amount}
-   testID={amountTestID} onChange={text=>{setServingDraft(null);onChange(inputDraft(text));}}/>
+ const serving=parsePortion(portion.serving);
+ const next=(direction:-1|1)=>({...portion,serving:stepServing(portion.serving,direction)});
+ const canDecrease=Number.isFinite(serving)&&serving>MIN_SERVING&&validPortion(next(-1),unit,gramsPerMl);
+ const canIncrease=validPortion(next(1),unit,gramsPerMl);
+ return <View style={{...managerListRowStyle(index),paddingTop:8,paddingBottom:2,gap:spacing.sm}}>
+  <Text numberOfLines={1} style={{...managerMenuRow.label,color:colors.ink}}>Portion</Text>
+  <FloatingNumberPill label="Serving" value={portion.serving} onChange={text=>onChange({...portion,serving:inputDraft(text)})}
+   flex={1.5} minWidth={126} testID="food-details-serving"
+   leading={<FlatIconAction immediate label="Decrease serving by 0.25" disabled={!canDecrease}
+    onPress={()=>{if(canDecrease)onChange(next(-1));}}>
+    <Minus size={17} color={colors.accent} opacity={canDecrease?1:.35}/></FlatIconAction>}
+   trailing={<FlatIconAction immediate label="Increase serving by 0.25" disabled={!canIncrease}
+    onPress={()=>{if(canIncrease)onChange(next(1));}}>
+    <Plus size={17} color={colors.accent} opacity={canIncrease?1:.35}/></FlatIconAction>}/>
+  <FloatingNumberPill label={unit==='mL'?'Volume (ml)':'Weight (g)'} value={portion.weight} minWidth={66}
+   testID={amountTestID} onChange={text=>onChange({...portion,weight:inputDraft(text)})}/>
  </View>;
 }

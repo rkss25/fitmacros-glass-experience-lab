@@ -5,7 +5,7 @@ import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {GlassControl} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {colors,spacing} from './tokens';
-import {HeaderActionGlyph} from './HeaderActionGlyph';
+import {HeaderActionGlyph,ConfirmActionGlyph} from './HeaderActionGlyph';
 import {HEADER_ACTION_SIZE,MAIN_SCREEN_HEADER_HEIGHT} from './headerMaterialMath';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
@@ -16,7 +16,7 @@ export function PageHeader({title,onBack,progress=0,action,actionGroup,backPrevi
   * Other secondary detail pages keep their established compact header.
   */
  mainShellChrome?:boolean;
- action?:{label:string;onPress:()=>void;testID?:string;icon?:'plus'};
+ action?:{label:string;onPress:()=>void;testID?:string;icon?:'plus'|'check';disabled?:boolean};
  actionGroup?:{sortOptions:{label:string;onPress:()=>void}[];onCreate:()=>void};
 }){
  const p=Math.max(0,Math.min(1,progress));
@@ -45,6 +45,9 @@ export function PageHeader({title,onBack,progress=0,action,actionGroup,backPrevi
    </View>):action?.icon==='plus'?<GlassControl label={action.label} testID={action.testID}
    onPress={action.onPress} holdPreview={false} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <HeaderActionGlyph Icon={Plus}/>
+  </GlassControl>:action?.icon==='check'?<GlassControl variant="solidAccent" label={action.label} testID={action.testID}
+   onPress={action.onPress} disabled={action.disabled} holdPreview={false} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
+   <ConfirmActionGlyph/>
   </GlassControl>:action?<MatteAction kind="text" testID={action.testID}
    immediate label={action.label} onPress={action.onPress}
    style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,

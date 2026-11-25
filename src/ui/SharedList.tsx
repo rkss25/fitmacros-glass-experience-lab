@@ -24,6 +24,13 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
   <ListGroup>{children}</ListGroup>
  </View>;
 }
+/** Shared manager row geometry: the existing native Widget Manager's 54pt
+ * row, 12pt inset and 8pt gap. Do not change general search/page-list rows. */
+export const managerMenuRow={minHeight:54,horizontalInset:spacing.md,verticalInset:5,contentGap:spacing.sm,label:{fontSize:14.5,fontWeight:'500'}} as const;
+export function managerListRowStyle(index:number):ViewStyle{
+ return {...sharedListRowStyle(index),minHeight:managerMenuRow.minHeight,
+  paddingHorizontal:managerMenuRow.horizontalInset,paddingVertical:managerMenuRow.verticalInset,gap:managerMenuRow.contentGap};
+}
 /** Same section-heading anatomy used by the native Widget Manager. */
 export function ManagerSectionHeading({label}:{label:string}){
  return <View style={{minHeight:46,justifyContent:'center'}}>
@@ -37,15 +44,15 @@ export function sharedListRowStyle(index:number):ViewStyle{
   flexDirection:'row',alignItems:'center',gap:groupedMenuRow.contentGap};
 }
 export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
- trailing,testID}:{
+ trailing,testID,manager=false}:{
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
- onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;
+ onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;manager?:boolean;
 }){
  return <MatteAction grouped label={label} kind="row" feedback="darken"
-  testID={testID} onPress={onPress} style={sharedListRowStyle(index)}>
+  testID={testID} onPress={onPress} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {Icon&&<Icon size={groupedMenuRow.iconSize} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:groupedMenuRow.labelGap}}>
-   <Text numberOfLines={1} style={{...textRoles.pageRowLabel,color:colors.ink}}>{label}</Text>
+   <Text numberOfLines={1} style={{...(manager?managerMenuRow.label:textRoles.pageRowLabel),color:colors.ink}}>{label}</Text>
    {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?
@@ -54,10 +61,10 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  </MatteAction>;
 }
 /** Noninteractive counterpart of ListRow; no press plane or chevron. */
-export function ListValueRow({label,value,index=0,leading}:{label:string;value:string;index?:number;leading?:React.ReactNode}){
- return <View accessible accessibilityLabel={label+', '+value} style={sharedListRowStyle(index)}>
+export function ListValueRow({label,value,index=0,leading,manager=false}:{label:string;value:string;index?:number;leading?:React.ReactNode;manager?:boolean}){
+ return <View accessible accessibilityLabel={label+', '+value} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {leading}
-  <Text style={{...textRoles.pageRowLabel,color:colors.ink,flex:1,minWidth:0}}>{label}</Text>
+  <Text style={{...(manager?managerMenuRow.label:textRoles.pageRowLabel),color:colors.ink,flex:1,minWidth:0}}>{label}</Text>
   <Text style={{...textRoles.pageRowSubtitle,color:colors.muted,textAlign:'right',fontVariant:['tabular-nums']}}>{value}</Text>
  </View>;
 }

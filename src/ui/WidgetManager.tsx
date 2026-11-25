@@ -14,7 +14,7 @@ import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,sectionStackGap,
 import {useMattePress} from './useMattePress';
 import {useAppearance} from './appearance';
 import {InsetPressHighlight,MatteAction} from './MatteAction';
-import {ManagerSectionHeading,sharedListRowStyle} from './SharedList';
+import {ManagerSectionHeading,managerMenuRow,managerListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,reorderMovableWidgets,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
@@ -93,14 +93,14 @@ function WidgetActionCircle({add}:{add:boolean}){
   <Icon size={15} strokeWidth={2.8} color="#FFFFFF"/>
  </View>;
 }
-const widgetRowHeight=54;
+const widgetRowHeight=managerMenuRow.minHeight;
 // Exact section margins need iOS 26; older OS versions retain the established
 // editor rather than hide its first/last rows under the unchanged modal chrome.
 const supportsNativeWidgetList=Platform.OS==='ios'&&Number.parseInt(String(Platform.Version),10)>=26;
 function WidgetLabel({metric}:{metric:WidgetMetric}){
  return <>
   <MetricGlyph metric={metric} badge size={32}/>
-  <Text numberOfLines={1} style={{flex:1,minWidth:0,fontSize:14.5,fontWeight:'500',color:colors.ink}}>
+  <Text numberOfLines={1} style={{flex:1,minWidth:0,...managerMenuRow.label,color:colors.ink}}>
    {fullWidgetLabel(metric)}
   </Text>
  </>;
@@ -117,7 +117,7 @@ function NativeActiveWidgetRow({metric,locked,canMoveUp,canMoveDown,onRemove,onM
  const actions=[...(canMoveUp?[{name:'moveUp',label:'Move up'}]:[]),
   ...(canMoveDown?[{name:'moveDown',label:'Move down'}]:[])];
  return <View style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',
-  alignItems:'center',paddingHorizontal:spacing.md,gap:spacing.sm}}>
+  alignItems:'center',paddingHorizontal:managerMenuRow.horizontalInset,gap:managerMenuRow.contentGap}}>
   {!locked&&<>
    <InsetPressHighlight opacity={press.tone} color={pressed}/>
    <Pressable accessibilityRole="button" accessibilityLabel={'Remove '+fullWidgetLabel(metric)}
@@ -141,7 +141,7 @@ function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>
  return <MatteAction grouped insetPress immediate kind="row" surface="modal-card" feedback="darken"
   label={'Add '+fullWidgetLabel(metric)} onPress={onAdd}
   style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',alignItems:'center',
-   paddingHorizontal:spacing.md,gap:spacing.sm}}>
+   paddingHorizontal:managerMenuRow.horizontalInset,gap:managerMenuRow.contentGap}}>
   <View style={actionHit}><WidgetActionCircle add/></View>
   <WidgetLabel metric={metric}/>
  </MatteAction>;
@@ -278,7 +278,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
         style={{...actionHit,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
-        <Text numberOfLines={1} style={{fontSize:14.5,fontWeight:'500',color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
+        <Text numberOfLines={1} style={{...managerMenuRow.label,color:colors.ink}}>{fullWidgetLabel(metric)}</Text>
         <Text numberOfLines={1} style={{fontSize:11.5,color:colors.muted}}>{metricCategory(metric)}</Text>
        </View>
        {!fixed&&<>
@@ -301,10 +301,10 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
       {group.metrics.map((metric,index)=><MatteAction grouped insetPress kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>add(metric)}
-       style={{...sharedListRowStyle(index),minHeight:54,paddingHorizontal:0,gap:spacing.sm}}>
+       style={{...managerListRowStyle(index),paddingHorizontal:0}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>
-       <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
+       <Text style={{...managerMenuRow.label,color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
       </MatteAction>)}
       </View>
      </View>

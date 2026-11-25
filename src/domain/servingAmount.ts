@@ -63,17 +63,40 @@ export function parsePortion(value:string):number{
  const normalized=value.replace(',','.');
  return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)?Number(normalized):NaN;
 }
-export function servingFromAmount(amount:number,reference:number):number{
- return Number.isFinite(amount)&&amount>0&&Number.isFinite(reference)&&reference>0?amount/reference:NaN;
+/** Independent count and user-controlled amount per serving. The food's
+ * per-100 g source and its curated default are not editable draft quantities. */
+export type PortionDraft={serving:string;weight:string};
+export function newPortion(weight:number|string):PortionDraft{
+ return {serving:'1',weight:typeof weight==='number'?numberText(weight):weight};
 }
-export function amountFromServing(serving:number,reference:number):number{
- return Number.isFinite(serving)&&serving>=MIN_SERVING&&Number.isFinite(reference)&&reference>0?serving*reference:NaN;
+export function portionMass(portion:PortionDraft,unit:MeasureUnit,gramsPerMl?:number):number{
+ const serving=parsePortion(portion.serving),weight=parsePortion(portion.weight);
+ if(!Number.isFinite(serving)||serving<MIN_SERVING||!Number.isFinite(weight)||weight<=0)return NaN;
+ return measuredToGrams(serving*weight,unit,gramsPerMl);
 }
-/** The minimum applies to the serving controls. Direct positive mass entry
- * remains available for small ingredients and historical records. */
-export function stepServingAmount(amount:number,reference:number,direction:-1|1):number{
- const serving=servingFromAmount(amount,reference);
- if(direction<0&&(!Number.isFinite(serving)||serving<=MIN_SERVING))return NaN;
- const next=Number.isFinite(serving)?Math.max(MIN_SERVING,serving+direction*SERVING_STEP):MIN_SERVING;
- return amountFromServing(next,reference);
+export function validPortion(portion:PortionDraft,unit:MeasureUnit,gramsPerMl?:number):boolean{
+ const mass=portionMass(portion,unit,gramsPerMl);
+ return Number.isFinite(mass)&&mass>0&&mass<=5000;
+}
+export function stepServing(value:string,direction:-1|1):string{
+ const current=parsePortion(value);
+ if(!Number.isFinite(current))return numberText(MIN_SERVING);
+ return numberText(Math.max(MIN_SERVING,current+direction*SERVING_STEP));
+}
+export function samePortion(a:PortionDraft,b:PortionDraft):boolean{
+ const same=(x:string,y:string)=>x===y||parsePortion(x)===parsePortion(y);
+ return same(a.serving,b.serving)&&same(a.weight,b.weight);
+}
+export function portionSnapshot(portion:PortionDraft):NonNullable<LogEntry['portion']>{
+ return {serving:parsePortion(portion.serving),weight:parsePortion(portion.weight)};
+}
+/** Recall the original pair only when it reconciles to saved mass. For old
+ * entries use 1 × actual logged amount, never invent a count from per100. */
+export function entryPortionDraft(entry:LogEntry,unit:MeasureUnit,gramsPerMl=entry.gramsPerMl):PortionDraft{
+ const saved=entry.portion;
+ if(saved&&unit===entryMeasureUnit(entry)){
+  const draft={serving:numberText(saved.serving),weight:numberText(saved.weight)};
+  if(validPortion(draft,unit,gramsPerMl)&&Math.abs(portionMass(draft,unit,gramsPerMl)-entry.grams)<.00001)return draft;
+ }
+ return newPortion(gramsToMeasured(entry.grams,unit,gramsPerMl));
 }

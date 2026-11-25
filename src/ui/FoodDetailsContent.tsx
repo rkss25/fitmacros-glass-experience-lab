@@ -5,11 +5,11 @@ import {makeNutrients} from '../domain/logic';
 import {foodNutrientGroups} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {scaleComposition} from '../domain/personalLibrary';
-import {foodMeasureUnit,measuredToGrams,parsePortion} from '../domain/servingAmount';
+import {foodMeasureUnit,measuredToGrams,portionMass,type PortionDraft} from '../domain/servingAmount';
 import {nutrientKeys,type Food,type FoodCompositionItem,type Meal,type Nutrients} from '../domain/types';
 import {FoodEntryContent} from './FoodEntryContent';
 import {DatePickerField,SelectDropdown} from './FormDropdowns';
-import {ListGroup,ListRow,ListValueRow,ManagerSectionHeading,sharedListRowStyle} from './SharedList';
+import {ListGroup,ListRow,ListValueRow,ManagerSectionHeading,managerListRowStyle} from './SharedList';
 import {PortionFields} from './PortionFields';
 import {MetricGlyph} from './MetricGlyph';
 import {MatteAction} from './MatteAction';
@@ -33,18 +33,18 @@ function Ingredients({items}:{items:FoodCompositionItem[]}){
     const key=item.id+'-'+index;
     const open=!!expanded[key],hasChildren=!!item.items?.length;
     return <React.Fragment key={key}>
-     {hasChildren?<ListRow index={index} label={item.name}
+     {hasChildren?<ListRow manager index={index} label={item.name}
       onPress={()=>setExpanded(old=>({...old,[key]:!open}))}
       trailing={<View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
        <Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{valueText(item.grams,'g')}</Text>
        {open?<ChevronDown color={colors.muted} size={17}/>:<ChevronRight color={colors.muted} size={17}/>}
-      </View>}/>:<ListValueRow index={index} label={item.name} value={valueText(item.grams,'g')}/>}
-     {open&&item.items?.map((child,i)=><ListValueRow key={child.id+'-'+i} index={1}
+      </View>}/>:<ListValueRow manager index={index} label={item.name} value={valueText(item.grams,'g')}/>}
+     {open&&item.items?.map((child,i)=><ListValueRow manager key={child.id+'-'+i} index={1}
       leading={<View style={{width:spacing.md}}/>} label={child.name} value={valueText(child.grams,'g')}/>)}
     </React.Fragment>;
    })}
    {items.length>3&&<MatteAction grouped kind="row" immediate label={showAll?'Show Less':'Show All'}
-    onPress={()=>setShowAll(old=>!old)} style={{...sharedListRowStyle(1),justifyContent:'center'}}>
+    onPress={()=>setShowAll(old=>!old)} style={{...managerListRowStyle(1),justifyContent:'center'}}>
     <Text style={{color:colors.accent,fontSize:14}}>{showAll?'Show Less':'Show All'}</Text>
    </MatteAction>}
   </ListGroup>
@@ -52,39 +52,47 @@ function Ingredients({items}:{items:FoodCompositionItem[]}){
 }
 /** Canonical confirmation/edit body. Route and modal owners retain their
  * individual lifecycle, save gates and navigation. Composition is read-only. */
-export function FoodDetailsContent({food,amount,reference,onAmountChange,context,accessory,summaryTestID,amountTestID}:{
- food:Food;amount:string;reference:number;onAmountChange:(amount:string)=>void;
- context?:Context;accessory?:React.ReactNode;summaryTestID?:string;amountTestID?:string;
+export function FoodDetailsContent({food,portion,reference,onPortionChange,context,accessory,showSource=false,summaryTestID,amountTestID}:{
+ food:Food;portion:PortionDraft;reference:number;onPortionChange:(portion:PortionDraft)=>void;
+ context?:Context;accessory?:React.ReactNode;showSource?:boolean;summaryTestID?:string;amountTestID?:string;
 }){
  const unit=foodMeasureUnit(food);
- const mass=measuredToGrams(parsePortion(amount),unit,food.gramsPerMl);
+ const mass=portionMass(portion,unit,food.gramsPerMl);
  const valid=Number.isFinite(mass)&&mass>0&&mass<=5000;
  const nutrients=valid?makeNutrients(food,mass):unknownNutrients;
  const referenceMass=measuredToGrams(reference,unit,food.gramsPerMl);
  const composition=valid&&food.composition?.length&&Number.isFinite(referenceMass)&&referenceMass>0?
   scaleComposition(food.composition,mass/referenceMass):[];
  return <View style={{gap:sectionStackGap}}>
-  <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   <View testID={summaryTestID} style={sharedListRowStyle(0)}>
-    <View style={{flex:1,minWidth:0}}><FoodEntryContent name={food.name} grams={valid?mass:NaN}
-     measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/></View>
-   </View>
-   {accessory}
-  </ListGroup>
+  <View style={{gap:spacing.xs}}>
+   {accessory&&<View style={{alignItems:'flex-end'}}>{accessory}</View>}
+   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
+    <View testID={summaryTestID} style={managerListRowStyle(0)}>
+     <View style={{flex:1,minWidth:0}}><FoodEntryContent name={food.name} grams={valid?mass:NaN}
+      measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/></View>
+    </View>
+   </ListGroup>
+   {showSource&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted,paddingHorizontal:spacing.md}}>Source: {food.source}</Text>}
+  </View>
+  <View style={{gap:spacing.xs}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
    {context&&<>
     <DatePickerField value={context.day} onChange={context.onDayChange} groupIndex={0}/>
     <SelectDropdown label="Category" options={categories} value={context.meal}
      onChange={context.onMealChange} groupIndex={1} testID="food-details-meal"/>
    </>}
-   <PortionFields index={context?2:0} amount={amount} onChange={onAmountChange}
-    reference={reference} unit={unit} gramsPerMl={food.gramsPerMl} amountTestID={amountTestID}/>
+   <PortionFields index={context?2:0} portion={portion} onChange={onPortionChange}
+    unit={unit} gramsPerMl={food.gramsPerMl} amountTestID={amountTestID}/>
   </ListGroup>
+   <Text style={{...textRoles.pageRowSubtitle,color:colors.muted,paddingHorizontal:spacing.md}}>
+    {unit==='mL'?'Serving × volume per serving':'Serving × weight per serving'} = total portion.
+   </Text>
+  </View>
   <Ingredients items={composition}/>
   {foodNutrientGroups.map((group,groupIndex)=><View key={group.title}>
    <ManagerSectionHeading label={group.title}/>
    <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-    {group.metrics.map((key,index)=><ListValueRow key={key} index={index}
+    {group.metrics.map((key,index)=><ListValueRow manager key={key} index={index}
      label={nutrientDisplayLabel(key,'full')} value={valueText(nutrients[key],metricUnit(key))}
      leading={groupIndex===0?<MetricGlyph metric={key} badge size={32}/>:undefined}/>)}
    </ListGroup>
