@@ -52,3 +52,7 @@ No generative barcode guesses, invented micronutrients, or UI recomputing Brain.
 
 ## Example
 Offline lunch logging displays pending sync and retains the nutrient snapshot on retry.
+
+
+## Curated Library CL-0A (26 November 2026)
+Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Preserve 37 keys, source-defined units, unknown vs zero, independent serving/weight, verified density and immutable historical snapshots. No new nutrients or Food Details redesign.

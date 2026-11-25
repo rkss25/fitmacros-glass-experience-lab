@@ -17,3 +17,6 @@ src/data/usda-*.generated.json
 
 expo-env.d.ts
 # @end expo-cli
+
+# Curated master source staging (not production runtime assets)
+catalog/.staging/

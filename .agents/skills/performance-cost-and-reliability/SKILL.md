@@ -43,3 +43,7 @@ Search requests debounced locally with one bounded online miss and no AI.
 ## Phase 5 interaction reliability integration — 12 November 2026
 Inspect [Phase 5 findings and proof limits](../../../docs/PHASE5_INTERACTION_RELIABILITY_COMPLETION_2026-11-12.md). Reuse the shared `interactionLifecycle.ts` AppState/blur recovery and `transparencyPreference.ts` accessibility store; do not reinstall listeners per control. The fallback tab capsule can animate, but its five transparent 44pt Pressables must remain fixed outside the transformed visual and keep semantic labels/selected state. Floating popups use title-only drag; anchored menus must be positioned before reveal; modals must recover translation and ignore stale closes. Log commits use the existing submission gate, preserving data semantics. These are SOURCE correctness improvements; do not claim real tap success, FPS or native accessibility before executing the final campaign. Preserve Apple's genuine SwiftUI/GlassView, all domain tests, ordinary shared screen transitions and the user's chosen development-first sequencing.
 
+
+
+## Curated Library CL-0A (26 November 2026)
+Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Compare measured JSON/SQLite size, startup, memory, search latency, installed offline operation and generation reproducibility before replacement. Desktop FTS feasibility is not native performance evidence.

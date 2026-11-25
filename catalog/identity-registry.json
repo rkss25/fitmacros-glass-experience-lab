@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "identities": [
+    {
+      "id": "fitmacros-egg-raw",
+      "kind": "food",
+      "identityKey": "chicken-egg-whole-raw",
+      "status": "reserved",
+      "note": "Existing runtime identifier; no newly verified source mapping or production nutrient profile."
+    }
+  ]
+}

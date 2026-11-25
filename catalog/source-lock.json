@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "datasets": [
+    {
+      "id": "usda-foundation-2026-10",
+      "release": "October 2026",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_json_2026-10-29.zip",
+      "root": "FoundationFoods",
+      "rights": "CC0-1.0",
+      "rightsUrl": "https://fdc.nal.usda.gov/api-guide/",
+      "attribution": "USDA FoodData Central",
+      "sha256": null,
+      "role": "primary ingredient"
+    },
+    {
+      "id": "usda-sr-2018-04",
+      "release": "April 2018",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_json_2018-04.zip",
+      "root": "SRLegacyFoods",
+      "rights": "CC0-1.0",
+      "rightsUrl": "https://fdc.nal.usda.gov/api-guide/",
+      "attribution": "USDA FoodData Central",
+      "sha256": null,
+      "role": "ingredient coverage"
+    },
+    {
+      "id": "usda-fndds-2021-2023",
+      "release": "October 2024",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_survey_food_json_2024-10-31.zip",
+      "root": "SurveyFoods",
+      "rights": "CC0-1.0",
+      "rightsUrl": "https://fdc.nal.usda.gov/api-guide/",
+      "attribution": "USDA FoodData Central",
+      "sha256": null,
+      "role": "prepared-food composition; not automatic recipe inclusion"
+    }
+  ]
+}

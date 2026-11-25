@@ -40,3 +40,7 @@ Do not put API keys in client, silently substitute OFF for general search or inv
 
 ## Example
 GTIN found locally yields zero network calls; missing GTIN may query OFF only after shared-index miss.
+
+
+## Curated Library CL-0A (26 November 2026)
+Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Master schema/staging and runtime remain separate; verify archives and rights before production; existing JSON stays until migration. SQLite/FTS5 selected subject to native feasibility. No generative search, fabricated values, barcode guesses or arbitrary record targets.

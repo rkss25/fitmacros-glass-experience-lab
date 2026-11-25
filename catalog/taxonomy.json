@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "families": {
+    "fruits": [
+      "citrus",
+      "tropical",
+      "berries",
+      "stone_fruits",
+      "melons",
+      "pome",
+      "dried",
+      "other"
+    ],
+    "vegetables": [
+      "leafy",
+      "roots",
+      "tubers",
+      "cruciferous",
+      "alliums",
+      "gourds",
+      "peppers",
+      "mushrooms",
+      "sea_vegetables",
+      "other"
+    ],
+    "meat_poultry": [
+      "beef",
+      "pork",
+      "lamb",
+      "goat",
+      "chicken",
+      "turkey",
+      "duck",
+      "other"
+    ],
+    "fish_seafood": [
+      "freshwater",
+      "marine",
+      "crustaceans",
+      "mollusks",
+      "other"
+    ],
+    "eggs": [
+      "whole",
+      "white",
+      "yolk"
+    ],
+    "dairy_alternatives": [
+      "milk",
+      "cream",
+      "yogurt",
+      "cheese",
+      "plant_alternatives",
+      "other"
+    ],
+    "grains_staples": [
+      "rice",
+      "wheat",
+      "oats",
+      "barley",
+      "maize",
+      "millets",
+      "quinoa",
+      "flour",
+      "bread",
+      "other"
+    ],
+    "legumes": [
+      "beans",
+      "lentils",
+      "peas",
+      "chickpeas",
+      "soy",
+      "other"
+    ],
+    "nuts_seeds": [
+      "nuts",
+      "seeds",
+      "products"
+    ],
+    "oils_fats": [
+      "plant",
+      "animal",
+      "other"
+    ],
+    "herbs_spices": [
+      "herbs",
+      "spices",
+      "blends"
+    ],
+    "condiments": [
+      "sauces",
+      "vinegars",
+      "pastes",
+      "salt",
+      "other"
+    ],
+    "sweeteners": [
+      "sugar",
+      "honey",
+      "syrup",
+      "other"
+    ],
+    "beverages": [
+      "water",
+      "juice",
+      "coffee",
+      "tea",
+      "alcoholic",
+      "other"
+    ],
+    "other_products": [
+      "staples",
+      "other"
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — TRANSITION NOTE.** Current JSON importer remains operational. Curated master schema/staging is separate until verified migration; historical count is not current evidence. See [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md).
+
 # USDA bundled catalog — fitmacros Lab
 
 ## What ships
