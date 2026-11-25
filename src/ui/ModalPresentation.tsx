@@ -277,11 +277,15 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   {isCalendar?calendarBody:body}
  </Modal>;
 }
+/** A native list may own its scroll viewport while the existing FixedModal keeps all chrome. */
+export type NativeFixedScrollBody={topInset:number;bottomInset:number;horizontalInset:number;onScroll:(offsetY:number)=>void};
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
  /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
  contentHeightHint?:number;
+ /** Opt-in native scrolling content: never nest a SwiftUI List inside the RN ScrollView. */
+ nativeScrollBody?:(geometry:NativeFixedScrollBody)=>React.ReactNode;
  /** Camera alone renders full-bleed content inside the same native fixed sheet. */
  immersive?:boolean;
  /** Yield the sheet's vertical scrolling to an expanded nested month/year wheel. */
@@ -319,7 +323,7 @@ export function useFixedModalRetention<T>(current:T|null){
 function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
- confirmLabel='Save changes',floatingOverlay,contentHeightHint,immersive=false}:FixedProps){
+ confirmLabel='Save changes',floatingOverlay,contentHeightHint,immersive=false,nativeScrollBody}:FixedProps){
  const {height}=useWindowDimensions();
  const insets=useSafeAreaInsets();
  const headerPill=useHeaderPillBounds();
@@ -378,6 +382,13 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   lastScrollRequest.current=scrollToEndSignal;
   scrollRef.current?.scrollToEnd({animated:true});
  },[scrollToEndSignal]);
+ const handleNativeBodyScroll=useCallback((y:number)=>{
+  if(!Number.isFinite(y))return;
+  const next=y>60;
+  setCompactTitle(previous=>previous===next?previous:next);
+  const opticalOffset=Math.max(0,Math.min(28,Math.round(y/4)*4));
+  setNativeHeaderScroll(previous=>previous===opticalOffset?previous:opticalOffset);
+ },[]);
  const action=rightAction??(onConfirm?'check':'none');
  const sideInset=spacing.screen; // Native sheet owns outer curvature; controls align to the shared screen inset.
  const nativeHeader=<View testID="fixed-modal-header" style={{
@@ -419,15 +430,14 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     <RNHostView>
    {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}</View>:
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
-    {scrollContent?<ScrollView key={scrollSession.current} ref={scrollRef} scrollEnabled={contentScrollEnabled}
+    {nativeScrollBody?<React.Fragment key={scrollSession.current}>{nativeScrollBody({
+      topInset:scrollChrome.contentStart,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
+      horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll
+     })}</React.Fragment>:scrollContent?<ScrollView key={scrollSession.current} ref={scrollRef} scrollEnabled={contentScrollEnabled}
      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
      contentInsetAdjustmentBehavior="never" onContentSizeChange={scrollToEnd}
      scrollEventThrottle={16} onScroll={e=>{
-      const y=e.nativeEvent.contentOffset.y;
-      const next=y>60;
-      setCompactTitle(previous=>previous===next?previous:next);
-      const opticalOffset=Math.max(0,Math.min(28,Math.round(y/4)*4));
-      setNativeHeaderScroll(previous=>previous===opticalOffset?previous:opticalOffset);
+      handleNativeBodyScroll(e.nativeEvent.contentOffset.y);
      }} style={{flex:1}} contentContainerStyle={{
       paddingHorizontal:spacing.screen,paddingTop:scrollChrome.contentStart,
       paddingBottom:Math.max(insets.bottom,8)+spacing.lg,

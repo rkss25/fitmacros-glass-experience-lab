@@ -1,19 +1,23 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
+import {Host,List,Section,HStack,Spacer,RNHostView} from '@expo/ui/swift-ui';
+import {environment,listStyle,scrollContentBackground,listSectionSpacing,listSectionMargins,listRowInsets,listRowBackground,listRowSeparator,listRowSeparatorTint,alignmentGuide,frame,scrollIndicators,accessibilityHidden,useScrollGeometryChange} from '@expo/ui/swift-ui/modifiers';
 import {useReducedMotion} from './motionPreference';
 import {motion} from './interactionMotion';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {CollapsibleContent,DisclosureChevron} from './Disclosure';
-import {FixedModal,useFixedModalRetention} from './ModalPresentation';
+import {FixedModal,useFixedModalRetention,type NativeFixedScrollBody} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import {nutrientKeys,type WidgetMetric} from '../domain/types';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
-import {colors,spacing,fixedModalCardFill,fixedModalCardSurface} from './tokens';
+import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,sectionStackGap,mattePaint} from './tokens';
+import {useMattePress} from './useMattePress';
+import {useAppearance} from './appearance';
 import {InsetPressHighlight,MatteAction} from './MatteAction';
 import {sharedListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
-import {moveMetric,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
+import {moveMetric,reorderMovableWidgets,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
 const fullWidgetLabel=(metric:WidgetMetric)=>nutrientDisplayLabel(metric,'full');
 
 
@@ -113,6 +117,144 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  </Animated.View>;
 }
 
+/** The Foodnoms-style circles are actions, not nutrient color changes. */
+function WidgetActionCircle({add}:{add:boolean}){
+ const Icon=add?Plus:Minus;
+ return <View pointerEvents="none" style={{width:22,height:22,borderRadius:11,
+  alignItems:'center',justifyContent:'center',backgroundColor:add?colors.olive:colors.rose}}>
+  <Icon size={15} strokeWidth={2.8} color="#FFFFFF"/>
+ </View>;
+}
+const widgetRowHeight=54;
+// Exact section margins need iOS 26; older OS versions retain the established
+// editor rather than hide its first/last rows under the unchanged modal chrome.
+const supportsNativeWidgetList=Platform.OS==='ios'&&Number.parseInt(String(Platform.Version),10)>=26;
+function WidgetLabel({metric}:{metric:WidgetMetric}){
+ return <>
+  <MetricGlyph metric={metric} badge size={32}/>
+  <Text numberOfLines={1} style={{flex:1,minWidth:0,fontSize:14.5,fontWeight:'500',color:colors.ink}}>
+   {fullWidgetLabel(metric)}
+  </Text>
+ </>;
+}
+/** Only the minus hit target removes. The native List owns the reorder handle,
+ * gesture, displacement and drag feedback. Ordinary remove taps share the
+ * exact menu inset plane and press lifecycle, not a second reorder animation. */
+function NativeActiveWidgetRow({metric,locked,canMoveUp,canMoveDown,onRemove,onMoveBy}:{
+ metric:WidgetMetric;locked:boolean;canMoveUp:boolean;canMoveDown:boolean;
+ onRemove:()=>void;onMoveBy:(direction:-1|1)=>void;
+}){
+ const {rest,pressed}=mattePaint('row','modal-card',false,'neutral','darken');
+ const press=useMattePress(150,rest,pressed,'tap',false,!locked);
+ const actions=[...(canMoveUp?[{name:'moveUp',label:'Move up'}]:[]),
+  ...(canMoveDown?[{name:'moveDown',label:'Move down'}]:[])];
+ return <View style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',
+  alignItems:'center',paddingHorizontal:spacing.md,gap:spacing.sm}}>
+  {!locked&&<>
+   <InsetPressHighlight opacity={press.tone} color={pressed}/>
+   <Pressable accessibilityRole="button" accessibilityLabel={'Remove '+fullWidgetLabel(metric)}
+    onPressIn={press.trigger} onPressOut={press.release} onTouchCancel={press.cancel}
+    onPress={()=>press.runAction(onRemove)} style={actionHit}>
+    <WidgetActionCircle add={false}/>
+   </Pressable>
+  </>}
+  <View accessible accessibilityLabel={fullWidgetLabel(metric)+(locked?', pinned':'')}
+   accessibilityActions={actions}
+   onAccessibilityAction={event=>{
+    if(event.nativeEvent.actionName==='moveUp'&&canMoveUp)onMoveBy(-1);
+    if(event.nativeEvent.actionName==='moveDown'&&canMoveDown)onMoveBy(1);
+   }}
+   style={{flex:1,minWidth:0,flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
+   <WidgetLabel metric={metric}/>
+  </View>
+ </View>;
+}
+function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>void}){
+ return <MatteAction grouped insetPress immediate kind="row" surface="modal-card" feedback="darken"
+  label={'Add '+fullWidgetLabel(metric)} onPress={onAdd}
+  style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',alignItems:'center',
+   paddingHorizontal:spacing.md,gap:spacing.sm}}>
+  <View style={actionHit}><WidgetActionCircle add/></View>
+  <WidgetLabel metric={metric}/>
+ </MatteAction>;
+}
+/** A single native editable List for BOTH WidgetManager consumers.
+ * Non-iOS retains the existing compatibility renderer; no duplicate draft,
+ * persistence, modal, or nested scrolling owner is introduced. */
+function NativeWidgetList({geometry,active,locked,groups,expanded,toggle,onAdd,onRemove,onMove,onMoveBy}:{
+ geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:Section[];
+ expanded:Record<string,boolean>;toggle:(label:string)=>void;
+ onAdd:(metric:WidgetMetric)=>void;onRemove:(metric:WidgetMetric)=>void;
+ onMove:(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>void;
+ onMoveBy:(metric:WidgetMetric,direction:-1|1)=>void;
+}){
+ const {isDark}=useAppearance();
+ const movable=active.filter(metric=>!locked.includes(metric));
+ const scrollGeometry=useScrollGeometryChange(event=>geometry.onScroll(event.contentOffsetY));
+ const rowModifiers=[
+  frame({minHeight:widgetRowHeight}),listRowInsets({top:0,bottom:0,leading:0,trailing:0}),
+  listRowBackground(fixedModalCardFill),listRowSeparatorTint(colors.line),
+  alignmentGuide('listRowSeparatorLeading',spacing.md)
+ ];
+ const sectionModifiers=[
+  listSectionMargins({edges:'vertical',length:0}),
+  listSectionMargins({edges:'horizontal',length:geometry.horizontalInset})
+ ];
+ // Real scrolling clearance rows avoid relying on a section's automatic
+ // header margin to reserve the fixed overlaid chrome. They are invisible,
+ // inaccessible, and outside the reorderable ForEach. The section gap
+ // contributes to the same existing content inset, not additional padding.
+ const clearanceSection=(height:number)=><Section modifiers={[listSectionMargins({edges:'all',length:0})]}>
+  <HStack modifiers={[frame({height:Math.max(0,height-sectionStackGap)}),
+   listRowInsets({top:0,bottom:0,leading:0,trailing:0}),
+   listRowBackground('transparent'),listRowSeparator('hidden'),accessibilityHidden(true)]}>
+   <Spacer/>
+  </HStack>
+ </Section>;
+ const header=(label:string)=><RNHostView matchContents={{vertical:true}}>
+  <View style={{width:'100%'}}>
+   <SectionHeader label={label} expanded={!!expanded[label]} onToggle={()=>toggle(label)}/>
+  </View>
+ </RNHostView>;
+ const summary=(metrics:WidgetMetric[],isActive=false)=><HStack modifiers={rowModifiers}>
+  <RNHostView matchContents={{vertical:true}}>
+   <View style={{width:'100%'}}><Summary metrics={metrics} active={isActive}/></View>
+  </RNHostView>
+ </HStack>;
+ const activeRow=(metric:WidgetMetric,fixed:boolean,index:number)=><HStack key={metric} modifiers={rowModifiers}>
+  <RNHostView matchContents={{vertical:true}}>
+   <NativeActiveWidgetRow metric={metric} locked={fixed}
+    canMoveUp={!fixed&&index>0} canMoveDown={!fixed&&index<movable.length-1}
+    onRemove={()=>onRemove(metric)} onMoveBy={direction=>onMoveBy(metric,direction)}/>
+  </RNHostView>
+ </HStack>;
+ return <Host style={{flex:1}} ignoreSafeArea="container" colorScheme={isDark?'dark':'light'}>
+  <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),
+   environment('editMode','active'),listSectionSpacing(sectionStackGap),
+   scrollIndicators('hidden','vertical'),scrollGeometry]}>
+   {clearanceSection(geometry.topInset+spacing.xs)}
+   <Section header={header('Active Metrics')} modifiers={sectionModifiers}>
+    {expanded['Active Metrics']?<>
+     {locked.map(metric=>active.includes(metric)?activeRow(metric,true,-1):null)}
+     <List.ForEach data={movable} keyExtractor={metric=>metric} recycling={false}
+      onMove={(indices,destination)=>onMove(movable,indices,destination)}>
+      {({item,index})=>activeRow(item,false,index)}
+     </List.ForEach>
+    </>:summary(active,true)}
+   </Section>
+   {groups.map(group=><Section key={group.title} header={header(group.title)}
+    modifiers={sectionModifiers}>
+    {expanded[group.title]?group.metrics.map(metric=><HStack key={metric} modifiers={rowModifiers}>
+     <RNHostView matchContents={{vertical:true}}>
+      <NativeAvailableWidgetRow metric={metric} onAdd={()=>onAdd(metric)}/>
+     </RNHostView>
+    </HStack>):summary(group.metrics)}
+   </Section>)}
+   {clearanceSection(geometry.bottomInset)}
+  </List>
+ </Host>;
+}
+
 export function WidgetManager({kind,visible,onClose}:{kind:Kind;visible:boolean;onClose:()=>void}){
  const sheet=useFixedModalRetention(visible?kind:null);
  return sheet.value?<ManagerContents kind={sheet.value} visible={sheet.visible}
@@ -143,12 +285,26 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
   setMovingMetric(metric);
   setActive(old=>moveMetric(old,metric,direction,kind));
  };
+ const remove=(metric:WidgetMetric)=>{
+  if(locked.includes(metric))return;
+  setMovingMetric(null);setActive(old=>old.filter(m=>m!==metric));
+ };
+ const add=(metric:WidgetMetric)=>{
+  setMovingMetric(null);setActive(old=>kind==='goals'?
+   normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));
+ };
+ const moveNative=(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>{
+  setActive(old=>reorderMovableWidgets(old,snapshot,indices,destination,kind));
+ };
  const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
   (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
  })).filter(group=>group.metrics.length>0);
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete} onClose={onClose} onConfirm={save}
   dirty={active.join('|')!==(kind==='goals'?normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric))).join('|')}
-  title={kind==='goals'?'Edit Goals':'Edit Insights'}>
+  title={kind==='goals'?'Edit Goals':'Edit Insights'}
+  nativeScrollBody={supportsNativeWidgetList?geometry=><NativeWidgetList geometry={geometry}
+   active={active} locked={locked} groups={groups} expanded={expanded} toggle={toggle}
+   onAdd={add} onRemove={remove} onMove={moveNative} onMoveBy={(metric,direction)=>setActive(old=>moveMetric(old,metric,direction,kind))}/>:undefined}>
   <View style={{gap:spacing.md,paddingTop:spacing.xs}}>
    <View>
     <SectionHeader label="Active Metrics" expanded={!!expanded['Active Metrics']}
@@ -163,7 +319,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
        {fixed?<View style={{width:28,height:44,justifyContent:'center',alignItems:'center'}}>
         <LockKeyhole size={17} color={colors.muted}/>
        </View>:<FlatIconAction label={'Remove '+fullWidgetLabel(metric)}
-        onPress={()=>{setMovingMetric(null);setActive(old=>old.filter(m=>m!==metric));}}
+        onPress={()=>remove(metric)}
         style={{...actionHit,borderRadius:10}}><Minus size={18} color={colors.danger}/></FlatIconAction>}
        <MetricGlyph metric={metric} badge size={32}/>
        <View style={{flex:1,minWidth:0,gap:2,paddingLeft:spacing.xs}}>
@@ -191,8 +347,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
       <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
       {group.metrics.map((metric,index)=><MatteAction grouped insetPress kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
-       onPress={()=>{setMovingMetric(null);setActive(old=>kind==='goals'?
-        normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));}}
+       onPress={()=>add(metric)}
        style={{...sharedListRowStyle(index),minHeight:54,paddingHorizontal:0,gap:spacing.sm}}>
        <View style={[actionHit,{width:28}]}><Plus size={18} color={colors.accent}/></View>
        <MetricGlyph metric={metric} size={32} badge/>

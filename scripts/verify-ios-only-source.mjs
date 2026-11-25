@@ -349,6 +349,34 @@ assert.ok(cameraNativeModes.includes("import {Camera,ScanBarcode} from 'lucide-r
  !cameraNativeModes.includes('withSpring'),
  'Camera tab must preserve approved original graphics while UIKit animates only the native white fill');
 
+// WidgetManager has one native editable list and one shared draft. Native
+// drag feedback must not compete with JS arrow/FLIP motion. FixedModal still
+// owns all presentation chrome and receives a single native scroll offset.
+const widgetManagerSource=read('src/ui/WidgetManager.tsx');
+const widgetNative=widgetManagerSource.slice(widgetManagerSource.indexOf('function NativeWidgetList('),
+ widgetManagerSource.indexOf('export function WidgetManager('));
+assert.ok(widgetNative.includes('environment(\'editMode\',\'active\')')&&
+ widgetNative.includes('<List.ForEach data={movable}')&&
+ widgetNative.includes('keyExtractor={metric=>metric} recycling={false}')&&
+ widgetNative.includes('onMove={(indices,destination)=>onMove(movable,indices,destination)}')&&
+ widgetNative.includes('active.filter(metric=>!locked.includes(metric))')&&
+ widgetNative.includes('locked.map(metric=>active.includes(metric)?activeRow(metric,true,-1):null)')&&
+ !/Animated\.|PanResponder|<MoveUp\b|<MoveDown\b|withSpring/.test(widgetNative),
+ 'Native widget drag must use SwiftUI edit-mode List with locked rows outside the movable range');
+assert.ok(widgetManagerSource.includes('nativeScrollBody={supportsNativeWidgetList?geometry=>')&&
+ widgetManagerSource.includes('setActive(old=>reorderMovableWidgets(old,snapshot,indices,destination,kind))')&&
+ widgetManagerSource.includes('setGoalsWidgets(normalizeGoalMetrics(active))')&&
+ widgetManagerSource.includes('setInsightsWidgets(normalizeInsightMetrics(active))')&&
+ widgetManagerSource.includes('<InsetPressHighlight opacity={press.tone} color={pressed}/>')&&
+ widgetManagerSource.includes('<MatteAction grouped insetPress immediate'),
+ 'One existing draft, save path and shared menu press feedback for both widget editors');
+assert.ok(nativeFixed.includes('{nativeScrollBody?<React.Fragment key={scrollSession.current}>')&&
+ nativeFixed.includes('horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll')&&
+ widgetNative.includes('clearanceSection(geometry.topInset+spacing.xs)')&&
+ widgetNative.includes('clearanceSection(geometry.bottomInset)')&&
+ widgetNative.includes('useScrollGeometryChange(event=>geometry.onScroll(event.contentOffsetY))'),
+ 'Native widget list owns its scroll viewport and preserves shared fixed-header/edge clearance');
+
 const lock=read('ios/Podfile.lock');
 if(!lock.includes('  - FitmacrosCalendar ('))
  console.log('NATIVE LINK NOT VERIFIED: Podfile.lock predates the local calendar. On Mac run npm run ios:prepare and inspect the regenerated lockfile.');
