@@ -6,6 +6,7 @@ import {FloatingModal} from './ModalPresentation';
 import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {colors} from './tokens';
+import {managerMenuRow} from './SharedList';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {MatteAction} from './MatteAction';
 import type {Rect} from './modalGeometry';
@@ -37,10 +38,10 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
       onPress={show}
       style={{minWidth:148,minHeight:44,flexDirection:'row',alignItems:'center',
        justifyContent:'flex-end',gap:8}}>
-      <Text numberOfLines={1} style={{fontSize:14,color:colors.muted,flexShrink:1}}>
+      <Text numberOfLines={1} style={{...(groupIndex!==undefined?managerMenuRow.value:{fontSize:14}),color:colors.muted,flexShrink:1}}>
        {displayValue}
       </Text>
-      <DisclosureChevron expanded={open} size={17}/>
+      <DisclosureChevron expanded={open} size={17} color={groupIndex!==undefined?colors.muted:undefined}/>
      </MatteAction>
     </View>}
   </SelectionField>
@@ -69,11 +70,11 @@ export function DatePickerField({value,onChange,compact=false,groupIndex}:{
     onPress={()=>setOpen(true)}
     style={{minHeight:44,minWidth:148,flexDirection:'row',
      alignItems:'center',justifyContent:'flex-end',gap:8}}>
-    <Text numberOfLines={1} style={{fontSize:14,color:colors.muted}}>
+    <Text numberOfLines={1} style={{...(groupIndex!==undefined?managerMenuRow.value:{fontSize:14}),color:colors.muted}}>
      {new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
       month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
     </Text>
-    <DisclosureChevron expanded={open} size={17}/>
+    <DisclosureChevron expanded={open} size={17} color={groupIndex!==undefined?colors.muted:undefined}/>
    </MatteAction>
   </SelectionField>
   <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={400}>

@@ -9,7 +9,7 @@ import {foodMeasureUnit,measuredToGrams,portionMass,type PortionDraft} from '../
 import {nutrientKeys,type Food,type FoodCompositionItem,type Meal,type Nutrients} from '../domain/types';
 import {FoodEntryContent} from './FoodEntryContent';
 import {DatePickerField,SelectDropdown} from './FormDropdowns';
-import {ListGroup,ListRow,ListValueRow,ManagerSectionHeading,managerListRowStyle} from './SharedList';
+import {ListGroup,ListRow,ListValueRow,ManagerSectionHeading,managerListRowStyle,managerMenuRow} from './SharedList';
 import {PortionFields} from './PortionFields';
 import {MetricGlyph} from './MetricGlyph';
 import {MatteAction} from './MatteAction';
@@ -36,7 +36,7 @@ function Ingredients({items}:{items:FoodCompositionItem[]}){
      {hasChildren?<ListRow manager index={index} label={item.name}
       onPress={()=>setExpanded(old=>({...old,[key]:!open}))}
       trailing={<View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-       <Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{valueText(item.grams,'g')}</Text>
+       <Text style={{...managerMenuRow.value,color:colors.muted}}>{valueText(item.grams,'g')}</Text>
        {open?<ChevronDown color={colors.muted} size={17}/>:<ChevronRight color={colors.muted} size={17}/>}
       </View>}/>:<ListValueRow manager index={index} label={item.name} value={valueText(item.grams,'g')}/>}
      {open&&item.items?.map((child,i)=><ListValueRow manager key={child.id+'-'+i} index={1}
@@ -64,16 +64,20 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
  const composition=valid&&food.composition?.length&&Number.isFinite(referenceMass)&&referenceMass>0?
   scaleComposition(food.composition,mass/referenceMass):[];
  return <View style={{gap:sectionStackGap}}>
-  <View style={{gap:spacing.xs}}>
-   {accessory&&<View style={{alignItems:'flex-end'}}>{accessory}</View>}
-   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-    <View testID={summaryTestID} style={managerListRowStyle(0)}>
-     <View style={{flex:1,minWidth:0}}><FoodEntryContent name={food.name} grams={valid?mass:NaN}
-      measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/></View>
+  <ListGroup style={{backgroundColor:fixedModalCardFill}}>
+   <View testID={summaryTestID} style={managerListRowStyle(0)}>
+    <View style={{flex:1,minWidth:0}}><FoodEntryContent name={food.name} grams={valid?mass:NaN}
+     measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/></View>
+   </View>
+   {(accessory||(showSource&&!!food.source?.trim()))&&<View style={{flexDirection:'row',
+    alignItems:'center',justifyContent:'space-between',gap:spacing.sm,paddingHorizontal:spacing.md,
+    paddingBottom:spacing.xs}}>
+    <View style={{flex:1,minWidth:0}}>
+     {showSource&&!!food.source?.trim()&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Source: {food.source}</Text>}
     </View>
-   </ListGroup>
-   {showSource&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted,paddingHorizontal:spacing.md}}>Source: {food.source}</Text>}
-  </View>
+    {accessory}
+   </View>}
+  </ListGroup>
   <View style={{gap:spacing.xs}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
    {context&&<>

@@ -59,9 +59,29 @@ test('food details reuse manager row geometry and the native grouped value trigg
  assert.match(widget,/widgetRowHeight=managerMenuRow.minHeight/);
  assert.match(details,/<ListValueRow manager/);
  assert.match(portion,/managerListRowStyle\(index\)/);
- assert.match(portion,/>Portion<\/Text>/);
+ assert.match(portion,/>\{weightLabel\}<\/Text>/);
+ assert.match(portion,/>Serving<\/Text>/);
+ assert.match(portion,/width:portionInputWidth,height:controlSizes.icon/);
+ assert.equal((portion.match(/<PortionNumberPill /g)||[]).length,2);
  assert.match(picker,/groupedValue&&!multiple/);
- assert.match(picker,/numberOfLines=\{1\} adjustsFontSizeToFit style=\{\{fontSize:14,color:colors.muted/);
+ assert.match(picker,/numberOfLines=\{1\} adjustsFontSizeToFit style=\{\{\.\.\.managerMenuRow.value,color:colors.muted/);
  assert.match(read('src/ui/LogFoodScreen.tsx'),/icon:'check'/);
  assert.match(read('src/ui/PageHeader.tsx'),/action\?\.icon==='check'\?<GlassControl variant="solidAccent"/);
+});
+
+test('food details keep source/favorite inside the summary and use legible muted values',()=>{
+ const details=read('src/ui/FoodDetailsContent.tsx');
+ const shared=read('src/ui/SharedList.tsx');
+ const picker=read('src/ui/NativeValueMenu.ios.tsx');
+ const dropdown=read('src/ui/FormDropdowns.tsx');
+ const summary=details.slice(details.indexOf('<View testID={summaryTestID}'),details.indexOf('</ListGroup>',details.indexOf('<View testID={summaryTestID}')));
+ assert.match(summary,/Source: \{food.source\}/);
+ assert.match(summary,/\{accessory\}/);
+ assert.match(shared,/value:\{fontSize:16,fontWeight:'400'\}/);
+ assert.match(shared,/manager\?managerMenuRow.value:textRoles.pageRowSubtitle/);
+ assert.match(dropdown,/color=\{groupIndex!==undefined\?colors.muted:undefined\}/);
+ const grouped=picker.slice(picker.indexOf('if(groupedValue&&!multiple)'),picker.indexOf('return <Host style=',picker.indexOf('</Host>;',picker.indexOf('if(groupedValue&&!multiple)'))));
+ assert.match(grouped,/<Toggle key=\{option.value\}/);
+ assert.match(grouped,/onIsOnChange=\{\(\)=>onSelect\(option.value,true\)\}/);
+ assert.doesNotMatch(grouped,/systemImage=/);
 });

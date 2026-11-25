@@ -1,8 +1,9 @@
 import {Text,View,useWindowDimensions} from 'react-native';
-import {Button,HStack,Host,Image,Menu,Picker,RNHostView,Spacer,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
+import {HStack,Host,Image,Menu,Picker,RNHostView,Spacer,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
 import {accessibilityLabel,buttonStyle,font,frame,menuActionDismissBehavior,menuIndicator,menuStyle,pickerStyle,tag,foregroundColor} from '@expo/ui/swift-ui/modifiers';
 import {ChevronRight} from 'lucide-react-native';
 import {colors,spacing,controlSizes} from './tokens';
+import {managerMenuRow} from './SharedList';
 
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
@@ -38,14 +39,14 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
  if(groupedValue&&!multiple)return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">
   <Menu label={<RNHostView matchContents>
    <View style={{width:contentWidth,height:fieldHeight,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:8}}>
-    <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:14,color:colors.muted,flexShrink:1}}>{valueLabel}</Text>
+    <Text numberOfLines={1} adjustsFontSizeToFit style={{...managerMenuRow.value,color:colors.muted,flexShrink:1}}>{valueLabel}</Text>
     <ChevronRight size={17} color={colors.muted}/>
    </View>
   </RNHostView>} modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden'),
    frame({width:contentWidth,height:fieldHeight}),accessibilityLabel(accessibilityName)]}>
-   {options.map(option=><Button key={option.value} label={option.label}
-    systemImage={selected.includes(option.value)?'checkmark':undefined}
-    onPress={()=>onSelect(option.value,true)}/>)}
+   {options.map(option=><Toggle key={option.value} label={option.label}
+    isOn={selected.includes(option.value)}
+    onIsOnChange={()=>onSelect(option.value,true)}/>)}
   </Menu>
  </Host>;
  return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">

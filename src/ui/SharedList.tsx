@@ -26,7 +26,7 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
 }
 /** Shared manager row geometry: the existing native Widget Manager's 54pt
  * row, 12pt inset and 8pt gap. Do not change general search/page-list rows. */
-export const managerMenuRow={minHeight:54,horizontalInset:spacing.md,verticalInset:5,contentGap:spacing.sm,label:{fontSize:14.5,fontWeight:'500'}} as const;
+export const managerMenuRow={minHeight:54,horizontalInset:spacing.md,verticalInset:5,contentGap:spacing.sm,label:{fontSize:14.5,fontWeight:'500'},value:{fontSize:16,fontWeight:'400'}} as const;
 export function managerListRowStyle(index:number):ViewStyle{
  return {...sharedListRowStyle(index),minHeight:managerMenuRow.minHeight,
   paddingHorizontal:managerMenuRow.horizontalInset,paddingVertical:managerMenuRow.verticalInset,gap:managerMenuRow.contentGap};
@@ -65,7 +65,7 @@ export function ListValueRow({label,value,index=0,leading,manager=false}:{label:
  return <View accessible accessibilityLabel={label+', '+value} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {leading}
   <Text style={{...(manager?managerMenuRow.label:textRoles.pageRowLabel),color:colors.ink,flex:1,minWidth:0}}>{label}</Text>
-  <Text style={{...textRoles.pageRowSubtitle,color:colors.muted,textAlign:'right',fontVariant:['tabular-nums']}}>{value}</Text>
+  <Text style={{...(manager?managerMenuRow.value:textRoles.pageRowSubtitle),color:colors.muted,textAlign:'right',fontVariant:['tabular-nums']}}>{value}</Text>
  </View>;
 }
 /** Rows with arbitrary approved content reuse exactly the same grouped

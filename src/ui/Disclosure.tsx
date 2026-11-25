@@ -8,7 +8,7 @@ import {colors} from './tokens';
 /** Initially expanded sections use natural height on their first visible frame.
  * Only deliberate expansion changes animate height after initial measurement. */
 const DURATION=motion.content;
-export function DisclosureChevron({expanded,size=20}:{expanded:boolean;size?:number}){
+export function DisclosureChevron({expanded,size=20,color=colors.accent}:{expanded:boolean;size?:number;color?:string}){
  const reduce=useReducedMotion();
  const [angle]=useState(()=>new Animated.Value(expanded?1:0));
  useEffect(()=>{
@@ -18,7 +18,7 @@ export function DisclosureChevron({expanded,size=20}:{expanded:boolean;size?:num
  return <Animated.View pointerEvents="none" style={{transform:[{
   rotate:angle.interpolate({inputRange:[0,1],outputRange:['0deg','90deg']})
  }]}}>
-  <ChevronRight size={size} color={colors.accent}/>
+  <ChevronRight size={size} color={color}/>
  </Animated.View>;
 }
 export function CollapsibleContent({expanded,children,style,testID}:{
