@@ -1,8 +1,8 @@
-import {useEffect,useRef,useState} from 'react';
+import {useRef,useState} from 'react';
 import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
-import {DateCalendar} from './DateCalendar';
+import {DateSelectionField} from './FormDropdowns';
 import {LogTaskTotal} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
 import {updateMealSelection} from './mealSelection';
@@ -26,10 +26,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
  const [days,setDays]=useState<string[]>(copy?[]:[sourceDay]);
  const [selectedMeals,setSelectedMeals]=useState<Meal[]>([sourceMeal]);
  const [saving,setSaving]=useState(false),[error,setError]=useState('');
- const [scrollRequest,setScrollRequest]=useState(0);
- const [monthYearChooserOpen,setMonthYearChooserOpen]=useState(false);
  const gate=useRef(createSubmissionGate());
- useEffect(()=>{if(!visible)setMonthYearChooserOpen(false);},[visible]);
  const chosenDay=days[0]??sourceDay,chosenMeal=selectedMeals[0]??sourceMeal;
  const copies=count*days.length*selectedMeals.length;
  const valid=count>0&&(copy?copies>0:chosenDay!==sourceDay||chosenMeal!==sourceMeal);
@@ -48,22 +45,23 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,count,single,sou
   setError('');
   setSelectedMeals(previous=>updateMealSelection(previous,mealOptions,meal,nextSelected,copy));
  };
- return <FixedModal contentScrollEnabled={!monthYearChooserOpen} scrollToEndSignal={scrollRequest} visible={visible}
+ return <FixedModal visible={visible}
   onDismissComplete={onDismissComplete} title={title}
   onClose={close} onConfirm={confirm} confirmDisabled={!valid||saving}
   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Cancel"
   testID="meal-destination-fixed-modal">
   <View testID="meal-bottom-task-content" style={{width:'100%',gap:spacing.sm}}>
-   <DateCalendar key={visible?'open':'closed'} multiple={copy} selectedDays={days} initialDay={sourceDay}
-    onMonthYearChooserChange={setMonthYearChooserOpen} onChange={next=>{setDays(next);setError('');}}/>
-   <MealChoiceField label="Destination" options={mealOptions} selected={selectedMeals}
-    visible={visible} multiple={copy} onSelect={selectMeal}
-    testID="destination-selection-field"/>
-   <View testID="task-accessory" style={{width:'100%'}}>
-    <LogTaskTotal entries={sourceEntries} onExpand={()=>setScrollRequest(n=>n+1)}/>
+   <LogTaskTotal entries={sourceEntries} subtitle={copy?'Nutrition shown for the selected source foods.':undefined}
+    feedback={error?<View testID="task-accessory" style={{width:'100%'}}>
     {error?<Text accessibilityRole="alert" style={{fontSize:12,color:colors.danger}}>
      {error}</Text>:null}
-   </View>
+   </View>:null}>
+     <DateSelectionField selectedDays={days} initialDay={sourceDay} multiple={copy}
+      groupIndex={0} onChange={next=>{setDays(next);setError('');}}/>
+     <MealChoiceField label="Destination" options={mealOptions} selected={selectedMeals}
+      visible={visible} multiple={copy} onSelect={selectMeal} groupIndex={1}
+      testID="destination-selection-field"/>
+   </LogTaskTotal>
   </View>
  </FixedModal>;
 }

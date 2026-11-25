@@ -63,9 +63,9 @@ test('food details reuse manager row geometry and the native grouped value trigg
  assert.match(portion,/>Serving<\/Text>/);
  assert.match(portion,/width:portionInputWidth,height:controlSizes.icon/);
  assert.equal((portion.match(/<PortionNumberPill /g)||[]).length,2);
- assert.match(picker,/groupedValue&&!multiple/);
+ assert.match(picker,/groupedValue/);
  assert.match(picker,/numberOfLines=\{1\} adjustsFontSizeToFit style=\{\{\.\.\.managerMenuRow.value,color:colors.muted/);
- assert.match(read('src/ui/LogFoodScreen.tsx'),/icon:'check'/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<FixedModal visible=\{reviewVisible\} title="Confirm Food"/);
  assert.match(read('src/ui/PageHeader.tsx'),/action\?\.icon==='check'\?<GlassControl variant="solidAccent"/);
 });
 
@@ -80,8 +80,8 @@ test('food details keep source/favorite inside the summary and use legible muted
  assert.match(shared,/value:\{fontSize:16,fontWeight:'400'\}/);
  assert.match(shared,/manager\?managerMenuRow.value:textRoles.pageRowSubtitle/);
  assert.match(dropdown,/color=\{groupIndex!==undefined\?colors.muted:undefined\}/);
- const grouped=picker.slice(picker.indexOf('if(groupedValue&&!multiple)'),picker.indexOf('return <Host style=',picker.indexOf('</Host>;',picker.indexOf('if(groupedValue&&!multiple)'))));
+ const grouped=picker.slice(picker.indexOf('if(groupedValue)'),picker.indexOf('return <Host style=',picker.indexOf('</Host>;',picker.indexOf('if(groupedValue)'))));
  assert.match(grouped,/<Toggle key=\{option.value\}/);
- assert.match(grouped,/onIsOnChange=\{\(\)=>onSelect\(option.value,true\)\}/);
+ assert.match(grouped,/onIsOnChange=\{nextSelected=>onSelect\(option.value,multiple\?nextSelected:true\)\}/);
  assert.doesNotMatch(grouped,/systemImage=/);
 });

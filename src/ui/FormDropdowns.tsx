@@ -60,26 +60,39 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   </FloatingModal>
  </View>;
 }
-export function DatePickerField({value,onChange,compact=false,groupIndex}:{
- value:string;onChange:(date:string)=>void;compact?:boolean;groupIndex?:number;
+const formatFieldDate=(value:string)=>new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
+ month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+/** Same grouped date row for creation and bulk tasks. Single dates commit on
+ * selection; multi-date edits commit only on the existing calendar Check. */
+export function DateSelectionField({selectedDays,initialDay,multiple,onChange,compact=false,groupIndex,testID='food-details-date'}:{
+ selectedDays:string[];initialDay:string;multiple:boolean;onChange:(days:string[])=>void;
+ compact?:boolean;groupIndex?:number;testID?:string;
 }){
- const [open,setOpen]=useState(false);
+ const [open,setOpen]=useState(false),[draft,setDraft]=useState<string[]>([]);
+ const value=selectedDays.length===0?'Select dates':selectedDays.length===1?
+  formatFieldDate(selectedDays[0]!):selectedDays.length+' selected';
  return <View>
-  <SelectionField label="Date" compact={compact} testID="food-details-date" groupIndex={groupIndex}>
-   <MatteAction kind="row" immediate label={'Choose date, currently '+value}
-    onPress={()=>setOpen(true)}
+  <SelectionField label="Date" compact={compact} testID={testID} groupIndex={groupIndex}>
+   <MatteAction kind="row" immediate label={'Choose '+(multiple?'dates':'date')+', currently '+value}
+    onPress={()=>{setDraft([...selectedDays]);setOpen(true);}}
     style={{minHeight:44,minWidth:148,flexDirection:'row',
      alignItems:'center',justifyContent:'flex-end',gap:8}}>
-    <Text numberOfLines={1} style={{...(groupIndex!==undefined?managerMenuRow.value:{fontSize:14}),color:colors.muted}}>
-     {new Date(value+'T12:00:00Z').toLocaleDateString(undefined,{
-      month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
-    </Text>
+    <Text numberOfLines={1} style={{...(groupIndex!==undefined?managerMenuRow.value:{fontSize:14}),color:colors.muted}}>{value}</Text>
     <DisclosureChevron expanded={open} size={17} color={groupIndex!==undefined?colors.muted:undefined}/>
    </MatteAction>
   </SelectionField>
-  <FloatingModal visible={open} title="Choose date" onClose={()=>setOpen(false)} maxWidth={400}>
-   <DateCalendar key={open?'date-open':'date-closed'} multiple={false} selectedDays={[value]} initialDay={value}
-    onChange={dates=>{if(dates[0]){onChange(dates[0]);setOpen(false);}}}/>
+  <FloatingModal visible={open} title={multiple?'Choose dates':'Choose date'} onClose={()=>setOpen(false)} maxWidth={400}
+   variant={multiple?'calendar':'default'} onConfirm={multiple?()=>{onChange(draft);setOpen(false);}:undefined}
+   confirmLabel="Confirm dates">
+   <DateCalendar key={open?'date-open':'date-closed'} multiple={multiple} selectedDays={multiple?draft:selectedDays}
+    initialDay={selectedDays[0]??initialDay}
+    onChange={dates=>{if(multiple)setDraft(dates);else if(dates[0]){onChange(dates);setOpen(false);}}}/>
   </FloatingModal>
  </View>;
+}
+export function DatePickerField({value,onChange,compact=false,groupIndex}:{
+ value:string;onChange:(date:string)=>void;compact?:boolean;groupIndex?:number;
+}){
+ return <DateSelectionField selectedDays={[value]} initialDay={value} multiple={false}
+  onChange={dates=>{if(dates[0])onChange(dates[0]);}} compact={compact} groupIndex={groupIndex}/>;
 }

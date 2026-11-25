@@ -13,7 +13,7 @@ import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,sectionStackGap,mattePaint} from './tokens';
 import {useMattePress} from './useMattePress';
 import {useAppearance} from './appearance';
-import {InsetPressHighlight,MatteAction} from './MatteAction';
+import {GroupedPressHighlight,MatteAction} from './MatteAction';
 import {ManagerSectionHeading,managerMenuRow,managerListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
@@ -74,13 +74,12 @@ function ReorderRow({metric,index,reordering,moving,children,style}:{
  },[index,reordering,moving,reduced,highlight]);
  // Index is part of the native highlight trigger: repeated Up/Down on the SAME row
  // must replay feedback even though movingMetric itself has not changed.
- // Keep the rectangular row opaque and its separator straight. Round only the
- // temporary moving-row fill INSIDE it; the parent card owns outer corners.
+ // Keep the rectangular row opaque and its separator straight. Use the same full-row plane; the parent card owns outer corners.
  // The opaque base prevents labels showing through during FLIP transitions.
  return <Animated.View onLayout={e=>{measuredHeight.current=e.nativeEvent.layout.height;}}
   style={[style,{overflow:'hidden',backgroundColor:fixedModalCardFill,
   transform:Platform.OS==='ios'?undefined:[{translateY:translate}],zIndex:moving?3:1}]}>
-  <InsetPressHighlight opacity={highlight} color={colors.modalCardPressed}/>
+  <GroupedPressHighlight opacity={highlight} color={colors.modalCardPressed}/>
   {children}
  </Animated.View>;
 }
@@ -107,7 +106,7 @@ function WidgetLabel({metric}:{metric:WidgetMetric}){
 }
 /** Only the minus hit target removes. The native List owns the reorder handle,
  * gesture, displacement and drag feedback. Ordinary remove taps share the
- * exact menu inset plane and press lifecycle, not a second reorder animation. */
+ * exact grouped full-row plane and press lifecycle, not a second reorder animation. */
 function NativeActiveWidgetRow({metric,locked,canMoveUp,canMoveDown,onRemove,onMoveBy}:{
  metric:WidgetMetric;locked:boolean;canMoveUp:boolean;canMoveDown:boolean;
  onRemove:()=>void;onMoveBy:(direction:-1|1)=>void;
@@ -119,7 +118,7 @@ function NativeActiveWidgetRow({metric,locked,canMoveUp,canMoveDown,onRemove,onM
  return <View style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',
   alignItems:'center',paddingHorizontal:managerMenuRow.horizontalInset,gap:managerMenuRow.contentGap}}>
   {!locked&&<>
-   <InsetPressHighlight opacity={press.tone} color={pressed}/>
+   <GroupedPressHighlight opacity={press.tone} color={pressed}/>
    <Pressable accessibilityRole="button" accessibilityLabel={'Remove '+fullWidgetLabel(metric)}
     onPressIn={press.trigger} onPressOut={press.release} onTouchCancel={press.cancel}
     onPress={()=>press.runAction(onRemove)} style={actionHit}>
@@ -138,7 +137,7 @@ function NativeActiveWidgetRow({metric,locked,canMoveUp,canMoveDown,onRemove,onM
  </View>;
 }
 function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>void}){
- return <MatteAction grouped insetPress immediate kind="row" surface="modal-card" feedback="darken"
+ return <MatteAction grouped immediate kind="row" surface="modal-card" feedback="darken"
   label={'Add '+fullWidgetLabel(metric)} onPress={onAdd}
   style={{width:'100%',minHeight:widgetRowHeight,flexDirection:'row',alignItems:'center',
    paddingHorizontal:managerMenuRow.horizontalInset,gap:managerMenuRow.contentGap}}>
@@ -298,7 +297,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
      <ManagerSectionHeading label={group.title}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
       <View style={{paddingHorizontal:spacing.md}}>
-      {group.metrics.map((metric,index)=><MatteAction grouped insetPress kind="row" surface="modal-card" feedback="darken" key={metric}
+      {group.metrics.map((metric,index)=><MatteAction grouped kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>add(metric)}
        style={{...managerListRowStyle(index),paddingHorizontal:0}}>

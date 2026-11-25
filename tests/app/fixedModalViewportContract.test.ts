@@ -23,7 +23,7 @@ test('native FixedModal delegates system geometry to SwiftUI; legacy viewport ma
  assert.match(modal,/scrollContent\?<ScrollView/);
  assert.match(modal,/borderCurve:'continuous'/);
 });
-test('Go to Date alone uses a content-sized calendar floating sheet; all Copy and Move tasks use FixedModal',()=>{
+test('Go to Date and date selection use the shared floating calendar; all Copy and Move tasks use FixedModal',()=>{
  const modal=src('src/ui/ModalPresentation.tsx');
  const nativeTabs=src('app/(main)/_layout.ios.tsx');
  const chrome=src('src/ui/modalChromeVisibility.ts');
@@ -40,7 +40,8 @@ test('Go to Date alone uses a content-sized calendar floating sheet; all Copy an
  assert.match(nativeTabs,/const fullScreenFoodSearch=pathname==='\/log'/);
  assert.match(chrome,/useBottomTaskTabHidden/);
  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
-  assert.match(src(file),/<FixedModal scrollToEndSignal=\{scrollRequest\}/);
+  assert.match(src(file),/<FixedModal visible=\{visible\}/);
+  assert.match(src(file),/<DateSelectionField /);
   assert.doesNotMatch(src(file),/<FloatingModal/);
  }
  for(const month of ['2021-02','2026-10','2026-11','2026-12'])
@@ -51,7 +52,8 @@ test('Total is inline and uses the same Logs nutrient strip',()=>{
  assert.match(sum,/<NutrientStrip nutrients=\{logTaskNutrients\(entries\)\}/);
  assert.match(sum,/<LogTaskSourceDetails entries=\{entries\}/);
  assert.match(sum,/const \[expanded,setExpanded\]=useState\(false\)/);
- assert.match(sum,/borderColor:colors.line,borderRadius:radii.field/);
+ assert.match(sum,/<ListGroup style=\{\{backgroundColor:fixedModalCardFill\}\}>/);
+ assert.match(sum,/<FoodNutrientSections /);
  assert.match(sum,/onExpand\?:\(\)=>void/);
 });
 

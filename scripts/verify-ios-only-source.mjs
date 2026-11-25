@@ -142,8 +142,10 @@ const nativeTabsSource=read('app/(main)/_layout.ios.tsx');
 assert.ok(nativeTabsSource.includes('accentColorForAppearance(false)')&&nativeTabsSource.includes('accentColorForAppearance(true)'),'Native tabs must derive both accent themes from shared tokens');
 
 assert.ok(!read('src/ui/DateOfBirthPicker.ios.tsx').includes("datePickerStyle('graphical')"));
-for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx','src/ui/GoToDateSheet.tsx','src/ui/FormDropdowns.tsx'])
+for(const p of ['src/ui/GoToDateSheet.tsx','src/ui/FormDropdowns.tsx'])
  assert.ok(read(p).includes("from './DateCalendar'"),'General calendar consumer '+p);
+for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx'])
+ assert.ok(read(p).includes('<DateSelectionField '),'Shared date selection field '+p);
 for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.tsx','src/ui/NativeDetachedLogAction.ios.tsx','src/ui/LiquidPlusAction.ios.tsx','src/ui/NativeLiquidButton.ios.tsx','src/ui/NativeLiquidButton.tsx','vercel.json','playwright.config.ts'])
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
@@ -373,8 +375,8 @@ assert.ok(widgetManagerSource.includes('nativeScrollBody={supportsNativeWidgetLi
  widgetManagerSource.includes('setActive(old=>reorderMovableWidgets(old,snapshot,indices,destination,kind))')&&
  widgetManagerSource.includes('setGoalsWidgets(normalizeGoalMetrics(active))')&&
  widgetManagerSource.includes('setInsightsWidgets(normalizeInsightMetrics(active))')&&
- widgetManagerSource.includes('<InsetPressHighlight opacity={press.tone} color={pressed}/>')&&
- widgetManagerSource.includes('<MatteAction grouped insetPress immediate'),
+ widgetManagerSource.includes('<GroupedPressHighlight opacity={press.tone} color={pressed}/>')&&
+ widgetManagerSource.includes('<MatteAction grouped immediate'),
  'One existing draft, save path and shared menu press feedback for both widget editors');
 assert.ok(nativeFixed.includes('{nativeScrollBody?<React.Fragment key={scrollSession.current}>')&&
  nativeFixed.includes('horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll')&&

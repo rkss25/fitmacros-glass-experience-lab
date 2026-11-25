@@ -28,7 +28,12 @@ type Props={
  accessibilityState?:{selected?:boolean;checked?:boolean;disabled?:boolean;expanded?:boolean};
 };
 const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
-/** Shared inset press plane: one shape for menu commands and Widget Manager. */
+/** Ordinary grouped rows share this full-row press plane, including native-hosted manager rows. */
+export function GroupedPressHighlight({opacity,color}:{opacity:Animated.Value;color:string}){
+ return <Animated.View pointerEvents="none" testID="grouped-press-overlay"
+  style={{position:'absolute',top:0,bottom:0,left:0,right:0,backgroundColor:color,opacity}}/>;
+}
+/** Shared inset press plane reserved for contextual menu commands. */
 export function InsetPressHighlight({opacity,color}:{opacity:Animated.Value;color:string}){
  return <Animated.View pointerEvents="none" style={{position:'absolute',
   top:3,bottom:3,left:radii.floatingInset,right:radii.floatingInset,
@@ -66,9 +71,7 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
    disabled&&{opacity:.42}]}>
   {rowOverlay&&(isContextualMenu||insetPress?
    <InsetPressHighlight opacity={tone} color={pressed}/>:
-   <Animated.View pointerEvents="none" testID="grouped-press-overlay"
-    style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-     backgroundColor:pressed,opacity:tone}}/>)}
+<GroupedPressHighlight opacity={tone} color={pressed}/>)}
   {indicatorSize!==undefined&&<Animated.View pointerEvents="none"
    style={{position:'absolute',top:'50%',left:'50%',width:indicatorSize,height:indicatorSize,
     marginTop:-indicatorSize/2,marginLeft:-indicatorSize/2,borderRadius:indicatorSize/2,

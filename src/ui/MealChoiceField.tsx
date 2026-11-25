@@ -7,19 +7,20 @@ import {SelectionField} from './SelectionField';
 import {NativeValueMenu} from './NativeValueMenu';
 import {FloatingModal} from './ModalPresentation';
 import {MatteAction} from './MatteAction';
-import {colors,spacing,radii,controlSizes,textRoles} from './tokens';
+import {managerMenuRow} from './SharedList';
+import {colors,controlSizes,textRoles} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 
 type Props={
  label:string;options:readonly Meal[];selected:readonly Meal[];
  multiple:boolean;visible:boolean;
- onSelect:(value:Meal,nextSelected:boolean)=>void;testID?:string;
+ onSelect:(value:Meal,nextSelected:boolean)=>void;testID?:string;groupIndex?:number;
 };
 /** One menu renderer for Copy/Move/Copy Day. Only real meal categories
  * appear as options; Copy Day defaults to all available source categories.
  */
 export function MealChoiceField({label,options,selected,multiple,
- visible,onSelect,testID}:Props){
+ visible,onSelect,testID,groupIndex}:Props){
  const anchor=useRef<View>(null);
  const [open,setOpen]=useState(false);
  const [fieldContentWidth,setFieldContentWidth]=useState<number|undefined>();
@@ -31,30 +32,28 @@ export function MealChoiceField({label,options,selected,multiple,
   if(!multiple)setOpen(false);
  };
  return <>
-  {Platform.OS==='ios'?
-   <View testID={testID} onLayout={event=>{
-    const inner=Math.max(0,event.nativeEvent.layout.width-2*spacing.md-2);
-    if(inner>0)setFieldContentWidth(previous=>previous!==undefined&&Math.abs(previous-inner)<1?previous:inner);
-   }} style={{width:'100%',height:controlSizes.field,borderWidth:1,
-    borderColor:colors.line,borderRadius:radii.field,paddingHorizontal:spacing.md,
-    justifyContent:'center'}}>
-    <NativeValueMenu<Meal> fieldLabel={label} valueLabel={valueLabel}
-     fieldContentWidth={fieldContentWidth}
-     selected={selected} options={choices} multiple={multiple} onSelect={pick}
-     accessibilityName={label==='Source Meals'?'Select source meals':'Select destination meals'}/>
-   </View>:
-   <SelectionField label={label} variant="outline" testID={testID}>
+  <SelectionField label={label} variant="outline" testID={testID} groupIndex={groupIndex}>
+   {Platform.OS==='ios'?
+    <View onLayout={event=>{
+     const inner=event.nativeEvent.layout.width;
+     if(inner>0)setFieldContentWidth(previous=>previous!==undefined&&Math.abs(previous-inner)<1?previous:inner);
+    }}>
+     <NativeValueMenu<Meal> valueLabel={valueLabel} groupedValue={groupIndex!==undefined}
+      fieldContentWidth={fieldContentWidth}
+      selected={selected} options={choices} multiple={multiple} onSelect={pick}
+      accessibilityName={label==='Source Meals'?'Select source meals':'Select destination meals'}/>
+    </View>:
     <View ref={anchor} collapsable={false}>
      <MatteAction kind="row" immediate label={'Choose '+label.toLowerCase()}
       accessibilityState={{expanded:open}} onPress={()=>setOpen(true)}
       style={{minWidth:148,minHeight:controlSizes.icon,flexDirection:'row',gap:6,
        alignItems:'center',justifyContent:'flex-end'}}>
       <Text numberOfLines={1} style={{maxWidth:115,...textRoles.contextualLabel,
-       color:colors.ink}}>{valueLabel}</Text>
-      <DisclosureChevron expanded={open} size={16}/>
+       ...(groupIndex!==undefined?managerMenuRow.value:{}),color:groupIndex!==undefined?colors.muted:colors.ink}}>{valueLabel}</Text>
+      <DisclosureChevron expanded={open} size={17} color={groupIndex!==undefined?colors.muted:undefined}/>
      </MatteAction>
-    </View>
-   </SelectionField>}
+    </View>}
+   </SelectionField>
   {Platform.OS!=='ios'&&<FloatingModal visible={visible&&open}
    onClose={()=>setOpen(false)} placement="anchored" anchorRef={anchor}
    estimatedHeight={Math.min(320,sharedMenuEstimatedHeight(choices.length,46))}

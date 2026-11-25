@@ -38,8 +38,10 @@ test('Go to Date and bulk-copy tasks share date selection and month/year navigat
  assert.equal(existsSync('src/ui/DateCalendarFallback.tsx'),false);
  assert.equal(existsSync('src/ui/MonthYearWheelPicker.tsx'),false);
  assert.match(src('src/ui/DateCalendar.tsx'),/DateCalendar\.ios/);
- for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx',
-  'src/ui/GoToDateSheet.tsx'])assert.match(src(path),/<DateCalendar /);
+ for(const path of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx'])
+  assert.match(src(path),/<DateSelectionField /);
+ assert.match(src('src/ui/FormDropdowns.tsx'),/<DateCalendar /);
+ assert.match(src('src/ui/GoToDateSheet.tsx'),/<DateCalendar /);
 });
 test('Total expands inline and source data is untouched',()=>{
  const copy=src('src/ui/CopyDaySheet.tsx');

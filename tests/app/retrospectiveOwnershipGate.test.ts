@@ -36,7 +36,7 @@ test('destructive actions use the one guarded confirmation content and preserve 
  for(const s of [food,settings,library])assert.match(s,/<ConfirmationActions/);
  assert.match(food,/confirmLabel=\{editing\?'Save changes':'Add to diary'\}/);
  assert.match(manual,/confirmLabel="Save manual food"/);
- assert.match(logging,/confirmLabel=\{screen==='review'\?'Confirm food log':'Save changes'\}/);
+ assert.match(logging,/confirmLabel="Confirm food log"/);
  assert.match(food,/<Button title="Delete this entry" kind="danger"/);
  assert.match(food,/<Button title="Find barcode"/);
 });

@@ -19,8 +19,7 @@ import {colors,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAcce
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
-import {FloatingModal} from './ModalPresentation';
-import {ConfirmationActions} from './ConfirmationActions';
+import {FixedModal} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
@@ -42,7 +41,7 @@ type SpeechRecognizer={
 };
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string;savePage?:()=>void;saveDisabled?:boolean};
+type LoggingContextType={open:(start?:Start)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 /** Full-screen route consumes the existing LoggingProvider, never a parallel logging state. */
@@ -110,12 +109,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [compactTextWraps,setCompactTextWraps]=useState(false);
  const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
  const reviewBaseline=useRef<{day:string;meal:Meal;portions:string[]}>({day:dateKey(),meal:'Breakfast',portions:[]});
- const reviewReturn=useRef<'suggestions'|'search'>('suggestions');
+ const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
+ const reviewExit=useRef<{savedDay?:string}|null>(null);
  const [items,setItems]=useState<ResolvedFood[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
- const [discardOpen,setDiscardOpen]=useState(false);
  const [voicePhase,setVoicePhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
@@ -173,7 +172,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setVoiceOpen(false);
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{
-  closeVoice();setMessage('');setDiscardOpen(false);
+  closeVoice();setMessage('');
   if(pathname==='/log')router.replace(lastMainRoute);
   else if(pathname==='/log-entry'){
    if(router.canGoBack())router.back();else router.replace('/today');
@@ -181,26 +180,35 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[closeVoice,pathname,router,lastMainRoute]);
  const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline.current)||
   (screen==='review'&&day!==reviewBaseline.current.day);
- const backFromReview=useCallback(()=>{
-  Keyboard.dismiss();setItems([]);setPortions([]);setMessage('');
+ const finishReviewDismissal=useCallback(()=>{
+  const exit=reviewExit.current;
+  if(!exit)return;
+  reviewExit.current=null;
+  setItems([]);setPortions([]);setMessage('');
+  if(exit.savedDay){router.replace({pathname:'/today',params:{day:exit.savedDay}});return;}
   setDay(reviewBaseline.current.day);setMeal(reviewBaseline.current.meal);
-  setScreen(reviewReturn.current);
- },[]);
+ },[router]);
+ const closeReview=useCallback((savedDay?:string)=>{
+  if(reviewExit.current)return;
+  Keyboard.dismiss();reviewExit.current={savedDay};
+  setScreen(reviewOrigin);
+  if(!nativeIos)finishReviewDismissal();
+ },[reviewOrigin,nativeIos,finishReviewDismissal]);
  const requestClose=useCallback(()=>{
+  // The presented FixedModal owns X, swipe and dirty discard, not the underlying route.
+  if(screen==='review'||reviewExit.current)return;
   const action=logFoodBackTarget(screen,dirty);
-  if(action==='discardReview')setDiscardOpen(true);
-  else if(action==='leaveReview')backFromReview();
-  else if(action==='pageOne'){
+  if(action==='pageOne'){
    Keyboard.dismiss();setInputFocused(false);setScreen('suggestions');setMessage('');
   }else hide();
- },[screen,dirty,backFromReview,hide]);
+ },[screen,dirty,hide]);
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setExpanded({});setItems([]);setPortions([]);
   reviewBaseline.current={day:input.day??dateKey(),meal:input.meal??fallbackMeal(),portions:[]};
-  reviewReturn.current='suggestions';
-  setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
+  setReviewOrigin('suggestions');reviewExit.current=null;
+  setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');
  },[]);
  const start=useCallback((input:Start={})=>{
   resetDraft(input);
@@ -221,7 +229,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   activate=true,recall?:PortionDraft)=>{
   const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
   reviewBaseline.current={day,meal,portions:next.flatMap(p=>[p.serving,p.weight])};
-  reviewReturn.current=from;
+  setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();
   setItems(parts);setPortions(next);if(activate)setScreen('review');setMessage('');
  };
  const select=(food:Food,fromCamera=false,previous?:LogEntry)=>{
@@ -290,20 +298,21 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&voicePhase==='closing')setVoicePhase('idle');
  };
  const save=()=>{
-  if(!items.length||saveGate.current.locked)return;
+  if(!items.length||portions.length!==items.length||saveGate.current.locked)return;
   const amounts=portions.map((value,i)=>portionMass(value,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
   if(amounts.length!==items.length||amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
   void saveGate.current.run(()=>{
    items.forEach((part,i)=>addEntry({...makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i),portion:portionSnapshot(portions[i]!)}));
-   closeVoice();setMessage('');router.replace({pathname:'/today',params:{day}});
+   closeVoice();closeReview(day);
   }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
  };
+ const reviewVisible=open&&screen==='review'&&cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen;
+ const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!validPortion(portion,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
+ const browseScreen=screen==='review'?reviewOrigin:screen;
  return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,
-  pageTitle:screen==='review'?'Confirm Food':screen==='search'?'Search or Ask':'Log Food',
-  savePage:screen==='review'?save:undefined,
-  saveDisabled:screen==='review'&&(portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!validPortion(portion,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl))),page:
+  pageTitle:browseScreen==='search'?'Search or Ask':'Log Food',page:
   <>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
     paddingHorizontal:spacing.screen,paddingTop:0,gap:spacing.md}}
@@ -315,24 +324,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       No opaque footer, second glass layer, or nested absolute wrapper.
     */}
     <View testID="logging-avoiding-viewport" style={{flex:1}}>
-     {screen==='review'?<ShellContentScrollView style={{flex:1}} keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:30}}>
-      {items.map((part,i)=><FoodDetailsContent key={part.food.id+'-'+i}
-       food={part.food} portion={portions[i]??newPortion(defaultLogAmount(part.food))}
-       reference={defaultLogAmount(part.food)} onPortionChange={value=>setPortions(old=>old.map((item,j)=>j===i?value:item))}
-       context={i===0?{day,meal,onDayChange:setDay,onMealChange:setMeal}:undefined}
-       showSource
-       accessory={<MatteAction kind="text" immediate
-        label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
-        onPress={()=>toggleFavoriteFood(part.food.id)}
-        style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:spacing.xs}}>
-        <Star size={16} color={colors.accent}
-         fill={(state.favoriteFoodIds??[]).includes(part.food.id)?colors.accent:'none'}/>
-        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>
-         {(state.favoriteFoodIds??[]).includes(part.food.id)?'Favorited':'Favorite'}
-        </Text>
-       </MatteAction>}/>)}
-      </ShellContentScrollView>:screen==='suggestions'?
+     {browseScreen==='suggestions'?
      <ShellContentScrollView testID="log-food-page-one" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
@@ -409,15 +401,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         </MatteAction>}
       </View>)}
      </ShellContentScrollView>}
-     {showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
+     {screen!=='review'&&showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {/* Voice exclusively owns the bottom task area until its native modal
          dismissal completes; never reveal Quick Search behind the glass. */}
-     {(screen==='suggestions'||screen==='search')&&!voiceOpen&&voicePhase==='idle'&&
+     {(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&
      <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>
      <View pointerEvents="box-none" style={{
       // Resting controls stay narrower. With Search focused, this extra
       // inset becomes zero and the dock fills the standard page gutter.
-      paddingHorizontal:taskDockExtraSideInset(inputFocused||screen==='search')
+      paddingHorizontal:taskDockExtraSideInset(inputFocused||browseScreen==='search')
      }}>
      <GlassInteractionGroup spacing={spacing.md} testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
@@ -513,7 +505,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         </View>
        </View>
       </GlassSurface>
-      {inputFocused||screen==='search'?
+      {inputFocused||browseScreen==='search'?
        <SystemGlassAction size={controlSizes.confirmation}
         label="Close food search" onPress={resetSearch}>
         <X size={21} color={colors.ink}/>
@@ -527,16 +519,31 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </BottomTaskDockTransition>}
     </View>
    </KeyboardAvoidingView>
-   <FloatingModal visible={discardOpen} title="Discard changes?" titleAlign="left"
-    onClose={()=>setDiscardOpen(false)} maxWidth={390} testID="logging-page-discard">
-    <ConfirmationActions visible={discardOpen}
-     message="Changes to this food log will not be saved."
-     cancelLabel="Continue editing" confirmLabel="Discard changes"
-     onCancel={()=>setDiscardOpen(false)}
-     onConfirm={()=>{setDiscardOpen(false);backFromReview();}}/>
-   </FloatingModal>
   </>
   }}>{children}
+  <FixedModal visible={reviewVisible} title="Confirm Food" testID="confirm-food-fixed-modal"
+   onClose={()=>{if(!saveGate.current.locked)closeReview();}} onDismissComplete={finishReviewDismissal}
+   onConfirm={save} dirty={dirty?true:undefined} confirmDisabled={reviewInvalid}
+   confirmLabel="Confirm food log" dismissLabel="Cancel food log">
+   <View style={{gap:sectionStackGap}}>
+      {items.map((part,i)=><FoodDetailsContent key={part.food.id+'-'+i}
+       food={part.food} portion={portions[i]??newPortion(defaultLogAmount(part.food))}
+       reference={defaultLogAmount(part.food)} onPortionChange={value=>setPortions(old=>old.map((item,j)=>j===i?value:item))}
+       context={i===0?{day,meal,onDayChange:setDay,onMealChange:setMeal}:undefined}
+       showSource
+       accessory={<MatteAction kind="text" immediate
+        label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
+        onPress={()=>toggleFavoriteFood(part.food.id)}
+        style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:spacing.xs}}>
+        <Star size={16} color={colors.accent}
+         fill={(state.favoriteFoodIds??[]).includes(part.food.id)?colors.accent:'none'}/>
+        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>
+         {(state.favoriteFoodIds??[]).includes(part.food.id)?'Favorited':'Favorite'}
+        </Text>
+       </MatteAction>}/>)}
+    {message!==''&&<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger}}>{message}</Text>}
+   </View>
+  </FixedModal>
   <FullscreenCamera visible={open&&(screen==='photo'||screen==='barcode')&&(!nativeIos||cameraPhase==='presented')}
    mode={screen==='barcode'?'barcode':'photo'}
    onClose={()=>closeCameraTo(query.trim()?'search':'suggestions')}

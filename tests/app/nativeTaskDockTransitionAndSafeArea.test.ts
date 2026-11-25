@@ -39,7 +39,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.doesNotMatch(motion,/taskDock:\{revealMs:/);
  assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
- assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
+ assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|browseScreen==='search'\)/);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets.bottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);

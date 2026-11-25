@@ -7,12 +7,11 @@ import {PageHeader} from './PageHeader';
  * and all non-tab Add Food actions. Owns no duplicate logging state/input.
  * Header, search dock, keyboard and save continue through shared owners. */
 export default function LogFoodScreen(){
- const {pageTitle,savePage,saveDisabled,requestClose}=useLogging();
+ const {pageTitle,requestClose}=useLogging();
  return <Shell active="/log-entry" scrollContent={false} fullScreenTask
   stickyHeader={progress=><PageHeader title={pageTitle} progress={progress}
    mainShellChrome
-   backPreviewLabel="Logs" onBack={requestClose}
-   action={savePage?{label:'Save',icon:'check',onPress:savePage,disabled:saveDisabled}:undefined}/>}>
+   backPreviewLabel="Logs" onBack={requestClose}/>}>
   <LoggingPage/>
  </Shell>;
 }

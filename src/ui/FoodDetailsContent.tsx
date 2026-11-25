@@ -22,7 +22,7 @@ const displayUnit=(unit:string)=>unit==='mL'?'ml':unit;
 const valueText=(amount:number|null|undefined,unit:string)=>amount==null||!Number.isFinite(amount)?'—':displayNumber(amount)+' '+displayUnit(unit);
 type Context={day:string;meal:Meal;onDayChange:(day:string)=>void;onMealChange:(meal:Meal)=>void};
 
-function Ingredients({items}:{items:FoodCompositionItem[]}){
+export function Ingredients({items}:{items:FoodCompositionItem[]}){
  const [expanded,setExpanded]=useState<Record<string,boolean>>({});
  const [showAll,setShowAll]=useState(false);
  if(!items.length)return null;
@@ -93,6 +93,13 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
    </Text>
   </View>
   <Ingredients items={composition}/>
+  <FoodNutrientSections nutrients={nutrients}/>
+ </View>;
+}
+
+/** Shared, read-only nutrient review for logging, editing, and copy/move. */
+export function FoodNutrientSections({nutrients}:{nutrients:Nutrients}){
+ return <>
   {foodNutrientGroups.map((group,groupIndex)=><View key={group.title}>
    <ManagerSectionHeading label={group.title}/>
    <ListGroup style={{backgroundColor:fixedModalCardFill}}>
@@ -101,5 +108,5 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
      leading={groupIndex===0?<MetricGlyph metric={key} badge size={32}/>:undefined}/>)}
    </ListGroup>
   </View>)}
- </View>;
+ </>;
 }

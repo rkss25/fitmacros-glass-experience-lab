@@ -36,7 +36,7 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
    </HStack>;
  // Grouped value rows require a stable, muted, single-line label rather than
  // Picker's system-selected value (which can wrap or tint the text).
- if(groupedValue&&!multiple)return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">
+ if(groupedValue)return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">
   <Menu label={<RNHostView matchContents>
    <View style={{width:contentWidth,height:fieldHeight,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:8}}>
     <Text numberOfLines={1} adjustsFontSizeToFit style={{...managerMenuRow.value,color:colors.muted,flexShrink:1}}>{valueLabel}</Text>
@@ -46,7 +46,8 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
    frame({width:contentWidth,height:fieldHeight}),accessibilityLabel(accessibilityName)]}>
    {options.map(option=><Toggle key={option.value} label={option.label}
     isOn={selected.includes(option.value)}
-    onIsOnChange={()=>onSelect(option.value,true)}/>)}
+    onIsOnChange={nextSelected=>onSelect(option.value,multiple?nextSelected:true)}
+    modifiers={multiple?[menuActionDismissBehavior('disabled')]:undefined}/>)}
   </Menu>
  </Host>;
  return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">

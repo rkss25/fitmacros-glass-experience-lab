@@ -9,7 +9,7 @@ test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned Fix
  const shell=source('src/ui/ModalPresentation.tsx');
  const logs=source('app/(main)/today.tsx');
  assert.match(task,/import \{FixedModal\} from '\.\/ModalPresentation'/);
- assert.match(task,/<FixedModal scrollToEndSignal=\{scrollRequest\} visible=\{visible\}/);
+ assert.match(task,/<FixedModal visible=\{visible\}/);
  assert.doesNotMatch(task,/<FloatingModal/);
  assert.match(task,/mode:'copy'\|'move'/);
  assert.match(task,/const title=\(copy\?'Copy ':'Move '\)\+\(single\?'Food':sourceMeal\)/);
@@ -23,7 +23,7 @@ test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned Fix
 test('Copy Day uses the same FixedModal while preserving source-meal and duplicate-write rules',()=>{
  const day=source('src/ui/CopyDaySheet.tsx');
  assert.match(day,/import \{FixedModal\} from '\.\/ModalPresentation'/);
- assert.match(day,/<FixedModal scrollToEndSignal=\{scrollRequest\} visible=\{visible\} title="Copy Day"/);
+ assert.match(day,/<FixedModal visible=\{visible\} title="Copy Day"/);
  assert.doesNotMatch(day,/<FloatingModal/);
  assert.match(day,/const available=meals\.filter\(meal=>entries\.some/);
  assert.match(day,/useState<Meal\[\]>\(\(\)=>available\)/);
@@ -31,7 +31,7 @@ test('Copy Day uses the same FixedModal while preserving source-meal and duplica
  assert.match(day,/await gate\.current\.run\(\(\)=>onCopy\(/);
 });
 
-test('FixedModal can scroll to expanded Total details without growing or relocating the sheet',()=>{
+test('FixedModal retains scroll ownership and inline source review',()=>{
  const modal=source('src/ui/ModalPresentation.tsx');
  const summary=source('src/ui/LogTaskSummary.tsx');
  assert.match(modal,/scrollToEndSignal\?:number/);
@@ -43,7 +43,7 @@ test('FixedModal can scroll to expanded Total details without growing or relocat
  assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
 });
 
-test('Go to Date alone uses a large, content-sized, non-scrollable floating calendar',()=>{
+test('Go to Date keeps its large, content-sized, non-scrollable floating calendar',()=>{
  const go=source('src/ui/GoToDateSheet.tsx');
  const modal=source('src/ui/ModalPresentation.tsx');
  assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
