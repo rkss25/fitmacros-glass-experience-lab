@@ -24,6 +24,12 @@ export function ListSection({title,children}:{title:string;children:React.ReactN
   <ListGroup>{children}</ListGroup>
  </View>;
 }
+/** Same section-heading anatomy used by the native Widget Manager. */
+export function ManagerSectionHeading({label}:{label:string}){
+ return <View style={{minHeight:46,justifyContent:'center'}}>
+  <Text accessibilityRole="header" style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{label}</Text>
+ </View>;
+}
 export function sharedListRowStyle(index:number):ViewStyle{
  return {minHeight:groupedMenuRow.minHeight,paddingHorizontal:groupedMenuRow.horizontalInset,
   paddingVertical:groupedMenuRow.verticalInset,
@@ -46,6 +52,14 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
    <ChevronRight size={19} color={colors.ink} opacity={.9}/>:
    trailing||null}
  </MatteAction>;
+}
+/** Noninteractive counterpart of ListRow; no press plane or chevron. */
+export function ListValueRow({label,value,index=0,leading}:{label:string;value:string;index?:number;leading?:React.ReactNode}){
+ return <View accessible accessibilityLabel={label+', '+value} style={sharedListRowStyle(index)}>
+  {leading}
+  <Text style={{...textRoles.pageRowLabel,color:colors.ink,flex:1,minWidth:0}}>{label}</Text>
+  <Text style={{...textRoles.pageRowSubtitle,color:colors.muted,textAlign:'right',fontVariant:['tabular-nums']}}>{value}</Text>
+ </View>;
 }
 /** Rows with arbitrary approved content reuse exactly the same grouped
  * menu-list material, divider and press owner as canonical ListRow.

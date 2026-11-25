@@ -13,9 +13,9 @@ import {DateCalendar} from './DateCalendar';
 
 type Option<T extends string>={value:T;label:string};
 /** One anchored field-menu implementation, reusing canonical FloatingModal. */
-export function SelectDropdown<T extends string>({label,value,options,onChange,testID,compact=false}:{
+export function SelectDropdown<T extends string>({label,value,options,onChange,testID,compact=false,groupIndex}:{
  label:string;value:T;options:readonly Option<T>[];onChange:(next:T)=>void;testID?:string;
- compact?:boolean;
+ compact?:boolean;groupIndex?:number;
 }){
  const [open,setOpen]=useState(false),[anchor,setAnchor]=useState<Rect|null>(null);
  const trigger=useRef<View>(null);
@@ -27,7 +27,7 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   else setOpen(true);
  };
  return <View>
-  <SelectionField label={label} compact={compact} testID={testID}>
+  <SelectionField label={label} compact={compact} testID={testID} groupIndex={groupIndex}>
    {Platform.OS==='ios'?
     <NativeValueMenu valueLabel={displayValue} selected={[value]}
      options={options} onSelect={onChange} accessibilityName={label+': '+displayValue}/>:
@@ -59,12 +59,12 @@ export function SelectDropdown<T extends string>({label,value,options,onChange,t
   </FloatingModal>
  </View>;
 }
-export function DatePickerField({value,onChange,compact=false}:{
- value:string;onChange:(date:string)=>void;compact?:boolean;
+export function DatePickerField({value,onChange,compact=false,groupIndex}:{
+ value:string;onChange:(date:string)=>void;compact?:boolean;groupIndex?:number;
 }){
  const [open,setOpen]=useState(false);
  return <View>
-  <SelectionField label="Date" compact={compact} testID="food-details-date">
+  <SelectionField label="Date" compact={compact} testID="food-details-date" groupIndex={groupIndex}>
    <MatteAction kind="row" immediate label={'Choose date, currently '+value}
     onPress={()=>setOpen(true)}
     style={{minHeight:44,minWidth:148,flexDirection:'row',

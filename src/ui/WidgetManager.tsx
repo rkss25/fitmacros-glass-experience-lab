@@ -5,16 +5,16 @@ import {environment,listStyle,scrollContentBackground,listSectionSpacing,listSec
 import {useReducedMotion} from './motionPreference';
 import {motion} from './interactionMotion';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
-import {CollapsibleContent,DisclosureChevron} from './Disclosure';
 import {FixedModal,useFixedModalRetention,type NativeFixedScrollBody} from './ModalPresentation';
 import {useDemo} from '../data/demo';
-import {nutrientKeys,type WidgetMetric} from '../domain/types';
+import type {WidgetMetric} from '../domain/types';
+import {widgetMetricGroups as sections,type WidgetMetricGroup as Section} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,sectionStackGap,mattePaint} from './tokens';
 import {useMattePress} from './useMattePress';
 import {useAppearance} from './appearance';
 import {InsetPressHighlight,MatteAction} from './MatteAction';
-import {sharedListRowStyle} from './SharedList';
+import {ManagerSectionHeading,sharedListRowStyle} from './SharedList';
 import {FlatIconAction} from './FlatIconAction';
 import {MetricGlyph} from './MetricGlyph';
 import {moveMetric,reorderMovableWidgets,normalizeGoalMetrics,normalizeInsightMetrics,isGoalMetric} from './widgetPresets';
@@ -22,21 +22,6 @@ const fullWidgetLabel=(metric:WidgetMetric)=>nutrientDisplayLabel(metric,'full')
 
 
 type Kind='goals'|'insights';
-type Section={title:string;metrics:WidgetMetric[]};
-const core:WidgetMetric[]=['combined_macros','protein','water'];
-const carb:WidgetMetric[]=['carbohydrates','fiber','net_carbs'];
-const fat:WidgetMetric[]=['total_fat','saturated_fat','trans_fat','monounsaturated_fat','polyunsaturated_fat','cholesterol'];
-const sugar:WidgetMetric[]=['total_sugars','added_sugars','sugar_alcohols'];
-const vitamins:WidgetMetric[]=nutrientKeys.filter(k=>k.startsWith('vitamin_'));
-const minerals:WidgetMetric[]=['calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','selenium','copper'];
-const classified=new Set<WidgetMetric>([...core,...carb,...fat,...sugar,...vitamins,...minerals,'streak','calories']);
-const extra=([...nutrientKeys,'weight','entries'] as WidgetMetric[]).filter(m=>!classified.has(m));
-const sections:Section[]=[
- {title:'Core Nutrition',metrics:core},{title:'Carbohydrates',metrics:carb},
- {title:'Fats',metrics:fat},{title:'Sugar',metrics:sugar},
- {title:'Vitamins',metrics:vitamins},{title:'Minerals',metrics:minerals},
- {title:'Other',metrics:extra}
-];
 const actionHit={width:44,height:44,justifyContent:'center' as const,alignItems:'center' as const};
 function metricCategory(metric:WidgetMetric):string{
  if(metric==='streak')return 'Activity';
@@ -44,23 +29,6 @@ function metricCategory(metric:WidgetMetric):string{
  if(metric==='water')return 'Hydration';
  const group=sections.find(s=>s.metrics.includes(metric));
  return group?.title??'Other';
-}
-function SectionHeader({label,expanded,onToggle}:{label:string;expanded:boolean;onToggle:()=>void}){
- return <Pressable accessibilityRole="button"
-  accessibilityLabel={(expanded?'Collapse ':'Expand ')+label}
-  accessibilityState={{expanded}} onPress={onToggle}
-  style={{minHeight:46,flexDirection:'row',alignItems:'center',justifyContent:'space-between',
-   ...(Platform.OS==='web'?({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):{})}}>
-  <Text style={{fontSize:16,fontWeight:'500',color:colors.ink}}>{label}</Text>
-  <DisclosureChevron expanded={expanded}/>
- </Pressable>;
-}
-function Summary({metrics,active=false}:{metrics:WidgetMetric[];active?:boolean}){
- const displayed=metrics.slice(0,3).map(fullWidgetLabel).join(' · ')+(metrics.length>3?' · …':'');
- return <View testID="widget-group-summary" style={{padding:spacing.base,gap:spacing.xs,minHeight:67}}>
-  <Text style={{fontSize:12,color:colors.muted}}>{metrics.length} {active?'widgets':'available'}</Text>
-  <Text numberOfLines={1} style={{fontSize:13.5,color:colors.ink}}>{displayed}</Text>
- </View>;
 }
 /** Reorder motion is a FLIP transform: existing rows trade places without a layout jump.
  * Only the widget whose arrow was tapped gets a temporary material highlight. */
@@ -181,9 +149,8 @@ function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>
 /** A single native editable List for BOTH WidgetManager consumers.
  * Non-iOS retains the existing compatibility renderer; no duplicate draft,
  * persistence, modal, or nested scrolling owner is introduced. */
-function NativeWidgetList({geometry,active,locked,groups,expanded,toggle,onAdd,onRemove,onMove,onMoveBy}:{
+function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,onMoveBy}:{
  geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:Section[];
- expanded:Record<string,boolean>;toggle:(label:string)=>void;
  onAdd:(metric:WidgetMetric)=>void;onRemove:(metric:WidgetMetric)=>void;
  onMove:(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>void;
  onMoveBy:(metric:WidgetMetric,direction:-1|1)=>void;
@@ -213,14 +180,9 @@ function NativeWidgetList({geometry,active,locked,groups,expanded,toggle,onAdd,o
  </Section>;
  const header=(label:string)=><RNHostView matchContents={{vertical:true}}>
   <View style={{width:'100%'}}>
-   <SectionHeader label={label} expanded={!!expanded[label]} onToggle={()=>toggle(label)}/>
+   <ManagerSectionHeading label={label}/>
   </View>
  </RNHostView>;
- const summary=(metrics:WidgetMetric[],isActive=false)=><HStack modifiers={rowModifiers}>
-  <RNHostView matchContents={{vertical:true}}>
-   <View style={{width:'100%'}}><Summary metrics={metrics} active={isActive}/></View>
-  </RNHostView>
- </HStack>;
  const activeRow=(metric:WidgetMetric,fixed:boolean,index:number)=><HStack key={metric} modifiers={rowModifiers}>
   <RNHostView matchContents={{vertical:true}}>
    <NativeActiveWidgetRow metric={metric} locked={fixed}
@@ -234,21 +196,21 @@ function NativeWidgetList({geometry,active,locked,groups,expanded,toggle,onAdd,o
    scrollIndicators('hidden','vertical'),scrollGeometry]}>
    {clearanceSection(geometry.topInset+spacing.xs)}
    <Section header={header('Active Metrics')} modifiers={sectionModifiers}>
-    {expanded['Active Metrics']?<>
+    <>
      {locked.map(metric=>active.includes(metric)?activeRow(metric,true,-1):null)}
      <List.ForEach data={movable} keyExtractor={metric=>metric} recycling={false}
       onMove={(indices,destination)=>onMove(movable,indices,destination)}>
       {({item,index})=>activeRow(item,false,index)}
      </List.ForEach>
-    </>:summary(active,true)}
+    </>
    </Section>
    {groups.map(group=><Section key={group.title} header={header(group.title)}
     modifiers={sectionModifiers}>
-    {expanded[group.title]?group.metrics.map(metric=><HStack key={metric} modifiers={rowModifiers}>
+    {group.metrics.map(metric=><HStack key={metric} modifiers={rowModifiers}>
      <RNHostView matchContents={{vertical:true}}>
       <NativeAvailableWidgetRow metric={metric} onAdd={()=>onAdd(metric)}/>
      </RNHostView>
-    </HStack>):summary(group.metrics)}
+    </HStack>)}
    </Section>)}
    {clearanceSection(geometry.bottomInset)}
   </List>
@@ -267,11 +229,6 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
  const [movingMetric,setMovingMetric]=useState<WidgetMetric|null>(null);
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
- // All widget groups start open; the user may collapse any group afterward.
- const [expanded,setExpanded]=useState<Record<string,boolean>>(
-  ()=>Object.fromEntries(['Active Metrics',...sections.map(section=>section.title)].map(title=>[title,true]))
- );
- const toggle=(label:string)=>setExpanded(old=>({...old,[label]:!old[label]}));
  const locked:WidgetMetric[]=kind==='insights'?['streak','calories']:['calories'];
  const save=()=>{
   if(kind==='goals')setGoalsWidgets(normalizeGoalMetrics(active));
@@ -303,14 +260,12 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
   dirty={active.join('|')!==(kind==='goals'?normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric))).join('|')}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}
   nativeScrollBody={supportsNativeWidgetList?geometry=><NativeWidgetList geometry={geometry}
-   active={active} locked={locked} groups={groups} expanded={expanded} toggle={toggle}
+   active={active} locked={locked} groups={groups}
    onAdd={add} onRemove={remove} onMove={moveNative} onMoveBy={(metric,direction)=>setActive(old=>moveMetric(old,metric,direction,kind))}/>:undefined}>
   <View style={{gap:spacing.md,paddingTop:spacing.xs}}>
    <View>
-    <SectionHeader label="Active Metrics" expanded={!!expanded['Active Metrics']}
-     onToggle={()=>toggle('Active Metrics')}/>
+    <ManagerSectionHeading label="Active Metrics"/>
     <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
-     <CollapsibleContent expanded={!!expanded['Active Metrics']}>
      <View style={{paddingHorizontal:spacing.md}}>{active.map((metric,index)=>{
       const fixed=locked.includes(metric),first=index<=locked.length,last=index===active.length-1;
       return <ReorderRow key={metric} metric={metric} index={index} reordering={movingMetric!==null}
@@ -335,16 +290,14 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
          style={{...actionHit,borderRadius:10}}><MoveDown size={19} color={colors.ink}/></FlatIconAction>
        </>}
       </ReorderRow>;
-     })}</View></CollapsibleContent>
-     <CollapsibleContent expanded={!expanded['Active Metrics']}><Summary metrics={active} active/></CollapsibleContent>
+     })}</View>
     </View>
    </View>
    {groups.map(group=>{
-    const open=expanded[group.title]===true;
     return <View key={group.title}>
-     <SectionHeader label={group.title} expanded={open} onToggle={()=>toggle(group.title)}/>
+     <ManagerSectionHeading label={group.title}/>
      <View style={{...fixedModalCardSurface,overflow:'hidden'}}>
-      <CollapsibleContent expanded={open}><View style={{paddingHorizontal:spacing.md}}>
+      <View style={{paddingHorizontal:spacing.md}}>
       {group.metrics.map((metric,index)=><MatteAction grouped insetPress kind="row" surface="modal-card" feedback="darken" key={metric}
        accessibilityRole="button" label={'Add '+fullWidgetLabel(metric)}
        onPress={()=>add(metric)}
@@ -353,8 +306,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
        <MetricGlyph metric={metric} size={32} badge/>
        <Text style={{fontSize:14.5,fontWeight:'500',color:colors.ink,flex:1}}>{fullWidgetLabel(metric)}</Text>
       </MatteAction>)}
-      </View></CollapsibleContent>
-      <CollapsibleContent expanded={!open}><Summary metrics={group.metrics}/></CollapsibleContent>
+      </View>
      </View>
     </View>;
    })}

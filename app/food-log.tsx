@@ -3,30 +3,24 @@ import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode} from 'lucide-react-native';
-import {DisclosureChevron} from '../src/ui/Disclosure';
 import {useDemo} from '../src/data/demo';
 import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
 import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/domain/logic';
-import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../src/domain/servingAmount';
-import type {Food,LogEntry,Meal,NutrientKey} from '../src/domain/types';
+import {defaultLogAmount,entryReferenceAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,parsePortion} from '../src/domain/servingAmount';
+import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {MatteAction} from '../src/ui/MatteAction';
-import {FlatIconAction} from '../src/ui/FlatIconAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {SearchField} from '../src/ui/SearchField';
 import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
-import {colors,macroColors,spacing,flatCardSurface,fixedModalCardFill,radii} from '../src/ui/tokens';
-import {NutritionFacts} from '../src/ui/NutritionFacts';
+import {colors,spacing,flatCardSurface} from '../src/ui/tokens';
+import {FoodDetailsContent} from '../src/ui/FoodDetailsContent';
+import {loggedMeasureUnit} from '../src/ui/FoodDetailsSheet';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
 import {ConfirmationActions} from '../src/ui/ConfirmationActions';
 
 type Filter='All'|'Ingredients'|'Prepared dishes';
-const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
-const macros:[NutrientKey,string][]=[
- ['calories',macroColors.calories],['carbohydrates',macroColors.carbohydrates],
- ['total_fat',macroColors.total_fat],['protein',macroColors.protein]];
-const label=(v:number|null|undefined)=>v==null?'—':String(Math.round(v));
 // Called from the Save event only. Never obtain timestamps or randomness during render.
 function newLogStamp(){
  const createdAt=Date.now();
@@ -51,7 +45,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const savedSnapshot:Food|null=initialEntry?{
   id:initialEntry.foodId,name:initialEntry.foodName,subtitle:'Logged snapshot',source:'Saved food snapshot',
   servingGrams:initialEntry.servingGrams,quantityGrams:initialEntry.quantityGrams,
-  measureUnit:initialEntry.measureUnit,gramsPerMl:initialEntry.gramsPerMl,
+  measureUnit:loggedMeasureUnit(initialEntry),gramsPerMl:initialEntry.gramsPerMl,
+  defaultLogAmount:entryReferenceAmount(initialEntry,loggedMeasureUnit(initialEntry)),composition:initialEntry.composition,
   sourceUrl:'',barcode:null,
   per100:Object.fromEntries(Object.entries(initialEntry.nutrients).map(([key,amount])=>[
    key,amount===null?null:amount*100/initialEntry.grams])) as Food['per100']
@@ -61,20 +56,22 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [query,setQuery]=useState(''),[barcode,setBarcode]=useState('');
  const [barcodeAsked,setBarcodeAsked]=useState(false),[filter,setFilter]=useState<Filter>('All');
  const [limit,setLimit]=useState(30),[grams,setGrams]=useState(initialEntry?
-  numberText(gramsToMeasured(initialEntry.grams,initialEntry.measureUnit??'g',initialEntry.gramsPerMl)):
+  numberText(gramsToMeasured(initialEntry.grams,loggedMeasureUnit(initialEntry),initialEntry.gramsPerMl)):
   initialFood?String(defaultLogAmount(initialFood)):'100');
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
- const [showFacts,setShowFacts]=useState(false),[confirmDelete,setConfirmDelete]=useState(false);
+ const [selectedDay,setSelectedDay]=useState(initialEntry?.date??today);
+ const [confirmDelete,setConfirmDelete]=useState(false);
  const [formError,setFormError]=useState('');
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
  const activeUnit=selected?foodMeasureUnit(selected):'g';
- const enteredGrams=measuredToGrams(Number(grams),activeUnit,selected?.gramsPerMl);
  const baselineAmount=editing?
-  numberText(gramsToMeasured(editing.grams,editing.measureUnit??'g',editing.gramsPerMl)):
+  numberText(gramsToMeasured(editing.grams,loggedMeasureUnit(editing),editing.gramsPerMl)):
   selected?String(defaultLogAmount(selected)):'100';
+ const enteredGrams=editing&&parsePortion(grams)===parsePortion(baselineAmount)?editing.grams:
+  measuredToGrams(parsePortion(grams),activeUnit,selected?.gramsPerMl);
  const dirtySelection=Boolean(selected&&(grams!==baselineAmount||
-  meal!==(editing?.meal??mealParam??'Breakfast')));
+  meal!==(editing?.meal??mealParam??'Breakfast')||selectedDay!==(editing?.date??today)));
  const results=useMemo(()=>{
   if(mode==='barcode')return barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((f):f is Food=>Boolean(f)):[];
   const batch=searchFoods(foodCatalog,query,Math.max(80,limit));
@@ -82,9 +79,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  },[barcode,barcodeAsked,filter,limit,mode,query]);
  const shown=results.slice(0,limit);
  function choose(food:Food){setSelected(food);setEditing(null);setGrams(String(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
-  setShowFacts(false);setConfirmDelete(false);setFormError('');}
- function close(){setSelected(null);setEditing(null);setShowFacts(false);setConfirmDelete(false);setFormError('');}
- function done(){const returnDay=editing?.date??today;close();router.replace({pathname:'/today',params:{day:returnDay}});}
+  setSelectedDay(today);setConfirmDelete(false);setFormError('');}
+ function close(){setSelected(null);setEditing(null);setConfirmDelete(false);setFormError('');}
+ function done(){const returnDay=selectedDay;close();router.replace({pathname:'/today',params:{day:returnDay}});}
  async function save(){
   if(!selected||savePending.current)return;
   const n=enteredGrams;
@@ -92,10 +89,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   savePending.current=true;setSaving(true);setFormError('');
   try{
    const stamp=newLogStamp();
-   const entry=makeEntry(selected,n,meal,editing?.date??today,
+   const entry=makeEntry(selected,n,meal,selectedDay,
     editing?.id??stamp.id,editing?.createdAt??stamp.createdAt);
    // updateEntry upserts new and existing IDs; only navigate after durable acknowledgement.
-   await updateEntry(entry);
+   await updateEntry(editing&&n===editing.grams?{...entry,nutrients:editing.nutrients}:entry);
    done();
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food. Try again.');}
   finally{savePending.current=false;setSaving(false);}
@@ -164,36 +161,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     confirmDisabled={saving||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000}
      confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:undefined}
    testID="food-serving-fixed-modal">
-     <View style={{gap:16}}>
-      <Text style={{fontSize:12,color:colors.muted}}>{selected?.source}</Text>
-      <Field label={activeUnit==='mL'?'Volume (mL)':'Weight (g)'} value={grams} onChangeText={setGrams}
-       keyboardType="decimal-pad" testID="serving-grams"/>
-      <Text style={{fontSize:13,fontWeight:'500',color:colors.ink}}>Meal</Text>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
-       {meals.map(m=><Chip key={m} label={m} selected={meal===m} onPress={()=>setMeal(m)}/>)}
-      </View>
-      <View style={{backgroundColor:fixedModalCardFill,borderRadius:radii.listRow,padding:16,gap:11}}>
-       <Text style={{fontSize:13,fontWeight:'500',color:colors.ink}}>Nutrition for this amount</Text>
-       <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
-        {macros.map(([k,c])=><View key={k} style={{flexBasis:'22%',flexGrow:1,minWidth:95,gap:5}}>
-         <Text style={{fontSize:11,color:colors.muted}}>
-          {k==='calories'?'Calories':k==='carbohydrates'?'Carbs':k==='total_fat'?'Fat':'Protein'}</Text>
-         <Text style={{fontSize:18,fontWeight:'700',color:c}}>
-          {label(selected?.per100[k]==null||!Number.isFinite(enteredGrams)?null:selected.per100[k]!*enteredGrams/100)}
-         </Text>
-        </View>)}
-       </View>
-      </View>
-      {selected&&enteredGrams>0&&Number.isFinite(enteredGrams)&&<View style={{gap:10}}>
-       <MatteAction kind="text" immediate label="View all 37 nutrients"
-        accessibilityState={{expanded:showFacts}}
-        onPress={()=>setShowFacts(v=>!v)} style={{minHeight:44,flexDirection:'row',
-        alignItems:'center',justifyContent:'space-between'}}>
-        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>All 37 nutrients</Text>
-        <DisclosureChevron expanded={showFacts} size={17}/>
-       </MatteAction>
-       {showFacts&&<NutritionFacts nutrients={makeNutrients(selected,enteredGrams)} source={selected.source}/>}
-      </View>}
+     <View style={{gap:spacing.md}}>
+      {selected&&<FoodDetailsContent food={selected} amount={grams} reference={defaultLogAmount(selected)}
+       onAmountChange={setGrams} context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}}
+       amountTestID="serving-grams"/>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
       {editing&&<Button title="Delete this entry" kind="danger"
        onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}

@@ -23,10 +23,10 @@ test('Food Search and Food Details do not dismiss on failed async writes or dupl
   assert.match(content,/const savePending=useRef\(false\)/);
   assert.match(content,/if\(savePending\.current\)return|if\(!selected\|\|savePending\.current\)return/);
   assert.match(content,/savePending\.current=true;setSaving\(true\)/);
-  assert.match(content,/confirmDisabled=\{(?:!valid\|\|)?saving\}/);
+  assert.match(content,/confirmDisabled=\{[^}]*\bsaving\b[^}]*\}/);
   assert.match(content,/finally\{savePending\.current=false;setSaving\(false\);\}/);
  }
- assert.match(search,/await updateEntry\(entry\);\s*done\(\)/);
+ assert.match(search,/await updateEntry\(editing&&n===editing\.grams\?\{\.\.\.entry,nutrients:editing\.nutrients\}:entry\);\s*done\(\)/);
  assert.doesNotMatch(search,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
  assert.match(details,/try\{await onSave\(/);
  assert.match(details,/catch\{setError\('Could not save this edit\. Try again\.'\)/);

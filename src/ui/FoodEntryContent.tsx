@@ -33,7 +33,7 @@ export function FoodEntryContent({name,grams,measureUnit='g',gramsPerMl,nutrient
 }){
  const measured=gramsToMeasured(grams,measureUnit,gramsPerMl);
  const amount=Number.isFinite(measured)?measured:grams;
- const unit=Number.isFinite(measured)?measureUnit:'g';
+ const unit=Number.isFinite(measured)?(measureUnit==='mL'?'ml':'g'):'g';
  return <View style={{gap:5,minWidth:0}}>
   <Text selectable={false} numberOfLines={2}
    style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{name}</Text>

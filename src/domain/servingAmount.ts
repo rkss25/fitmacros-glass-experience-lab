@@ -46,3 +46,34 @@ export function amountTextForGrams(mode:AmountMode,grams:number,basisGrams:numbe
 export function numberText(amount:number):string{
  return Number.isFinite(amount)?String(Number(amount.toFixed(6))):'';
 }
+
+/** New entries snapshot the displayed reference amount; legacy entries keep their
+ * original gram-based shortcut without consulting the mutable master catalog. */
+export function entryReferenceAmount(entry:LogEntry,unit:MeasureUnit):number{
+ if(unit===entryMeasureUnit(entry)&&entry.referenceAmount!==undefined&&
+  Number.isFinite(entry.referenceAmount)&&entry.referenceAmount>0)return entry.referenceAmount;
+ const legacy=gramsToMeasured(entryServingGrams(entry),unit,entry.gramsPerMl);
+ return Number.isFinite(legacy)&&legacy>0?legacy:FALLBACK_SERVING_GRAMS;
+}
+export const MIN_SERVING=.25;
+export const SERVING_STEP=.25;
+/** Numeric draft parsing supports decimal comma without accepting exponent,
+ * whitespace or empty input as a valid quantity. */
+export function parsePortion(value:string):number{
+ const normalized=value.replace(',','.');
+ return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)?Number(normalized):NaN;
+}
+export function servingFromAmount(amount:number,reference:number):number{
+ return Number.isFinite(amount)&&amount>0&&Number.isFinite(reference)&&reference>0?amount/reference:NaN;
+}
+export function amountFromServing(serving:number,reference:number):number{
+ return Number.isFinite(serving)&&serving>=MIN_SERVING&&Number.isFinite(reference)&&reference>0?serving*reference:NaN;
+}
+/** The minimum applies to the serving controls. Direct positive mass entry
+ * remains available for small ingredients and historical records. */
+export function stepServingAmount(amount:number,reference:number,direction:-1|1):number{
+ const serving=servingFromAmount(amount,reference);
+ if(direction<0&&(!Number.isFinite(serving)||serving<=MIN_SERVING))return NaN;
+ const next=Number.isFinite(serving)?Math.max(MIN_SERVING,serving+direction*SERVING_STEP):MIN_SERVING;
+ return amountFromServing(next,reference);
+}

@@ -9,13 +9,13 @@ import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
 import {favoriteFoods,hasLogFoodSearchResults,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
  type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
-import {defaultLogAmount,entryMeasureUnit,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText} from '../domain/servingAmount';
+import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,parsePortion} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
-import {NutrientStrip} from './NutrientIcons';
+import {FoodDetailsContent} from './FoodDetailsContent';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
-import {fixedModalCardFill,colors,searchFieldFill,radii,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
+import {colors,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
@@ -55,7 +55,6 @@ export function LoggingPage(){
  },[requestClose]);
  return <>{page}</>;
 }
-const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 /** A search suggestion is one shared menu-list row with a fixed glyph
  * and horizontally scrollable name. Press cancels when the name is dragged.
@@ -110,7 +109,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [trailingActionWidth,setTrailingActionWidth]=useState(44);
  const [compactTextWraps,setCompactTextWraps]=useState(false);
  const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
- const reviewBaseline=useRef<{meal:Meal;portions:string[]}>({meal:'Breakfast',portions:[]});
+ const reviewBaseline=useRef<{day:string;meal:Meal;portions:string[]}>({day:dateKey(),meal:'Breakfast',portions:[]});
  const reviewReturn=useRef<'suggestions'|'search'>('suggestions');
  const [items,setItems]=useState<ResolvedFood[]>([]),[grams,setGrams]=useState<string[]>([]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
@@ -180,9 +179,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    if(router.canGoBack())router.back();else router.replace('/today');
   }
  },[closeVoice,pathname,router,lastMainRoute]);
- const dirty=reviewHasUnsavedChanges(screen,meal,grams,reviewBaseline.current);
+ const dirty=reviewHasUnsavedChanges(screen,meal,grams,reviewBaseline.current)||
+  (screen==='review'&&day!==reviewBaseline.current.day);
  const backFromReview=useCallback(()=>{
   Keyboard.dismiss();setItems([]);setGrams([]);setMessage('');
+  setDay(reviewBaseline.current.day);setMeal(reviewBaseline.current.meal);
   setScreen(reviewReturn.current);
  },[]);
  const requestClose=useCallback(()=>{
@@ -197,7 +198,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   saveGate.current=createSubmissionGate();
   setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
   setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setExpanded({});setItems([]);setGrams([]);
-  reviewBaseline.current={meal:input.meal??fallbackMeal(),portions:[]};
+  reviewBaseline.current={day:input.day??dateKey(),meal:input.meal??fallbackMeal(),portions:[]};
   reviewReturn.current='suggestions';
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');setDiscardOpen(false);
  },[]);
@@ -218,13 +219,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[]);
  const enterReview=(parts:ResolvedFood[],portions:string[],from:'suggestions'|'search',
   activate=true)=>{
-  reviewBaseline.current={meal,portions:[...portions]};
+  reviewBaseline.current={day,meal,portions:[...portions]};
   reviewReturn.current=from;
   setItems(parts);setGrams(portions);if(activate)setScreen('review');setMessage('');
  };
  const select=(food:Food,fromCamera=false,previous?:LogEntry)=>{
-  const unit=previous?entryMeasureUnit(previous):foodMeasureUnit(food);
-  const amount=previous?gramsToMeasured(previous.grams,unit,previous.gramsPerMl):
+  const unit=foodMeasureUnit(food);
+  const amount=previous?gramsToMeasured(previous.grams,unit,food.gramsPerMl):
    defaultLogAmount(food);
   const mass=previous?.grams??measuredToGrams(amount,unit,food.gramsPerMl);
   if(!Number.isFinite(mass)||!Number.isFinite(amount)){
@@ -288,7 +289,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const save=()=>{
   if(!items.length||saveGate.current.locked)return;
-  const amounts=grams.map((value,i)=>measuredToGrams(Number(value),foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
+  const amounts=grams.map((value,i)=>measuredToGrams(parsePortion(value),foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
   if(amounts.some((v,i)=>grams[i]?.trim()===''||!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
@@ -311,11 +312,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       No opaque footer, second glass layer, or nested absolute wrapper.
     */}
     <View testID="logging-avoiding-viewport" style={{flex:1}}>
-     {screen==='review'?<ShellContentScrollView style={{flex:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:13,paddingBottom:30}}>
-      <Text style={{fontSize:13,color:colors.muted}}>Review portions and meal category before saving.</Text>
-      {items.map((part,i)=><View key={part.food.id+'-'+i} style={{backgroundColor:fixedModalCardFill,borderRadius:radii.innerCard,padding:14,gap:9}}>
-       <Text style={{fontSize:17,fontWeight:'600',color:colors.ink}}>{part.food.name}</Text>
-       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8}}>
+     {screen==='review'?<ShellContentScrollView style={{flex:1}} keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{gap:sectionStackGap,paddingBottom:30}}>
+      {items.map((part,i)=><FoodDetailsContent key={part.food.id+'-'+i}
+       food={part.food} amount={grams[i]??String(defaultLogAmount(part.food))}
+       reference={defaultLogAmount(part.food)} onAmountChange={value=>setGrams(old=>old.map((item,j)=>j===i?value:item))}
+       context={i===0?{day,meal,onDayChange:setDay,onMealChange:setMeal}:undefined}
+       accessory={<View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:8,paddingHorizontal:spacing.md}}>
         <Text style={{fontSize:11,color:colors.muted,flexShrink:1}}>Source: {part.food.source}</Text>
         <MatteAction kind="text" immediate
          label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
@@ -327,26 +330,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
           {(state.favoriteFoodIds??[]).includes(part.food.id)?'Favorited':'Favorite'}
          </Text>
         </MatteAction>
-       </View>
-       <View style={{flexDirection:'row',alignItems:'center',gap:7}}>
-        <Text style={{fontSize:13,color:colors.muted}}>{foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)'}</Text>
-        <TextInput accessibilityLabel={(foodMeasureUnit(part.food)==='mL'?'Volume (mL)':'Weight (g)')+' for '+part.food.name} keyboardType="decimal-pad"
-         value={grams[i]??String(defaultLogAmount(part.food))} onChangeText={v=>setGrams(a=>a.map((old,j)=>j===i?v:old))}
-         style={{backgroundColor:searchFieldFill,flex:1,minHeight:45,borderRadius:radii.field,textAlign:'center',fontSize:17,color:colors.ink}}/>
-       </View>
-       <NutrientStrip nutrients={makeNutrients(part.food,Math.max(0,measuredToGrams(
-        Number(grams[i]??defaultLogAmount(part.food)),foodMeasureUnit(part.food),part.food.gramsPerMl)||0))}/>
-      </View>)}
-      <Text style={{fontSize:14,fontWeight:'600',color:colors.ink}}>Meal category</Text>
-      <View style={{flexDirection:'row',flexWrap:'wrap',gap:6}}>
-       {meals.map(m=><MatteAction key={m} kind="chip" immediate label={'Choose '+m}
-        accessibilityState={{selected:meal===m}} onPress={()=>setMeal(m)}
-        style={{paddingHorizontal:13,minHeight:44,justifyContent:'center',borderRadius:24}}>
-        <Text style={{color:meal===m?colors.accent:colors.ink,fontSize:13}}>{m}</Text>
-       </MatteAction>)}
-      </View>
-      <Text style={{fontSize:12,color:colors.muted}}>Date: {day} · USDA and user-library values are scaled to the selected portions.</Text>
-           </ShellContentScrollView>:screen==='suggestions'?
+       </View>}/>)}
+      </ShellContentScrollView>:screen==='suggestions'?
      <ShellContentScrollView testID="log-food-page-one" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>

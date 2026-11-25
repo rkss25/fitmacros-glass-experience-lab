@@ -1,19 +1,11 @@
 import React,{useMemo,useRef,useState} from 'react';
-import {Text,TextInput,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {makeNutrients} from '../domain/logic';
-import {entryMeasureUnit,gramsToMeasured,measuredToGrams,numberText,type MeasureUnit} from '../domain/servingAmount';
+import {entryMeasureUnit,entryReferenceAmount,gramsToMeasured,measuredToGrams,numberText,parsePortion,type MeasureUnit} from '../domain/servingAmount';
 import {nutrientKeys,type Food,type LogEntry,type Meal} from '../domain/types';
 import {FixedModal,useFixedModalRetention} from './ModalPresentation';
-import {SelectDropdown,DatePickerField} from './FormDropdowns';
-import {NutritionFacts} from './NutritionFacts';
-import {displayNumber} from './metricMath';
-import {colors,fixedModalCardSurface,spacing} from './tokens';
-import {NutrientStrip} from './NutrientIcons';
-
-const MEALS:{value:Meal;label:string}[]=[
- {value:'Breakfast',label:'Breakfast'},{value:'Lunch',label:'Lunch'},
- {value:'Dinner',label:'Dinner'},{value:'Snack',label:'Snack'}
-];
+import {FoodDetailsContent} from './FoodDetailsContent';
+import {colors,spacing} from './tokens';
 /** Only use volume when the original food has an explicit usable density.
  * A missing density is not permission to treat one milliliter as one gram. */
 export function loggedMeasureUnit(entry:LogEntry):MeasureUnit{
@@ -41,14 +33,15 @@ function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
  onClose:()=>void;onSave:(updated:LogEntry)=>void|Promise<void>;
 }){
  const unit=loggedMeasureUnit(original);
- const [amount,setAmount]=useState(()=>numberText(gramsToMeasured(original.grams,unit,original.gramsPerMl)));
+ const initialAmount=numberText(gramsToMeasured(original.grams,unit,original.gramsPerMl));
+ const [amount,setAmount]=useState(initialAmount);
  const [meal,setMeal]=useState<Meal>(original.meal);
  const [date,setDate]=useState(original.date);
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
- const numeric=Number(amount);
- const grams=measuredToGrams(numeric,unit,original.gramsPerMl);
+ const numeric=parsePortion(amount);
+ const grams=numeric===parsePortion(initialAmount)?original.grams:measuredToGrams(numeric,unit,original.gramsPerMl);
  const valid=amount.trim()!==''&&Number.isFinite(numeric)&&numeric>0&&
   Number.isFinite(grams)&&grams>0&&grams<=5000;
  const dirty=valid?Math.abs(grams-original.grams)>.000001||meal!==original.meal||date!==original.date:
@@ -59,70 +52,27 @@ function EditFood({original,visible,onDismissComplete,onClose,onSave}:{
   id:original.foodId,name:original.foodName,subtitle:'Saved logged food snapshot',
   source:'Logged food snapshot',sourceUrl:'',barcode:null,
   measureUnit:unit,gramsPerMl:original.gramsPerMl,quantityGrams:original.quantityGrams,
+  defaultLogAmount:entryReferenceAmount(original,unit),composition:original.composition,
   per100:Object.fromEntries(nutrientKeys.map(key=>[key,original.nutrients[key]==null?null:
    original.nutrients[key]!*100/original.grams])) as Food['per100']
  }),[original,unit]);
- const nutrients=valid?makeNutrients(food,grams):original.nutrients;
  async function save(){
   if(savePending.current)return;
   if(!valid){setError('Enter a valid amount up to 5000 g equivalent.');return;}
   if(!validDay(date)){setError('Choose a valid date.');return;}
   savePending.current=true;setSaving(true);setError('');
-  try{await onSave({...original,grams,meal,date,nutrients:{...makeNutrients(food,grams)},
-    measureUnit:unit});}
+  try{await onSave({...original,grams,meal,date,nutrients:grams===original.grams?original.nutrients:makeNutrients(food,grams),
+    measureUnit:unit,referenceAmount:entryReferenceAmount(original,unit)});}
   catch{setError('Could not save this edit. Try again.');}
   finally{savePending.current=false;setSaving(false);}
  }
- const currentSummary=valid?displayNumber(nutrients.calories):'—';
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete} title="Edit Food" onClose={()=>{if(!savePending.current)onClose();}} onConfirm={save}
   dirty={dirty} confirmDisabled={!valid||!validDay(date)||saving} testID="food-details-fixed-modal">
   <View style={{gap:spacing.sm,paddingBottom:spacing.sm}}>
-   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:8}}>
-    <Text style={{fontSize:13,fontWeight:'600',color:colors.muted}}>As Logged</Text>
-    <Text testID="food-details-original-name" style={{fontSize:16,fontWeight:'600',color:colors.ink}}>
-     {original.foodName}
-    </Text>
-    <Text style={{fontSize:12,color:colors.muted}}>
-     {displayNumber(original.grams)} g · {original.meal} · {original.date}
-    </Text>
-    <NutrientStrip nutrients={original.nutrients} compact/>
-    <Text style={{fontSize:11.5,color:colors.muted}}>
-     Original nutrient values are preserved from this logged entry.
-    </Text>
-   </View>
-   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Portion &amp; Meal</Text>
-    <View style={{flexDirection:'row',alignItems:'center',gap:spacing.md}}>
-     <View style={{flex:1,gap:5}}>
-      <Text style={{fontSize:13,color:colors.ink,fontWeight:'500'}}>
-       {unit==='mL'?'Volume (mL)':'Weight (g)'}
-      </Text>
-      <TextInput testID="food-details-amount"
-       accessibilityLabel={unit==='mL'?'Volume (mL)':'Weight (g)'}
-       value={amount} onChangeText={v=>{setAmount(v);setError('');}} keyboardType="decimal-pad"
-       style={{minHeight:46,paddingHorizontal:13,fontSize:18,color:colors.ink,
-        backgroundColor:colors.paper,borderRadius:13}}/>
-     </View>
-     <View style={{alignItems:'flex-end',gap:4}}>
-      <Text style={{fontSize:12,color:colors.muted}}>Calories</Text>
-      <Text testID="food-details-calories" style={{fontSize:18,fontWeight:'700',color:colors.ink}}>
-       {currentSummary} kcal
-      </Text>
-     </View>
-    </View>
-    <NutrientStrip nutrients={nutrients} compact/>
-    <SelectDropdown compact label="Meal" value={meal} options={MEALS} onChange={setMeal}
-     testID="food-details-meal"/>
-    <DatePickerField compact value={date} onChange={setDate}/>
-   </View>
+   <FoodDetailsContent food={food} amount={amount} reference={entryReferenceAmount(original,unit)}
+    onAmountChange={value=>{setAmount(value);setError('');}}
+    context={{day:date,meal,onDayChange:setDate,onMealChange:setMeal}} summaryTestID="food-details-original-name"/>
    {error&&<Text accessibilityRole="alert" style={{fontSize:13,color:colors.danger}}>{error}</Text>}
-   <View style={{...fixedModalCardSurface,padding:spacing.md,gap:spacing.sm}}>
-    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
-     Detailed Macro &amp; Micro Nutrients
-    </Text>
-    <Text style={{fontSize:12,color:colors.muted}}>Nutrients for the edited portion</Text>
-    <NutritionFacts nutrients={nutrients} source="Saved logged food snapshot" showExplanation={false}/>
-   </View>
   </View>
  </FixedModal>;
 }

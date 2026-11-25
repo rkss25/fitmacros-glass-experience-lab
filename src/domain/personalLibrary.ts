@@ -1,4 +1,4 @@
-import {nutrientKeys,type Food,type NutrientKey} from './types';
+import {nutrientKeys,type Food,type FoodCompositionItem,type NutrientKey} from './types';
 
 /** Personal Foods and reference ingredients are building blocks, not FNDDS
  * prepared dishes. The full USDA dataset remains available to food logging.
@@ -16,6 +16,13 @@ export type LibraryCollection={
  id:string;name:string;kind:LibraryKind;ingredients:LibraryIngredient[];updatedAt:number;
  createdAt?:number;
 };
+
+/** Scale a reference composition without changing its definitions or rounding. */
+export function scaleComposition(items:readonly FoodCompositionItem[],factor:number):FoodCompositionItem[]{
+ if(!Number.isFinite(factor)||factor<=0)return [];
+ return items.map(item=>({...item,grams:item.grams*factor,
+  ...(item.items?.length?{items:scaleComposition(item.items,factor)}:{})}));
+}
 
 /** Composition is derived from referenced definitions. A recipe is never a meal's
  * nested mutable copy, and meals cannot reference other meals. No unknown values
@@ -54,7 +61,9 @@ export function collectionAsFood(collection:LibraryCollection,foods:readonly Foo
  return {
   id:collection.id,name:collection.name,source:collection.kind==='recipe'?'Personal recipe':'Personal meal',
   sourceUrl:'',subtitle:collection.kind==='recipe'?'Your recipe':'Your saved meal',
-  barcode:null,per100,defaultLogAmount:total,measureUnit:'g',curated:true
+  barcode:null,per100,defaultLogAmount:total,measureUnit:'g',curated:true,
+  composition:parts.map(({food,grams})=>({id:food.id,name:food.name,grams,
+   ...(food.composition?.length&&food.defaultLogAmount?{items:scaleComposition(food.composition,grams/food.defaultLogAmount)}:{})}))
  };
 }
 export function collectionTotals(collection:LibraryCollection,foods:readonly Food[],

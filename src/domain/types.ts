@@ -8,6 +8,8 @@ export const nutrientKeys = [
 ] as const;
 export type NutrientKey = typeof nutrientKeys[number];
 export type Nutrients = Record<NutrientKey, number | null>;
+/** Reference-portion composition; child masses are already scaled to their parent component. */
+export type FoodCompositionItem={id:string;name:string;grams:number;items?:FoodCompositionItem[]};
 export type Food = {
   id: string; name: string; subtitle: string; source: string; sourceUrl: string;
   barcode: string | null; per100: Partial<Record<NutrientKey, number | null>>;
@@ -21,13 +23,16 @@ export type Food = {
   updatedAt?: number;
   /** Original creation instant, absent for legacy personal foods. */
   createdAt?: number;
+  composition?: FoodCompositionItem[];
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
 export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number;
   /** Snapshot the fitmacros measuring presentation and optional count conversion. */
   measureUnit?: 'g'|'mL'; gramsPerMl?: number; quantityGrams?: number;
   /** Older saved entry compatibility only. */
-  servingGrams?: number; };
+  servingGrams?: number;
+  /** Optional immutable reference-portion snapshot for newly logged items. */
+  referenceAmount?: number; composition?: FoodCompositionItem[]; };
 export type Goal = 'lose'|'maintain'|'gain';
 export type Activity = 'sedentary'|'light'|'moderate'|'very';
 export type Profile = {
