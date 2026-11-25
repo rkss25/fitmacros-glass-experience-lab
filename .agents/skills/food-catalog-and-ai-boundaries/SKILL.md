@@ -44,3 +44,7 @@ GTIN found locally yields zero network calls; missing GTIN may query OFF only af
 
 ## Curated Library CL-0A (26 November 2026)
 Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Master schema/staging and runtime remain separate; verify archives and rights before production; existing JSON stays until migration. SQLite/FTS5 selected subject to native feasibility. No generative search, fabricated values, barcode guesses or arbitrary record targets.
+
+
+## CL-0B normalization checkpoint
+Read [CL-0B](../../../docs/CURATED_LIBRARY_CL0B_2026_11_26.md). Verify actual release dictionaries and pinned archive bytes before production, retain per-value evidence and quantification limits; fixture tests do not establish coverage. No automatic identity or default portion inference.
