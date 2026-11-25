@@ -8,7 +8,7 @@ import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {FixedModal,useFixedModalRetention,type NativeFixedScrollBody} from './ModalPresentation';
 import {useDemo} from '../data/demo';
 import type {WidgetMetric} from '../domain/types';
-import {widgetMetricGroups as sections,type WidgetMetricGroup as Section} from '../domain/nutrientGroups';
+import {widgetMetricGroups as sections,type WidgetMetricGroup} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {colors,spacing,fixedModalCardFill,fixedModalCardSurface,sectionStackGap,mattePaint} from './tokens';
 import {useMattePress} from './useMattePress';
@@ -150,7 +150,7 @@ function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>
  * Non-iOS retains the existing compatibility renderer; no duplicate draft,
  * persistence, modal, or nested scrolling owner is introduced. */
 function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,onMoveBy}:{
- geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:Section[];
+ geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:WidgetMetricGroup[];
  onAdd:(metric:WidgetMetric)=>void;onRemove:(metric:WidgetMetric)=>void;
  onMove:(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>void;
  onMoveBy:(metric:WidgetMetric,direction:-1|1)=>void;

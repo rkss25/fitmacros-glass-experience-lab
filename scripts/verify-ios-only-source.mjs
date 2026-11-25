@@ -5,6 +5,7 @@
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import ts from 'typescript';
+import {duplicateImportBindings} from './sourceImportBindings.mjs';
 import assert from 'node:assert/strict';
 const read=p=>readFileSync(p,'utf8');
 // Perform a REAL TypeScript/TSX syntax parse before source-string invariants.
@@ -23,11 +24,16 @@ function verifySyntaxDirectory(directory){
    const details=ts.flattenDiagnosticMessageText(issue.messageText,' ');
    throw new Error('TypeScript syntax invalid at '+path+':' +(location.line+1)+':'+(location.character+1)+' '+details);
   }
+  for(const duplicate of duplicateImportBindings(syntax)){
+   const location=syntax.getLineAndCharacterOfPosition(duplicate.getStart(syntax));
+   throw new Error('Duplicate import binding at '+path+':'+(location.line+1)+':'+
+    (location.character+1)+' '+duplicate.text);
+  }
   syntaxFileCount+=1;
  }
 }
 for(const dir of ['app','src','modules'])if(existsSync(dir))verifySyntaxDirectory(dir);
-console.log('PASS TypeScript/TSX syntax parsed '+syntaxFileCount+' app/src/modules files');
+console.log('PASS TypeScript/TSX syntax and unique import bindings checked '+syntaxFileCount+' app/src/modules files');
 
 const app=JSON.parse(read('app.json')).expo;
 const pkg=JSON.parse(read('package.json'));
