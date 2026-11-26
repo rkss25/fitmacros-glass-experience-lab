@@ -56,3 +56,6 @@ Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026
 
 ## CL-1A (26 November 2026)
 Generate candidate master/runtime and manifest only in existing bounded GitHub Actions acquisition job; same retention, no raw archives or app install. Check byte-identical runtime rebuild and indexed alias lookup. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).
+
+## CL-1B (26 November 2026)
+CL-1B continues the bounded acquisition workflow; candidate only, exact prior semantic hash and deterministic SQLite rebuild, actual alias/typo and regional queries. No app install, new CI, unreviewed source ingestion or device-performance claims. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).

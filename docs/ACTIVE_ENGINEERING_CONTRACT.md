@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1B CURATION.** [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md) adds explicit reviewed record/portion selectors from immutable source archives; canonical compiler unchanged, no fuzzy matches, preserve CL-1A complete food-summary digest, emit regional review gaps. Native and migration gates remain open.
+
 > **26 NOV 2026 — CL-1A CURATION CONTRACT.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) separates identity proposals, validated source-backed candidates and review queues; do not substitute missing nutrients, generic serving defaults or unverified density. Existing live catalog remains active; final release and native gates are open.
 
 > **26 NOV 2026 — CL-0B QUERY CONTRACT.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines validated master-to-runtime transformation, SQLite FTS5, bounded typo matching, exact GTIN and legacy compatibility. Source probe is not production curation; native feasibility and migration remain explicit gates.

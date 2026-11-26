@@ -7,7 +7,8 @@ const volumeUnits={
  ml:{mlPerUnit:1,labels:['ml','milliliter','millilitre'],authority:'SI metric volume'},
  liter:{mlPerUnit:1000,labels:['liter','litre'],authority:'SI metric volume'},
  fl_oz_us:{mlPerUnit:29.57,labels:['fl oz'],authority:nist},
- tbsp_us:{mlPerUnit:14.79,labels:['tbsp','tablespoon'],authority:nist}
+ tsp_us:{mlPerUnit:4.93,labels:['tsp','teaspoon'],authority:nist},
+ tbsp_us:{mlPerUnit:14.79,labels:['tbsp','tablespoon','serving 1 tbsp'],authority:nist}
 };
 export const sourceKey=(datasetId,recordId)=>datasetId+':'+recordId;
 export function validateProposals(items,registry,taxonomy,lock){
@@ -23,7 +24,7 @@ export function validateProposals(items,registry,taxonomy,lock){
   const p=item.portion;
   if(!['g','mL'].includes(p?.unit)||!Array.isArray(p.labels)||!p.labels.length||p.labels.some(x=>!exact(x))||!Number.isFinite(p.factor)||p.factor<=0||p.factor>10)throw Error('Invalid portion proposal '+item.id);
   if(p.sourceAmount!=null&&(!Number.isFinite(p.sourceAmount)||p.sourceAmount<=0||p.sourcePortionId==null))throw Error('Invalid explicit source quantity '+item.id);
-  if(p.unit==='mL'&&(!item.source.recordId||p.sourcePortionId==null||p.sourceAmount==null||!volumeUnits[p.volumeUnit]||p.labels.some(l=>!volumeUnits[p.volumeUnit].labels.includes(exact(l)))||!Number.isFinite(p.defaultMl)||p.defaultMl<=0||p.factor!==1))throw Error('Invalid portion: liquid needs exact volume evidence '+item.id);
+  if(p.unit==='mL'&&(!item.source.recordId||p.sourcePortionId==null||p.sourceAmount==null||!volumeUnits[p.volumeUnit]||p.labels.some(l=>!volumeUnits[p.volumeUnit].labels.includes(exact(l)))||!Number.isFinite(p.defaultMl)||p.defaultMl<=0||p.factor!==1||p.labels.some(l=>exact(l)==='serving 1 tbsp')&&p.sourceAmount!==1))throw Error('Invalid portion: liquid needs exact volume evidence '+item.id);
   if(p.sourcePortionId!=null&&(!Number.isSafeInteger(p.sourcePortionId)||!Number.isFinite(p.expectedGrams)||p.expectedGrams<=0))throw Error('Invalid explicit portion evidence '+item.id);
   ids.add(item.id);keys.add(item.identityKey);
  }

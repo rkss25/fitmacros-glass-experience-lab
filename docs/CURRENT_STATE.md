@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1B SOURCE IMPLEMENTATION.** 434 additional explicit candidates, 559 total proposals, exact reviewed source selectors and CL-1A preservation gate added; actual compiled counts and tests require runner evidence. [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md). No runtime integration.
+
 > **26 NOV 2026 — CL-1A VERIFIED CANDIDATE V2.** Run 45834170500 succeeded, 21/21 focused tests; 125 source-backed Foods, 104 g/21 mL, all 15 families, zero pending for batch; actual master/runtime DBs independently verified, previous 75 unchanged. [Evidence](CURATED_LIBRARY_CL1A_2026_11_26.md). CL-1 remains in progress; no app migration or native acceptance.
 
 > **26 NOV 2026 — CL-1A FIRST CANDIDATE AND REFINEMENT.** Run 45833295896 verified 75/104 proposals (19/19 tests), 29 held for source/portion evidence. Corrected their selectors from actual inventory, added 21 exact liquid proposals with same-record density estimates; v2 runner evidence pending. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md). No installation or production readiness.

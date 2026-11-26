@@ -1,68 +1,207 @@
 {
   "schemaVersion": 1,
-  "status": "coverage-review-not-production",
+  "status": "regional-search-coverage-review-not-complete",
   "regions": [
     {
       "region": "North America",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "wild atlantic salmon",
+        "ground beef",
+        "black bean",
+        "cranberry",
+        "pinto bean",
+        "ribeye steak"
+      ],
+      "remaining": [
+        "additional beef and poultry cuts",
+        "packaged staples and verified GTINs",
+        "Canadian composition and regional source review"
+      ]
     },
     {
       "region": "Latin America",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "nopales",
+        "jicama",
+        "chayote",
+        "mamey sapote",
+        "pinto bean",
+        "masa flour",
+        "queso fresco",
+        "plantain"
+      ],
+      "remaining": [
+        "native fruit varieties",
+        "regional maize and cassava products",
+        "LATINFOODS source rights and portion review"
+      ]
     },
     {
       "region": "Europe",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "rye bread",
+        "gruyere",
+        "gooseberry",
+        "blackcurrant",
+        "barley",
+        "quince"
+      ],
+      "remaining": [
+        "European grain and dairy variants",
+        "CoFID and Ciqual acquisition, mapping and portions"
+      ]
     },
     {
       "region": "Middle East",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "tahini",
+        "chickpea",
+        "pomegranate",
+        "deglet noor dates",
+        "pita",
+        "bulgur",
+        "molokhia",
+        "fava bean"
+      ],
+      "remaining": [
+        "labneh and regional cheese variants",
+        "regional rice varieties",
+        "Middle Eastern composition databases and customary food definitions"
+      ]
     },
     {
       "region": "South Asia",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "karela",
+        "jamun",
+        "urad",
+        "masoor dal",
+        "roti",
+        "naan",
+        "methi seeds",
+        "jowar"
+      ],
+      "remaining": [
+        "basmati rice and regional millets",
+        "paneer and ghee",
+        "India and other national composition sources"
+      ]
     },
     {
       "region": "Southeast Asia",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "ampalaya",
+        "kangkong",
+        "malunggay",
+        "saluyot",
+        "guyabano",
+        "pili nuts",
+        "patis",
+        "chayote"
+      ],
+      "remaining": [
+        "fresh rambutan/mangosteen records rather than canned equivalents",
+        "regional fish and rice varieties",
+        "Philippine/ASEAN nutrition sources"
+      ]
     },
     {
       "region": "East Asia",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "soba",
+        "somen",
+        "bok choy",
+        "daikon",
+        "lotus root",
+        "wakame",
+        "tofu",
+        "shoyu",
+        "kimchi"
+      ],
+      "remaining": [
+        "Japanese, Korean and Chinese food composition and portions",
+        "fresh specialty rice and soy variants"
+      ]
     },
     {
       "region": "Africa",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "fonio",
+        "cassava",
+        "yam",
+        "cowpeas",
+        "molokhia",
+        "moringa leaves",
+        "plantain"
+      ],
+      "remaining": [
+        "teff and local cereal variants",
+        "national/regional food composition rights and portion coverage",
+        "regional edible plant species"
+      ]
     },
     {
       "region": "Oceania",
-      "status": "not yet audited at canonical food grain",
-      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+      "status": "review in progress",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
+      "queries": [
+        "feijoa",
+        "rockmelon",
+        "choko",
+        "macadamia nuts",
+        "silverbeet",
+        "taro"
+      ],
+      "remaining": [
+        "AFCD derivative-work licensing compliance before acquisition",
+        "New Zealand and Pacific Island ingredients and fish variants"
+      ]
     }
   ],
   "sourceCandidates": [
     {
       "region": "North America",
       "name": "Canadian Nutrient File",
-      "status": "candidate; release/rights/dictionary review pending"
+      "status": "candidate; rights, release, acquisition and dictionary review pending"
     },
     {
       "region": "Europe",
-      "name": "UK CoFID / France Ciqual",
-      "status": "candidate; release/rights/dictionary review pending"
+      "name": "UK CoFID 2021",
+      "officialUrl": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+      "release": "19 March 2021",
+      "status": "official spreadsheet publication verified; dataset-specific reuse and mapping review required; not acquired"
+    },
+    {
+      "region": "Europe",
+      "name": "ANSES-Ciqual 2025",
+      "officialUrl": "https://ciqual.anses.fr/cms/en/2025-anses-ciqual-table",
+      "rightsUrl": "https://ciqual.anses.fr/cms/en/node/22",
+      "rights": "Open Licence, attribution and release-specific requirements to be recorded",
+      "status": "official release and published reuse statement located; archive bytes, checksum, dictionary and portion mapping pending"
     },
     {
       "region": "Oceania",
-      "name": "Australian Food Composition Database",
-      "status": "candidate; release/rights/dictionary review pending"
+      "name": "Australian Food Composition Database release 3",
+      "officialUrl": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/data-files",
+      "rightsUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement",
+      "rights": "FSANZ licence based on CC BY-SA 3.0 Australia with additional distribution/notice requirements",
+      "status": "hold pending explicit licence compatibility and distribution design; do not ingest automatically"
     },
     {
       "region": "East Asia",
@@ -72,7 +211,8 @@
     {
       "region": "Global",
       "name": "FAO/INFOODS and regional national databases",
-      "status": "candidate; release/rights/dictionary review pending"
+      "status": "candidate; country-specific release, rights, dictionary and portion review pending"
     }
-  ]
+  ],
+  "evidenceNote": "Queries illustrate food usage and terminology in multiple regions; they are not origin/production claims or proof of representative national coverage. All currently compiled records are USDA-sourced. Missing queries remain explicit review gaps; no numerical target defines completeness."
 }

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1B REVIEWED SELECTOR FORMAT.** Store explicit permanent identity + pinned source record and portion IDs; resolve only those source facts on runner. No fallback matching or invented servings. Same-record volume evidence includes US teaspoon conversion and explicit one-tbsp label. Regional search evidence is not national-source representativeness. [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1A EVIDENCE REFINEMENT.** Preserve candidate IDs; resolve unactivated source variants from actual inventory. Allow explicit published fractional/multiple portion amounts and same-record mass/volume estimates with SI/NIST conversion provenance. Metric curator defaults, not generic density or claimed USDA servings. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md).
 
 > **26 NOV 2026 — CL-1A CURATION DETAIL.** Explicit stable food identities with exact source description/record and source portion evidence, mass-only first increment, no automatic source mergers or universal 100 g defaults. Source-backed portion factors are distinguished from published serving sizes. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md).

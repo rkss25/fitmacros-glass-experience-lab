@@ -65,3 +65,6 @@ CL-1 candidate requires source-backed mass or verified volume conversion; explic
 
 ## CL-1A source portion and liquid density evidence
 Explicit published source amounts may be fractional or multiple. Preserve the published total gram weight and exact source portion ID. For liquids, derive an estimate from the same source record's mass and explicit volume using documented SI/NIST conversion; retain the density evidence, distinguish metric defaults from source amounts, and preserve per100g and internal mL. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).
+
+## CL-1B (26 November 2026)
+Preserve earlier 125 complete Food summaries exactly. Use verified source quantities, mass and same-record volume estimates; documented US teaspoon conversion (4.93 mL) and exact one-tbsp serving label permitted. Raw is preparation metadata, not consumption advice. Do not fabricate missing values. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).

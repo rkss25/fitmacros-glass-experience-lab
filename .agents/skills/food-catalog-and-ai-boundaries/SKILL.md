@@ -57,3 +57,6 @@ Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026
 
 ## CL-1A (26 November 2026)
 Use explicit CL-1 identity proposals, pinned exact source and portion evidence, candidate manifest and review queue. Never convert raw sources wholesale or claim a candidate as comprehensive coverage. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).
+
+## CL-1B (26 November 2026)
+Use explicit reviewed source record and portion IDs from pinned archives for CL-1B; resolve facts through canonical compiler, not fuzzy matching. Preserve earlier IDs and profile digest; distinguish selected, unreviewed and deferred prepared evidence. Regional search matches do not certify national coverage. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).

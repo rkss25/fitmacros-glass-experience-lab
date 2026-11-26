@@ -875,6 +875,3044 @@
       "identityKey": "sunflower-oil-high-oleic",
       "status": "reserved",
       "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000126",
+      "kind": "food",
+      "identityKey": "cl1b-prickly-pear-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000127",
+      "kind": "food",
+      "identityKey": "cl1b-pomelo-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000128",
+      "kind": "food",
+      "identityKey": "cl1b-sapodilla-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000129",
+      "kind": "food",
+      "identityKey": "cl1b-mamey-sapote-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000130",
+      "kind": "food",
+      "identityKey": "cl1b-soursop-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000131",
+      "kind": "food",
+      "identityKey": "cl1b-tamarind-raw-pulp",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000132",
+      "kind": "food",
+      "identityKey": "cl1b-java-plum-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000133",
+      "kind": "food",
+      "identityKey": "cl1b-kumquat-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000134",
+      "kind": "food",
+      "identityKey": "cl1b-prune-standard-pitted",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000135",
+      "kind": "food",
+      "identityKey": "cl1b-quince-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000136",
+      "kind": "food",
+      "identityKey": "cl1b-sugar-apple-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000137",
+      "kind": "food",
+      "identityKey": "cl1b-feijoa-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000138",
+      "kind": "food",
+      "identityKey": "cl1b-asian-pear-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000139",
+      "kind": "food",
+      "identityKey": "cl1b-clementine-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000140",
+      "kind": "food",
+      "identityKey": "cl1b-apple-raw-fuji-with-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000141",
+      "kind": "food",
+      "identityKey": "cl1b-apple-raw-golden-delicious-with-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000142",
+      "kind": "food",
+      "identityKey": "cl1b-apple-raw-granny-smith-with-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000143",
+      "kind": "food",
+      "identityKey": "cl1b-apple-raw-gala-with-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000144",
+      "kind": "food",
+      "identityKey": "cl1b-plantain-raw-green",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000145",
+      "kind": "food",
+      "identityKey": "cl1b-lychee-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000146",
+      "kind": "food",
+      "identityKey": "cl1b-longan-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000147",
+      "kind": "food",
+      "identityKey": "cl1b-passion-fruit-raw-purple",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000148",
+      "kind": "food",
+      "identityKey": "cl1b-plantain-raw-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000149",
+      "kind": "food",
+      "identityKey": "cl1b-pomegranate-raw-arils",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000150",
+      "kind": "food",
+      "identityKey": "cl1b-loquat-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000151",
+      "kind": "food",
+      "identityKey": "cl1b-honeydew-melon-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000152",
+      "kind": "food",
+      "identityKey": "cl1b-mulberry-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000153",
+      "kind": "food",
+      "identityKey": "cl1b-nectarine-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000154",
+      "kind": "food",
+      "identityKey": "cl1b-orange-raw-navel",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000155",
+      "kind": "food",
+      "identityKey": "cl1b-persimmon-raw-japanese",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000156",
+      "kind": "food",
+      "identityKey": "cl1b-acerola-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000157",
+      "kind": "food",
+      "identityKey": "cl1b-apple-raw-without-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000158",
+      "kind": "food",
+      "identityKey": "cl1b-apricot-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000159",
+      "kind": "food",
+      "identityKey": "cl1b-breadfruit-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000160",
+      "kind": "food",
+      "identityKey": "cl1b-starfruit-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000161",
+      "kind": "food",
+      "identityKey": "cl1b-cherry-raw-sweet",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000162",
+      "kind": "food",
+      "identityKey": "cl1b-cranberry-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000163",
+      "kind": "food",
+      "identityKey": "cl1b-elderberry-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000164",
+      "kind": "food",
+      "identityKey": "cl1b-fig-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000165",
+      "kind": "food",
+      "identityKey": "cl1b-gooseberry-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000166",
+      "kind": "food",
+      "identityKey": "cl1b-goji-berry-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000167",
+      "kind": "food",
+      "identityKey": "cl1b-cape-gooseberry-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000168",
+      "kind": "food",
+      "identityKey": "cl1b-guava-raw-common",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000169",
+      "kind": "food",
+      "identityKey": "cl1b-apricot-standard-dried-sulfured",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000170",
+      "kind": "food",
+      "identityKey": "cl1b-cherimoya-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000171",
+      "kind": "food",
+      "identityKey": "cl1b-cherry-raw-sour-red",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000172",
+      "kind": "food",
+      "identityKey": "cl1b-blackcurrant-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000173",
+      "kind": "food",
+      "identityKey": "cl1b-currant-raw-red-and-white",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000174",
+      "kind": "food",
+      "identityKey": "cl1b-fig-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000175",
+      "kind": "food",
+      "identityKey": "cl1b-grapefruit-raw-white",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000176",
+      "kind": "food",
+      "identityKey": "cl1b-jackfruit-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000177",
+      "kind": "food",
+      "identityKey": "cl1b-alfalfa-sprouts-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000178",
+      "kind": "food",
+      "identityKey": "cl1b-amaranth-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000179",
+      "kind": "food",
+      "identityKey": "cl1b-bitter-gourd-raw-pods",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000180",
+      "kind": "food",
+      "identityKey": "cl1b-garden-cress-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000181",
+      "kind": "food",
+      "identityKey": "cl1b-endive-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000182",
+      "kind": "food",
+      "identityKey": "cl1b-luffa-gourd-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000183",
+      "kind": "food",
+      "identityKey": "cl1b-moringa-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000184",
+      "kind": "food",
+      "identityKey": "cl1b-jute-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000185",
+      "kind": "food",
+      "identityKey": "cl1b-chanterelle-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000186",
+      "kind": "food",
+      "identityKey": "cl1b-morel-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000187",
+      "kind": "food",
+      "identityKey": "cl1b-kohlrabi-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000188",
+      "kind": "food",
+      "identityKey": "cl1b-lettuce-raw-butterhead",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000189",
+      "kind": "food",
+      "identityKey": "cl1b-lettuce-raw-red-leaf",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000190",
+      "kind": "food",
+      "identityKey": "cl1b-cremini-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000191",
+      "kind": "food",
+      "identityKey": "cl1b-pumpkin-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000192",
+      "kind": "food",
+      "identityKey": "cl1b-daikon-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000193",
+      "kind": "food",
+      "identityKey": "cl1b-rutabaga-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000194",
+      "kind": "food",
+      "identityKey": "cl1b-irish-moss-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000195",
+      "kind": "food",
+      "identityKey": "cl1b-kelp-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000196",
+      "kind": "food",
+      "identityKey": "cl1b-laver-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000197",
+      "kind": "food",
+      "identityKey": "cl1b-acorn-squash-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000198",
+      "kind": "food",
+      "identityKey": "cl1b-taro-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000199",
+      "kind": "food",
+      "identityKey": "cl1b-arrowroot-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000200",
+      "kind": "food",
+      "identityKey": "cl1b-sweet-corn-raw-white",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000201",
+      "kind": "food",
+      "identityKey": "cl1b-radicchio-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000202",
+      "kind": "food",
+      "identityKey": "cl1b-tomatillo-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000203",
+      "kind": "food",
+      "identityKey": "cl1b-baby-carrot-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000204",
+      "kind": "food",
+      "identityKey": "cl1b-nopales-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000205",
+      "kind": "food",
+      "identityKey": "cl1b-lemongrass-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000206",
+      "kind": "food",
+      "identityKey": "cl1b-jalapeno-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000207",
+      "kind": "food",
+      "identityKey": "cl1b-oyster-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000208",
+      "kind": "food",
+      "identityKey": "cl1b-artichoke-raw-globe",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000209",
+      "kind": "food",
+      "identityKey": "cl1b-bamboo-shoot-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000210",
+      "kind": "food",
+      "identityKey": "cl1b-yardlong-bean-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000211",
+      "kind": "food",
+      "identityKey": "cl1b-cucumber-raw-peeled",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000212",
+      "kind": "food",
+      "identityKey": "cl1b-dandelion-greens-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000213",
+      "kind": "food",
+      "identityKey": "cl1b-bottle-gourd-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000214",
+      "kind": "food",
+      "identityKey": "cl1b-jerusalem-artichoke-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000215",
+      "kind": "food",
+      "identityKey": "cl1b-wood-ear-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000216",
+      "kind": "food",
+      "identityKey": "cl1b-shiitake-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000217",
+      "kind": "food",
+      "identityKey": "cl1b-leek-raw-bulb-and-lower-leaves",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000218",
+      "kind": "food",
+      "identityKey": "cl1b-lettuce-raw-green-leaf",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000219",
+      "kind": "food",
+      "identityKey": "cl1b-lotus-root-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000220",
+      "kind": "food",
+      "identityKey": "cl1b-portobello-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000221",
+      "kind": "food",
+      "identityKey": "cl1b-mustard-greens-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000222",
+      "kind": "food",
+      "identityKey": "cl1b-okra-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000223",
+      "kind": "food",
+      "identityKey": "cl1b-pumpkin-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000224",
+      "kind": "food",
+      "identityKey": "cl1b-purslane-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000225",
+      "kind": "food",
+      "identityKey": "cl1b-radish-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000226",
+      "kind": "food",
+      "identityKey": "cl1b-green-soybean-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000227",
+      "kind": "food",
+      "identityKey": "cl1b-butternut-squash-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000228",
+      "kind": "food",
+      "identityKey": "cl1b-spaghetti-squash-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000229",
+      "kind": "food",
+      "identityKey": "cl1b-water-spinach-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000230",
+      "kind": "food",
+      "identityKey": "cl1b-sweet-potato-leaves-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000231",
+      "kind": "food",
+      "identityKey": "cl1b-taro-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000232",
+      "kind": "food",
+      "identityKey": "cl1b-yellow-wax-bean-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000233",
+      "kind": "food",
+      "identityKey": "cl1b-broccoli-raw-florets",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000234",
+      "kind": "food",
+      "identityKey": "cl1b-broccoli-raw-stalk",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000235",
+      "kind": "food",
+      "identityKey": "cl1b-enoki-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000236",
+      "kind": "food",
+      "identityKey": "cl1b-bell-pepper-raw-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000237",
+      "kind": "food",
+      "identityKey": "cl1b-fennel-raw-bulb",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000238",
+      "kind": "food",
+      "identityKey": "cl1b-arugula-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000239",
+      "kind": "food",
+      "identityKey": "cl1b-serrano-pepper-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000240",
+      "kind": "food",
+      "identityKey": "cl1b-maitake-mushroom-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000241",
+      "kind": "food",
+      "identityKey": "cl1b-mung-bean-sprouts-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000242",
+      "kind": "food",
+      "identityKey": "cl1b-green-bean-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000243",
+      "kind": "food",
+      "identityKey": "cl1b-cabbage-raw-red",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000244",
+      "kind": "food",
+      "identityKey": "cl1b-napa-cabbage-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000245",
+      "kind": "food",
+      "identityKey": "cl1b-cassava-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000246",
+      "kind": "food",
+      "identityKey": "cl1b-swiss-chard-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000247",
+      "kind": "food",
+      "identityKey": "cl1b-sweet-corn-raw-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000248",
+      "kind": "food",
+      "identityKey": "cl1b-spring-onion-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000249",
+      "kind": "food",
+      "identityKey": "cl1b-edible-podded-pea-raw-type-unspecified",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000250",
+      "kind": "food",
+      "identityKey": "cl1b-potato-raw-russet-flesh-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000251",
+      "kind": "food",
+      "identityKey": "cl1b-potato-raw-white-flesh-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000252",
+      "kind": "food",
+      "identityKey": "cl1b-potato-raw-red-flesh-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000253",
+      "kind": "food",
+      "identityKey": "cl1b-turnip-greens-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000254",
+      "kind": "food",
+      "identityKey": "cl1b-water-chestnut-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000255",
+      "kind": "food",
+      "identityKey": "cl1b-watercress-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000256",
+      "kind": "food",
+      "identityKey": "cl1b-winter-melon-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000257",
+      "kind": "food",
+      "identityKey": "cl1b-yam-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000258",
+      "kind": "food",
+      "identityKey": "cl1b-tomato-raw-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000259",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-70-lean-30-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000260",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-80-lean-20-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000261",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-75-lean-25-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000262",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-95-lean-5-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000263",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-93-lean-7-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000264",
+      "kind": "food",
+      "identityKey": "cl1b-ground-beef-raw-97-lean-3-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000265",
+      "kind": "food",
+      "identityKey": "cl1b-beef-tenderloin-steak-raw-boneless-lean-only-trimmed-to-0-inch-fat-all-grades",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000266",
+      "kind": "food",
+      "identityKey": "cl1b-beef-tenderloin-steak-raw-boneless-lean-and-fat-trimmed-to-0-inch-fat-all-grades",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000267",
+      "kind": "food",
+      "identityKey": "cl1b-top-sirloin-cap-steak-raw-boneless-lean-only-1-8-inch-fat-trim-all-grades",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000268",
+      "kind": "food",
+      "identityKey": "cl1b-top-sirloin-cap-steak-raw-boneless-lean-and-fat-1-8-inch-fat-trim-all-grades",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000269",
+      "kind": "food",
+      "identityKey": "cl1b-pork-belly-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000270",
+      "kind": "food",
+      "identityKey": "cl1b-pork-loin-chop-raw-top-loin-boneless-lean-and-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000271",
+      "kind": "food",
+      "identityKey": "cl1b-pork-loin-chop-raw-top-loin-boneless-lean-only",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000272",
+      "kind": "food",
+      "identityKey": "cl1b-pork-shoulder-raw-arm-picnic-lean-and-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000273",
+      "kind": "food",
+      "identityKey": "cl1b-pork-shoulder-steak-raw-boston-butt-blade-lean-only",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000274",
+      "kind": "food",
+      "identityKey": "cl1b-pork-tenderloin-raw-lean-and-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000275",
+      "kind": "food",
+      "identityKey": "cl1b-ground-lamb-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000276",
+      "kind": "food",
+      "identityKey": "cl1b-goat-meat-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000277",
+      "kind": "food",
+      "identityKey": "cl1b-rabbit-raw-domesticated-composite-cuts",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000278",
+      "kind": "food",
+      "identityKey": "cl1b-venison-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000279",
+      "kind": "food",
+      "identityKey": "cl1b-turkey-breast-raw-meat-only-whole-bird",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000280",
+      "kind": "food",
+      "identityKey": "cl1b-ground-turkey-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000281",
+      "kind": "food",
+      "identityKey": "cl1b-ground-turkey-raw-93-lean-7-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000282",
+      "kind": "food",
+      "identityKey": "cl1b-ground-turkey-raw-fat-free",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000283",
+      "kind": "food",
+      "identityKey": "cl1b-chicken-drumstick-raw-meat-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000284",
+      "kind": "food",
+      "identityKey": "cl1b-chicken-thigh-raw-meat-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000285",
+      "kind": "food",
+      "identityKey": "cl1b-chicken-wing-raw-meat-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000286",
+      "kind": "food",
+      "identityKey": "cl1b-chicken-wing-raw-meat-only",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000287",
+      "kind": "food",
+      "identityKey": "cl1b-duck-raw-domesticated-meat-and-skin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000288",
+      "kind": "food",
+      "identityKey": "cl1b-duck-raw-domesticated-meat-only",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000289",
+      "kind": "food",
+      "identityKey": "cl1b-duck-liver-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000290",
+      "kind": "food",
+      "identityKey": "cl1b-turkey-breast-raw-retail-parts-meat-only",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000291",
+      "kind": "food",
+      "identityKey": "cl1b-carp-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000292",
+      "kind": "food",
+      "identityKey": "cl1b-haddock-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000293",
+      "kind": "food",
+      "identityKey": "cl1b-halibut-raw-greenland",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000294",
+      "kind": "food",
+      "identityKey": "cl1b-dungeness-crab-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000295",
+      "kind": "food",
+      "identityKey": "cl1b-queen-crab-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000296",
+      "kind": "food",
+      "identityKey": "cl1b-oyster-raw-eastern-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000297",
+      "kind": "food",
+      "identityKey": "cl1b-herring-raw-pacific",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000298",
+      "kind": "food",
+      "identityKey": "cl1b-mackerel-raw-pacific-and-jack-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000299",
+      "kind": "food",
+      "identityKey": "cl1b-mackerel-raw-spanish",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000300",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-atlantic-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000301",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-chinook",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000302",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-chum",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000303",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-sockeye",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000304",
+      "kind": "food",
+      "identityKey": "cl1b-snapper-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000305",
+      "kind": "food",
+      "identityKey": "cl1b-tuna-raw-bluefin",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000306",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-coho-farmed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000307",
+      "kind": "food",
+      "identityKey": "cl1b-rainbow-trout-raw-farmed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000308",
+      "kind": "food",
+      "identityKey": "cl1b-anchovy-raw-european",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000309",
+      "kind": "food",
+      "identityKey": "cl1b-catfish-raw-channel-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000310",
+      "kind": "food",
+      "identityKey": "cl1b-halibut-raw-atlantic-and-pacific",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000311",
+      "kind": "food",
+      "identityKey": "cl1b-blue-crab-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000312",
+      "kind": "food",
+      "identityKey": "cl1b-crayfish-raw-mixed-species-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000313",
+      "kind": "food",
+      "identityKey": "cl1b-lobster-raw-northern",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000314",
+      "kind": "food",
+      "identityKey": "cl1b-spiny-lobster-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000315",
+      "kind": "food",
+      "identityKey": "cl1b-abalone-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000316",
+      "kind": "food",
+      "identityKey": "cl1b-clam-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000317",
+      "kind": "food",
+      "identityKey": "cl1b-cuttlefish-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000318",
+      "kind": "food",
+      "identityKey": "cl1b-blue-mussel-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000319",
+      "kind": "food",
+      "identityKey": "cl1b-octopus-raw-common",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000320",
+      "kind": "food",
+      "identityKey": "cl1b-oyster-raw-pacific",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000321",
+      "kind": "food",
+      "identityKey": "cl1b-scallop-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000322",
+      "kind": "food",
+      "identityKey": "cl1b-squid-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000323",
+      "kind": "food",
+      "identityKey": "cl1b-herring-raw-atlantic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000324",
+      "kind": "food",
+      "identityKey": "cl1b-mackerel-raw-atlantic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000325",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-coho-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000326",
+      "kind": "food",
+      "identityKey": "cl1b-salmon-raw-pink",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000327",
+      "kind": "food",
+      "identityKey": "cl1b-sea-bass-raw-mixed-species",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000328",
+      "kind": "food",
+      "identityKey": "cl1b-rainbow-trout-raw-wild",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000329",
+      "kind": "food",
+      "identityKey": "cl1b-tuna-raw-skipjack",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000330",
+      "kind": "food",
+      "identityKey": "cl1b-king-crab-raw-alaska",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000331",
+      "kind": "food",
+      "identityKey": "cl1b-catfish-raw-channel-farmed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000332",
+      "kind": "food",
+      "identityKey": "cl1b-duck-egg-raw-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000333",
+      "kind": "food",
+      "identityKey": "cl1b-goose-egg-raw-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000334",
+      "kind": "food",
+      "identityKey": "cl1b-quail-egg-raw-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000335",
+      "kind": "food",
+      "identityKey": "cl1b-turkey-egg-raw-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000336",
+      "kind": "food",
+      "identityKey": "cl1b-mozzarella-standard-whole-milk-low-moisture",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000337",
+      "kind": "food",
+      "identityKey": "cl1b-mozzarella-standard-part-skim-milk",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000338",
+      "kind": "food",
+      "identityKey": "cl1b-provolone-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000339",
+      "kind": "food",
+      "identityKey": "cl1b-ricotta-standard-whole-milk",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000340",
+      "kind": "food",
+      "identityKey": "cl1b-ricotta-standard-part-skim-milk",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000341",
+      "kind": "food",
+      "identityKey": "cl1b-gouda-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000342",
+      "kind": "food",
+      "identityKey": "cl1b-gruyere-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000343",
+      "kind": "food",
+      "identityKey": "cl1b-parmesan-standard-grated",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000344",
+      "kind": "food",
+      "identityKey": "cl1b-romano-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000345",
+      "kind": "food",
+      "identityKey": "cl1b-blue-cheese-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000346",
+      "kind": "food",
+      "identityKey": "cl1b-brie-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000347",
+      "kind": "food",
+      "identityKey": "cl1b-camembert-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000348",
+      "kind": "food",
+      "identityKey": "cl1b-cottage-cheese-standard-creamed-large-or-small-curd",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000349",
+      "kind": "food",
+      "identityKey": "cl1b-cottage-cheese-standard-nonfat-uncreamed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000350",
+      "kind": "food",
+      "identityKey": "cl1b-cottage-cheese-standard-1-milkfat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000351",
+      "kind": "food",
+      "identityKey": "cl1b-edam-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000352",
+      "kind": "food",
+      "identityKey": "cl1b-goat-cheese-standard-soft",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000353",
+      "kind": "food",
+      "identityKey": "cl1b-goat-cheese-standard-semisoft",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000354",
+      "kind": "food",
+      "identityKey": "cl1b-cotija-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000355",
+      "kind": "food",
+      "identityKey": "cl1b-queso-fresco-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000356",
+      "kind": "food",
+      "identityKey": "cl1b-queso-blanco-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000357",
+      "kind": "food",
+      "identityKey": "cl1b-yogurt-standard-plain-low-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000358",
+      "kind": "food",
+      "identityKey": "cl1b-yogurt-standard-plain-skim-milk",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000359",
+      "kind": "food",
+      "identityKey": "cl1b-greek-yogurt-standard-plain-low-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000360",
+      "kind": "food",
+      "identityKey": "cl1b-sour-cream-standard-cultured-reduced-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000361",
+      "kind": "food",
+      "identityKey": "cl1b-sour-cream-standard-cultured",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000362",
+      "kind": "food",
+      "identityKey": "cl1b-light-cream-standard-fluid-coffee-or-table-cream",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000363",
+      "kind": "food",
+      "identityKey": "cl1b-light-whipping-cream-standard-fluid",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000364",
+      "kind": "food",
+      "identityKey": "cl1b-heavy-cream-standard-fluid-whipping",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000365",
+      "kind": "food",
+      "identityKey": "cl1b-half-and-half-standard-fluid",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000366",
+      "kind": "food",
+      "identityKey": "cl1b-buttermilk-standard-cultured-low-fat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000367",
+      "kind": "food",
+      "identityKey": "cl1b-soy-milk-standard-original-and-vanilla-unfortified",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000368",
+      "kind": "food",
+      "identityKey": "cl1b-rice-raw-white-medium-grain-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000369",
+      "kind": "food",
+      "identityKey": "cl1b-rice-raw-white-short-grain-unenriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000370",
+      "kind": "food",
+      "identityKey": "cl1b-rice-raw-brown-medium-grain",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000371",
+      "kind": "food",
+      "identityKey": "cl1b-rice-raw-white-long-grain-parboiled-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000372",
+      "kind": "food",
+      "identityKey": "cl1b-rice-raw-white-long-grain-unenriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000373",
+      "kind": "food",
+      "identityKey": "cl1b-rye-grain-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000374",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-grain-standard-hard-red-spring",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000375",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-grain-standard-durum",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000376",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-flour-standard-whole-grain",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000377",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-flour-standard-white-self-rising-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000378",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-flour-standard-white-bread-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000379",
+      "kind": "food",
+      "identityKey": "cl1b-rice-flour-standard-brown",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000380",
+      "kind": "food",
+      "identityKey": "cl1b-rice-flour-standard-white-unenriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000381",
+      "kind": "food",
+      "identityKey": "cl1b-masa-flour-standard-white-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000382",
+      "kind": "food",
+      "identityKey": "cl1b-corn-flour-standard-whole-grain-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000383",
+      "kind": "food",
+      "identityKey": "cl1b-couscous-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000384",
+      "kind": "food",
+      "identityKey": "cl1b-millet-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000385",
+      "kind": "food",
+      "identityKey": "cl1b-sorghum-standard-grain",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000386",
+      "kind": "food",
+      "identityKey": "cl1b-tapioca-pearls-standard-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000387",
+      "kind": "food",
+      "identityKey": "cl1b-barley-standard-hulled",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000388",
+      "kind": "food",
+      "identityKey": "cl1b-buckwheat-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000389",
+      "kind": "food",
+      "identityKey": "cl1b-buckwheat-groats-standard-roasted-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000390",
+      "kind": "food",
+      "identityKey": "cl1b-buckwheat-flour-standard-whole-groat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000391",
+      "kind": "food",
+      "identityKey": "cl1b-bulgur-standard-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000392",
+      "kind": "food",
+      "identityKey": "cl1b-pasta-standard-gluten-free-corn-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000393",
+      "kind": "food",
+      "identityKey": "cl1b-soba-noodles-standard-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000394",
+      "kind": "food",
+      "identityKey": "cl1b-somen-noodles-standard-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000395",
+      "kind": "food",
+      "identityKey": "cl1b-pasta-standard-dry-unenriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000396",
+      "kind": "food",
+      "identityKey": "cl1b-egg-noodles-standard-dry-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000397",
+      "kind": "food",
+      "identityKey": "cl1b-pasta-standard-dry-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000398",
+      "kind": "food",
+      "identityKey": "cl1b-pasta-standard-whole-wheat-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000399",
+      "kind": "food",
+      "identityKey": "cl1b-oat-flour-standard-partially-debranned",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000400",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-white-wheat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000401",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-multigrain",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000402",
+      "kind": "food",
+      "identityKey": "cl1b-roti-standard-plain-commercial",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000403",
+      "kind": "food",
+      "identityKey": "cl1b-naan-standard-plain-commercial",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000404",
+      "kind": "food",
+      "identityKey": "cl1b-naan-standard-whole-wheat-commercial",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000405",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-whole-wheat-commercial",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000406",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-rye",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000407",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-white-commercial",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000408",
+      "kind": "food",
+      "identityKey": "cl1b-pita-standard-white-enriched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000409",
+      "kind": "food",
+      "identityKey": "cl1b-pita-standard-whole-wheat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000410",
+      "kind": "food",
+      "identityKey": "cl1b-corn-tortilla-standard-ready-to-bake-or-fry-no-added-salt",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000411",
+      "kind": "food",
+      "identityKey": "cl1b-wheat-tortilla-standard-whole-wheat-ready-to-bake-or-fry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000412",
+      "kind": "food",
+      "identityKey": "cl1b-bread-standard-gluten-free-white-potato-extract-and-rice-starch",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000413",
+      "kind": "food",
+      "identityKey": "cl1b-tofu-raw-firm-calcium-sulfate",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000414",
+      "kind": "food",
+      "identityKey": "cl1b-tofu-raw-regular-calcium-sulfate",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000415",
+      "kind": "food",
+      "identityKey": "cl1b-tofu-standard-extra-firm-nigari",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000416",
+      "kind": "food",
+      "identityKey": "cl1b-tofu-standard-hard-nigari",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000417",
+      "kind": "food",
+      "identityKey": "cl1b-tempeh-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000418",
+      "kind": "food",
+      "identityKey": "cl1b-adzuki-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000419",
+      "kind": "food",
+      "identityKey": "cl1b-navy-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000420",
+      "kind": "food",
+      "identityKey": "cl1b-lima-bean-raw-large-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000421",
+      "kind": "food",
+      "identityKey": "cl1b-black-gram-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000422",
+      "kind": "food",
+      "identityKey": "cl1b-red-lentil-raw-pink-or-red-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000423",
+      "kind": "food",
+      "identityKey": "cl1b-black-eyed-pea-raw-dry-common-cowpeas",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000424",
+      "kind": "food",
+      "identityKey": "cl1b-pinto-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000425",
+      "kind": "food",
+      "identityKey": "cl1b-fava-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000426",
+      "kind": "food",
+      "identityKey": "cl1b-great-northern-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000427",
+      "kind": "food",
+      "identityKey": "cl1b-cranberry-bean-raw-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000428",
+      "kind": "food",
+      "identityKey": "cl1b-yardlong-bean-seed-raw-mature-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000429",
+      "kind": "food",
+      "identityKey": "cl1b-winged-bean-seed-raw-mature-dry",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000430",
+      "kind": "food",
+      "identityKey": "cl1b-chickpea-standard-canned-drained-and-rinsed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000431",
+      "kind": "food",
+      "identityKey": "cl1b-kidney-bean-standard-red-canned-drained-and-rinsed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000432",
+      "kind": "food",
+      "identityKey": "cl1b-pinto-bean-standard-canned-drained-and-rinsed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000433",
+      "kind": "food",
+      "identityKey": "cl1b-lotus-seed-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000434",
+      "kind": "food",
+      "identityKey": "cl1b-lotus-seed-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000435",
+      "kind": "food",
+      "identityKey": "cl1b-hemp-seed-standard-hulled",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000436",
+      "kind": "food",
+      "identityKey": "cl1b-watermelon-seed-standard-dried-kernels",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000437",
+      "kind": "food",
+      "identityKey": "cl1b-sunflower-seed-standard-dried-kernels",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000438",
+      "kind": "food",
+      "identityKey": "cl1b-coconut-raw-meat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000439",
+      "kind": "food",
+      "identityKey": "cl1b-macadamia-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000440",
+      "kind": "food",
+      "identityKey": "cl1b-pecan-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000441",
+      "kind": "food",
+      "identityKey": "cl1b-brazil-nut-standard-dried-unblanched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000442",
+      "kind": "food",
+      "identityKey": "cl1b-hazelnut-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000443",
+      "kind": "food",
+      "identityKey": "cl1b-pili-nut-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000444",
+      "kind": "food",
+      "identityKey": "cl1b-pine-nut-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000445",
+      "kind": "food",
+      "identityKey": "cl1b-chestnut-raw-european-peeled",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000446",
+      "kind": "food",
+      "identityKey": "cl1b-almond-standard-blanched",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000447",
+      "kind": "food",
+      "identityKey": "cl1b-tahini-standard-roasted-and-toasted-sesame-kernels",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000448",
+      "kind": "food",
+      "identityKey": "cl1b-tahini-standard-unroasted-non-chemically-removed-seed-coat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000449",
+      "kind": "food",
+      "identityKey": "cl1b-peanut-butter-standard-smooth-no-salt",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000450",
+      "kind": "food",
+      "identityKey": "cl1b-peanut-butter-standard-chunky-no-salt",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000451",
+      "kind": "food",
+      "identityKey": "cl1b-peanut-standard-dry-roasted-no-salt",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000452",
+      "kind": "food",
+      "identityKey": "cl1b-coconut-milk-raw-expressed-from-grated-meat-and-water",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000453",
+      "kind": "food",
+      "identityKey": "cl1b-coconut-water-standard-liquid-from-coconut",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000454",
+      "kind": "food",
+      "identityKey": "cl1b-coconut-cream-raw-expressed-from-grated-meat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000455",
+      "kind": "food",
+      "identityKey": "cl1b-bay-leaf-standard-crumbled",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000456",
+      "kind": "food",
+      "identityKey": "cl1b-caraway-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000457",
+      "kind": "food",
+      "identityKey": "cl1b-cardamom-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000458",
+      "kind": "food",
+      "identityKey": "cl1b-celery-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000459",
+      "kind": "food",
+      "identityKey": "cl1b-coriander-leaf-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000460",
+      "kind": "food",
+      "identityKey": "cl1b-coriander-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000461",
+      "kind": "food",
+      "identityKey": "cl1b-curry-powder-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000462",
+      "kind": "food",
+      "identityKey": "cl1b-dill-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000463",
+      "kind": "food",
+      "identityKey": "cl1b-ginger-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000464",
+      "kind": "food",
+      "identityKey": "cl1b-mace-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000465",
+      "kind": "food",
+      "identityKey": "cl1b-marjoram-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000466",
+      "kind": "food",
+      "identityKey": "cl1b-mustard-seed-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000467",
+      "kind": "food",
+      "identityKey": "cl1b-parsley-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000468",
+      "kind": "food",
+      "identityKey": "cl1b-cayenne-pepper-standard-red-or-cayenne",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000469",
+      "kind": "food",
+      "identityKey": "cl1b-white-pepper-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000470",
+      "kind": "food",
+      "identityKey": "cl1b-saffron-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000471",
+      "kind": "food",
+      "identityKey": "cl1b-sage-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000472",
+      "kind": "food",
+      "identityKey": "cl1b-tarragon-standard-dried-leaves",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000473",
+      "kind": "food",
+      "identityKey": "cl1b-thyme-standard-dried-leaves",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000474",
+      "kind": "food",
+      "identityKey": "cl1b-allspice-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000475",
+      "kind": "food",
+      "identityKey": "cl1b-anise-seed-standard-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000476",
+      "kind": "food",
+      "identityKey": "cl1b-basil-standard-dried-leaves",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000477",
+      "kind": "food",
+      "identityKey": "cl1b-chili-powder-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000478",
+      "kind": "food",
+      "identityKey": "cl1b-clove-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000479",
+      "kind": "food",
+      "identityKey": "cl1b-dill-weed-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000480",
+      "kind": "food",
+      "identityKey": "cl1b-fennel-seed-standard-whole",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000481",
+      "kind": "food",
+      "identityKey": "cl1b-fenugreek-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000482",
+      "kind": "food",
+      "identityKey": "cl1b-garlic-powder-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000483",
+      "kind": "food",
+      "identityKey": "cl1b-nutmeg-standard-ground",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000484",
+      "kind": "food",
+      "identityKey": "cl1b-onion-powder-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000485",
+      "kind": "food",
+      "identityKey": "cl1b-oregano-standard-dried-leaves",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000486",
+      "kind": "food",
+      "identityKey": "cl1b-paprika-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000487",
+      "kind": "food",
+      "identityKey": "cl1b-poppy-seed-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000488",
+      "kind": "food",
+      "identityKey": "cl1b-rosemary-standard-dried",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000489",
+      "kind": "food",
+      "identityKey": "cl1b-peppermint-standard-fresh",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000490",
+      "kind": "food",
+      "identityKey": "cl1b-spearmint-standard-fresh",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000491",
+      "kind": "food",
+      "identityKey": "cl1b-flaxseed-oil-standard-cold-pressed",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000492",
+      "kind": "food",
+      "identityKey": "cl1b-avocado-oil-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000493",
+      "kind": "food",
+      "identityKey": "cl1b-mayonnaise-standard-regular",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000494",
+      "kind": "food",
+      "identityKey": "cl1b-ketchup-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000495",
+      "kind": "food",
+      "identityKey": "cl1b-sriracha-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000496",
+      "kind": "food",
+      "identityKey": "cl1b-teriyaki-sauce-standard-ready-to-serve",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000497",
+      "kind": "food",
+      "identityKey": "cl1b-oyster-sauce-standard-ready-to-serve",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000498",
+      "kind": "food",
+      "identityKey": "cl1b-fish-sauce-standard-ready-to-serve",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000499",
+      "kind": "food",
+      "identityKey": "cl1b-soy-sauce-standard-soy-and-wheat",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000500",
+      "kind": "food",
+      "identityKey": "cl1b-tamari-standard-soy-based",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000501",
+      "kind": "food",
+      "identityKey": "cl1b-distilled-vinegar-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000502",
+      "kind": "food",
+      "identityKey": "cl1b-red-wine-vinegar-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000503",
+      "kind": "food",
+      "identityKey": "cl1b-balsamic-vinegar-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000504",
+      "kind": "food",
+      "identityKey": "cl1b-cider-vinegar-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000505",
+      "kind": "food",
+      "identityKey": "cl1b-miso-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000506",
+      "kind": "food",
+      "identityKey": "cl1b-honey-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000507",
+      "kind": "food",
+      "identityKey": "cl1b-powdered-sugar-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000508",
+      "kind": "food",
+      "identityKey": "cl1b-maple-syrup-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000509",
+      "kind": "food",
+      "identityKey": "cl1b-molasses-standard-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000510",
+      "kind": "food",
+      "identityKey": "cl1b-lime-juice-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000511",
+      "kind": "food",
+      "identityKey": "cl1b-passion-fruit-juice-raw-purple",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000512",
+      "kind": "food",
+      "identityKey": "cl1b-passion-fruit-juice-raw-yellow",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000513",
+      "kind": "food",
+      "identityKey": "cl1b-mandarin-juice-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000514",
+      "kind": "food",
+      "identityKey": "cl1b-acerola-juice-raw-generic",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000515",
+      "kind": "food",
+      "identityKey": "cl1b-grapefruit-juice-raw-white",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000516",
+      "identityKey": "cl1b-rice-flour-standard-glutinous",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000517",
+      "identityKey": "cl1b-bell-pepper-raw-orange",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000518",
+      "identityKey": "cl1b-ground-chicken-raw-with-additives",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000519",
+      "identityKey": "cl1b-wild-rice-raw-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000520",
+      "identityKey": "cl1b-avocado-raw-hass-peeled",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000521",
+      "identityKey": "cl1b-rice-raw-black-unenriched",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000522",
+      "identityKey": "cl1b-rice-raw-red-unenriched-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000523",
+      "identityKey": "cl1b-bok-choy-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000524",
+      "identityKey": "cl1b-collard-greens-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000525",
+      "identityKey": "cl1b-fonio-raw-dry-grain",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000526",
+      "identityKey": "cl1b-tuna-standard-light-canned-in-water-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000527",
+      "identityKey": "cl1b-durian-standard-raw-or-frozen",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000528",
+      "identityKey": "cl1b-rambutan-standard-canned-in-syrup-drained",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000529",
+      "identityKey": "cl1b-mangosteen-standard-canned-in-syrup-drained",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000530",
+      "identityKey": "cl1b-date-standard-deglet-noor",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000531",
+      "identityKey": "cl1b-jicama-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000532",
+      "identityKey": "cl1b-chayote-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000533",
+      "identityKey": "cl1b-turnip-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000534",
+      "identityKey": "cl1b-wakame-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000535",
+      "identityKey": "cl1b-shallot-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000536",
+      "identityKey": "cl1b-kimchi-standard-cabbage",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000537",
+      "identityKey": "cl1b-beef-liver-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000538",
+      "identityKey": "cl1b-chicken-liver-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000539",
+      "identityKey": "cl1b-chicken-breast-raw-meat-and-skin-bone-removed",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000540",
+      "identityKey": "cl1b-ribeye-steak-raw-boneless-lip-off-lean-only-0-inch-fat-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000541",
+      "identityKey": "cl1b-ribeye-steak-raw-boneless-lip-off-lean-and-fat-0-inch-fat-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000542",
+      "identityKey": "cl1b-ground-bison-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000543",
+      "identityKey": "cl1b-rice-noodles-standard-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000544",
+      "identityKey": "cl1b-millet-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000545",
+      "identityKey": "cl1b-potato-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000546",
+      "identityKey": "cl1b-cornstarch-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000547",
+      "identityKey": "cl1b-gelatin-standard-dry-powder-unsweetened",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000548",
+      "identityKey": "cl1b-baking-powder-standard-double-acting-straight-phosphate",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000549",
+      "identityKey": "cl1b-baking-soda-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000550",
+      "identityKey": "cl1b-baker-s-yeast-standard-active-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000551",
+      "identityKey": "cl1b-baker-s-yeast-standard-compressed",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000552",
+      "identityKey": "cl1b-yeast-extract-spread-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000553",
+      "identityKey": "cl1b-salmon-standard-sockeye-canned-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000554",
+      "identityKey": "cl1b-tuna-standard-light-canned-in-oil-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000555",
+      "identityKey": "cl1b-tuna-standard-white-canned-in-water-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000556",
+      "identityKey": "cl1b-tuna-standard-white-canned-in-oil-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000557",
+      "identityKey": "cl1b-anchovy-standard-european-canned-in-oil-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000558",
+      "identityKey": "cl1b-sardine-standard-atlantic-canned-in-oil-drained-with-bone",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000559",
+      "identityKey": "cl1b-coconut-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
     }
   ],
   "legacyReservations": [
