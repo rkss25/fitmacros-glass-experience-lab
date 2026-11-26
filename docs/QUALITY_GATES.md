@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D DUPLICATE SOURCE GATE.** Preserve both rows and original code in review-only evidence; require full cross-sheet alignment and hold ambiguous mapped values, not deduplicate. Actual rerun pending.
+
 > **26 NOV 2026 — CL-1D SOURCE GATES.** [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md): exact 687 and historical digest; CoFID pinned source, 13 aligned data sheets, exact header/unit validation, null/zero markers, 37 review slots, no unsafe canonical carbohydrate or per100ml conversion, review database integrity. Publication gates remain separate.
 
 > **26 NOV 2026 — CL-1C SOURCE GATES PASS.** [Evidence](CURATED_LIBRARY_CL1C_2026_11_26.md): 27/27 tests, 687/687 selected, prior 559 exact, 12,688 historical definitions isolated from 687 FTS items, broad/explicit search and 84/84 regional retrieval, deterministic build and independent ZIP/DB integrity. CoFID inspection separate from ingestion. Actual migration, comprehensive coverage, native/package/device and full app/governance gates OPEN.

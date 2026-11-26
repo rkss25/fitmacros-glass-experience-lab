@@ -78,6 +78,7 @@ def read_workbook(path):
 def source_index(rows):
     result={}
     extras=[]
+    entries=[]
     for n,cells in sorted(rows.items()):
         if n<=3: continue
         code=cells.get("A","").strip()
@@ -86,8 +87,11 @@ def source_index(rows):
             continue
         if not CODE.fullmatch(code) or not cells.get("B","").strip():
             raise ValueError("Invalid food identifier or name at row "+str(n)+": "+repr(code))
-        if code in result: raise ValueError("Duplicate food code "+code)
-        result[code]=(n,cells)
+        entries.append((code,n,cells))
+    counts=Counter(code for code,_,_ in entries)
+    for code,n,cells in entries:
+        key=code+"@row"+str(n) if counts[code]>1 else code
+        result[key]=(n,cells)
     return result,extras
 
 def validate_alignment(sheets):
@@ -99,12 +103,14 @@ def validate_alignment(sheets):
     if len(indexes)!=13 or any(s not in indexes for s in SHEETS):
         raise ValueError("Expected 13 aligned source data sheets")
     base=indexes[SHEETS[0]]
-    if len(base)!=2886: raise ValueError("Unexpected pinned source identity count: "+str(len(base)))
+    counts=Counter(cells["A"].strip() for _,cells in base.values())
+    if len(counts)!=2886 or len(base)!=2887:
+        raise ValueError("Unexpected pinned source identity/row count: "+str((len(counts),len(base))))
     for name,index in indexes.items():
         if set(index)!=set(base): raise ValueError("Food code alignment mismatch "+name)
         for code,(n,cells) in index.items():
             bn,bc=base[code]
-            if n!=bn or cells.get("B","").strip()!=bc.get("B","").strip() or cells.get("D","").strip()!=bc.get("D","").strip():
+            if n!=bn or cells.get("A","").strip()!=bc.get("A","").strip() or cells.get("B","").strip()!=bc.get("B","").strip() or cells.get("D","").strip()!=bc.get("D","").strip():
                 raise ValueError("Food code row/name/group mismatch "+name+" "+code)
     return indexes,extras
 
@@ -136,6 +142,8 @@ def resolve_columns(sheets,policy,keys):
 
 def make_record(code,indexes,columns,policy,keys):
     n,base=indexes[SHEETS[0]][code]
+    source_code=base["A"].strip()
+    duplicate=code!=source_code
     group=base.get("D","").strip()
     if not re.fullmatch(r"[A-Z]{1,3}",group): raise ValueError("Unknown source group "+code+" "+group)
     basis="per100ml" if group.startswith("Q") else "per100g"
@@ -149,7 +157,9 @@ def make_record(code,indexes,columns,policy,keys):
             sheet,col,acronym,header=columns[key]
             raw=indexes[sheet][code][1].get(col,"")
             amount,status=parse_value(raw)
-            if basis!="per100g":
+            if duplicate:
+                amount=None;status="held-duplicate-source-code"
+            elif basis!="per100g":
                 amount=None;status="held-volume-basis"
             values[key]={"amount":amount,"status":status,"sheet":sheet,"cell":col+str(n),"sourceField":acronym,"sourceHeader":header,"raw":raw}
         else:
@@ -157,7 +167,7 @@ def make_record(code,indexes,columns,policy,keys):
             values[key]={"amount":None,"status":"held-definition" if hold.get("field") else "unavailable","reason":hold["reason"],"sourceField":hold.get("field")}
     edible,edible_status=parse_value(base.get("H",""))
     gravity,gravity_status=parse_value(base.get("I",""))
-    return {"datasetId":policy["datasetId"],"recordId":code,"sourceName":base["B"].strip(),"group":group,"basis":basis,"row":n,"description":base.get("C",""),"references":base.get("F",""),"footnote":base.get("G",""),"edibleProportion":{"raw":base.get("H",""),"amount":edible,"status":edible_status},"specificGravity":{"raw":base.get("I",""),"amount":gravity,"status":gravity_status},"nutrients":values,"sourceObservations":observations,"missingCore":[k for k in CORE if values[k]["amount"] is None],"portionCandidates":[],"publicationStatus":"review-only","publicationBlockers":["canonical carbohydrate definition unresolved","food-specific default portion evidence not supplied","identity/preparation and rights review required"]}
+    return {"datasetId":policy["datasetId"],"recordId":code,"sourceCode":source_code,"duplicateSourceCode":duplicate,"sourceName":base["B"].strip(),"group":group,"basis":basis,"row":n,"description":base.get("C",""),"references":base.get("F",""),"footnote":base.get("G",""),"edibleProportion":{"raw":base.get("H",""),"amount":edible,"status":edible_status},"specificGravity":{"raw":base.get("I",""),"amount":gravity,"status":gravity_status},"nutrients":values,"sourceObservations":observations,"missingCore":[k for k in CORE if values[k]["amount"] is None],"portionCandidates":[],"publicationStatus":"review-only","publicationBlockers":["canonical carbohydrate definition unresolved","food-specific default portion evidence not supplied","identity/preparation and rights review required"]+(["ambiguous repeated source code; no canonical mapping"] if duplicate else [])}
 
 def build_review(path,out,policy,keys):
     sheets=read_workbook(path)
@@ -186,14 +196,14 @@ def build_review(path,out,policy,keys):
         if db.execute("select count(*) from source_nutrient where nutrient_key='carbohydrates' and amount is not null").fetchone()[0]: raise ValueError("Unsafe carbohydrate mapping")
         db.commit()
         db.execute("vacuum")
-    inventory=[{k:r[k] for k in ("recordId","sourceName","group","basis","description","edibleProportion","specificGravity","missingCore","publicationStatus","publicationBlockers")} for r in records]
+    inventory=[{k:r[k] for k in ("recordId","sourceCode","duplicateSourceCode","sourceName","group","basis","description","edibleProportion","specificGravity","missingCore","publicationStatus","publicationBlockers")} for r in records]
     targets=[]
     for t in policy["targets"]:
         term=" "+norm(t)+" "
         matches=[{"recordId":r["recordId"],"name":r["sourceName"],"group":r["group"],"basis":r["basis"]} for r in records if term in " "+norm(r["sourceName"])+" "]
         targets.append({"target":t,"matches":matches,"status":"identity review required" if matches else "no source-name match"})
     coverage={k:dict(Counter(r["nutrients"][k]["status"] for r in records)) for k in keys}
-    report={"schemaVersion":1,"datasetId":policy["datasetId"],"workbookSha256":digest(path),"status":"normalized-review-only","recordCount":len(records),"dataSheetCount":len(indexes),"basisCounts":dict(Counter(r["basis"] for r in records)),"mappedFieldCount":len(columns),"heldOrUnavailableFieldCount":len(keys)-len(columns),"nutrientSlots":len(keys)*len(records),"coverage":coverage,"coreComplete":sum(not r["missingCore"] for r in records),"publishedFoods":0,"numericPositiveSpecificGravity":sum(r["specificGravity"]["amount"] is not None and r["specificGravity"]["amount"]>0 for r in records),"sourcePortions":0,"nonFoodRows":extras,"targetSearches":targets,"reviewDb":{"name":db_path.name,"bytes":db_path.stat().st_size,"sha256":digest(db_path)},"attribution":policy["attribution"],"guide":policy["guide"],"publicationGate":policy["publicationGate"]}
+    report={"schemaVersion":1,"datasetId":policy["datasetId"],"workbookSha256":digest(path),"status":"normalized-review-only","recordCount":len(records),"distinctSourceCodes":len(set(r["sourceCode"] for r in records)),"duplicateSourceRows":[{"recordId":r["recordId"],"sourceCode":r["sourceCode"],"name":r["sourceName"],"row":r["row"]} for r in records if r["duplicateSourceCode"]],"dataSheetCount":len(indexes),"basisCounts":dict(Counter(r["basis"] for r in records)),"mappedFieldCount":len(columns),"heldOrUnavailableFieldCount":len(keys)-len(columns),"nutrientSlots":len(keys)*len(records),"coverage":coverage,"coreComplete":sum(not r["missingCore"] for r in records),"publishedFoods":0,"numericPositiveSpecificGravity":sum(r["specificGravity"]["amount"] is not None and r["specificGravity"]["amount"]>0 for r in records),"sourcePortions":0,"nonFoodRows":extras,"targetSearches":targets,"reviewDb":{"name":db_path.name,"bytes":db_path.stat().st_size,"sha256":digest(db_path)},"attribution":policy["attribution"],"guide":policy["guide"],"publicationGate":policy["publicationGate"]}
     for name,data in [("cofid-review-report.json",report),("cofid-source-inventory.json",inventory)]:
         (out/name).write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+"\n",encoding="utf8")
     return report

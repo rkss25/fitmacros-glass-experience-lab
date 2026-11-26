@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CORRECTIVE.** Verify repeated-code quarantine and actual pinned source alignment, CNF receipt, and definition/portion/rights gates. No auto-merges or publication. See CL-1D evidence.
+
 > **26 NOV 2026 — CL-1D CONTINUATION.** Read [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md), CoFID review report/inventory and CNF receipt. Resolve compatible core and exact portion evidence plus identity/rights before international publication. Preserve 687 and 12,688 historical definitions; no CL-2 or installation yet.
 
 > **26 NOV 2026 — CL-1C VERIFIED CHECKPOINT.** [Evidence](CURATED_LIBRARY_CL1C_2026_11_26.md): 687 Foods, 27/27 tests, 559 exact preservation, 12,688 historical exact lookup and 84/84 regional retrieval. Next: CoFID verified workbook normalization/rights/identity/portion review, international and branded coverage, historical storage optimization and version-aware migration, native SQLite package/offline/device gates. Do not install or start CL-2 prematurely.
