@@ -41,12 +41,12 @@ jobs:
         run: python3 scripts/catalog/inspect-cnf.py
       - name: Normalize CNF and preserve exact embedded release guides
         run: python3 scripts/catalog/normalize-cnf.py
-      - name: Compile expanded Foods and verify frozen CL-1D and CL-1E identities
-        run: node scripts/catalog/build-curated-foods.mjs
       - name: Review official October 2026 USDA Branded Foods archive
         run: python3 scripts/catalog/inspect-branded.py
         if: always()
         timeout-minutes: 9
+      - name: Compile curated generic and explicit commercial Foods; verify frozen identities and GTINs
+        run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -192,6 +192,11 @@ def inspect():
                     raise ValueError("bounded branded acquisition exceeded")
                 h.update(block);fp.write(block)
         receipt.update(actualSha256=h.hexdigest(),bytes=size)
+        lock_path=pathlib.Path('catalog/commercial-approved-sources.json')
+        if lock_path.exists():
+            pinned=json.loads(lock_path.read_text(encoding='utf8'))['datasets'][0]
+            if pinned['url']!=URL or pinned['sha256']!=h.hexdigest() or pinned['bytes']!=size:
+                raise ValueError('Pinned branded archive mismatch')
         candidates=[]
         all_codes=collections.Counter()
         counts=collections.Counter()

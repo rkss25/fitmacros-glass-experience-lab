@@ -9,7 +9,7 @@ const unit=u=>String(u??'').trim().toLowerCase().replace(/[µμ]/g,'u');
 const numeric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
 const nameMatches={1106:/retinol activity equivalents|\brae\b/i,1190:/\bdfe\b|dietary folate equivalents/i,1114:/vitamin d.*d2.*d3/i,1005:/carbohydrate,? by difference/i,2047:/atwater general factor/i,2048:/atwater specific factor/i,1008:/^energy$/i,1063:/^sugars, total$/i,2000:/^total sugars$/i};
 export function normalizeFood(raw,source){
- if(!roots.has(source.root)||!Number.isSafeInteger(raw.fdcId)||raw.fdcId<=0||typeof raw.description!=='string'||!raw.description.trim()||!Array.isArray(raw.foodNutrients))throw Error('Invalid USDA food record');
+ if(!(roots.has(source.root)||source.root==='BrandedFoods')||!Number.isSafeInteger(raw.fdcId)||raw.fdcId<=0||typeof raw.description!=='string'||!raw.description.trim()||!Array.isArray(raw.foodNutrients))throw Error('Invalid USDA food record');
  const index=new Map();
  for(const item of raw.foodNutrients){const id=item?.nutrient?.id;if(!Number.isSafeInteger(id))continue;const rows=index.get(id)??[];rows.push(item);index.set(id,rows);}
  const issues=[],nutrients={};

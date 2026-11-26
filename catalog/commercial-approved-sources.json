@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "datasets": [
+    {
+      "id": "usda-branded-2026-10",
+      "root": "BrandedFoods",
+      "release": "October 2026",
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_json_2026-10-29.zip",
+      "sha256": "149e0bce3477e90953d90b65b1af69b16407bfadc86926a9f4e16ba7dc227f4e",
+      "bytes": 195941393,
+      "rights": "USDA FoodData Central public domain / CC0",
+      "attribution": "USDA FoodData Central",
+      "publicationLabel": "USDA Branded Foods · October 2026 · US market",
+      "documentation": "https://fdc.nal.usda.gov/GBFPD_Documentation/",
+      "evidenceRun": 45878362525,
+      "evidenceArtifact": 15146356624
+    }
+  ]
+}

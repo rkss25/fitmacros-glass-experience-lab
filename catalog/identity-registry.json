@@ -7854,6 +7854,1084 @@
       "identityKey": "cl1-continuation-sardine-oil",
       "status": "reserved",
       "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001123",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-759418",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001124",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-610432",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001125",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-757550",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001126",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-757616",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001127",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-757652",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001128",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-757664",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001129",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-758952",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001130",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-759408",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001131",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-759912",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001132",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-760078",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001133",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-760218",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001134",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-761410",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001135",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-768848",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001136",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-771460",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001137",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-771516",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001138",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2337915",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001139",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2428384",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001140",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2428382",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001141",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2430705",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001142",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2279543",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001143",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2126174",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001144",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2089027",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001145",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2126056",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001146",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2135414",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001147",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2108282",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001148",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2467630",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001149",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2471135",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001150",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2125210",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001151",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2125212",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001152",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2153489",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001153",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2474320",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001154",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2121949",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001155",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2412054",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001156",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2140211",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001157",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2413099",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001158",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2125100",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001159",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2412055",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001160",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2107412",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001161",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2422401",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001162",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2140177",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001163",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2140890",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001164",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2125233",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001165",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2755475",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001166",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2755579",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001167",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2755650",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001168",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2755837",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001169",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756137",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001170",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756285",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001171",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756518",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001172",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756569",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001173",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756622",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001174",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756652",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001175",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756670",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001176",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756677",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001177",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756776",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001178",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756803",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001179",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756859",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001180",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757176",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001181",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757265",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001182",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757438",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001183",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757738",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001184",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757761",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001185",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757898",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001186",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2755483",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001187",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756513",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001188",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756717",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001189",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756927",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001190",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756936",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001191",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2757146",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001192",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2756264",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001193",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077109",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001194",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2489650",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001195",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2014471",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001196",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2069205",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001197",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077227",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001198",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2076995",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001199",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077068",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001200",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077092",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001201",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2017618",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001202",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2490095",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001203",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2439295",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001204",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2488070",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001205",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2439310",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001206",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2490088",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001207",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2489300",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001208",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2437398",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001209",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2439320",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001210",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2116877",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001211",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2439298",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001212",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1871740",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001213",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031940",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001214",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2017541",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001215",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2023248",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001216",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2269666",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001217",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2372975",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001218",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2079648",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001219",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2117312",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001220",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1592737",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001221",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1592758",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001222",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1624853",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001223",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1633658",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001224",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1665973",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001225",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2088784",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001226",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2214117",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001227",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2268400",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001228",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1856663",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001229",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2172011",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001230",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2073310",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001231",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2455539",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001232",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1921382",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001233",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1921374",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001234",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2011525",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001235",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1862635",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001236",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1856984",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001237",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2469420",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001238",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2469421",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001239",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2469422",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001240",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2469423",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001241",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2471684",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001242",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2016666",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001243",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2019806",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001244",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2029163",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001245",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077664",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001246",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077709",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001247",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077710",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001248",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2442059",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001249",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2012903",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001250",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2010569",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001251",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-1849736",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001252",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2019808",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001253",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2017764",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001254",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2022905",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001255",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2471384",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001256",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2077691",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001257",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2327466",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001258",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2063545",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001259",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2063546",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001260",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2089861",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001261",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2091768",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001262",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2390825",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001263",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2390828",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001264",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2390512",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001265",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2390851",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001266",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2396370",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001267",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-397874",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001268",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-397909",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001269",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-397991",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001270",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-402156",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001271",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031180",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001272",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031189",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001273",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031201",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001274",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031202",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001275",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2031231",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_food_001276",
+      "kind": "food",
+      "identityKey": "commercial-usda-branded-2026-10-2288439",
+      "status": "reserved",
+      "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
     }
   ],
   "legacyReservations": [

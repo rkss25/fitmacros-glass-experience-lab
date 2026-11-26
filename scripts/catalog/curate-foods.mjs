@@ -75,6 +75,7 @@ export function populateFoodMaster(db,selected,{lock,taxonomy}){
  const nutrient=db.prepare('insert into nutrients values (?,?,?,?,?,?,?)');
  const portion=db.prepare('insert into portions values (?,?,?,?,?,?)');
  const publication=db.prepare('insert into entity_publication(entity_id,source_label,source_url,dataset_id,record_id,fat_content,quantity_grams,quantity_evidence) values (?,?,?,?,?,?,?,?)');
+ const barcode=db.prepare('insert into barcodes values (?,?,?)');
  const readable=s=>s.replaceAll('_',' ');
  db.exec('begin');
  try{
@@ -88,6 +89,7 @@ export function populateFoodMaster(db,selected,{lock,taxonomy}){
   record.run(s.datasetId,s.recordId,s.description);
   entity.run(f.id,'food',f.name,f.category,f.identityKey,f.preparation??null,f.variety??null,f.component??null,f.brand??null,'active');
   link.run(f.id,s.datasetId,s.recordId);
+  if(s.commercial)barcode.run(s.commercial.gtin,f.id,JSON.stringify(s.commercial));
   const seen=new Set();
   for(const a of [...f.aliases].sort()){const key=normalizeText(a);if(seen.has(key))continue;seen.add(key);alias.run(f.id,a,'en');}
   for(const [key,n] of Object.entries(s.nutrients))nutrient.run(f.id,key,n.amount,n.method,s.datasetId,s.recordId,JSON.stringify({basis:s.basis,reason:n.reason??null,observations:n.evidence}));
