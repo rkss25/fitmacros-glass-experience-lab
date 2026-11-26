@@ -4,7 +4,8 @@ import {Mic,Plus,ScanBarcode,Search,Sparkles,Star,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useDemo} from '../data/demo';
-import {foodCatalog} from '../data/catalog';
+import {useCatalog,referencedCatalogFoods,uniqueFoods,searchCatalogPages} from '../data/catalogAccess';
+import {savedEntryCatalogId} from '../domain/catalogReference';
 import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
 import {favoriteFoods,hasLogFoodSearchResults,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
@@ -141,25 +142,43 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const cameraDidDismiss=()=>{
   if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
  };
+ const catalog=useCatalog();
  // Keep Personal Food, Recipe and Meal identities distinct at the source.
  const userFoods=useMemo(()=>state.userFoods??[],[state.userFoods]);
+ const referenceFoods=useMemo(()=>catalog.curated?referencedCatalogFoods(catalog,state.userCollections??[]):catalog.demoFoods(),[catalog,state.userCollections]);
+ const publishedRecipes=useMemo(()=>referenceFoods.filter(f=>('catalogKind' in f)&&f.catalogKind==='recipe'),[referenceFoods]);
  const collectionFoods=useMemo(()=>(state.userCollections??[]).map(collection=>({
   kind:collection.kind,
-  food:collectionAsFood(collection,[...userFoods,...foodCatalog],state.userCollections??[])
+  food:collectionAsFood(collection,[...userFoods,...referenceFoods],state.userCollections??[],publishedRecipes)
  })).filter((row):row is {kind:'recipe'|'meal';food:Food}=>row.food!==null),
- [userFoods,state.userCollections]);
+ [userFoods,state.userCollections,referenceFoods,publishedRecipes]);
  const recipeFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='recipe').map(row=>row.food),[collectionFoods]);
  const mealFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='meal').map(row=>row.food),[collectionFoods]);
- const allFoods=useMemo(()=>[...userFoods,...recipeFoods,...mealFoods,...foodCatalog],
-  [userFoods,recipeFoods,mealFoods]);
- const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods),[state.entries,allFoods]);
- const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods).slice(0,4),
-  [state.favoriteFoodIds,allFoods]);
+ const personalFoods=useMemo(()=>[...userFoods,...recipeFoods,...mealFoods],[userFoods,recipeFoods,mealFoods]);
+ const savedFoods=useMemo(()=>{
+  if(!catalog.curated)return catalog.demoFoods();
+  const ids=new Set([...(state.favoriteFoodIds??[]),...state.entries.filter(e=>!e.id.startsWith('demo-history-')&&!e.id.startsWith('seed-')).map(e=>savedEntryCatalogId(e,true))]);
+  return [...ids].flatMap(id=>{const f=catalog.detail(id);return f?[f]:[]});
+ },[catalog,state.favoriteFoodIds,state.entries]);
+ const allFoods=useMemo(()=>uniqueFoods([...personalFoods,...savedFoods]),[personalFoods,savedFoods]);
+ const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods,catalog.curated),[state.entries,allFoods,catalog]);
+ const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods).slice(0,4),[state.favoriteFoodIds,allFoods]);
+ const indexedSearch=useCallback((term:string,limit:number)=>catalog.search(term,{limit}),[catalog]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,
-  state.entries.slice(-20).reverse().map(e=>e.foodId),meal).slice(0,4),
-  [allFoods,meal,state.entries]);
- const sections=useMemo(()=>logFoodSearchSections(query,foodCatalog,userFoods,
-  recipeFoods,mealFoods,recentRows),[query,userFoods,recipeFoods,mealFoods,recentRows]);
+  state.entries.slice(-20).reverse().map(e=>savedEntryCatalogId(e,catalog.curated)),meal,catalog.curated?indexedSearch:undefined).slice(0,4),
+  [allFoods,meal,state.entries,catalog,indexedSearch]);
+ const sections=useMemo(()=>{
+  const base=logFoodSearchSections(query,catalog.curated?[]:catalog.demoFoods(),userFoods,recipeFoods,mealFoods,recentRows);
+  if(!catalog.curated||!query.trim())return base;
+  return base.map(section=>{
+   const kind=section.key==='topResults'?'food':section.key==='recipes'?'recipe':section.key==='meals'?'meal':null;
+   if(!kind)return section;
+   const limit=expanded[section.key]?500:section.initialCount+1;
+   const indexed=searchCatalogPages(catalog,query,kind,limit).map(food=>({food}));
+   const seen=new Set(section.items.map(i=>i.food.id));
+   return {...section,items:[...section.items,...indexed.filter(i=>!seen.has(i.food.id))]};
+  });
+ },[query,userFoods,recipeFoods,mealFoods,recentRows,catalog,expanded]);
  const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
  // Centered no-results content owns routine search misses; keep actual errors.
  const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty);
@@ -250,7 +269,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const interpret=()=>{
   if(!query.trim())return;
-  const result=libraryInterpret(query,allFoods);
+  const result=libraryInterpret(query,catalog.curated?personalFoods:allFoods,catalog.curated?indexedSearch:undefined);
   if(result.status==='matched'){
    enterReview(result.items,result.items.map(v=>numberText(gramsToMeasured(v.grams,
     foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');
@@ -551,17 +570,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    onModeChange={value=>{if(nativeIos)setMessage('');setScreen(value);}} onMessage={setMessage}
    feedback={nativeIos?message:''}
    barcode={barcode} onBarcodeChange={setBarcode}
-   onBarcodeLookup={()=>{const found=findByBarcode(allFoods,barcode);
+   onBarcodeLookup={()=>{const found=catalog.barcode(barcode)??findByBarcode(userFoods,barcode);
     if(found)select(found,true);else setMessage('No verified barcode match in this demo.');}}
    onPhoto={()=>setMessage('Photo captured. AI image nutrition analysis is not connected; use Search or Manual to log this meal.')}
-   onBarcode={code=>{setBarcode(code);const found=findByBarcode(allFoods,code);
+   onBarcode={code=>{setBarcode(code);const found=catalog.barcode(code)??findByBarcode(userFoods,code);
     if(found)select(found,true);else setMessage('Barcode '+code+' is not in the verified offline library.');}}/>
   <VoiceRecorderModal visible={voiceOpen&&open&&(!nativeIos||voicePhase==='presented')}
    onShown={nativeIos?startVoice:undefined} onDismissComplete={nativeIos?voiceDidDismiss:undefined}
    listening={listening} transcript={voiceText}
    error={message.startsWith('Microphone')||message.startsWith('This browser')||message.startsWith('Voice transcription')?message:''}
    onRestart={startVoice} onClose={closeVoice} onUse={()=>{
-    closeVoice();const transcript=voiceText.trim();setQuery(transcript);const resolution=libraryInterpret(transcript,allFoods);
+    closeVoice();const transcript=voiceText.trim();setQuery(transcript);const resolution=libraryInterpret(transcript,catalog.curated?personalFoods:allFoods,catalog.curated?indexedSearch:undefined);
     if(resolution.status==='matched'){
      enterReview(resolution.items,resolution.items.map(v=>numberText(gramsToMeasured(v.grams,
       foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');

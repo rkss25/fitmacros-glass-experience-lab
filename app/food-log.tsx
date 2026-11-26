@@ -4,8 +4,10 @@ import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
 import {ActivityIndicator,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
-import {foodCatalog,bundledFoodCount} from '../src/data/catalog';
-import {dateKey,findByBarcode,makeEntry,makeNutrients,searchFoods} from '../src/domain/logic';
+import {useCatalog,searchCatalogPages,uniqueFoods} from '../src/data/catalogAccess';
+import {catalogSnapshot} from '../src/domain/catalogReference';
+import {suggestedFoods} from '../src/domain/smartLog';
+import {dateKey,makeEntry,makeNutrients} from '../src/domain/logic';
 import {defaultLogAmount,entryReferenceAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
@@ -41,8 +43,10 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const {state,updateEntry,deleteEntry}=useDemo();
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
- const initialFood=foodCatalog.find(f=>f.id===(initialEntry?.foodId??foodId))??null;
+ const catalog=useCatalog();
+ const initialFood=foodId?catalog.detail(foodId):null;
  const savedSnapshot:Food|null=initialEntry?{
+  ...catalogSnapshot(initialEntry),
   id:initialEntry.foodId,name:initialEntry.foodName,subtitle:'Logged snapshot',source:'Saved food snapshot',
   servingGrams:initialEntry.servingGrams,quantityGrams:initialEntry.quantityGrams,
   measureUnit:loggedMeasureUnit(initialEntry),gramsPerMl:initialEntry.gramsPerMl,
@@ -72,10 +76,12 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const dirtySelection=Boolean(selected&&(!unchanged||
   meal!==(editing?.meal??mealParam??'Breakfast')||selectedDay!==(editing?.date??today)));
  const results=useMemo(()=>{
-  if(mode==='barcode')return barcodeAsked?[findByBarcode(foodCatalog,barcode)].filter((f):f is Food=>Boolean(f)):[];
-  const batch=searchFoods(foodCatalog,query,Math.max(80,limit));
-  return batch.filter(f=>filter==='All'||(filter==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));
- },[barcode,barcodeAsked,filter,limit,mode,query]);
+  if(mode==='barcode'){const found=barcodeAsked?catalog.barcode(barcode):null;return found?[found]:[];}
+  if(!catalog.curated){const batch=catalog.search(query,{limit:Math.max(80,limit)});return batch.filter(f=>filter==='All'||(filter==='Prepared dishes'?f.source.includes('FNDDS'):!f.source.includes('FNDDS')));}
+  if(!query.trim())return suggestedFoods([],[],meal,(term,n)=>catalog.search(term,{kind:filter==='Ingredients'?'food':filter==='Prepared dishes'?'recipe':null,limit:n}));
+  if(filter==='Prepared dishes')return uniqueFoods([...searchCatalogPages(catalog,query,'recipe',Math.min(500,limit+1)),...searchCatalogPages(catalog,query,'meal',Math.min(500,limit+1))]);
+  return searchCatalogPages(catalog,query,filter==='Ingredients'?'food':null,Math.min(500,limit+1));
+ },[barcode,barcodeAsked,filter,limit,mode,query,catalog,meal]);
  const shown=results.slice(0,limit);
  function choose(food:Food){setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
   setSelectedDay(today);setConfirmDelete(false);setFormError('');}
@@ -128,7 +134,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
    <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>
     {mode==='barcode'?'Barcode match':query?'Search results':'Suggested foods'}
    </Text>
-   {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{bundledFoodCount.toLocaleString()} offline USDA foods</Text>}
+   {mode==='search'&&<Text style={{fontSize:12,color:'#8A968F'}}>{catalog.count.toLocaleString()} {catalog.curated?'offline curated items':'offline USDA foods'}</Text>}
   </View>
   <View style={{...flatCardSurface,borderRadius:20,overflow:'hidden',paddingHorizontal:15}}>
    {shown.map((food,index)=><MatteAction grouped kind="row" feedback="darken" key={food.id} testID={'food-'+food.id}

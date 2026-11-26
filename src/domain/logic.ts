@@ -1,4 +1,5 @@
 import { defaultLogAmount,resolveServingGrams } from './servingAmount';
+import {catalogSnapshot} from './catalogReference';
 import {scaleComposition} from './personalLibrary';
 import {nutrientDisplayLabel} from './nutrientLabels';
 import { nutrientKeys, type Activity, type Food, type LogEntry, type Meal, type Nutrients, type Profile, type Targets, type WidgetMetric } from './types';
@@ -21,7 +22,7 @@ export function makeEntry(food: Food, grams: number, meal: Meal, day: string, id
   return {id,foodId:food.id,foodName:food.name,date:day,meal,grams,nutrients:makeNutrients(food,grams),createdAt,
     servingGrams:resolveServingGrams(food.quantityGrams??food.servingGrams),
     quantityGrams:food.quantityGrams,measureUnit:food.measureUnit??'g',
-    gramsPerMl:food.gramsPerMl,referenceAmount:defaultLogAmount(food),
+    gramsPerMl:food.gramsPerMl,referenceAmount:defaultLogAmount(food),...catalogSnapshot(food),
     ...(food.composition?.length?{composition:scaleComposition(food.composition,1)}:{})};
 }
 export function normalizeBarcode(value: string): string {

@@ -1,3 +1,4 @@
+import type {CatalogFood} from './catalogReference';
 import {nutrientKeys,type Food,type FoodCompositionItem,type NutrientKey} from './types';
 
 /** Personal Foods and reference ingredients are building blocks, not FNDDS
@@ -5,8 +6,7 @@ import {nutrientKeys,type Food,type FoodCompositionItem,type NutrientKey} from '
  * SR Legacy may include prepared staples usable as ingredients (e.g. rice).
  */
 export function ingredientReferenceFoods(foods:readonly Food[]):Food[]{
- return foods.filter(food=>food.source==='Personal food'||food.curated===true||
-  food.source.startsWith('USDA SR Legacy'));
+ return foods.filter(food=>{const kind=(food as CatalogFood).catalogKind;return (!kind||kind==='food')&&(food.source==='Personal food'||food.curated===true||food.source.startsWith('USDA SR Legacy'));});
 }
 
 export type LibraryKind='recipe'|'meal';
@@ -28,10 +28,11 @@ export function scaleComposition(items:readonly FoodCompositionItem[],factor:num
  * nested mutable copy, and meals cannot reference other meals. No unknown values
  * are replaced by zero. Callers snapshot derived nutrients when logging food. */
 export function collectionAsFood(collection:LibraryCollection,foods:readonly Food[],
- collections:readonly LibraryCollection[]=[]):Food|null{
+ collections:readonly LibraryCollection[]=[],catalogRecipes:readonly Food[]=[]):Food|null{
  if(!collection.ingredients.length||!collection.name.trim())return null;
  const lookup=new Map(foods.map(food=>[food.id,food]));
  const recipes=new Map(collections.filter(item=>item.kind==='recipe').map(item=>[item.id,item]));
+ const published=new Map(catalogRecipes.filter(f=>(f as CatalogFood).catalogKind==='recipe').map(f=>[f.id,f]));
  const parts:{food:Food;grams:number}[]=[];
  let total=0;
  for(const part of collection.ingredients){
@@ -40,10 +41,10 @@ export function collectionAsFood(collection:LibraryCollection,foods:readonly Foo
   if(typeof part.recipeId==='string'){
    if(collection.kind!=='meal'||part.recipeId===collection.id)return null;
    const recipe=recipes.get(part.recipeId);
-   food=recipe?collectionAsFood(recipe,foods):null;
+   food=recipe?collectionAsFood(recipe,foods):published.get(part.recipeId);
   }else if(typeof part.foodId==='string')food=lookup.get(part.foodId);
   else return null;
-  if(!food)return null;
+  if(!food||typeof part.foodId==='string'&&((food as CatalogFood).catalogKind==='recipe'||(food as CatalogFood).catalogKind==='meal'))return null;
   parts.push({food,grams:part.grams});
   total+=part.grams;
  }

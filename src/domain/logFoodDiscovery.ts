@@ -1,4 +1,5 @@
 import type {Food,LogEntry,Meal} from './types';
+import {savedEntryCatalogId} from './catalogReference';
 import {searchFoods} from './logic';
 
 /** Pure source-aware list model for the ONE two-page Log Food experience.
@@ -13,16 +14,17 @@ export const LOG_FOOD_SECTION_CAPS={
  previouslyLogged:4,topResults:8,foods:4,recipes:4,meals:4
 } as const;
 
-export function recentLoggedFoods(entries:readonly LogEntry[],foods:readonly Food[]):LogFoodResult[]{
+export function recentLoggedFoods(entries:readonly LogEntry[],foods:readonly Food[],curated=false):LogFoodResult[]{
  const lookup=new Map(foods.map(food=>[food.id,food]));
  const seen=new Set<string>();
  // Demo history and built-in seed rows are not actual user logging events.
  // The persisted Log Food and Manual Entry flows create ordinary log IDs.
  return entries.filter(entry=>!entry.id.startsWith('demo-history-')&&
   !entry.id.startsWith('seed-')).sort((a,b)=>b.createdAt-a.createdAt).flatMap(entry=>{
-  if(seen.has(entry.foodId))return [];
-  seen.add(entry.foodId);
-  const food=lookup.get(entry.foodId);
+  const id=savedEntryCatalogId(entry,curated);
+  if(seen.has(id))return [];
+  seen.add(id);
+  const food=lookup.get(id);
   return food?[{food,loggedEntry:entry}]:[];
  });
 }

@@ -2,14 +2,14 @@ import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from '
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food,Targets} from '../domain/types';
-import {foodCatalog} from './catalog';
+import {useCatalog,type CatalogAccess} from './catalogAccess';
+import {migrateCatalogReferences} from '../domain/catalogReference';
 import type {LibraryCollection} from '../domain/personalLibrary';
 import {generateDemoHistory} from './demoHistory';
 import {upsertStoredEntries,visibleDiaryEntries} from './diaryEntries';
 import {defaultGoalMetrics,defaultInsightMetrics,normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
 
 const KEY='fitmacros-lab-demo-v1';
-const history=generateDemoHistory(dateKey(),foodCatalog);
 // Backward-compatible exports for older source readers. Screen-specific presets are canonical.
 export const mandatoryGoals=defaultGoalMetrics;
 export const defaultMetrics=defaultInsightMetrics;
@@ -23,7 +23,8 @@ export const demoProfile: Profile = {
  name:'Demo User',email:'demo@fitmacros.app',verifiedInDemo:true,birthday:'1994-05-14',bmrCalculationSex:'female',
  heightCm:165,weightKg:67.5,activity:'moderate',goal:'maintain',targetWeightKg:67.5,weeklyPaceFraction:0
 };
-function initialState():DemoState {
+function initialState(catalog:CatalogAccess):DemoState {
+ const foodCatalog=catalog.demoFoods();
  const today=dateKey();
  return {mode:'welcome',profile:{...demoProfile},targets:[estimateTargets(demoProfile,today)],
    goalsWidgets:[...defaultGoalMetrics],userFoods:[],userCollections:[],favoriteFoodIds:[],entries:[makeEntry(foodCatalog[0]!,118,'Breakfast',today,'seed-banana',1),
@@ -47,7 +48,10 @@ type DemoContextValue={
 };
 const Context=createContext<DemoContextValue|null>(null);
 export function DemoProvider({children}:{children:React.ReactNode}) {
- const [state,setState]=useState<DemoState>(initialState);
+ const catalog=useCatalog();
+ const history=useMemo(()=>generateDemoHistory(dateKey(),catalog.demoFoods()),[catalog]);
+ const newState=()=>catalog.curated?migrateCatalogReferences(initialState(catalog)):initialState(catalog);
+ const [state,setState]=useState<DemoState>(newState);
  const [hydrated,setHydrated]=useState(false);
  const [storageError,setStorageError]=useState<string|null>(null);
  const saveChain=useRef(Promise.resolve());
@@ -64,17 +68,17 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
       parsed.userCollections??=[];
       parsed.favoriteFoodIds=Array.isArray(parsed.favoriteFoodIds)?
        [...new Set(parsed.favoriteFoodIds.filter((id:unknown):id is string=>typeof id==='string'))]:[];
-      setState(parsed);
+      setState(catalog.curated?migrateCatalogReferences(parsed):parsed);
     }
   }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
  }).catch(()=>{if(live)setStorageError('Local storage is unavailable. Changes may not survive restart.');})
- .finally(()=>{if(live)setHydrated(true)});return()=>{live=false};},[]);
+ .finally(()=>{if(live)setHydrated(true)});return()=>{live=false};},[catalog]);
  useEffect(()=>{if(!hydrated)return;
   saveChain.current=saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(state)))
    .then(()=>setStorageError(null)).catch(()=>setStorageError('Could not save demo changes on this device.'));
  },[state,hydrated]);
  const update=(f:(s:DemoState)=>DemoState)=>setState(s=>f(s));
- const combined=useMemo(()=>({...state,entries:visibleDiaryEntries(state,history)}),[state]);
+ const combined=useMemo(()=>({...state,entries:visibleDiaryEntries(state,history)}),[state,history]);
  /** The one durable diary-edit owner: new records, existing records and generated
   * historical records all upsert by ID. Never acknowledge a failed storage write.
   * Serializing after prior state saves prevents an older hydration write overtaking it. */
@@ -96,7 +100,7 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   finishOnboarding:profile=>update(s=>{const day=dateKey();const proposed=estimateTargets(profile,day);
    const existing=s.targets.filter(t=>t.effectiveDate!==day);
    return {...s,mode:'active',profile,targets:[...existing,proposed]};}),
-  reset:()=>setState(initialState()),
+  reset:()=>setState(newState()),
   updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
   updateGoals:(profile,targets)=>update(s=>{const d=dateKey();

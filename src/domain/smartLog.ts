@@ -20,7 +20,7 @@ export function parseQuantity(text:string){
  }
  return {query:normalized,grams:100,explicit:false,count:undefined};
 }
-export function libraryInterpret(description:string,foods:Food[]):{
+export function libraryInterpret(description:string,foods:Food[],indexedSearch?:(query:string,limit:number)=>Food[]):{
  status:'matched'|'ambiguous'|'complex'|'empty';items:ResolvedFood[];alternatives:Food[];
 }{
  const input=description.trim().toLowerCase();
@@ -28,6 +28,12 @@ export function libraryInterpret(description:string,foods:Food[]):{
  if(input.length>110||/\b(because|prepared|mixed|cooked with|recipe|ingredients|homemade)\b/.test(input)){
   return {status:'complex',items:[],alternatives:[]};
  }
+ const search=(query:string,limit:number)=>{
+  const seen=new Set<string>();return [...searchFoods(foods,query,limit),...(indexedSearch?.(query,limit)??[])].filter(f=>!seen.has(f.id)&&!!seen.add(f.id)).slice(0,limit);
+ };
+ // Exact assembled meal/recipe names containing 'and' are a single catalog item.
+ const whole=indexedSearch?.(input,8).find(f=>f.name.toLowerCase()===input);
+ if(whole){const grams=measuredToGrams(defaultLogAmount(whole),foodMeasureUnit(whole),whole.gramsPerMl);if(Number.isFinite(grams)&&grams>0)return {status:'matched',items:[{food:whole,grams,source:'library',phrase:input}],alternatives:[]};}
  const parts=input.split(/\s+(?:and|plus)\s+|,\s*/).map(p=>p.trim()).filter(Boolean);
  if(parts.length>4)return {status:'complex',items:[],alternatives:[]};
  const items:ResolvedFood[]=[];
@@ -35,7 +41,7 @@ export function libraryInterpret(description:string,foods:Food[]):{
  for(const part of parts){
   const parsed=parseQuantity(part);
   const query=parsed.query.replace(/^(?:of|a|an|some)\s+/,'').replace(/\s+(?:please|today)$/,'').trim();
-  const matches=searchFoods(foods,query,15);
+  const matches=search(query,15);
   if(!matches.length)return {status:'complex',items:[],alternatives:[]};
   const words=query.split(/\s+/).filter(w=>!stop.has(w));
   const exact=matches.find(f=>f.name.toLowerCase()===query||f.name.toLowerCase()===query.replace(/s$/,''));
@@ -49,10 +55,10 @@ export function libraryInterpret(description:string,foods:Food[]):{
   if(!Number.isFinite(grams)||grams<=0)return {status:'complex',items:[],alternatives:[]};
   items.push({food,grams,source:'library',phrase:part});
  }
- if(ambiguous.length||!items.length)return {status:'ambiguous',items:[],alternatives:ambiguous.length?ambiguous:searchFoods(foods,input,8)};
+ if(ambiguous.length||!items.length)return {status:'ambiguous',items:[],alternatives:ambiguous.length?ambiguous:search(input,8)};
  return {status:'matched',items,alternatives:[]};
 }
-export function suggestedFoods(foods:Food[],recent:string[],meal:string):Food[]{
+export function suggestedFoods(foods:Food[],recent:string[],meal:string,indexedSearch?:(query:string,limit:number)=>Food[]):Food[]{
  const mealTerms:Record<string,string[]>={
   Breakfast:['egg','banana','oat','coffee','bread','milk'],
   Lunch:['chicken','rice','salad','apple','pasta','water'],
@@ -62,7 +68,7 @@ export function suggestedFoods(foods:Food[],recent:string[],meal:string):Food[]{
  const names=[...recent,...(mealTerms[meal]??mealTerms.Breakfast??[])];
  const result:Food[]=[];
  for(const term of names){
-  const match=foods.find(f=>f.id===term)??searchFoods(foods,term,6)[0];
+  const match=foods.find(f=>f.id===term)??searchFoods(foods,term,6)[0]??indexedSearch?.(term,6)[0];
   if(match&&!result.some(f=>f.id===match.id))result.push(match);
   if(result.length===6)break;
  }

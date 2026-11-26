@@ -1,7 +1,10 @@
 import React,{useMemo,useState} from 'react';
 import {Text,TextInput,View} from 'react-native';
 import {ChevronLeft,Plus,Search,Trash2,X} from 'lucide-react-native';
-import {foodCatalog} from '../data/catalog';
+import {useCatalog,referencedCatalogFoods,uniqueFoods} from '../data/catalogAccess';
+import type {CatalogFood} from '../domain/catalogReference';
+import {defaultLogAmount,foodMeasureUnit,measuredToGrams} from '../domain/servingAmount';
+import {suggestedFoods} from '../domain/smartLog';
 import type {Food,NutrientKey} from '../domain/types';
 import {collectionAsFood,ingredientReferenceFoods,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
 import {searchFoods} from '../domain/logic';
@@ -40,20 +43,31 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  const [weightInputs,setWeightInputs]=useState<Record<number,string>>({});
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [deleting,setDeleting]=useState(false),[error,setError]=useState('');
- const rawSources=useMemo(()=>ingredientReferenceFoods([...foods,...foodCatalog]),[foods]);
+ const catalog=useCatalog();
+ const refs=useMemo(()=>catalog.curated?referencedCatalogFoods(catalog,collections,parts):catalog.demoFoods(),[catalog,collections,parts]);
+ const publishedRecipes=useMemo(()=>refs.filter(f=>(f as CatalogFood).catalogKind==='recipe'),[refs]);
+ // Existing saved references remain resolvable even when an old source is excluded from new searches.
+ const rawSources=useMemo(()=>uniqueFoods([...foods,...refs.filter(f=>(f as CatalogFood).catalogKind!=='recipe'&&(f as CatalogFood).catalogKind!=='meal')]),[foods,refs]);
  const recipeOptions=useMemo(()=>collections.filter(item=>item.kind==='recipe').flatMap(recipe=>{
   const prepared=collectionAsFood(recipe,rawSources);
   return prepared?[prepared]:[];
  }),[collections,rawSources]);
- const sources=useMemo(()=>type==='meal'?[...recipeOptions,...rawSources]:rawSources,[type,recipeOptions,rawSources]);
- const results=useMemo(()=>type==='meal'&&!query.trim()? 
-  [...recipeOptions,...searchFoods(rawSources,query,40)].slice(0,40):
-  searchFoods(sources,query,40),[type,query,recipeOptions,rawSources,sources]);
+ const sources=useMemo(()=>type==='meal'?[...recipeOptions,...publishedRecipes,...rawSources]:rawSources,[type,recipeOptions,publishedRecipes,rawSources]);
+ const results=useMemo(()=>{
+  if(!catalog.curated){
+   const ingredients=ingredientReferenceFoods(rawSources);
+   return type==='meal'&&!query.trim()?[...recipeOptions,...searchFoods(ingredients,query,40)].slice(0,40):searchFoods(type==='meal'?[...recipeOptions,...ingredients]:ingredients,query,40);
+  }
+  const personal=ingredientReferenceFoods(foods);
+  const own=type==='meal'?[...recipeOptions,...personal]:personal;
+  if(!query.trim())return uniqueFoods([...own,...suggestedFoods([],[],'Breakfast',(term,limit)=>catalog.search(term,{kind:'food',limit})),...(type==='meal'?catalog.search('chicken',{kind:'recipe',limit:10}):[])]).slice(0,40);
+  return uniqueFoods([...searchFoods(own,query,40),...catalog.search(query,{kind:'food',limit:40}),...(type==='meal'?catalog.search(query,{kind:'recipe',limit:40}):[])]).slice(0,40);
+ },[catalog,type,query,recipeOptions,rawSources,foods]);
  const draft:LibraryCollection={id:id??'',name,kind:type,ingredients:parts,
   updatedAt:currentCollection?.updatedAt??0,createdAt:currentCollection?.createdAt};
  const computed=useMemo(()=>collectionAsFood({
   id:id??'',name,kind:type,ingredients:parts,updatedAt:0
- },rawSources,collections),[name,parts,rawSources,collections,type,id]);
+ },rawSources,collections,publishedRecipes),[name,parts,rawSources,collections,publishedRecipes,type,id]);
  const validName=Boolean(name.trim());
  const amount=Number(grams),validAmount=Number.isFinite(amount)&&amount>0&&amount<=5000;
  const nutrients=[calories,protein,carbs,fat];
@@ -137,9 +151,10 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     {results.slice(0,30).map((food,i)=><MatteAction kind="row" surface="modal-card" feedback="darken"
      key={food.id} label={'Add '+(food.source==='Personal recipe'?'recipe ':'ingredient ')+food.name} testID={'ingredient-result-'+food.id}
      onPress={()=>{
-      setParts(old=>[...old,type==='meal'&&food.source==='Personal recipe'?
-       {recipeId:food.id,grams:food.defaultLogAmount??100}:
-       {foodId:food.id,grams:food.defaultLogAmount??100}]);
+      const grams=measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl);
+      if(!Number.isFinite(grams)||grams<=0){setError('This item needs a verified serving mass.');return;}
+      const recipe=food.source==='Personal recipe'||(food as CatalogFood).catalogKind==='recipe';
+      setParts(old=>[...old,type==='meal'&&recipe?{recipeId:food.id,grams}:{foodId:food.id,grams}]);
       setSearching(false);setQuery('');setError('');
      }}
      style={{minHeight:64,borderTopWidth:i>0?1:0,borderTopColor:colors.line,

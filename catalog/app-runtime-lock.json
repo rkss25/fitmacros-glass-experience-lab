@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "version": "cl3-meals-candidate-v1",
+  "sourceArtifact": 15149492151,
+  "sourceArtifactSha256": "b039db029032bf821a3544bb1ea9b776d7557c7b7578993069ec080da137955a",
+  "runtimeSha256": "7eae310591e266ae2a019872cf15637262bad02e3ff4ae47d547f3e80aa725f0",
+  "runtimeBytes": 15921152,
+  "sqliteUserVersion": 3,
+  "counts": {
+    "food": 1276,
+    "recipe": 269,
+    "meal": 178,
+    "compatibility": 12688,
+    "barcodes": 154
+  },
+  "sdk": "58",
+  "sdkDocumentedSqlite": "~58.0.18",
+  "status": "verified candidate; native feasibility not passed"
+}

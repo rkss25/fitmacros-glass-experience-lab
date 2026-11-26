@@ -20,3 +20,7 @@ expo-env.d.ts
 
 # Curated master source staging (not production runtime assets)
 catalog/.staging/
+
+# Explicitly staged, checksum-verified CL-4 native validation asset (not source archives)
+assets/catalog/*.db
+src/data/catalogBinding.ios.tsx
