@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF REVIEW.** Use pinned 2026 archive, exact relational dictionary and embedded guide evidence. Verify weight semantics, rights, identities and source provenance before selecting individual international Foods. No raw archive or new app catalog owner. See CL-1D evidence.
+
 > **26 NOV 2026 — CL-1D COFID EVIDENCE.** CoFID review DB verified; two source rows share code 13-669 and remain isolated. CNF exact official storage redirect correction pending runner evidence. Continue verified core/portion and rights gates; no auto-publication.
 
 > **26 NOV 2026 — CL-1D CORRECTIVE.** Verify repeated-code quarantine and actual pinned source alignment, CNF receipt, and definition/portion/rights gates. No auto-merges or publication. See CL-1D evidence.

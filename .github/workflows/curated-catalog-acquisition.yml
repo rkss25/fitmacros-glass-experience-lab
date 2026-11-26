@@ -24,7 +24,7 @@ jobs:
       - name: Focused catalog tests
         run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs
       - name: CoFID normalization tests
-        run: python3 tests/curated-catalog-cofid.test.py
+        run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py
       - name: Download official source archives
         run: node scripts/catalog/acquire.mjs --stage
       - name: Inspect candidate checksums and source dictionaries
@@ -43,6 +43,8 @@ jobs:
         run: python3 scripts/catalog/inspect-cnf.py
       - name: Normalize pinned CoFID workbook with repeated-code quarantine
         run: python3 scripts/catalog/normalize-cofid.py
+      - name: Normalize pinned CNF source and extract exact release guide evidence
+        run: python3 scripts/catalog/normalize-cnf.py
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

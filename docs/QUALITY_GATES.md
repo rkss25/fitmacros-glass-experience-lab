@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF GATES.** Verified acquisition, exact hash, current dictionary; require actual relational normalization, explicit duplicate/orphan review, current release guide, food-specific measure selection and existing master/runtime compiler validation before publication.
+
 > **26 NOV 2026 — CL-1D COFID REVIEW PASS.** 31 tests, 13 sheets, 2,887 rows, 106,819 slots and 687/historical preservation; all DB integrity checks verified. CNF redirect guard narrowed to official exact hostname, actual archive inspection pending. International publication/native/user migration OPEN.
 
 > **26 NOV 2026 — CL-1D DUPLICATE SOURCE GATE.** Preserve both rows and original code in review-only evidence; require full cross-sheet alignment and hold ambiguous mapped values, not deduplicate. Actual rerun pending.

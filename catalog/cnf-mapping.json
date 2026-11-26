@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "ca-cnf-2026",
+  "status": "review-only until release guide and exact curation gates pass",
+  "basis": "per100g edible food, subject to verification of release-specific guide",
+  "mapping": {
+    "calories": [
+      "208",
+      "kilocalorie",
+      "Energy (kilocalories)",
+      "ENERC_KCAL"
+    ],
+    "protein": [
+      "203",
+      "Gram",
+      "Protein",
+      "PROCNT"
+    ],
+    "carbohydrates": [
+      "205",
+      "Gram",
+      "Carbohydrate, total (by difference)",
+      "CHOCDF"
+    ],
+    "total_fat": [
+      "204",
+      "Gram",
+      "Fat (total lipids)",
+      "FAT"
+    ],
+    "fiber": [
+      "291",
+      "Gram",
+      "Fibre, total dietary",
+      "FIBTG"
+    ],
+    "total_sugars": [
+      "269",
+      "Gram",
+      "Sugars, total",
+      "SUGAR"
+    ],
+    "saturated_fat": [
+      "606",
+      "Gram",
+      "Fatty acids, saturated, total",
+      "FASAT"
+    ],
+    "trans_fat": [
+      "605",
+      "Gram",
+      "Fatty acids, trans, total",
+      "FATRN"
+    ],
+    "monounsaturated_fat": [
+      "645",
+      "Gram",
+      "Fatty acids, monounsaturated, total",
+      "FAMS"
+    ],
+    "polyunsaturated_fat": [
+      "646",
+      "Gram",
+      "Fatty acids, polyunsaturated, total",
+      "FAPU"
+    ],
+    "cholesterol": [
+      "601",
+      "Milligram",
+      "Cholesterol",
+      "CHOLE"
+    ],
+    "water": [
+      "255",
+      "Gram",
+      "Moisture",
+      "WATER"
+    ],
+    "caffeine": [
+      "262",
+      "Milligram",
+      "Caffeine",
+      "CAFFN"
+    ],
+    "alcohol": [
+      "221",
+      "Gram",
+      "Alcohol",
+      "ALC"
+    ],
+    "vitamin_a": [
+      "320",
+      "Microgram",
+      "Retinol activity equivalents",
+      "VITA_RAE"
+    ],
+    "vitamin_c": [
+      "401",
+      "Milligram",
+      "Vitamin C",
+      "VITC"
+    ],
+    "vitamin_d": [
+      "328",
+      "Microgram",
+      "Vitamin D (D2 + D3)",
+      "VITD"
+    ],
+    "vitamin_e": [
+      "323",
+      "Milligram",
+      "Alpha-tocopherol",
+      "TOCPHA"
+    ],
+    "vitamin_k": [
+      "430",
+      "Microgram",
+      "Vitamin K (phylloquinone)",
+      "VITK1"
+    ],
+    "vitamin_b1": [
+      "404",
+      "Milligram",
+      "Thiamine",
+      "THIA"
+    ],
+    "vitamin_b2": [
+      "405",
+      "Milligram",
+      "Riboflavin",
+      "RIBF"
+    ],
+    "vitamin_b3": [
+      "406",
+      "Milligram",
+      "Niacin (nicotinic acid) preformed",
+      "NIA"
+    ],
+    "vitamin_b6": [
+      "415",
+      "Milligram",
+      "Vitamin B-6",
+      "VITB6A"
+    ],
+    "vitamin_b9": [
+      "435",
+      "Microgram",
+      "Dietary folate equivalents",
+      "FOLDFE"
+    ],
+    "vitamin_b12": [
+      "418",
+      "Microgram",
+      "Vitamin B-12",
+      "VITB12"
+    ],
+    "calcium": [
+      "301",
+      "Milligram",
+      "Calcium",
+      "CA"
+    ],
+    "iron": [
+      "303",
+      "Milligram",
+      "Iron",
+      "FE"
+    ],
+    "magnesium": [
+      "304",
+      "Milligram",
+      "Magnesium",
+      "MG"
+    ],
+    "potassium": [
+      "306",
+      "Milligram",
+      "Potassium",
+      "K"
+    ],
+    "sodium": [
+      "307",
+      "Milligram",
+      "Sodium",
+      "NA"
+    ],
+    "zinc": [
+      "309",
+      "Milligram",
+      "Zinc",
+      "ZN"
+    ],
+    "phosphorus": [
+      "305",
+      "Milligram",
+      "Phosphorus",
+      "P"
+    ],
+    "selenium": [
+      "317",
+      "Microgram",
+      "Selenium",
+      "SE"
+    ],
+    "copper": [
+      "312",
+      "Milligram",
+      "Copper",
+      "CU"
+    ]
+  },
+  "held": {
+    "added_sugars": "No exact total added-sugar field",
+    "sugar_alcohols": "Individual mannitol and sorbitol fields do not establish complete total",
+    "net_carbs": "No approved derivation"
+  },
+  "targetTerms": [
+    "basmati",
+    "jasmine",
+    "paneer",
+    "halloumi",
+    "labneh",
+    "ghee",
+    "clarified butter",
+    "rambutan",
+    "mangosteen",
+    "curry leaves",
+    "celeriac",
+    "salsify",
+    "parsnip",
+    "kefir",
+    "oat beverage",
+    "oat milk",
+    "coconut beverage",
+    "goat",
+    "pigeon pea",
+    "teff",
+    "sardine",
+    "pilchard",
+    "hamour",
+    "crumpet",
+    "yeast extract",
+    "water buffalo",
+    "buffalo milk",
+    "camel milk",
+    "cassava",
+    "plantain",
+    "breadfruit",
+    "moringa",
+    "tamarind",
+    "durian",
+    "jackfruit",
+    "quark",
+    "buckwheat",
+    "amaranth",
+    "rutabaga",
+    "fiddlehead",
+    "wild rice",
+    "maple syrup"
+  ]
+}
