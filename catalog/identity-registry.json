@@ -7,6 +7,727 @@
       "identityKey": "chicken-egg-whole-raw",
       "status": "reserved",
       "note": "Existing runtime identifier; no newly verified source mapping or production nutrient profile."
+    },
+    {
+      "id": "fm_food_000001",
+      "kind": "food",
+      "identityKey": "banana-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000003",
+      "kind": "food",
+      "identityKey": "almond",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000004",
+      "kind": "food",
+      "identityKey": "apple-red-delicious-raw-skin",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000005",
+      "kind": "food",
+      "identityKey": "apple-raw-skin",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000006",
+      "kind": "food",
+      "identityKey": "orange-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000007",
+      "kind": "food",
+      "identityKey": "mandarin-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000008",
+      "kind": "food",
+      "identityKey": "grapefruit-pink-red-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000009",
+      "kind": "food",
+      "identityKey": "lemon-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000010",
+      "kind": "food",
+      "identityKey": "lime-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000011",
+      "kind": "food",
+      "identityKey": "mango-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000012",
+      "kind": "food",
+      "identityKey": "papaya-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000013",
+      "kind": "food",
+      "identityKey": "pineapple-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000014",
+      "kind": "food",
+      "identityKey": "kiwi-green-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000015",
+      "kind": "food",
+      "identityKey": "avocado-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000016",
+      "kind": "food",
+      "identityKey": "strawberry-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000017",
+      "kind": "food",
+      "identityKey": "blueberry-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000018",
+      "kind": "food",
+      "identityKey": "raspberry-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000019",
+      "kind": "food",
+      "identityKey": "blackberry-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000020",
+      "kind": "food",
+      "identityKey": "grape-red-green-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000021",
+      "kind": "food",
+      "identityKey": "watermelon-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000022",
+      "kind": "food",
+      "identityKey": "cantaloupe-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000023",
+      "kind": "food",
+      "identityKey": "pear-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000024",
+      "kind": "food",
+      "identityKey": "peach-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000025",
+      "kind": "food",
+      "identityKey": "plum-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000026",
+      "kind": "food",
+      "identityKey": "date-medjool",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000027",
+      "kind": "food",
+      "identityKey": "raisin-seedless",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000028",
+      "kind": "food",
+      "identityKey": "carrot-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000029",
+      "kind": "food",
+      "identityKey": "beet-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000030",
+      "kind": "food",
+      "identityKey": "potato-raw-skin",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000031",
+      "kind": "food",
+      "identityKey": "sweet-potato-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000032",
+      "kind": "food",
+      "identityKey": "onion-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000033",
+      "kind": "food",
+      "identityKey": "garlic-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000034",
+      "kind": "food",
+      "identityKey": "broccoli-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000035",
+      "kind": "food",
+      "identityKey": "cauliflower-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000036",
+      "kind": "food",
+      "identityKey": "cabbage-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000037",
+      "kind": "food",
+      "identityKey": "spinach-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000038",
+      "kind": "food",
+      "identityKey": "kale-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000039",
+      "kind": "food",
+      "identityKey": "lettuce-romaine-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000040",
+      "kind": "food",
+      "identityKey": "lettuce-iceberg-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000041",
+      "kind": "food",
+      "identityKey": "cucumber-raw-skin",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000042",
+      "kind": "food",
+      "identityKey": "zucchini-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000043",
+      "kind": "food",
+      "identityKey": "tomato-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000044",
+      "kind": "food",
+      "identityKey": "pepper-red-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000045",
+      "kind": "food",
+      "identityKey": "pepper-green-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000046",
+      "kind": "food",
+      "identityKey": "eggplant-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000047",
+      "kind": "food",
+      "identityKey": "mushroom-white-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000048",
+      "kind": "food",
+      "identityKey": "celery-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000049",
+      "kind": "food",
+      "identityKey": "asparagus-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000050",
+      "kind": "food",
+      "identityKey": "chicken-breast-raw-skinless",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000051",
+      "kind": "food",
+      "identityKey": "chicken-thigh-raw-skinless",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000052",
+      "kind": "food",
+      "identityKey": "ground-beef-90-10-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000053",
+      "kind": "food",
+      "identityKey": "pork-tenderloin-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000054",
+      "kind": "food",
+      "identityKey": "salmon-atlantic-farmed-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000055",
+      "kind": "food",
+      "identityKey": "tuna-yellowfin-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000056",
+      "kind": "food",
+      "identityKey": "tilapia-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000057",
+      "kind": "food",
+      "identityKey": "cod-atlantic-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000058",
+      "kind": "food",
+      "identityKey": "shrimp-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000059",
+      "kind": "food",
+      "identityKey": "egg-white-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000060",
+      "kind": "food",
+      "identityKey": "egg-yolk-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000061",
+      "kind": "food",
+      "identityKey": "yogurt-plain-whole",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000062",
+      "kind": "food",
+      "identityKey": "greek-yogurt-plain-nonfat",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000063",
+      "kind": "food",
+      "identityKey": "cheddar-cheese",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000064",
+      "kind": "food",
+      "identityKey": "mozzarella-whole-milk",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000065",
+      "kind": "food",
+      "identityKey": "feta-cheese",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000066",
+      "kind": "food",
+      "identityKey": "cottage-cheese-2pct",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000067",
+      "kind": "food",
+      "identityKey": "butter-unsalted",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000068",
+      "kind": "food",
+      "identityKey": "butter-salted",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000069",
+      "kind": "food",
+      "identityKey": "rice-white-long-grain-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000070",
+      "kind": "food",
+      "identityKey": "rice-brown-long-grain-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000071",
+      "kind": "food",
+      "identityKey": "oats-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000072",
+      "kind": "food",
+      "identityKey": "quinoa-uncooked",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000073",
+      "kind": "food",
+      "identityKey": "barley-pearled-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000074",
+      "kind": "food",
+      "identityKey": "wheat-flour-all-purpose",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000075",
+      "kind": "food",
+      "identityKey": "cornmeal-yellow",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000076",
+      "kind": "food",
+      "identityKey": "lentil-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000077",
+      "kind": "food",
+      "identityKey": "chickpea-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000078",
+      "kind": "food",
+      "identityKey": "black-bean-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000079",
+      "kind": "food",
+      "identityKey": "kidney-bean-red-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000080",
+      "kind": "food",
+      "identityKey": "mung-bean-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000081",
+      "kind": "food",
+      "identityKey": "soybean-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000082",
+      "kind": "food",
+      "identityKey": "green-pea-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000083",
+      "kind": "food",
+      "identityKey": "walnut-english",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000084",
+      "kind": "food",
+      "identityKey": "cashew-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000085",
+      "kind": "food",
+      "identityKey": "pistachio-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000086",
+      "kind": "food",
+      "identityKey": "peanut-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000087",
+      "kind": "food",
+      "identityKey": "chia-seed-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000088",
+      "kind": "food",
+      "identityKey": "flaxseed",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000089",
+      "kind": "food",
+      "identityKey": "sesame-seed-whole-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000090",
+      "kind": "food",
+      "identityKey": "pumpkin-seed-dry",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000091",
+      "kind": "food",
+      "identityKey": "basil-fresh",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000092",
+      "kind": "food",
+      "identityKey": "parsley-fresh",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000093",
+      "kind": "food",
+      "identityKey": "cilantro-fresh",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000094",
+      "kind": "food",
+      "identityKey": "ginger-root-raw",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000095",
+      "kind": "food",
+      "identityKey": "cinnamon-ground",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000096",
+      "kind": "food",
+      "identityKey": "turmeric-ground",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000097",
+      "kind": "food",
+      "identityKey": "cumin-seed",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000098",
+      "kind": "food",
+      "identityKey": "black-pepper",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000099",
+      "kind": "food",
+      "identityKey": "salt-table",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000100",
+      "kind": "food",
+      "identityKey": "mustard-yellow",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000101",
+      "kind": "food",
+      "identityKey": "tomato-paste-canned",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000102",
+      "kind": "food",
+      "identityKey": "sugar-granulated",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000103",
+      "kind": "food",
+      "identityKey": "sugar-brown",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000104",
+      "kind": "food",
+      "identityKey": "cocoa-powder-unsweetened",
+      "status": "reserved",
+      "note": "CL-1A candidate; source and portion evidence required before activation"
     }
   ],
   "legacyReservations": [

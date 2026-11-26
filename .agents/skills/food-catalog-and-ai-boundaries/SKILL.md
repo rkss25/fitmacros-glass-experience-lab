@@ -54,3 +54,6 @@ Use the dedicated [catalog acquisition workflow](../../../docs/CURATED_LIBRARY_G
 
 ## CL-0B indexed query contract (26 November 2026)
 Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Use the single master/compiler/query owner; FTS5 summaries, parameterized details, exact GTIN, bounded typo fallback, isolated compatibility IDs. Source probe never ships, missing nutrients stay null, no automatic source merges or generated nutrition.
+
+## CL-1A (26 November 2026)
+Use explicit CL-1 identity proposals, pinned exact source and portion evidence, candidate manifest and review queue. Never convert raw sources wholesale or claim a candidate as comprehensive coverage. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).

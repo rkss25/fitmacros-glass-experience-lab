@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A FOOD CURATION.** [Source-backed curation](docs/CURATED_LIBRARY_CL1A_2026_11_26.md) uses explicit permanent identity proposals and exact pinned source/portion evidence. Candidate master/runtime generated only through approved GitHub Actions; no raw source dump, app migration or UI change. CL-0B native feasibility remains open.
+
 > **26 NOV 2026 — CL-0B RUNTIME PROTOTYPE.** The curated master and indexed SQLite runtime prototype are distinct from the existing live catalog. Read [runtime/search contract](docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md); preserve all runtime consumers until validated coordinated migration. Only the approved catalog GitHub Actions runner processes sources. No native/UI/production data change; real runner and device evidence remain separate.
 
 > **26 NOV 2026 — CATALOG ACQUISITION ONLY.** User selected GitHub Actions exclusively for curated source acquisition and processing. See [catalog acquisition policy](docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Preserve all other hosted-runner restrictions, exact A/B delivery skills, iOS scope and runtime behavior.

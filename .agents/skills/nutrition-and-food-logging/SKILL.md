@@ -59,3 +59,6 @@ Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Preserve 37 keys
 
 ## CL-0B dictionary and compatibility (26 November 2026)
 Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). USDA 1085 is NLEA fat, not sugar alcohols. Use source-specific energy/total-sugar definitions and DFE, preserve LOQ and unknowns. Keep approved default evidence separate from per100 and preserve historical snapshots.
+
+## CL-1A (26 November 2026)
+CL-1 candidate requires source-backed mass or verified volume conversion; explicit fractions/multiples of source gram portions are documented curator defaults, not USDA serving claims. Keep source precision and all 37 nullable values. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).

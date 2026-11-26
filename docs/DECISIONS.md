@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A CURATION DETAIL.** Explicit stable food identities with exact source description/record and source portion evidence, mass-only first increment, no automatic source mergers or universal 100 g defaults. Source-backed portion factors are distinguished from published serving sizes. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md).
+
 > **26 NOV 2026 — CL-0B IMPLEMENTATION DETAIL.** Retain normalized authoritative master; compile one compact relational runtime with one 37-column nutrient profile per entity, indexed FTS5 summaries, exact ID/GTIN and isolated legacy compatibility. [Contract](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Real source probe is noncurated; native integration deferred to its evidence gate.
 
 > **26 NOV 2026 — CL-D04 approved.** GitHub Actions is the exclusive source acquisition and processing environment for the curated library. Narrow cost-protection exception only; no other CI or automatic lock changes. [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).

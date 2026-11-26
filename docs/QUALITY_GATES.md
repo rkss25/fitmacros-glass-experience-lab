@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A CANDIDATE GATES.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) requires exact source identity, four core values, evidence-backed portions, 37-slot round trip, alias retrieval, deterministic compiled SQLite and review queue; candidate build is not comprehensive coverage, legacy migration, or native release acceptance.
+
 > **26 NOV 2026 — CL-0B RUNNER EVIDENCE.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md): 16/16 catalog tests, pinned source verification, legacy reproduction, deterministic SQLite and indexed lookup plans PASS on Linux. Raw source names are not curated relevance acceptance; native package/clean install, memory/latency, full app/governance and device gates OPEN.
 
 > **26 NOV 2026 — CL-0B RUNTIME GATES.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines real-source probe, deterministic runtime rebuild, FTS index plans, exact lookup, typo/alias/preparation tests, master provenance and legacy compatibility. Source and runner evidence distinct from full app, native and device acceptance; no production artifact from a probe.

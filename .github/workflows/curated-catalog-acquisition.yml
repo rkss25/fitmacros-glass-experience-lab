@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.16.0'
       - name: Focused catalog tests
-        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs
+        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs
       - name: Download official source archives
         run: node scripts/catalog/acquire.mjs --stage
       - name: Inspect candidate checksums and source dictionaries
@@ -33,6 +33,8 @@ jobs:
         run: node scripts/catalog/legacy-probe.mjs
       - name: Build and benchmark SQLite query prototype with real-source relevance gate
         run: node scripts/catalog/probe-runtime.mjs
+      - name: Build source-backed curated Foods candidate
+        run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

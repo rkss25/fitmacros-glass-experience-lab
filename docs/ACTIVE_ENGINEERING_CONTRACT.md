@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A CURATION CONTRACT.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) separates identity proposals, validated source-backed candidates and review queues; do not substitute missing nutrients, generic serving defaults or unverified density. Existing live catalog remains active; final release and native gates are open.
+
 > **26 NOV 2026 — CL-0B QUERY CONTRACT.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines validated master-to-runtime transformation, SQLite FTS5, bounded typo matching, exact GTIN and legacy compatibility. Source probe is not production curation; native feasibility and migration remain explicit gates.
 
 > **26 NOV 2026 — CATALOG ACQUISITION EXCEPTION.** [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md): GitHub Actions only for curated library source acquisition and processing; one bounded read-only workflow, no ordinary app CI or deployment, source pins reviewed separately. Workflow A/B authority unchanged.

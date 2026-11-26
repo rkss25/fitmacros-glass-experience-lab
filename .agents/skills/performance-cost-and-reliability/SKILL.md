@@ -53,3 +53,6 @@ The user approved the [catalog-only GitHub Actions exception](../../../docs/CURA
 
 ## CL-0B indexed runtime feasibility (26 November 2026)
 Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Use measured source-record SQLite probe and comparable JSON, query plans, deterministic rebuild, compact result pages and native device checks; do not equate Linux timing with iPhone acceptance. Only bounded approved catalog Actions runner.
+
+## CL-1A (26 November 2026)
+Generate candidate master/runtime and manifest only in existing bounded GitHub Actions acquisition job; same retention, no raw archives or app install. Check byte-identical runtime rebuild and indexed alias lookup. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).

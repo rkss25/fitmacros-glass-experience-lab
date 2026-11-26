@@ -1,0 +1,2367 @@
+{
+  "schemaVersion": 1,
+  "batch": "cl1a-common-ingredients-v1",
+  "status": "explicit curation proposals; source and portion verification required before candidate inclusion",
+  "policy": "No automatic source merge or arbitrary count target. Exact source and explicit portion evidence only. Permanent IDs are reserved even when unresolved; do not renumber. Liquids need verified density and are deferred in this initial mass-only batch.",
+  "items": [
+    {
+      "id": "fm_food_000001",
+      "identityKey": "banana-raw",
+      "name": "Banana",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "aliases": [
+        "bananas"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Bananas, raw",
+        "ndbNumber": "09040"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (7\" to 7-7/8\" long)"
+        ],
+        "factor": 1,
+        "sourcePortionId": 93515,
+        "expectedGrams": 118
+      }
+    },
+    {
+      "id": "fitmacros-egg-raw",
+      "identityKey": "chicken-egg-whole-raw",
+      "name": "Egg",
+      "category": "eggs/whole",
+      "preparation": "raw",
+      "variety": "Whole",
+      "aliases": [
+        "eggs",
+        "whole egg",
+        "chicken egg",
+        "raw egg"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Egg, whole, raw, fresh",
+        "ndbNumber": "01123"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "large"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88374,
+        "expectedGrams": 50
+      }
+    },
+    {
+      "id": "fm_food_000003",
+      "identityKey": "almond",
+      "name": "Almond",
+      "category": "nuts_seeds/nuts",
+      "preparation": null,
+      "aliases": [
+        "almonds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Nuts, almonds",
+        "ndbNumber": "12061"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz (23 whole kernels)"
+        ],
+        "factor": 1,
+        "sourcePortionId": 86867,
+        "expectedGrams": 28.35
+      }
+    },
+    {
+      "id": "fm_food_000004",
+      "identityKey": "apple-red-delicious-raw-skin",
+      "name": "Apple",
+      "category": "fruits/pome",
+      "preparation": "raw",
+      "variety": "Red Delicious",
+      "component": "With skin",
+      "aliases": [
+        "red delicious apple"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
+        "ndbNumber": "09500"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium"
+        ],
+        "factor": 1,
+        "sourcePortionId": 82654,
+        "expectedGrams": 212
+      }
+    },
+    {
+      "id": "fm_food_000005",
+      "identityKey": "apple-raw-skin",
+      "name": "Apple",
+      "category": "fruits/pome",
+      "preparation": "raw",
+      "component": "With skin",
+      "aliases": [
+        "apples",
+        "apple with skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Apples, raw, with skin"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (3\" dia)",
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000006",
+      "identityKey": "orange-raw",
+      "name": "Orange",
+      "category": "fruits/citrus",
+      "preparation": "raw",
+      "aliases": [
+        "oranges"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Oranges, raw, all commercial varieties"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (2-5/8\" dia)",
+          "fruit"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000007",
+      "identityKey": "mandarin-raw",
+      "name": "Mandarin",
+      "category": "fruits/citrus",
+      "preparation": "raw",
+      "aliases": [
+        "tangerine",
+        "tangerines",
+        "mandarins"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Tangerines, (mandarin oranges), raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (2-1/2\" dia)",
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000008",
+      "identityKey": "grapefruit-pink-red-raw",
+      "name": "Grapefruit",
+      "category": "fruits/citrus",
+      "preparation": "raw",
+      "variety": "Pink or red",
+      "aliases": [
+        "pink grapefruit",
+        "red grapefruit"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Grapefruit, raw, pink and red, all areas"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (3-3/4\" dia)"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000009",
+      "identityKey": "lemon-raw",
+      "name": "Lemon",
+      "category": "fruits/citrus",
+      "preparation": "raw",
+      "aliases": [
+        "lemons"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Lemons, raw, without peel"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (2-1/8\" dia)",
+          "fruit"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000010",
+      "identityKey": "lime-raw",
+      "name": "Lime",
+      "category": "fruits/citrus",
+      "preparation": "raw",
+      "aliases": [
+        "limes"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Limes, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (2\" dia)",
+          "fruit"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000011",
+      "identityKey": "mango-raw",
+      "name": "Mango",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "aliases": [
+        "mangoes",
+        "mangos"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Mangos, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup pieces",
+          "cup, pieces",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000012",
+      "identityKey": "papaya-raw",
+      "name": "Papaya",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "aliases": [
+        "papayas"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Papayas, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup 1\" pieces",
+          "cup, cubes",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000013",
+      "identityKey": "pineapple-raw",
+      "name": "Pineapple",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "aliases": [
+        "pineapples"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Pineapple, raw, all varieties"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, chunks",
+          "cup, diced",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000014",
+      "identityKey": "kiwi-green-raw",
+      "name": "Kiwi",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "variety": "Green",
+      "aliases": [
+        "kiwifruit",
+        "green kiwi"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Kiwifruit, green, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (2\" dia)",
+          "fruit"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000015",
+      "identityKey": "avocado-raw",
+      "name": "Avocado",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "aliases": [
+        "avocados"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Avocados, raw, all commercial varieties"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit, without skin and seed",
+          "cup, cubes",
+          "cup, sliced"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000016",
+      "identityKey": "strawberry-raw",
+      "name": "Strawberry",
+      "category": "fruits/berries",
+      "preparation": "raw",
+      "aliases": [
+        "strawberries"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Strawberries, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, halves",
+          "cup, whole",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000017",
+      "identityKey": "blueberry-raw",
+      "name": "Blueberry",
+      "category": "fruits/berries",
+      "preparation": "raw",
+      "aliases": [
+        "blueberries"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Blueberries, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000018",
+      "identityKey": "raspberry-raw",
+      "name": "Raspberry",
+      "category": "fruits/berries",
+      "preparation": "raw",
+      "aliases": [
+        "raspberries"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Raspberries, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000019",
+      "identityKey": "blackberry-raw",
+      "name": "Blackberry",
+      "category": "fruits/berries",
+      "preparation": "raw",
+      "aliases": [
+        "blackberries"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Blackberries, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000020",
+      "identityKey": "grape-red-green-raw",
+      "name": "Grape",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": "Red or green",
+      "aliases": [
+        "grapes",
+        "red or green grapes"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Grapes, red or green (European type, such as Thompson seedless), raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000021",
+      "identityKey": "watermelon-raw",
+      "name": "Watermelon",
+      "category": "fruits/melons",
+      "preparation": "raw",
+      "aliases": [
+        "watermelons"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Watermelon, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, diced",
+          "cup, balls"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000022",
+      "identityKey": "cantaloupe-raw",
+      "name": "Cantaloupe",
+      "category": "fruits/melons",
+      "preparation": "raw",
+      "aliases": [
+        "rockmelon",
+        "cantaloupe melon"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Melons, cantaloupe, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, balls",
+          "cup, cubes",
+          "cup, diced"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000023",
+      "identityKey": "pear-raw",
+      "name": "Pear",
+      "category": "fruits/pome",
+      "preparation": "raw",
+      "aliases": [
+        "pears"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Pears, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000024",
+      "identityKey": "peach-raw",
+      "name": "Peach",
+      "category": "fruits/stone_fruits",
+      "preparation": "raw",
+      "aliases": [
+        "peaches"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Peaches, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (2-2/3\" dia)",
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000025",
+      "identityKey": "plum-raw",
+      "name": "Plum",
+      "category": "fruits/stone_fruits",
+      "preparation": "raw",
+      "aliases": [
+        "plums"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Plums, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "fruit (2-1/8\" dia)",
+          "fruit"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000026",
+      "identityKey": "date-medjool",
+      "name": "Date",
+      "category": "fruits/dried",
+      "preparation": null,
+      "variety": "Medjool",
+      "aliases": [
+        "medjool date",
+        "medjool dates"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Dates, medjool"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "date, pitted"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000027",
+      "identityKey": "raisin-seedless",
+      "name": "Raisin",
+      "category": "fruits/dried",
+      "preparation": null,
+      "variety": "Seedless",
+      "aliases": [
+        "raisins",
+        "seedless raisins"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Raisins, seedless"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "small box (1.5 oz)",
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000028",
+      "identityKey": "carrot-raw",
+      "name": "Carrot",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "aliases": [
+        "carrots"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Carrots, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium",
+          "medium (7-1/4\" to 8-1/2\" long)"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000029",
+      "identityKey": "beet-raw",
+      "name": "Beetroot",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "aliases": [
+        "beet",
+        "beets"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Beets, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "beet (2\" dia)",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000030",
+      "identityKey": "potato-raw-skin",
+      "name": "Potato",
+      "category": "vegetables/tubers",
+      "preparation": "raw",
+      "component": "Flesh and skin",
+      "aliases": [
+        "potatoes",
+        "potato with skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Potatoes, flesh and skin, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (2-1/4\" to 3-1/4\" dia)",
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000031",
+      "identityKey": "sweet-potato-raw",
+      "name": "Sweet Potato",
+      "category": "vegetables/tubers",
+      "preparation": "raw",
+      "aliases": [
+        "sweet potatoes"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Sweet potato, raw, unprepared"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "sweetpotato, 5\" long",
+          "cup, cubes",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000032",
+      "identityKey": "onion-raw",
+      "name": "Onion",
+      "category": "vegetables/alliums",
+      "preparation": "raw",
+      "aliases": [
+        "onions"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Onions, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium (2-1/2\" dia)",
+          "medium"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000033",
+      "identityKey": "garlic-raw",
+      "name": "Garlic",
+      "category": "vegetables/alliums",
+      "preparation": "raw",
+      "aliases": [
+        "garlic clove"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Garlic, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "clove"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000034",
+      "identityKey": "broccoli-raw",
+      "name": "Broccoli",
+      "category": "vegetables/cruciferous",
+      "preparation": "raw",
+      "aliases": [
+        "broccoli florets"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Broccoli, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup chopped",
+          "cup, chopped",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000035",
+      "identityKey": "cauliflower-raw",
+      "name": "Cauliflower",
+      "category": "vegetables/cruciferous",
+      "preparation": "raw",
+      "aliases": [
+        "cauliflower florets"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cauliflower, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup chopped (1/2\" pieces)",
+          "cup, chopped",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000036",
+      "identityKey": "cabbage-raw",
+      "name": "Cabbage",
+      "category": "vegetables/cruciferous",
+      "preparation": "raw",
+      "aliases": [
+        "green cabbage"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cabbage, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, chopped",
+          "cup, shredded"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000037",
+      "identityKey": "spinach-raw",
+      "name": "Spinach",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "aliases": [
+        "spinach leaves"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Spinach, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000038",
+      "identityKey": "kale-raw",
+      "name": "Kale",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "aliases": [
+        "kale leaves"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Kale, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, chopped",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000039",
+      "identityKey": "lettuce-romaine-raw",
+      "name": "Lettuce",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": "Romaine",
+      "aliases": [
+        "romaine",
+        "romaine lettuce",
+        "cos lettuce"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Lettuce, cos or romaine, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup shredded",
+          "cup, shredded",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000040",
+      "identityKey": "lettuce-iceberg-raw",
+      "name": "Lettuce",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": "Iceberg",
+      "aliases": [
+        "iceberg lettuce"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Lettuce, iceberg (includes crisphead types), raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup shredded",
+          "cup, shredded",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000041",
+      "identityKey": "cucumber-raw-skin",
+      "name": "Cucumber",
+      "category": "vegetables/gourds",
+      "preparation": "raw",
+      "component": "With peel",
+      "aliases": [
+        "cucumbers",
+        "cucumber with peel"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cucumber, with peel, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup slices",
+          "cup, slices",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000042",
+      "identityKey": "zucchini-raw",
+      "name": "Zucchini",
+      "category": "vegetables/gourds",
+      "preparation": "raw",
+      "component": "With skin",
+      "aliases": [
+        "courgette",
+        "courgettes",
+        "zucchinis"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Squash, summer, zucchini, includes skin, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium",
+          "cup, sliced",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000043",
+      "identityKey": "tomato-raw",
+      "name": "Tomato",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": "Red, ripe",
+      "aliases": [
+        "tomatoes",
+        "red tomato"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Tomatoes, red, ripe, raw, year round average"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium whole (2-3/5\" dia)",
+          "medium",
+          "cup, chopped or sliced"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000044",
+      "identityKey": "pepper-red-raw",
+      "name": "Bell Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "raw",
+      "variety": "Red",
+      "aliases": [
+        "red bell pepper",
+        "red capsicum"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Peppers, sweet, red, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium",
+          "cup, chopped",
+          "cup, sliced"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000045",
+      "identityKey": "pepper-green-raw",
+      "name": "Bell Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "raw",
+      "variety": "Green",
+      "aliases": [
+        "green bell pepper",
+        "green capsicum"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Peppers, sweet, green, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "medium",
+          "cup, chopped",
+          "cup, sliced"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000046",
+      "identityKey": "eggplant-raw",
+      "name": "Eggplant",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "aliases": [
+        "aubergine",
+        "brinjal",
+        "eggplants"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Eggplant, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, cubes",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000047",
+      "identityKey": "mushroom-white-raw",
+      "name": "Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "raw",
+      "variety": "White",
+      "aliases": [
+        "white mushroom",
+        "button mushroom"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Mushrooms, white, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup, pieces or slices",
+          "cup, whole",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000048",
+      "identityKey": "celery-raw",
+      "name": "Celery",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "aliases": [
+        "celery stalk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Celery, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "stalk, medium (7-1/2\" - 8\" long)",
+          "stalk, medium",
+          "cup chopped",
+          "cup, chopped"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000049",
+      "identityKey": "asparagus-raw",
+      "name": "Asparagus",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "aliases": [
+        "asparagus spears"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Asparagus, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup",
+          "cup, chopped"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000050",
+      "identityKey": "chicken-breast-raw-skinless",
+      "name": "Chicken Breast",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "component": "Meat only",
+      "aliases": [
+        "skinless chicken breast"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Chicken, broilers or fryers, breast, meat only, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "breast, bone and skin removed",
+          "breast"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000051",
+      "identityKey": "chicken-thigh-raw-skinless",
+      "name": "Chicken Thigh",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "component": "Meat only",
+      "aliases": [
+        "skinless chicken thigh"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Chicken, broilers or fryers, thigh, meat only, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "thigh, bone and skin removed",
+          "thigh"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000052",
+      "identityKey": "ground-beef-90-10-raw",
+      "name": "Ground Beef",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "fatContent": "90% lean / 10% fat",
+      "aliases": [
+        "minced beef 90 lean",
+        "90 10 ground beef"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Beef, ground, 90% lean meat / 10% fat, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000053",
+      "identityKey": "pork-tenderloin-raw",
+      "name": "Pork Tenderloin",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "component": "Lean only",
+      "aliases": [
+        "pork fillet"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Pork, fresh, loin, tenderloin, separable lean only, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000054",
+      "identityKey": "salmon-atlantic-farmed-raw",
+      "name": "Salmon",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Atlantic, farmed",
+      "aliases": [
+        "atlantic farmed salmon"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Fish, salmon, Atlantic, farmed, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000055",
+      "identityKey": "tuna-yellowfin-raw",
+      "name": "Tuna",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Yellowfin",
+      "aliases": [
+        "yellowfin tuna"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Fish, tuna, fresh, yellowfin, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000056",
+      "identityKey": "tilapia-raw",
+      "name": "Tilapia",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "aliases": [
+        "tilapia fillet"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Fish, tilapia, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000057",
+      "identityKey": "cod-atlantic-raw",
+      "name": "Cod",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Atlantic",
+      "aliases": [
+        "atlantic cod"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Fish, cod, Atlantic, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000058",
+      "identityKey": "shrimp-raw",
+      "name": "Shrimp",
+      "category": "fish_seafood/crustaceans",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "shrimps"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Crustaceans, shrimp, mixed species, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000059",
+      "identityKey": "egg-white-raw",
+      "name": "Egg White",
+      "category": "eggs/white",
+      "preparation": "raw",
+      "aliases": [
+        "egg whites"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Egg, white, raw, fresh"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "large"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000060",
+      "identityKey": "egg-yolk-raw",
+      "name": "Egg Yolk",
+      "category": "eggs/yolk",
+      "preparation": "raw",
+      "aliases": [
+        "egg yolks"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Egg, yolk, raw, fresh"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "large"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000061",
+      "identityKey": "yogurt-plain-whole",
+      "name": "Yogurt",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Plain",
+      "fatContent": "Whole milk",
+      "aliases": [
+        "plain whole milk yogurt",
+        "yoghurt"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Yogurt, plain, whole milk"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "container (8 oz)",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000062",
+      "identityKey": "greek-yogurt-plain-nonfat",
+      "name": "Greek Yogurt",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Plain",
+      "fatContent": "Nonfat",
+      "aliases": [
+        "nonfat plain greek yoghurt"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Yogurt, Greek, plain, nonfat"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "container (170 g)",
+          "container",
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000063",
+      "identityKey": "cheddar-cheese",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "aliases": [
+        "cheddar"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cheese, cheddar"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz",
+          "slice (1 oz)"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000064",
+      "identityKey": "mozzarella-whole-milk",
+      "name": "Mozzarella",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "fatContent": "Whole milk",
+      "aliases": [
+        "whole milk mozzarella"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cheese, mozzarella, whole milk"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000065",
+      "identityKey": "feta-cheese",
+      "name": "Feta",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "aliases": [
+        "feta cheese"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cheese, feta"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000066",
+      "identityKey": "cottage-cheese-2pct",
+      "name": "Cottage Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "fatContent": "2% milkfat",
+      "aliases": [
+        "2 percent cottage cheese"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cheese, cottage, lowfat, 2% milkfat"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000067",
+      "identityKey": "butter-unsalted",
+      "name": "Butter",
+      "category": "oils_fats/animal",
+      "preparation": null,
+      "variety": "Unsalted",
+      "aliases": [
+        "unsalted butter"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Butter, without salt"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000068",
+      "identityKey": "butter-salted",
+      "name": "Butter",
+      "category": "oils_fats/animal",
+      "preparation": null,
+      "variety": "Salted",
+      "aliases": [
+        "salted butter"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Butter, salted"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000069",
+      "identityKey": "rice-white-long-grain-dry",
+      "name": "Rice",
+      "category": "grains_staples/rice",
+      "preparation": "raw",
+      "variety": "White, long-grain, enriched",
+      "aliases": [
+        "white long grain rice",
+        "uncooked rice"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Rice, white, long-grain, regular, raw, enriched"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000070",
+      "identityKey": "rice-brown-long-grain-dry",
+      "name": "Rice",
+      "category": "grains_staples/rice",
+      "preparation": "raw",
+      "variety": "Brown, long-grain",
+      "aliases": [
+        "brown long grain rice",
+        "brown rice"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Rice, brown, long-grain, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000071",
+      "identityKey": "oats-dry",
+      "name": "Oats",
+      "category": "grains_staples/oats",
+      "preparation": null,
+      "aliases": [
+        "whole oats"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Oats"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000072",
+      "identityKey": "quinoa-uncooked",
+      "name": "Quinoa",
+      "category": "grains_staples/quinoa",
+      "preparation": "raw",
+      "aliases": [
+        "dry quinoa"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Quinoa, uncooked"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000073",
+      "identityKey": "barley-pearled-raw",
+      "name": "Barley",
+      "category": "grains_staples/barley",
+      "preparation": "raw",
+      "variety": "Pearled",
+      "aliases": [
+        "pearl barley",
+        "pearled barley"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Barley, pearled, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000074",
+      "identityKey": "wheat-flour-all-purpose",
+      "name": "Wheat Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "White, all-purpose, enriched, bleached",
+      "aliases": [
+        "all purpose flour",
+        "plain flour"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Wheat flour, white, all-purpose, enriched, bleached"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000075",
+      "identityKey": "cornmeal-yellow",
+      "name": "Cornmeal",
+      "category": "grains_staples/maize",
+      "preparation": null,
+      "variety": "Yellow, whole-grain",
+      "aliases": [
+        "yellow cornmeal"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cornmeal, whole-grain, yellow"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000076",
+      "identityKey": "lentil-dry",
+      "name": "Lentil",
+      "category": "legumes/lentils",
+      "preparation": "raw",
+      "aliases": [
+        "lentils",
+        "dry lentils"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Lentils, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000077",
+      "identityKey": "chickpea-dry",
+      "name": "Chickpea",
+      "category": "legumes/chickpeas",
+      "preparation": "raw",
+      "aliases": [
+        "chickpeas",
+        "garbanzo beans",
+        "bengal gram"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000078",
+      "identityKey": "black-bean-dry",
+      "name": "Black Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "aliases": [
+        "black beans"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Beans, black, mature seeds, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000079",
+      "identityKey": "kidney-bean-red-dry",
+      "name": "Kidney Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Red",
+      "aliases": [
+        "red kidney beans"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Beans, kidney, red, mature seeds, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000080",
+      "identityKey": "mung-bean-dry",
+      "name": "Mung Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "aliases": [
+        "mung beans",
+        "moong",
+        "green gram"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Mung beans, mature seeds, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000081",
+      "identityKey": "soybean-dry",
+      "name": "Soybean",
+      "category": "legumes/soy",
+      "preparation": "raw",
+      "aliases": [
+        "soybeans",
+        "soya beans"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Soybeans, mature seeds, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000082",
+      "identityKey": "green-pea-raw",
+      "name": "Green Pea",
+      "category": "legumes/peas",
+      "preparation": "raw",
+      "aliases": [
+        "green peas"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Peas, green, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000083",
+      "identityKey": "walnut-english",
+      "name": "Walnut",
+      "category": "nuts_seeds/nuts",
+      "preparation": null,
+      "variety": "English",
+      "aliases": [
+        "english walnuts",
+        "walnuts"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Nuts, walnuts, english"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz (14 halves)",
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000084",
+      "identityKey": "cashew-raw",
+      "name": "Cashew",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "aliases": [
+        "cashew nuts",
+        "cashews"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Nuts, cashew nuts, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000085",
+      "identityKey": "pistachio-raw",
+      "name": "Pistachio",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "aliases": [
+        "pistachios"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Nuts, pistachio nuts, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz (49 kernels)",
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000086",
+      "identityKey": "peanut-raw",
+      "name": "Peanut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "aliases": [
+        "peanuts",
+        "groundnuts"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Peanuts, all types, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000087",
+      "identityKey": "chia-seed-dry",
+      "name": "Chia Seed",
+      "category": "nuts_seeds/seeds",
+      "preparation": null,
+      "aliases": [
+        "chia seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Seeds, chia seeds, dried"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000088",
+      "identityKey": "flaxseed",
+      "name": "Flaxseed",
+      "category": "nuts_seeds/seeds",
+      "preparation": null,
+      "aliases": [
+        "flax seeds",
+        "linseed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Seeds, flaxseed"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000089",
+      "identityKey": "sesame-seed-whole-dry",
+      "name": "Sesame Seed",
+      "category": "nuts_seeds/seeds",
+      "preparation": null,
+      "variety": "Whole, dried",
+      "aliases": [
+        "sesame seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Seeds, sesame seeds, whole, dried"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000090",
+      "identityKey": "pumpkin-seed-dry",
+      "name": "Pumpkin Seed",
+      "category": "nuts_seeds/seeds",
+      "preparation": null,
+      "variety": "Dried kernels",
+      "aliases": [
+        "pumpkin seeds",
+        "pepitas"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Seeds, pumpkin and squash seed kernels, dried"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "oz"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000091",
+      "identityKey": "basil-fresh",
+      "name": "Basil",
+      "category": "herbs_spices/herbs",
+      "preparation": null,
+      "aliases": [
+        "fresh basil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Basil, fresh"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp, chopped",
+          "tablespoon"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000092",
+      "identityKey": "parsley-fresh",
+      "name": "Parsley",
+      "category": "herbs_spices/herbs",
+      "preparation": null,
+      "aliases": [
+        "fresh parsley"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Parsley, fresh"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp",
+          "cup, chopped"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000093",
+      "identityKey": "cilantro-fresh",
+      "name": "Cilantro",
+      "category": "herbs_spices/herbs",
+      "preparation": "raw",
+      "aliases": [
+        "coriander leaves",
+        "fresh coriander"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Coriander (cilantro) leaves, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "cup",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000094",
+      "identityKey": "ginger-root-raw",
+      "name": "Ginger",
+      "category": "herbs_spices/spices",
+      "preparation": "raw",
+      "aliases": [
+        "ginger root"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Ginger root, raw"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000095",
+      "identityKey": "cinnamon-ground",
+      "name": "Cinnamon",
+      "category": "herbs_spices/spices",
+      "preparation": null,
+      "variety": "Ground",
+      "aliases": [
+        "ground cinnamon"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Spices, cinnamon, ground"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000096",
+      "identityKey": "turmeric-ground",
+      "name": "Turmeric",
+      "category": "herbs_spices/spices",
+      "preparation": null,
+      "variety": "Ground",
+      "aliases": [
+        "ground turmeric"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Spices, turmeric, ground"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000097",
+      "identityKey": "cumin-seed",
+      "name": "Cumin",
+      "category": "herbs_spices/spices",
+      "preparation": null,
+      "aliases": [
+        "cumin seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Spices, cumin seed"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000098",
+      "identityKey": "black-pepper",
+      "name": "Black Pepper",
+      "category": "herbs_spices/spices",
+      "preparation": null,
+      "aliases": [
+        "ground black pepper"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Spices, pepper, black"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000099",
+      "identityKey": "salt-table",
+      "name": "Salt",
+      "category": "condiments/salt",
+      "preparation": null,
+      "aliases": [
+        "table salt"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Salt, table"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000100",
+      "identityKey": "mustard-yellow",
+      "name": "Mustard",
+      "category": "condiments/pastes",
+      "preparation": null,
+      "aliases": [
+        "yellow mustard"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Mustard, prepared, yellow"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000101",
+      "identityKey": "tomato-paste-canned",
+      "name": "Tomato Paste",
+      "category": "condiments/pastes",
+      "preparation": null,
+      "variety": "Canned, no salt added",
+      "aliases": [
+        "unsalted tomato paste"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Tomato products, canned, paste, without salt added"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000102",
+      "identityKey": "sugar-granulated",
+      "name": "Sugar",
+      "category": "sweeteners/sugar",
+      "preparation": null,
+      "aliases": [
+        "granulated sugar",
+        "white sugar"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Sugars, granulated"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000103",
+      "identityKey": "sugar-brown",
+      "name": "Brown Sugar",
+      "category": "sweeteners/sugar",
+      "preparation": null,
+      "aliases": [
+        "brown sugars"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Sugars, brown"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tsp",
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000104",
+      "identityKey": "cocoa-powder-unsweetened",
+      "name": "Cocoa Powder",
+      "category": "other_products/staples",
+      "preparation": null,
+      "variety": "Unsweetened",
+      "aliases": [
+        "unsweetened cocoa powder"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "description": "Cocoa, dry powder, unsweetened"
+      },
+      "portion": {
+        "unit": "g",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1
+      }
+    }
+  ]
+}
