@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B ACQUISITION RUNNER SOURCE.** Dedicated catalog acquisition workflow and source evidence reporting introduced; first actual run and artifact evidence must be verified independently. CL-0 remains open. [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).
+
 > **26 NOV 2026 — CL-0B PARTIAL SOURCE CHECKPOINT.** Source normalizer and ZIP validation added, 6/6 focused fixture tests and synthetic ZIP smoke passed. USDA archives not acquired; no actual curated records or native changes. Full app tests and native QA open. [Evidence](CURATED_LIBRARY_CL0B_2026_11_26.md).
 
 > **26 NOV 2026 — CL-0A SOURCE FOUNDATION.** Schema, source registry (three unpinned archives), taxonomy, reserved Egg identity, validator, FTS and staging scripts added. Three focused fixture tests passed on exact new code blobs; actual archive acquisition, full app tests, current catalog count, production catalog, dependency install, native packaging/device and user acceptance OPEN. [Evidence](CURATED_LIBRARY_CL0A_2026_11_26.md).

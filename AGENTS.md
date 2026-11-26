@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CATALOG ACQUISITION ONLY.** User selected GitHub Actions exclusively for curated source acquisition and processing. See [catalog acquisition policy](docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Preserve all other hosted-runner restrictions, exact A/B delivery skills, iOS scope and runtime behavior.
+
 > **26 NOV 2026 — CL-0B NORMALIZATION CHECKPOINT.** New source-only normalization and tests; actual archive acquisition blocked. See [CL-0B](docs/CURATED_LIBRARY_CL0B_2026_11_26.md). CL-0 not complete, no CL-1 production data, existing app preserved.
 
 > **26 NOV 2026 — CL-0A CURATED LIBRARY (FOUNDATION SOURCE; PRODUCTION OPEN).** Approved SQLite/FTS5 direction subject to native feasibility, separate master/runtime and USDA-first international coverage. New catalog/ and scripts/catalog/ authoring only; no runtime migration yet. See [CL-0A foundation](docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Keep UI, snapshots, 37 keys, independent portions and personal library untouched. Source hashes and native/package gates open. No Vercel or external agents.
@@ -150,7 +152,7 @@ The user explicitly directs us to finish residual Phase 2 source corrections and
 1. Latest explicit user decision, then [native-first/shared-experience master plan](docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md), [active engineering](docs/ACTIVE_ENGINEERING_CONTRACT.md), [shared UI](docs/SHARED_UI_EXPERIENCE_CONTRACT.md), [preservation register](docs/IMPLEMENTATION_PRESERVATION_REGISTER.md), [quality gates](docs/QUALITY_GATES.md).
 2. Pin actual main SHA/tree and read affected app/src/consumer code, current screenshots and relevant current skills. Dated documents, old audits and snapshots are historical evidence, not active design mandates.
 3. Workflow A is the default: read [direct-main skill](.agents/skills/github-direct-main-delivery/SKILL.md), stage detached Git tree/commit and publish ONE guarded non-force main update. Workflow B requires explicit user selection and its [local skill](.agents/skills/github-connected-local-delivery/SKILL.md). Preserve both upstream skills byte-for-byte. Never automatically change workflows.
-4. Existing 8 roles and 20 skills remain canonical. No GitHub Actions, new Vercel Sandbox, unrequested branches, PRs, local clone in Workflow A or production changes.
+4. Existing 8 roles and 20 skills remain canonical. No GitHub Actions outside the approved catalog acquisition exception, new Vercel Sandbox, unrequested branches, PRs, local clone in Workflow A or production changes.
 
 ## Architectural decision - 11 November 2026
 - **One premium fitmacros design and functional structure across all platforms.** Reuse feature logic/data/state, layout hierarchy, theme semantics, ordinary non-glass animations and responsive feedback wherever appropriate.

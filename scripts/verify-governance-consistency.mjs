@@ -7,6 +7,7 @@
 import {existsSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {catalogWorkflowIssues} from './catalog/workflow-policy.mjs';
 
 const master='docs/NATIVE_FIRST_SHARED_EXPERIENCE_AUDIT_PLAN_2026-11-11.md';
 const ownership='docs/SHARED_COMPONENT_OWNERSHIP_CONTRACT.md';
@@ -193,7 +194,7 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail('src/ui/DateCalendar.tsx','retired non-iOS calendar renderer still present');
  if(exists('scripts/verify-ui-parity-contract.mjs')||exists('tests/ui-parity-contract.test.mjs'))
   fail('tests/ui-parity-contract.test.mjs','obsolete experimental fallback visual lock revived');
- if(exists('.github/workflows'))fail('.github/workflows','GitHub Actions must remain disabled');
+ for(const issue of catalogWorkflowIssues({exists,read}))fail('.github/workflows',issue);
  if(exists('.claude'))fail('.claude','legacy agent mirror must remain retired');
  const archive=src('docs/archive/ACTIVE_GOVERNANCE_SNAPSHOTS_2026-11-04.md');
  if(!archive.includes('Historical snapshot: docs/ARCHITECTURE.md'))

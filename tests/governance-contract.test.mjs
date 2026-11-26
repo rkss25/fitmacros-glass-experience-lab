@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 
 const root=process.cwd();
 const checker=path.resolve(root,'scripts/verify-workflow-contract.mjs');
-const sourcePaths=['AGENTS.md','README.md','docs','.agents','package.json'];
+const sourcePaths=['AGENTS.md','README.md','docs','.agents','package.json','.github'];
 function fixture(mutate){
  const dir=mkdtempSync(path.join(tmpdir(),'glass-workflow-'));
  try{
@@ -61,11 +61,14 @@ rejects('universal A-only wording is rejected',dir=>{
 rejects('third competing workflow is rejected',dir=>{
  modify(dir,'AGENTS.md',t=>t+'\nWorkflow C allows a custom release path.\n');
 },/third competing workflow authority/);
-rejects('GitHub Actions workflows cannot return',dir=>{
+rejects('unapproved GitHub Actions workflows cannot return',dir=>{
  const folder=path.join(dir,'.github/workflows');
  mkdirSync(folder,{recursive:true});
  writeFileSync(path.join(folder,'expensive.yml'),'name: expensive\\non: push\\njobs: {}\\n');
 },/GitHub Actions are deliberately disabled/);
+rejects('approved acquisition workflow cannot be expanded without review',dir=>{
+ modify(dir,'.github/workflows/curated-catalog-acquisition.yml',t=>t.replace('timeout-minutes: 15','timeout-minutes: 60'));
+},/Unreviewed catalog acquisition workflow change/);
 // Regression: a prohibition in one clause must not hide a later unsafe command.
 rejects('same-line negation cannot hide mandatory Workflow A clone',dir=>{
  modify(dir,'AGENTS.md',t=>t+'\nNever use branches; Require git clone before Workflow A.\n');

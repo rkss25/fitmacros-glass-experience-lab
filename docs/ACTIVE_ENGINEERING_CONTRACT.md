@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CATALOG ACQUISITION EXCEPTION.** [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md): GitHub Actions only for curated library source acquisition and processing; one bounded read-only workflow, no ordinary app CI or deployment, source pins reviewed separately. Workflow A/B authority unchanged.
+
 > **26 NOV 2026 — CL-0B SOURCE NORMALIZATION.** [CL-0B](CURATED_LIBRARY_CL0B_2026_11_26.md) documents source-specific energy, DFE, unit, LOQ and duplicate-value guards; no runtime migration until actual archive/dictionary, identity, coverage and packaging gates pass.
 
 > **26 NOV 2026 — CURATED LIBRARY CL-0A.** [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md) defines separate master/runtime, SQLite/FTS5 pending native feasibility, authoritative source and licence gates, stable IDs, 37 nullable keys, no UI change. Current JSON catalog remains active until validated migration.

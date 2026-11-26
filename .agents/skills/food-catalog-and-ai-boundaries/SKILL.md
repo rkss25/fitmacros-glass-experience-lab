@@ -48,3 +48,6 @@ Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Master schema/st
 
 ## CL-0B normalization checkpoint
 Read [CL-0B](../../../docs/CURATED_LIBRARY_CL0B_2026_11_26.md). Verify actual release dictionaries and pinned archive bytes before production, retain per-value evidence and quantification limits; fixture tests do not establish coverage. No automatic identity or default portion inference.
+
+## GitHub acquisition exception (26 November 2026)
+Use the dedicated [catalog acquisition workflow](../../../docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md) exclusively for source acquisition and processing. Inspect receipts, source dictionary and coverage before separately pinning verified archive hashes. No manual uploads, app CI, unreviewed runtime changes or automatic source-lock writes.

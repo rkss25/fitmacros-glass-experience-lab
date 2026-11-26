@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B ACQUISITION CONTINUATION.** Use the [dedicated GitHub runner](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md) only. Inspect run status, logs and evidence artifact before pinning actual hashes. No manual uploads. CL-0 remains open; no UI/native changes or Vercel.
+
 > **26 NOV 2026 — CL-0B CONTINUATION.** Read [CL-0B](CURATED_LIBRARY_CL0B_2026_11_26.md); obtain original USDA archives before further production work. Verify release dictionaries, checksums, normalization results, portions, identity and consumer compatibility; CL-0 remains open. No UI changes or Vercel.
 
 > **26 NOV 2026 — CURRENT CURATED LIBRARY HANDOFF.** Continue CL-0B after CL-0A source increment, not CL-1 bulk production yet. Re-pin main, read [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md), acquire and lock real archives, verify nutrient dictionary and mappings, complete consumer audit, curation and native feasibility. Existing catalog remains active; no deferred UI fixes, Vercel or workflow switch.

@@ -47,3 +47,6 @@ Inspect [Phase 5 findings and proof limits](../../../docs/PHASE5_INTERACTION_REL
 
 ## Curated Library CL-0A (26 November 2026)
 Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Compare measured JSON/SQLite size, startup, memory, search latency, installed offline operation and generation reproducibility before replacement. Desktop FTS feasibility is not native performance evidence.
+
+## Catalog processing cost boundary (26 November 2026)
+The user approved the [catalog-only GitHub Actions exception](../../../docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Preserve the bounded timeout, read-only permissions, limited triggers and short evidence retention; do not restore other hosted CI or claim zero charges without billing evidence.

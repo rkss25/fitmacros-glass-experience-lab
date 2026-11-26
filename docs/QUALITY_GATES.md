@@ -1,3 +1,5 @@
+> **26 NOV 2026 — SOURCE ACQUISITION RUNNER GATE.** [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md): only the approved catalog workflow may run. Verify completed execution, matching source receipts, dictionary and coverage evidence; independently review source pins; no production approval from runner success alone.
+
 > **26 NOV 2026 — CL-0B NORMALIZATION GATE.** [CL-0B](CURATED_LIBRARY_CL0B_2026_11_26.md) fixture tests do not establish real archive coverage. Validate source-specific nutrient definitions, LOQ, duplicates, missing core and portion evidence with actual archives before curation.
 
 > **26 NOV 2026 — CURATED LIBRARY QUALITY GATE.** [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md) adds structural tests; production additionally requires verified source hashes/rights, exact nutrient definitions, curation/coverage/default evidence, identity migration, deterministic artifact, ranked search, packaged offline install and native performance. Fixture PASS is not production/catalog/native PASS.
