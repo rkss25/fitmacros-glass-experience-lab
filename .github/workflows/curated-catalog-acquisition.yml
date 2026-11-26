@@ -25,6 +25,8 @@ jobs:
         run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs
       - name: CoFID normalization tests
         run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py
+      - name: Preflight authored aliases against bounded search query contract
+        run: node scripts/catalog/verify-curation-aliases.mjs
       - name: Download official source archives
         run: node scripts/catalog/acquire.mjs --stage
       - name: Inspect candidate checksums and source dictionaries

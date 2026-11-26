@@ -2609,7 +2609,7 @@
       "preparation": "raw",
       "variety": "Boneless, lean and fat, 0 inch trim, all grades",
       "aliases": [
-        "eye of round steak boneless, lean and fat, 0 inch trim, all grades"
+        "boneless eye of round steak lean and fat"
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
@@ -2630,7 +2630,7 @@
       "preparation": "raw",
       "variety": "Lean and fat, 1/8 inch trim, all grades",
       "aliases": [
-        "eye of round roast lean and fat, 1/8 inch trim, all grades"
+        "eye of round roast lean and fat"
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
