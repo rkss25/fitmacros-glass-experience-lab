@@ -69,3 +69,6 @@ Normalize supplementary sources into review-only evidence until definition, basi
 
 ## CL-1D verified Canadian source (26 November 2026)
 CNF May 2026 guide and rights verified; use approved international source lock and exact reviewed Food/measure identities through the existing master/compiler. Retain original numeric nutrients and Health Canada attribution, never imply endorsement. CoFID remains review-only.
+
+## 26 November 2026 — consolidated CL-1E/F/G continuation
+Source authoring expands the verified 722-Food checkpoint by 230 exact source/portion selectors (952 proposed). Compilation is a candidate, not a production release. All earlier digests, explicit frozen CL-1D IDs and ordered individual record hashes remain gated; 12,688 historical definitions must round-trip exactly. The existing approved acquisition workflow is the only source-processing route. CL-1F commercial/GTIN evidence and CL-1G native dependency, packaging, migration and device evidence remain open. Do not start CL-2 or declare CL-1 complete. See docs/CURATED_LIBRARY_CL1E_2026_11_26.md.

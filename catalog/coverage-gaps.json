@@ -4,7 +4,7 @@
   "regions": [
     {
       "region": "North America",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "wild atlantic salmon",
@@ -24,7 +24,7 @@
     },
     {
       "region": "Latin America",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "nopales",
@@ -36,7 +36,9 @@
         "queso fresco",
         "plantain",
         "cassava flour",
-        "canned ripe olives"
+        "canned ripe olives",
+        "pitanga",
+        "strawberry guava"
       ],
       "remaining": [
         "native fruit varieties",
@@ -46,7 +48,7 @@
     },
     {
       "region": "Europe",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "rye bread",
@@ -56,7 +58,9 @@
         "barley",
         "quince",
         "spelt flour",
-        "swiss cheese"
+        "swiss cheese",
+        "rhubarb",
+        "asiago cheese"
       ],
       "remaining": [
         "European grain and dairy variants",
@@ -65,7 +69,7 @@
     },
     {
       "region": "Middle East",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "tahini",
@@ -77,7 +81,8 @@
         "molokhia",
         "fava bean",
         "pigeon pea",
-        "butter oil"
+        "butter oil",
+        "glutinous rice flour"
       ],
       "remaining": [
         "labneh and regional cheese variants",
@@ -87,7 +92,7 @@
     },
     {
       "region": "South Asia",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "karela",
@@ -99,7 +104,9 @@
         "methi seeds",
         "jowar",
         "besan",
-        "toor dal"
+        "toor dal",
+        "matki",
+        "moringa pods"
       ],
       "remaining": [
         "basmati rice and regional millets",
@@ -109,7 +116,7 @@
     },
     {
       "region": "Southeast Asia",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "ampalaya",
@@ -121,7 +128,8 @@
         "patis",
         "chayote",
         "bangus",
-        "lapu lapu"
+        "lapu lapu",
+        "ampalaya leaves"
       ],
       "remaining": [
         "fresh rambutan/mangosteen records rather than canned equivalents",
@@ -131,7 +139,7 @@
     },
     {
       "region": "East Asia",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "soba",
@@ -144,7 +152,9 @@
         "shoyu",
         "kimchi",
         "edamame",
-        "rice bran oil"
+        "rice bran oil",
+        "gobo",
+        "sticky rice flour"
       ],
       "remaining": [
         "Japanese, Korean and Chinese food composition and portions",
@@ -153,7 +163,7 @@
     },
     {
       "region": "Africa",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "fonio",
@@ -164,7 +174,9 @@
         "moringa leaves",
         "plantain",
         "teff",
-        "sorghum flour"
+        "sorghum flour",
+        "carissa",
+        "moringa pods"
       ],
       "remaining": [
         "teff and local cereal variants",
@@ -174,7 +186,7 @@
     },
     {
       "region": "Oceania",
-      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
+      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "feijoa",
@@ -184,7 +196,8 @@
         "silverbeet",
         "taro",
         "lamb loin chop",
-        "lamb hindshank"
+        "lamb hindshank",
+        "arctic char"
       ],
       "remaining": [
         "AFCD derivative-work licensing compliance before acquisition",
@@ -236,5 +249,18 @@
       "status": "candidate; country-specific release, rights, dictionary and portion review pending"
     }
   ],
-  "evidenceNote": "Queries illustrate food usage and terminology in multiple regions; they are not origin/production claims or proof of representative national coverage. All currently compiled records are USDA-sourced. Missing queries remain explicit review gaps; no numerical target defines completeness. CL-1C adds further exact ingredient queries and records CoFID separately as supplemental inspection; no country-level coverage is complete."
+  "evidenceNote": "Availability probes are not origin claims or evidence of complete national coverage. USDA and approved CNF sources only; CoFID remains review-only. No numerical completeness target.",
+  "commercialReview": {
+    "status": "blocked-unverified-source-and-gtin",
+    "candidate": "USDA Branded Foods",
+    "officialUrl": "https://fdc.nal.usda.gov/download-datasets/",
+    "required": [
+      "approved release and archive hash",
+      "market and exact product label identity",
+      "GTIN checksum and duplicate/update resolution",
+      "compatible per-100g nutrient and portion evidence",
+      "explicit review and redistribution approval"
+    ],
+    "verifiedProductsAdded": 0
+  }
 }

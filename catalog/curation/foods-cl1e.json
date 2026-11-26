@@ -1,0 +1,4683 @@
+{
+  "schemaVersion": 1,
+  "batch": "cl1e-consolidated-reviewed-foods-v1",
+  "selectionFormat": "locked-record-portion-v1",
+  "sourceInventoryArtifact": 15143353197,
+  "sourceInventoryArchiveSha256": "dfcd6b02973cc10e1c79f474cc159e10252c157d9e239d050ed5c7445e1e5eca",
+  "items": [
+    {
+      "id": "fm_food_000723",
+      "identityKey": "cl1e-rhubarb-raw",
+      "name": "Rhubarb",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167758"
+      },
+      "portion": {
+        "sourcePortionId": 81911,
+        "expectedRawWeight": 122,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000724",
+      "identityKey": "cl1e-natal-plum-raw",
+      "name": "Natal Plum",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "carissa"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173952"
+      },
+      "portion": {
+        "sourcePortionId": 93529,
+        "expectedRawWeight": 150,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000725",
+      "identityKey": "cl1e-crabapple-raw",
+      "name": "Crabapple",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171721"
+      },
+      "portion": {
+        "sourcePortionId": 89259,
+        "expectedRawWeight": 110,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000726",
+      "identityKey": "cl1e-surinam-cherry-raw",
+      "name": "Surinam Cherry",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "pitanga"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169129"
+      },
+      "portion": {
+        "sourcePortionId": 84300,
+        "expectedRawWeight": 173,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000727",
+      "identityKey": "cl1e-strawberry-guava-raw",
+      "name": "Strawberry Guava",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173045"
+      },
+      "portion": {
+        "sourcePortionId": 91860,
+        "expectedRawWeight": 244,
+        "unit": "g",
+        "factor": 0.5
+      }
+    },
+    {
+      "id": "fm_food_000728",
+      "identityKey": "cl1e-grape-muscadine-raw",
+      "name": "Grape",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": "Muscadine",
+      "aliases": [
+        "grape muscadine"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173040"
+      },
+      "portion": {
+        "sourcePortionId": 91852,
+        "expectedRawWeight": 6,
+        "unit": "g",
+        "factor": 10
+      }
+    },
+    {
+      "id": "fm_food_000729",
+      "identityKey": "cl1e-grape-american-slip-skin-raw",
+      "name": "Grape",
+      "category": "fruits/other",
+      "preparation": "raw",
+      "variety": "American slip-skin",
+      "aliases": [
+        "grape american slip-skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174682"
+      },
+      "portion": {
+        "sourcePortionId": 94746,
+        "expectedRawWeight": 92,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000730",
+      "identityKey": "cl1e-mango-tommy-atkins-raw",
+      "name": "Mango",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "variety": "Tommy Atkins",
+      "aliases": [
+        "mango tommy atkins"
+      ],
+      "source": {
+        "datasetId": "usda-foundation-2026-10",
+        "recordId": "2710833"
+      },
+      "portion": {
+        "sourcePortionId": 312656,
+        "expectedRawWeight": 140,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000731",
+      "identityKey": "cl1e-mango-ataulfo-raw",
+      "name": "Mango",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "variety": "Ataulfo",
+      "aliases": [
+        "mango ataulfo"
+      ],
+      "source": {
+        "datasetId": "usda-foundation-2026-10",
+        "recordId": "2710834"
+      },
+      "portion": {
+        "sourcePortionId": 312655,
+        "expectedRawWeight": 140,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000732",
+      "identityKey": "cl1e-dragon-fruit-raw",
+      "name": "Dragon Fruit",
+      "category": "fruits/tropical",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "pitaya",
+        "pitahaya"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7579"
+      },
+      "portion": {
+        "sourcePortionId": 160,
+        "expectedRawWeight": 343,
+        "unit": "g",
+        "factor": 0.5
+      }
+    },
+    {
+      "id": "fm_food_000733",
+      "identityKey": "cl1e-ohelo-berry-raw",
+      "name": "Ohelo Berry",
+      "category": "fruits/berries",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169915"
+      },
+      "portion": {
+        "sourcePortionId": 85669,
+        "expectedRawWeight": 140,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000734",
+      "identityKey": "cl1e-persimmon-japanese-dried-dried",
+      "name": "Persimmon",
+      "category": "fruits/dried",
+      "preparation": "dried",
+      "variety": "Japanese dried",
+      "aliases": [
+        "persimmon japanese dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169942"
+      },
+      "portion": {
+        "sourcePortionId": 85725,
+        "expectedRawWeight": 34,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000735",
+      "identityKey": "cl1e-bitter-gourd-leaves-leafy-tips-raw",
+      "name": "Bitter Gourd Leaves",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": "Leafy tips",
+      "aliases": [
+        "ampalaya leaves",
+        "bitter gourd leaves leafy tips"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168391"
+      },
+      "portion": {
+        "sourcePortionId": 83021,
+        "expectedRawWeight": 24,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000736",
+      "identityKey": "cl1e-mustard-spinach-tendergreen-raw",
+      "name": "Mustard Spinach",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": "Tendergreen",
+      "aliases": [
+        "mustard spinach tendergreen"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168438"
+      },
+      "portion": {
+        "sourcePortionId": 83102,
+        "expectedRawWeight": 150,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000737",
+      "identityKey": "cl1e-new-zealand-spinach-raw",
+      "name": "New Zealand Spinach",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "tetragonia"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168440"
+      },
+      "portion": {
+        "sourcePortionId": 83104,
+        "expectedRawWeight": 56,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000738",
+      "identityKey": "cl1e-grape-leaves-raw",
+      "name": "Grape Leaves",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168575"
+      },
+      "portion": {
+        "sourcePortionId": 83354,
+        "expectedRawWeight": 14,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000739",
+      "identityKey": "cl1e-corn-salad-raw",
+      "name": "Corn Salad",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "lambs lettuce"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169219"
+      },
+      "portion": {
+        "sourcePortionId": 84456,
+        "expectedRawWeight": 56,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000740",
+      "identityKey": "cl1e-cowpea-leaves-raw",
+      "name": "Cowpea Leaves",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169224"
+      },
+      "portion": {
+        "sourcePortionId": 84463,
+        "expectedRawWeight": 36,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000741",
+      "identityKey": "cl1e-celtuce-leaf-raw",
+      "name": "Celtuce",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": "Leaf",
+      "aliases": [
+        "celtuce leaf"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169990"
+      },
+      "portion": {
+        "sourcePortionId": 85833,
+        "expectedRawWeight": 8,
+        "unit": "g",
+        "factor": 4
+      }
+    },
+    {
+      "id": "fm_food_000742",
+      "identityKey": "cl1e-chicory-greens-raw",
+      "name": "Chicory Greens",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169992"
+      },
+      "portion": {
+        "sourcePortionId": 85836,
+        "expectedRawWeight": 29,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000743",
+      "identityKey": "cl1e-wasabi-root-raw",
+      "name": "Wasabi",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": "Root",
+      "aliases": [
+        "wasabi root"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168583"
+      },
+      "portion": {
+        "sourcePortionId": 83368,
+        "expectedRawWeight": 130,
+        "unit": "g",
+        "factor": 0.1
+      }
+    },
+    {
+      "id": "fm_food_000744",
+      "identityKey": "cl1e-burdock-root-raw",
+      "name": "Burdock Root",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "gobo"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169974"
+      },
+      "portion": {
+        "sourcePortionId": 85789,
+        "expectedRawWeight": 118,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000745",
+      "identityKey": "cl1e-radish-white-icicle-raw",
+      "name": "Radish",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": "White icicle",
+      "aliases": [
+        "radish white icicle"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170081"
+      },
+      "portion": {
+        "sourcePortionId": 86013,
+        "expectedRawWeight": 50,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000746",
+      "identityKey": "cl1e-yautia-raw",
+      "name": "Yautia",
+      "category": "vegetables/tubers",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "tannier"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169401"
+      },
+      "portion": {
+        "sourcePortionId": 84797,
+        "expectedRawWeight": 135,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000747",
+      "identityKey": "cl1e-cauliflower-green-raw",
+      "name": "Cauliflower",
+      "category": "vegetables/cruciferous",
+      "preparation": "raw",
+      "variety": "Green",
+      "aliases": [
+        "cauliflower green"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169389"
+      },
+      "portion": {
+        "sourcePortionId": 84774,
+        "expectedRawWeight": 64,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000748",
+      "identityKey": "cl1e-brussels-sprouts-raw",
+      "name": "Brussels Sprouts",
+      "category": "vegetables/cruciferous",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170383"
+      },
+      "portion": {
+        "sourcePortionId": 86540,
+        "expectedRawWeight": 88,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000749",
+      "identityKey": "cl1e-chives-raw",
+      "name": "Chives",
+      "category": "vegetables/alliums",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169994"
+      },
+      "portion": {
+        "sourcePortionId": 85840,
+        "expectedRawWeight": 1,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000750",
+      "identityKey": "cl1e-onion-sweet-raw",
+      "name": "Onion",
+      "category": "vegetables/alliums",
+      "preparation": "raw",
+      "variety": "Sweet",
+      "aliases": [
+        "onion sweet"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170008"
+      },
+      "portion": {
+        "sourcePortionId": 85886,
+        "expectedRawWeight": 148,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000751",
+      "identityKey": "cl1e-pumpkin-flowers-raw",
+      "name": "Pumpkin Flowers",
+      "category": "vegetables/gourds",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169270"
+      },
+      "portion": {
+        "sourcePortionId": 84573,
+        "expectedRawWeight": 33,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000752",
+      "identityKey": "cl1e-hungarian-pepper-raw",
+      "name": "Hungarian Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168578"
+      },
+      "portion": {
+        "sourcePortionId": 83359,
+        "expectedRawWeight": 27,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000753",
+      "identityKey": "cl1e-banana-pepper-raw",
+      "name": "Banana Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169394"
+      },
+      "portion": {
+        "sourcePortionId": 84783,
+        "expectedRawWeight": 124,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000754",
+      "identityKey": "cl1e-pasilla-pepper-dried-dried",
+      "name": "Pasilla Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "pasilla pepper dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168579"
+      },
+      "portion": {
+        "sourcePortionId": 83360,
+        "expectedRawWeight": 7,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000755",
+      "identityKey": "cl1e-ancho-pepper-dried-dried",
+      "name": "Ancho Pepper",
+      "category": "vegetables/peppers",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "ancho pepper dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169396"
+      },
+      "portion": {
+        "sourcePortionId": 84789,
+        "expectedRawWeight": 17,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000756",
+      "identityKey": "cl1e-shiitake-mushroom-dried-dried",
+      "name": "Shiitake Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "shiitake mushroom dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168436"
+      },
+      "portion": {
+        "sourcePortionId": 83099,
+        "expectedRawWeight": 15,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000757",
+      "identityKey": "cl1e-cloud-ear-mushroom-dried-dried",
+      "name": "Cloud Ear Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "cloud ear mushroom dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168581"
+      },
+      "portion": {
+        "sourcePortionId": 83364,
+        "expectedRawWeight": 28,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000758",
+      "identityKey": "cl1e-cremini-mushroom-uv-exposed-raw",
+      "name": "Cremini Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "raw",
+      "variety": "UV-exposed",
+      "aliases": [
+        "cremini mushroom uv-exposed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168557"
+      },
+      "portion": {
+        "sourcePortionId": 83305,
+        "expectedRawWeight": 72,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000759",
+      "identityKey": "cl1e-mushroom-white-uv-exposed-raw",
+      "name": "Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "raw",
+      "variety": "White, UV-exposed",
+      "aliases": [
+        "mushroom white, uv-exposed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169376"
+      },
+      "portion": {
+        "sourcePortionId": 84729,
+        "expectedRawWeight": 96,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000760",
+      "identityKey": "cl1e-portobello-mushroom-uv-exposed-raw",
+      "name": "Portobello Mushroom",
+      "category": "vegetables/mushrooms",
+      "preparation": "raw",
+      "variety": "UV-exposed",
+      "aliases": [
+        "portobello mushroom uv-exposed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170143"
+      },
+      "portion": {
+        "sourcePortionId": 86126,
+        "expectedRawWeight": 86,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000761",
+      "identityKey": "cl1e-taro-shoots-raw",
+      "name": "Taro Shoots",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168489"
+      },
+      "portion": {
+        "sourcePortionId": 83180,
+        "expectedRawWeight": 43,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000762",
+      "identityKey": "cl1e-cardoon-raw",
+      "name": "Cardoon",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169981"
+      },
+      "portion": {
+        "sourcePortionId": 85812,
+        "expectedRawWeight": 178,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000763",
+      "identityKey": "cl1e-tomato-green-raw",
+      "name": "Tomato",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": "Green",
+      "aliases": [
+        "tomato green"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170456"
+      },
+      "portion": {
+        "sourcePortionId": 86676,
+        "expectedRawWeight": 180,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000764",
+      "identityKey": "cl1e-tomato-orange-raw",
+      "name": "Tomato",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": "Orange",
+      "aliases": [
+        "tomato orange"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170502"
+      },
+      "portion": {
+        "sourcePortionId": 86770,
+        "expectedRawWeight": 158,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000765",
+      "identityKey": "cl1e-moringa-pods-raw",
+      "name": "Moringa Pods",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "drumstick pods"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170483"
+      },
+      "portion": {
+        "sourcePortionId": 86738,
+        "expectedRawWeight": 100,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000766",
+      "identityKey": "cl1e-sesbania-flowers-raw",
+      "name": "Sesbania Flowers",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168459"
+      },
+      "portion": {
+        "sourcePortionId": 83130,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000767",
+      "identityKey": "cl1e-radish-sprouts-raw",
+      "name": "Radish Sprouts",
+      "category": "vegetables/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170095"
+      },
+      "portion": {
+        "sourcePortionId": 86032,
+        "expectedRawWeight": 38,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000768",
+      "identityKey": "cl1e-burbot-raw",
+      "name": "Burbot",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171950"
+      },
+      "portion": {
+        "sourcePortionId": 89611,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000769",
+      "identityKey": "cl1e-cisco-raw",
+      "name": "Cisco",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171953"
+      },
+      "portion": {
+        "sourcePortionId": 89617,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000770",
+      "identityKey": "cl1e-freshwater-drum-raw",
+      "name": "Freshwater Drum",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171960"
+      },
+      "portion": {
+        "sourcePortionId": 89630,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000771",
+      "identityKey": "cl1e-walleye-raw",
+      "name": "Walleye",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175128"
+      },
+      "portion": {
+        "sourcePortionId": 95699,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000772",
+      "identityKey": "cl1e-sturgeon-mixed-species-raw",
+      "name": "Sturgeon",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "sturgeon mixed species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173701"
+      },
+      "portion": {
+        "sourcePortionId": 93138,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000773",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-raw",
+      "name": "Arctic Char",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": "Indigenous, meat",
+      "aliases": [
+        "arctic char indigenous, meat"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3230"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000774",
+      "identityKey": "cl1e-goldeye-raw",
+      "name": "Goldeye",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3233"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000775",
+      "identityKey": "cl1e-inconnu-raw",
+      "name": "Inconnu",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "coney fish"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3234"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000776",
+      "identityKey": "cl1e-sauger-raw",
+      "name": "Sauger",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3235"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000777",
+      "identityKey": "cl1e-grayling-indigenous-raw",
+      "name": "Grayling",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": "Indigenous",
+      "aliases": [
+        "grayling indigenous"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "5843"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000778",
+      "identityKey": "cl1e-bluefish-raw",
+      "name": "Bluefish",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171949"
+      },
+      "portion": {
+        "sourcePortionId": 89609,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000779",
+      "identityKey": "cl1e-butterfish-raw",
+      "name": "Butterfish",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171951"
+      },
+      "portion": {
+        "sourcePortionId": 89613,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000780",
+      "identityKey": "cl1e-cusk-raw",
+      "name": "Cusk",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171958"
+      },
+      "portion": {
+        "sourcePortionId": 89627,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000781",
+      "identityKey": "cl1e-ling-raw",
+      "name": "Ling",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173670"
+      },
+      "portion": {
+        "sourcePortionId": 93075,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000782",
+      "identityKey": "cl1e-lingcod-raw",
+      "name": "Lingcod",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173671"
+      },
+      "portion": {
+        "sourcePortionId": 93077,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000783",
+      "identityKey": "cl1e-ocean-pout-raw",
+      "name": "Ocean Pout",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173677"
+      },
+      "portion": {
+        "sourcePortionId": 93087,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000784",
+      "identityKey": "cl1e-florida-pompano-raw",
+      "name": "Florida Pompano",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173682"
+      },
+      "portion": {
+        "sourcePortionId": 93099,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000785",
+      "identityKey": "cl1e-sea-trout-mixed-species-raw",
+      "name": "Sea Trout",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "sea trout mixed species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173695"
+      },
+      "portion": {
+        "sourcePortionId": 93127,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000786",
+      "identityKey": "cl1e-american-shad-raw",
+      "name": "American Shad",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173696"
+      },
+      "portion": {
+        "sourcePortionId": 93129,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000787",
+      "identityKey": "cl1e-spot-fish-raw",
+      "name": "Spot Fish",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173700"
+      },
+      "portion": {
+        "sourcePortionId": 93137,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000788",
+      "identityKey": "cl1e-european-turbot-raw",
+      "name": "European Turbot",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173710"
+      },
+      "portion": {
+        "sourcePortionId": 93159,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000789",
+      "identityKey": "cl1e-whiting-mixed-species-raw",
+      "name": "Whiting",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "whiting mixed species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173713"
+      },
+      "portion": {
+        "sourcePortionId": 93168,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000790",
+      "identityKey": "cl1e-flatfish-flounder-and-sole-species-raw",
+      "name": "Flatfish",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Flounder and sole species",
+      "aliases": [
+        "flatfish flounder and sole species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174196"
+      },
+      "portion": {
+        "sourcePortionId": 93911,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000791",
+      "identityKey": "cl1e-mullet-striped-raw",
+      "name": "Mullet",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Striped",
+      "aliases": [
+        "mullet striped"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175123"
+      },
+      "portion": {
+        "sourcePortionId": 95689,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000792",
+      "identityKey": "cl1e-ocean-perch-atlantic-raw",
+      "name": "Ocean Perch",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Atlantic",
+      "aliases": [
+        "ocean perch atlantic"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175125"
+      },
+      "portion": {
+        "sourcePortionId": 95694,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000793",
+      "identityKey": "cl1e-scup-raw",
+      "name": "Scup",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175141"
+      },
+      "portion": {
+        "sourcePortionId": 95731,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000794",
+      "identityKey": "cl1e-sheepshead-raw",
+      "name": "Sheepshead",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175144"
+      },
+      "portion": {
+        "sourcePortionId": 95738,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000795",
+      "identityKey": "cl1e-rainbow-smelt-raw",
+      "name": "Rainbow Smelt",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175146"
+      },
+      "portion": {
+        "sourcePortionId": 95742,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000796",
+      "identityKey": "cl1e-wolffish-atlantic-raw",
+      "name": "Wolffish",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Atlantic",
+      "aliases": [
+        "wolffish atlantic"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175162"
+      },
+      "portion": {
+        "sourcePortionId": 95776,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000797",
+      "identityKey": "cl1e-yellowtail-mixed-species-raw",
+      "name": "Yellowtail",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "yellowtail mixed species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175163"
+      },
+      "portion": {
+        "sourcePortionId": 95778,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000798",
+      "identityKey": "cl1e-eulachon-raw",
+      "name": "Eulachon",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3241"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000799",
+      "identityKey": "cl1e-atlantic-cod-tongues-and-cheeks-raw",
+      "name": "Atlantic Cod",
+      "category": "fish_seafood/marine",
+      "preparation": "raw",
+      "variety": "Tongues and cheeks",
+      "aliases": [
+        "atlantic cod tongues and cheeks"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "3231"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000800",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-dried-dried",
+      "name": "Arctic Char",
+      "category": "fish_seafood/freshwater",
+      "preparation": "dried",
+      "variety": "Indigenous, meat, dried",
+      "aliases": [
+        "arctic char indigenous, meat, dried"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "5839"
+      },
+      "portion": {
+        "sourcePortionId": 1461,
+        "expectedRawWeight": 55,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000801",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-and-skin-raw",
+      "name": "Arctic Char",
+      "category": "fish_seafood/freshwater",
+      "preparation": "raw",
+      "variety": "Indigenous, meat and skin",
+      "aliases": [
+        "arctic char indigenous, meat and skin"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "5840"
+      },
+      "portion": {
+        "sourcePortionId": 1580,
+        "expectedRawWeight": 90,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000802",
+      "identityKey": "cl1e-whelk-raw",
+      "name": "Whelk",
+      "category": "fish_seafood/mollusks",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171983"
+      },
+      "portion": {
+        "sourcePortionId": 89680,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000803",
+      "identityKey": "cl1e-oyster-eastern-farmed-raw",
+      "name": "Oyster",
+      "category": "fish_seafood/mollusks",
+      "preparation": "raw",
+      "variety": "Eastern, farmed",
+      "aliases": [
+        "oyster eastern, farmed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175172"
+      },
+      "portion": {
+        "sourcePortionId": 95795,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000804",
+      "identityKey": "cl1e-crayfish-mixed-species-farmed-raw",
+      "name": "Crayfish",
+      "category": "fish_seafood/crustaceans",
+      "preparation": "raw",
+      "variety": "Mixed species, farmed",
+      "aliases": [
+        "crayfish mixed species, farmed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175169"
+      },
+      "portion": {
+        "sourcePortionId": 95790,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000805",
+      "identityKey": "cl1e-fish-roe-mixed-species-raw",
+      "name": "Fish Roe",
+      "category": "fish_seafood/other",
+      "preparation": "raw",
+      "variety": "Mixed species",
+      "aliases": [
+        "fish roe mixed species"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175132"
+      },
+      "portion": {
+        "sourcePortionId": 95710,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000806",
+      "identityKey": "cl1e-lupin-bean-mature-dry-raw",
+      "name": "Lupin Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Mature, dry",
+      "aliases": [
+        "lupini",
+        "lupin bean mature, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172423"
+      },
+      "portion": {
+        "sourcePortionId": 90599,
+        "expectedRawWeight": 180,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000807",
+      "identityKey": "cl1e-moth-bean-mature-dry-raw",
+      "name": "Moth Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Mature, dry",
+      "aliases": [
+        "matki",
+        "moth bean mature, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172425"
+      },
+      "portion": {
+        "sourcePortionId": 90601,
+        "expectedRawWeight": 196,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000808",
+      "identityKey": "cl1e-kidney-bean-california-red-dry-raw",
+      "name": "Kidney Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "California red, dry",
+      "aliases": [
+        "kidney bean california red, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173742"
+      },
+      "portion": {
+        "sourcePortionId": 93208,
+        "expectedRawWeight": 184,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000809",
+      "identityKey": "cl1e-kidney-bean-royal-red-dry-raw",
+      "name": "Kidney Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Royal red, dry",
+      "aliases": [
+        "kidney bean royal red, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175196"
+      },
+      "portion": {
+        "sourcePortionId": 95827,
+        "expectedRawWeight": 184,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000810",
+      "identityKey": "cl1e-lima-bean-baby-mature-dry-raw",
+      "name": "Lima Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Baby, mature dry",
+      "aliases": [
+        "lima bean baby, mature dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174255"
+      },
+      "portion": {
+        "sourcePortionId": 94029,
+        "expectedRawWeight": 202,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000811",
+      "identityKey": "cl1e-lima-bean-immature-seeds-raw",
+      "name": "Lima Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Immature seeds",
+      "aliases": [
+        "lima bean immature seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168396"
+      },
+      "portion": {
+        "sourcePortionId": 83027,
+        "expectedRawWeight": 156,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000812",
+      "identityKey": "cl1e-hyacinth-bean-immature-seeds-raw",
+      "name": "Hyacinth Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Immature seeds",
+      "aliases": [
+        "hyacinth bean immature seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169234"
+      },
+      "portion": {
+        "sourcePortionId": 84488,
+        "expectedRawWeight": 80,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000813",
+      "identityKey": "cl1e-hyacinth-bean-mature-dry-raw",
+      "name": "Hyacinth Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Mature, dry",
+      "aliases": [
+        "hyacinth bean mature, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175210"
+      },
+      "portion": {
+        "sourcePortionId": 95849,
+        "expectedRawWeight": 210,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000814",
+      "identityKey": "cl1e-catjang-cowpea-mature-dry-raw",
+      "name": "Catjang Cowpea",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Mature, dry",
+      "aliases": [
+        "catjang cowpea mature, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175208"
+      },
+      "portion": {
+        "sourcePortionId": 95847,
+        "expectedRawWeight": 167,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000815",
+      "identityKey": "cl1e-black-eyed-pea-immature-seeds-raw",
+      "name": "Black Eyed Pea",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Immature seeds",
+      "aliases": [
+        "black eyed pea immature seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169220"
+      },
+      "portion": {
+        "sourcePortionId": 84457,
+        "expectedRawWeight": 145,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000816",
+      "identityKey": "cl1e-pigeon-pea-immature-seeds-raw",
+      "name": "Pigeon Pea",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Immature seeds",
+      "aliases": [
+        "pigeon pea immature seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170025"
+      },
+      "portion": {
+        "sourcePortionId": 85915,
+        "expectedRawWeight": 154,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000817",
+      "identityKey": "cl1e-winged-bean-immature-seeds-raw",
+      "name": "Winged Bean",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Immature seeds",
+      "aliases": [
+        "winged bean immature seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170476"
+      },
+      "portion": {
+        "sourcePortionId": 86732,
+        "expectedRawWeight": 44,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000818",
+      "identityKey": "cl1e-cowpea-young-pods-and-seeds-raw",
+      "name": "Cowpea",
+      "category": "legumes/beans",
+      "preparation": "raw",
+      "variety": "Young pods and seeds",
+      "aliases": [
+        "cowpea young pods and seeds"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168405"
+      },
+      "portion": {
+        "sourcePortionId": 83042,
+        "expectedRawWeight": 94,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000819",
+      "identityKey": "cl1e-chestnut-chinese-raw",
+      "name": "Chestnut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "variety": "Chinese",
+      "aliases": [
+        "chestnut chinese"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170164"
+      },
+      "portion": {
+        "sourcePortionId": 86158,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000820",
+      "identityKey": "cl1e-chestnut-chinese-dried-dried",
+      "name": "Chestnut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "dried",
+      "variety": "Chinese, dried",
+      "aliases": [
+        "chestnut chinese, dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170165"
+      },
+      "portion": {
+        "sourcePortionId": 86159,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000821",
+      "identityKey": "cl1e-walnut-black-dried-dried",
+      "name": "Walnut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "dried",
+      "variety": "Black, dried",
+      "aliases": [
+        "walnut black, dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170186"
+      },
+      "portion": {
+        "sourcePortionId": 86200,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000822",
+      "identityKey": "cl1e-hickory-nut-dried-dried",
+      "name": "Hickory Nut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "hickory nut dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170177"
+      },
+      "portion": {
+        "sourcePortionId": 86180,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000823",
+      "identityKey": "cl1e-pine-nut-pinyon-dried-dried",
+      "name": "Pine Nut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "dried",
+      "variety": "Pinyon, dried",
+      "aliases": [
+        "pine nut pinyon, dried"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170592"
+      },
+      "portion": {
+        "sourcePortionId": 86918,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000824",
+      "identityKey": "cl1e-peanut-valencia-raw",
+      "name": "Peanut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "variety": "Valencia",
+      "aliases": [
+        "peanut valencia"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172432"
+      },
+      "portion": {
+        "sourcePortionId": 90613,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000825",
+      "identityKey": "cl1e-peanut-virginia-raw",
+      "name": "Peanut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "variety": "Virginia",
+      "aliases": [
+        "peanut virginia"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172434"
+      },
+      "portion": {
+        "sourcePortionId": 90617,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000826",
+      "identityKey": "cl1e-peanut-spanish-raw",
+      "name": "Peanut",
+      "category": "nuts_seeds/nuts",
+      "preparation": "raw",
+      "variety": "Spanish",
+      "aliases": [
+        "peanut spanish"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174263"
+      },
+      "portion": {
+        "sourcePortionId": 94044,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000827",
+      "identityKey": "cl1e-epazote",
+      "name": "Epazote",
+      "category": "herbs_spices/herbs",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169398"
+      },
+      "portion": {
+        "sourcePortionId": 84792,
+        "expectedRawWeight": 2,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000828",
+      "identityKey": "cl1e-savory-ground",
+      "name": "Savory",
+      "category": "herbs_spices/spices",
+      "preparation": "ground",
+      "variety": "Ground",
+      "aliases": [
+        "savory ground"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170936"
+      },
+      "portion": {
+        "sourcePortionId": 87573,
+        "expectedRawWeight": 4.4,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000829",
+      "identityKey": "cl1e-ground-pork-raw",
+      "name": "Ground Pork",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167902"
+      },
+      "portion": {
+        "sourcePortionId": 82190,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000830",
+      "identityKey": "cl1e-ground-pork-84-lean-16-fat-raw",
+      "name": "Ground Pork",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": "84% lean, 16% fat",
+      "aliases": [
+        "ground pork 84% lean, 16% fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168372"
+      },
+      "portion": {
+        "sourcePortionId": 82982,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000831",
+      "identityKey": "cl1e-ground-pork-96-lean-4-fat-raw",
+      "name": "Ground Pork",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": "96% lean, 4% fat",
+      "aliases": [
+        "ground pork 96% lean, 4% fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169190"
+      },
+      "portion": {
+        "sourcePortionId": 84403,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000832",
+      "identityKey": "cl1e-pork-leg-whole-lean-and-fat-raw",
+      "name": "Pork Leg",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": "Whole, lean and fat",
+      "aliases": [
+        "pork leg whole, lean and fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168222"
+      },
+      "portion": {
+        "sourcePortionId": 82690,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000833",
+      "identityKey": "cl1e-pork-leg-whole-lean-only-raw",
+      "name": "Pork Leg",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": "Whole, lean only",
+      "aliases": [
+        "pork leg whole, lean only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168224"
+      },
+      "portion": {
+        "sourcePortionId": 82694,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000834",
+      "identityKey": "cl1e-pork-feet-raw",
+      "name": "Pork Feet",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167859"
+      },
+      "portion": {
+        "sourcePortionId": 82106,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000835",
+      "identityKey": "cl1e-pork-liver-raw",
+      "name": "Pork Liver",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167862"
+      },
+      "portion": {
+        "sourcePortionId": 82111,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000836",
+      "identityKey": "cl1e-pork-stomach-raw",
+      "name": "Pork Stomach",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167867"
+      },
+      "portion": {
+        "sourcePortionId": 82120,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000837",
+      "identityKey": "cl1e-pork-heart-raw",
+      "name": "Pork Heart",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168267"
+      },
+      "portion": {
+        "sourcePortionId": 82782,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000838",
+      "identityKey": "cl1e-pork-tail-raw",
+      "name": "Pork Tail",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168291"
+      },
+      "portion": {
+        "sourcePortionId": 82830,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000839",
+      "identityKey": "cl1e-pork-ear-frozen-raw",
+      "name": "Pork Ear",
+      "category": "meat_poultry/pork",
+      "preparation": "raw",
+      "variety": "Frozen",
+      "aliases": [
+        "pork ear frozen"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167857"
+      },
+      "portion": {
+        "sourcePortionId": 82102,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000840",
+      "identityKey": "cl1e-beef-brisket-whole-lean-only-all-grades-raw",
+      "name": "Beef Brisket",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Whole, lean only, all grades",
+      "aliases": [
+        "beef brisket whole, lean only, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168607"
+      },
+      "portion": {
+        "sourcePortionId": 83410,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000841",
+      "identityKey": "cl1e-ground-beef-grass-fed-raw",
+      "name": "Ground Beef",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Grass-fed",
+      "aliases": [
+        "ground beef grass-fed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168608"
+      },
+      "portion": {
+        "sourcePortionId": 83412,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000842",
+      "identityKey": "cl1e-beef-heart-raw",
+      "name": "Beef Heart",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168625"
+      },
+      "portion": {
+        "sourcePortionId": 83445,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000843",
+      "identityKey": "cl1e-beef-kidney-raw",
+      "name": "Beef Kidney",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169449"
+      },
+      "portion": {
+        "sourcePortionId": 84891,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000844",
+      "identityKey": "cl1e-beef-tongue-raw",
+      "name": "Beef Tongue",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170196"
+      },
+      "portion": {
+        "sourcePortionId": 86223,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000845",
+      "identityKey": "cl1e-beef-tripe-raw",
+      "name": "Beef Tripe",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170599"
+      },
+      "portion": {
+        "sourcePortionId": 86929,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000846",
+      "identityKey": "cl1e-beef-thymus-raw",
+      "name": "Beef Thymus",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "beef sweetbread"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170194"
+      },
+      "portion": {
+        "sourcePortionId": 86218,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000847",
+      "identityKey": "cl1e-top-sirloin-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "name": "Top Sirloin Steak",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean and fat, 1/8 inch trim, all grades",
+      "aliases": [
+        "top sirloin steak lean and fat, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168726"
+      },
+      "portion": {
+        "sourcePortionId": 83653,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000848",
+      "identityKey": "cl1e-top-sirloin-steak-lean-only-1-8-inch-trim-all-grades-raw",
+      "name": "Top Sirloin Steak",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean only, 1/8 inch trim, all grades",
+      "aliases": [
+        "top sirloin steak lean only, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174055"
+      },
+      "portion": {
+        "sourcePortionId": 93705,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000849",
+      "identityKey": "cl1e-bottom-round-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "name": "Bottom Round Steak",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean and fat, 1/8 inch trim, all grades",
+      "aliases": [
+        "bottom round steak lean and fat, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169519"
+      },
+      "portion": {
+        "sourcePortionId": 85026,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000850",
+      "identityKey": "cl1e-top-round-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "name": "Top Round Steak",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean and fat, 1/8 inch trim, all grades",
+      "aliases": [
+        "top round steak lean and fat, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169529"
+      },
+      "portion": {
+        "sourcePortionId": 85047,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000851",
+      "identityKey": "cl1e-eye-of-round-steak-boneless-lean-and-fat-0-inch-trim-all-grades-raw",
+      "name": "Eye of Round Steak",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Boneless, lean and fat, 0 inch trim, all grades",
+      "aliases": [
+        "eye of round steak boneless, lean and fat, 0 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173984"
+      },
+      "portion": {
+        "sourcePortionId": 93582,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000852",
+      "identityKey": "cl1e-eye-of-round-roast-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "name": "Eye of Round Roast",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean and fat, 1/8 inch trim, all grades",
+      "aliases": [
+        "eye of round roast lean and fat, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169523"
+      },
+      "portion": {
+        "sourcePortionId": 85035,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000853",
+      "identityKey": "cl1e-eye-of-round-roast-lean-only-1-8-inch-trim-all-grades-raw",
+      "name": "Eye of Round Roast",
+      "category": "meat_poultry/beef",
+      "preparation": "raw",
+      "variety": "Lean only, 1/8 inch trim, all grades",
+      "aliases": [
+        "eye of round roast lean only, 1/8 inch trim, all grades"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174049"
+      },
+      "portion": {
+        "sourcePortionId": 93693,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000854",
+      "identityKey": "cl1e-lamb-heart-raw",
+      "name": "Lamb Heart",
+      "category": "meat_poultry/lamb",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172527"
+      },
+      "portion": {
+        "sourcePortionId": 90786,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000855",
+      "identityKey": "cl1e-lamb-liver-raw",
+      "name": "Lamb Liver",
+      "category": "meat_poultry/lamb",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172531"
+      },
+      "portion": {
+        "sourcePortionId": 90794,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000856",
+      "identityKey": "cl1e-lamb-kidney-raw",
+      "name": "Lamb Kidney",
+      "category": "meat_poultry/lamb",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174354"
+      },
+      "portion": {
+        "sourcePortionId": 94205,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000857",
+      "identityKey": "cl1e-lamb-tongue-raw",
+      "name": "Lamb Tongue",
+      "category": "meat_poultry/lamb",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174366"
+      },
+      "portion": {
+        "sourcePortionId": 94229,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000858",
+      "identityKey": "cl1e-lamb-stew-meat-leg-and-shoulder-lean-only-1-4-inch-trim-raw",
+      "name": "Lamb Stew Meat",
+      "category": "meat_poultry/lamb",
+      "preparation": "raw",
+      "variety": "Leg and shoulder, lean only, 1/4 inch trim",
+      "aliases": [
+        "lamb stew meat leg and shoulder, lean only, 1/4 inch trim"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172508"
+      },
+      "portion": {
+        "sourcePortionId": 90748,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000859",
+      "identityKey": "cl1e-chicken-leg-meat-and-skin-raw",
+      "name": "Chicken Leg",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "variety": "Meat and skin",
+      "aliases": [
+        "chicken leg meat and skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172378"
+      },
+      "portion": {
+        "sourcePortionId": 90481,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000860",
+      "identityKey": "cl1e-chicken-leg-meat-only-raw",
+      "name": "Chicken Leg",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "chicken leg meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173619"
+      },
+      "portion": {
+        "sourcePortionId": 92956,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000861",
+      "identityKey": "cl1e-chicken-neck-meat-and-skin-raw",
+      "name": "Chicken Neck",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "variety": "Meat and skin",
+      "aliases": [
+        "chicken neck meat and skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172382"
+      },
+      "portion": {
+        "sourcePortionId": 90498,
+        "expectedRawWeight": 50,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000862",
+      "identityKey": "cl1e-chicken-neck-meat-only-raw",
+      "name": "Chicken Neck",
+      "category": "meat_poultry/chicken",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "chicken neck meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173623"
+      },
+      "portion": {
+        "sourcePortionId": 92968,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000863",
+      "identityKey": "cl1e-turkey-whole-meat-and-skin-raw",
+      "name": "Turkey",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": "Whole, meat and skin",
+      "aliases": [
+        "turkey whole, meat and skin"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171081"
+      },
+      "portion": {
+        "sourcePortionId": 87928,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000864",
+      "identityKey": "cl1e-turkey-giblets-raw",
+      "name": "Turkey Giblets",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171083"
+      },
+      "portion": {
+        "sourcePortionId": 87931,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000865",
+      "identityKey": "cl1e-turkey-gizzard-raw",
+      "name": "Turkey Gizzard",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171085"
+      },
+      "portion": {
+        "sourcePortionId": 87935,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000866",
+      "identityKey": "cl1e-turkey-neck-meat-only-raw",
+      "name": "Turkey Neck",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "turkey neck meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171086"
+      },
+      "portion": {
+        "sourcePortionId": 87937,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000867",
+      "identityKey": "cl1e-turkey-dark-meat-meat-only-raw",
+      "name": "Turkey",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": "Dark meat, meat only",
+      "aliases": [
+        "turkey dark meat, meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171090"
+      },
+      "portion": {
+        "sourcePortionId": 87943,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000868",
+      "identityKey": "cl1e-ground-turkey-85-lean-15-fat-raw",
+      "name": "Ground Turkey",
+      "category": "meat_poultry/turkey",
+      "preparation": "raw",
+      "variety": "85% lean, 15% fat",
+      "aliases": [
+        "ground turkey 85% lean, 15% fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174493"
+      },
+      "portion": {
+        "sourcePortionId": 94452,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000869",
+      "identityKey": "cl1e-ground-veal-raw",
+      "name": "Ground Veal",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175290"
+      },
+      "portion": {
+        "sourcePortionId": 95967,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000870",
+      "identityKey": "cl1e-veal-leg-top-round-lean-and-fat-raw",
+      "name": "Veal Leg",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Top round, lean and fat",
+      "aliases": [
+        "veal leg top round, lean and fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175268"
+      },
+      "portion": {
+        "sourcePortionId": 95923,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000871",
+      "identityKey": "cl1e-veal-leg-top-round-lean-only-raw",
+      "name": "Veal Leg",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Top round, lean only",
+      "aliases": [
+        "veal leg top round, lean only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175269"
+      },
+      "portion": {
+        "sourcePortionId": 95925,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000872",
+      "identityKey": "cl1e-veal-shank-lean-and-fat-raw",
+      "name": "Veal Shank",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Lean and fat",
+      "aliases": [
+        "veal shank lean and fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172648"
+      },
+      "portion": {
+        "sourcePortionId": 91000,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000873",
+      "identityKey": "cl1e-veal-shank-lean-only-raw",
+      "name": "Veal Shank",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Lean only",
+      "aliases": [
+        "veal shank lean only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172645"
+      },
+      "portion": {
+        "sourcePortionId": 90994,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000874",
+      "identityKey": "cl1e-veal-heart-raw",
+      "name": "Veal Heart",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172529"
+      },
+      "portion": {
+        "sourcePortionId": 90791,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000875",
+      "identityKey": "cl1e-veal-liver-raw",
+      "name": "Veal Liver",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172534"
+      },
+      "portion": {
+        "sourcePortionId": 90800,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000876",
+      "identityKey": "cl1e-veal-kidney-raw",
+      "name": "Veal Kidney",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174356"
+      },
+      "portion": {
+        "sourcePortionId": 94209,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000877",
+      "identityKey": "cl1e-veal-tongue-raw",
+      "name": "Veal Tongue",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174368"
+      },
+      "portion": {
+        "sourcePortionId": 94232,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000878",
+      "identityKey": "cl1e-veal-thymus-raw",
+      "name": "Veal Thymus",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "veal sweetbread"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172542"
+      },
+      "portion": {
+        "sourcePortionId": 90817,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000879",
+      "identityKey": "cl1e-quail-breast-meat-only-raw",
+      "name": "Quail Breast",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "quail breast meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172829"
+      },
+      "portion": {
+        "sourcePortionId": 91516,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000880",
+      "identityKey": "cl1e-pheasant-breast-meat-only-raw",
+      "name": "Pheasant Breast",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "pheasant breast meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174474"
+      },
+      "portion": {
+        "sourcePortionId": 94415,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000881",
+      "identityKey": "cl1e-pheasant-leg-meat-only-raw",
+      "name": "Pheasant Leg",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Meat only",
+      "aliases": [
+        "pheasant leg meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172417"
+      },
+      "portion": {
+        "sourcePortionId": 90589,
+        "expectedRawWeight": 107,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000882",
+      "identityKey": "cl1e-goose-liver-raw",
+      "name": "Goose Liver",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172415"
+      },
+      "portion": {
+        "sourcePortionId": 90583,
+        "expectedRawWeight": 94,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000883",
+      "identityKey": "cl1e-canada-goose-breast-skinless-meat-only-raw",
+      "name": "Canada Goose Breast",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Skinless, meat only",
+      "aliases": [
+        "canada goose breast skinless, meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173634"
+      },
+      "portion": {
+        "sourcePortionId": 92992,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000884",
+      "identityKey": "cl1e-elk-meat-raw",
+      "name": "Elk Meat",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175301"
+      },
+      "portion": {
+        "sourcePortionId": 95990,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000885",
+      "identityKey": "cl1e-ground-elk-raw",
+      "name": "Ground Elk",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174425"
+      },
+      "portion": {
+        "sourcePortionId": 94346,
+        "expectedRawWeight": 102,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000886",
+      "identityKey": "cl1e-ground-bison-grass-fed-raw",
+      "name": "Ground Bison",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": "Grass-fed",
+      "aliases": [
+        "ground bison grass-fed"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "175293"
+      },
+      "portion": {
+        "sourcePortionId": 95975,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 3
+      }
+    },
+    {
+      "id": "fm_food_000887",
+      "identityKey": "cl1e-frog-legs-raw",
+      "name": "Frog Legs",
+      "category": "meat_poultry/other",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168148"
+      },
+      "portion": {
+        "sourcePortionId": 82560,
+        "expectedRawWeight": 45,
+        "unit": "g",
+        "factor": 2
+      }
+    },
+    {
+      "id": "fm_food_000888",
+      "identityKey": "cl1e-duck-breast-wild-meat-only-raw",
+      "name": "Duck Breast",
+      "category": "meat_poultry/duck",
+      "preparation": "raw",
+      "variety": "Wild, meat only",
+      "aliases": [
+        "duck breast wild, meat only"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174469"
+      },
+      "portion": {
+        "sourcePortionId": 94402,
+        "expectedRawWeight": 83,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000889",
+      "identityKey": "cl1e-rye-flour-medium",
+      "name": "Rye Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Medium",
+      "aliases": [
+        "rye flour medium"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168886"
+      },
+      "portion": {
+        "sourcePortionId": 83936,
+        "expectedRawWeight": 102,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000890",
+      "identityKey": "cl1e-rye-flour-light",
+      "name": "Rye Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Light",
+      "aliases": [
+        "rye flour light"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168887"
+      },
+      "portion": {
+        "sourcePortionId": 83937,
+        "expectedRawWeight": 102,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000891",
+      "identityKey": "cl1e-triticale-flour-whole-grain",
+      "name": "Triticale Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Whole grain",
+      "aliases": [
+        "triticale flour whole grain"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168888"
+      },
+      "portion": {
+        "sourcePortionId": 83938,
+        "expectedRawWeight": 130,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000892",
+      "identityKey": "cl1e-wheat-flour-bread-unenriched",
+      "name": "Wheat Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Bread, unenriched",
+      "aliases": [
+        "wheat flour bread, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168913"
+      },
+      "portion": {
+        "sourcePortionId": 83973,
+        "expectedRawWeight": 137,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000893",
+      "identityKey": "cl1e-corn-flour-whole-grain-blue",
+      "name": "Corn Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Whole grain, blue",
+      "aliases": [
+        "corn flour whole grain, blue"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168921"
+      },
+      "portion": {
+        "sourcePortionId": 83994,
+        "expectedRawWeight": 6.9,
+        "unit": "g",
+        "factor": 4
+      }
+    },
+    {
+      "id": "fm_food_000894",
+      "identityKey": "cl1e-corn-flour-yellow-degermed-unenriched",
+      "name": "Corn Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Yellow, degermed, unenriched",
+      "aliases": [
+        "corn flour yellow, degermed, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169695"
+      },
+      "portion": {
+        "sourcePortionId": 85367,
+        "expectedRawWeight": 126,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000895",
+      "identityKey": "cl1e-corn-flour-whole-grain-white",
+      "name": "Corn Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Whole grain, white",
+      "aliases": [
+        "corn flour whole grain, white"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169748"
+      },
+      "portion": {
+        "sourcePortionId": 85445,
+        "expectedRawWeight": 117,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000896",
+      "identityKey": "cl1e-cornmeal-whole-grain-white",
+      "name": "Cornmeal",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Whole grain, white",
+      "aliases": [
+        "cornmeal whole grain, white"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169750"
+      },
+      "portion": {
+        "sourcePortionId": 85447,
+        "expectedRawWeight": 122,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000897",
+      "identityKey": "cl1e-masa-flour-white-unenriched",
+      "name": "Masa Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "White, unenriched",
+      "aliases": [
+        "masa flour white, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169696"
+      },
+      "portion": {
+        "sourcePortionId": 85368,
+        "expectedRawWeight": 114,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000898",
+      "identityKey": "cl1e-masa-flour-yellow-enriched",
+      "name": "Masa Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Yellow, enriched",
+      "aliases": [
+        "masa flour yellow, enriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169749"
+      },
+      "portion": {
+        "sourcePortionId": 85446,
+        "expectedRawWeight": 114,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000899",
+      "identityKey": "cl1e-wheat-flour-all-purpose-enriched-calcium-fortified",
+      "name": "Wheat Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "All-purpose, enriched, calcium-fortified",
+      "aliases": [
+        "wheat flour all-purpose, enriched, calcium-fortified"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169754"
+      },
+      "portion": {
+        "sourcePortionId": 85459,
+        "expectedRawWeight": 125,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000900",
+      "identityKey": "cl1e-barley-malt-flour",
+      "name": "Barley Malt Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169740"
+      },
+      "portion": {
+        "sourcePortionId": 85437,
+        "expectedRawWeight": 162,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000901",
+      "identityKey": "cl1e-semolina-unenriched",
+      "name": "Semolina",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Unenriched",
+      "aliases": [
+        "semolina unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168933"
+      },
+      "portion": {
+        "sourcePortionId": 84021,
+        "expectedRawWeight": 167,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000902",
+      "identityKey": "cl1e-semolina-enriched",
+      "name": "Semolina",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Enriched",
+      "aliases": [
+        "semolina enriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169715"
+      },
+      "portion": {
+        "sourcePortionId": 85389,
+        "expectedRawWeight": 167,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000903",
+      "identityKey": "cl1e-sorghum-flour-refined-unenriched",
+      "name": "Sorghum Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Refined, unenriched",
+      "aliases": [
+        "sorghum flour refined, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173262"
+      },
+      "portion": {
+        "sourcePortionId": 92207,
+        "expectedRawWeight": 161,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000904",
+      "identityKey": "cl1e-black-bean-flour",
+      "name": "Black Bean Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6181"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000905",
+      "identityKey": "cl1e-white-bean-flour",
+      "name": "White Bean Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6182"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000906",
+      "identityKey": "cl1e-lentil-flour",
+      "name": "Lentil Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6183"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000907",
+      "identityKey": "cl1e-yam-flour",
+      "name": "Yam Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6188"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000908",
+      "identityKey": "cl1e-sweet-potato-flour",
+      "name": "Sweet Potato Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6189"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000909",
+      "identityKey": "cl1e-glutinous-rice-flour",
+      "name": "Glutinous Rice Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": null,
+      "aliases": [
+        "sticky rice flour"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6192"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000910",
+      "identityKey": "cl1e-wheat-flour-white-high-gluten",
+      "name": "Wheat Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "White, high gluten",
+      "aliases": [
+        "wheat flour white, high gluten"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "4530"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000911",
+      "identityKey": "cl1e-corn-grain-white",
+      "name": "Corn Grain",
+      "category": "grains_staples/maize",
+      "preparation": "raw",
+      "variety": "White",
+      "aliases": [
+        "corn grain white"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168920"
+      },
+      "portion": {
+        "sourcePortionId": 83993,
+        "expectedRawWeight": 166,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000912",
+      "identityKey": "cl1e-corn-grain-yellow",
+      "name": "Corn Grain",
+      "category": "grains_staples/maize",
+      "preparation": "raw",
+      "variety": "Yellow",
+      "aliases": [
+        "corn grain yellow"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170288"
+      },
+      "portion": {
+        "sourcePortionId": 86372,
+        "expectedRawWeight": 166,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000913",
+      "identityKey": "cl1e-rice-white-long-grain-parboiled-unenriched",
+      "name": "Rice",
+      "category": "grains_staples/rice",
+      "preparation": "raw",
+      "variety": "White, long-grain, parboiled, unenriched",
+      "aliases": [
+        "rice white, long-grain, parboiled, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169758"
+      },
+      "portion": {
+        "sourcePortionId": 85463,
+        "expectedRawWeight": 185,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000914",
+      "identityKey": "cl1e-rice-white-medium-grain-unenriched",
+      "name": "Rice",
+      "category": "grains_staples/rice",
+      "preparation": "raw",
+      "variety": "White, medium-grain, unenriched",
+      "aliases": [
+        "rice white, medium-grain, unenriched"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169760"
+      },
+      "portion": {
+        "sourcePortionId": 85465,
+        "expectedRawWeight": 195,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000915",
+      "identityKey": "cl1e-macaroni-vegetable-enriched-dry",
+      "name": "Macaroni",
+      "category": "grains_staples/other",
+      "preparation": null,
+      "variety": "Vegetable, enriched, dry",
+      "aliases": [
+        "macaroni vegetable, enriched, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168903"
+      },
+      "portion": {
+        "sourcePortionId": 83955,
+        "expectedRawWeight": 57,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000916",
+      "identityKey": "cl1e-spaghetti-spinach-dry",
+      "name": "Spaghetti",
+      "category": "grains_staples/other",
+      "preparation": null,
+      "variety": "Spinach, dry",
+      "aliases": [
+        "spaghetti spinach, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168911"
+      },
+      "portion": {
+        "sourcePortionId": 83971,
+        "expectedRawWeight": 57,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000917",
+      "identityKey": "cl1e-spaghetti-protein-fortified-enriched-dry",
+      "name": "Spaghetti",
+      "category": "grains_staples/other",
+      "preparation": null,
+      "variety": "Protein-fortified, enriched, dry",
+      "aliases": [
+        "spaghetti protein-fortified, enriched, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168937"
+      },
+      "portion": {
+        "sourcePortionId": 84025,
+        "expectedRawWeight": 57,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000918",
+      "identityKey": "cl1e-egg-noodles-spinach-enriched-dry",
+      "name": "Egg Noodles",
+      "category": "grains_staples/other",
+      "preparation": null,
+      "variety": "Spinach, enriched, dry",
+      "aliases": [
+        "egg noodles spinach, enriched, dry"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169733"
+      },
+      "portion": {
+        "sourcePortionId": 85409,
+        "expectedRawWeight": 57,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000919",
+      "identityKey": "cl1e-barley-malt-extract-dried-dried",
+      "name": "Barley Malt Extract",
+      "category": "grains_staples/other",
+      "preparation": "dried",
+      "variety": "Dried",
+      "aliases": [
+        "barley malt extract dried"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "219"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000920",
+      "identityKey": "cl1e-barley-malt-dry",
+      "name": "Barley Malt",
+      "category": "grains_staples/other",
+      "preparation": null,
+      "variety": "Dry",
+      "aliases": [
+        "barley malt dry"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "4529"
+      },
+      "portion": {
+        "sourcePortionId": 867,
+        "expectedRawWeight": 20,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000921",
+      "identityKey": "cl1e-cottage-cheese-1-milk-fat-lactose-reduced",
+      "name": "Cottage Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "1% milk fat, lactose reduced",
+      "aliases": [
+        "cottage cheese 1% milk fat, lactose reduced"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167703"
+      },
+      "portion": {
+        "sourcePortionId": 81793,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000922",
+      "identityKey": "cl1e-parmesan-low-sodium",
+      "name": "Parmesan",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Low sodium",
+      "aliases": [
+        "parmesan low sodium"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167705"
+      },
+      "portion": {
+        "sourcePortionId": 81797,
+        "expectedRawWeight": 100,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000923",
+      "identityKey": "cl1e-mozzarella-low-sodium",
+      "name": "Mozzarella",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Low sodium",
+      "aliases": [
+        "mozzarella low sodium"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167735"
+      },
+      "portion": {
+        "sourcePortionId": 81862,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000924",
+      "identityKey": "cl1e-cottage-cheese-1-milk-fat-no-sodium-added",
+      "name": "Cottage Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "1% milk fat, no sodium added",
+      "aliases": [
+        "cottage cheese 1% milk fat, no sodium added"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168114"
+      },
+      "portion": {
+        "sourcePortionId": 82488,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000925",
+      "identityKey": "cl1e-swiss-cheese-low-sodium",
+      "name": "Swiss Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Low sodium",
+      "aliases": [
+        "swiss cheese low sodium"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168124"
+      },
+      "portion": {
+        "sourcePortionId": 82514,
+        "expectedRawWeight": 108,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000926",
+      "identityKey": "cl1e-swiss-cheese-low-fat",
+      "name": "Swiss Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Low fat",
+      "aliases": [
+        "swiss cheese low fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "168141"
+      },
+      "portion": {
+        "sourcePortionId": 82551,
+        "expectedRawWeight": 132,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000927",
+      "identityKey": "cl1e-muenster-low-fat",
+      "name": "Muenster",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Low fat",
+      "aliases": [
+        "muenster low fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169050"
+      },
+      "portion": {
+        "sourcePortionId": 84139,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000928",
+      "identityKey": "cl1e-mozzarella-nonfat",
+      "name": "Mozzarella",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Nonfat",
+      "aliases": [
+        "mozzarella nonfat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169051"
+      },
+      "portion": {
+        "sourcePortionId": 84142,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000929",
+      "identityKey": "cl1e-port-salut-cheese",
+      "name": "Port Salut Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170849"
+      },
+      "portion": {
+        "sourcePortionId": 87392,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000930",
+      "identityKey": "cl1e-goat-cheese-hard-type",
+      "name": "Goat Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Hard type",
+      "aliases": [
+        "goat cheese hard type"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172197"
+      },
+      "portion": {
+        "sourcePortionId": 90067,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000931",
+      "identityKey": "cl1e-queso-anejo",
+      "name": "Queso Anejo",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172201"
+      },
+      "portion": {
+        "sourcePortionId": 90076,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000932",
+      "identityKey": "cl1e-provolone-reduced-fat",
+      "name": "Provolone",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Reduced fat",
+      "aliases": [
+        "provolone reduced fat"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172215"
+      },
+      "portion": {
+        "sourcePortionId": 90094,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000933",
+      "identityKey": "cl1e-queso-seco",
+      "name": "Queso Seco",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172222"
+      },
+      "portion": {
+        "sourcePortionId": 90114,
+        "expectedRawWeight": 97,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000934",
+      "identityKey": "cl1e-caraway-cheese",
+      "name": "Caraway Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173413"
+      },
+      "portion": {
+        "sourcePortionId": 92466,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000935",
+      "identityKey": "cl1e-cheshire-cheese",
+      "name": "Cheshire Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173415"
+      },
+      "portion": {
+        "sourcePortionId": 92473,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000936",
+      "identityKey": "cl1e-queso-asadero",
+      "name": "Queso Asadero",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173437"
+      },
+      "portion": {
+        "sourcePortionId": 92524,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000937",
+      "identityKey": "cl1e-queso-chihuahua",
+      "name": "Queso Chihuahua",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173438"
+      },
+      "portion": {
+        "sourcePortionId": 92529,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000938",
+      "identityKey": "cl1e-cheese-calorie-reduced-6-milk-fat",
+      "name": "Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Calorie-reduced, 6% milk fat",
+      "aliases": [
+        "cheese calorie-reduced, 6% milk fat"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "160"
+      },
+      "portion": {
+        "sourcePortionId": 1454,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000939",
+      "identityKey": "cl1e-asiago",
+      "name": "Asiago",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": null,
+      "aliases": [
+        "asiago cheese"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7732"
+      },
+      "portion": {
+        "sourcePortionId": 969,
+        "expectedRawWeight": 62.9,
+        "unit": "g",
+        "factor": 0.5
+      }
+    },
+    {
+      "id": "fm_food_000940",
+      "identityKey": "cl1e-milk-powder-whole-vitamin-d-added",
+      "name": "Milk Powder",
+      "category": "dairy_alternatives/other",
+      "preparation": null,
+      "variety": "Whole, vitamin D added",
+      "aliases": [
+        "milk powder whole, vitamin d added"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170876"
+      },
+      "portion": {
+        "sourcePortionId": 87470,
+        "expectedRawWeight": 32,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000941",
+      "identityKey": "cl1e-milk-powder-whole-no-added-vitamin-d",
+      "name": "Milk Powder",
+      "category": "dairy_alternatives/other",
+      "preparation": null,
+      "variety": "Whole, no added vitamin D",
+      "aliases": [
+        "milk powder whole, no added vitamin d"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173454"
+      },
+      "portion": {
+        "sourcePortionId": 92566,
+        "expectedRawWeight": 32,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000942",
+      "identityKey": "cl1e-milk-powder-nonfat-regular-no-added-vitamins-a-and-d",
+      "name": "Milk Powder",
+      "category": "dairy_alternatives/other",
+      "preparation": null,
+      "variety": "Nonfat, regular, no added vitamins A and D",
+      "aliases": [
+        "milk powder nonfat, regular, no added vitamins a and d"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170877"
+      },
+      "portion": {
+        "sourcePortionId": 87473,
+        "expectedRawWeight": 120,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000943",
+      "identityKey": "cl1e-milk-powder-nonfat-regular-vitamins-a-and-d-added",
+      "name": "Milk Powder",
+      "category": "dairy_alternatives/other",
+      "preparation": null,
+      "variety": "Nonfat, regular, vitamins A and D added",
+      "aliases": [
+        "milk powder nonfat, regular, vitamins a and d added"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172195"
+      },
+      "portion": {
+        "sourcePortionId": 90064,
+        "expectedRawWeight": 120,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000944",
+      "identityKey": "cl1e-milk-powder-nonfat-instant-no-added-vitamins-a-and-d",
+      "name": "Milk Powder",
+      "category": "dairy_alternatives/other",
+      "preparation": null,
+      "variety": "Nonfat, instant, no added vitamins A and D",
+      "aliases": [
+        "milk powder nonfat, instant, no added vitamins a and d"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172196"
+      },
+      "portion": {
+        "sourcePortionId": 90066,
+        "expectedRawWeight": 91,
+        "unit": "g",
+        "factor": 0.3333333333333333
+      }
+    },
+    {
+      "id": "fm_food_000945",
+      "identityKey": "cl1e-beef-suet",
+      "name": "Beef Suet",
+      "category": "oils_fats/animal",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170193"
+      },
+      "portion": {
+        "sourcePortionId": 86216,
+        "expectedRawWeight": 28.35,
+        "unit": "g",
+        "factor": 0.5
+      }
+    },
+    {
+      "id": "fm_food_000946",
+      "identityKey": "cl1e-pork-leaf-fat",
+      "name": "Pork Leaf Fat",
+      "category": "oils_fats/animal",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167861"
+      },
+      "portion": {
+        "sourcePortionId": 82110,
+        "expectedRawWeight": 113,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000947",
+      "identityKey": "cl1e-vegetable-shortening-household-composite",
+      "name": "Vegetable Shortening",
+      "category": "oils_fats/other",
+      "preparation": null,
+      "variety": "Household composite",
+      "aliases": [
+        "vegetable shortening household composite"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173584"
+      },
+      "portion": {
+        "sourcePortionId": 92881,
+        "expectedRawWeight": 205,
+        "unit": "g",
+        "factor": 0.0625
+      }
+    },
+    {
+      "id": "fm_food_000948",
+      "identityKey": "cl1e-cocoa-powder-unsweetened-alkalized",
+      "name": "Cocoa Powder",
+      "category": "other_products/staples",
+      "preparation": null,
+      "variety": "Unsweetened, alkalized",
+      "aliases": [
+        "cocoa powder unsweetened, alkalized"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169594"
+      },
+      "portion": {
+        "sourcePortionId": 85188,
+        "expectedRawWeight": 86,
+        "unit": "g",
+        "factor": 0.125
+      }
+    },
+    {
+      "id": "fm_food_000949",
+      "identityKey": "cl1e-soy-meal-defatted",
+      "name": "Soy Meal",
+      "category": "other_products/staples",
+      "preparation": null,
+      "variety": "Defatted",
+      "aliases": [
+        "soy meal defatted"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172445"
+      },
+      "portion": {
+        "sourcePortionId": 90634,
+        "expectedRawWeight": 122,
+        "unit": "g",
+        "factor": 0.25
+      }
+    },
+    {
+      "id": "fm_food_000950",
+      "identityKey": "cl1e-lemon-peel",
+      "name": "Lemon Peel",
+      "category": "condiments/other",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "167749"
+      },
+      "portion": {
+        "sourcePortionId": 81896,
+        "expectedRawWeight": 2,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000951",
+      "identityKey": "cl1e-orange-peel",
+      "name": "Orange Peel",
+      "category": "condiments/other",
+      "preparation": null,
+      "variety": null,
+      "aliases": [],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169103"
+      },
+      "portion": {
+        "sourcePortionId": 84243,
+        "expectedRawWeight": 6,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000952",
+      "identityKey": "cl1e-fructose-powdered",
+      "name": "Fructose",
+      "category": "sweeteners/other",
+      "preparation": null,
+      "variety": "Powdered",
+      "aliases": [
+        "fructose powdered"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169896"
+      },
+      "portion": {
+        "sourcePortionId": 85624,
+        "expectedRawWeight": 196,
+        "unit": "g",
+        "factor": 0.0625
+      }
+    }
+  ]
+}

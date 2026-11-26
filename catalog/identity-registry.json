@@ -5054,6 +5054,1616 @@
       "identityKey": "cnf-cheddar-cheese-standard-medium-light",
       "status": "reserved",
       "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000723",
+      "kind": "food",
+      "identityKey": "cl1e-rhubarb-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000724",
+      "kind": "food",
+      "identityKey": "cl1e-natal-plum-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000725",
+      "kind": "food",
+      "identityKey": "cl1e-crabapple-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000726",
+      "kind": "food",
+      "identityKey": "cl1e-surinam-cherry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000727",
+      "kind": "food",
+      "identityKey": "cl1e-strawberry-guava-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000728",
+      "kind": "food",
+      "identityKey": "cl1e-grape-muscadine-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000729",
+      "kind": "food",
+      "identityKey": "cl1e-grape-american-slip-skin-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000730",
+      "kind": "food",
+      "identityKey": "cl1e-mango-tommy-atkins-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000731",
+      "kind": "food",
+      "identityKey": "cl1e-mango-ataulfo-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000732",
+      "kind": "food",
+      "identityKey": "cl1e-dragon-fruit-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000733",
+      "kind": "food",
+      "identityKey": "cl1e-ohelo-berry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000734",
+      "kind": "food",
+      "identityKey": "cl1e-persimmon-japanese-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000735",
+      "kind": "food",
+      "identityKey": "cl1e-bitter-gourd-leaves-leafy-tips-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000736",
+      "kind": "food",
+      "identityKey": "cl1e-mustard-spinach-tendergreen-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000737",
+      "kind": "food",
+      "identityKey": "cl1e-new-zealand-spinach-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000738",
+      "kind": "food",
+      "identityKey": "cl1e-grape-leaves-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000739",
+      "kind": "food",
+      "identityKey": "cl1e-corn-salad-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000740",
+      "kind": "food",
+      "identityKey": "cl1e-cowpea-leaves-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000741",
+      "kind": "food",
+      "identityKey": "cl1e-celtuce-leaf-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000742",
+      "kind": "food",
+      "identityKey": "cl1e-chicory-greens-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000743",
+      "kind": "food",
+      "identityKey": "cl1e-wasabi-root-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000744",
+      "kind": "food",
+      "identityKey": "cl1e-burdock-root-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000745",
+      "kind": "food",
+      "identityKey": "cl1e-radish-white-icicle-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000746",
+      "kind": "food",
+      "identityKey": "cl1e-yautia-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000747",
+      "kind": "food",
+      "identityKey": "cl1e-cauliflower-green-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000748",
+      "kind": "food",
+      "identityKey": "cl1e-brussels-sprouts-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000749",
+      "kind": "food",
+      "identityKey": "cl1e-chives-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000750",
+      "kind": "food",
+      "identityKey": "cl1e-onion-sweet-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000751",
+      "kind": "food",
+      "identityKey": "cl1e-pumpkin-flowers-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000752",
+      "kind": "food",
+      "identityKey": "cl1e-hungarian-pepper-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000753",
+      "kind": "food",
+      "identityKey": "cl1e-banana-pepper-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000754",
+      "kind": "food",
+      "identityKey": "cl1e-pasilla-pepper-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000755",
+      "kind": "food",
+      "identityKey": "cl1e-ancho-pepper-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000756",
+      "kind": "food",
+      "identityKey": "cl1e-shiitake-mushroom-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000757",
+      "kind": "food",
+      "identityKey": "cl1e-cloud-ear-mushroom-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000758",
+      "kind": "food",
+      "identityKey": "cl1e-cremini-mushroom-uv-exposed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000759",
+      "kind": "food",
+      "identityKey": "cl1e-mushroom-white-uv-exposed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000760",
+      "kind": "food",
+      "identityKey": "cl1e-portobello-mushroom-uv-exposed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000761",
+      "kind": "food",
+      "identityKey": "cl1e-taro-shoots-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000762",
+      "kind": "food",
+      "identityKey": "cl1e-cardoon-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000763",
+      "kind": "food",
+      "identityKey": "cl1e-tomato-green-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000764",
+      "kind": "food",
+      "identityKey": "cl1e-tomato-orange-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000765",
+      "kind": "food",
+      "identityKey": "cl1e-moringa-pods-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000766",
+      "kind": "food",
+      "identityKey": "cl1e-sesbania-flowers-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000767",
+      "kind": "food",
+      "identityKey": "cl1e-radish-sprouts-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000768",
+      "kind": "food",
+      "identityKey": "cl1e-burbot-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000769",
+      "kind": "food",
+      "identityKey": "cl1e-cisco-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000770",
+      "kind": "food",
+      "identityKey": "cl1e-freshwater-drum-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000771",
+      "kind": "food",
+      "identityKey": "cl1e-walleye-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000772",
+      "kind": "food",
+      "identityKey": "cl1e-sturgeon-mixed-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000773",
+      "kind": "food",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000774",
+      "kind": "food",
+      "identityKey": "cl1e-goldeye-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000775",
+      "kind": "food",
+      "identityKey": "cl1e-inconnu-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000776",
+      "kind": "food",
+      "identityKey": "cl1e-sauger-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000777",
+      "kind": "food",
+      "identityKey": "cl1e-grayling-indigenous-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000778",
+      "kind": "food",
+      "identityKey": "cl1e-bluefish-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000779",
+      "kind": "food",
+      "identityKey": "cl1e-butterfish-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000780",
+      "kind": "food",
+      "identityKey": "cl1e-cusk-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000781",
+      "kind": "food",
+      "identityKey": "cl1e-ling-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000782",
+      "kind": "food",
+      "identityKey": "cl1e-lingcod-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000783",
+      "kind": "food",
+      "identityKey": "cl1e-ocean-pout-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000784",
+      "kind": "food",
+      "identityKey": "cl1e-florida-pompano-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000785",
+      "kind": "food",
+      "identityKey": "cl1e-sea-trout-mixed-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000786",
+      "kind": "food",
+      "identityKey": "cl1e-american-shad-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000787",
+      "kind": "food",
+      "identityKey": "cl1e-spot-fish-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000788",
+      "kind": "food",
+      "identityKey": "cl1e-european-turbot-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000789",
+      "kind": "food",
+      "identityKey": "cl1e-whiting-mixed-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000790",
+      "kind": "food",
+      "identityKey": "cl1e-flatfish-flounder-and-sole-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000791",
+      "kind": "food",
+      "identityKey": "cl1e-mullet-striped-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000792",
+      "kind": "food",
+      "identityKey": "cl1e-ocean-perch-atlantic-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000793",
+      "kind": "food",
+      "identityKey": "cl1e-scup-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000794",
+      "kind": "food",
+      "identityKey": "cl1e-sheepshead-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000795",
+      "kind": "food",
+      "identityKey": "cl1e-rainbow-smelt-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000796",
+      "kind": "food",
+      "identityKey": "cl1e-wolffish-atlantic-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000797",
+      "kind": "food",
+      "identityKey": "cl1e-yellowtail-mixed-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000798",
+      "kind": "food",
+      "identityKey": "cl1e-eulachon-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000799",
+      "kind": "food",
+      "identityKey": "cl1e-atlantic-cod-tongues-and-cheeks-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000800",
+      "kind": "food",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000801",
+      "kind": "food",
+      "identityKey": "cl1e-arctic-char-indigenous-meat-and-skin-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000802",
+      "kind": "food",
+      "identityKey": "cl1e-whelk-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000803",
+      "kind": "food",
+      "identityKey": "cl1e-oyster-eastern-farmed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000804",
+      "kind": "food",
+      "identityKey": "cl1e-crayfish-mixed-species-farmed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000805",
+      "kind": "food",
+      "identityKey": "cl1e-fish-roe-mixed-species-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000806",
+      "kind": "food",
+      "identityKey": "cl1e-lupin-bean-mature-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000807",
+      "kind": "food",
+      "identityKey": "cl1e-moth-bean-mature-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000808",
+      "kind": "food",
+      "identityKey": "cl1e-kidney-bean-california-red-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000809",
+      "kind": "food",
+      "identityKey": "cl1e-kidney-bean-royal-red-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000810",
+      "kind": "food",
+      "identityKey": "cl1e-lima-bean-baby-mature-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000811",
+      "kind": "food",
+      "identityKey": "cl1e-lima-bean-immature-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000812",
+      "kind": "food",
+      "identityKey": "cl1e-hyacinth-bean-immature-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000813",
+      "kind": "food",
+      "identityKey": "cl1e-hyacinth-bean-mature-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000814",
+      "kind": "food",
+      "identityKey": "cl1e-catjang-cowpea-mature-dry-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000815",
+      "kind": "food",
+      "identityKey": "cl1e-black-eyed-pea-immature-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000816",
+      "kind": "food",
+      "identityKey": "cl1e-pigeon-pea-immature-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000817",
+      "kind": "food",
+      "identityKey": "cl1e-winged-bean-immature-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000818",
+      "kind": "food",
+      "identityKey": "cl1e-cowpea-young-pods-and-seeds-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000819",
+      "kind": "food",
+      "identityKey": "cl1e-chestnut-chinese-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000820",
+      "kind": "food",
+      "identityKey": "cl1e-chestnut-chinese-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000821",
+      "kind": "food",
+      "identityKey": "cl1e-walnut-black-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000822",
+      "kind": "food",
+      "identityKey": "cl1e-hickory-nut-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000823",
+      "kind": "food",
+      "identityKey": "cl1e-pine-nut-pinyon-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000824",
+      "kind": "food",
+      "identityKey": "cl1e-peanut-valencia-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000825",
+      "kind": "food",
+      "identityKey": "cl1e-peanut-virginia-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000826",
+      "kind": "food",
+      "identityKey": "cl1e-peanut-spanish-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000827",
+      "kind": "food",
+      "identityKey": "cl1e-epazote",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000828",
+      "kind": "food",
+      "identityKey": "cl1e-savory-ground",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000829",
+      "kind": "food",
+      "identityKey": "cl1e-ground-pork-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000830",
+      "kind": "food",
+      "identityKey": "cl1e-ground-pork-84-lean-16-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000831",
+      "kind": "food",
+      "identityKey": "cl1e-ground-pork-96-lean-4-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000832",
+      "kind": "food",
+      "identityKey": "cl1e-pork-leg-whole-lean-and-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000833",
+      "kind": "food",
+      "identityKey": "cl1e-pork-leg-whole-lean-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000834",
+      "kind": "food",
+      "identityKey": "cl1e-pork-feet-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000835",
+      "kind": "food",
+      "identityKey": "cl1e-pork-liver-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000836",
+      "kind": "food",
+      "identityKey": "cl1e-pork-stomach-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000837",
+      "kind": "food",
+      "identityKey": "cl1e-pork-heart-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000838",
+      "kind": "food",
+      "identityKey": "cl1e-pork-tail-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000839",
+      "kind": "food",
+      "identityKey": "cl1e-pork-ear-frozen-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000840",
+      "kind": "food",
+      "identityKey": "cl1e-beef-brisket-whole-lean-only-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000841",
+      "kind": "food",
+      "identityKey": "cl1e-ground-beef-grass-fed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000842",
+      "kind": "food",
+      "identityKey": "cl1e-beef-heart-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000843",
+      "kind": "food",
+      "identityKey": "cl1e-beef-kidney-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000844",
+      "kind": "food",
+      "identityKey": "cl1e-beef-tongue-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000845",
+      "kind": "food",
+      "identityKey": "cl1e-beef-tripe-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000846",
+      "kind": "food",
+      "identityKey": "cl1e-beef-thymus-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000847",
+      "kind": "food",
+      "identityKey": "cl1e-top-sirloin-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000848",
+      "kind": "food",
+      "identityKey": "cl1e-top-sirloin-steak-lean-only-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000849",
+      "kind": "food",
+      "identityKey": "cl1e-bottom-round-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000850",
+      "kind": "food",
+      "identityKey": "cl1e-top-round-steak-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000851",
+      "kind": "food",
+      "identityKey": "cl1e-eye-of-round-steak-boneless-lean-and-fat-0-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000852",
+      "kind": "food",
+      "identityKey": "cl1e-eye-of-round-roast-lean-and-fat-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000853",
+      "kind": "food",
+      "identityKey": "cl1e-eye-of-round-roast-lean-only-1-8-inch-trim-all-grades-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000854",
+      "kind": "food",
+      "identityKey": "cl1e-lamb-heart-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000855",
+      "kind": "food",
+      "identityKey": "cl1e-lamb-liver-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000856",
+      "kind": "food",
+      "identityKey": "cl1e-lamb-kidney-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000857",
+      "kind": "food",
+      "identityKey": "cl1e-lamb-tongue-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000858",
+      "kind": "food",
+      "identityKey": "cl1e-lamb-stew-meat-leg-and-shoulder-lean-only-1-4-inch-trim-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000859",
+      "kind": "food",
+      "identityKey": "cl1e-chicken-leg-meat-and-skin-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000860",
+      "kind": "food",
+      "identityKey": "cl1e-chicken-leg-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000861",
+      "kind": "food",
+      "identityKey": "cl1e-chicken-neck-meat-and-skin-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000862",
+      "kind": "food",
+      "identityKey": "cl1e-chicken-neck-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000863",
+      "kind": "food",
+      "identityKey": "cl1e-turkey-whole-meat-and-skin-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000864",
+      "kind": "food",
+      "identityKey": "cl1e-turkey-giblets-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000865",
+      "kind": "food",
+      "identityKey": "cl1e-turkey-gizzard-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000866",
+      "kind": "food",
+      "identityKey": "cl1e-turkey-neck-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000867",
+      "kind": "food",
+      "identityKey": "cl1e-turkey-dark-meat-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000868",
+      "kind": "food",
+      "identityKey": "cl1e-ground-turkey-85-lean-15-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000869",
+      "kind": "food",
+      "identityKey": "cl1e-ground-veal-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000870",
+      "kind": "food",
+      "identityKey": "cl1e-veal-leg-top-round-lean-and-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000871",
+      "kind": "food",
+      "identityKey": "cl1e-veal-leg-top-round-lean-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000872",
+      "kind": "food",
+      "identityKey": "cl1e-veal-shank-lean-and-fat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000873",
+      "kind": "food",
+      "identityKey": "cl1e-veal-shank-lean-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000874",
+      "kind": "food",
+      "identityKey": "cl1e-veal-heart-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000875",
+      "kind": "food",
+      "identityKey": "cl1e-veal-liver-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000876",
+      "kind": "food",
+      "identityKey": "cl1e-veal-kidney-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000877",
+      "kind": "food",
+      "identityKey": "cl1e-veal-tongue-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000878",
+      "kind": "food",
+      "identityKey": "cl1e-veal-thymus-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000879",
+      "kind": "food",
+      "identityKey": "cl1e-quail-breast-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000880",
+      "kind": "food",
+      "identityKey": "cl1e-pheasant-breast-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000881",
+      "kind": "food",
+      "identityKey": "cl1e-pheasant-leg-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000882",
+      "kind": "food",
+      "identityKey": "cl1e-goose-liver-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000883",
+      "kind": "food",
+      "identityKey": "cl1e-canada-goose-breast-skinless-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000884",
+      "kind": "food",
+      "identityKey": "cl1e-elk-meat-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000885",
+      "kind": "food",
+      "identityKey": "cl1e-ground-elk-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000886",
+      "kind": "food",
+      "identityKey": "cl1e-ground-bison-grass-fed-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000887",
+      "kind": "food",
+      "identityKey": "cl1e-frog-legs-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000888",
+      "kind": "food",
+      "identityKey": "cl1e-duck-breast-wild-meat-only-raw",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000889",
+      "kind": "food",
+      "identityKey": "cl1e-rye-flour-medium",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000890",
+      "kind": "food",
+      "identityKey": "cl1e-rye-flour-light",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000891",
+      "kind": "food",
+      "identityKey": "cl1e-triticale-flour-whole-grain",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000892",
+      "kind": "food",
+      "identityKey": "cl1e-wheat-flour-bread-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000893",
+      "kind": "food",
+      "identityKey": "cl1e-corn-flour-whole-grain-blue",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000894",
+      "kind": "food",
+      "identityKey": "cl1e-corn-flour-yellow-degermed-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000895",
+      "kind": "food",
+      "identityKey": "cl1e-corn-flour-whole-grain-white",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000896",
+      "kind": "food",
+      "identityKey": "cl1e-cornmeal-whole-grain-white",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000897",
+      "kind": "food",
+      "identityKey": "cl1e-masa-flour-white-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000898",
+      "kind": "food",
+      "identityKey": "cl1e-masa-flour-yellow-enriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000899",
+      "kind": "food",
+      "identityKey": "cl1e-wheat-flour-all-purpose-enriched-calcium-fortified",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000900",
+      "kind": "food",
+      "identityKey": "cl1e-barley-malt-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000901",
+      "kind": "food",
+      "identityKey": "cl1e-semolina-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000902",
+      "kind": "food",
+      "identityKey": "cl1e-semolina-enriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000903",
+      "kind": "food",
+      "identityKey": "cl1e-sorghum-flour-refined-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000904",
+      "kind": "food",
+      "identityKey": "cl1e-black-bean-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000905",
+      "kind": "food",
+      "identityKey": "cl1e-white-bean-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000906",
+      "kind": "food",
+      "identityKey": "cl1e-lentil-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000907",
+      "kind": "food",
+      "identityKey": "cl1e-yam-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000908",
+      "kind": "food",
+      "identityKey": "cl1e-sweet-potato-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000909",
+      "kind": "food",
+      "identityKey": "cl1e-glutinous-rice-flour",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000910",
+      "kind": "food",
+      "identityKey": "cl1e-wheat-flour-white-high-gluten",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000911",
+      "kind": "food",
+      "identityKey": "cl1e-corn-grain-white",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000912",
+      "kind": "food",
+      "identityKey": "cl1e-corn-grain-yellow",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000913",
+      "kind": "food",
+      "identityKey": "cl1e-rice-white-long-grain-parboiled-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000914",
+      "kind": "food",
+      "identityKey": "cl1e-rice-white-medium-grain-unenriched",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000915",
+      "kind": "food",
+      "identityKey": "cl1e-macaroni-vegetable-enriched-dry",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000916",
+      "kind": "food",
+      "identityKey": "cl1e-spaghetti-spinach-dry",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000917",
+      "kind": "food",
+      "identityKey": "cl1e-spaghetti-protein-fortified-enriched-dry",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000918",
+      "kind": "food",
+      "identityKey": "cl1e-egg-noodles-spinach-enriched-dry",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000919",
+      "kind": "food",
+      "identityKey": "cl1e-barley-malt-extract-dried-dried",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000920",
+      "kind": "food",
+      "identityKey": "cl1e-barley-malt-dry",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000921",
+      "kind": "food",
+      "identityKey": "cl1e-cottage-cheese-1-milk-fat-lactose-reduced",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000922",
+      "kind": "food",
+      "identityKey": "cl1e-parmesan-low-sodium",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000923",
+      "kind": "food",
+      "identityKey": "cl1e-mozzarella-low-sodium",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000924",
+      "kind": "food",
+      "identityKey": "cl1e-cottage-cheese-1-milk-fat-no-sodium-added",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000925",
+      "kind": "food",
+      "identityKey": "cl1e-swiss-cheese-low-sodium",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000926",
+      "kind": "food",
+      "identityKey": "cl1e-swiss-cheese-low-fat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000927",
+      "kind": "food",
+      "identityKey": "cl1e-muenster-low-fat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000928",
+      "kind": "food",
+      "identityKey": "cl1e-mozzarella-nonfat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000929",
+      "kind": "food",
+      "identityKey": "cl1e-port-salut-cheese",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000930",
+      "kind": "food",
+      "identityKey": "cl1e-goat-cheese-hard-type",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000931",
+      "kind": "food",
+      "identityKey": "cl1e-queso-anejo",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000932",
+      "kind": "food",
+      "identityKey": "cl1e-provolone-reduced-fat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000933",
+      "kind": "food",
+      "identityKey": "cl1e-queso-seco",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000934",
+      "kind": "food",
+      "identityKey": "cl1e-caraway-cheese",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000935",
+      "kind": "food",
+      "identityKey": "cl1e-cheshire-cheese",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000936",
+      "kind": "food",
+      "identityKey": "cl1e-queso-asadero",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000937",
+      "kind": "food",
+      "identityKey": "cl1e-queso-chihuahua",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000938",
+      "kind": "food",
+      "identityKey": "cl1e-cheese-calorie-reduced-6-milk-fat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000939",
+      "kind": "food",
+      "identityKey": "cl1e-asiago",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000940",
+      "kind": "food",
+      "identityKey": "cl1e-milk-powder-whole-vitamin-d-added",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000941",
+      "kind": "food",
+      "identityKey": "cl1e-milk-powder-whole-no-added-vitamin-d",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000942",
+      "kind": "food",
+      "identityKey": "cl1e-milk-powder-nonfat-regular-no-added-vitamins-a-and-d",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000943",
+      "kind": "food",
+      "identityKey": "cl1e-milk-powder-nonfat-regular-vitamins-a-and-d-added",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000944",
+      "kind": "food",
+      "identityKey": "cl1e-milk-powder-nonfat-instant-no-added-vitamins-a-and-d",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000945",
+      "kind": "food",
+      "identityKey": "cl1e-beef-suet",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000946",
+      "kind": "food",
+      "identityKey": "cl1e-pork-leaf-fat",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000947",
+      "kind": "food",
+      "identityKey": "cl1e-vegetable-shortening-household-composite",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000948",
+      "kind": "food",
+      "identityKey": "cl1e-cocoa-powder-unsweetened-alkalized",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000949",
+      "kind": "food",
+      "identityKey": "cl1e-soy-meal-defatted",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000950",
+      "kind": "food",
+      "identityKey": "cl1e-lemon-peel",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000951",
+      "kind": "food",
+      "identityKey": "cl1e-orange-peel",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000952",
+      "kind": "food",
+      "identityKey": "cl1e-fructose-powdered",
+      "status": "reserved",
+      "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
     }
   ],
   "legacyReservations": [
