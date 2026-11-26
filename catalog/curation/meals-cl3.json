@@ -1,0 +1,3930 @@
+{
+  "schemaVersion": 1,
+  "method": "fitmacros-authored-assembled-meal",
+  "baseline": "cl2-recipes-candidate-v2",
+  "portionPolicy": "Explicit curator-defined edible constituent quantities; not published national meal weights or exact restaurant servings. Each is one editable meal portion. No cooking adjustment or nested recipe expansion.",
+  "items": [
+    {
+      "id": "fm_meal_000001",
+      "identityKey": "fitmacros-assembled-meal-000001",
+      "category": "meals/breakfast",
+      "name": "Boiled Egg, Whole Wheat Bread and Banana",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000002",
+      "identityKey": "fitmacros-assembled-meal-000002",
+      "category": "meals/breakfast",
+      "name": "Scrambled Egg, Whole Wheat Bread and Orange",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000007",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000006",
+          "amount": 131,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000003",
+      "identityKey": "fitmacros-assembled-meal-000003",
+      "category": "meals/breakfast",
+      "name": "Fried Egg, Roti and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000003",
+          "amount": 110,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000139",
+          "amount": 80,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000004",
+      "identityKey": "fitmacros-assembled-meal-000004",
+      "category": "meals/breakfast",
+      "name": "Cheese Omelet, Whole Wheat Bread and Apple",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000010",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000005",
+          "amount": 182,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000005",
+      "identityKey": "fitmacros-assembled-meal-000005",
+      "category": "meals/breakfast",
+      "name": "Tomato Omelet and Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000013",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000006",
+      "identityKey": "fitmacros-assembled-meal-000006",
+      "category": "meals/breakfast",
+      "name": "Dark Green Vegetable Omelet, Rye Bread and Orange",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000014",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000006",
+          "amount": 131,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000007",
+      "identityKey": "fitmacros-assembled-meal-000007",
+      "category": "meals/breakfast",
+      "name": "Cheese and Tomato Omelet with Avocado",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000015",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000008",
+      "identityKey": "fitmacros-assembled-meal-000008",
+      "category": "meals/breakfast",
+      "name": "Meat Omelet with Multigrain Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000011",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000401",
+          "amount": 52,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000009",
+      "identityKey": "fitmacros-assembled-meal-000009",
+      "category": "meals/breakfast",
+      "name": "Boiled Egg, Avocado and Rye Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000010",
+      "identityKey": "fitmacros-assembled-meal-000010",
+      "category": "meals/breakfast",
+      "name": "Fried Egg and Brown Rice with Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000003",
+          "amount": 110,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000011",
+      "identityKey": "fitmacros-assembled-meal-000011",
+      "category": "meals/breakfast",
+      "name": "Egg and Rice with Kimchi",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000263",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000012",
+      "identityKey": "fitmacros-assembled-meal-000012",
+      "category": "meals/breakfast",
+      "name": "Oatmeal with Banana and Peanut Butter",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000063",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000449",
+          "amount": 16,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000013",
+      "identityKey": "fitmacros-assembled-meal-000013",
+      "category": "meals/breakfast",
+      "name": "Oatmeal with Blueberries and Almonds",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000063",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000017",
+          "amount": 74,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 14,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000014",
+      "identityKey": "fitmacros-assembled-meal-000014",
+      "category": "meals/breakfast",
+      "name": "Milk Oatmeal with Apple and Walnuts",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000064",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000005",
+          "amount": 91,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000083",
+          "amount": 14,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000015",
+      "identityKey": "fitmacros-assembled-meal-000015",
+      "category": "meals/breakfast",
+      "name": "Oatmeal with Strawberries and Greek Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000063",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000016",
+          "amount": 76,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000016",
+      "identityKey": "fitmacros-assembled-meal-000016",
+      "category": "meals/breakfast",
+      "name": "Non-Dairy Oatmeal with Mango and Cashews",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000065",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000011",
+          "amount": 83,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000084",
+          "amount": 14,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000017",
+      "identityKey": "fitmacros-assembled-meal-000017",
+      "category": "meals/breakfast",
+      "name": "Pancakes with Greek Yogurt and Strawberries",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000145",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000016",
+          "amount": 76,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000018",
+      "identityKey": "fitmacros-assembled-meal-000018",
+      "category": "meals/breakfast",
+      "name": "Whole Grain Pancakes with Banana and Peanut Butter",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000149",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000449",
+          "amount": 16,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000019",
+      "identityKey": "fitmacros-assembled-meal-000019",
+      "category": "meals/breakfast",
+      "name": "French Toast Sticks with Yogurt and Blueberries",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000151",
+          "amount": 90,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000017",
+          "amount": 74,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000020",
+      "identityKey": "fitmacros-assembled-meal-000020",
+      "category": "meals/breakfast",
+      "name": "Cottage Cheese, Whole Wheat Bread and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000021",
+      "identityKey": "fitmacros-assembled-meal-000021",
+      "category": "meals/breakfast",
+      "name": "Greek Yogurt, Banana and Walnuts",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000083",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000022",
+      "identityKey": "fitmacros-assembled-meal-000022",
+      "category": "meals/breakfast",
+      "name": "Greek Yogurt, Mango and Almonds",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000011",
+          "amount": 165,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 14.175,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000023",
+      "identityKey": "fitmacros-assembled-meal-000023",
+      "category": "meals/breakfast",
+      "name": "Papaya, Cottage Cheese and Whole Wheat Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000012",
+          "amount": 145,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000024",
+      "identityKey": "fitmacros-assembled-meal-000024",
+      "category": "meals/breakfast",
+      "name": "Egg, Bread and Milk",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000105",
+          "amount": 240,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000025",
+      "identityKey": "fitmacros-assembled-meal-000025",
+      "category": "meals/breakfast",
+      "name": "Egg, Bread and Black Coffee",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000007",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000113",
+          "amount": 240,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000026",
+      "identityKey": "fitmacros-assembled-meal-000026",
+      "category": "meals/breakfast",
+      "name": "Pancakes, Orange and Milk",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000145",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000006",
+          "amount": 131,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000105",
+          "amount": 240,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000027",
+      "identityKey": "fitmacros-assembled-meal-000027",
+      "category": "meals/snacks",
+      "name": "Apple and Peanut Butter",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000005",
+          "amount": 182,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000449",
+          "amount": 16,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000028",
+      "identityKey": "fitmacros-assembled-meal-000028",
+      "category": "meals/snacks",
+      "name": "Banana and Almonds",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000029",
+      "identityKey": "fitmacros-assembled-meal-000029",
+      "category": "meals/snacks",
+      "name": "Pear and Walnuts",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000023",
+          "amount": 178,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000083",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000030",
+      "identityKey": "fitmacros-assembled-meal-000030",
+      "category": "meals/snacks",
+      "name": "Orange and Cashews",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000006",
+          "amount": 131,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000084",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000031",
+      "identityKey": "fitmacros-assembled-meal-000031",
+      "category": "meals/snacks",
+      "name": "Dates and Almonds",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000026",
+          "amount": 48,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000032",
+      "identityKey": "fitmacros-assembled-meal-000032",
+      "category": "meals/snacks",
+      "name": "Dates and Milk",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000026",
+          "amount": 48,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000105",
+          "amount": 240,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000033",
+      "identityKey": "fitmacros-assembled-meal-000033",
+      "category": "meals/snacks",
+      "name": "Greek Yogurt and Blueberries",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000017",
+          "amount": 74,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000034",
+      "identityKey": "fitmacros-assembled-meal-000034",
+      "category": "meals/snacks",
+      "name": "Greek Yogurt and Strawberries",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000062",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000016",
+          "amount": 76,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000035",
+      "identityKey": "fitmacros-assembled-meal-000035",
+      "category": "meals/snacks",
+      "name": "Plain Yogurt with Mango",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000011",
+          "amount": 165,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000036",
+      "identityKey": "fitmacros-assembled-meal-000036",
+      "category": "meals/snacks",
+      "name": "Cottage Cheese and Pineapple",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000013",
+          "amount": 165,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000037",
+      "identityKey": "fitmacros-assembled-meal-000037",
+      "category": "meals/snacks",
+      "name": "Cottage Cheese and Grapes",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000020",
+          "amount": 151,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000038",
+      "identityKey": "fitmacros-assembled-meal-000038",
+      "category": "meals/snacks",
+      "name": "Papaya and Kiwi",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000012",
+          "amount": 145,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000014",
+          "amount": 69,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000039",
+      "identityKey": "fitmacros-assembled-meal-000039",
+      "category": "meals/snacks",
+      "name": "Watermelon and Feta",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000021",
+          "amount": 152,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000065",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000040",
+      "identityKey": "fitmacros-assembled-meal-000040",
+      "category": "meals/snacks",
+      "name": "Fruit and Nut Snack",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000005",
+          "amount": 91,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000027",
+          "amount": 28.35,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000041",
+      "identityKey": "fitmacros-assembled-meal-000041",
+      "category": "meals/snacks",
+      "name": "Carrot and Hummus",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000028",
+          "amount": 122,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000042",
+      "identityKey": "fitmacros-assembled-meal-000042",
+      "category": "meals/snacks",
+      "name": "Cucumber and Hummus",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000043",
+      "identityKey": "fitmacros-assembled-meal-000043",
+      "category": "meals/snacks",
+      "name": "Pita and Hummus",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000044",
+      "identityKey": "fitmacros-assembled-meal-000044",
+      "category": "meals/snacks",
+      "name": "Banana and Soy Milk",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000628",
+          "amount": 240,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000045",
+      "identityKey": "fitmacros-assembled-meal-000045",
+      "category": "meals/snacks",
+      "name": "Mango and Kefir",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000011",
+          "amount": 165,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000689",
+          "amount": 250,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000046",
+      "identityKey": "fitmacros-assembled-meal-000046",
+      "category": "meals/snacks",
+      "name": "Pineapple and Coconut Water",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000013",
+          "amount": 165,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000453",
+          "amount": 250,
+          "unit": "mL"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000047",
+      "identityKey": "fitmacros-assembled-meal-000047",
+      "category": "meals/sandwiches_wraps",
+      "name": "Egg Salad Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000016",
+          "amount": 68,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 24,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000048",
+      "identityKey": "fitmacros-assembled-meal-000048",
+      "category": "meals/sandwiches_wraps",
+      "name": "Tuna Salad Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000154",
+          "amount": 119,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 24,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000049",
+      "identityKey": "fitmacros-assembled-meal-000049",
+      "category": "meals/sandwiches_wraps",
+      "name": "Chicken or Turkey Salad Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000152",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 24,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000050",
+      "identityKey": "fitmacros-assembled-meal-000050",
+      "category": "meals/sandwiches_wraps",
+      "name": "Turkey and Romaine Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000031",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 24,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 62,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000051",
+      "identityKey": "fitmacros-assembled-meal-000051",
+      "category": "meals/sandwiches_wraps",
+      "name": "Grilled Chicken and Avocado Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000052",
+      "identityKey": "fitmacros-assembled-meal-000052",
+      "category": "meals/sandwiches_wraps",
+      "name": "Hummus and Cucumber Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 52,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000053",
+      "identityKey": "fitmacros-assembled-meal-000053",
+      "category": "meals/sandwiches_wraps",
+      "name": "Falafel and Tabbouleh Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000113",
+          "amount": 68,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000408",
+          "amount": 60,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000167",
+          "amount": 80,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000054",
+      "identityKey": "fitmacros-assembled-meal-000054",
+      "category": "meals/sandwiches_wraps",
+      "name": "Tuna and Tomato Rye Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000526",
+          "amount": 85,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 62,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000055",
+      "identityKey": "fitmacros-assembled-meal-000055",
+      "category": "meals/sandwiches_wraps",
+      "name": "Cottage Cheese and Cucumber Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 52,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000056",
+      "identityKey": "fitmacros-assembled-meal-000056",
+      "category": "meals/sandwiches_wraps",
+      "name": "Peanut Butter and Banana Sandwich",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000449",
+          "amount": 32,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000001",
+          "amount": 118,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000057",
+      "identityKey": "fitmacros-assembled-meal-000057",
+      "category": "meals/sandwiches_wraps",
+      "name": "Feta, Tomato and Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000065",
+          "amount": 56.7,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000058",
+      "identityKey": "fitmacros-assembled-meal-000058",
+      "category": "meals/sandwiches_wraps",
+      "name": "Egg and Avocado Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000059",
+      "identityKey": "fitmacros-assembled-meal-000059",
+      "category": "meals/grain_plates",
+      "name": "Grilled Chicken, White Rice and Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000060",
+      "identityKey": "fitmacros-assembled-meal-000060",
+      "category": "meals/grain_plates",
+      "name": "Grilled Chicken, Brown Rice and Carrots",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000082",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000061",
+      "identityKey": "fitmacros-assembled-meal-000061",
+      "category": "meals/grain_plates",
+      "name": "Roasted Chicken Breast, Potato and Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000018",
+          "amount": 155,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000094",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000062",
+      "identityKey": "fitmacros-assembled-meal-000062",
+      "category": "meals/grain_plates",
+      "name": "Roasted Chicken Thigh, Rice and Cabbage",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000028",
+          "amount": 140,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000089",
+          "amount": 150,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000063",
+      "identityKey": "fitmacros-assembled-meal-000063",
+      "category": "meals/grain_plates",
+      "name": "Grilled Chicken Drumstick, Rice and Carrots",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000025",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000082",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000064",
+      "identityKey": "fitmacros-assembled-meal-000064",
+      "category": "meals/grain_plates",
+      "name": "Turkey, Brown Rice and Spinach",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000031",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000080",
+          "amount": 90,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000065",
+      "identityKey": "fitmacros-assembled-meal-000065",
+      "category": "meals/grain_plates",
+      "name": "Roasted Chicken, Couscous and Ratatouille",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000018",
+          "amount": 155,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000103",
+          "amount": 215,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000066",
+      "identityKey": "fitmacros-assembled-meal-000066",
+      "category": "meals/grain_plates",
+      "name": "Grilled Salmon, Brown Rice and Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000050",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000067",
+      "identityKey": "fitmacros-assembled-meal-000067",
+      "category": "meals/grain_plates",
+      "name": "Baked Salmon, Sweet Potato and Kale",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000049",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000083",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000079",
+          "amount": 130,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000068",
+      "identityKey": "fitmacros-assembled-meal-000068",
+      "category": "meals/grain_plates",
+      "name": "Grilled Tilapia, White Rice and Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000056",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000069",
+      "identityKey": "fitmacros-assembled-meal-000069",
+      "category": "meals/grain_plates",
+      "name": "Grilled Mackerel, Brown Rice and Cabbage",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000046",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000089",
+          "amount": 150,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000070",
+      "identityKey": "fitmacros-assembled-meal-000070",
+      "category": "meals/grain_plates",
+      "name": "Grilled Trout, Potato and Spinach",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000054",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000094",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000080",
+          "amount": 90,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000071",
+      "identityKey": "fitmacros-assembled-meal-000071",
+      "category": "meals/grain_plates",
+      "name": "Grilled Shrimp, Rice and Mixed Vegetables",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000058",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000093",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000072",
+      "identityKey": "fitmacros-assembled-meal-000072",
+      "category": "meals/grain_plates",
+      "name": "Steamed Shrimp, Couscous and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000059",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000073",
+      "identityKey": "fitmacros-assembled-meal-000073",
+      "category": "meals/grain_plates",
+      "name": "Shrimp Scampi and Pasta with Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000061",
+          "amount": 125,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000062",
+          "amount": 140,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000074",
+      "identityKey": "fitmacros-assembled-meal-000074",
+      "category": "meals/grain_plates",
+      "name": "Tuna, Brown Rice and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000526",
+          "amount": 85,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000075",
+      "identityKey": "fitmacros-assembled-meal-000075",
+      "category": "meals/grain_plates",
+      "name": "Lentils, Brown Rice and Carrots",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000105",
+          "amount": 180,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000082",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000076",
+      "identityKey": "fitmacros-assembled-meal-000076",
+      "category": "meals/grain_plates",
+      "name": "Lentils, Couscous and Ratatouille",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000105",
+          "amount": 180,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000103",
+          "amount": 215,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000077",
+      "identityKey": "fitmacros-assembled-meal-000077",
+      "category": "meals/grain_plates",
+      "name": "Cooked Pasta with Chicken and Spinach",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000062",
+          "amount": 140,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000080",
+          "amount": 90,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000078",
+      "identityKey": "fitmacros-assembled-meal-000078",
+      "category": "meals/grain_plates",
+      "name": "Cooked Pasta with Shrimp and Tomatoes",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000062",
+          "amount": 140,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000059",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000079",
+      "identityKey": "fitmacros-assembled-meal-000079",
+      "category": "meals/grain_plates",
+      "name": "Rice Pilaf, Grilled Chicken and Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000078",
+          "amount": 206,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000080",
+      "identityKey": "fitmacros-assembled-meal-000080",
+      "category": "meals/grain_plates",
+      "name": "Wild Rice, Turkey and Brussels Sprouts",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000075",
+          "amount": 164,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000031",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000087",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000081",
+      "identityKey": "fitmacros-assembled-meal-000081",
+      "category": "meals/grain_plates",
+      "name": "Baked Potato, Cottage Cheese and Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000099",
+          "amount": 130,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000066",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000082",
+      "identityKey": "fitmacros-assembled-meal-000082",
+      "category": "meals/grain_plates",
+      "name": "Sweet Potato, Lentils and Kale",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000083",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000105",
+          "amount": 180,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000079",
+          "amount": 130,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000083",
+      "identityKey": "fitmacros-assembled-meal-000083",
+      "category": "meals/grain_plates",
+      "name": "Mashed Potato, Roast Chicken and Carrots",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000097",
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000018",
+          "amount": 155,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000082",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000084",
+      "identityKey": "fitmacros-assembled-meal-000084",
+      "category": "meals/soups_stews",
+      "name": "Tomato Soup and Whole Wheat Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000131",
+          "amount": 245,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000085",
+      "identityKey": "fitmacros-assembled-meal-000085",
+      "category": "meals/soups_stews",
+      "name": "Chicken Noodle Soup and Rye Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000128",
+          "amount": 245,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000086",
+      "identityKey": "fitmacros-assembled-meal-000086",
+      "category": "meals/soups_stews",
+      "name": "Lentil Soup and Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000126",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000087",
+      "identityKey": "fitmacros-assembled-meal-000087",
+      "category": "meals/soups_stews",
+      "name": "Split Pea Soup and Multigrain Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000125",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000401",
+          "amount": 52,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000088",
+      "identityKey": "fitmacros-assembled-meal-000088",
+      "category": "meals/soups_stews",
+      "name": "Minestrone and Whole Wheat Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000135",
+          "amount": 245,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000089",
+      "identityKey": "fitmacros-assembled-meal-000089",
+      "category": "meals/soups_stews",
+      "name": "Vegetable Soup, Boiled Egg and Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000134",
+          "amount": 245,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 32,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000090",
+      "identityKey": "fitmacros-assembled-meal-000090",
+      "category": "meals/soups_stews",
+      "name": "Broccoli Cheese Soup and Rye Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000130",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000091",
+      "identityKey": "fitmacros-assembled-meal-000091",
+      "category": "meals/soups_stews",
+      "name": "Mushroom Soup and Whole Wheat Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000133",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000092",
+      "identityKey": "fitmacros-assembled-meal-000092",
+      "category": "meals/soups_stews",
+      "name": "Beef Stew and Mashed Potato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000120",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000097",
+          "amount": 150,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000093",
+      "identityKey": "fitmacros-assembled-meal-000093",
+      "category": "meals/soups_stews",
+      "name": "Lamb Stew and Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000121",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000094",
+      "identityKey": "fitmacros-assembled-meal-000094",
+      "category": "meals/soups_stews",
+      "name": "Chicken Stew and Brown Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000122",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000095",
+      "identityKey": "fitmacros-assembled-meal-000095",
+      "category": "meals/soups_stews",
+      "name": "Fish Stew and Potato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000118",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000094",
+          "amount": 160,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000096",
+      "identityKey": "fitmacros-assembled-meal-000096",
+      "category": "meals/soups_stews",
+      "name": "Vegetable Stew and Couscous",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000132",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000097",
+      "identityKey": "fitmacros-assembled-meal-000097",
+      "category": "meals/soups_stews",
+      "name": "Vegetarian Chili and Brown Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000107",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000098",
+      "identityKey": "fitmacros-assembled-meal-000098",
+      "category": "meals/soups_stews",
+      "name": "Chili with Meat and Beans and White Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000114",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000099",
+      "identityKey": "fitmacros-assembled-meal-000099",
+      "category": "meals/soups_stews",
+      "name": "Borscht and Rye Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000264",
+          "amount": 245,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000406",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000100",
+      "identityKey": "fitmacros-assembled-meal-000100",
+      "category": "meals/salad_plates",
+      "name": "Chicken and Avocado Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 94,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000101",
+      "identityKey": "fitmacros-assembled-meal-000101",
+      "category": "meals/salad_plates",
+      "name": "Salmon and Cucumber Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000050",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 94,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 62,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000102",
+      "identityKey": "fitmacros-assembled-meal-000102",
+      "category": "meals/salad_plates",
+      "name": "Tuna and Romaine Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000526",
+          "amount": 85,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 94,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000103",
+      "identityKey": "fitmacros-assembled-meal-000103",
+      "category": "meals/salad_plates",
+      "name": "Egg and Avocado Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 94,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000104",
+      "identityKey": "fitmacros-assembled-meal-000104",
+      "category": "meals/salad_plates",
+      "name": "Feta, Tomato and Cucumber Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000065",
+          "amount": 56.7,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000105",
+      "identityKey": "fitmacros-assembled-meal-000105",
+      "category": "meals/salad_plates",
+      "name": "Tabbouleh, Hummus and Falafel Plate",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000167",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000113",
+          "amount": 68,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000106",
+      "identityKey": "fitmacros-assembled-meal-000106",
+      "category": "meals/salad_plates",
+      "name": "Shrimp Salad and Whole Wheat Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000156",
+          "amount": 182,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000405",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000107",
+      "identityKey": "fitmacros-assembled-meal-000107",
+      "category": "meals/salad_plates",
+      "name": "Chicken or Turkey Salad, Apple and Multigrain Bread",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000152",
+          "amount": 113,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000005",
+          "amount": 182,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000401",
+          "amount": 52,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000108",
+      "identityKey": "fitmacros-assembled-meal-000108",
+      "category": "meals/salad_plates",
+      "name": "Tuna Pasta Salad and Orange",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000161",
+          "amount": 204,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000006",
+          "amount": 131,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000109",
+      "identityKey": "fitmacros-assembled-meal-000109",
+      "category": "meals/salad_plates",
+      "name": "German Potato Salad and Grilled Chicken",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000163",
+          "amount": 175,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000110",
+      "identityKey": "fitmacros-assembled-meal-000110",
+      "category": "meals/salad_plates",
+      "name": "Coleslaw, Roasted Turkey and Potato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000165",
+          "amount": 110,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000031",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000094",
+          "amount": 160,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000111",
+      "identityKey": "fitmacros-assembled-meal-000111",
+      "category": "meals/salad_plates",
+      "name": "Lentil, Cucumber and Tomato Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000105",
+          "amount": 180,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000065",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000112",
+      "identityKey": "fitmacros-assembled-meal-000112",
+      "category": "meals/south_asian",
+      "name": "Dal, Roti and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000108",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000139",
+          "amount": 80,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000113",
+      "identityKey": "fitmacros-assembled-meal-000113",
+      "category": "meals/south_asian",
+      "name": "Dal, White Rice and Plain Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000108",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000114",
+      "identityKey": "fitmacros-assembled-meal-000114",
+      "category": "meals/south_asian",
+      "name": "Lentil Curry, Brown Rice and Spinach",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000109",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000080",
+          "amount": 90,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000115",
+      "identityKey": "fitmacros-assembled-meal-000115",
+      "category": "meals/south_asian",
+      "name": "Chicken Curry, Rice and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000171",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000116",
+      "identityKey": "fitmacros-assembled-meal-000116",
+      "category": "meals/south_asian",
+      "name": "Chicken Curry, Naan and Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000171",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000138",
+          "amount": 88,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000117",
+      "identityKey": "fitmacros-assembled-meal-000117",
+      "category": "meals/south_asian",
+      "name": "Beef Curry and Roti",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000169",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000139",
+          "amount": 80,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000118",
+      "identityKey": "fitmacros-assembled-meal-000118",
+      "category": "meals/south_asian",
+      "name": "Fish Curry, Rice and Okra",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000172",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000092",
+          "amount": 80,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000119",
+      "identityKey": "fitmacros-assembled-meal-000119",
+      "category": "meals/south_asian",
+      "name": "Vegetable Curry, Rice and Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000262",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000120",
+      "identityKey": "fitmacros-assembled-meal-000120",
+      "category": "meals/south_asian",
+      "name": "Vegetable Curry and Chapati",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000262",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000139",
+          "amount": 80,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000121",
+      "identityKey": "fitmacros-assembled-meal-000121",
+      "category": "meals/south_asian",
+      "name": "Idli and Sambar",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000143",
+          "amount": 114,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000110",
+          "amount": 248,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000122",
+      "identityKey": "fitmacros-assembled-meal-000122",
+      "category": "meals/south_asian",
+      "name": "Dosa and Sambar",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000144",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000110",
+          "amount": 248,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000123",
+      "identityKey": "fitmacros-assembled-meal-000123",
+      "category": "meals/south_asian",
+      "name": "Paratha, Boiled Egg and Plain Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000140",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000124",
+      "identityKey": "fitmacros-assembled-meal-000124",
+      "category": "meals/south_asian",
+      "name": "Chicken Biryani with Cucumber and Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000177",
+          "amount": 294,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000125",
+      "identityKey": "fitmacros-assembled-meal-000125",
+      "category": "meals/south_asian",
+      "name": "Meat Biryani and Plain Yogurt",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000175",
+          "amount": 294,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 113.5,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000126",
+      "identityKey": "fitmacros-assembled-meal-000126",
+      "category": "meals/south_asian",
+      "name": "Vegetable Biryani with Dal",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000255",
+          "amount": 258,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000108",
+          "amount": 120,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000127",
+      "identityKey": "fitmacros-assembled-meal-000127",
+      "category": "meals/south_asian",
+      "name": "Samosa and Lentil Soup",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000228",
+          "amount": 75,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000126",
+          "amount": 255,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000128",
+      "identityKey": "fitmacros-assembled-meal-000128",
+      "category": "meals/east_southeast_asian",
+      "name": "Adobo with Rice and Cooked Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000241",
+          "amount": 244,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000129",
+      "identityKey": "fitmacros-assembled-meal-000129",
+      "category": "meals/east_southeast_asian",
+      "name": "Adobo with Noodles and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000238",
+          "amount": 224,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000130",
+      "identityKey": "fitmacros-assembled-meal-000130",
+      "category": "meals/east_southeast_asian",
+      "name": "Shrimp Fried Rice and Chinese Cabbage",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000240",
+          "amount": 198,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000088",
+          "amount": 170,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000131",
+      "identityKey": "fitmacros-assembled-meal-000131",
+      "category": "meals/east_southeast_asian",
+      "name": "Chicken or Turkey Teriyaki and White Rice with Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000170",
+          "amount": 244,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000132",
+      "identityKey": "fitmacros-assembled-meal-000132",
+      "category": "meals/east_southeast_asian",
+      "name": "Steak Teriyaki and Brown Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000168",
+          "amount": 244,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000073",
+          "amount": 195,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000133",
+      "identityKey": "fitmacros-assembled-meal-000133",
+      "category": "meals/east_southeast_asian",
+      "name": "Shrimp Teriyaki with Rice and Spinach",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000173",
+          "amount": 201,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000080",
+          "amount": 90,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000134",
+      "identityKey": "fitmacros-assembled-meal-000134",
+      "category": "meals/east_southeast_asian",
+      "name": "Chicken Pad Thai and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000235",
+          "amount": 300,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000135",
+      "identityKey": "fitmacros-assembled-meal-000135",
+      "category": "meals/east_southeast_asian",
+      "name": "Seafood Pad Thai and Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000236",
+          "amount": 300,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000136",
+      "identityKey": "fitmacros-assembled-meal-000136",
+      "category": "meals/east_southeast_asian",
+      "name": "Meatless Pad Thai and Steamed Shrimp",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000234",
+          "amount": 200,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000059",
+          "amount": 135,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000137",
+      "identityKey": "fitmacros-assembled-meal-000137",
+      "category": "meals/east_southeast_asian",
+      "name": "Pho with Meat and Steamed Dumplings",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000181",
+          "amount": 367.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000221",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000138",
+      "identityKey": "fitmacros-assembled-meal-000138",
+      "category": "meals/east_southeast_asian",
+      "name": "Pho without Meat and Meatless Egg Roll",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000182",
+          "amount": 367.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000214",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000139",
+      "identityKey": "fitmacros-assembled-meal-000139",
+      "category": "meals/east_southeast_asian",
+      "name": "Congee, Boiled Egg and Kimchi",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000186",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000263",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000140",
+      "identityKey": "fitmacros-assembled-meal-000140",
+      "category": "meals/east_southeast_asian",
+      "name": "Bibimbap and Miso Soup",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000239",
+          "amount": 243,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000185",
+          "amount": 245,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000141",
+      "identityKey": "fitmacros-assembled-meal-000141",
+      "category": "meals/east_southeast_asian",
+      "name": "California Roll and Miso Soup",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000243",
+          "amount": 150,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000185",
+          "amount": 245,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000142",
+      "identityKey": "fitmacros-assembled-meal-000142",
+      "category": "meals/east_southeast_asian",
+      "name": "Salmon Sushi and Miso Soup",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000245",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000185",
+          "amount": 245,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000143",
+      "identityKey": "fitmacros-assembled-meal-000143",
+      "category": "meals/east_southeast_asian",
+      "name": "Vegetable Sushi Roll and Miso Soup",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000248",
+          "amount": 132,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000185",
+          "amount": 245,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000144",
+      "identityKey": "fitmacros-assembled-meal-000144",
+      "category": "meals/east_southeast_asian",
+      "name": "Chicken Ramen and Kimchi",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000258",
+          "amount": 367.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000263",
+          "amount": 50,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000145",
+      "identityKey": "fitmacros-assembled-meal-000145",
+      "category": "meals/east_southeast_asian",
+      "name": "Vegetarian Ramen and Meatless Egg Roll",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000260",
+          "amount": 367.5,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000214",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000146",
+      "identityKey": "fitmacros-assembled-meal-000146",
+      "category": "meals/east_southeast_asian",
+      "name": "Kung Pao Shrimp, White Rice and Broccoli",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000267",
+          "amount": 162,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000081",
+          "amount": 155,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000147",
+      "identityKey": "fitmacros-assembled-meal-000147",
+      "category": "meals/east_southeast_asian",
+      "name": "Sweet and Sour Shrimp with Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000265",
+          "amount": 176,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000148",
+      "identityKey": "fitmacros-assembled-meal-000148",
+      "category": "meals/east_southeast_asian",
+      "name": "Shrimp Chow Mein with Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000268",
+          "amount": 220,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000149",
+      "identityKey": "fitmacros-assembled-meal-000149",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Falafel, Hummus, Pita and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000113",
+          "amount": 68,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000408",
+          "amount": 60,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000150",
+      "identityKey": "fitmacros-assembled-meal-000150",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Tabbouleh, Grilled Chicken and Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000167",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000022",
+          "amount": 120,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000151",
+      "identityKey": "fitmacros-assembled-meal-000151",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Lentil Soup, Pita and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000126",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000152",
+      "identityKey": "fitmacros-assembled-meal-000152",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Grilled Salmon, Couscous and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000050",
+          "amount": 135,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000153",
+      "identityKey": "fitmacros-assembled-meal-000153",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Ratatouille, Couscous and Feta",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000103",
+          "amount": 215,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000077",
+          "amount": 160,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000065",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000154",
+      "identityKey": "fitmacros-assembled-meal-000154",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Lentils, Pita and Hummus",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000105",
+          "amount": 180,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000155",
+      "identityKey": "fitmacros-assembled-meal-000155",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Hummus, Feta, Cucumber and Pita",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000111",
+          "amount": 70,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000065",
+          "amount": 28.35,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000409",
+          "amount": 64,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000156",
+      "identityKey": "fitmacros-assembled-meal-000156",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Dates, Plain Yogurt and Almonds",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_food_000026",
+          "amount": 48,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000061",
+          "amount": 227,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000003",
+          "amount": 14.175,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000157",
+      "identityKey": "fitmacros-assembled-meal-000157",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Seafood Paella and Tomato Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000178",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000158",
+      "identityKey": "fitmacros-assembled-meal-000158",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Lasagna with Meat and Romaine Salad",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000229",
+          "amount": 232,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000039",
+          "amount": 94,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000159",
+      "identityKey": "fitmacros-assembled-meal-000159",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Vegetable Lasagna and Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000233",
+          "amount": 256,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000160",
+      "identityKey": "fitmacros-assembled-meal-000160",
+      "category": "meals/middle_eastern_mediterranean",
+      "name": "Gnocchi, Ratatouille and Feta",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000227",
+          "amount": 130,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000103",
+          "amount": 215,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000065",
+          "amount": 28.35,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000161",
+      "identityKey": "fitmacros-assembled-meal-000161",
+      "category": "meals/african_latin_american",
+      "name": "Injera, Lentil Curry and Cooked Greens",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000141",
+          "amount": 136,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000109",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000079",
+          "amount": 130,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000162",
+      "identityKey": "fitmacros-assembled-meal-000162",
+      "category": "meals/african_latin_american",
+      "name": "Fufu and Fish Stew",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000261",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000118",
+          "amount": 255,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000163",
+      "identityKey": "fitmacros-assembled-meal-000163",
+      "category": "meals/african_latin_american",
+      "name": "Fufu and Vegetable Stew",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000261",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000132",
+          "amount": 255,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000164",
+      "identityKey": "fitmacros-assembled-meal-000164",
+      "category": "meals/african_latin_american",
+      "name": "Cooked Plantain, Fish Stew and Cabbage",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000101",
+          "amount": 200,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000118",
+          "amount": 255,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000089",
+          "amount": 150,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000165",
+      "identityKey": "fitmacros-assembled-meal-000165",
+      "category": "meals/african_latin_american",
+      "name": "Arepa, Boiled Egg and Avocado",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000142",
+          "amount": 115,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000001",
+          "amount": 100,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000166",
+      "identityKey": "fitmacros-assembled-meal-000166",
+      "category": "meals/african_latin_american",
+      "name": "Arepa and Beef Stew",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000142",
+          "amount": 115,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000176",
+          "amount": 212,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000167",
+      "identityKey": "fitmacros-assembled-meal-000167",
+      "category": "meals/african_latin_american",
+      "name": "Chicken Corn Tacos and Avocado",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000189",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000168",
+      "identityKey": "fitmacros-assembled-meal-000168",
+      "category": "meals/african_latin_american",
+      "name": "Fish Tacos with Cucumber and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000193",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000169",
+      "identityKey": "fitmacros-assembled-meal-000169",
+      "category": "meals/african_latin_american",
+      "name": "Bean Tacos with Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000194",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000170",
+      "identityKey": "fitmacros-assembled-meal-000170",
+      "category": "meals/african_latin_american",
+      "name": "Chicken Burrito with Cucumber",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000199",
+          "amount": 240,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000041",
+          "amount": 104,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000171",
+      "identityKey": "fitmacros-assembled-meal-000171",
+      "category": "meals/african_latin_american",
+      "name": "Beef Enchilada and Cabbage",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000202",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000089",
+          "amount": 150,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000172",
+      "identityKey": "fitmacros-assembled-meal-000172",
+      "category": "meals/african_latin_american",
+      "name": "Chicken Tamale and Tomato",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000208",
+          "amount": 170,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000043",
+          "amount": 123,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000173",
+      "identityKey": "fitmacros-assembled-meal-000173",
+      "category": "meals/african_latin_american",
+      "name": "Vegetable Quesadilla with Avocado",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000213",
+          "amount": 190,
+          "unit": "g"
+        },
+        {
+          "id": "fm_food_000015",
+          "amount": 75,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000174",
+      "identityKey": "fitmacros-assembled-meal-000174",
+      "category": "meals/african_latin_american",
+      "name": "Ceviche and Cooked Plantain",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000174",
+          "amount": 250,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000101",
+          "amount": 200,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000175",
+      "identityKey": "fitmacros-assembled-meal-000175",
+      "category": "meals/african_latin_american",
+      "name": "Jambalaya and Green Beans",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000179",
+          "amount": 244,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000085",
+          "amount": 140,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000176",
+      "identityKey": "fitmacros-assembled-meal-000176",
+      "category": "meals/african_latin_american",
+      "name": "Gumbo and White Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000180",
+          "amount": 244,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000177",
+      "identityKey": "fitmacros-assembled-meal-000177",
+      "category": "meals/african_latin_american",
+      "name": "Puerto Rican Beef Stew and White Rice",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000176",
+          "amount": 212,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000070",
+          "amount": 158,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "id": "fm_meal_000178",
+      "identityKey": "fitmacros-assembled-meal-000178",
+      "category": "meals/african_latin_american",
+      "name": "Shrimp in Garlic Sauce and Cooked Plantain",
+      "aliases": [],
+      "components": [
+        {
+          "id": "fm_recipe_000266",
+          "amount": 212,
+          "unit": "g"
+        },
+        {
+          "id": "fm_recipe_000101",
+          "amount": 200,
+          "unit": "g"
+        }
+      ]
+    }
+  ]
+}

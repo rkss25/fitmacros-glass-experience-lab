@@ -124,6 +124,18 @@
       "breads_breakfast",
       "salads",
       "regional_dishes"
+    ],
+    "meals": [
+      "breakfast",
+      "snacks",
+      "sandwiches_wraps",
+      "grain_plates",
+      "soups_stews",
+      "salad_plates",
+      "south_asian",
+      "east_southeast_asian",
+      "middle_eastern_mediterranean",
+      "african_latin_american"
     ]
   }
 }

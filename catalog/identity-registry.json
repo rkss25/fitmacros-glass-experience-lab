@@ -10815,6 +10815,1252 @@
       "identityKey": "fndds-2021-2023-recipe-2706827",
       "status": "reserved",
       "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_meal_000001",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000001",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000002",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000002",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000003",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000003",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000004",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000004",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000005",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000005",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000006",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000006",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000007",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000007",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000008",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000008",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000009",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000009",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000010",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000010",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000011",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000011",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000012",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000012",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000013",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000013",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000014",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000014",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000015",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000015",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000016",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000016",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000017",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000017",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000018",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000018",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000019",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000019",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000020",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000020",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000021",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000021",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000022",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000022",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000023",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000023",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000024",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000024",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000025",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000025",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000026",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000026",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000027",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000027",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000028",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000028",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000029",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000029",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000030",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000030",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000031",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000031",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000032",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000032",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000033",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000033",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000034",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000034",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000035",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000035",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000036",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000036",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000037",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000037",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000038",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000038",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000039",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000039",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000040",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000040",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000041",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000041",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000042",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000042",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000043",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000043",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000044",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000044",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000045",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000045",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000046",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000046",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000047",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000047",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000048",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000048",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000049",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000049",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000050",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000050",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000051",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000051",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000052",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000052",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000053",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000053",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000054",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000054",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000055",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000055",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000056",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000056",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000057",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000057",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000058",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000058",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000059",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000059",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000060",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000060",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000061",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000061",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000062",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000062",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000063",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000063",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000064",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000064",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000065",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000065",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000066",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000066",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000067",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000067",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000068",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000068",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000069",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000069",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000070",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000070",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000071",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000071",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000072",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000072",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000073",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000073",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000074",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000074",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000075",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000075",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000076",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000076",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000077",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000077",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000078",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000078",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000079",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000079",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000080",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000080",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000081",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000081",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000082",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000082",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000083",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000083",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000084",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000084",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000085",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000085",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000086",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000086",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000087",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000087",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000088",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000088",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000089",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000089",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000090",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000090",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000091",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000091",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000092",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000092",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000093",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000093",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000094",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000094",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000095",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000095",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000096",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000096",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000097",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000097",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000098",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000098",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000099",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000099",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000100",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000100",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000101",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000101",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000102",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000102",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000103",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000103",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000104",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000104",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000105",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000105",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000106",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000106",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000107",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000107",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000108",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000108",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000109",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000109",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000110",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000110",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000111",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000111",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000112",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000112",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000113",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000113",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000114",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000114",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000115",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000115",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000116",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000116",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000117",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000117",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000118",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000118",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000119",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000119",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000120",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000120",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000121",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000121",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000122",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000122",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000123",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000123",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000124",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000124",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000125",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000125",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000126",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000126",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000127",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000127",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000128",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000128",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000129",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000129",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000130",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000130",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000131",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000131",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000132",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000132",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000133",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000133",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000134",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000134",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000135",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000135",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000136",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000136",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000137",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000137",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000138",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000138",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000139",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000139",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000140",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000140",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000141",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000141",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000142",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000142",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000143",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000143",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000144",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000144",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000145",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000145",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000146",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000146",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000147",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000147",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000148",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000148",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000149",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000149",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000150",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000150",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000151",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000151",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000152",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000152",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000153",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000153",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000154",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000154",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000155",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000155",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000156",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000156",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000157",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000157",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000158",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000158",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000159",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000159",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000160",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000160",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000161",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000161",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000162",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000162",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000163",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000163",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000164",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000164",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000165",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000165",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000166",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000166",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000167",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000167",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000168",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000168",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000169",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000169",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000170",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000170",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000171",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000171",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000172",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000172",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000173",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000173",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000174",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000174",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000175",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000175",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000176",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000176",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000177",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000177",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
+    },
+    {
+      "id": "fm_meal_000178",
+      "kind": "meal",
+      "identityKey": "fitmacros-assembled-meal-000178",
+      "status": "reserved",
+      "note": "CL-3 explicit fitmacros composition, compiler validation required"
     }
   ],
   "legacyReservations": [
