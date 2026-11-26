@@ -39,7 +39,7 @@ jobs:
         run: python3 scripts/catalog/inspect-supplemental.py
       - name: Compile CL-1C Foods and historical compatibility with preservation gates
         run: node scripts/catalog/build-curated-foods.mjs
-      - name: Inspect supplementary Canadian Nutrient File 2026
+      - name: Inspect CNF 2026 through restricted official storage redirect
         run: python3 scripts/catalog/inspect-cnf.py
       - name: Normalize pinned CoFID workbook with repeated-code quarantine
         run: python3 scripts/catalog/normalize-cofid.py

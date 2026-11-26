@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D COFID REVIEW PASS.** 31 tests, 13 sheets, 2,887 rows, 106,819 slots and 687/historical preservation; all DB integrity checks verified. CNF redirect guard narrowed to official exact hostname, actual archive inspection pending. International publication/native/user migration OPEN.
+
 > **26 NOV 2026 — CL-1D DUPLICATE SOURCE GATE.** Preserve both rows and original code in review-only evidence; require full cross-sheet alignment and hold ambiguous mapped values, not deduplicate. Actual rerun pending.
 
 > **26 NOV 2026 — CL-1D SOURCE GATES.** [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md): exact 687 and historical digest; CoFID pinned source, 13 aligned data sheets, exact header/unit validation, null/zero markers, 37 review slots, no unsafe canonical carbohydrate or per100ml conversion, review database integrity. Publication gates remain separate.

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D COFID EVIDENCE.** CoFID review DB verified; two source rows share code 13-669 and remain isolated. CNF exact official storage redirect correction pending runner evidence. Continue verified core/portion and rights gates; no auto-publication.
+
 > **26 NOV 2026 — CL-1D CORRECTIVE.** Verify repeated-code quarantine and actual pinned source alignment, CNF receipt, and definition/portion/rights gates. No auto-merges or publication. See CL-1D evidence.
 
 > **26 NOV 2026 — CL-1D CONTINUATION.** Read [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md), CoFID review report/inventory and CNF receipt. Resolve compatible core and exact portion evidence plus identity/rights before international publication. Preserve 687 and 12,688 historical definitions; no CL-2 or installation yet.

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D COFID REVIEW VERIFIED.** Run 45869888930 passed 31 focused tests, 2,887 rows/2,886 codes, 106,819 review slots, duplicate rows quarantined, previous 687 and historical definitions unchanged. CNF redirect correction pending actual inspection. No international Foods published.
+
 > **26 NOV 2026 — CL-1D CORRECTIVE.** First run 45869364433 passed existing catalog preservation and focused tests but failed on repeated CoFID code 13-669. Review-only row quarantine implemented; CNF inspection moved before CoFID. Rerun evidence pending; no international publication.
 
 > **26 NOV 2026 — CL-1D SOURCE IMPLEMENTATION.** CoFID pinned workbook review normalizer, exact 687/historical preservation gates and CNF 2026 staging inspection configured. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md). Actual runner results pending; no new international Food publication or app integration.

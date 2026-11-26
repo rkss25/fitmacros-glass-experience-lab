@@ -1,6 +1,15 @@
 """Acquire and inspect the official CNF 2026 relational archive on the approved runner."""
 import csv, hashlib, io, json, pathlib, urllib.request, urllib.parse, zipfile
 from collections import Counter
+ALLOWED_HOSTS={"open.canada.ca","ouvert.canada.ca","opencanada.blob.core.windows.net"}
+def validate_url(url):
+    p=urllib.parse.urlparse(url)
+    if p.scheme!="https" or p.hostname not in ALLOWED_HOSTS or p.username or p.password or p.port not in (None,443):
+        raise ValueError("Unexpected source or redirect host "+str(p.hostname))
+class OfficialRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        validate_url(newurl)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
 def main():
     root=pathlib.Path("catalog/.staging")
     config=json.loads(pathlib.Path("catalog/cnf-source-candidate.json").read_text())
@@ -10,12 +19,13 @@ def main():
     partial=path.with_suffix(".part")
     receipt={"id":config["id"],"url":config["url"],"status":"blocked"}
     try:
+        validate_url(config["url"])
+        opener=urllib.request.build_opener(OfficialRedirect())
         req=urllib.request.Request(config["url"],headers={"User-Agent":"fitmacros-catalog-inspection/1"})
         size=0;h=hashlib.sha256()
-        with urllib.request.urlopen(req,timeout=30) as r,partial.open("wb") as f:
+        with opener.open(req,timeout=30) as r,partial.open("wb") as f:
             final=r.geturl()
-            if urllib.parse.urlparse(final).hostname not in ("open.canada.ca","ouvert.canada.ca"):
-                raise ValueError("Unexpected redirect host "+str(urllib.parse.urlparse(final).hostname))
+            validate_url(final)
             while True:
                 b=r.read(65536)
                 if not b:break
@@ -47,7 +57,7 @@ def main():
                     if bad:raise ValueError("CSV row width mismatch "+item.filename)
                     members.append({"name":item.filename,"bytes":item.file_size,"kind":"csv","columns":header,"rows":count,"samples":samples,"dictionaryTruncated":dictionary and count>len(samples)})
         partial.replace(path)
-        receipt.update(status="inspected-not-ingested",actualSha256=sha,bytes=size,finalUrl=final,members=members)
+        receipt.update(status="inspected-not-ingested",actualSha256=sha,bytes=size,finalUrl=urllib.parse.urlsplit(final)._replace(query="",fragment="").geturl(),members=members)
     except Exception as e:
         partial.unlink(missing_ok=True);path.unlink(missing_ok=True)
         receipt["error"]=type(e).__name__+": "+str(e)[:600]
