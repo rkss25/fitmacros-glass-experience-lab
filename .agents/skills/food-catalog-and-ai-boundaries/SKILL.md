@@ -63,3 +63,6 @@ Use explicit reviewed source record and portion IDs from pinned archives for CL-
 
 ## CL-1C (26 November 2026)
 CL-1C preserves all 559 prior canonical Food summaries and uses explicit exact-source expansion. CoFID inspection remains separate from approved source lock; verify rights, definitions, portions and checksums before ingestion. Historical-only definitions never enter FTS or ordinary barcode search. See [CL-1C](../../../docs/CURATED_LIBRARY_CL1C_2026_11_26.md).
+
+## CL-1D (26 November 2026)
+Normalize supplementary sources into review-only evidence until definition, basis, identity, source rights and exact portion gates pass. CoFID source code/row alignment, field units and original observations are verified against pinned bytes; never convert source available-carbohydrate or sugar equivalents to canonical total carbohydrate or sugar silently. No separate application search owner. See [CL-1D](../../../docs/CURATED_LIBRARY_CL1D_2026_11_26.md).

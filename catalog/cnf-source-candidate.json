@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ca-cnf-2026",
+  "release": "2026",
+  "publisher": "Health Canada",
+  "officialUrl": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
+  "url": "https://open.canada.ca/data/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109/resource/019f2a90-e3a9-489d-b6e1-f74f4ba1d006/download/cnf_fcen_all-files-data_2026.zip",
+  "rights": "Official open-data listing; release-specific licence and attribution must be confirmed before redistribution",
+  "sha256": null,
+  "maximumBytes": 67108864,
+  "status": "staging-inspection-only",
+  "role": "Inspect current Canadian source dictionaries, portion conversion tables and identities. No new nutrition mapping or publication until evidence review."
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "uk-cofid-2021",
+  "guide": "https://assets.publishing.service.gov.uk/media/60538e66d3bf7f03249bac58/McCance_and_Widdowsons_Composition_of_Foods_integrated_dataset_2021.pdf",
+  "attribution": "Public Health England, McCance and Widdowson’s Composition of Foods Integrated Dataset 2021; Crown copyright 2021; OGL v3.0, excluding identified third-party material",
+  "status": "review-only",
+  "basis": {
+    "alcoholicGroupPrefix": "Q",
+    "other": "per100g",
+    "alcoholic": "per100ml",
+    "policy": "Retain original per100ml values; no automatic density or alcoholic beverage mapping."
+  },
+  "mapping": {
+    "calories": [
+      "1.3 Proximates",
+      "KCALS",
+      "Energy (kcal) (kcal)"
+    ],
+    "protein": [
+      "1.3 Proximates",
+      "PROT",
+      "Protein (g)"
+    ],
+    "total_fat": [
+      "1.3 Proximates",
+      "FAT",
+      "Fat (g)"
+    ],
+    "fiber": [
+      "1.3 Proximates",
+      "AOACFIB",
+      "AOAC fibre (g)"
+    ],
+    "saturated_fat": [
+      "1.3 Proximates",
+      "SATFOD",
+      "Satd FA /100g fd (g)"
+    ],
+    "trans_fat": [
+      "1.3 Proximates",
+      "FODTRANS",
+      "Trans FAs /100g food (g)"
+    ],
+    "monounsaturated_fat": [
+      "1.3 Proximates",
+      "MONOFOD",
+      "Mono FA /100g food (g)"
+    ],
+    "polyunsaturated_fat": [
+      "1.3 Proximates",
+      "POLYFOD",
+      "Poly FA /100g food (g)"
+    ],
+    "cholesterol": [
+      "1.3 Proximates",
+      "CHOL",
+      "Cholesterol (mg)"
+    ],
+    "water": [
+      "1.3 Proximates",
+      "WATER",
+      "Water (g)"
+    ],
+    "vitamin_c": [
+      "1.5 Vitamins",
+      "VITC",
+      "Vitamin C (mg)"
+    ],
+    "vitamin_k": [
+      "1.5 Vitamins",
+      "VITK1",
+      "Vitamin K1 (µg)"
+    ],
+    "vitamin_b2": [
+      "1.5 Vitamins",
+      "RIBO",
+      "Riboflavin (mg)"
+    ],
+    "vitamin_b3": [
+      "1.5 Vitamins",
+      "NIAC",
+      "Niacin (mg)"
+    ],
+    "vitamin_b12": [
+      "1.5 Vitamins",
+      "VITB12",
+      "Vitamin B12 (µg)"
+    ],
+    "calcium": [
+      "1.4 Inorganics",
+      "CA",
+      "Calcium (mg)"
+    ],
+    "iron": [
+      "1.4 Inorganics",
+      "FE",
+      "Iron (mg)"
+    ],
+    "magnesium": [
+      "1.4 Inorganics",
+      "MG",
+      "Magnesium (mg)"
+    ],
+    "potassium": [
+      "1.4 Inorganics",
+      "K",
+      "Potassium (mg)"
+    ],
+    "sodium": [
+      "1.4 Inorganics",
+      "NA",
+      "Sodium (mg)"
+    ],
+    "zinc": [
+      "1.4 Inorganics",
+      "ZN",
+      "Zinc (mg)"
+    ],
+    "phosphorus": [
+      "1.4 Inorganics",
+      "P",
+      "Phosphorus (mg)"
+    ],
+    "selenium": [
+      "1.4 Inorganics",
+      "SE",
+      "Selenium (µg)"
+    ],
+    "copper": [
+      "1.4 Inorganics",
+      "CU",
+      "Copper (mg)"
+    ]
+  },
+  "held": {
+    "carbohydrates": {
+      "field": "CHO",
+      "reason": "Available carbohydrate as monosaccharide equivalents; not USDA total carbohydrate by difference. Do not publish approximations as equivalent."
+    },
+    "total_sugars": {
+      "field": "TOTSUG",
+      "reason": "Monosaccharide equivalents; not actual sugar weight."
+    },
+    "added_sugars": {
+      "reason": "No equivalent source field"
+    },
+    "sugar_alcohols": {
+      "reason": "No equivalent source field"
+    },
+    "net_carbs": {
+      "reason": "No approved derivation"
+    },
+    "caffeine": {
+      "reason": "No equivalent source field"
+    },
+    "alcohol": {
+      "field": "ALCO",
+      "reason": "Guide specifies g/100ml; do not assume per100g."
+    },
+    "vitamin_a": {
+      "field": "RETEQU",
+      "reason": "Retinol equivalents, not RAE"
+    },
+    "vitamin_d": {
+      "field": "VITD",
+      "reason": "Activity weighting of 25-hydroxy D3 in meat; not uniformly D2+D3 mass"
+    },
+    "vitamin_e": {
+      "field": "VITE",
+      "reason": "Alpha-tocopherol equivalents, not alpha-tocopherol mass"
+    },
+    "vitamin_b1": {
+      "field": "THIA",
+      "reason": "Thiamine chloride hydrochloride basis needs verified conversion"
+    },
+    "vitamin_b6": {
+      "field": "VITB6",
+      "reason": "Hydrochloride basis needs verified conversion"
+    },
+    "vitamin_b9": {
+      "field": "FOLT",
+      "reason": "Total folates not DFE"
+    }
+  },
+  "targets": [
+    "basmati",
+    "jasmine rice",
+    "paneer",
+    "halloumi",
+    "labneh",
+    "ghee",
+    "teff",
+    "rambutan",
+    "mangosteen",
+    "tamarind",
+    "pigeon pea",
+    "pigeon peas",
+    "cassava",
+    "plantain",
+    "breadfruit",
+    "goat",
+    "lamb",
+    "mackerel",
+    "sardine",
+    "pilchard",
+    "herring",
+    "cod",
+    "haddock",
+    "black pudding",
+    "crumpet",
+    "marmite",
+    "yeast extract",
+    "oat milk",
+    "oat drink",
+    "soya",
+    "coconut milk",
+    "watercress",
+    "pak choi",
+    "bok choy",
+    "okra",
+    "fenugreek",
+    "curry leaves",
+    "fennel",
+    "swede",
+    "salsify",
+    "celeriac",
+    "turnip",
+    "parsnip",
+    "kefir"
+  ],
+  "publicationGate": "All rows are source observations, not approved Foods. Verify meaningful identity, exact food-specific portion and compatible four core values before promotion."
+}

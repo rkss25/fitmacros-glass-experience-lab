@@ -196,14 +196,15 @@
     {
       "region": "North America",
       "name": "Canadian Nutrient File",
-      "status": "candidate; rights, release, acquisition and dictionary review pending"
+      "status": "2026 official relational archive identified; bounded staging inspection configured; licence and mapping review pending",
+      "officialUrl": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109"
     },
     {
       "region": "Europe",
       "name": "UK CoFID 2021",
       "officialUrl": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
       "release": "19 March 2021",
-      "status": "official workbook acquired, inspection checksum pinned in supplemental registry; 15 worksheets; rights, definitions, code/row alignment and portion review pending before ingestion",
+      "status": "Pinned workbook; CL-1D review normalization configured, publication gate remains closed due to definition and portion differences",
       "sourceRegistry": "catalog/supplemental-sources.json",
       "inspectionRun": 45867606229
     },

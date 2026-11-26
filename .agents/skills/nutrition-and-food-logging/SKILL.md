@@ -71,3 +71,6 @@ Preserve earlier 125 complete Food summaries exactly. Use verified source quanti
 
 ## CL-1C (26 November 2026)
 Compile historical compatibility from actual original decoder and verified packed source, never recompute old diary entries. Explicit old/new pilot ID collision requires version-aware lookup in future user migration. Preserve existing 37 fields and source-backed portion/density, no automatic source merges. See [CL-1C](../../../docs/CURATED_LIBRARY_CL1C_2026_11_26.md).
+
+## CL-1D (26 November 2026)
+CL-1D holds incompatible CoFID nutrient definitions and per100ml values; retain Tr/N/blank as unknown, zero as reported zero. Specific gravity is not a portion, no guessed defaults. Exact 687 prior Food summaries and 12,688 historical definitions protected by checksum; do not change user snapshots. See [CL-1D](../../../docs/CURATED_LIBRARY_CL1D_2026_11_26.md).

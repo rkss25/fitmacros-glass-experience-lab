@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D DEFINITION SAFETY.** CoFID available carbohydrate and sugar mono-equivalents, vitamin activity/chemical-form differences and per100ml source records cannot silently replace the existing USDA contract. Hold unresolved fields; never publish without food-specific portion/identity/rights evidence. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1C CANDIDATE DECISIONS.** Explicit broad-query preferences are curated editorial ordering only; old definitions from exact old decoder remain outside FTS, colliding pilot requires explicit historical lookup. Supplemental sources must be inspected/rights-reviewed/pinned before new mapping or publication. [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md).
 
 > **26 NOV 2026 — CL-1B REVIEWED SELECTOR FORMAT.** Store explicit permanent identity + pinned source record and portion IDs; resolve only those source facts on runner. No fallback matching or invented servings. Same-record volume evidence includes US teaspoon conversion and explicit one-tbsp label. Regional search evidence is not national-source representativeness. [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md).

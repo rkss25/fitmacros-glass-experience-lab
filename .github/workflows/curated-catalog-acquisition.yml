@@ -23,6 +23,8 @@ jobs:
           node-version: '22.16.0'
       - name: Focused catalog tests
         run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs
+      - name: CoFID normalization tests
+        run: python3 tests/curated-catalog-cofid.test.py
       - name: Download official source archives
         run: node scripts/catalog/acquire.mjs --stage
       - name: Inspect candidate checksums and source dictionaries
@@ -37,6 +39,10 @@ jobs:
         run: python3 scripts/catalog/inspect-supplemental.py
       - name: Compile CL-1C Foods and historical compatibility with preservation gates
         run: node scripts/catalog/build-curated-foods.mjs
+      - name: Normalize pinned CoFID workbook for source review
+        run: python3 scripts/catalog/normalize-cofid.py
+      - name: Inspect supplementary Canadian Nutrient File 2026
+        run: python3 scripts/catalog/inspect-cnf.py
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D INTERNATIONAL SOURCE REVIEW.** [CL-1D](docs/CURATED_LIBRARY_CL1D_2026_11_26.md) preserves the complete 687-Food and historical baselines, normalizes pinned CoFID for evidence only, and inspects CNF 2026 on the approved catalog runner. Never map incompatible available carbs to USDA total carbs or invent servings. No app/UI/native changes.
+
 > **26 NOV 2026 — CL-1C COVERAGE/HISTORICAL CANDIDATE.** [CL-1C](docs/CURATED_LIBRARY_CL1C_2026_11_26.md) preserves all 559 previous Food summaries, adds exact-source Foods, query-specific broad ranking and isolated old-definition lookup. CoFID inspection only via approved runner; no new production source lock, app migration, UI/native change or claims of comprehensive coverage.
 
 > **26 NOV 2026 — CL-1B EXPANSION.** [CL-1B](docs/CURATED_LIBRARY_CL1B_2026_11_26.md) expands individual source-backed Foods through exact reviewed source/portion IDs, preserves all previous 125 records by checksum and emits regional coverage evidence. Same approved GitHub Actions acquisition/processing only; no app/UI/native changes or claims of comprehensive coverage.
