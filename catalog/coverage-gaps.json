@@ -4,7 +4,7 @@
   "regions": [
     {
       "region": "North America",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "wild atlantic salmon",
@@ -12,7 +12,9 @@
         "black bean",
         "cranberry",
         "pinto bean",
-        "ribeye steak"
+        "ribeye steak",
+        "beef brisket",
+        "pork baby back ribs"
       ],
       "remaining": [
         "additional beef and poultry cuts",
@@ -22,7 +24,7 @@
     },
     {
       "region": "Latin America",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "nopales",
@@ -32,7 +34,9 @@
         "pinto bean",
         "masa flour",
         "queso fresco",
-        "plantain"
+        "plantain",
+        "cassava flour",
+        "canned ripe olives"
       ],
       "remaining": [
         "native fruit varieties",
@@ -42,7 +46,7 @@
     },
     {
       "region": "Europe",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "rye bread",
@@ -50,7 +54,9 @@
         "gooseberry",
         "blackcurrant",
         "barley",
-        "quince"
+        "quince",
+        "spelt flour",
+        "swiss cheese"
       ],
       "remaining": [
         "European grain and dairy variants",
@@ -59,7 +65,7 @@
     },
     {
       "region": "Middle East",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "tahini",
@@ -69,7 +75,9 @@
         "pita",
         "bulgur",
         "molokhia",
-        "fava bean"
+        "fava bean",
+        "pigeon pea",
+        "butter oil"
       ],
       "remaining": [
         "labneh and regional cheese variants",
@@ -79,7 +87,7 @@
     },
     {
       "region": "South Asia",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "karela",
@@ -89,7 +97,9 @@
         "roti",
         "naan",
         "methi seeds",
-        "jowar"
+        "jowar",
+        "besan",
+        "toor dal"
       ],
       "remaining": [
         "basmati rice and regional millets",
@@ -99,7 +109,7 @@
     },
     {
       "region": "Southeast Asia",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "ampalaya",
@@ -109,7 +119,9 @@
         "guyabano",
         "pili nuts",
         "patis",
-        "chayote"
+        "chayote",
+        "bangus",
+        "lapu lapu"
       ],
       "remaining": [
         "fresh rambutan/mangosteen records rather than canned equivalents",
@@ -119,7 +131,7 @@
     },
     {
       "region": "East Asia",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "soba",
@@ -130,7 +142,9 @@
         "wakame",
         "tofu",
         "shoyu",
-        "kimchi"
+        "kimchi",
+        "edamame",
+        "rice bran oil"
       ],
       "remaining": [
         "Japanese, Korean and Chinese food composition and portions",
@@ -139,7 +153,7 @@
     },
     {
       "region": "Africa",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "fonio",
@@ -148,7 +162,9 @@
         "cowpeas",
         "molokhia",
         "moringa leaves",
-        "plantain"
+        "plantain",
+        "teff",
+        "sorghum flour"
       ],
       "remaining": [
         "teff and local cereal variants",
@@ -158,7 +174,7 @@
     },
     {
       "region": "Oceania",
-      "status": "review in progress",
+      "status": "CL-1C additional source-backed candidate review; full geographic coverage open",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "feijoa",
@@ -166,7 +182,9 @@
         "choko",
         "macadamia nuts",
         "silverbeet",
-        "taro"
+        "taro",
+        "lamb loin chop",
+        "lamb hindshank"
       ],
       "remaining": [
         "AFCD derivative-work licensing compliance before acquisition",
@@ -185,7 +203,8 @@
       "name": "UK CoFID 2021",
       "officialUrl": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
       "release": "19 March 2021",
-      "status": "official spreadsheet publication verified; dataset-specific reuse and mapping review required; not acquired"
+      "status": "official current workbook URL identified and bounded runner inspection configured; actual receipt and mapping pending; not in production source lock",
+      "sourceRegistry": "catalog/supplemental-sources.json"
     },
     {
       "region": "Europe",
@@ -214,5 +233,5 @@
       "status": "candidate; country-specific release, rights, dictionary and portion review pending"
     }
   ],
-  "evidenceNote": "Queries illustrate food usage and terminology in multiple regions; they are not origin/production claims or proof of representative national coverage. All currently compiled records are USDA-sourced. Missing queries remain explicit review gaps; no numerical target defines completeness."
+  "evidenceNote": "Queries illustrate food usage and terminology in multiple regions; they are not origin/production claims or proof of representative national coverage. All currently compiled records are USDA-sourced. Missing queries remain explicit review gaps; no numerical target defines completeness. CL-1C adds further exact ingredient queries and records CoFID separately as supplemental inspection; no country-level coverage is complete."
 }

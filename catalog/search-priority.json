@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "policy": "Explicit editorial defaults for exact generic search queries only. Not usage statistics or medical recommendation. Existing exact canonical, exact alias, whole token, leading name and raw gates precede priority. No preference for explicitly named variants.",
+  "queries": {
+    "rice": [
+      "fm_food_000069",
+      "fm_food_000070",
+      "fm_food_000372",
+      "fm_food_000368",
+      "fm_food_000369"
+    ],
+    "milk": [
+      "fm_food_000105",
+      "fm_food_000106",
+      "fm_food_000107",
+      "fm_food_000108"
+    ],
+    "apple": [
+      "fm_food_000005",
+      "fm_food_000004",
+      "fm_food_000140",
+      "fm_food_000141",
+      "fm_food_000142",
+      "fm_food_000143"
+    ]
+  }
+}

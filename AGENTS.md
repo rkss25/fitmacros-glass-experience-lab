@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1C COVERAGE/HISTORICAL CANDIDATE.** [CL-1C](docs/CURATED_LIBRARY_CL1C_2026_11_26.md) preserves all 559 previous Food summaries, adds exact-source Foods, query-specific broad ranking and isolated old-definition lookup. CoFID inspection only via approved runner; no new production source lock, app migration, UI/native change or claims of comprehensive coverage.
+
 > **26 NOV 2026 — CL-1B EXPANSION.** [CL-1B](docs/CURATED_LIBRARY_CL1B_2026_11_26.md) expands individual source-backed Foods through exact reviewed source/portion IDs, preserves all previous 125 records by checksum and emits regional coverage evidence. Same approved GitHub Actions acquisition/processing only; no app/UI/native changes or claims of comprehensive coverage.
 
 > **26 NOV 2026 — CL-1A FOOD CURATION.** [Source-backed curation](docs/CURATED_LIBRARY_CL1A_2026_11_26.md) uses explicit permanent identity proposals and exact pinned source/portion evidence. Candidate master/runtime generated only through approved GitHub Actions; no raw source dump, app migration or UI change. CL-0B native feasibility remains open.

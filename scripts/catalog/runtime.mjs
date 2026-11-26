@@ -6,7 +6,7 @@ import {normalizeText,tokens,deletionKeys,searchRequest,queryParameters,typoMatc
 const keys=Object.keys(units);
 const byText=(a,b)=>a<b?-1:a>b?1:0;
 const schema=readFileSync(new URL('../../catalog/runtime-schema.sql',import.meta.url),'utf8');
-export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',compatibilityFoods=[]}={}){
+export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',compatibilityFoods=[],historicalCollisions=[],searchPriorities={}}={}){
  if(!['probe','curated'].includes(mode)||!version||!records.length)throw Error('Invalid runtime build');
  const db=new DatabaseSync(path);
  try{
@@ -21,6 +21,9 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
  const bar=db.prepare('insert into barcodes values (?,?)');
  const legacy=db.prepare('insert into legacy_ids values (?,?)');
  const component=db.prepare('insert into components values (?,?,?,?)');
+ const priority=db.prepare('insert into search_priority values (?,?,?)');
+ const allowedCollisions=new Set(historicalCollisions);
+ if(allowedCollisions.size!==historicalCollisions.length||[...allowedCollisions].some(id=>typeof id!=='string'||!id))throw Error('Invalid historical collision allowlist');
  const compatibility=db.prepare('insert into compatibility_foods values (?,?)');
  const term=db.prepare('insert into search_terms values (?)');
  const del=db.prepare('insert into term_deletions values (?,?)');
@@ -57,11 +60,22 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
    component.run(rowId,position,identifiers.get(c.id),c.grams);
   }
  }
+ for(const [key,ids] of Object.entries(searchPriorities).sort(([a],[b])=>byText(a,b))){
+  if(key!==normalizeText(key)||!key||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error('Invalid search priority '+key);
+  for(const [position,id] of ids.entries()){
+   const rowId=identifiers.get(id);if(rowId===undefined)throw Error('Unknown priority ID '+id);
+   if(!db.prepare('select rowid from item_search where item_search match ? and rowid=?').get(searchRequest(key).match,rowId))throw Error('Priority is not a matching search candidate '+id);
+   priority.run(key,rowId,position);
+  }
+ }
+ const actualCollisions=new Set();
  for(const food of [...compatibilityFoods].sort((a,b)=>byText(a.id,b.id))){
-  if(typeof food.id!=='string'||!food.id||identifiers.has(food.id)||db.prepare('select 1 from legacy_ids where legacy_id=?').get(food.id)||!food.name||!food.per100)throw Error('Invalid compatibility identity');
+  if(typeof food.id!=='string'||!food.id||(identifiers.has(food.id)&&!allowedCollisions.has(food.id))||db.prepare('select 1 from legacy_ids where legacy_id=?').get(food.id)||!food.name||!food.per100)throw Error('Invalid compatibility identity');
   if(keys.some(k=>!Object.hasOwn(food.per100,k)||food.per100[k]!==null&&(!Number.isFinite(food.per100[k])||food.per100[k]<0)))throw Error('Invalid compatibility profile: '+food.id);
+  if(identifiers.has(food.id))actualCollisions.add(food.id);
   compatibility.run(food.id,JSON.stringify(food));
  }
+ if(actualCollisions.size!==allowedCollisions.size||[...allowedCollisions].some(id=>!actualCollisions.has(id)))throw Error('Historical collision allowlist mismatch');
  for(const t of [...allTerms].sort()){term.run(t);for(const key of deletionKeys(t))del.run(key,t);}
  db.exec("insert into item_search(item_search) values('optimize');commit;vacuum;");
  const issues=db.prepare('pragma foreign_key_check').all();
@@ -77,9 +91,13 @@ export function searchRuntime(db,input,options={}){
  const fallback=typoMatch(r,keys=>db.prepare('select distinct term from term_deletions where signature in ('+keys.map(()=>'?').join(',')+') order by term limit 256').all(...keys).map(x=>x.term));
  const corrected=fallback?stmt.all(...queryParameters(r,fallback)):[];return {rows:corrected,corrected:corrected.length>0};
 }
+// Exact historical definition only. Caller must know the previous catalog generation; no implicit canonical fallback.
+export function getHistoricalRuntimeDetail(db,id){
+ const old=db.prepare('select food_json from compatibility_foods where id=?').get(id);return old?JSON.parse(old.food_json):null;
+}
 export function getRuntimeDetail(db,id){
  const resolved=db.prepare(DETAIL_SQL).get(id)??(()=>{const x=db.prepare(LEGACY_SQL).get(id);return x?db.prepare(DETAIL_SQL).get(x.id):undefined;})();
- if(!resolved){const old=db.prepare('select food_json from compatibility_foods where id=?').get(id);return old?JSON.parse(old.food_json):null;}
+ if(!resolved)return getHistoricalRuntimeDetail(db,id);
  const r=resolved;
  return {id:r.id,kind:r.kind,name:r.name,subtitle:[r.component,r.variety,r.preparation,r.fat_content,r.brand].filter(Boolean).join(' · '),source:r.source_label,sourceUrl:r.source_url,barcode:db.prepare('select gtin from barcodes where item_id=? order by gtin limit 1').get(r.row_id)?.gtin??null,per100:Object.fromEntries(keys.map(k=>[k,r[k]])),defaultLogAmount:r.default_amount,measureUnit:r.measure_unit,gramsPerMl:r.grams_per_ml,quantityGrams:r.quantity_grams,category:r.category,preparation:r.preparation,components:db.prepare('select i.id,i.name,c.grams from components c join items i on i.row_id=c.child_id where c.parent_id=? order by c.position').all(r.row_id)};
 }

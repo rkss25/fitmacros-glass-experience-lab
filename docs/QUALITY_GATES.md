@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1C GATES.** [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md): previous 559 digest, source/portion/37-field round trip, actual old decoder and exact historical definition lookups, explicit collision isolation, broad/variant search ordering, deterministic runtime and bounded supplemental inspection. Candidate source gates separate from user migration, full app/governance and native acceptance.
+
 > **26 NOV 2026 — CL-1B V2 SOURCE GATES PASS.** [Evidence](CURATED_LIBRARY_CL1B_2026_11_26.md): 559/559 selected, 24/24 tests, 125 exact preservation, 66/66 regional retrieval, source locks and deterministic rebuild, independent ZIP/SQLite integrity verified. Comprehensive coverage, migration, full app/governance and native device gates OPEN.
 
 > **26 NOV 2026 — CL-1B GATES.** [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md): exact reviewed record/portion selector, source locks, previous 125 exact semantic digest, 37-slot round trip, alias retrieval, required regional and typo searches, deterministic DB, regional evidence. Full coverage, app/governance, legacy and native gates separate.

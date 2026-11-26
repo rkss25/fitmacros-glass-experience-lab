@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.16.0'
       - name: Focused catalog tests
-        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs
+        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs
       - name: Download official source archives
         run: node scripts/catalog/acquire.mjs --stage
       - name: Inspect candidate checksums and source dictionaries
@@ -33,7 +33,9 @@ jobs:
         run: node scripts/catalog/legacy-probe.mjs
       - name: Build and benchmark SQLite query prototype with real-source relevance gate
         run: node scripts/catalog/probe-runtime.mjs
-      - name: Compile expanded CL-1B Foods with regional alias and baseline preservation gates
+      - name: Inspect official supplementary CoFID workbook
+        run: python3 scripts/catalog/inspect-supplemental.py
+      - name: Compile CL-1C Foods and historical compatibility with preservation gates
         run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()

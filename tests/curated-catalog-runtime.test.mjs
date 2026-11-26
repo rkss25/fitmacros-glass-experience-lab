@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {units} from '../scripts/catalog/master.mjs';
-import {buildRuntime,searchRuntime,getRuntimeDetail,findRuntimeBarcode,queryPlan} from '../scripts/catalog/runtime.mjs';
+import {buildRuntime,searchRuntime,getRuntimeDetail,getHistoricalRuntimeDetail,findRuntimeBarcode,queryPlan} from '../scripts/catalog/runtime.mjs';
 import {gtin,searchRequest,oneEdit} from '../scripts/catalog/runtime-query.mjs';
 const per100=Object.fromEntries(Object.keys(units).map(k=>[k,null]));Object.assign(per100,{calories:100,protein:5,carbohydrates:2,total_fat:8,water:0});
 const base={kind:'food',category:'eggs',sourceLabel:'Fixture only',sourceUrl:'https://example.invalid/fixture',defaultAmount:50,measureUnit:'g',per100};
@@ -66,4 +66,20 @@ test('whole tokens and leading food names outrank misleading prefix matches on r
   {...base,id:'whole-milk',name:'Milk, whole, fluid',preparation:null}
  ]);
  try{assert.equal(searchRuntime(db,'egg').rows[0].id,'whole-egg');assert.equal(searchRuntime(db,'milk').rows[0].id,'whole-milk');assert.equal(searchRuntime(db,'eggp').rows[0].id,'eggplant');}finally{db.close();}
+});
+
+test('query-specific preference ranks broad matching variants without overriding explicit queries',()=>{
+ const db=buildRuntime(':memory:',[
+ {...base,id:'rice-black',name:'Rice',preparation:'raw',variety:'Black',aliases:[{alias:'black rice'}]},
+ {...base,id:'rice-white',name:'Rice',preparation:'raw',variety:'White',aliases:[{alias:'white rice'}]}
+ ],{searchPriorities:{rice:['rice-white','rice-black']}});
+ try{assert.equal(searchRuntime(db,'rice').rows[0].id,'rice-white');assert.equal(searchRuntime(db,'black rice').rows[0].id,'rice-black');assert.equal(searchRuntime(db,'rice black').rows[0].id,'rice-black');assert.equal(searchRuntime(db,'rice',{limit:1,offset:1}).rows[0].id,'rice-black');}finally{db.close();}
+ assert.throws(()=>buildRuntime(':memory:',records,{searchPriorities:{egg:['fixture-milk']}}),/not a matching/);
+});
+test('explicit historical collision keeps old and new definitions separately addressable',()=>{
+ const old={id:'fixture-egg-raw',name:'Prior Egg',source:'Prior source',per100:{...per100,protein:4}};
+ assert.throws(()=>buildRuntime(':memory:',records,{compatibilityFoods:[old]}),/Invalid compatibility identity/);
+ const db=buildRuntime(':memory:',records,{compatibilityFoods:[old],historicalCollisions:[old.id]});
+ try{assert.equal(getRuntimeDetail(db,old.id).name,'Egg');assert.equal(getRuntimeDetail(db,old.id).per100.protein,5);assert.deepEqual(getHistoricalRuntimeDetail(db,old.id),old);assert.equal(getHistoricalRuntimeDetail(db,'fixture-milk'),null);assert.equal(searchRuntime(db,'prior egg').rows.length,0);}finally{db.close();}
+ assert.throws(()=>buildRuntime(':memory:',records,{historicalCollisions:['fixture-egg-raw']}),/allowlist mismatch/);
 });

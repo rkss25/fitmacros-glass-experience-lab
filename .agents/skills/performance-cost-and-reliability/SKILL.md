@@ -59,3 +59,6 @@ Generate candidate master/runtime and manifest only in existing bounded GitHub A
 
 ## CL-1B (26 November 2026)
 CL-1B continues the bounded acquisition workflow; candidate only, exact prior semantic hash and deterministic SQLite rebuild, actual alias/typo and regional queries. No app install, new CI, unreviewed source ingestion or device-performance claims. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).
+
+## CL-1C (26 November 2026)
+Use indexed query-specific editorial priorities only for exact broad queries, preserve explicit variant matching, and measure canonical-only versus compatibility-inclusive SQLite storage. One bounded catalog acquisition workflow; no app CI, native install or new production source without verified gates. See [CL-1C](../../../docs/CURATED_LIBRARY_CL1C_2026_11_26.md).

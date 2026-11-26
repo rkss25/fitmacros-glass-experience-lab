@@ -60,3 +60,6 @@ Use explicit CL-1 identity proposals, pinned exact source and portion evidence, 
 
 ## CL-1B (26 November 2026)
 Use explicit reviewed source record and portion IDs from pinned archives for CL-1B; resolve facts through canonical compiler, not fuzzy matching. Preserve earlier IDs and profile digest; distinguish selected, unreviewed and deferred prepared evidence. Regional search matches do not certify national coverage. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).
+
+## CL-1C (26 November 2026)
+CL-1C preserves all 559 prior canonical Food summaries and uses explicit exact-source expansion. CoFID inspection remains separate from approved source lock; verify rights, definitions, portions and checksums before ingestion. Historical-only definitions never enter FTS or ordinary barcode search. See [CL-1C](../../../docs/CURATED_LIBRARY_CL1C_2026_11_26.md).

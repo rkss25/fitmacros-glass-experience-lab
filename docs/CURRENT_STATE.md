@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1C SOURCE IMPLEMENTATION.** 128 additional proposed Foods, 687 total; exact 559 preservation gate, historical definition decoder/lookup, broad search priorities and CoFID inspection configured. [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md). Actual candidate counts and test/inspection results require runner evidence; no production migration.
+
 > **26 NOV 2026 — CL-1B VERIFIED CANDIDATE V2.** 559 source-backed Foods (434 added, 50 mL), 24/24 focused tests, all 66 regional retrieval checks, previous 125 exact preservation, both databases independently verified. Run 45836861267. [Evidence](CURATED_LIBRARY_CL1B_2026_11_26.md). CL-1 comprehensive coverage/migration/native gates remain open.
 
 > **26 NOV 2026 — CL-1B SOURCE IMPLEMENTATION.** 434 additional explicit candidates, 559 total proposals, exact reviewed source selectors and CL-1A preservation gate added; actual compiled counts and tests require runner evidence. [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md). No runtime integration.

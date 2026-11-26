@@ -68,3 +68,6 @@ Explicit published source amounts may be fractional or multiple. Preserve the pu
 
 ## CL-1B (26 November 2026)
 Preserve earlier 125 complete Food summaries exactly. Use verified source quantities, mass and same-record volume estimates; documented US teaspoon conversion (4.93 mL) and exact one-tbsp serving label permitted. Raw is preparation metadata, not consumption advice. Do not fabricate missing values. See [CL-1B](../../../docs/CURATED_LIBRARY_CL1B_2026_11_26.md).
+
+## CL-1C (26 November 2026)
+Compile historical compatibility from actual original decoder and verified packed source, never recompute old diary entries. Explicit old/new pilot ID collision requires version-aware lookup in future user migration. Preserve existing 37 fields and source-backed portion/density, no automatic source merges. See [CL-1C](../../../docs/CURATED_LIBRARY_CL1C_2026_11_26.md).

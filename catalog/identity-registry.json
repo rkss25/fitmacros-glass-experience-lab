@@ -3913,6 +3913,902 @@
       "kind": "food",
       "status": "reserved",
       "note": "CL-1B reviewed exact-source candidate, activation subject to actual compilation"
+    },
+    {
+      "id": "fm_food_000560",
+      "identityKey": "cl1c-onion-raw-red",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000561",
+      "identityKey": "cl1c-onion-raw-yellow",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000562",
+      "identityKey": "cl1c-onion-raw-white",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000563",
+      "identityKey": "cl1c-tomato-raw-grape",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000564",
+      "identityKey": "cl1c-summer-squash-raw-yellow-with-skin",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000565",
+      "identityKey": "cl1c-cabbage-raw-savoy",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000566",
+      "identityKey": "cl1c-chili-pepper-raw-red-hot",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000567",
+      "identityKey": "cl1c-chili-pepper-raw-green-hot",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000568",
+      "identityKey": "cl1c-hubbard-squash-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000569",
+      "identityKey": "cl1c-edamame-standard-frozen-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000570",
+      "identityKey": "cl1c-lentil-sprouts-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000571",
+      "identityKey": "cl1c-carrot-standard-frozen-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000572",
+      "identityKey": "cl1c-sweet-corn-standard-yellow-frozen-kernels-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000573",
+      "identityKey": "cl1c-spinach-standard-frozen-chopped-or-leaf-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000574",
+      "identityKey": "cl1c-okra-standard-frozen-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000575",
+      "identityKey": "cl1c-kale-standard-frozen-unprepared",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000576",
+      "identityKey": "cl1c-tomato-standard-red-ripe-canned-diced",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000577",
+      "identityKey": "cl1c-tomato-standard-crushed-canned",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000578",
+      "identityKey": "cl1c-tomato-standard-sun-dried",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000579",
+      "identityKey": "cl1c-green-bean-standard-canned-no-salt-added-drained-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000580",
+      "identityKey": "cl1c-pickled-cucumber-standard-dill-or-kosher-dill",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000581",
+      "identityKey": "cl1c-olive-standard-ripe-canned-small-to-extra-large",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000582",
+      "identityKey": "cl1c-olive-standard-green-manzanilla-stuffed-with-pimiento",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000583",
+      "identityKey": "cl1c-pear-raw-bartlett",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000584",
+      "identityKey": "cl1c-pear-raw-red-anjou",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000585",
+      "identityKey": "cl1c-pear-raw-green-anjou",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000586",
+      "identityKey": "cl1c-pear-raw-bosc",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000587",
+      "identityKey": "cl1c-raisin-standard-golden-seedless",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000588",
+      "identityKey": "cl1c-cranberry-standard-dried-sweetened",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000589",
+      "identityKey": "cl1c-beef-chuck-eye-roast-raw-boneless-lean-and-fat-0-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000590",
+      "identityKey": "cl1c-beef-brisket-raw-whole-lean-and-fat-1-8-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000591",
+      "identityKey": "cl1c-beef-flank-steak-raw-lean-and-fat-0-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000592",
+      "identityKey": "cl1c-beef-short-ribs-raw-chuck-boneless-lean-and-fat-0-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000593",
+      "identityKey": "cl1c-denver-steak-raw-chuck-under-blade-center-boneless-lean-and-fat-0-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000594",
+      "identityKey": "cl1c-beef-top-blade-steak-raw-shoulder-clod-lean-and-fat-0-inch-trim-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000595",
+      "identityKey": "cl1c-beef-stew-meat-raw-chuck-lean-and-fat-all-grades",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000596",
+      "identityKey": "cl1c-pork-spare-ribs-raw-lean-and-fat",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000597",
+      "identityKey": "cl1c-pork-back-ribs-raw-lean-and-fat",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000598",
+      "identityKey": "cl1c-lamb-loin-chop-raw-new-zealand-imported-lean-and-fat",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000599",
+      "identityKey": "cl1c-lamb-leg-raw-australian-imported-fresh-whole-lean-and-fat-1-8-inch-trim",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000600",
+      "identityKey": "cl1c-lamb-tenderloin-raw-australian-imported-fresh-boneless-lean-and-fat-1-8-inch-trim",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000601",
+      "identityKey": "cl1c-lamb-hindshank-raw-australian-imported-fresh-bone-in-heel-on-lean-and-fat-1-8-inch-trim",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000602",
+      "identityKey": "cl1c-milkfish-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000603",
+      "identityKey": "cl1c-grouper-raw-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000604",
+      "identityKey": "cl1c-mahi-mahi-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000605",
+      "identityKey": "cl1c-striped-bass-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000606",
+      "identityKey": "cl1c-freshwater-bass-raw-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000607",
+      "identityKey": "cl1c-monkfish-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000608",
+      "identityKey": "cl1c-perch-raw-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000609",
+      "identityKey": "cl1c-northern-pike-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000610",
+      "identityKey": "cl1c-rockfish-raw-pacific-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000611",
+      "identityKey": "cl1c-swordfish-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000612",
+      "identityKey": "cl1c-whitefish-raw-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000613",
+      "identityKey": "cl1c-pollock-raw-alaska",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000614",
+      "identityKey": "cl1c-pollock-raw-atlantic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000615",
+      "identityKey": "cl1c-sablefish-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000616",
+      "identityKey": "cl1c-eel-raw-mixed-species",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000617",
+      "identityKey": "cl1c-croaker-raw-atlantic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000618",
+      "identityKey": "cl1c-swiss-cheese-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000619",
+      "identityKey": "cl1c-monterey-jack-standard-solid",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000620",
+      "identityKey": "cl1c-colby-cheese-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000621",
+      "identityKey": "cl1c-fontina-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000622",
+      "identityKey": "cl1c-muenster-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000623",
+      "identityKey": "cl1c-limburger-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000624",
+      "identityKey": "cl1c-neufchatel-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000625",
+      "identityKey": "cl1c-cream-cheese-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000626",
+      "identityKey": "cl1c-cream-cheese-standard-low-fat",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000627",
+      "identityKey": "cl1c-cream-cheese-standard-fat-free",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000628",
+      "identityKey": "cl1c-soy-milk-standard-original-and-vanilla-calcium-and-vitamins-a-and-d-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000629",
+      "identityKey": "cl1c-almond-milk-standard-sweetened-vanilla",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000630",
+      "identityKey": "cl1c-teff-raw-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000631",
+      "identityKey": "cl1c-chickpea-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000632",
+      "identityKey": "cl1c-wheat-flour-standard-type-00",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000633",
+      "identityKey": "cl1c-spelt-flour-standard-whole-grain",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000634",
+      "identityKey": "cl1c-semolina-standard-coarse-and-semi-coarse",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000635",
+      "identityKey": "cl1c-semolina-standard-fine",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000636",
+      "identityKey": "cl1c-almond-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000637",
+      "identityKey": "cl1c-amaranth-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000638",
+      "identityKey": "cl1c-quinoa-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000639",
+      "identityKey": "cl1c-sorghum-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000640",
+      "identityKey": "cl1c-rye-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000641",
+      "identityKey": "cl1c-barley-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000642",
+      "identityKey": "cl1c-cassava-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000643",
+      "identityKey": "cl1c-chestnut-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000644",
+      "identityKey": "cl1c-coconut-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000645",
+      "identityKey": "cl1c-soy-flour-standard-defatted",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000646",
+      "identityKey": "cl1c-soy-flour-standard-full-fat",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000647",
+      "identityKey": "cl1c-pastry-flour-standard-unenriched-unbleached",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000648",
+      "identityKey": "cl1c-wheat-flour-standard-all-purpose-enriched-unbleached",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000649",
+      "identityKey": "cl1c-wheat-flour-standard-all-purpose-unenriched-unbleached",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000650",
+      "identityKey": "cl1c-arrowroot-flour-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000651",
+      "identityKey": "cl1c-bagel-standard-plain-enriched-calcium-propionate-mixed-plain-variants",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000652",
+      "identityKey": "cl1c-split-pea-raw-green-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000653",
+      "identityKey": "cl1c-pigeon-pea-raw-mature-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000654",
+      "identityKey": "cl1c-small-white-bean-raw-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000655",
+      "identityKey": "cl1c-pink-bean-raw-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000656",
+      "identityKey": "cl1c-yellow-bean-raw-dry",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000657",
+      "identityKey": "cl1c-almond-standard-dry-roasted-no-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000658",
+      "identityKey": "cl1c-almond-standard-dry-roasted-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000659",
+      "identityKey": "cl1c-cashew-standard-dry-roasted-no-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000660",
+      "identityKey": "cl1c-cashew-standard-dry-roasted-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000661",
+      "identityKey": "cl1c-macadamia-standard-dry-roasted-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000662",
+      "identityKey": "cl1c-sunflower-seed-standard-dry-roasted-no-salt",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000663",
+      "identityKey": "cl1c-sunflower-seed-standard-dry-roasted-salt-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000664",
+      "identityKey": "cl1c-coconut-standard-desiccated-unsweetened",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000665",
+      "identityKey": "cl1c-chestnut-raw-japanese",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000666",
+      "identityKey": "cl1c-rice-bran-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000667",
+      "identityKey": "cl1c-palm-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000668",
+      "identityKey": "cl1c-sunflower-oil-standard-linoleic-approximately-65",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000669",
+      "identityKey": "cl1c-safflower-oil-standard-high-oleic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000670",
+      "identityKey": "cl1c-grapeseed-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000671",
+      "identityKey": "cl1c-walnut-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000672",
+      "identityKey": "cl1c-almond-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000673",
+      "identityKey": "cl1c-hazelnut-oil-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000674",
+      "identityKey": "cl1c-butter-oil-standard-anhydrous",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000675",
+      "identityKey": "cl1c-capers-standard-canned-drained",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000676",
+      "identityKey": "cl1c-worcestershire-sauce-standard-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000677",
+      "identityKey": "cl1c-salsa-standard-ready-to-serve",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000678",
+      "identityKey": "cl1c-salsa-verde-standard-ready-to-serve",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000679",
+      "identityKey": "cl1c-lemon-juice-raw-generic",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000680",
+      "identityKey": "cl1c-apple-juice-standard-canned-or-bottled-unsweetened-no-added-ascorbic-acid",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000681",
+      "identityKey": "cl1c-pineapple-juice-standard-canned-or-bottled-unsweetened-ascorbic-acid-added",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000682",
+      "identityKey": "cl1c-grape-juice-standard-canned-or-bottled-unsweetened-no-added-ascorbic-acid",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000683",
+      "identityKey": "cl1c-tonic-water-standard-carbonated",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000684",
+      "identityKey": "cl1c-cola-standard-regular-carbonated",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000685",
+      "identityKey": "cl1c-dark-chocolate-standard-45-59-cacao-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000686",
+      "identityKey": "cl1c-dark-chocolate-standard-60-69-cacao-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000687",
+      "identityKey": "cl1c-dark-chocolate-standard-70-85-cacao-solids",
+      "kind": "food",
+      "status": "reserved",
+      "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
     }
   ],
   "legacyReservations": [

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1C DATA CONTRACT.** [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md) adds explicit generic search preferences to the canonical indexed query owner and exact historical compatibility via existing table; explicit old pilot collision lookup, no automatic remapping or changes to user records. Supplemental source staging distinct from production lock.
+
 > **26 NOV 2026 — CL-1B CURATION.** [CL-1B](CURATED_LIBRARY_CL1B_2026_11_26.md) adds explicit reviewed record/portion selectors from immutable source archives; canonical compiler unchanged, no fuzzy matches, preserve CL-1A complete food-summary digest, emit regional review gaps. Native and migration gates remain open.
 
 > **26 NOV 2026 — CL-1A CURATION CONTRACT.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) separates identity proposals, validated source-backed candidates and review queues; do not substitute missing nutrients, generic serving defaults or unverified density. Existing live catalog remains active; final release and native gates are open.
