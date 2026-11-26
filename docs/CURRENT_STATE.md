@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B REAL ACQUISITION VERIFIED.** GitHub Actions run 45771465834 succeeded, 8/8 focused tests passed, three source archives acquired and hashes pinned, 13,649 source records inspected. Evidence artifact digest, CRC, receipts and all 37 coverage slots reconciled. Mapping, identity, taxonomy, portions, native SQLite and runtime migration remain open. [Evidence](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).
+
 > **26 NOV 2026 — CL-0B ACQUISITION RUNNER SOURCE.** Dedicated catalog acquisition workflow and source evidence reporting introduced; first actual run and artifact evidence must be verified independently. CL-0 remains open. [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).
 
 > **26 NOV 2026 — CL-0B PARTIAL SOURCE CHECKPOINT.** Source normalizer and ZIP validation added, 6/6 focused fixture tests and synthetic ZIP smoke passed. USDA archives not acquired; no actual curated records or native changes. Full app tests and native QA open. [Evidence](CURATED_LIBRARY_CL0B_2026_11_26.md).
