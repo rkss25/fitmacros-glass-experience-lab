@@ -1,0 +1,3866 @@
+{
+  "schemaVersion": 1,
+  "method": "published-finished-composition",
+  "sourceEvidenceArtifact": 15147001687,
+  "items": [
+    {
+      "id": "fm_recipe_000001",
+      "identityKey": "fndds-2021-2023-recipe-2707154",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707154"
+      },
+      "portion": {
+        "sourcePortionId": 297269,
+        "expectedGrams": 50
+      },
+      "name": "Boiled or Poached Egg",
+      "aliases": [
+        "boiled egg",
+        "poached egg"
+      ]
+    },
+    {
+      "id": "fm_recipe_000002",
+      "identityKey": "fndds-2021-2023-recipe-2707156",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707156"
+      },
+      "portion": {
+        "sourcePortionId": 297277,
+        "expectedGrams": 135
+      },
+      "name": "Fried Egg (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000003",
+      "identityKey": "fndds-2021-2023-recipe-2707158",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707158"
+      },
+      "portion": {
+        "sourcePortionId": 297282,
+        "expectedGrams": 55
+      },
+      "name": "Fried Egg (Oil)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000004",
+      "identityKey": "fndds-2021-2023-recipe-2707159",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707159"
+      },
+      "portion": {
+        "sourcePortionId": 297285,
+        "expectedGrams": 55
+      },
+      "name": "Fried Egg (Butter)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000005",
+      "identityKey": "fndds-2021-2023-recipe-2707200",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707200"
+      },
+      "portion": {
+        "sourcePortionId": 297430,
+        "expectedGrams": 55
+      },
+      "name": "Omelet or Scrambled Egg (Oil)",
+      "aliases": [
+        "scrambled egg with oil"
+      ]
+    },
+    {
+      "id": "fm_recipe_000006",
+      "identityKey": "fndds-2021-2023-recipe-2707201",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707201"
+      },
+      "portion": {
+        "sourcePortionId": 297433,
+        "expectedGrams": 55
+      },
+      "name": "Omelet or Scrambled Egg (Butter)",
+      "aliases": [
+        "scrambled egg with butter"
+      ]
+    },
+    {
+      "id": "fm_recipe_000007",
+      "identityKey": "fndds-2021-2023-recipe-2707205",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707205"
+      },
+      "portion": {
+        "sourcePortionId": 297445,
+        "expectedGrams": 50
+      },
+      "name": "Omelet or Scrambled Egg (No Added Fat)",
+      "aliases": [
+        "scrambled egg",
+        "plain omelet"
+      ]
+    },
+    {
+      "id": "fm_recipe_000008",
+      "identityKey": "fndds-2021-2023-recipe-2707208",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707208"
+      },
+      "portion": {
+        "sourcePortionId": 297455,
+        "expectedGrams": 135
+      },
+      "name": "Cheese Omelet or Scrambled Egg (Oil)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000009",
+      "identityKey": "fndds-2021-2023-recipe-2707209",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707209"
+      },
+      "portion": {
+        "sourcePortionId": 297458,
+        "expectedGrams": 135
+      },
+      "name": "Cheese Omelet or Scrambled Egg (Butter)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000010",
+      "identityKey": "fndds-2021-2023-recipe-2707212",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707212"
+      },
+      "portion": {
+        "sourcePortionId": 297466,
+        "expectedGrams": 60
+      },
+      "name": "Cheese Omelet or Scrambled Egg (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000011",
+      "identityKey": "fndds-2021-2023-recipe-2707215",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707215"
+      },
+      "portion": {
+        "sourcePortionId": 297476,
+        "expectedGrams": 135
+      },
+      "name": "Meat Omelet or Scrambled Egg (Oil)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000012",
+      "identityKey": "fndds-2021-2023-recipe-2707223",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707223"
+      },
+      "portion": {
+        "sourcePortionId": 297499,
+        "expectedGrams": 85
+      },
+      "name": "Cheese and Meat Omelet or Scrambled Egg (Oil)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000013",
+      "identityKey": "fndds-2021-2023-recipe-2707230",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707230"
+      },
+      "portion": {
+        "sourcePortionId": 297521,
+        "expectedGrams": 135
+      },
+      "name": "Tomato Omelet or Scrambled Egg (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000014",
+      "identityKey": "fndds-2021-2023-recipe-2707233",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707233"
+      },
+      "portion": {
+        "sourcePortionId": 297530,
+        "expectedGrams": 135
+      },
+      "name": "Dark Green Vegetable Omelet or Scrambled Egg (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000015",
+      "identityKey": "fndds-2021-2023-recipe-2707242",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707242"
+      },
+      "portion": {
+        "sourcePortionId": 297556,
+        "expectedGrams": 80
+      },
+      "name": "Cheese and Tomato Omelet or Scrambled Egg (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000016",
+      "identityKey": "fndds-2021-2023-recipe-2707182",
+      "category": "recipes/eggs",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707182"
+      },
+      "portion": {
+        "sourcePortionId": 297349,
+        "expectedGrams": 68
+      },
+      "name": "Egg Salad (Mayonnaise)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000017",
+      "identityKey": "fndds-2021-2023-recipe-2705955",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705955"
+      },
+      "portion": {
+        "sourcePortionId": 292776,
+        "expectedGrams": 155
+      },
+      "name": "Roasted, Baked or Broiled Chicken Breast (Skin Eaten)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000018",
+      "identityKey": "fndds-2021-2023-recipe-2705956",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705956"
+      },
+      "portion": {
+        "sourcePortionId": 292786,
+        "expectedGrams": 155
+      },
+      "name": "Roasted, Baked or Broiled Chicken Breast (Skin Not Eaten)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000019",
+      "identityKey": "fndds-2021-2023-recipe-2705961",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705961"
+      },
+      "portion": {
+        "sourcePortionId": 292832,
+        "expectedGrams": 155
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000020",
+      "identityKey": "fndds-2021-2023-recipe-2705962",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705962"
+      },
+      "portion": {
+        "sourcePortionId": 292836,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000021",
+      "identityKey": "fndds-2021-2023-recipe-2705967",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705967"
+      },
+      "portion": {
+        "sourcePortionId": 292880,
+        "expectedGrams": 135
+      },
+      "name": "Grilled Chicken Breast (Skin Eaten)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000022",
+      "identityKey": "fndds-2021-2023-recipe-2705968",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2705968"
+      },
+      "portion": {
+        "sourcePortionId": 292892,
+        "expectedGrams": 120
+      },
+      "name": "Grilled Chicken Breast (Skin Not Eaten)",
+      "aliases": [
+        "grilled chicken breast",
+        "grilled chicken"
+      ]
+    },
+    {
+      "id": "fm_recipe_000023",
+      "identityKey": "fndds-2021-2023-recipe-2706002",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706002"
+      },
+      "portion": {
+        "sourcePortionId": 293168,
+        "expectedGrams": 60
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000024",
+      "identityKey": "fndds-2021-2023-recipe-2706003",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706003"
+      },
+      "portion": {
+        "sourcePortionId": 293174,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000025",
+      "identityKey": "fndds-2021-2023-recipe-2706010",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706010"
+      },
+      "portion": {
+        "sourcePortionId": 293208,
+        "expectedGrams": 60
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000026",
+      "identityKey": "fndds-2021-2023-recipe-2706011",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706011"
+      },
+      "portion": {
+        "sourcePortionId": 293213,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000027",
+      "identityKey": "fndds-2021-2023-recipe-2706029",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706029"
+      },
+      "portion": {
+        "sourcePortionId": 293324,
+        "expectedGrams": 80
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000028",
+      "identityKey": "fndds-2021-2023-recipe-2706030",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706030"
+      },
+      "portion": {
+        "sourcePortionId": 293330,
+        "expectedGrams": 70
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000029",
+      "identityKey": "fndds-2021-2023-recipe-2706039",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706039"
+      },
+      "portion": {
+        "sourcePortionId": 293376,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000030",
+      "identityKey": "fndds-2021-2023-recipe-2706040",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706040"
+      },
+      "portion": {
+        "sourcePortionId": 293385,
+        "expectedGrams": 70
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000031",
+      "identityKey": "fndds-2021-2023-recipe-2706109",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706109"
+      },
+      "portion": {
+        "sourcePortionId": 293658,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000032",
+      "identityKey": "fndds-2021-2023-recipe-2706110",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706110"
+      },
+      "portion": {
+        "sourcePortionId": 293662,
+        "expectedGrams": 60
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000033",
+      "identityKey": "fndds-2021-2023-recipe-2706111",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706111"
+      },
+      "portion": {
+        "sourcePortionId": 293668,
+        "expectedGrams": 60
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000034",
+      "identityKey": "fndds-2021-2023-recipe-2706112",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706112"
+      },
+      "portion": {
+        "sourcePortionId": 293674,
+        "expectedGrams": 60
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000035",
+      "identityKey": "fndds-2021-2023-recipe-2706123",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706123"
+      },
+      "portion": {
+        "sourcePortionId": 293740,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000036",
+      "identityKey": "fndds-2021-2023-recipe-2706124",
+      "category": "recipes/poultry",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706124"
+      },
+      "portion": {
+        "sourcePortionId": 293745,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000037",
+      "identityKey": "fndds-2021-2023-recipe-2706235",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706235"
+      },
+      "portion": {
+        "sourcePortionId": 294322,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000038",
+      "identityKey": "fndds-2021-2023-recipe-2706236",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706236"
+      },
+      "portion": {
+        "sourcePortionId": 294329,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000039",
+      "identityKey": "fndds-2021-2023-recipe-2706241",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706241"
+      },
+      "portion": {
+        "sourcePortionId": 294366,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000040",
+      "identityKey": "fndds-2021-2023-recipe-2706242",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706242"
+      },
+      "portion": {
+        "sourcePortionId": 294374,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000041",
+      "identityKey": "fndds-2021-2023-recipe-2706249",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706249"
+      },
+      "portion": {
+        "sourcePortionId": 294422,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000042",
+      "identityKey": "fndds-2021-2023-recipe-2706250",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706250"
+      },
+      "portion": {
+        "sourcePortionId": 294429,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000043",
+      "identityKey": "fndds-2021-2023-recipe-2706255",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706255"
+      },
+      "portion": {
+        "sourcePortionId": 294466,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000044",
+      "identityKey": "fndds-2021-2023-recipe-2706256",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706256"
+      },
+      "portion": {
+        "sourcePortionId": 294474,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000045",
+      "identityKey": "fndds-2021-2023-recipe-2706264",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706264"
+      },
+      "portion": {
+        "sourcePortionId": 294527,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000046",
+      "identityKey": "fndds-2021-2023-recipe-2706265",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706265"
+      },
+      "portion": {
+        "sourcePortionId": 294534,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000047",
+      "identityKey": "fndds-2021-2023-recipe-2706278",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706278"
+      },
+      "portion": {
+        "sourcePortionId": 294620,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000048",
+      "identityKey": "fndds-2021-2023-recipe-2706279",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706279"
+      },
+      "portion": {
+        "sourcePortionId": 294627,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000049",
+      "identityKey": "fndds-2021-2023-recipe-2706286",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706286"
+      },
+      "portion": {
+        "sourcePortionId": 294670,
+        "expectedGrams": 135
+      },
+      "name": "Baked or Broiled Salmon",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000050",
+      "identityKey": "fndds-2021-2023-recipe-2706287",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706287"
+      },
+      "portion": {
+        "sourcePortionId": 294677,
+        "expectedGrams": 135
+      },
+      "name": "Grilled Salmon",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000051",
+      "identityKey": "fndds-2021-2023-recipe-2706295",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706295"
+      },
+      "portion": {
+        "sourcePortionId": 294722,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000052",
+      "identityKey": "fndds-2021-2023-recipe-2706296",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706296"
+      },
+      "portion": {
+        "sourcePortionId": 294728,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000053",
+      "identityKey": "fndds-2021-2023-recipe-2706303",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706303"
+      },
+      "portion": {
+        "sourcePortionId": 294772,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000054",
+      "identityKey": "fndds-2021-2023-recipe-2706304",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706304"
+      },
+      "portion": {
+        "sourcePortionId": 294779,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000055",
+      "identityKey": "fndds-2021-2023-recipe-2706319",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706319"
+      },
+      "portion": {
+        "sourcePortionId": 294878,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000056",
+      "identityKey": "fndds-2021-2023-recipe-2706320",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706320"
+      },
+      "portion": {
+        "sourcePortionId": 294885,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000057",
+      "identityKey": "fndds-2021-2023-recipe-2706361",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706361"
+      },
+      "portion": {
+        "sourcePortionId": 295058,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000058",
+      "identityKey": "fndds-2021-2023-recipe-2706362",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706362"
+      },
+      "portion": {
+        "sourcePortionId": 295064,
+        "expectedGrams": 135
+      },
+      "name": "Grilled Shrimp",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000059",
+      "identityKey": "fndds-2021-2023-recipe-2706363",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706363"
+      },
+      "portion": {
+        "sourcePortionId": 295070,
+        "expectedGrams": 135
+      },
+      "name": "Steamed or Boiled Shrimp",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000060",
+      "identityKey": "fndds-2021-2023-recipe-2706364",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706364"
+      },
+      "portion": {
+        "sourcePortionId": 295076,
+        "expectedGrams": 135
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000061",
+      "identityKey": "fndds-2021-2023-recipe-2706458",
+      "category": "recipes/fish_seafood",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706458"
+      },
+      "portion": {
+        "sourcePortionId": 295365,
+        "expectedGrams": 250
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000062",
+      "identityKey": "fndds-2021-2023-recipe-2708357",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708357"
+      },
+      "portion": {
+        "sourcePortionId": 302670,
+        "expectedGrams": 140
+      },
+      "name": "Cooked Pasta",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000063",
+      "identityKey": "fndds-2021-2023-recipe-2708387",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708387"
+      },
+      "portion": {
+        "sourcePortionId": 302784,
+        "expectedGrams": 240
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000064",
+      "identityKey": "fndds-2021-2023-recipe-2708389",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708389"
+      },
+      "portion": {
+        "sourcePortionId": 302800,
+        "expectedGrams": 240
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000065",
+      "identityKey": "fndds-2021-2023-recipe-2708391",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708391"
+      },
+      "portion": {
+        "sourcePortionId": 302816,
+        "expectedGrams": 240
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000066",
+      "identityKey": "fndds-2021-2023-recipe-2708384",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708384"
+      },
+      "portion": {
+        "sourcePortionId": 302772,
+        "expectedGrams": 240
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000067",
+      "identityKey": "fndds-2021-2023-recipe-2708385",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708385"
+      },
+      "portion": {
+        "sourcePortionId": 302776,
+        "expectedGrams": 240
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000068",
+      "identityKey": "fndds-2021-2023-recipe-2708404",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708404"
+      },
+      "portion": {
+        "sourcePortionId": 302884,
+        "expectedGrams": 163
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000069",
+      "identityKey": "fndds-2021-2023-recipe-2708405",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708405"
+      },
+      "portion": {
+        "sourcePortionId": 302886,
+        "expectedGrams": 163
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000070",
+      "identityKey": "fndds-2021-2023-recipe-2708408",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708408"
+      },
+      "portion": {
+        "sourcePortionId": 302892,
+        "expectedGrams": 158
+      },
+      "name": "Cooked White Rice (No Added Fat)",
+      "aliases": [
+        "cooked rice",
+        "white rice cooked"
+      ]
+    },
+    {
+      "id": "fm_recipe_000071",
+      "identityKey": "fndds-2021-2023-recipe-2708410",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708410"
+      },
+      "portion": {
+        "sourcePortionId": 302896,
+        "expectedGrams": 196
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000072",
+      "identityKey": "fndds-2021-2023-recipe-2708411",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708411"
+      },
+      "portion": {
+        "sourcePortionId": 302898,
+        "expectedGrams": 196
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000073",
+      "identityKey": "fndds-2021-2023-recipe-2708414",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708414"
+      },
+      "portion": {
+        "sourcePortionId": 302904,
+        "expectedGrams": 195
+      },
+      "name": "Cooked Brown Rice (No Added Fat)",
+      "aliases": [
+        "brown rice cooked"
+      ]
+    },
+    {
+      "id": "fm_recipe_000074",
+      "identityKey": "fndds-2021-2023-recipe-2708422",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708422"
+      },
+      "portion": {
+        "sourcePortionId": 302922,
+        "expectedGrams": 174
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000075",
+      "identityKey": "fndds-2021-2023-recipe-2708424",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708424"
+      },
+      "portion": {
+        "sourcePortionId": 302926,
+        "expectedGrams": 164
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000076",
+      "identityKey": "fndds-2021-2023-recipe-2708425",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708425"
+      },
+      "portion": {
+        "sourcePortionId": 302928,
+        "expectedGrams": 164
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000077",
+      "identityKey": "fndds-2021-2023-recipe-2708441",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708441"
+      },
+      "portion": {
+        "sourcePortionId": 302978,
+        "expectedGrams": 160
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000078",
+      "identityKey": "fndds-2021-2023-recipe-2709077",
+      "category": "recipes/grains",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709077"
+      },
+      "portion": {
+        "sourcePortionId": 305638,
+        "expectedGrams": 206
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000079",
+      "identityKey": "fndds-2021-2023-recipe-2709600",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709600"
+      },
+      "portion": {
+        "sourcePortionId": 307652,
+        "expectedGrams": 130
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000080",
+      "identityKey": "fndds-2021-2023-recipe-2709615",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709615"
+      },
+      "portion": {
+        "sourcePortionId": 307686,
+        "expectedGrams": 180
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000081",
+      "identityKey": "fndds-2021-2023-recipe-2709645",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709645"
+      },
+      "portion": {
+        "sourcePortionId": 307752,
+        "expectedGrams": 155
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000082",
+      "identityKey": "fndds-2021-2023-recipe-2709664",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709664"
+      },
+      "portion": {
+        "sourcePortionId": 307828,
+        "expectedGrams": 155
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000083",
+      "identityKey": "fndds-2021-2023-recipe-2709699",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709699"
+      },
+      "portion": {
+        "sourcePortionId": 307958,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000084",
+      "identityKey": "fndds-2021-2023-recipe-2709702",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709702"
+      },
+      "portion": {
+        "sourcePortionId": 307976,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000085",
+      "identityKey": "fndds-2021-2023-recipe-2709852",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709852"
+      },
+      "portion": {
+        "sourcePortionId": 308480,
+        "expectedGrams": 140
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000086",
+      "identityKey": "fndds-2021-2023-recipe-2709872",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709872"
+      },
+      "portion": {
+        "sourcePortionId": 308559,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000087",
+      "identityKey": "fndds-2021-2023-recipe-2709881",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709881"
+      },
+      "portion": {
+        "sourcePortionId": 308590,
+        "expectedGrams": 155
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000088",
+      "identityKey": "fndds-2021-2023-recipe-2709887",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709887"
+      },
+      "portion": {
+        "sourcePortionId": 308607,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000089",
+      "identityKey": "fndds-2021-2023-recipe-2709889",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709889"
+      },
+      "portion": {
+        "sourcePortionId": 308611,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000090",
+      "identityKey": "fndds-2021-2023-recipe-2709910",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709910"
+      },
+      "portion": {
+        "sourcePortionId": 308671,
+        "expectedGrams": 165
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000091",
+      "identityKey": "fndds-2021-2023-recipe-2709929",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709929"
+      },
+      "portion": {
+        "sourcePortionId": 308745,
+        "expectedGrams": 55
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000092",
+      "identityKey": "fndds-2021-2023-recipe-2709944",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709944"
+      },
+      "portion": {
+        "sourcePortionId": 308795,
+        "expectedGrams": 160
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000093",
+      "identityKey": "fndds-2021-2023-recipe-2710033",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710033"
+      },
+      "portion": {
+        "sourcePortionId": 309032,
+        "expectedGrams": 155
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000094",
+      "identityKey": "fndds-2021-2023-recipe-2709388",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709388"
+      },
+      "portion": {
+        "sourcePortionId": 306749,
+        "expectedGrams": 160
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000095",
+      "identityKey": "fndds-2021-2023-recipe-2709390",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709390"
+      },
+      "portion": {
+        "sourcePortionId": 306763,
+        "expectedGrams": 160
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000096",
+      "identityKey": "fndds-2021-2023-recipe-2709395",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709395"
+      },
+      "portion": {
+        "sourcePortionId": 306797,
+        "expectedGrams": 300
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000097",
+      "identityKey": "fndds-2021-2023-recipe-2709496",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709496"
+      },
+      "portion": {
+        "sourcePortionId": 307360,
+        "expectedGrams": 250
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000098",
+      "identityKey": "fndds-2021-2023-recipe-2709497",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709497"
+      },
+      "portion": {
+        "sourcePortionId": 307362,
+        "expectedGrams": 250
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000099",
+      "identityKey": "fndds-2021-2023-recipe-2709524",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709524"
+      },
+      "portion": {
+        "sourcePortionId": 307449,
+        "expectedGrams": 130
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000100",
+      "identityKey": "fndds-2021-2023-recipe-2709525",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709525"
+      },
+      "portion": {
+        "sourcePortionId": 307455,
+        "expectedGrams": 160
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000101",
+      "identityKey": "fndds-2021-2023-recipe-2709558",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709558"
+      },
+      "portion": {
+        "sourcePortionId": 307548,
+        "expectedGrams": 200
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000102",
+      "identityKey": "fndds-2021-2023-recipe-2709559",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709559"
+      },
+      "portion": {
+        "sourcePortionId": 307551,
+        "expectedGrams": 25
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000103",
+      "identityKey": "fndds-2021-2023-recipe-2710028",
+      "category": "recipes/vegetables",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710028"
+      },
+      "portion": {
+        "sourcePortionId": 309022,
+        "expectedGrams": 215
+      },
+      "name": "Ratatouille",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000104",
+      "identityKey": "fndds-2021-2023-recipe-2707424",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707424"
+      },
+      "portion": {
+        "sourcePortionId": 298080,
+        "expectedGrams": 185
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000105",
+      "identityKey": "fndds-2021-2023-recipe-2707425",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707425"
+      },
+      "portion": {
+        "sourcePortionId": 298083,
+        "expectedGrams": 180
+      },
+      "name": "Cooked Lentils (No Added Fat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000106",
+      "identityKey": "fndds-2021-2023-recipe-2707426",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707426"
+      },
+      "portion": {
+        "sourcePortionId": 298086,
+        "expectedGrams": 185
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000107",
+      "identityKey": "fndds-2021-2023-recipe-2707411",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707411"
+      },
+      "portion": {
+        "sourcePortionId": 298043,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000108",
+      "identityKey": "fndds-2021-2023-recipe-2707427",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707427"
+      },
+      "portion": {
+        "sourcePortionId": 298088,
+        "expectedGrams": 240
+      },
+      "name": "Dal",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000109",
+      "identityKey": "fndds-2021-2023-recipe-2707431",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707431"
+      },
+      "portion": {
+        "sourcePortionId": 298100,
+        "expectedGrams": 240
+      },
+      "name": "Lentil Curry",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000110",
+      "identityKey": "fndds-2021-2023-recipe-2707430",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707430"
+      },
+      "portion": {
+        "sourcePortionId": 298098,
+        "expectedGrams": 248
+      },
+      "name": "Sambar (Vegetable Stew)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000111",
+      "identityKey": "fndds-2021-2023-recipe-2707402",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707402"
+      },
+      "portion": {
+        "sourcePortionId": 298024,
+        "expectedGrams": 70
+      },
+      "name": "Plain Hummus",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000112",
+      "identityKey": "fndds-2021-2023-recipe-2707403",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707403"
+      },
+      "portion": {
+        "sourcePortionId": 298027,
+        "expectedGrams": 70
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000113",
+      "identityKey": "fndds-2021-2023-recipe-2707408",
+      "category": "recipes/legumes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707408"
+      },
+      "portion": {
+        "sourcePortionId": 298037,
+        "expectedGrams": 17
+      },
+      "name": "Falafel",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000114",
+      "identityKey": "fndds-2021-2023-recipe-2706375",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706375"
+      },
+      "portion": {
+        "sourcePortionId": 295109,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000115",
+      "identityKey": "fndds-2021-2023-recipe-2706377",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706377"
+      },
+      "portion": {
+        "sourcePortionId": 295115,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000116",
+      "identityKey": "fndds-2021-2023-recipe-2706425",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706425"
+      },
+      "portion": {
+        "sourcePortionId": 295254,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000117",
+      "identityKey": "fndds-2021-2023-recipe-2706426",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706426"
+      },
+      "portion": {
+        "sourcePortionId": 295256,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000118",
+      "identityKey": "fndds-2021-2023-recipe-2706466",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706466"
+      },
+      "portion": {
+        "sourcePortionId": 295382,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000119",
+      "identityKey": "fndds-2021-2023-recipe-2706519",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706519"
+      },
+      "portion": {
+        "sourcePortionId": 295539,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000120",
+      "identityKey": "fndds-2021-2023-recipe-2706592",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706592"
+      },
+      "portion": {
+        "sourcePortionId": 295772,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000121",
+      "identityKey": "fndds-2021-2023-recipe-2706660",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706660"
+      },
+      "portion": {
+        "sourcePortionId": 295919,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000122",
+      "identityKey": "fndds-2021-2023-recipe-2706678",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706678"
+      },
+      "portion": {
+        "sourcePortionId": 295957,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000123",
+      "identityKey": "fndds-2021-2023-recipe-2707137",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707137"
+      },
+      "portion": {
+        "sourcePortionId": 297227,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000124",
+      "identityKey": "fndds-2021-2023-recipe-2707458",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707458"
+      },
+      "portion": {
+        "sourcePortionId": 298183,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000125",
+      "identityKey": "fndds-2021-2023-recipe-2707459",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707459"
+      },
+      "portion": {
+        "sourcePortionId": 298187,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000126",
+      "identityKey": "fndds-2021-2023-recipe-2707462",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707462"
+      },
+      "portion": {
+        "sourcePortionId": 298199,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000127",
+      "identityKey": "fndds-2021-2023-recipe-2707463",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707463"
+      },
+      "portion": {
+        "sourcePortionId": 298201,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000128",
+      "identityKey": "fndds-2021-2023-recipe-2709149",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709149"
+      },
+      "portion": {
+        "sourcePortionId": 305809,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000129",
+      "identityKey": "fndds-2021-2023-recipe-2709556",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709556"
+      },
+      "portion": {
+        "sourcePortionId": 307538,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000130",
+      "identityKey": "fndds-2021-2023-recipe-2709659",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709659"
+      },
+      "portion": {
+        "sourcePortionId": 307808,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000131",
+      "identityKey": "fndds-2021-2023-recipe-2709757",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709757"
+      },
+      "portion": {
+        "sourcePortionId": 308166,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000132",
+      "identityKey": "fndds-2021-2023-recipe-2710063",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710063"
+      },
+      "portion": {
+        "sourcePortionId": 309109,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000133",
+      "identityKey": "fndds-2021-2023-recipe-2710107",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710107"
+      },
+      "portion": {
+        "sourcePortionId": 309244,
+        "expectedGrams": 255
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000134",
+      "identityKey": "fndds-2021-2023-recipe-2710113",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710113"
+      },
+      "portion": {
+        "sourcePortionId": 309266,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000135",
+      "identityKey": "fndds-2021-2023-recipe-2710114",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710114"
+      },
+      "portion": {
+        "sourcePortionId": 309268,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000136",
+      "identityKey": "fndds-2021-2023-recipe-2710115",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710115"
+      },
+      "portion": {
+        "sourcePortionId": 309272,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000137",
+      "identityKey": "fndds-2021-2023-recipe-2710116",
+      "category": "recipes/soups_stews",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710116"
+      },
+      "portion": {
+        "sourcePortionId": 309274,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000138",
+      "identityKey": "fndds-2021-2023-recipe-2707613",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707613"
+      },
+      "portion": {
+        "sourcePortionId": 298897,
+        "expectedGrams": 44
+      },
+      "name": "Naan",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000139",
+      "identityKey": "fndds-2021-2023-recipe-2707713",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707713"
+      },
+      "portion": {
+        "sourcePortionId": 299423,
+        "expectedGrams": 40
+      },
+      "name": "Chapati or Roti",
+      "aliases": [
+        "chapatti"
+      ]
+    },
+    {
+      "id": "fm_recipe_000140",
+      "identityKey": "fndds-2021-2023-recipe-2707715",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707715"
+      },
+      "portion": {
+        "sourcePortionId": 299429,
+        "expectedGrams": 70
+      },
+      "name": "Paratha",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000141",
+      "identityKey": "fndds-2021-2023-recipe-2707796",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707796"
+      },
+      "portion": {
+        "sourcePortionId": 299846,
+        "expectedGrams": 68
+      },
+      "name": "Injera",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000142",
+      "identityKey": "fndds-2021-2023-recipe-2707828",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707828"
+      },
+      "portion": {
+        "sourcePortionId": 299987,
+        "expectedGrams": 115
+      },
+      "name": "Arepa Dominicana",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000143",
+      "identityKey": "fndds-2021-2023-recipe-2708346",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708346"
+      },
+      "portion": {
+        "sourcePortionId": 302639,
+        "expectedGrams": 38
+      },
+      "name": "Idli",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000144",
+      "identityKey": "fndds-2021-2023-recipe-2708347",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708347"
+      },
+      "portion": {
+        "sourcePortionId": 302643,
+        "expectedGrams": 80
+      },
+      "name": "Plain Dosa",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000145",
+      "identityKey": "fndds-2021-2023-recipe-2708304",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708304"
+      },
+      "portion": {
+        "sourcePortionId": 302408,
+        "expectedGrams": 50
+      },
+      "name": "Plain Pancakes",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000146",
+      "identityKey": "fndds-2021-2023-recipe-2708306",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708306"
+      },
+      "portion": {
+        "sourcePortionId": 302424,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000147",
+      "identityKey": "fndds-2021-2023-recipe-2708307",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708307"
+      },
+      "portion": {
+        "sourcePortionId": 302432,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000148",
+      "identityKey": "fndds-2021-2023-recipe-2708308",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708308"
+      },
+      "portion": {
+        "sourcePortionId": 302440,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000149",
+      "identityKey": "fndds-2021-2023-recipe-2708309",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708309"
+      },
+      "portion": {
+        "sourcePortionId": 302448,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000150",
+      "identityKey": "fndds-2021-2023-recipe-2708311",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708311"
+      },
+      "portion": {
+        "sourcePortionId": 302464,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000151",
+      "identityKey": "fndds-2021-2023-recipe-2708338",
+      "category": "recipes/breads_breakfast",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708338"
+      },
+      "portion": {
+        "sourcePortionId": 302619,
+        "expectedGrams": 45
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000152",
+      "identityKey": "fndds-2021-2023-recipe-2706799",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706799"
+      },
+      "portion": {
+        "sourcePortionId": 296220,
+        "expectedGrams": 226
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000153",
+      "identityKey": "fndds-2021-2023-recipe-2706800",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706800"
+      },
+      "portion": {
+        "sourcePortionId": 296222,
+        "expectedGrams": 226
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000154",
+      "identityKey": "fndds-2021-2023-recipe-2706828",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706828"
+      },
+      "portion": {
+        "sourcePortionId": 296295,
+        "expectedGrams": 238
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000155",
+      "identityKey": "fndds-2021-2023-recipe-2706829",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706829"
+      },
+      "portion": {
+        "sourcePortionId": 296297,
+        "expectedGrams": 238
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000156",
+      "identityKey": "fndds-2021-2023-recipe-2706837",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706837"
+      },
+      "portion": {
+        "sourcePortionId": 296313,
+        "expectedGrams": 182
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000157",
+      "identityKey": "fndds-2021-2023-recipe-2706870",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706870"
+      },
+      "portion": {
+        "sourcePortionId": 296382,
+        "expectedGrams": 180
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000158",
+      "identityKey": "fndds-2021-2023-recipe-2706871",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706871"
+      },
+      "portion": {
+        "sourcePortionId": 296384,
+        "expectedGrams": 145
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000159",
+      "identityKey": "fndds-2021-2023-recipe-2708932",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708932"
+      },
+      "portion": {
+        "sourcePortionId": 305326,
+        "expectedGrams": 204
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000160",
+      "identityKey": "fndds-2021-2023-recipe-2708941",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708941"
+      },
+      "portion": {
+        "sourcePortionId": 305344,
+        "expectedGrams": 204
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000161",
+      "identityKey": "fndds-2021-2023-recipe-2708942",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708942"
+      },
+      "portion": {
+        "sourcePortionId": 305346,
+        "expectedGrams": 204
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000162",
+      "identityKey": "fndds-2021-2023-recipe-2708946",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708946"
+      },
+      "portion": {
+        "sourcePortionId": 305354,
+        "expectedGrams": 204
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000163",
+      "identityKey": "fndds-2021-2023-recipe-2709541",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709541"
+      },
+      "portion": {
+        "sourcePortionId": 307501,
+        "expectedGrams": 175
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000164",
+      "identityKey": "fndds-2021-2023-recipe-2709543",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709543"
+      },
+      "portion": {
+        "sourcePortionId": 307505,
+        "expectedGrams": 275
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000165",
+      "identityKey": "fndds-2021-2023-recipe-2709815",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709815"
+      },
+      "portion": {
+        "sourcePortionId": 308369,
+        "expectedGrams": 220
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000166",
+      "identityKey": "fndds-2021-2023-recipe-2709817",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709817"
+      },
+      "portion": {
+        "sourcePortionId": 308375,
+        "expectedGrams": 220
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000167",
+      "identityKey": "fndds-2021-2023-recipe-2709131",
+      "category": "recipes/salads",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709131"
+      },
+      "portion": {
+        "sourcePortionId": 305753,
+        "expectedGrams": 160
+      },
+      "name": "Tabbouleh",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000168",
+      "identityKey": "fndds-2021-2023-recipe-2706387",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706387"
+      },
+      "portion": {
+        "sourcePortionId": 295145,
+        "expectedGrams": 244
+      },
+      "name": "Steak Teriyaki",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000169",
+      "identityKey": "fndds-2021-2023-recipe-2706388",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706388"
+      },
+      "portion": {
+        "sourcePortionId": 295147,
+        "expectedGrams": 240
+      },
+      "name": "Beef Curry",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000170",
+      "identityKey": "fndds-2021-2023-recipe-2706433",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706433"
+      },
+      "portion": {
+        "sourcePortionId": 295291,
+        "expectedGrams": 244
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000171",
+      "identityKey": "fndds-2021-2023-recipe-2706437",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706437"
+      },
+      "portion": {
+        "sourcePortionId": 295307,
+        "expectedGrams": 240
+      },
+      "name": "Chicken Curry",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000172",
+      "identityKey": "fndds-2021-2023-recipe-2706460",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706460"
+      },
+      "portion": {
+        "sourcePortionId": 295370,
+        "expectedGrams": 240
+      },
+      "name": "Fish Curry",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000173",
+      "identityKey": "fndds-2021-2023-recipe-2706462",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706462"
+      },
+      "portion": {
+        "sourcePortionId": 295374,
+        "expectedGrams": 201
+      },
+      "name": "Shrimp Teriyaki",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000174",
+      "identityKey": "fndds-2021-2023-recipe-2706463",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706463"
+      },
+      "portion": {
+        "sourcePortionId": 295376,
+        "expectedGrams": 250
+      },
+      "name": "Ceviche",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000175",
+      "identityKey": "fndds-2021-2023-recipe-2706490",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706490"
+      },
+      "portion": {
+        "sourcePortionId": 295441,
+        "expectedGrams": 196
+      },
+      "name": "Meat Biryani",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000176",
+      "identityKey": "fndds-2021-2023-recipe-2706503",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706503"
+      },
+      "portion": {
+        "sourcePortionId": 295497,
+        "expectedGrams": 212
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000177",
+      "identityKey": "fndds-2021-2023-recipe-2706538",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706538"
+      },
+      "portion": {
+        "sourcePortionId": 295587,
+        "expectedGrams": 196
+      },
+      "name": "Chicken Biryani",
+      "aliases": [
+        "biryani chicken"
+      ]
+    },
+    {
+      "id": "fm_recipe_000178",
+      "identityKey": "fndds-2021-2023-recipe-2706711",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706711"
+      },
+      "portion": {
+        "sourcePortionId": 296030,
+        "expectedGrams": 240
+      },
+      "name": "Seafood Paella",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000179",
+      "identityKey": "fndds-2021-2023-recipe-2706727",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706727"
+      },
+      "portion": {
+        "sourcePortionId": 296062,
+        "expectedGrams": 244
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000180",
+      "identityKey": "fndds-2021-2023-recipe-2706879",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706879"
+      },
+      "portion": {
+        "sourcePortionId": 296403,
+        "expectedGrams": 244
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000181",
+      "identityKey": "fndds-2021-2023-recipe-2707124",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707124"
+      },
+      "portion": {
+        "sourcePortionId": 297190,
+        "expectedGrams": 245
+      },
+      "name": "Pho (With Meat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000182",
+      "identityKey": "fndds-2021-2023-recipe-2707125",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707125"
+      },
+      "portion": {
+        "sourcePortionId": 297192,
+        "expectedGrams": 245
+      },
+      "name": "Pho (No Meat)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000183",
+      "identityKey": "fndds-2021-2023-recipe-2707141",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707141"
+      },
+      "portion": {
+        "sourcePortionId": 297241,
+        "expectedGrams": 244
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000184",
+      "identityKey": "fndds-2021-2023-recipe-2707142",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707142"
+      },
+      "portion": {
+        "sourcePortionId": 297243,
+        "expectedGrams": 244
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000185",
+      "identityKey": "fndds-2021-2023-recipe-2707455",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2707455"
+      },
+      "portion": {
+        "sourcePortionId": 298175,
+        "expectedGrams": 245
+      },
+      "name": "Miso or Tofu Soup",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000186",
+      "identityKey": "fndds-2021-2023-recipe-2708418",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708418"
+      },
+      "portion": {
+        "sourcePortionId": 302914,
+        "expectedGrams": 255
+      },
+      "name": "Congee",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000187",
+      "identityKey": "fndds-2021-2023-recipe-2708515",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708515"
+      },
+      "portion": {
+        "sourcePortionId": 303226,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000188",
+      "identityKey": "fndds-2021-2023-recipe-2708517",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708517"
+      },
+      "portion": {
+        "sourcePortionId": 303236,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000189",
+      "identityKey": "fndds-2021-2023-recipe-2708519",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708519"
+      },
+      "portion": {
+        "sourcePortionId": 303246,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000190",
+      "identityKey": "fndds-2021-2023-recipe-2708522",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708522"
+      },
+      "portion": {
+        "sourcePortionId": 303261,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000191",
+      "identityKey": "fndds-2021-2023-recipe-2708524",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708524"
+      },
+      "portion": {
+        "sourcePortionId": 303271,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000192",
+      "identityKey": "fndds-2021-2023-recipe-2708526",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708526"
+      },
+      "portion": {
+        "sourcePortionId": 303281,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000193",
+      "identityKey": "fndds-2021-2023-recipe-2708529",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708529"
+      },
+      "portion": {
+        "sourcePortionId": 303296,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000194",
+      "identityKey": "fndds-2021-2023-recipe-2708532",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708532"
+      },
+      "portion": {
+        "sourcePortionId": 303311,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000195",
+      "identityKey": "fndds-2021-2023-recipe-2708535",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708535"
+      },
+      "portion": {
+        "sourcePortionId": 303326,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000196",
+      "identityKey": "fndds-2021-2023-recipe-2708538",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708538"
+      },
+      "portion": {
+        "sourcePortionId": 303341,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000197",
+      "identityKey": "fndds-2021-2023-recipe-2708539",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708539"
+      },
+      "portion": {
+        "sourcePortionId": 303346,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000198",
+      "identityKey": "fndds-2021-2023-recipe-2708543",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708543"
+      },
+      "portion": {
+        "sourcePortionId": 303366,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000199",
+      "identityKey": "fndds-2021-2023-recipe-2708546",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708546"
+      },
+      "portion": {
+        "sourcePortionId": 303381,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000200",
+      "identityKey": "fndds-2021-2023-recipe-2708547",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708547"
+      },
+      "portion": {
+        "sourcePortionId": 303386,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000201",
+      "identityKey": "fndds-2021-2023-recipe-2708549",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708549"
+      },
+      "portion": {
+        "sourcePortionId": 303396,
+        "expectedGrams": 120
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000202",
+      "identityKey": "fndds-2021-2023-recipe-2708566",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708566"
+      },
+      "portion": {
+        "sourcePortionId": 303457,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000203",
+      "identityKey": "fndds-2021-2023-recipe-2708567",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708567"
+      },
+      "portion": {
+        "sourcePortionId": 303460,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000204",
+      "identityKey": "fndds-2021-2023-recipe-2708568",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708568"
+      },
+      "portion": {
+        "sourcePortionId": 303463,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000205",
+      "identityKey": "fndds-2021-2023-recipe-2708569",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708569"
+      },
+      "portion": {
+        "sourcePortionId": 303466,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000206",
+      "identityKey": "fndds-2021-2023-recipe-2708571",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708571"
+      },
+      "portion": {
+        "sourcePortionId": 303472,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000207",
+      "identityKey": "fndds-2021-2023-recipe-2708572",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708572"
+      },
+      "portion": {
+        "sourcePortionId": 303475,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000208",
+      "identityKey": "fndds-2021-2023-recipe-2708573",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708573"
+      },
+      "portion": {
+        "sourcePortionId": 303478,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000209",
+      "identityKey": "fndds-2021-2023-recipe-2708574",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708574"
+      },
+      "portion": {
+        "sourcePortionId": 303481,
+        "expectedGrams": 170
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000210",
+      "identityKey": "fndds-2021-2023-recipe-2708591",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708591"
+      },
+      "portion": {
+        "sourcePortionId": 303549,
+        "expectedGrams": 95
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000211",
+      "identityKey": "fndds-2021-2023-recipe-2708592",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708592"
+      },
+      "portion": {
+        "sourcePortionId": 303554,
+        "expectedGrams": 95
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000212",
+      "identityKey": "fndds-2021-2023-recipe-2708593",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708593"
+      },
+      "portion": {
+        "sourcePortionId": 303559,
+        "expectedGrams": 95
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000213",
+      "identityKey": "fndds-2021-2023-recipe-2708594",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708594"
+      },
+      "portion": {
+        "sourcePortionId": 303564,
+        "expectedGrams": 95
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000214",
+      "identityKey": "fndds-2021-2023-recipe-2708700",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708700"
+      },
+      "portion": {
+        "sourcePortionId": 304612,
+        "expectedGrams": 64
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000215",
+      "identityKey": "fndds-2021-2023-recipe-2708701",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708701"
+      },
+      "portion": {
+        "sourcePortionId": 304616,
+        "expectedGrams": 125
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000216",
+      "identityKey": "fndds-2021-2023-recipe-2708702",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708702"
+      },
+      "portion": {
+        "sourcePortionId": 304620,
+        "expectedGrams": 125
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000217",
+      "identityKey": "fndds-2021-2023-recipe-2708703",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708703"
+      },
+      "portion": {
+        "sourcePortionId": 304624,
+        "expectedGrams": 125
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000218",
+      "identityKey": "fndds-2021-2023-recipe-2708704",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708704"
+      },
+      "portion": {
+        "sourcePortionId": 304626,
+        "expectedGrams": 71
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000219",
+      "identityKey": "fndds-2021-2023-recipe-2708705",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708705"
+      },
+      "portion": {
+        "sourcePortionId": 304630,
+        "expectedGrams": 75
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000220",
+      "identityKey": "fndds-2021-2023-recipe-2708706",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708706"
+      },
+      "portion": {
+        "sourcePortionId": 304633,
+        "expectedGrams": 75
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000221",
+      "identityKey": "fndds-2021-2023-recipe-2708708",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708708"
+      },
+      "portion": {
+        "sourcePortionId": 304640,
+        "expectedGrams": 75
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000222",
+      "identityKey": "fndds-2021-2023-recipe-2708710",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708710"
+      },
+      "portion": {
+        "sourcePortionId": 304645,
+        "expectedGrams": 35
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000223",
+      "identityKey": "fndds-2021-2023-recipe-2708711",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708711"
+      },
+      "portion": {
+        "sourcePortionId": 304649,
+        "expectedGrams": 130
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000224",
+      "identityKey": "fndds-2021-2023-recipe-2708713",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708713"
+      },
+      "portion": {
+        "sourcePortionId": 304654,
+        "expectedGrams": 35
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000225",
+      "identityKey": "fndds-2021-2023-recipe-2708720",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708720"
+      },
+      "portion": {
+        "sourcePortionId": 304672,
+        "expectedGrams": 80
+      },
+      "name": "Pierogi",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000226",
+      "identityKey": "fndds-2021-2023-recipe-2708721",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708721"
+      },
+      "portion": {
+        "sourcePortionId": 304674,
+        "expectedGrams": 70
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000227",
+      "identityKey": "fndds-2021-2023-recipe-2708722",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708722"
+      },
+      "portion": {
+        "sourcePortionId": 304678,
+        "expectedGrams": 26
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000228",
+      "identityKey": "fndds-2021-2023-recipe-2708730",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708730"
+      },
+      "portion": {
+        "sourcePortionId": 304696,
+        "expectedGrams": 25
+      },
+      "name": "Samosa",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000229",
+      "identityKey": "fndds-2021-2023-recipe-2708753",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708753"
+      },
+      "portion": {
+        "sourcePortionId": 304781,
+        "expectedGrams": 232
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000230",
+      "identityKey": "fndds-2021-2023-recipe-2708755",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708755"
+      },
+      "portion": {
+        "sourcePortionId": 304790,
+        "expectedGrams": 206
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000231",
+      "identityKey": "fndds-2021-2023-recipe-2708756",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708756"
+      },
+      "portion": {
+        "sourcePortionId": 304799,
+        "expectedGrams": 250
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000232",
+      "identityKey": "fndds-2021-2023-recipe-2708758",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708758"
+      },
+      "portion": {
+        "sourcePortionId": 304810,
+        "expectedGrams": 256
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000233",
+      "identityKey": "fndds-2021-2023-recipe-2708759",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708759"
+      },
+      "portion": {
+        "sourcePortionId": 304817,
+        "expectedGrams": 256
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000234",
+      "identityKey": "fndds-2021-2023-recipe-2708805",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708805"
+      },
+      "portion": {
+        "sourcePortionId": 304937,
+        "expectedGrams": 200
+      },
+      "name": "Pad Thai (Meatless)",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000235",
+      "identityKey": "fndds-2021-2023-recipe-2708806",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708806"
+      },
+      "portion": {
+        "sourcePortionId": 304939,
+        "expectedGrams": 200
+      },
+      "name": "Chicken Pad Thai",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000236",
+      "identityKey": "fndds-2021-2023-recipe-2708807",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708807"
+      },
+      "portion": {
+        "sourcePortionId": 304941,
+        "expectedGrams": 200
+      },
+      "name": "Seafood Pad Thai",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000237",
+      "identityKey": "fndds-2021-2023-recipe-2708808",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708808"
+      },
+      "portion": {
+        "sourcePortionId": 304943,
+        "expectedGrams": 200
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000238",
+      "identityKey": "fndds-2021-2023-recipe-2708809",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708809"
+      },
+      "portion": {
+        "sourcePortionId": 304945,
+        "expectedGrams": 224
+      },
+      "name": "Adobo with Noodles",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000239",
+      "identityKey": "fndds-2021-2023-recipe-2708950",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708950"
+      },
+      "portion": {
+        "sourcePortionId": 305363,
+        "expectedGrams": 162
+      },
+      "name": "Bibimbap",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000240",
+      "identityKey": "fndds-2021-2023-recipe-2708956",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708956"
+      },
+      "portion": {
+        "sourcePortionId": 305375,
+        "expectedGrams": 198
+      },
+      "name": "Shrimp Fried Rice",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000241",
+      "identityKey": "fndds-2021-2023-recipe-2708958",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708958"
+      },
+      "portion": {
+        "sourcePortionId": 305379,
+        "expectedGrams": 244
+      },
+      "name": "Adobo with Rice",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000242",
+      "identityKey": "fndds-2021-2023-recipe-2708960",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708960"
+      },
+      "portion": {
+        "sourcePortionId": 305385,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000243",
+      "identityKey": "fndds-2021-2023-recipe-2708961",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708961"
+      },
+      "portion": {
+        "sourcePortionId": 305388,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000244",
+      "identityKey": "fndds-2021-2023-recipe-2708962",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708962"
+      },
+      "portion": {
+        "sourcePortionId": 305391,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000245",
+      "identityKey": "fndds-2021-2023-recipe-2708963",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708963"
+      },
+      "portion": {
+        "sourcePortionId": 305393,
+        "expectedGrams": 30
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000246",
+      "identityKey": "fndds-2021-2023-recipe-2708964",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708964"
+      },
+      "portion": {
+        "sourcePortionId": 305397,
+        "expectedGrams": 150
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000247",
+      "identityKey": "fndds-2021-2023-recipe-2708965",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708965"
+      },
+      "portion": {
+        "sourcePortionId": 305399,
+        "expectedGrams": 30
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000248",
+      "identityKey": "fndds-2021-2023-recipe-2708966",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708966"
+      },
+      "portion": {
+        "sourcePortionId": 305403,
+        "expectedGrams": 132
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000249",
+      "identityKey": "fndds-2021-2023-recipe-2708967",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708967"
+      },
+      "portion": {
+        "sourcePortionId": 305406,
+        "expectedGrams": 140
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000250",
+      "identityKey": "fndds-2021-2023-recipe-2708968",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708968"
+      },
+      "portion": {
+        "sourcePortionId": 305408,
+        "expectedGrams": 35
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000251",
+      "identityKey": "fndds-2021-2023-recipe-2708969",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708969"
+      },
+      "portion": {
+        "sourcePortionId": 305412,
+        "expectedGrams": 140
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000252",
+      "identityKey": "fndds-2021-2023-recipe-2708970",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708970"
+      },
+      "portion": {
+        "sourcePortionId": 305415,
+        "expectedGrams": 140
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000253",
+      "identityKey": "fndds-2021-2023-recipe-2708971",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708971"
+      },
+      "portion": {
+        "sourcePortionId": 305417,
+        "expectedGrams": 35
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000254",
+      "identityKey": "fndds-2021-2023-recipe-2708972",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708972"
+      },
+      "portion": {
+        "sourcePortionId": 305420,
+        "expectedGrams": 50
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000255",
+      "identityKey": "fndds-2021-2023-recipe-2708985",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2708985"
+      },
+      "portion": {
+        "sourcePortionId": 305449,
+        "expectedGrams": 172
+      },
+      "name": "Vegetable Biryani",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000256",
+      "identityKey": "fndds-2021-2023-recipe-2709129",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709129"
+      },
+      "portion": {
+        "sourcePortionId": 305748,
+        "expectedGrams": 523
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000257",
+      "identityKey": "fndds-2021-2023-recipe-2709154",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709154"
+      },
+      "portion": {
+        "sourcePortionId": 305823,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000258",
+      "identityKey": "fndds-2021-2023-recipe-2709155",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709155"
+      },
+      "portion": {
+        "sourcePortionId": 305825,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000259",
+      "identityKey": "fndds-2021-2023-recipe-2709156",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709156"
+      },
+      "portion": {
+        "sourcePortionId": 305827,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000260",
+      "identityKey": "fndds-2021-2023-recipe-2709157",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709157"
+      },
+      "portion": {
+        "sourcePortionId": 305829,
+        "expectedGrams": 245
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000261",
+      "identityKey": "fndds-2021-2023-recipe-2709568",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2709568"
+      },
+      "portion": {
+        "sourcePortionId": 307577,
+        "expectedGrams": 240
+      },
+      "name": "Fufu",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000262",
+      "identityKey": "fndds-2021-2023-recipe-2710067",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710067"
+      },
+      "portion": {
+        "sourcePortionId": 309119,
+        "expectedGrams": 240
+      },
+      "name": "Vegetable Curry",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000263",
+      "identityKey": "fndds-2021-2023-recipe-2710077",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710077"
+      },
+      "portion": {
+        "sourcePortionId": 309142,
+        "expectedGrams": 150
+      },
+      "name": "Kimchi",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000264",
+      "identityKey": "fndds-2021-2023-recipe-2710105",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2710105"
+      },
+      "portion": {
+        "sourcePortionId": 309240,
+        "expectedGrams": 245
+      },
+      "name": "Borscht",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000265",
+      "identityKey": "fndds-2021-2023-recipe-2706456",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706456"
+      },
+      "portion": {
+        "sourcePortionId": 295360,
+        "expectedGrams": 176
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000266",
+      "identityKey": "fndds-2021-2023-recipe-2706465",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706465"
+      },
+      "portion": {
+        "sourcePortionId": 295380,
+        "expectedGrams": 212
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000267",
+      "identityKey": "fndds-2021-2023-recipe-2706857",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706857"
+      },
+      "portion": {
+        "sourcePortionId": 296355,
+        "expectedGrams": 162
+      },
+      "name": "Kung Pao Shrimp",
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000268",
+      "identityKey": "fndds-2021-2023-recipe-2706712",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706712"
+      },
+      "portion": {
+        "sourcePortionId": 296032,
+        "expectedGrams": 220
+      },
+      "aliases": []
+    },
+    {
+      "id": "fm_recipe_000269",
+      "identityKey": "fndds-2021-2023-recipe-2706827",
+      "category": "recipes/regional_dishes",
+      "source": {
+        "datasetId": "usda-fndds-2021-2023",
+        "recordId": "2706827"
+      },
+      "portion": {
+        "sourcePortionId": 296293,
+        "expectedGrams": 220
+      },
+      "aliases": []
+    }
+  ]
+}

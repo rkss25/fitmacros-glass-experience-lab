@@ -21,6 +21,7 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
  const bar=db.prepare('insert into barcodes values (?,?)');
  const legacy=db.prepare('insert into legacy_ids values (?,?)');
  const component=db.prepare('insert into components values (?,?,?,?)');
+ const recipe=db.prepare('insert into recipe_metadata values (?,?)');
  const priority=db.prepare('insert into search_priority values (?,?,?)');
  const allowedCollisions=new Set(historicalCollisions);
  if(allowedCollisions.size!==historicalCollisions.length||[...allowedCollisions].some(id=>typeof id!=='string'||!id))throw Error('Invalid historical collision allowlist');
@@ -40,6 +41,8 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
   const attributes=[r.preparation,r.variety,r.component,r.fatContent,r.brand].filter(Boolean).join(' ');
   item.run(rowId,r.id,r.kind,r.name,normalizeText(r.name),r.category??null,r.preparation??null,r.variety??null,r.component??null,r.fatContent??null,r.brand??null,r.defaultAmount??null,r.measureUnit??null,r.gramsPerMl??null,r.quantityGrams??null,r.sourceLabel,r.sourceUrl);
   profile.run(rowId,...keys.map(k=>r.per100[k]));
+  if(r.recipe!=null){if(r.kind!=='recipe'||typeof r.recipe!=='object'||!r.recipe.method)throw Error('Invalid recipe metadata '+r.id);recipe.run(rowId,JSON.stringify(r.recipe));}
+  else if(mode==='curated'&&r.kind==='recipe')throw Error('Missing curated recipe metadata '+r.id);
   const aliasRows=[...(r.aliases??[])].sort((a,b)=>byText(normalizeText(a.alias),normalizeText(b.alias))||byText(a.locale??'',b.locale??'')||byText(a.alias,b.alias));
   const aliasKeys=new Set();
   for(const a of aliasRows){
@@ -99,7 +102,8 @@ export function getRuntimeDetail(db,id){
  const resolved=db.prepare(DETAIL_SQL).get(id)??(()=>{const x=db.prepare(LEGACY_SQL).get(id);return x?db.prepare(DETAIL_SQL).get(x.id):undefined;})();
  if(!resolved)return getHistoricalRuntimeDetail(db,id);
  const r=resolved;
- return {id:r.id,kind:r.kind,name:r.name,subtitle:[r.component,r.variety,r.preparation,r.fat_content,r.brand].filter(Boolean).join(' · '),source:r.source_label,sourceUrl:r.source_url,barcode:db.prepare('select gtin from barcodes where item_id=? order by gtin limit 1').get(r.row_id)?.gtin??null,per100:Object.fromEntries(keys.map(k=>[k,r[k]])),defaultLogAmount:r.default_amount,measureUnit:r.measure_unit,gramsPerMl:r.grams_per_ml,quantityGrams:r.quantity_grams,category:r.category,preparation:r.preparation,components:db.prepare('select i.id,i.name,c.grams from components c join items i on i.row_id=c.child_id where c.parent_id=? order by c.position').all(r.row_id)};
+ const recipe=r.kind==='recipe'?db.prepare('select recipe_json from recipe_metadata where item_id=?').get(r.row_id):null;
+ return {id:r.id,kind:r.kind,name:r.name,subtitle:[r.component,r.variety,r.preparation,r.fat_content,r.brand].filter(Boolean).join(' · '),source:r.source_label,sourceUrl:r.source_url,barcode:db.prepare('select gtin from barcodes where item_id=? order by gtin limit 1').get(r.row_id)?.gtin??null,per100:Object.fromEntries(keys.map(k=>[k,r[k]])),defaultLogAmount:r.default_amount,measureUnit:r.measure_unit,gramsPerMl:r.grams_per_ml,quantityGrams:r.quantity_grams,category:r.category,preparation:r.preparation,components:db.prepare('select i.id,i.name,c.grams from components c join items i on i.row_id=c.child_id where c.parent_id=? order by c.position').all(r.row_id),...(recipe?{recipe:JSON.parse(recipe.recipe_json)}:{})};
 }
 export function findRuntimeBarcode(db,value){const normalized=gtin(value);if(!normalized)return null;const hit=db.prepare(BARCODE_SQL).get(normalized);return hit?getRuntimeDetail(db,hit.id):null;}
 export function queryPlan(db,input){

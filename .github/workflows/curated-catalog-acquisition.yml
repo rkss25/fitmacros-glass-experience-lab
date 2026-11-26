@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.16.0'
       - name: Focused catalog tests
-        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs
+        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs tests/curated-catalog-recipes.test.mjs
       - name: CoFID normalization tests
         run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py && python3 tests/curated-catalog-branded.test.py
       - name: Preflight authored aliases against bounded search query contract
@@ -45,11 +45,11 @@ jobs:
         run: python3 scripts/catalog/inspect-branded.py
         if: always()
         timeout-minutes: 9
-      - name: Compile curated generic and explicit commercial Foods; verify frozen identities and GTINs
-        run: node scripts/catalog/build-curated-foods.mjs
       - name: Inspect official FNDDS 2021-2023 recipe ingredient workbook
         run: python3 scripts/catalog/inspect-fndds-ingredients.py
         timeout-minutes: 3
+      - name: Compile CL-2 Foods and Recipes with frozen CL-1 preservation
+        run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

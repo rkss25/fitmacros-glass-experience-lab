@@ -8932,6 +8932,1889 @@
       "identityKey": "commercial-usda-branded-2026-10-2288439",
       "status": "reserved",
       "note": "Explicit reviewed US-market product; candidate only until exact source/GTIN validation."
+    },
+    {
+      "id": "fm_recipe_000001",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707154",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000002",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707156",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000003",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707158",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000004",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707159",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000005",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707200",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000006",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707201",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000007",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707205",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000008",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707208",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000009",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707209",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000010",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707212",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000011",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707215",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000012",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707223",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000013",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707230",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000014",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707233",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000015",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707242",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000016",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707182",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000017",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705955",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000018",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705956",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000019",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705961",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000020",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705962",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000021",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705967",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000022",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2705968",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000023",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706002",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000024",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706003",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000025",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706010",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000026",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706011",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000027",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706029",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000028",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706030",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000029",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706039",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000030",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706040",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000031",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706109",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000032",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706110",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000033",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706111",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000034",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706112",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000035",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706123",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000036",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706124",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000037",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706235",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000038",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706236",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000039",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706241",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000040",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706242",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000041",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706249",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000042",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706250",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000043",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706255",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000044",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706256",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000045",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706264",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000046",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706265",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000047",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706278",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000048",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706279",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000049",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706286",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000050",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706287",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000051",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706295",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000052",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706296",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000053",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706303",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000054",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706304",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000055",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706319",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000056",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706320",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000057",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706361",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000058",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706362",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000059",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706363",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000060",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706364",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000061",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706458",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000062",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708357",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000063",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708387",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000064",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708389",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000065",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708391",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000066",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708384",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000067",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708385",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000068",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708404",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000069",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708405",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000070",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708408",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000071",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708410",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000072",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708411",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000073",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708414",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000074",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708422",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000075",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708424",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000076",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708425",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000077",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708441",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000078",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709077",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000079",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709600",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000080",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709615",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000081",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709645",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000082",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709664",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000083",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709699",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000084",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709702",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000085",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709852",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000086",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709872",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000087",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709881",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000088",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709887",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000089",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709889",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000090",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709910",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000091",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709929",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000092",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709944",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000093",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710033",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000094",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709388",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000095",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709390",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000096",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709395",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000097",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709496",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000098",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709497",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000099",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709524",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000100",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709525",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000101",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709558",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000102",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709559",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000103",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710028",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000104",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707424",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000105",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707425",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000106",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707426",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000107",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707411",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000108",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707427",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000109",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707431",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000110",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707430",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000111",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707402",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000112",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707403",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000113",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707408",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000114",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706375",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000115",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706377",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000116",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706425",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000117",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706426",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000118",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706466",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000119",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706519",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000120",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706592",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000121",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706660",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000122",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706678",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000123",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707137",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000124",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707458",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000125",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707459",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000126",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707462",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000127",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707463",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000128",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709149",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000129",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709556",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000130",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709659",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000131",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709757",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000132",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710063",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000133",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710107",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000134",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710113",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000135",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710114",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000136",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710115",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000137",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710116",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000138",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707613",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000139",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707713",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000140",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707715",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000141",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707796",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000142",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707828",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000143",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708346",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000144",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708347",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000145",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708304",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000146",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708306",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000147",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708307",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000148",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708308",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000149",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708309",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000150",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708311",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000151",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708338",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000152",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706799",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000153",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706800",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000154",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706828",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000155",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706829",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000156",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706837",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000157",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706870",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000158",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706871",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000159",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708932",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000160",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708941",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000161",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708942",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000162",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708946",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000163",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709541",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000164",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709543",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000165",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709815",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000166",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709817",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000167",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709131",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000168",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706387",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000169",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706388",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000170",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706433",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000171",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706437",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000172",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706460",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000173",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706462",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000174",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706463",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000175",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706490",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000176",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706503",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000177",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706538",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000178",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706711",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000179",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706727",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000180",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706879",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000181",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707124",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000182",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707125",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000183",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707141",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000184",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707142",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000185",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2707455",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000186",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708418",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000187",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708515",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000188",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708517",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000189",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708519",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000190",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708522",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000191",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708524",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000192",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708526",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000193",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708529",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000194",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708532",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000195",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708535",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000196",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708538",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000197",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708539",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000198",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708543",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000199",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708546",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000200",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708547",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000201",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708549",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000202",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708566",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000203",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708567",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000204",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708568",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000205",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708569",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000206",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708571",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000207",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708572",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000208",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708573",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000209",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708574",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000210",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708591",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000211",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708592",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000212",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708593",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000213",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708594",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000214",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708700",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000215",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708701",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000216",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708702",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000217",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708703",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000218",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708704",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000219",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708705",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000220",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708706",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000221",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708708",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000222",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708710",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000223",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708711",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000224",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708713",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000225",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708720",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000226",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708721",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000227",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708722",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000228",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708730",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000229",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708753",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000230",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708755",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000231",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708756",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000232",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708758",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000233",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708759",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000234",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708805",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000235",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708806",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000236",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708807",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000237",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708808",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000238",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708809",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000239",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708950",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000240",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708956",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000241",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708958",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000242",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708960",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000243",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708961",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000244",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708962",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000245",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708963",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000246",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708964",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000247",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708965",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000248",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708966",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000249",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708967",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000250",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708968",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000251",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708969",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000252",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708970",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000253",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708971",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000254",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708972",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000255",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2708985",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000256",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709129",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000257",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709154",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000258",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709155",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000259",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709156",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000260",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709157",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000261",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2709568",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000262",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710067",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000263",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710077",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000264",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2710105",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000265",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706456",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000266",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706465",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000267",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706857",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000268",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706712",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
+    },
+    {
+      "id": "fm_recipe_000269",
+      "kind": "recipe",
+      "identityKey": "fndds-2021-2023-recipe-2706827",
+      "status": "reserved",
+      "note": "Explicit FNDDS finished composition and exact serving; ingredient evidence must be source-backed"
     }
   ],
   "legacyReservations": [

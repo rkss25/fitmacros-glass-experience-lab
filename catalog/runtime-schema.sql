@@ -1,6 +1,6 @@
 -- CL-0B runtime layout prototype. All nutrition values per 100 g.
 pragma foreign_keys=on;
-pragma user_version=2;
+pragma user_version=3;
 create table catalog_meta(key text primary key,value text not null) strict;
 create table items(
  row_id integer primary key,
@@ -30,3 +30,6 @@ create table components(parent_id integer not null references items(row_id),posi
 create virtual table item_search using fts5(name,aliases,attributes,tokenize='unicode61 remove_diacritics 2',prefix='2 3');
 create table search_terms(term text primary key) strict;
 create table term_deletions(signature text not null,term text not null references search_terms(term),primary key(signature,term)) without rowid, strict;
+
+-- Recipe composition provenance fetched only on detail lookup, not FTS hydration.
+create table recipe_metadata(item_id integer primary key references items(row_id),recipe_json text not null check(json_valid(recipe_json))) strict;

@@ -112,6 +112,18 @@
     "other_products": [
       "staples",
       "other"
+    ],
+    "recipes": [
+      "eggs",
+      "poultry",
+      "fish_seafood",
+      "grains",
+      "vegetables",
+      "legumes",
+      "soups_stews",
+      "breads_breakfast",
+      "salads",
+      "regional_dishes"
     ]
   }
 }

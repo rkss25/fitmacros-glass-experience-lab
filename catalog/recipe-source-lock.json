@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "usda-fndds-2021-2023-ingredients",
+  "root": "FNDDSIngredientsWorkbook",
+  "url": "https://www.ars.usda.gov/ARSUserFiles/80400530/apps/2021-2023%20FNDDS%20At%20A%20Glance%20-%20FNDDS%20Ingredients.xlsx",
+  "release": "FNDDS 2021-2023 (2024)",
+  "rights": "USDA public domain; attribution USDA Agricultural Research Service, FSRG",
+  "attribution": "USDA Agricultural Research Service, Food Surveys Research Group, FNDDS 2021–2023",
+  "sha256": "0281173c2b4ecf758994d55038d3ec66c7752bade5219e796343205408557781",
+  "bytes": 1047224,
+  "inspectionArtifact": 15146394216,
+  "documentation": "https://www.ars.usda.gov/ARSUserFiles/80400530/pdf/fndds/2021_2023_FNDDS_Doc.pdf",
+  "guidePages": [
+    17,
+    18,
+    19,
+    22,
+    36,
+    37
+  ],
+  "headerRow": 2,
+  "sheet": "FNDDS Ingredients",
+  "status": "pinned bytes and reviewed header; normalization and selected record gates required"
+}
