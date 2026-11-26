@@ -3,11 +3,11 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {inflateRawSync} from 'node:zlib';
 import {units} from './master.mjs';
-const ids={protein:1003,carbohydrates:1005,total_fat:1004,fiber:1079,total_sugars:2000,added_sugars:1235,sugar_alcohols:1085,saturated_fat:1258,trans_fat:1257,monounsaturated_fat:1292,polyunsaturated_fat:1293,cholesterol:1253,water:1051,caffeine:1057,alcohol:1018,vitamin_a:1106,vitamin_c:1162,vitamin_d:1114,vitamin_e:1109,vitamin_k:1185,vitamin_b1:1165,vitamin_b2:1166,vitamin_b3:1167,vitamin_b6:1175,vitamin_b9:1190,vitamin_b12:1178,calcium:1087,iron:1089,magnesium:1090,potassium:1092,sodium:1093,zinc:1095,phosphorus:1091,selenium:1103,copper:1098};
+const ids={protein:1003,carbohydrates:1005,total_fat:1004,fiber:1079,total_sugars:2000,added_sugars:1235,saturated_fat:1258,trans_fat:1257,monounsaturated_fat:1292,polyunsaturated_fat:1293,cholesterol:1253,water:1051,caffeine:1057,alcohol:1018,vitamin_a:1106,vitamin_c:1162,vitamin_d:1114,vitamin_e:1109,vitamin_k:1185,vitamin_b1:1165,vitamin_b2:1166,vitamin_b3:1167,vitamin_b6:1175,vitamin_b9:1190,vitamin_b12:1178,calcium:1087,iron:1089,magnesium:1090,potassium:1092,sodium:1093,zinc:1095,phosphorus:1091,selenium:1103,copper:1098};
 const roots=new Set(['FoundationFoods','SRLegacyFoods','SurveyFoods']);
 const unit=u=>String(u??'').trim().toLowerCase().replace(/[µμ]/g,'u');
 const numeric=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
-const nameMatches={1106:/retinol activity equivalents|\brae\b/i,1190:/\bdfe\b|dietary folate equivalents/i,1114:/vitamin d.*d2.*d3/i,1005:/carbohydrate,? by difference/i,2047:/atwater general factor/i,2048:/atwater specific factor/i};
+const nameMatches={1106:/retinol activity equivalents|\brae\b/i,1190:/\bdfe\b|dietary folate equivalents/i,1114:/vitamin d.*d2.*d3/i,1005:/carbohydrate,? by difference/i,2047:/atwater general factor/i,2048:/atwater specific factor/i,1008:/^energy$/i,1063:/^sugars, total$/i,2000:/^total sugars$/i};
 export function normalizeFood(raw,source){
  if(!roots.has(source.root)||!Number.isSafeInteger(raw.fdcId)||raw.fdcId<=0||typeof raw.description!=='string'||!raw.description.trim()||!Array.isArray(raw.foodNutrients))throw Error('Invalid USDA food record');
  const index=new Map();
@@ -15,7 +15,7 @@ export function normalizeFood(raw,source){
  const issues=[],nutrients={};
  const unknown=(reason,evidence=[])=>({amount:null,method:'unknown',reason,evidence});
  for(const [key,canonicalUnit] of Object.entries(units)){
-  const candidates=key==='calories'?(source.root==='FoundationFoods'?[2048,2047]:[1008]):ids[key]?[ids[key]]:[];
+  const candidates=key==='calories'?(source.root==='FoundationFoods'?[2048,2047,1008]:[1008]):key==='total_sugars'&&source.root==='FoundationFoods'?[2000,1063]:ids[key]?[ids[key]]:[];
   let result=unknown(candidates.length?'not_reported':'unapproved_mapping');
   for(const id of candidates){
    const rows=index.get(id);if(!rows?.length)continue;

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — Follow-on source checkpoint:** see [runtime and search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) for actual dictionary refinements, master validation, runtime prototype and remaining evidence. The original acquisition blocker is superseded by the successful GitHub Actions acquisition and pinned archives.
+
 > **26 NOV 2026 — Acquisition route supersession:** User selected GitHub Actions only, as documented in [catalog acquisition policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). The prior manual-upload suggestion below is superseded. Runner evidence and source pins remain separate gates.
 
 # CL-0B — Source normalization checkpoint (26 November 2026)

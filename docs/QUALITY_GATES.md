@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B RUNTIME GATES.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines real-source probe, deterministic runtime rebuild, FTS index plans, exact lookup, typo/alias/preparation tests, master provenance and legacy compatibility. Source and runner evidence distinct from full app, native and device acceptance; no production artifact from a probe.
+
 > **26 NOV 2026 — ACQUISITION EVIDENCE VERIFIED.** Three source hashes pinned from successful GitHub Actions run 45771465834; receipt/summary/report and artifact integrity verified, 8/8 focused tests passed. This is not mapping, curation, full governance/app tests or native acceptance. [Evidence](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).
 
 > **26 NOV 2026 — SOURCE ACQUISITION RUNNER GATE.** [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md): only the approved catalog workflow may run. Verify completed execution, matching source receipts, dictionary and coverage evidence; independently review source pins; no production approval from runner success alone.

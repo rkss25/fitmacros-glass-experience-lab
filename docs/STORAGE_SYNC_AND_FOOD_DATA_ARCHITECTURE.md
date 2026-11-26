@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B INDEXED RUNTIME.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) describes SQLite items/profiles/aliases/FTS/GTIN/legacy/composition tables; reference catalog independently versioned, personal state unchanged. No full-catalog JS hydration in future integrated search. Native packaging and actual offline installation not verified.
+
 > **26 NOV 2026 — CL-D01–D03 APPROVED FOR CURATED LOCAL LIBRARY.** SQLite/FTS5 selected subject to native feasibility; master separate from runtime; USDA-first and licensed international coverage. Prebuilt catalog must ship offline from installation. Personal storage, cloud architecture, extended catalog and barcode fallbacks unchanged. See [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md).
 
 # fitmacros — universal cloud storage, offline experience, food catalog and cost architecture

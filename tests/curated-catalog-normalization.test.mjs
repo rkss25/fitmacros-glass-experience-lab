@@ -24,3 +24,11 @@ test('portion weights are candidates only and invalid input fails closed',()=>{
  assert.equal(r.portionCandidates.length,1);assert.equal(r.portionCandidates[0].gramWeight,50);assert.equal(r.defaultLogAmount,undefined);assert.equal(r.missingCore.length,4);
  assert.throws(()=>normalizeFood(food([]),{root:'Other'}));assert.throws(()=>loadPinnedArchive('/not-read',legacy),/Unpinned source/);
 });
+
+test('verified Foundation dictionary fixes legacy energy, total sugars and the incorrect NLEA fat mapping',()=>{
+ const raw=food([n(1008,'Energy','kcal',91),n(1063,'Sugars, Total','g',2),n(1085,'Total fat (NLEA)','g',8),n(1050,'Carbohydrate, by summation','g',3)]);
+ const r=normalizeFood(raw,foundation);
+ assert.equal(r.nutrients.calories.amount,91);assert.equal(r.nutrients.total_sugars.amount,2);
+ assert.equal(r.nutrients.sugar_alcohols.amount,null);assert.equal(r.nutrients.carbohydrates.amount,null);
+ assert.equal(normalizeFood(food([...raw.foodNutrients,n(2048,'Energy (Atwater Specific Factors)','kcal',null)]),foundation).nutrients.calories.amount,null);
+});

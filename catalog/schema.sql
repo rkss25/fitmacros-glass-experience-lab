@@ -84,3 +84,13 @@ create table legacy_identifiers (
 ) strict;
 create virtual table entity_search using fts5(entity_id unindexed,name,aliases,attributes,
  tokenize='unicode61 remove_diacritics 2');
+
+-- Explicit publication metadata; never infer the primary source, fat variation or quantity shortcut.
+create table entity_publication (
+ entity_id text primary key references entities(id), source_label text not null check(length(trim(source_label))>0),
+ source_url text not null, dataset_id text, record_id text,
+ fat_content text, quantity_grams real check(quantity_grams>0 and quantity_grams<=5000), quantity_evidence text,
+ check((dataset_id is null)=(record_id is null)),
+ check(quantity_grams is null or (quantity_evidence is not null and length(trim(quantity_evidence))>0)),
+ foreign key(entity_id,dataset_id,record_id) references entity_sources(entity_id,dataset_id,record_id)
+) strict;

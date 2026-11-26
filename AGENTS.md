@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B RUNTIME PROTOTYPE.** The curated master and indexed SQLite runtime prototype are distinct from the existing live catalog. Read [runtime/search contract](docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md); preserve all runtime consumers until validated coordinated migration. Only the approved catalog GitHub Actions runner processes sources. No native/UI/production data change; real runner and device evidence remain separate.
+
 > **26 NOV 2026 — CATALOG ACQUISITION ONLY.** User selected GitHub Actions exclusively for curated source acquisition and processing. See [catalog acquisition policy](docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Preserve all other hosted-runner restrictions, exact A/B delivery skills, iOS scope and runtime behavior.
 
 > **26 NOV 2026 — CL-0B NORMALIZATION CHECKPOINT.** New source-only normalization and tests; actual archive acquisition blocked. See [CL-0B](docs/CURATED_LIBRARY_CL0B_2026_11_26.md). CL-0 not complete, no CL-1 production data, existing app preserved.

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B QUERY CONTRACT.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines validated master-to-runtime transformation, SQLite FTS5, bounded typo matching, exact GTIN and legacy compatibility. Source probe is not production curation; native feasibility and migration remain explicit gates.
+
 > **26 NOV 2026 — CATALOG ACQUISITION EXCEPTION.** [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md): GitHub Actions only for curated library source acquisition and processing; one bounded read-only workflow, no ordinary app CI or deployment, source pins reviewed separately. Workflow A/B authority unchanged.
 
 > **26 NOV 2026 — CL-0B SOURCE NORMALIZATION.** [CL-0B](CURATED_LIBRARY_CL0B_2026_11_26.md) documents source-specific energy, DFE, unit, LOQ and duplicate-value guards; no runtime migration until actual archive/dictionary, identity, coverage and packaging gates pass.

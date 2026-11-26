@@ -50,3 +50,6 @@ Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Compare measured
 
 ## Catalog processing cost boundary (26 November 2026)
 The user approved the [catalog-only GitHub Actions exception](../../../docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Preserve the bounded timeout, read-only permissions, limited triggers and short evidence retention; do not restore other hosted CI or claim zero charges without billing evidence.
+
+## CL-0B indexed runtime feasibility (26 November 2026)
+Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Use measured source-record SQLite probe and comparable JSON, query plans, deterministic rebuild, compact result pages and native device checks; do not equate Linux timing with iPhone acceptance. Only bounded approved catalog Actions runner.

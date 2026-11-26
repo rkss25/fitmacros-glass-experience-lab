@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {units} from '../scripts/catalog/master.mjs';
+import {buildRuntime,searchRuntime,getRuntimeDetail,findRuntimeBarcode,queryPlan} from '../scripts/catalog/runtime.mjs';
+import {gtin,searchRequest,oneEdit} from '../scripts/catalog/runtime-query.mjs';
+const per100=Object.fromEntries(Object.keys(units).map(k=>[k,null]));Object.assign(per100,{calories:100,protein:5,carbohydrates:2,total_fat:8,water:0});
+const base={kind:'food',category:'eggs',sourceLabel:'Fixture only',sourceUrl:'https://example.invalid/fixture',defaultAmount:50,measureUnit:'g',per100};
+const records=[
+ {...base,id:'fixture-egg-raw',name:'Egg',preparation:'raw',variety:'Whole',aliases:[{alias:'eggs'},{alias:'chicken egg'}],legacyIds:['old-egg']},
+ {...base,id:'fixture-egg-boiled',name:'Boiled Egg',kind:'recipe',preparation:'boiled',components:[{id:'fixture-egg-raw',grams:50}]},
+ {...base,id:'fixture-chicken-breast',name:'Chicken Breast',preparation:'raw',category:'meat_poultry',aliases:[{alias:'chicken fillet'}]},
+ {...base,id:'fixture-aubergine',name:'Eggplant',category:'vegetables',aliases:[{alias:'Aubergine'},{alias:'Aubergíné'}]},
+ {...base,id:'fixture-milk',name:'Milk',category:'dairy_alternatives',measureUnit:'mL',defaultAmount:250,gramsPerMl:1.03,barcodes:['016000275263']}
+];
+test('indexed search: canonical, aliases, word-order independence, prefix, explicit preparation and safe literals',()=>{
+ const db=buildRuntime(':memory:',records);try{
+ assert.equal(searchRuntime(db,'egg').rows[0].id,'fixture-egg-raw');
+ assert.equal(searchRuntime(db,'boiled egg').rows[0].id,'fixture-egg-boiled');
+ assert.equal(searchRuntime(db,'egg boiled').rows[0].id,'fixture-egg-boiled');
+ assert.equal(searchRuntime(db,'breast chick').rows[0].id,'fixture-chicken-breast');
+ assert.equal(searchRuntime(db,'aubergíné').rows[0].id,'fixture-aubergine');
+ assert.equal(searchRuntime(db,'chikcen breast').rows[0].id,'fixture-chicken-breast');
+ assert.equal(searchRuntime(db,'chikcen breast').corrected,true);
+ assert.equal(searchRuntime(db,'egg',{kind:'recipe'}).rows[0].kind,'recipe');
+ assert.equal(searchRuntime(db,'egg',{limit:1}).rows.length,1);
+ assert.deepEqual(searchRuntime(db,'').rows,[]);
+ assert.doesNotThrow(()=>searchRuntime(db,'egg" OR * --'));
+ assert.equal(searchRuntime(db,'egg').rows[0].vitamin_c,undefined);
+ assert.match(queryPlan(db,'egg').search.join(' '),/VIRTUAL TABLE INDEX/i);
+ }finally{db.close();}
+});
+test('detail, legacy and exact GTIN: null/zero, volume density, no all-catalog hydration',()=>{
+ const db=buildRuntime(':memory:',records);try{
+ const item=getRuntimeDetail(db,'old-egg');assert.equal(item.id,'fixture-egg-raw');assert.equal(Object.keys(item.per100).length,37);
+ assert.equal(item.per100.water,0);assert.equal(item.per100.vitamin_c,null);
+ assert.equal(findRuntimeBarcode(db,'016000275263').id,'fixture-milk');
+ assert.equal(findRuntimeBarcode(db,'00016000275263').gramsPerMl,1.03);
+ assert.equal(findRuntimeBarcode(db,'016000275264'),null);
+ assert.equal(getRuntimeDetail(db,'missing'),null);
+ assert.equal(gtin('016000275263'),'00016000275263');
+ assert.equal(gtin('00016000275263'),'00016000275263');
+ assert.equal(gtin('016000275264'),null);
+ assert.equal(oneEdit('chikcen','chicken'),true);
+ assert.throws(()=>searchRequest('egg',{limit:101}),/Invalid result page/);
+ }finally{db.close();}
+});
+test('production compilation fails closed for unapproved records and invalid relations',()=>{
+ assert.throws(()=>buildRuntime(':memory:',[{...records[0],id:'probe:1'}],{mode:'curated'}),/Unapproved/);
+ assert.throws(()=>buildRuntime(':memory:',[{...records[0],defaultAmount:null,measureUnit:null}],{mode:'curated'}),/Unapproved/);
+ assert.throws(()=>buildRuntime(':memory:',[{...records[0],components:[{id:records[0].id,grams:1}]}]),/Invalid component/);
+ assert.throws(()=>buildRuntime(':memory:',[{...records[0],legacyIds:[records[0].id]}]),/collision/);
+});
+
+test('historical compatibility is available by exact ID but absent from ordinary search',()=>{
+ const old={id:'legacy-unmapped',name:'Obsolete unique source description',source:'Saved prior definition',per100};
+ const db=buildRuntime(':memory:',records,{compatibilityFoods:[old]});
+ try{assert.deepEqual(getRuntimeDetail(db,old.id),old);assert.deepEqual(searchRuntime(db,'obsolete unique').rows,[]);assert.deepEqual(getRuntimeDetail(db,'fixture-egg-boiled').components.map(x=>x.id),['fixture-egg-raw']);}finally{db.close();}
+});

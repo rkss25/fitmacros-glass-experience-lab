@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B PROTOTYPE CONTINUATION.** Review [runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md), the actual bounded GitHub Actions run and source evidence before CL-1 sequencing. Preserve source pins, 37 nullable fields, no automatic seed merges, independent serving/weight and historical compatibility. Native dependency/package/device gates remain open.
+
 > **26 NOV 2026 — CL-0B VERIFIED SOURCE PINS.** Three USDA archives acquired through GitHub Actions only and pinned; [evidence and findings](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md). Continue source-specific nutrient mapping review (Foundation energy, sugars and carbohydrate definitions), identity/taxonomy/portion evidence, complete consumer audit and SQLite feasibility. No manual uploads, app CI, UI/native changes or Vercel. CL-0 remains open.
 
 > **26 NOV 2026 — CL-0B ACQUISITION CONTINUATION.** Use the [dedicated GitHub runner](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md) only. Inspect run status, logs and evidence artifact before pinning actual hashes. No manual uploads. CL-0 remains open; no UI/native changes or Vercel.

@@ -56,3 +56,6 @@ Offline lunch logging displays pending sync and retains the nutrient snapshot on
 
 ## Curated Library CL-0A (26 November 2026)
 Read [CL-0A](../../../docs/CURATED_LIBRARY_CL0A_2026_11_26.md). Preserve 37 keys, source-defined units, unknown vs zero, independent serving/weight, verified density and immutable historical snapshots. No new nutrients or Food Details redesign.
+
+## CL-0B dictionary and compatibility (26 November 2026)
+Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). USDA 1085 is NLEA fat, not sugar alcohols. Use source-specific energy/total-sugar definitions and DFE, preserve LOQ and unknowns. Keep approved default evidence separate from per100 and preserve historical snapshots.

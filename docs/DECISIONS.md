@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B IMPLEMENTATION DETAIL.** Retain normalized authoritative master; compile one compact relational runtime with one 37-column nutrient profile per entity, indexed FTS5 summaries, exact ID/GTIN and isolated legacy compatibility. [Contract](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Real source probe is noncurated; native integration deferred to its evidence gate.
+
 > **26 NOV 2026 — CL-D04 approved.** GitHub Actions is the exclusive source acquisition and processing environment for the curated library. Narrow cost-protection exception only; no other CI or automatic lock changes. [Policy](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).
 
 > **26 NOV 2026 — Approved CL-D01–D03.** SQLite/FTS5 subject to native feasibility; separate curation master and deterministic runtime; USDA-first plus eligible international sources. No arbitrary count targets, invented values or unverified redistribution. [CL-0A](CURATED_LIBRARY_CL0A_2026_11_26.md).

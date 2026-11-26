@@ -8,5 +8,38 @@
       "status": "reserved",
       "note": "Existing runtime identifier; no newly verified source mapping or production nutrient profile."
     }
-  ]
+  ],
+  "legacyReservations": [
+    {
+      "id": "usda-banana-9040",
+      "candidateNdb": "09040",
+      "status": "review_required"
+    },
+    {
+      "id": "usda-egg-1123",
+      "candidateNdb": "01123",
+      "status": "review_required"
+    },
+    {
+      "id": "usda-almond-12061",
+      "candidateNdb": "12061",
+      "status": "review_required"
+    },
+    {
+      "id": "usda-apple-9500",
+      "candidateNdb": "09500",
+      "status": "review_required"
+    },
+    {
+      "id": "usda-cheerios-2738636",
+      "candidateFdc": "2738636",
+      "status": "compatibility_only_until_verified"
+    },
+    {
+      "id": "fitmacros-egg-raw",
+      "candidateNdb": "01123",
+      "status": "reserved_canonical_identity"
+    }
+  ],
+  "policy": "No source ID or seed is automatically merged. Unresolved or changed historical definitions retain exact prior Food snapshots outside ordinary search; only approved equivalent identities become legacy aliases. New canonical IDs are permanent registry assignments."
 }

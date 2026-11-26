@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "coverage-review-not-production",
+  "regions": [
+    {
+      "region": "North America",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Latin America",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Europe",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Middle East",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "South Asia",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Southeast Asia",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "East Asia",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Africa",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    },
+    {
+      "region": "Oceania",
+      "status": "not yet audited at canonical food grain",
+      "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records."
+    }
+  ],
+  "sourceCandidates": [
+    {
+      "region": "North America",
+      "name": "Canadian Nutrient File",
+      "status": "candidate; release/rights/dictionary review pending"
+    },
+    {
+      "region": "Europe",
+      "name": "UK CoFID / France Ciqual",
+      "status": "candidate; release/rights/dictionary review pending"
+    },
+    {
+      "region": "Oceania",
+      "name": "Australian Food Composition Database",
+      "status": "candidate; release/rights/dictionary review pending"
+    },
+    {
+      "region": "East Asia",
+      "name": "Japan MEXT food composition tables",
+      "status": "candidate; release/rights/dictionary review pending"
+    },
+    {
+      "region": "Global",
+      "name": "FAO/INFOODS and regional national databases",
+      "status": "candidate; release/rights/dictionary review pending"
+    }
+  ]
+}

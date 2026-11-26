@@ -51,3 +51,6 @@ Read [CL-0B](../../../docs/CURATED_LIBRARY_CL0B_2026_11_26.md). Verify actual re
 
 ## GitHub acquisition exception (26 November 2026)
 Use the dedicated [catalog acquisition workflow](../../../docs/CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md) exclusively for source acquisition and processing. Inspect receipts, source dictionary and coverage before separately pinning verified archive hashes. No manual uploads, app CI, unreviewed runtime changes or automatic source-lock writes.
+
+## CL-0B indexed query contract (26 November 2026)
+Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md). Use the single master/compiler/query owner; FTS5 summaries, parameterized details, exact GTIN, bounded typo fallback, isolated compatibility IDs. Source probe never ships, missing nutrients stay null, no automatic source merges or generated nutrition.
