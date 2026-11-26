@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF CANDIDATE GATE.** Require pinned actual archive and guide hashes, unmodified per100g values, direct gram measure evidence, source-specific attribution, exact 35 selections, previous 687 and historical digest, round trip, search and deterministic DB. Runner pending; native/app gates open.
+
 > **26 NOV 2026 — CL-1D CNF SOURCE REVIEW PASS.** 33 tests; 5,993 source foods, 34 dictionary matches, 221,741 slots, no duplicate mapped nutrients/measures, one orphan measure held. Release guide/rights and exact candidate publication remain OPEN.
 
 > **26 NOV 2026 — CL-1D CNF GATES.** Verified acquisition, exact hash, current dictionary; require actual relational normalization, explicit duplicate/orphan review, current release guide, food-specific measure selection and existing master/runtime compiler validation before publication.

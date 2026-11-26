@@ -66,3 +66,6 @@ CL-1C preserves all 559 prior canonical Food summaries and uses explicit exact-s
 
 ## CL-1D (26 November 2026)
 Normalize supplementary sources into review-only evidence until definition, basis, identity, source rights and exact portion gates pass. CoFID source code/row alignment, field units and original observations are verified against pinned bytes; never convert source available-carbohydrate or sugar equivalents to canonical total carbohydrate or sugar silently. No separate application search owner. See [CL-1D](../../../docs/CURATED_LIBRARY_CL1D_2026_11_26.md).
+
+## CL-1D verified Canadian source (26 November 2026)
+CNF May 2026 guide and rights verified; use approved international source lock and exact reviewed Food/measure identities through the existing master/compiler. Retain original numeric nutrients and Health Canada attribution, never imply endorsement. CoFID remains review-only.

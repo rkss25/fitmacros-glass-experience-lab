@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.16.0'
       - name: Focused catalog tests
-        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs
+        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs
       - name: CoFID normalization tests
         run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py
       - name: Download official source archives
@@ -37,14 +37,14 @@ jobs:
         run: node scripts/catalog/probe-runtime.mjs
       - name: Inspect official supplementary CoFID workbook
         run: python3 scripts/catalog/inspect-supplemental.py
-      - name: Compile CL-1C Foods and historical compatibility with preservation gates
-        run: node scripts/catalog/build-curated-foods.mjs
       - name: Inspect CNF 2026 through restricted official storage redirect
         run: python3 scripts/catalog/inspect-cnf.py
       - name: Normalize pinned CoFID workbook with repeated-code quarantine
         run: python3 scripts/catalog/normalize-cofid.py
       - name: Normalize CNF and preserve exact embedded release guides
         run: python3 scripts/catalog/normalize-cnf.py
+      - name: Compile CL-1D curated Foods with CNF and preservation gates
+        run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

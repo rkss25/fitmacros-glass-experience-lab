@@ -51,7 +51,7 @@ export function selectFood(item,rows){
  const amount=conversion?p.defaultMl:chosen.gramWeight*p.factor;
  if(conversion&&(!Number.isFinite(gramsPerMl)||gramsPerMl<=0||amount*gramsPerMl>5000))return {pending:pending('invalid_density',{recordId:source.recordId})};
  const densityEvidence=conversion?{method:'estimate from same source gram mass and explicit volume; not laboratory density',datasetId:source.datasetId,recordId:source.recordId,portionId:chosen.sourcePortionId,sourceLabel:matchedLabel,sourceAmount:chosen.amount,sourceGramWeight:chosen.gramWeight,sourceVolumeMl,mlPerUnit:conversion.mlPerUnit,conversionAuthority:conversion.authority,gramsPerMl}:null;
- return {food:{...item,source,defaultAmount:amount,measureUnit:p.unit,gramsPerMl,densityEvidence,portionEvidence:{basis:conversion?'explicit curator metric-volume default supported by same-record volume/mass evidence':'source mass multiplied by explicit curator portion factor',datasetId:source.datasetId,recordId:source.recordId,portionId:chosen.sourcePortionId,sourceLabel:matchedLabel,sourceAmount:chosen.amount,sourceGramWeight:chosen.gramWeight,factor:p.factor,defaultAmount:amount,unit:p.unit,...(conversion?{densityEvidence}:{})}}};
+ return {food:{...item,source,defaultAmount:amount,measureUnit:p.unit,gramsPerMl,densityEvidence,portionEvidence:{basis:conversion?'explicit curator metric-volume default supported by same-record volume/mass evidence':'source mass multiplied by explicit curator portion factor',datasetId:source.datasetId,recordId:source.recordId,portionId:chosen.sourcePortionId,sourceLabel:matchedLabel,sourceAmount:chosen.amount,sourceGramWeight:chosen.gramWeight,factor:p.factor,defaultAmount:amount,unit:p.unit,...(chosen.sourceMeasureEvidence?{sourceMeasureEvidence:chosen.sourceMeasureEvidence}:{}),...(conversion?{densityEvidence}:{})}}};
 }
 export function curateFoods(items,rows,options){
  validateProposals(items,options.registry,options.taxonomy,options.lock);
@@ -84,7 +84,7 @@ export function populateFoodMaster(db,selected,{lock,taxonomy}){
   for(const child of [...children].sort())classification.run(family+'/'+child,family,readable(child));
  }
  for(const f of selected){
-  const s=f.source;
+  const s=f.source, datasetInfo=lock.datasets.find(x=>x.id===s.datasetId);
   record.run(s.datasetId,s.recordId,s.description);
   entity.run(f.id,'food',f.name,f.category,f.identityKey,f.preparation??null,f.variety??null,f.component??null,f.brand??null,'active');
   link.run(f.id,s.datasetId,s.recordId);
@@ -92,7 +92,7 @@ export function populateFoodMaster(db,selected,{lock,taxonomy}){
   for(const a of [...f.aliases].sort()){const key=normalizeText(a);if(seen.has(key))continue;seen.add(key);alias.run(f.id,a,'en');}
   for(const [key,n] of Object.entries(s.nutrients))nutrient.run(f.id,key,n.amount,n.method,s.datasetId,s.recordId,JSON.stringify({basis:s.basis,reason:n.reason??null,observations:n.evidence}));
   portion.run(f.id,f.defaultAmount,f.measureUnit,JSON.stringify(f.portionEvidence),f.gramsPerMl,f.densityEvidence?JSON.stringify(f.densityEvidence):null);
-  publication.run(f.id,'USDA FoodData Central · '+lock.datasets.find(x=>x.id===s.datasetId).release,'https://fdc.nal.usda.gov/food-details/'+s.recordId+'/nutrients',s.datasetId,s.recordId,f.fatContent??null,null,null);
+  publication.run(f.id,datasetInfo.publicationLabel??('USDA FoodData Central · '+datasetInfo.release),datasetInfo.publicationUrl??('https://fdc.nal.usda.gov/food-details/'+s.recordId+'/nutrients'),s.datasetId,s.recordId,f.fatContent??null,null,null);
  }
  db.exec('commit');
  }catch(e){db.exec('rollback');throw e;}

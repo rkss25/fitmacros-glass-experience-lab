@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CNF SOURCE APPROVAL.** Current guide permits use with unchanged nutrient values and attribution; direct measure grams, no old conversion-factor multiplier. Separate approved international source lock; existing compiler and exact selection only. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1D DEFINITION SAFETY.** CoFID available carbohydrate and sugar mono-equivalents, vitamin activity/chemical-form differences and per100ml source records cannot silently replace the existing USDA contract. Hold unresolved fields; never publish without food-specific portion/identity/rights evidence. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
 
 > **26 NOV 2026 — CL-1C CANDIDATE DECISIONS.** Explicit broad-query preferences are curated editorial ordering only; old definitions from exact old decoder remain outside FTS, colliding pilot requires explicit historical lookup. Supplemental sources must be inspected/rights-reviewed/pinned before new mapping or publication. [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md).

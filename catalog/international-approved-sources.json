@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "approved for explicit candidate curation only",
+  "datasets": [
+    {
+      "id": "ca-cnf-2026",
+      "root": "CNF2026",
+      "release": "May 2026",
+      "url": "https://open.canada.ca/data/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109/resource/019f2a90-e3a9-489d-b6e1-f74f4ba1d006/download/cnf_fcen_all-files-data_2026.zip",
+      "sha256": "f5faad8977ee6bbdd9d69c8649077cacd87d8658ad200509a4047db1e29edcdd",
+      "rights": "CNF 2026 copyright guidelines: commercial/noncommercial use permitted; unchanged nutrient values, attribution, no endorsement, reference only, as-is",
+      "attribution": "Canadian Nutrient File, Health Canada, 2026",
+      "publicationLabel": "Canadian Nutrient File, Health Canada, 2026",
+      "publicationUrl": "https://open.canada.ca/data/en/dataset/1b6139bd-ed7e-4043-bc28-ff00e10f3109",
+      "guideEvidence": {
+        "structureSha256": "a0a80b6ce78e09111190ab264b779eee93783ee83e0cf2dac8b4cd1601a52087",
+        "usersSha256": "130c46704061606ce06c786a896cb082a0292284586906489d0de2ff88131afd",
+        "artifactId": 15142028679,
+        "runId": 45871467412,
+        "structurePages": [
+          5,
+          12,
+          16,
+          17,
+          25
+        ],
+        "usersPages": [
+          10,
+          45
+        ],
+        "basis": "Nutrient_Amount per 100g edible portion; measure conversion direct grams; type 6 user-defined"
+      }
+    }
+  ]
+}

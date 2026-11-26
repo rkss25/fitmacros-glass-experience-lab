@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF CANDIDATE.** Current guide/rights verified, 35 exact source/measure proposals promoted to reserved IDs; validate actual compiler output, prior 687 digest and historical preservation. CoFID remains review-only. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1D CNF EXACT REVIEW QUEUE.** Read actual normalized evidence and catalog/international-review/cnf-food-proposals.json. Verify embedded current guide basis, weight units and rights; then promote exact reviewed candidates via existing compiler. No activation before evidence, no old data changes.
 
 > **26 NOV 2026 — CL-1D CNF REVIEW.** Use pinned 2026 archive, exact relational dictionary and embedded guide evidence. Verify weight semantics, rights, identities and source provenance before selecting individual international Foods. No raw archive or new app catalog owner. See CL-1D evidence.

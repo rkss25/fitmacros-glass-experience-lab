@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "batch": "cl1d-cnf-first-source-backed-foods-v1",
+  "selectionFormat": "locked-record-portion-v1",
+  "sourceGuideReviewed": true,
+  "sourceInventoryArtifact": 15143161987,
+  "sourceGuideArtifact": 15142028679,
+  "items": [
+    {
+      "id": "fm_food_000688",
+      "identityKey": "cnf-kefir-standard-2-3-9-milk-fat",
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "2–3.9% milk fat",
+      "aliases": [
+        "milk kefir"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6291"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 235.41,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000689",
+      "identityKey": "cnf-kefir-standard-plain-low-fat-0-5-1-9-milk-fat",
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Plain, low fat (0.5–1.9% milk fat)",
+      "aliases": [
+        "low fat kefir"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6999"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 235.41,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000690",
+      "identityKey": "cnf-kefir-standard-fruit-flavoured-low-fat-0-5-1-9-milk-fat",
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Fruit flavoured, low fat (0.5–1.9% milk fat)",
+      "aliases": [
+        "fruit flavored kefir"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7000"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 235.41,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000691",
+      "identityKey": "cnf-quark-standard-fresh-cheese-type-yogurt-fat-free-plain-unsalted",
+      "name": "Quark",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Fresh cheese-type yogurt, fat free, plain, unsalted",
+      "aliases": [
+        "plain fat free quark"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "6995"
+      },
+      "portion": {
+        "sourcePortionId": 1455,
+        "expectedRawWeight": 100,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000692",
+      "identityKey": "cnf-bocconcini-standard-standard",
+      "name": "Bocconcini",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [
+        "bocconcini cheese"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7743"
+      },
+      "portion": {
+        "sourcePortionId": 196,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000693",
+      "identityKey": "cnf-bocconcini-standard-light",
+      "name": "Bocconcini",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Light",
+      "aliases": [
+        "light bocconcini"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7744"
+      },
+      "portion": {
+        "sourcePortionId": 196,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000694",
+      "identityKey": "cnf-cheese-curds-standard-standard",
+      "name": "Cheese Curds",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7745"
+      },
+      "portion": {
+        "sourcePortionId": 383,
+        "expectedRawWeight": 81.3,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000695",
+      "identityKey": "cnf-havarti-standard-standard",
+      "name": "Havarti",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [
+        "havarti cheese"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7757"
+      },
+      "portion": {
+        "sourcePortionId": 502477,
+        "expectedRawWeight": 21.26,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000696",
+      "identityKey": "cnf-havarti-standard-light",
+      "name": "Havarti",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Light",
+      "aliases": [
+        "light havarti"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7758"
+      },
+      "portion": {
+        "sourcePortionId": 245,
+        "expectedRawWeight": 24.885,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000697",
+      "identityKey": "cnf-brick-cheese-standard-standard",
+      "name": "Brick Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "19"
+      },
+      "portion": {
+        "sourcePortionId": 1454,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000698",
+      "identityKey": "cnf-tilsit-standard-whole-milk",
+      "name": "Tilsit",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Whole milk",
+      "aliases": [
+        "tilsit cheese"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "48"
+      },
+      "portion": {
+        "sourcePortionId": 1454,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000699",
+      "identityKey": "cnf-parsnip-raw-generic",
+      "name": "Parsnip",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "parsnips"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "2406"
+      },
+      "portion": {
+        "sourcePortionId": 177,
+        "expectedRawWeight": 84.56,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000700",
+      "identityKey": "cnf-fiddlehead-greens-standard-frozen-unprepared",
+      "name": "Fiddlehead Greens",
+      "category": "vegetables/leafy",
+      "preparation": null,
+      "variety": "Frozen, unprepared",
+      "aliases": [
+        "frozen fiddleheads"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "2502"
+      },
+      "portion": {
+        "sourcePortionId": 1470,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000701",
+      "identityKey": "cnf-fiddlehead-greens-raw-generic",
+      "name": "Fiddlehead Greens",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "fiddlehead fern"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "4906"
+      },
+      "portion": {
+        "sourcePortionId": 1470,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000702",
+      "identityKey": "cnf-celeriac-raw-generic",
+      "name": "Celeriac",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "celery root"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "2049"
+      },
+      "portion": {
+        "sourcePortionId": 1470,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000703",
+      "identityKey": "cnf-salsify-raw-generic",
+      "name": "Salsify",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "oysterplant",
+        "vegetable oyster"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "2199"
+      },
+      "portion": {
+        "sourcePortionId": 1470,
+        "expectedRawWeight": 85,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000704",
+      "identityKey": "cnf-oat-bran-standard-dry",
+      "name": "Oat Bran",
+      "category": "grains_staples/oats",
+      "preparation": null,
+      "variety": "Dry",
+      "aliases": [
+        "dry oat bran"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "4493"
+      },
+      "portion": {
+        "sourcePortionId": 1456,
+        "expectedRawWeight": 40,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000705",
+      "identityKey": "cnf-rye-flour-standard-dark",
+      "name": "Rye Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Dark",
+      "aliases": [
+        "dark rye flour"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "4499"
+      },
+      "portion": {
+        "sourcePortionId": 1454,
+        "expectedRawWeight": 30,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000706",
+      "identityKey": "cnf-almond-milk-standard-plain-unsweetened-fortified",
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, fortified",
+      "aliases": [
+        "unsweetened almond milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7802"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 247.2,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000707",
+      "identityKey": "cnf-almond-milk-standard-plain-unsweetened-calcium-fortified-shelf-stable",
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, calcium-fortified, shelf-stable",
+      "aliases": [
+        "calcium fortified almond beverage"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7801"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 251.9,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000708",
+      "identityKey": "cnf-almond-milk-standard-vanilla-unsweetened-fortified",
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Vanilla, unsweetened, fortified",
+      "aliases": [
+        "unsweetened vanilla almond milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7804"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 246.6,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000709",
+      "identityKey": "cnf-coconut-beverage-standard-plain-sweetened-not-fortified-shelf-stable",
+      "name": "Coconut Beverage",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, sweetened, not fortified, shelf-stable",
+      "aliases": [
+        "coconut drinking milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7806"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 248.4,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000710",
+      "identityKey": "cnf-hemp-milk-standard-plain-unsweetened-calcium-fortified-shelf-stable",
+      "name": "Hemp Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, calcium-fortified, shelf-stable",
+      "aliases": [
+        "hemp beverage"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7807"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 246.9,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000711",
+      "identityKey": "cnf-oat-and-quinoa-milk-standard-unsweetened-fortified-shelf-stable",
+      "name": "Oat and Quinoa Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Unsweetened, fortified, shelf-stable",
+      "aliases": [
+        "oat and quinoa beverage"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7808"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 250.3,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000712",
+      "identityKey": "cnf-rice-milk-standard-vanilla-unsweetened-fortified-shelf-stable",
+      "name": "Rice Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Vanilla, unsweetened, fortified, shelf-stable",
+      "aliases": [
+        "rice beverage"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7810"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 262.8,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000713",
+      "identityKey": "cnf-soy-milk-standard-plain-reduced-fat-fortified-shelf-stable",
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, reduced fat, fortified, shelf-stable",
+      "aliases": [
+        "reduced fat fortified soy milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7813"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 247.4,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000714",
+      "identityKey": "cnf-soy-milk-standard-plain-unsweetened-not-fortified-refrigerated",
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, not fortified, refrigerated",
+      "aliases": [
+        "unsweetened unfortified soy milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7814"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 251.3,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000715",
+      "identityKey": "cnf-soy-milk-standard-plain-reduced-fat-not-fortified-shelf-stable",
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, reduced fat, not fortified, shelf-stable",
+      "aliases": [
+        "reduced fat unfortified soy milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7812"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 249.1,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000716",
+      "identityKey": "cnf-almond-and-coconut-milk-standard-plain-unsweetened-fortified-refrigerated",
+      "name": "Almond and Coconut Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, fortified, refrigerated",
+      "aliases": [
+        "almond and coconut beverage"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7797"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 246,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000717",
+      "identityKey": "cnf-goat-milk-standard-whole-vitamin-d-and-folic-acid-added-3-25-milk-fat",
+      "name": "Goat Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "variety": "Whole, vitamin D and folic acid added, 3.25% milk fat",
+      "aliases": [
+        "fortified whole goat milk"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "72"
+      },
+      "portion": {
+        "sourcePortionId": 415,
+        "expectedRawWeight": 257.819,
+        "unit": "mL",
+        "factor": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000718",
+      "identityKey": "cnf-cheddar-cheese-standard-extra-old",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Extra old",
+      "aliases": [
+        "extra old cheddar"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7734"
+      },
+      "portion": {
+        "sourcePortionId": 348,
+        "expectedRawWeight": 55.8,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000719",
+      "identityKey": "cnf-cheddar-cheese-standard-old",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Old",
+      "aliases": [
+        "old cheddar"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7735"
+      },
+      "portion": {
+        "sourcePortionId": 348,
+        "expectedRawWeight": 55.8,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000720",
+      "identityKey": "cnf-cheddar-cheese-standard-old-light",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Old, light",
+      "aliases": [
+        "old light cheddar"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7736"
+      },
+      "portion": {
+        "sourcePortionId": 348,
+        "expectedRawWeight": 55.79,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000721",
+      "identityKey": "cnf-cheddar-cheese-standard-medium",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Medium",
+      "aliases": [
+        "medium cheddar"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7737"
+      },
+      "portion": {
+        "sourcePortionId": 348,
+        "expectedRawWeight": 55.8,
+        "unit": "g",
+        "factor": 1
+      }
+    },
+    {
+      "id": "fm_food_000722",
+      "identityKey": "cnf-cheddar-cheese-standard-medium-light",
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Medium, light",
+      "aliases": [
+        "medium light cheddar"
+      ],
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "recordId": "7738"
+      },
+      "portion": {
+        "sourcePortionId": 348,
+        "expectedRawWeight": 55.79,
+        "unit": "g",
+        "factor": 1
+      }
+    }
+  ]
+}

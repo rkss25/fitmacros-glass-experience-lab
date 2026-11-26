@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D FIRST INTERNATIONAL CANDIDATE IMPLEMENTED.** 35 exact CNF proposals after current guide/rights verification, 722 total proposed. Actual compile/test evidence pending; existing app unchanged. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1D CNF NORMALIZATION VERIFIED.** 5,993 core-complete source foods, 5,890 positive user-defined measure foods, 33 focused tests, one orphan measure isolated. 35 exact source/measure proposals pending current guide/rights. No publication. See CL-1D evidence.
 
 > **26 NOV 2026 — CL-1D CNF ACQUISITION VERIFIED.** 5,993 foods, 565,409 nutrient observations, 29,868 measure rows; exact CNF archive checksum pinned separately. Relational normalization and exact 2026 guide inspection configured. Actual normalization and international Food publication pending; prior canonical/historical data unchanged.

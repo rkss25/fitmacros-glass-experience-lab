@@ -15,6 +15,7 @@ export function resolveReviewedProposals(batch,rows,lock){
   const portions=r.portionCandidates.filter(x=>x.sourcePortionId===p.sourcePortionId);
   if(portions.length!==1)throw Error('Reviewed portion not unique '+item.id);
   const chosen=portions[0];
+  if(p.expectedRawWeight!=null&&chosen.gramWeight!==p.expectedRawWeight)throw Error('Reviewed source mass changed '+item.id);
   if(!Number.isFinite(chosen.amount)||chosen.amount<=0||!Number.isFinite(chosen.gramWeight)||chosen.gramWeight<=0)throw Error('Reviewed portion has invalid mass/quantity '+item.id);
   const labels=[chosen.modifier,chosen.description,chosen.measureUnit].map(text).filter(Boolean);
   const allowed=volumeLabels[p.volumeUnit]??[];

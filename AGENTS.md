@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF CANDIDATE.** Current CNF 2026 guides confirm edible per100g, direct measure grams and permitted use with unchanged nutrition and attribution. First 35 exact source/measure identities enter existing compiler; preserve all 687 old Foods and historical definitions. CoFID review-only. No app/native change. [CL-1D](docs/CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1D INTERNATIONAL SOURCE REVIEW.** [CL-1D](docs/CURATED_LIBRARY_CL1D_2026_11_26.md) preserves the complete 687-Food and historical baselines, normalizes pinned CoFID for evidence only, and inspects CNF 2026 on the approved catalog runner. Never map incompatible available carbs to USDA total carbs or invent servings. No app/UI/native changes.
 
 > **26 NOV 2026 — CL-1C COVERAGE/HISTORICAL CANDIDATE.** [CL-1C](docs/CURATED_LIBRARY_CL1C_2026_11_26.md) preserves all 559 previous Food summaries, adds exact-source Foods, query-specific broad ranking and isolated old-definition lookup. CoFID inspection only via approved runner; no new production source lock, app migration, UI/native change or claims of comprehensive coverage.

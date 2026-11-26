@@ -74,3 +74,6 @@ Compile historical compatibility from actual original decoder and verified packe
 
 ## CL-1D (26 November 2026)
 CL-1D holds incompatible CoFID nutrient definitions and per100ml values; retain Tr/N/blank as unknown, zero as reported zero. Specific gravity is not a portion, no guessed defaults. Exact 687 prior Food summaries and 12,688 historical definitions protected by checksum; do not change user snapshots. See [CL-1D](../../../docs/CURATED_LIBRARY_CL1D_2026_11_26.md).
+
+## CL-1D verified Canadian source (26 November 2026)
+CNF 2026 user-defined type 6 measure weights are direct grams, not legacy conversion factors. Preserve per100g edible values unchanged, derive volume only from exact published volume/mass pairs, and retain nulls. Preserve 687 prior Foods and historical definitions.

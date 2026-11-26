@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CNF PUBLICATION CONTRACT.** Verified current CNF guide and rights; separate approved international source lock, existing master/query owner, unchanged numeric source values, explicit source measurement and Health Canada attribution. No auto merge or app install. [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1D SOURCE DEFINITIONS.** [CL-1D](CURATED_LIBRARY_CL1D_2026_11_26.md) adds conservative CoFID review mapping; source basis, provenance and missing markers retained, conflicting definitions held. Supplemental review databases are not runtime catalog owners. International publication requires compatible core, portion, identity and rights gates.
 
 > **26 NOV 2026 — CL-1C DATA CONTRACT.** [CL-1C](CURATED_LIBRARY_CL1C_2026_11_26.md) adds explicit generic search preferences to the canonical indexed query owner and exact historical compatibility via existing table; explicit old pilot collision lookup, no automatic remapping or changes to user records. Supplemental source staging distinct from production lock.

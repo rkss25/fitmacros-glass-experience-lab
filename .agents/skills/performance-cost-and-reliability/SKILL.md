@@ -65,3 +65,6 @@ Use indexed query-specific editorial priorities only for exact broad queries, pr
 
 ## CL-1D (26 November 2026)
 Use the existing bounded catalog runner for pinned CoFID normalization and CNF 2026 staging inspection. Review-only SQLite is separate from runtime asset; no app dependency, raw archive commit, new CI or installation. Preserve prior exact deterministic runtime and historical profiles. See [CL-1D](../../../docs/CURATED_LIBRARY_CL1D_2026_11_26.md).
+
+## CL-1D verified Canadian source (26 November 2026)
+CL-1D international candidate uses existing bounded acquisition workflow and single master/runtime compiler. Verify exact prior digest, source values, attribution, round trip and deterministic DB; no live app migration or extra runtime owner.

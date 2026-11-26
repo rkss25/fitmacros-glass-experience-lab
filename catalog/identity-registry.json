@@ -4809,6 +4809,251 @@
       "kind": "food",
       "status": "reserved",
       "note": "CL-1C reviewed source/portion candidate; candidate compilation required"
+    },
+    {
+      "id": "fm_food_000688",
+      "kind": "food",
+      "identityKey": "cnf-kefir-standard-2-3-9-milk-fat",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000689",
+      "kind": "food",
+      "identityKey": "cnf-kefir-standard-plain-low-fat-0-5-1-9-milk-fat",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000690",
+      "kind": "food",
+      "identityKey": "cnf-kefir-standard-fruit-flavoured-low-fat-0-5-1-9-milk-fat",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000691",
+      "kind": "food",
+      "identityKey": "cnf-quark-standard-fresh-cheese-type-yogurt-fat-free-plain-unsalted",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000692",
+      "kind": "food",
+      "identityKey": "cnf-bocconcini-standard-standard",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000693",
+      "kind": "food",
+      "identityKey": "cnf-bocconcini-standard-light",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000694",
+      "kind": "food",
+      "identityKey": "cnf-cheese-curds-standard-standard",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000695",
+      "kind": "food",
+      "identityKey": "cnf-havarti-standard-standard",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000696",
+      "kind": "food",
+      "identityKey": "cnf-havarti-standard-light",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000697",
+      "kind": "food",
+      "identityKey": "cnf-brick-cheese-standard-standard",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000698",
+      "kind": "food",
+      "identityKey": "cnf-tilsit-standard-whole-milk",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000699",
+      "kind": "food",
+      "identityKey": "cnf-parsnip-raw-generic",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000700",
+      "kind": "food",
+      "identityKey": "cnf-fiddlehead-greens-standard-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000701",
+      "kind": "food",
+      "identityKey": "cnf-fiddlehead-greens-raw-generic",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000702",
+      "kind": "food",
+      "identityKey": "cnf-celeriac-raw-generic",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000703",
+      "kind": "food",
+      "identityKey": "cnf-salsify-raw-generic",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000704",
+      "kind": "food",
+      "identityKey": "cnf-oat-bran-standard-dry",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000705",
+      "kind": "food",
+      "identityKey": "cnf-rye-flour-standard-dark",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000706",
+      "kind": "food",
+      "identityKey": "cnf-almond-milk-standard-plain-unsweetened-fortified",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000707",
+      "kind": "food",
+      "identityKey": "cnf-almond-milk-standard-plain-unsweetened-calcium-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000708",
+      "kind": "food",
+      "identityKey": "cnf-almond-milk-standard-vanilla-unsweetened-fortified",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000709",
+      "kind": "food",
+      "identityKey": "cnf-coconut-beverage-standard-plain-sweetened-not-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000710",
+      "kind": "food",
+      "identityKey": "cnf-hemp-milk-standard-plain-unsweetened-calcium-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000711",
+      "kind": "food",
+      "identityKey": "cnf-oat-and-quinoa-milk-standard-unsweetened-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000712",
+      "kind": "food",
+      "identityKey": "cnf-rice-milk-standard-vanilla-unsweetened-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000713",
+      "kind": "food",
+      "identityKey": "cnf-soy-milk-standard-plain-reduced-fat-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000714",
+      "kind": "food",
+      "identityKey": "cnf-soy-milk-standard-plain-unsweetened-not-fortified-refrigerated",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000715",
+      "kind": "food",
+      "identityKey": "cnf-soy-milk-standard-plain-reduced-fat-not-fortified-shelf-stable",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000716",
+      "kind": "food",
+      "identityKey": "cnf-almond-and-coconut-milk-standard-plain-unsweetened-fortified-refrigerated",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000717",
+      "kind": "food",
+      "identityKey": "cnf-goat-milk-standard-whole-vitamin-d-and-folic-acid-added-3-25-milk-fat",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000718",
+      "kind": "food",
+      "identityKey": "cnf-cheddar-cheese-standard-extra-old",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000719",
+      "kind": "food",
+      "identityKey": "cnf-cheddar-cheese-standard-old",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000720",
+      "kind": "food",
+      "identityKey": "cnf-cheddar-cheese-standard-old-light",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000721",
+      "kind": "food",
+      "identityKey": "cnf-cheddar-cheese-standard-medium",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
+    },
+    {
+      "id": "fm_food_000722",
+      "kind": "food",
+      "identityKey": "cnf-cheddar-cheese-standard-medium-light",
+      "status": "reserved",
+      "note": "CL-1D CNF exact-source and measure review, actual candidate compilation required"
     }
   ],
   "legacyReservations": [
