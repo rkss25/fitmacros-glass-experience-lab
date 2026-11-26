@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A V2 SOURCE CANDIDATE PASS.** [Evidence](CURATED_LIBRARY_CL1A_2026_11_26.md): 21/21 focused tests; all 125 proposals matched, 37-slot/unit/density round trip and alias retrieval, deterministic DB rebuild, independent ZIP/DB hashes and integrity verified, previous 75 exact values preserved. Full coverage, migration, full app/governance and native/device gates OPEN.
+
 > **26 NOV 2026 — CL-1A QUANTITY AND LIQUID EVIDENCE.** First run 19/19 and 75 selected. v2 requires exact source ID/portion ID/quantity/grams for liquid density; SI/NIST volume conversion and curator metric default documented; round-trip unit/density, nutritional precision and deterministic build required. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md).
 
 > **26 NOV 2026 — CL-1A CANDIDATE GATES.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) requires exact source identity, four core values, evidence-backed portions, 37-slot round trip, alias retrieval, deterministic compiled SQLite and review queue; candidate build is not comprehensive coverage, legacy migration, or native release acceptance.

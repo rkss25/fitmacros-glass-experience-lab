@@ -20,3 +20,31 @@ Use full inventory and review reports to expand canonical food families, verify 
 GitHub Actions run [45833295896](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/45833295896) at `3e7a78957bd684d4de8582623aeb99511edb04f1` succeeded: 19/19 focused tests, three pinned sources verified, 104 proposals, 75 selected, 29 held (17 unresolved portion evidence, 12 exact descriptions not found). Artifact 15123026609 downloaded and independently verified: SHA-256 `976644d1bf6a2366b740be127b5fa548664d4bc7a6fc41170d7fce3fc18cba27`, ZIP CRC and both DB hashes matched, 13,649 source inventory rows. Candidate runtime 196,608 bytes; master 929,792 bytes. No app installation.
 The actual inventory establishes explicit record/portion IDs, descriptions, source amounts and gram weights for the 29 pending proposals. Preserve IDs; refine unactivated source variants (yellow peach, dark seedless raisins, moisture-retaining additive caveat for mixed shrimp). For chicken breast/thigh use exact Foundation boneless skinless raw records 2646170/2646171 and 114 g RACC source portions. Support explicitly published non-one quantities, including 3/4 ounces and fractional cups, without treating total published gram weight as one unit. No guessed fallback. The updated mass-only batch supersedes the first selectors.
 Add 21 distinct initial liquid proposals (milk variants, water, juice, plain coffee/tea, plant oils), all from exact SR records with complete core and explicit source-volume portion IDs. This supersedes the mass-only restriction for these verified candidates only. Density is an estimate derived from the same source record's gram weight and specified volume, not an independently measured physical density. SI mL/liter exact; US customary fl oz and tbsp use NIST's published approximate 29.57/14.79 mL conversions: https://www.nist.gov/pml/owm/metric-si/unit-conversion/approximate-conversions-us-customary-measures-metric . Defaults of 15, 30, 200, 240 or 250 mL are explicit curator-selected practical amounts, not claims of USDA recommended servings. Source amount/mass/volume/portion ID, conversion authority and density are preserved in master. Runtime retains measureUnit mL, density and default amount; nutrition remains per100g, no household selector or arbitrary 1 g/mL. All other liquid/coverage gaps remain open. Same-record evidence only; no transfer of Foundation oil density to a distinct SR profile. Rebuild candidate v2, test exact source quantity/density and round trip. Runner evidence pending. No app/native changes.
+
+## Verified CL-1A v2 candidate evidence
+GitHub Actions [run 45834170500](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/45834170500) at `491ff054a604cfe9757f7ff0f75b20f1b507e17c`, job 139958498249, all steps succeeded; 21/21 focused tests, zero failures; all three source locks matched, existing importer reproduced and query probe passed. Candidate 125/125 proposals selected, zero pending within this explicit batch, 104 mass-based and 21 volume-based; all 15 taxonomy families represented. 123 SR Legacy and 2 Foundation source records selected. FNDDS remains unclassified prepared-food evidence. This is not full source or global coverage; 13,524 source rows remain unselected, not all are eligible Foods.
+
+| Family | Verified candidate Foods |
+|---|---:|
+| Fruits | 25 |
+| Vegetables | 22 |
+| Meat/poultry | 4 |
+| Fish/seafood | 5 |
+| Eggs | 3 |
+| Dairy/alternatives | 11 |
+| Grains/staples | 7 |
+| Legumes | 7 |
+| Nuts/seeds | 9 |
+| Oils/fats | 9 |
+| Herbs/spices | 8 |
+| Condiments | 3 |
+| Sweeteners | 2 |
+| Beverages | 9 |
+| Other individual products | 1 |
+| Total | 125 |
+
+All four core values present for 125/125; 37 slots retained, null remains unknown, no mapped added sugars/sugar alcohols/net carbs. Each alias retrievable, all nutrient/default/unit/density values round trip, deterministic runtime rebuild with reversed input PASS. Search verified Egg/eggs, aubergine/brinjal -> Eggplant, chikcen breast -> Chicken Breast corrected, milk -> Milk variants, rice -> two grain variants, olive oil -> Olive Oil, unrelated query -> none. Broad ranking and full curated coverage remain open. Candidate artifact [15123511714](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/45834170500/artifacts/15123511714), 933,746 bytes, expires 29 Nov 2026; SHA-256 `d538ebacdec3e6b250ae867cd17ac78d8a931332a419a7ac09307dd0e7e9f809`. Independently downloaded and verified artifact digest/ZIP CRC, 125 unique IDs, 37 slots each, 13,649 inventory rows, manifest commit, previous 75 exact source/per100/portion unchanged, DB SHA/size and read-only SQLite integrity/foreign keys PASS.
+- candidate-master.db: 1,515,520 bytes; SHA-256 `acdc6fcc591ff97f5f3c5e21730969c43bde161f6ead9100090fee2fc66b7426`
+- candidate-runtime.db: 270,336 bytes; SHA-256 `13866caeb82e0b531f0b9725fc4b313a431e4f310d08a02b6c8a5dc8a1139a20`
+
+Examples: Egg 50 g (FDC 171287); Banana 118 g (173944); raw boneless skinless Chicken Breast 114 g (Foundation 2646170); raw Atlantic farmed Salmon 85 g (175167); whole Milk 240 mL (171265), density estimate 30.5/29.57 g/mL from exact portion 88315; Olive Oil (salad/cooking) 15 mL (171413), 13.5/14.79 g/mL from portion 88667. These estimates and curator defaults are source-backed, not lab-measured densities. Master/runtime not installed; source reservations retained, generated candidate registry marks source-backed entries active only for candidate compilation. Full 12,682 legacy-ID compatibility and seed/pilot historical definition policy, international sources/rights/coverage, broader canonical Foods and aliases, final ranking, full app/governance suite, native dependency/packaging/device gates remain OPEN. Continue CL-1B comprehensive family and regional expansion against inventory, not CL-2. No runtime/UI/native/deployment changes.
