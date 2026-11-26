@@ -12,10 +12,18 @@
       "rights": "OGL-UK-3.0 subject to publication exceptions and data-specific third-party rights review",
       "rightsUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "format": "xlsx",
-      "sha256": null,
+      "sha256": "436e9445ef2adb2a75f3d7edd51302de3adad25385f9795fc94ba58bd030e97d",
       "maximumBytes": 12582912,
       "role": "inspect source headers, identifiers, definitions and gaps; no nutrient normalization or production ingestion until review",
-      "notes": "Official current workbook only, not separate unvalidated old-foods workbook. Source publication footer OGL v3.0 except where stated; verify workbook/user-guide specific restrictions before publication."
+      "notes": "Official current workbook only, not separate unvalidated old-foods workbook. Source publication footer OGL v3.0 except where stated; verify workbook/user-guide specific restrictions before publication.",
+      "inspectionEvidence": {
+        "runId": 45867606229,
+        "artifactId": 15140718472,
+        "bytes": 4629542,
+        "worksheets": 15,
+        "status": "inspected-not-ingested",
+        "distinctNonblankFirstColumnAfterHeader": 2886
+      }
     }
   ]
 }
