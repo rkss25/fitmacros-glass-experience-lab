@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-0B RUNNER EVIDENCE.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md): 16/16 catalog tests, pinned source verification, legacy reproduction, deterministic SQLite and indexed lookup plans PASS on Linux. Raw source names are not curated relevance acceptance; native package/clean install, memory/latency, full app/governance and device gates OPEN.
+
 > **26 NOV 2026 — CL-0B RUNTIME GATES.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md) defines real-source probe, deterministic runtime rebuild, FTS index plans, exact lookup, typo/alias/preparation tests, master provenance and legacy compatibility. Source and runner evidence distinct from full app, native and device acceptance; no production artifact from a probe.
 
 > **26 NOV 2026 — ACQUISITION EVIDENCE VERIFIED.** Three source hashes pinned from successful GitHub Actions run 45771465834; receipt/summary/report and artifact integrity verified, 8/8 focused tests passed. This is not mapping, curation, full governance/app tests or native acceptance. [Evidence](CURATED_LIBRARY_GITHUB_ACQUISITION_2026_11_26.md).

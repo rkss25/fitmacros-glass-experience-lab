@@ -28,3 +28,36 @@ Expo SDK 58 official SQLite docs https://docs.expo.dev/versions/v58.0.0/sdk/sqli
 
 ## First real-source run and relevance corrective
 Run [45773576204](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/45773576204) against `299087244d7bd604133b7386aae513bb2443a886` completed successfully, 15/15 focused tests. All 3 source hashes matched. Legacy importer reproduced 12,682 records (2,767,311 packed JSON bytes) and verifier PASS; 10 src/app files reference catalog/query owners. Prototype built all 13,649 source records, byte-identical reversed-input rebuild; initial database 11,264,000 bytes vs comparable object JSON 11,744,704 bytes. Timing on Linux runner, not iPhone. Source correction reduces incomplete core from 156 to 61 (Foundation 155->60, FNDDS 1, SR 0); all 63 previously misclassified NLEA-fat sugar alcohol values are now unknown, not zero. Initial actual search exposed Eggplant before Egg and milkfish before milk, despite synthetic exact-name tests passing. Corrective promotes whole-token matches above prefix-only matches and leading single-token names above substring mentions, then raw priority; conservative raw marker excludes "from raw" and explicit preparation. Add synthetic regression plus actual source relevance assertions for egg, milk, typo and no-result; compare packed JSON of same probe rows alongside object JSON. No changes to the approved runner cost boundaries. Final acceptance must use rerun evidence, not initial success alone.
+
+## Final source-side evidence (26 November 2026)
+Corrected GitHub Actions [run 45773866658](https://github.com/rkss25/fitmacros-glass-experience-lab/actions/runs/45773866658), job 139752702921, tested commit `93180237911b9384f7593b109b2c819c481f1662`: all steps completed successfully; 16/16 focused catalog tests, 0 failures. Independently downloaded artifact 15094779686, verified SHA-256 `9559316c5bc2845350d048af6caa293985fe32591e2458cf6799acac181d603a`, ZIP CRC, tested commit, three pinned source receipts/digests/byte counts, 37 coverage slots per source and exact distinct legacy IDs. No native/app integration, installed footprint or device claims.
+
+| Source | Records | Missing core | Portion candidates present |
+|---|---:|---:|---:|
+| Foundation | 424 | 60 | 291 |
+| SR Legacy | 7793 | 0 | 7533 |
+| FNDDS | 5432 | 1 | 5432 |
+| Total | 13649 | 61 | 13256 |
+
+Energy and sugar fixes are verified on acquired sources; no mapped sugar alcohol observations after removing erroneous NLEA fat ID 1085. No automatic source merges or imputed data. Existing importer reproduced 12,682 records, 2,767,311 bytes, legacy verifier PASS, exact manifest SHA-256 `7e700208d05cceef077f98906f51019cc926990969adfb3a8e25bae511a9c278`; source scan identifies 10 existing consumers/owners. This is reproduction, not installed-device evidence.
+
+### Actual SQLite benchmark
+Probe only: all 13,649 raw source rows, 20 repetitions per query on GitHub Linux Node 22.16.0; no production IDs or curated alias dataset. SQL page size 30; comparison is simple full-list JS token/prefix scan, not a full benchmark of the existing app's searchFoods function. Mean across 10 query means: SQLite 0.430 ms vs JS scan 19.135 ms (~44x). No iPhone memory, cold start, bridge, package compression or installed size measured. Database 11,264,000 bytes, comparable object JSON 11,744,682 bytes, comparable packed arrays JSON 4,538,010 bytes (SQLite ~2.48x packed). Existing importer packed size is a different row set and layout. Indexed access trades disk size for bounded memory/result retrieval; optimize final curated footprint based on measured evidence, never promise a smaller package.
+
+| Query | SQLite mean ms | JS scan mean ms | First result (uncurated source name) |
+|---|---:|---:|---|
+| egg | 0.575 | 19.186 | Egg, whole, raw |
+| chicken breast | 0.334 | 20.173 | Chicken, breast, boneless, skinless, raw |
+| breast chicken | 0.330 | 19.274 | same leading result |
+| rice | 0.717 | 19.000 | Rice, black, unenriched, raw |
+| olive oil | 0.154 | 19.076 | Olive oil |
+| milk | 0.640 | 18.963 | Milk, producer, fluid, 3.7% milkfat |
+| apple | 0.349 | 19.036 | Apple, raw |
+| tomato | 0.596 | 19.064 | Tomato powder |
+| chikcen breast | 0.493 | 19.089 | Chicken, breast, boneless, skinless, raw (corrected) |
+| zzxqnotfound | 0.114 | 18.495 | none |
+
+FTS5 virtual index, integer item/profile PK lookups and covering exact alias index confirmed by EXPLAIN QUERY PLAN. Separate whole-token FTS index pass and temporary B-tree for candidate ordering; detail/GTIN/legacy plans use indexed keys. Deterministic binary rebuild with reversed input PASS, SHA-256 `273d77a318289da492ec785c7d4549c8dbe4b3260caf018e3f4a62323a79d10e`. Raw data includes noncanonical names (e.g. Tomato powder before plural Tomatoes and Milk, human). Do not treat raw-source relevance as final canonical search approval; CL-1 must curate singular/plural aliases, preparation and edible eligibility, suppress irrelevant/unapproved records, and validate final rankings. Source-side schema/query/reconciliation foundation and benchmark are delivered. Actual canonical curation, verified density for liquids, full legacy snapshot/alias mapping, international source acquisition/rights/coverage, production manifest/artifact and curated search acceptance are CL-1 and subsequent delivery obligations, not claims of finished data. Native SDK reference confirms expo-sqlite ~58.0.18, bundled assetSource and FTS5 option, but native dependency installation, lockfile, Metro, Release build, clean offline installation/upgrade and iPhone measurements are OPEN. Formal CL-0B native feasibility gate remains open; no app runtime or native dependency modifications in this checkpoint. Full governance/app suites not run. Existing pinned actions emitted prior Node action-runtime deprecation warning; maintain bounded policy.
+
+### Seed reconciliation
+Exact SR Legacy source matches: banana NDB 09040 -> FDC 173944; egg NDB 01123 -> FDC 171287 (fresh whole raw, source portion 88374 = 50 g); almonds NDB 12061 -> FDC 170567; apple NDB 09500 -> FDC 168201 specifically Red Delicious with skin, not generic apple, values differ from existing generic seed. Cheerios seed outside the acquired archives; preserve compatibility until verified source. Identity registry records source candidates, not approved aliases; historical snapshots and prior definitions unchanged. For Egg the actual 100-g core is 143 kcal, protein 12.6 g, carbohydrate 0.72 g, fat 9.51 g. No production Food has been published.
