@@ -48,7 +48,7 @@ jobs:
       - name: Inspect official FNDDS 2021-2023 recipe ingredient workbook
         run: python3 scripts/catalog/inspect-fndds-ingredients.py
         timeout-minutes: 3
-      - name: Compile CL-2 Foods and Recipes with frozen CL-1 preservation
+      - name: Compile CL-2 Foods and Recipes with source-model batch yields
         run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()

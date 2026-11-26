@@ -12,8 +12,14 @@ test('exact NDB AND description, no fabricated mapping or partial component comp
  const nested=describeIngredientBatch([{...row,ingredientCode:'99991234'}],[food]);
  assert.equal(nested.ingredients[0].linkStatus,'nested-or-special-source-code');assert.equal(nested.components.length,0);
  assert.throws(()=>describeIngredientBatch([row,row],[food]),/Invalid ingredient/);
- const mismatchYield=describeIngredientBatch([{...row,moistureChange:-25}],[food]);
- assert.equal(mismatchYield.finishedGrams,null);assert.equal(mismatchYield.components.length,0);
+ const adjustedYield=describeIngredientBatch([{...row,moistureChange:-25}],[food]);
+ assert.equal(adjustedYield.finishedGrams,75);assert.equal(adjustedYield.components[0].grams,100);
+ const arbitraryBatch=describeIngredientBatch([{...row,grams:375}],[food]);
+ assert.equal(arbitraryBatch.finishedGrams,375);assert.equal(arbitraryBatch.components[0].grams,375);
+ const missingYield=describeIngredientBatch([{...row,moistureChange:null}],[food]);
+ assert.equal(missingYield.finishedGrams,null);assert.equal(missingYield.components.length,0);
+ const conflicting=describeIngredientBatch([row,{...row,sequence:'2',moistureChange:-20}],[food]);
+ assert.equal(conflicting.finishedGrams,null);assert.equal(conflicting.components.length,0);
 });
 test('calculated recipe uses finished yield and explicit retention; unknowns are not zero',()=>{
  const per100=Object.fromEntries(Object.keys(units).map(k=>[k,null]));Object.assign(per100,{calories:100,protein:10,water:80,vitamin_c:20});

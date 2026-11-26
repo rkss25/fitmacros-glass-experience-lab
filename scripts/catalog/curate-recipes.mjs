@@ -32,9 +32,10 @@ export function describeIngredientBatch(raw,foods){
  const moistureValues=[...new Set(ingredients.map(i=>i.moistureChange))];
  const moistureChange=moistureValues.length===1&&Number.isFinite(moistureValues[0])&&moistureValues[0]>-100?moistureValues[0]:null;
  const adjustedMassGrams=moistureChange===null?null:rawMassGrams*(1+moistureChange/100);
- // The workbook models the published per-100g profile. Confirm mass reconciliation before exposing a nominal finished basis.
- // A mismatch is evidence to review, not permission to normalize the source ingredient weights.
- const finishedGrams=adjustedMassGrams!==null&&Math.abs(adjustedMassGrams-100)<=0.15?100:null;
+ // FNDDS weights describe source formulation batches, not necessarily 100 g.
+ // Apply the documented recipe-level moisture change to total raw batch mass.
+ // Derived model yield, not a measured cooked weight or nutrient recalculation.
+ const finishedGrams=positive(adjustedMassGrams)?adjustedMassGrams:null;
  const positiveRows=ingredients.filter(i=>i.grams>0);
  const allLinked=positiveRows.every(i=>i.foodId!==null);
  const components=allLinked&&finishedGrams!==null?positiveRows.map(i=>({id:i.foodId,grams:i.grams,evidence:i})):[];
@@ -90,7 +91,7 @@ export function loadPublishedRecipes(staging,sourceLock,selection,rows,foods,reg
   if(!normalizeText(name))throw Error('Empty recipe name '+id);
   const aliases=item.aliases??[];
   for(const a of aliases)searchRequest(a);
-  const metadata={method:'published',compositionAuthority:'USDA FNDDS published finished-food nutrient profile; representative generic nutritional formulation, not a cookbook or exact product ingredient list',foodCode:String(r.foodCode),sourceRecordId:r.recordId,sourceDescription:r.description,ingredientSourceId:sourceLock.id,ingredientSourceSha256:sourceLock.sha256,portion:{sourcePortionId:p.sourcePortionId,label:p.description,grams:p.gramWeight},ingredientWeightBasis:'source edible ingredient weights before recipe-level moisture adjustment; do not sum component nutrients to replace published profile',ingredients:batch.ingredients,rawMassGrams:batch.rawMassGrams,moistureChangePercent:batch.moistureChange,adjustedMassGrams:batch.adjustedMassGrams,finishedGrams:batch.finishedGrams,yieldStatus:batch.finishedGrams===null?'unreconciled-source-batch':'nominal-100g-finished-mass-reconciled',retentionStatus:'source retention codes retained; published nutrition not adjusted again',componentStatus:batch.components.length?'complete-exact-canonical-batch':'source-evidence-only; unresolved canonical mapping or yield',linkedCount:batch.linkedCount};
+  const metadata={method:'published',compositionAuthority:'USDA FNDDS published finished-food nutrient profile; representative generic nutritional formulation, not a cookbook or exact product ingredient list',foodCode:String(r.foodCode),sourceRecordId:r.recordId,sourceDescription:r.description,ingredientSourceId:sourceLock.id,ingredientSourceSha256:sourceLock.sha256,portion:{sourcePortionId:p.sourcePortionId,label:p.description,grams:p.gramWeight},ingredientWeightBasis:'source edible ingredient weights for the whole model batch before recipe-level moisture adjustment; not per-serving weights; scale by serving grams / finishedGrams when needed; do not sum component nutrients to replace published profile',ingredients:batch.ingredients,rawMassGrams:batch.rawMassGrams,moistureChangePercent:batch.moistureChange,adjustedMassGrams:batch.adjustedMassGrams,finishedGrams:batch.finishedGrams,yieldStatus:batch.finishedGrams===null?'unresolved-source-model-yield':batch.moistureChange===0?'source-model-no-moisture-adjustment':'source-model-moisture-adjusted-batch',retentionStatus:'source retention codes retained; published nutrition not adjusted again',componentStatus:batch.components.length?'complete-exact-canonical-batch':'source-evidence-only; unresolved canonical mapping or yield',linkedCount:batch.linkedCount};
   selected.push({...item,name,aliases,source:r,defaultAmount:p.gramWeight,measureUnit:'g',metadata,components:batch.components});
  }
  return {selected,pending,receipt};
