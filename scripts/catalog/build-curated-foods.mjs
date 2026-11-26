@@ -1,4 +1,4 @@
-// Explicit CL-1 candidate build; GitHub Actions acquisition/processing only.
+// Consolidated clean curated candidate build; GitHub Actions acquisition/processing only.
 // No runtime installation, generated file commits, or automatic production promotion.
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,statSync,rmSync} from 'node:fs';
 import {resolve} from 'node:path';
@@ -12,12 +12,12 @@ import {loadCommercialCandidates} from './commercial-source-adapter.mjs';
 import {loadPublishedRecipes,populateRecipeMaster} from './curate-recipes.mjs';
 import {compileMeals,populateMealMaster} from './curate-meals.mjs';
 import {loadApprovedCnf} from './cnf-source-adapter.mjs';
-import {loadLegacyDefinitions} from './legacy-compatibility.mjs';
-import {buildRuntime,getRuntimeDetail,getHistoricalRuntimeDetail,searchRuntime,queryPlan,findRuntimeBarcode} from './runtime.mjs';
+import {foodExpansion,recipeExpansion,commercialExpansion,mealExpansion} from './clean-expansion.mjs';
+import {buildRuntime,getRuntimeDetail,searchRuntime,queryPlan,findRuntimeBarcode} from './runtime.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const write=(p,v)=>writeFileSync(p,JSON.stringify(v,null,2)+'\n');
 const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-const staging=resolve('catalog/.staging'),out=resolve(staging,'evidence/cl3');
+const staging=resolve('catalog/.staging'),out=resolve(staging,'evidence/clean-library');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 const usdaLock=read('catalog/source-lock.json'),internationalLock=read('catalog/international-approved-sources.json'),commercialLock=read('catalog/commercial-approved-sources.json'),recipeSourceLock=read('catalog/recipe-source-lock.json'),lock={...usdaLock,datasets:[...usdaLock.datasets,...internationalLock.datasets,...commercialLock.datasets,recipeSourceLock]},registry=read('catalog/identity-registry.json'),taxonomy=read('catalog/taxonomy.json');
 const batches=readdirSync('catalog/curation').filter(n=>/^foods-.*\.json$/.test(n)).sort().map(name=>({name,sha256:hash('catalog/curation/'+name),...read('catalog/curation/'+name)}));
@@ -39,28 +39,44 @@ for(const s of internationalLock.datasets){
 }
 const proposals=batches.flatMap(b=>resolveReviewedProposals(b,rows,lock));
 const options={lock,registry,taxonomy};
-const {selected:genericSelected,pending}=curateFoods(proposals,rows,options);
-const commercial=loadCommercialCandidates(staging,commercialLock.datasets[0],read('catalog/curation/commercial-cl1.json'),registry,taxonomy);
+const base=curateFoods(proposals,rows,options);
+if(base.pending.length||base.selected.length!==1122)throw Error('Frozen generic Food checkpoint changed');
+const commercialSelection=read('catalog/curation/commercial-cl1.json');
+const baseCommercial=loadCommercialCandidates(staging,commercialLock.datasets[0],commercialSelection,registry,taxonomy);
+const baseFoods=[...base.selected,...baseCommercial.selected].sort((a,b)=>a.id<b.id?-1:1);
+if(baseFoods.length!==1276)throw Error('Frozen Food checkpoint count changed');
+const genericReview=foodExpansion(rows,inventory,baseFoods,registry,taxonomy);
+const extraGeneric=curateFoods(genericReview.items,rows,options);
+if(extraGeneric.pending.length)throw Error('Selected expansion source/portion mismatch '+JSON.stringify(extraGeneric.pending.slice(0,10)));
+const commercialReview=commercialExpansion(staging,commercialSelection,registry);
+const commercial=loadCommercialCandidates(staging,commercialLock.datasets[0],{...commercialSelection,items:[...commercialSelection.items,...commercialReview.items]},registry,taxonomy);
+const genericSelected=[...base.selected,...extraGeneric.selected];
+const pending=[...base.pending,...extraGeneric.pending];
 const selected=[...genericSelected,...commercial.selected].sort((a,b)=>a.id<b.id?-1:1);
-proposals.push(...commercial.selected);
-if(new Set(selected.map(f=>f.id)).size!==selected.length||new Set(selected.map(f=>f.identityKey)).size!==selected.length)throw Error('Combined identity collision');
-if(!selected.length)throw Error('No source-backed candidate foods');
+proposals.push(...genericReview.items,...commercial.selected);
+if(new Set(selected.map(f=>f.id)).size!==selected.length||new Set(selected.map(f=>f.identityKey)).size!==selected.length||new Set(selected.map(f=>sourceKey(f.source.datasetId,f.source.recordId))).size!==selected.length)throw Error('Combined identity/source collision');
+if(selected.length!==proposals.length||pending.length)throw Error('Exact curation gate failed');
 const cnfSelected=selected.filter(f=>f.source.datasetId==='ca-cnf-2026');
-if(selected.length!==proposals.length||cnfSelected.length!==proposals.filter(f=>f.source.datasetId==='ca-cnf-2026').length||pending.length)throw Error('Exact curation gate failed: '+JSON.stringify({proposed:proposals.length,selected:selected.length,cnf:cnfSelected.length,pending}));
-const recipes=loadPublishedRecipes(staging,recipeSourceLock,read('catalog/curation/recipes-cl2.json'),rows,selected,registry,taxonomy);
-if(!recipes.selected.length)throw Error('No validated published recipe candidates: '+JSON.stringify(recipes.pending.slice(0,8)));
-const meals=compileMeals(read('catalog/curation/meals-cl3.json'),selected,recipes.selected,registry,taxonomy);
+// Frozen published recipe definitions retain their exact prior linkage. New
+// recipes may use the expanded Food set; do not silently rewrite old recipes.
+const recipeSelection=read('catalog/curation/recipes-cl2.json');
+const baseRecipes=loadPublishedRecipes(staging,recipeSourceLock,recipeSelection,rows,baseFoods,registry,taxonomy);
+if(baseRecipes.selected.length!==269||baseRecipes.pending.length)throw Error('Frozen recipe checkpoint changed');
+const ingredientRows=read(resolve(staging,'evidence/fndds-ingredients/ingredient-rows.json'));
+const recipeReview=recipeExpansion(rows,selected,baseRecipes.selected,recipeSelection,registry,ingredientRows);
+const extraRecipes=loadPublishedRecipes(staging,recipeSourceLock,{...recipeSelection,items:recipeReview.items},rows,selected,registry,taxonomy);
+const recipes={selected:[...baseRecipes.selected,...extraRecipes.selected],pending:extraRecipes.pending,receipt:baseRecipes.receipt};
+const mealSelection=read('catalog/curation/meals-cl3.json');
+const mealReview=mealExpansion(mealSelection,selected,recipes.selected,registry);
+const meals=compileMeals({...mealSelection,items:[...mealSelection.items,...mealReview.items]},selected,recipes.selected,registry,taxonomy);
 const entityCount=selected.length+recipes.selected.length+meals.length;
 const activeIds=new Set([...selected,...recipes.selected,...meals].map(f=>f.id)),used=new Set(selected.map(f=>sourceKey(f.source.datasetId,f.source.recordId)));
 if(activeIds.size!==entityCount)throw Error('Food/Recipe/Meal ID collision');
 const recipeUsed=new Set(recipes.selected.map(f=>sourceKey(f.source.datasetId,f.source.recordId)));
 if([...recipeUsed].some(k=>used.has(k)))throw Error('Recipe/Food source collision');
-const candidateRegistry={...registry,identities:registry.identities.map(r=>activeIds.has(r.id)?{...r,status:'active'}:r)};
-const historical=await loadLegacyDefinitions();
-const compatibilityIds=historical.foods.map(f=>f.id);
-const historicalCollisions=compatibilityIds.filter(id=>activeIds.has(id)).sort();
-if(JSON.stringify(historicalCollisions)!==JSON.stringify(['fitmacros-egg-raw']))throw Error('Unexpected historical/canonical ID collision');
-const masterOptions={...options,registry:candidateRegistry,legacyRequired:compatibilityIds,compatibilityIds};
+const candidateRegistry={...registry,legacyReservations:[],policy:'Clean curated library; no former imported library definitions or compatibility aliases are included',identities:registry.identities.map(r=>activeIds.has(r.id)?{...r,status:'active'}:r)};
+const masterOptions={...options,registry:candidateRegistry};
+const expansion={policy:'explicit editorial food/recipe/product family cohorts, exact pinned source and source portion; duplicate and ambiguity exclusions; authored meal combinations; review candidate, not comprehensive release claim',food:genericReview.counts,commercial:commercialReview.counts,recipe:recipeReview.counts,meals:mealReview.counts,added:{generic:extraGeneric.selected.length,commercial:commercial.selected.length-baseCommercial.selected.length,recipe:extraRecipes.selected.length,meal:mealReview.items.length},unresolvedSelectedRecipes:extraRecipes.pending};
 const searchPriorities=read('catalog/search-priority.json').queries;
 const masterPath=resolve(out,'candidate-master.db'),runtimePath=resolve(out,'candidate-runtime.db');
 const master=createMaster(masterPath);
@@ -69,15 +85,11 @@ const issues=validateReleaseMaster(master,masterOptions);
 if(issues.length)throw Error('Candidate master validation: '+JSON.stringify(issues));
 const records=masterRuntimeRecords(master,masterOptions);
 master.exec('vacuum');master.close();
-const version='cl3-meals-candidate-v1';
-const buildOptions={mode:'curated',version,compatibilityFoods:historical.foods,historicalCollisions,searchPriorities};
+const version='clean-library-candidate-v1';
+const buildOptions={mode:'curated',version,searchPriorities,clean:true};
 const db=buildRuntime(runtimePath,records,buildOptions);
-for(const old of historical.foods){
- if(JSON.stringify(getHistoricalRuntimeDetail(db,old.id))!==JSON.stringify(old))throw Error('Historical exact definition mismatch '+old.id);
- if(!activeIds.has(old.id)&&JSON.stringify(getRuntimeDetail(db,old.id))!==JSON.stringify(old))throw Error('Historical ID resolution mismatch '+old.id);
-}
-if(getRuntimeDetail(db,'fitmacros-egg-raw').per100.protein!==12.6||getHistoricalRuntimeDetail(db,'fitmacros-egg-raw').per100.protein!==12.56)throw Error('Historical collision precedence mismatch');
-if(db.prepare('select count(*) n from compatibility_foods').get().n!==historical.foods.length||db.prepare('select count(*) n from item_search').get().n!==entityCount)throw Error('Historical search isolation mismatch');
+if(db.prepare("select count(*) n from sqlite_schema where name in ('compatibility_foods','legacy_ids')").get().n!==0||db.prepare('select count(*) n from item_search').get().n!==entityCount||db.prepare('pragma user_version').get().user_version!==4||getRuntimeDetail(db,'fdc-167782')!==null||getRuntimeDetail(db,'usda-egg-1123')!==null)throw Error('Clean runtime isolation gate failed');
+if(getRuntimeDetail(db,'fitmacros-egg-raw').per100.protein!==12.6)throw Error('Canonical egg profile changed');
 for(const f of selected){
  const detail=getRuntimeDetail(db,f.id);
  if(!detail||detail.name!==f.name||detail.defaultLogAmount!==f.defaultAmount||detail.measureUnit!==f.measureUnit||detail.gramsPerMl!==f.gramsPerMl||Object.keys(detail.per100).length!==37||Object.keys(units).some(k=>detail.per100[k]!==f.source.nutrients[k].amount))throw Error('Candidate round-trip mismatch '+f.id);
@@ -129,14 +141,10 @@ for(const m of meals){
 }
 const plan=queryPlan(db,'egg');db.close();
 const second=resolve(staging,'candidate-runtime-rebuild.db');rmSync(second,{force:true});
-const repeat=buildRuntime(second,[...records].reverse(),{...buildOptions,compatibilityFoods:[...historical.foods].reverse()});repeat.close();
+const repeat=buildRuntime(second,[...records].reverse(),buildOptions);repeat.close();
 if(hash(second)!==hash(runtimePath))throw Error('Nondeterministic candidate runtime');rmSync(second);
-const canonicalOnlyPath=resolve(staging,'candidate-canonical-only.db');rmSync(canonicalOnlyPath,{force:true});
-const canonicalOnly=buildRuntime(canonicalOnlyPath,records,{mode:'curated',version,searchPriorities});canonicalOnly.close();
-const canonicalOnlyBytes=statSync(canonicalOnlyPath).size;rmSync(canonicalOnlyPath);
-const legacy=read(resolve(staging,'evidence/legacy-probe.json'));
 const supplemental=read(resolve(staging,'evidence/supplemental-sources.json'));
-const sourceCoverage=lock.datasets.filter(s=>!['BrandedFoods','FNDDSIngredientsWorkbook'].includes(s.root)).map(s=>({datasetId:s.id,sourceRecords:rows.filter(r=>r.datasetId===s.id).length,selectedRecords:selected.filter(f=>f.source.datasetId===s.id).length,unselectedRecords:rows.filter(r=>r.datasetId===s.id&&!used.has(sourceKey(r.datasetId,r.recordId))).length,reviewStatus:s.root==='SurveyFoods'?'unclassified prepared-food evidence; no automatic recipes or Foods':'remaining source records require individual identity and portion review'}));
+const sourceCoverage=lock.datasets.filter(s=>!['BrandedFoods','FNDDSIngredientsWorkbook'].includes(s.root)).map(s=>({datasetId:s.id,sourceRecords:rows.filter(r=>r.datasetId===s.id).length,selectedRecords:selected.filter(f=>f.source.datasetId===s.id).length,unselectedRecords:rows.filter(r=>r.datasetId===s.id&&!used.has(sourceKey(r.datasetId,r.recordId))).length,reviewStatus:s.root==='SurveyFoods'?'selected published models; remaining source records held for separate coverage review':'selected explicit editorial cohort; remaining source records require further identity/portion review'}));
 const categories=Object.keys(taxonomy.families).map(family=>({family,proposed:proposals.filter(f=>f.category.startsWith(family+'/')).length,selected:selected.filter(f=>f.category.startsWith(family+'/')).length,pending:pending.filter(f=>f.category.startsWith(family+'/')).length}));
 const pendingReasons=Object.fromEntries([...new Set(pending.map(p=>p.reason))].sort().map(k=>[k,pending.filter(p=>p.reason===k).length]));
 const summary=selected.map(f=>({id:f.id,identityKey:f.identityKey,name:f.name,category:f.category,preparation:f.preparation,variety:f.variety??null,component:f.component??null,fatContent:f.fatContent??null,aliases:f.aliases,source:{datasetId:f.source.datasetId,recordId:f.source.recordId,description:f.source.description,ndbNumber:f.source.ndbNumber},portion:f.portionEvidence,...(f.source.commercial?{brand:f.brand,commercial:f.source.commercial}:{}),per100:Object.fromEntries(Object.entries(f.source.nutrients).map(([k,n])=>[k,n.amount]))}));
@@ -175,8 +183,7 @@ const cl1=read('catalog/curation/checkpoint-cl1-commercial.json');
 const cl1Prior=cl1.ids.map(id=>{const f=priorById.get(id);if(!f)throw Error('Missing CL-1 Food '+id);return f;});
 const cl1Digest=createHash('sha256').update(JSON.stringify(cl1Prior)).digest('hex');
 const cl1ItemDigest=createHash('sha256').update(Buffer.concat(cl1Prior.map(f=>createHash('sha256').update(JSON.stringify(f)).digest()))).digest('hex');
-if(cl1Prior.length!==1276||summary.length!==1276||new Set(cl1.ids).size!==1276||cl1Digest!==cl1.summarySha256||cl1ItemDigest!==cl1.orderedItemHashSha256)throw Error('Full CL-1 preservation failed '+cl1Digest);
-if(historical.report.definitionsSha256!=='d9f70d6b62ce5f87671441f9600ced0505b6da0d248af9c2be5286e34a3a1538')throw Error('Historical preservation failed');
+if(cl1Prior.length!==1276||summary.length<1276||new Set(cl1.ids).size!==1276||cl1Digest!==cl1.summarySha256||cl1ItemDigest!==cl1.orderedItemHashSha256)throw Error('Full CL-1 preservation failed '+cl1Digest);
 const coverage=Object.fromEntries(Object.keys(units).map(k=>[k,{known:selected.filter(f=>f.source.nutrients[k].amount!==null).length,zero:selected.filter(f=>f.source.nutrients[k].amount===0).length,unknown:selected.filter(f=>f.source.nutrients[k].amount===null).length}]));
 const subcategories=Object.entries(taxonomy.families).flatMap(([family,children])=>children.map(child=>({category:family+'/'+child,selected:selected.filter(f=>f.category===family+'/'+child).length})));
 // Exact source-description and NDB identity overlap evidence only; never merge or remap an existing Food.
@@ -193,13 +200,19 @@ const sourceDisposition=r=>used.has(sourceKey(r.datasetId,r.recordId))?'selected
 const sourceDispositionCounts=Object.fromEntries(lock.datasets.filter(s=>!['BrandedFoods','FNDDSIngredientsWorkbook'].includes(s.root)).map(s=>[s.id,Object.fromEntries([...new Set(inventory.filter(r=>r.datasetId===s.id).map(sourceDisposition))].sort().map(k=>[k,inventory.filter(r=>r.datasetId===s.id&&sourceDisposition(r)===k).length]))]));
 const recipeSummary=recipes.selected.map(f=>({id:f.id,kind:'recipe',identityKey:f.identityKey,name:f.name,category:f.category,aliases:f.aliases,source:{datasetId:f.source.datasetId,recordId:f.source.recordId,description:f.source.description,foodCode:f.metadata.foodCode},defaultAmount:f.defaultAmount,measureUnit:'g',recipe:f.metadata,components:f.components.map(c=>({id:c.id,grams:c.grams})),per100:Object.fromEntries(Object.entries(f.source.nutrients).map(([k,n])=>[k,n.amount]))}));
 const cl2=read('catalog/curation/checkpoint-cl2.json');
-const cl2Digest=createHash('sha256').update(JSON.stringify(recipeSummary)).digest('hex');
-const cl2ItemDigest=createHash('sha256').update(Buffer.concat(recipeSummary.map(f=>createHash('sha256').update(JSON.stringify(f)).digest()))).digest('hex');
-if(recipeSummary.length!==cl2.count||recipes.pending.length||cl2Digest!==cl2.summarySha256||cl2ItemDigest!==cl2.orderedItemHashSha256)throw Error('CL-2 exact preservation failed '+cl2Digest);
+const frozenRecipeIds=new Set(recipeSelection.items.map(f=>f.id));
+const frozenRecipes=recipeSummary.filter(f=>frozenRecipeIds.has(f.id));
+const cl2Digest=createHash('sha256').update(JSON.stringify(frozenRecipes)).digest('hex');
+const cl2ItemDigest=createHash('sha256').update(Buffer.concat(frozenRecipes.map(f=>createHash('sha256').update(JSON.stringify(f)).digest()))).digest('hex');
+if(frozenRecipes.length!==cl2.count||cl2Digest!==cl2.summarySha256||cl2ItemDigest!==cl2.orderedItemHashSha256)throw Error('CL-2 exact preservation failed '+cl2Digest);
 const mealSummary=meals.map(m=>({id:m.id,kind:m.kind,identityKey:m.identityKey,name:m.name,category:m.category,aliases:m.aliases,source:'fitmacros authored assembly; constituent nutrition source-backed',defaultAmount:m.defaultAmount,measureUnit:'g',components:m.components.map(c=>({id:c.id,kind:c.kind,name:c.name,amount:c.amount,unit:c.unit,grams:c.grams,gramsPerMl:c.gramsPerMl})),per100:m.per100,perServing:Object.fromEntries(Object.entries(m.per100).map(([k,v])=>[k,v===null?null:v*m.defaultAmount/100]))}));
+const frozenMealIds=new Set(mealSelection.items.map(f=>f.id));
+const frozenMeals=mealSummary.filter(f=>frozenMealIds.has(f.id));
+const cl3Digest=createHash('sha256').update(JSON.stringify(frozenMeals)).digest('hex');
+if(frozenMeals.length!==178||cl3Digest!=='2904afb687f606a25b83c6714d967076f94269f01dcebdf2b6f87844a119a8b1')throw Error('CL-3 exact preservation failed '+cl3Digest);
 const mealStats={selected:meals.length,componentRows:meals.reduce((s,m)=>s+m.components.length,0),foodReferences:meals.reduce((s,m)=>s+m.components.filter(c=>c.kind==='food').length,0),recipeReferences:meals.reduce((s,m)=>s+m.components.filter(c=>c.kind==='recipe').length,0),volumeReferences:meals.reduce((s,m)=>s+m.components.filter(c=>c.unit==='mL').length,0),categories:Object.fromEntries(taxonomy.families.meals.map(c=>[c,meals.filter(m=>m.category==='meals/'+c).length])),searchExactNameRetrieved:mealChecks.length,searchTopRank:mealChecks.filter(c=>c.searchRank===1).length,knownNutrientSlots:meals.reduce((s,m)=>s+Object.values(m.per100).filter(v=>v!==null).length,0),totalNutrientSlots:meals.length*37};
 const recipeStats={proposed:recipes.selected.length+recipes.pending.length,selected:recipes.selected.length,pending:recipes.pending.length,method:'published',calculated:0,linkedIngredientRows:recipes.selected.reduce((s,f)=>s+f.metadata.linkedCount,0),ingredientRows:recipes.selected.reduce((s,f)=>s+f.metadata.ingredients.length,0),completeCanonicalBatches:recipes.selected.filter(f=>f.components.length>0).length,sourceModelFinishedMass:recipes.selected.filter(f=>f.metadata.finishedGrams!==null).length,retentionCodeRows:recipes.selected.reduce((s,f)=>s+f.metadata.ingredients.filter(i=>i.retentionCode!=='0').length,0),categories:Object.fromEntries(taxonomy.families.recipes.map(c=>[c,recipes.selected.filter(f=>f.category==='recipes/'+c).length])),search:recipeChecks};
-const manifest={schemaVersion:1,entityCount,recipeStats,mealStats,priorCl2:{count:recipeSummary.length,sha256:cl2Digest,orderedItemHashSha256:cl2ItemDigest,status:'exact-preservation-pass'},mealSelectionSha256:hash('catalog/curation/meals-cl3.json'),priorCl1:{count:cl1Prior.length,sha256:cl1Digest,orderedItemHashSha256:cl1ItemDigest,status:'exact-preservation-pass'},recipeSourceLockSha256:hash('catalog/recipe-source-lock.json'),recipeSelectionSha256:hash('catalog/curation/recipes-cl2.json'),priorExpanded:{count:priorExpanded.length,sha256:expandedDigest,orderedItemHashSha256:expandedItemDigest,status:'exact-preservation-pass'},commercialSelected:commercial.selected.length,verifiedBarcodeCount:commercial.selected.length,commercialSourceReceipt:commercial.receipt,commercialSelectionSha256:hash('catalog/curation/commercial-cl1.json'),priorCl1e:{count:priorE.length,sha256:priorEDigest,orderedItemHashSha256:priorEItemDigest,status:'exact-preservation-pass'},priorCl1d:{count:priorD.length,sha256:priorDDigest,orderedItemHashSha256:itemHashDigest,status:'exact-preservation-pass'},sourceDispositionCounts,commercialReview:regionalReview.commercialReview,version,status:'source-backed-candidate-not-installed',productionReady:false,migrationReady:false,sourceCommit:process.env.GITHUB_SHA??null,sourceLockSha256:hash('catalog/source-lock.json'),internationalSourceLockSha256:hash('catalog/international-approved-sources.json'),sourceLocks:lock.datasets.map(s=>({id:s.id,release:s.release,sha256:s.sha256,rights:s.rights})),curationBatches:batches.map(b=>({name:b.name,sha256:b.sha256,proposals:b.items.length})),proposed:proposals.length,selected:selected.length,pending:pending.length,liquidSelected:selected.filter(f=>f.measureUnit==='mL').length,pendingReasons,internationalSelected:cnfSelected.length,sourceCoverage,categories,subcategories,regionalCoverage:regionalCoverage.map(r=>({region:r.region,checked:r.queries.length,retrievable:r.queries.filter(q=>q.results.length>0).length,status:'illustrative only; source and regional coverage open'})),coverage,previousCandidate:{count:previous.length,sha256:previousDigest,status:'exact-preservation-pass'},priorCl1c:{count:priorCl1c.length,sha256:priorCl1cDigest,status:'exact-preservation-pass'},priorCl1b:{count:previousB.length,sha256:previousBDigest,status:'exact-preservation-pass'},supplementalSources:supplemental.receipts.map(r=>({id:r.id,status:r.status,sha256:r.actualSha256??null,bytes:r.bytes??null})),searchPriorities,legacy:{existingImportedIds:legacy.legacyReferenceIds.length,approvedAliases:0,compatibilitySnapshotsBuilt:true,compatibilityDefinitionCount:historical.foods.length,canonicalCollisionIds:historicalCollisions,canonicalOnlyBytes,compatibilityRuntimeBytes:statSync(runtimePath).size,decoder:historical.report,seedReservations:registry.legacyReservations,requiredBeforeMigration:'Use version-aware historical lookups for old references, including colliding pilot ID; migrate actual user data and validate native integration. Old barcode retained only in historical definition, not promoted to verified new scan.'},gates:{masterValidation:'pass',exactSourcePortionAndNutrientRoundTrip:'pass',indexedAliasRetrieval:'pass',deterministicRuntime:'pass',regionalCoverage:'open',liquidDensity:'source-backed selected liquids; comprehensive coverage open',completeIdentityReview:'open',legacyMigration:'historical reference data compiled and exact lookup tested; actual user migration open',nativePackagingAndDevice:'open'},files:[masterPath,runtimePath].map(p=>({name:p.split('/').at(-1),bytes:statSync(p).size,sha256:hash(p)}))};
+const manifest={schemaVersion:2,entityCount,expansion,priorCl3:{count:178,sha256:cl3Digest,status:'exact-preservation-pass'},recipeStats,mealStats,priorCl2:{count:frozenRecipes.length,sha256:cl2Digest,orderedItemHashSha256:cl2ItemDigest,status:'exact-preservation-pass'},mealSelectionSha256:hash('catalog/curation/meals-cl3.json'),priorCl1:{count:cl1Prior.length,sha256:cl1Digest,orderedItemHashSha256:cl1ItemDigest,status:'exact-preservation-pass'},recipeSourceLockSha256:hash('catalog/recipe-source-lock.json'),recipeSelectionSha256:hash('catalog/curation/recipes-cl2.json'),priorExpanded:{count:priorExpanded.length,sha256:expandedDigest,orderedItemHashSha256:expandedItemDigest,status:'exact-preservation-pass'},commercialSelected:commercial.selected.length,verifiedBarcodeCount:commercial.selected.length,commercialSourceReceipt:commercial.receipt,commercialSelectionSha256:hash('catalog/curation/commercial-cl1.json'),priorCl1e:{count:priorE.length,sha256:priorEDigest,orderedItemHashSha256:priorEItemDigest,status:'exact-preservation-pass'},priorCl1d:{count:priorD.length,sha256:priorDDigest,orderedItemHashSha256:itemHashDigest,status:'exact-preservation-pass'},sourceDispositionCounts,commercialReview:regionalReview.commercialReview,version,status:'source-backed-candidate-not-installed',productionReady:false,migrationReady:false,sourceCommit:process.env.GITHUB_SHA??null,sourceLockSha256:hash('catalog/source-lock.json'),internationalSourceLockSha256:hash('catalog/international-approved-sources.json'),sourceLocks:lock.datasets.map(s=>({id:s.id,release:s.release,sha256:s.sha256,rights:s.rights})),curationBatches:batches.map(b=>({name:b.name,sha256:b.sha256,proposals:b.items.length})),proposed:proposals.length,selected:selected.length,pending:pending.length,liquidSelected:selected.filter(f=>f.measureUnit==='mL').length,pendingReasons,internationalSelected:cnfSelected.length,sourceCoverage,categories,subcategories,regionalCoverage:regionalCoverage.map(r=>({region:r.region,checked:r.queries.length,retrievable:r.queries.filter(q=>q.results.length>0).length,status:'illustrative only; source and regional coverage open'})),coverage,previousCandidate:{count:previous.length,sha256:previousDigest,status:'exact-preservation-pass'},priorCl1c:{count:priorCl1c.length,sha256:priorCl1cDigest,status:'exact-preservation-pass'},priorCl1b:{count:previousB.length,sha256:previousBDigest,status:'exact-preservation-pass'},supplementalSources:supplemental.receipts.map(r=>({id:r.id,status:r.status,sha256:r.actualSha256??null,bytes:r.bytes??null})),searchPriorities,legacy:{status:'retired-by-user',priorDefinitionCount:12688,packagedDefinitionCount:0,packagedLegacyAliasCount:0,compatibilityTablePresent:false,legacyTablePresent:false,policy:'Clean replacement; do not migrate or include retired imported catalog. Preserve saved diary nutrient snapshots independently; reset unresolved retired references during reviewed final app cutover.'},gates:{masterValidation:'pass',exactSourcePortionAndNutrientRoundTrip:'pass',indexedAliasRetrieval:'pass',deterministicRuntime:'pass',regionalCoverage:'open',liquidDensity:'source-backed selected liquids; comprehensive coverage open',completeIdentityReview:'open',legacyRemoval:'pass: zero legacy definitions or tables in clean v4 runtime; final app cutover not activated',nativePackagingAndDevice:'open'},files:[masterPath,runtimePath].map(p=>({name:p.split('/').at(-1),bytes:statSync(p).size,sha256:hash(p)}))};
 write(resolve(out,'candidate-manifest.json'),manifest);
 write(resolve(out,'candidate-foods.json'),summary);
 write(resolve(out,'candidate-recipes.json'),recipeSummary);
@@ -210,7 +223,7 @@ write(resolve(out,'recipe-evidence.json'),{stats:recipeStats,sourceReceipt:recip
 write(resolve(out,'candidate-registry.json'),candidateRegistry);
 write(resolve(out,'pending-review.json'),pending);
 write(resolve(out,'search-evidence.json'),{checks,plan,searchPriorities,pagination:{page1,page2,whole},verifiedBarcodeCount:commercial.selected.length});
-write(resolve(out,'historical-reference-evidence.json'),{...historical.report,compatibilityIds:compatibilityIds.slice().sort(),canonicalCollisionIds:historicalCollisions,canonicalOnlyBytes,compatibilityRuntimeBytes:statSync(runtimePath).size,lookup:'all historical definitions round trip exactly; not ordinary search or verified barcode evidence'});
+write(resolve(out,'expansion-review.json'),{expansion,foods:genericReview.items,commercial:commercialReview.items,recipes:recipeReview.items,meals:mealReview.items,sourcePolicy:'Exact pinned records; no historical source decoder or legacy library content; no claim of universal coverage'});
 write(resolve(out,'regional-coverage.json'),{note:regionalReview.evidenceNote,regions:regionalCoverage,sourceCandidates:regionalReview.sourceCandidates});
 write(resolve(out,'source-inventory.json'),inventory.sort((a,b)=>a.datasetId<b.datasetId?-1:a.datasetId>b.datasetId?1:Number(a.recordId)-Number(b.recordId)).map(r=>({...r,status:sourceDisposition(r),...(sourceDisposition(r)==='exact-description-or-ndb-overlap-review'?{overlapCandidateIds:overlapFor(r)}:{})})));
-console.log(JSON.stringify({status:manifest.status,entityCount,recipeStats,mealStats,priorCl2:manifest.priorCl2,priorCl1:manifest.priorCl1,proposed:manifest.proposed,selected:manifest.selected,pending:manifest.pending,internationalSelected:manifest.internationalSelected,liquidSelected:manifest.liquidSelected,pendingReasons,categories,sourceCoverage,coverage,files:manifest.files,legacyImported:legacy.legacyReferenceIds.length,search:checks.map(c=>({query:c.query,corrected:c.corrected,top:c.results.slice(0,3)})),previousCandidate:manifest.previousCandidate,priorCl1e:manifest.priorCl1e,sourceDispositionCounts,priorCl1b:manifest.priorCl1b,priorCl1c:manifest.priorCl1c,legacyCompatibility:manifest.legacy,supplementalSources:manifest.supplementalSources,subcategories,regionalCoverage:manifest.regionalCoverage,examples:summary.filter(f=>['Egg','Banana','Chicken Breast','Milk','Olive Oil','Bitter Gourd','Moringa Leaves','Water Spinach','Black Gram','Red Lentil','Roti','Fish Sauce','Soy Sauce','Coconut Water','Soursop','Java Plum','Jute Leaves','Apple','Salmon'].includes(f.name)).map(f=>({id:f.id,name:f.name,variant:f.variety??f.component??f.fatContent,sourceId:f.source.recordId,defaultAmount:f.portion.defaultAmount,measureUnit:f.portion.unit,gramsPerMl:f.portion.densityEvidence?.gramsPerMl??null})),pendingItems:pending.map(p=>({id:p.id,name:p.name,reason:p.reason}))}));
+console.log(JSON.stringify({status:manifest.status,entityCount,recipeStats,mealStats,priorCl2:manifest.priorCl2,priorCl1:manifest.priorCl1,proposed:manifest.proposed,selected:manifest.selected,pending:manifest.pending,internationalSelected:manifest.internationalSelected,liquidSelected:manifest.liquidSelected,pendingReasons,categories,sourceCoverage,coverage,files:manifest.files,expansion,search:checks.map(c=>({query:c.query,corrected:c.corrected,top:c.results.slice(0,3)})),previousCandidate:manifest.previousCandidate,priorCl1e:manifest.priorCl1e,sourceDispositionCounts,priorCl1b:manifest.priorCl1b,priorCl1c:manifest.priorCl1c,legacyRemoval:manifest.legacy,supplementalSources:manifest.supplementalSources,subcategories,regionalCoverage:manifest.regionalCoverage,examples:summary.filter(f=>['Egg','Banana','Chicken Breast','Milk','Olive Oil','Bitter Gourd','Moringa Leaves','Water Spinach','Black Gram','Red Lentil','Roti','Fish Sauce','Soy Sauce','Coconut Water','Soursop','Java Plum','Jute Leaves','Apple','Salmon'].includes(f.name)).map(f=>({id:f.id,name:f.name,variant:f.variety??f.component??f.fatContent,sourceId:f.source.recordId,defaultAmount:f.portion.defaultAmount,measureUnit:f.portion.unit,gramsPerMl:f.portion.densityEvidence?.gramsPerMl??null})),pendingItems:pending.map(p=>({id:p.id,name:p.name,reason:p.reason}))}));

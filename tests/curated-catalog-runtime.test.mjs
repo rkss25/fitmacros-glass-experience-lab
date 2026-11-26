@@ -83,3 +83,20 @@ test('explicit historical collision keeps old and new definitions separately add
  try{assert.equal(getRuntimeDetail(db,old.id).name,'Egg');assert.equal(getRuntimeDetail(db,old.id).per100.protein,5);assert.deepEqual(getHistoricalRuntimeDetail(db,old.id),old);assert.equal(getHistoricalRuntimeDetail(db,'fixture-milk'),null);assert.equal(searchRuntime(db,'prior egg').rows.length,0);}finally{db.close();}
  assert.throws(()=>buildRuntime(':memory:',records,{historicalCollisions:['fixture-egg-raw']}),/allowlist mismatch/);
 });
+
+test('clean runtime removes compatibility and legacy tables and fails closed on old references',()=>{
+ const cleanRecords=records.map(({legacyIds,...r})=>r);
+ const db=buildRuntime(':memory:',cleanRecords,{clean:true});
+ try{
+  assert.equal(db.prepare('pragma user_version').get().user_version,4);
+  assert.equal(db.prepare("select count(*) n from sqlite_schema where name in ('compatibility_foods','legacy_ids')").get().n,0);
+  assert.equal(getRuntimeDetail(db,'old-egg'),null);
+  assert.equal(getHistoricalRuntimeDetail(db,'fixture-egg-raw'),null);
+  assert.equal(getRuntimeDetail(db,'fixture-egg-raw').per100.protein,5);
+  assert.equal(searchRuntime(db,'egg').rows[0].id,'fixture-egg-raw');
+  assert.equal(findRuntimeBarcode(db,'016000275263').id,'fixture-milk');
+  assert.equal(queryPlan(db,'egg').legacy,undefined);
+ }finally{db.close();}
+ assert.throws(()=>buildRuntime(':memory:',records,{clean:true}),/Clean catalog cannot contain legacy/);
+ assert.throws(()=>buildRuntime(':memory:',cleanRecords,{clean:true,compatibilityFoods:[{id:'retired'}]}),/Clean catalog cannot contain legacy/);
+});

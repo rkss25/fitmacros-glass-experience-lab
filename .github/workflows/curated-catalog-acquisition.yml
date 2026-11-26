@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22.16.0'
       - name: Focused catalog tests
-        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs tests/curated-catalog-recipes.test.mjs tests/curated-catalog-meals.test.mjs
+        run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-cnf-adapter.test.mjs tests/curated-catalog-recipes.test.mjs tests/curated-catalog-meals.test.mjs tests/curated-catalog-clean-expansion.test.mjs
       - name: CoFID normalization tests
         run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py && python3 tests/curated-catalog-branded.test.py
       - name: Preflight authored aliases against bounded search query contract
@@ -33,8 +33,6 @@ jobs:
         run: node scripts/catalog/report-acquisition.mjs
       - name: Verify locked source bytes
         run: node scripts/catalog/acquire.mjs --verify
-      - name: Reproduce current catalog and inventory consumers
-        run: node scripts/catalog/legacy-probe.mjs
       - name: Inspect official supplementary CoFID workbook
         run: python3 scripts/catalog/inspect-supplemental.py
       - name: Inspect CNF 2026 through restricted official storage redirect
@@ -48,7 +46,7 @@ jobs:
       - name: Inspect official FNDDS 2021-2023 recipe ingredient workbook
         run: python3 scripts/catalog/inspect-fndds-ingredients.py
         timeout-minutes: 3
-      - name: Compile CL-3 Foods, Recipes and assembled Meals with frozen checkpoints
+      - name: Compile expanded clean Foods, Recipes and Meals with frozen curated checkpoints
         run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()

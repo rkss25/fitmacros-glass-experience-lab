@@ -6,6 +6,7 @@ import {DatabaseSync} from 'node:sqlite';
 const root=process.cwd();
 const read=p=>JSON.parse(readFileSync(resolve(root,p),'utf8'));
 const lock=read('catalog/app-runtime-lock.json');
+if(lock.status==='retired: clean replacement required')throw Error('CL-3 legacy-bearing runtime retired by user. Finish and review the clean curated library before staging an iOS build.');
 const arg=process.argv[2];
 if(!arg||process.argv.length!==3)throw Error('Usage: node scripts/catalog/stage-app-catalog.mjs /path/to/candidate-runtime.db');
 const bytes=readFileSync(arg);

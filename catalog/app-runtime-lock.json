@@ -15,5 +15,5 @@
   },
   "sdk": "58",
   "sdkDocumentedSqlite": "~58.0.18",
-  "status": "verified candidate; native feasibility not passed"
+  "status": "retired: clean replacement required"
 }
