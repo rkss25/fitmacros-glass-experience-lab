@@ -6664,6 +6664,1196 @@
       "identityKey": "cl1e-fructose-powdered",
       "status": "reserved",
       "note": "CL-1E reviewed source and portion selector; activation requires candidate compilation"
+    },
+    {
+      "id": "fm_food_000953",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pineapple-raw-traditional-varieties",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000954",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pineapple-raw-extra-sweet-variety",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000955",
+      "kind": "food",
+      "identityKey": "cl1-continuation-nance-frozen-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000956",
+      "kind": "food",
+      "identityKey": "cl1-continuation-naranjilla-frozen-unsweetened-pulp",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000957",
+      "kind": "food",
+      "identityKey": "cl1-continuation-lychee-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000958",
+      "kind": "food",
+      "identityKey": "cl1-continuation-longan-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000959",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pineapple-canned-juice-pack-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000960",
+      "kind": "food",
+      "identityKey": "cl1-continuation-casaba-melon-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000961",
+      "kind": "food",
+      "identityKey": "cl1-continuation-avocado-raw-california",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000962",
+      "kind": "food",
+      "identityKey": "cl1-continuation-orange-raw-california-valencia",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000963",
+      "kind": "food",
+      "identityKey": "cl1-continuation-mandarin-canned-juice-pack-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000964",
+      "kind": "food",
+      "identityKey": "cl1-continuation-blueberry-dried-sweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000965",
+      "kind": "food",
+      "identityKey": "cl1-continuation-strawberry-frozen-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000966",
+      "kind": "food",
+      "identityKey": "cl1-continuation-blackberry-frozen-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000967",
+      "kind": "food",
+      "identityKey": "cl1-continuation-boysenberry-frozen-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000968",
+      "kind": "food",
+      "identityKey": "cl1-continuation-blueberry-frozen-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000969",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cherry-canned-sour-water-pack-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000970",
+      "kind": "food",
+      "identityKey": "cl1-continuation-peach-dried-sulfured",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000971",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cherry-dried-tart-sweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000972",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cherry-frozen-sour-red-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000973",
+      "kind": "food",
+      "identityKey": "cl1-continuation-apple-dried-sulfured",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000974",
+      "kind": "food",
+      "identityKey": "cl1-continuation-mountain-yam-raw-hawaii",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000975",
+      "kind": "food",
+      "identityKey": "cl1-continuation-taro-raw-tahitian",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000976",
+      "kind": "food",
+      "identityKey": "cl1-continuation-potato-raw-skin",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000977",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sweet-potato-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000978",
+      "kind": "food",
+      "identityKey": "cl1-continuation-summer-squash-raw-crookneck-and-straightneck",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000979",
+      "kind": "food",
+      "identityKey": "cl1-continuation-zucchini-raw-baby",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000980",
+      "kind": "food",
+      "identityKey": "cl1-continuation-summer-squash-raw-scallop",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000981",
+      "kind": "food",
+      "identityKey": "cl1-continuation-summer-squash-frozen-crookneck-and-straightneck-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000982",
+      "kind": "food",
+      "identityKey": "cl1-continuation-zucchini-frozen-with-skin-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000983",
+      "kind": "food",
+      "identityKey": "cl1-continuation-butternut-squash-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000984",
+      "kind": "food",
+      "identityKey": "cl1-continuation-kanpyo-dried-gourd-strips",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000985",
+      "kind": "food",
+      "identityKey": "cl1-continuation-chrysanthemum-leaves-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000986",
+      "kind": "food",
+      "identityKey": "cl1-continuation-beet-greens-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000987",
+      "kind": "food",
+      "identityKey": "cl1-continuation-turnip-greens-canned-no-salt-added",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000988",
+      "kind": "food",
+      "identityKey": "cl1-continuation-turnip-greens-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000989",
+      "kind": "food",
+      "identityKey": "cl1-continuation-daikon-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000990",
+      "kind": "food",
+      "identityKey": "cl1-continuation-carrot-canned-no-salt-added-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000991",
+      "kind": "food",
+      "identityKey": "cl1-continuation-carrot-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000992",
+      "kind": "food",
+      "identityKey": "cl1-continuation-broccoli-rabe-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000993",
+      "kind": "food",
+      "identityKey": "cl1-continuation-brussels-sprouts-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000994",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cauliflower-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000995",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pea-sprouts-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000996",
+      "kind": "food",
+      "identityKey": "cl1-continuation-artichoke-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000997",
+      "kind": "food",
+      "identityKey": "cl1-continuation-asparagus-canned-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000998",
+      "kind": "food",
+      "identityKey": "cl1-continuation-asparagus-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_000999",
+      "kind": "food",
+      "identityKey": "cl1-continuation-edible-podded-pea-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001000",
+      "kind": "food",
+      "identityKey": "cl1-continuation-straw-mushroom-canned-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001001",
+      "kind": "food",
+      "identityKey": "cl1-continuation-mushroom-canned-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001002",
+      "kind": "food",
+      "identityKey": "cl1-continuation-shallot-dried-freeze-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001003",
+      "kind": "food",
+      "identityKey": "cl1-continuation-leek-dried-freeze-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001004",
+      "kind": "food",
+      "identityKey": "cl1-continuation-black-eyed-pea-frozen-immature-seeds-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001005",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pinto-bean-frozen-immature-seeds-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001006",
+      "kind": "food",
+      "identityKey": "cl1-continuation-green-pea-canned-drained-and-rinsed",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001007",
+      "kind": "food",
+      "identityKey": "cl1-continuation-green-pea-frozen-unprepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001008",
+      "kind": "food",
+      "identityKey": "cl1-continuation-green-pea-canned-no-salt-added-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001009",
+      "kind": "food",
+      "identityKey": "cl1-continuation-natto-fermented",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001010",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tofu-firm-calcium-sulfate-and-nigari",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001011",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tofu-soft-calcium-sulfate-and-nigari",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001012",
+      "kind": "food",
+      "identityKey": "cl1-continuation-koyadofu-dried-freeze-dried-tofu",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001013",
+      "kind": "food",
+      "identityKey": "cl1-continuation-okara",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001014",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rice-raw-white-short-grain-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001015",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rice-raw-white-glutinous-unenriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001016",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rice-white-long-grain-instant-enriched-dry",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001017",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rice-bran",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001018",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-hard-red-winter",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001019",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-soft-red-winter",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001020",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-germ",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001021",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-hard-white",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001022",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-soft-white",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001023",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-bran",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001024",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-sprouted",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001025",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-grain-raw-khorasan",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001026",
+      "kind": "food",
+      "identityKey": "cl1-continuation-spelt-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001027",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-yellow-degermed-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001028",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-yellow-self-rising-bolted-plain-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001029",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-yellow-self-rising-degermed-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001030",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-white-degermed-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001031",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-white-self-rising-degermed-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001032",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-yellow-degermed-unenriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001033",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cornmeal-white-degermed-unenriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001034",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sorghum-flour-whole-grain",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001035",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-flour-white-cake-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001036",
+      "kind": "food",
+      "identityKey": "cl1-continuation-peanut-flour-low-fat",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001037",
+      "kind": "food",
+      "identityKey": "cl1-continuation-soy-flour-low-fat",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001038",
+      "kind": "food",
+      "identityKey": "cl1-continuation-hominy-canned-white",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001039",
+      "kind": "food",
+      "identityKey": "cl1-continuation-hominy-canned-yellow",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001040",
+      "kind": "food",
+      "identityKey": "cl1-continuation-corn-bran",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001041",
+      "kind": "food",
+      "identityKey": "cl1-continuation-triticale-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001042",
+      "kind": "food",
+      "identityKey": "cl1-continuation-amaranth-grain-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001043",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pasta-51-whole-wheat-unenriched-semolina-dry",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001044",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pasta-fresh-refrigerated-plain",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001045",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pasta-fresh-refrigerated-spinach",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001046",
+      "kind": "food",
+      "identityKey": "cl1-continuation-egg-noodles-dry-unenriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001047",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rye-crackers-plain-wafers",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001048",
+      "kind": "food",
+      "identityKey": "cl1-continuation-saltine-crackers",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001049",
+      "kind": "food",
+      "identityKey": "cl1-continuation-whole-wheat-crackers",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001050",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-oat-bran",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001051",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-oatmeal",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001052",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-raisin-enriched",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001053",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-french-or-vienna-whole-wheat",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001054",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-italian",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001055",
+      "kind": "food",
+      "identityKey": "cl1-continuation-bread-pumpernickel",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001056",
+      "kind": "food",
+      "identityKey": "cl1-continuation-english-muffin-plain-enriched-without-calcium-propionate",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001057",
+      "kind": "food",
+      "identityKey": "cl1-continuation-peanut-butter-smooth-reduced-fat",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001058",
+      "kind": "food",
+      "identityKey": "cl1-continuation-chervil-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001059",
+      "kind": "food",
+      "identityKey": "cl1-continuation-dill-weed-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001060",
+      "kind": "food",
+      "identityKey": "cl1-continuation-spearmint-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001061",
+      "kind": "food",
+      "identityKey": "cl1-continuation-thyme-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001062",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rosemary-raw",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001063",
+      "kind": "food",
+      "identityKey": "cl1-continuation-parsley-dried-freeze-dried",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001064",
+      "kind": "food",
+      "identityKey": "cl1-continuation-poultry-seasoning",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001065",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pumpkin-pie-spice",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001066",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tomato-sauce-canned-no-salt-added",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001067",
+      "kind": "food",
+      "identityKey": "cl1-continuation-horseradish-prepared",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001068",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tuna-canned-light-water-no-salt-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001069",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tuna-canned-white-oil-no-salt-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001070",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tuna-canned-white-water-no-salt-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001071",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sablefish-smoked",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001072",
+      "kind": "food",
+      "identityKey": "cl1-continuation-whitefish-smoked-mixed-species",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001073",
+      "kind": "food",
+      "identityKey": "cl1-continuation-salmon-canned-sockeye-drained-skinless-and-boneless",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001074",
+      "kind": "food",
+      "identityKey": "cl1-continuation-atlantic-cod-dried-salted",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001075",
+      "kind": "food",
+      "identityKey": "cl1-continuation-haddock-smoked",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001076",
+      "kind": "food",
+      "identityKey": "cl1-continuation-salmon-canned-chum-no-salt-drained-with-bone",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001077",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tuna-canned-light-oil-no-salt-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001078",
+      "kind": "food",
+      "identityKey": "cl1-continuation-mackerel-canned-jack-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001079",
+      "kind": "food",
+      "identityKey": "cl1-continuation-salmon-canned-chum-drained-with-bone",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001080",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sardine-canned-pacific-tomato-sauce-drained-with-bone",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001081",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cisco-smoked",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001082",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sturgeon-smoked-mixed-species",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001083",
+      "kind": "food",
+      "identityKey": "cl1-continuation-blue-crab-canned",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001084",
+      "kind": "food",
+      "identityKey": "cl1-continuation-shrimp-canned-mixed-species",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001085",
+      "kind": "food",
+      "identityKey": "cl1-continuation-clam-canned-mixed-species-drained",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001086",
+      "kind": "food",
+      "identityKey": "cl1-continuation-oyster-canned-eastern",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001087",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pork-sausage-raw-italian-mild",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001088",
+      "kind": "food",
+      "identityKey": "cl1-continuation-pork-chorizo-raw-link-or-ground",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001089",
+      "kind": "food",
+      "identityKey": "cl1-continuation-salami-dried-pork-dry-or-hard",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001090",
+      "kind": "food",
+      "identityKey": "cl1-continuation-ham-deli-sliced-96-fat-free-water-added",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001091",
+      "kind": "food",
+      "identityKey": "cl1-continuation-turkey-sausage-raw-breakfast-links-mild",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001092",
+      "kind": "food",
+      "identityKey": "cl1-continuation-turkey-sausage-raw-fresh",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001093",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sake",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001094",
+      "kind": "food",
+      "identityKey": "cl1-continuation-beer-regular",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001095",
+      "kind": "food",
+      "identityKey": "cl1-continuation-beer-light",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001096",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wine-rose",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001097",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wine-red-table",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001098",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wine-white-table",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001099",
+      "kind": "food",
+      "identityKey": "cl1-continuation-rum-80-proof",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001100",
+      "kind": "food",
+      "identityKey": "cl1-continuation-vodka-80-proof",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001101",
+      "kind": "food",
+      "identityKey": "cl1-continuation-coffee-brewed-decaffeinated-plain",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001102",
+      "kind": "food",
+      "identityKey": "cl1-continuation-coffee-instant-regular-prepared-with-water",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001103",
+      "kind": "food",
+      "identityKey": "cl1-continuation-green-tea-ready-to-drink-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001104",
+      "kind": "food",
+      "identityKey": "cl1-continuation-hibiscus-tea-brewed",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001105",
+      "kind": "food",
+      "identityKey": "cl1-continuation-black-tea-brewed-decaffeinated-plain",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001106",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cranberry-juice-cocktail-bottled",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001107",
+      "kind": "food",
+      "identityKey": "cl1-continuation-orange-juice-canned-unsweetened",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001108",
+      "kind": "food",
+      "identityKey": "cl1-continuation-root-beer-carbonated",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001109",
+      "kind": "food",
+      "identityKey": "cl1-continuation-energy-drink-sugar-free",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001110",
+      "kind": "food",
+      "identityKey": "cl1-continuation-ginger-ale-carbonated",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001111",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cola-carbonated-caffeine-free",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001112",
+      "kind": "food",
+      "identityKey": "cl1-continuation-orange-soft-drink-carbonated",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001113",
+      "kind": "food",
+      "identityKey": "cl1-continuation-club-soda-carbonated",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001114",
+      "kind": "food",
+      "identityKey": "cl1-continuation-wheat-germ-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001115",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cottonseed-oil-salad-or-cooking",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001116",
+      "kind": "food",
+      "identityKey": "cl1-continuation-safflower-oil-linoleic-over-70",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001117",
+      "kind": "food",
+      "identityKey": "cl1-continuation-poppyseed-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001118",
+      "kind": "food",
+      "identityKey": "cl1-continuation-tea-seed-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001119",
+      "kind": "food",
+      "identityKey": "cl1-continuation-mustard-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001120",
+      "kind": "food",
+      "identityKey": "cl1-continuation-salmon-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001121",
+      "kind": "food",
+      "identityKey": "cl1-continuation-cod-liver-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
+    },
+    {
+      "id": "fm_food_001122",
+      "kind": "food",
+      "identityKey": "cl1-continuation-sardine-oil",
+      "status": "reserved",
+      "note": "CL-1 continuation exact reviewed source and portion; activate only in validated candidate"
     }
   ],
   "legacyReservations": [

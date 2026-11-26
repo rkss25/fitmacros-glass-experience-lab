@@ -24,7 +24,7 @@ jobs:
       - name: Focused catalog tests
         run: node --test tests/curated-catalog-foundation.test.mjs tests/curated-catalog-normalization.test.mjs tests/curated-catalog-acquisition.test.mjs tests/curated-catalog-runtime.test.mjs tests/curated-catalog-release.test.mjs tests/curated-catalog-curation.test.mjs tests/curated-catalog-reviewed-proposals.test.mjs tests/curated-catalog-legacy-compatibility.test.mjs tests/curated-catalog-cnf-adapter.test.mjs
       - name: CoFID normalization tests
-        run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py
+        run: python3 tests/curated-catalog-cofid.test.py && python3 tests/curated-catalog-cnf.test.py && python3 tests/curated-catalog-branded.test.py
       - name: Preflight authored aliases against bounded search query contract
         run: node scripts/catalog/verify-curation-aliases.mjs
       - name: Download official source archives
@@ -41,8 +41,12 @@ jobs:
         run: python3 scripts/catalog/inspect-cnf.py
       - name: Normalize CNF and preserve exact embedded release guides
         run: python3 scripts/catalog/normalize-cnf.py
-      - name: Compile expanded CL-1E Foods and verify frozen CL-1D identities
+      - name: Compile expanded Foods and verify frozen CL-1D and CL-1E identities
         run: node scripts/catalog/build-curated-foods.mjs
+      - name: Review official October 2026 USDA Branded Foods archive
+        run: python3 scripts/catalog/inspect-branded.py
+        if: always()
+        timeout-minutes: 9
       - name: Save acquisition evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

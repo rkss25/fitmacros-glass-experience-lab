@@ -4,7 +4,7 @@
   "regions": [
     {
       "region": "North America",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "wild atlantic salmon",
@@ -24,7 +24,7 @@
     },
     {
       "region": "Latin America",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "nopales",
@@ -48,7 +48,7 @@
     },
     {
       "region": "Europe",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "rye bread",
@@ -69,7 +69,7 @@
     },
     {
       "region": "Middle East",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "tahini",
@@ -92,7 +92,7 @@
     },
     {
       "region": "South Asia",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "karela",
@@ -116,7 +116,7 @@
     },
     {
       "region": "Southeast Asia",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "ampalaya",
@@ -139,7 +139,7 @@
     },
     {
       "region": "East Asia",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "soba",
@@ -163,7 +163,7 @@
     },
     {
       "region": "Africa",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "fonio",
@@ -186,7 +186,7 @@
     },
     {
       "region": "Oceania",
-      "status": "CL-1E expanded ingredient availability probes; geographic coverage remains open",
+      "status": "Additional preserved ingredient and liquid coverage; national completeness not established",
       "required": "Evaluate ingredient diversity and meaningful variants; use rights-cleared official sources; document missing coverage without fabricating records.",
       "queries": [
         "feijoa",
@@ -251,15 +251,17 @@
   ],
   "evidenceNote": "Availability probes are not origin claims or evidence of complete national coverage. USDA and approved CNF sources only; CoFID remains review-only. No numerical completeness target.",
   "commercialReview": {
-    "status": "blocked-unverified-source-and-gtin",
-    "candidate": "USDA Branded Foods",
-    "officialUrl": "https://fdc.nal.usda.gov/download-datasets/",
+    "status": "official-release-acquisition-and-structural-review-configured-not-approved",
+    "candidate": "USDA Branded Foods October 2026",
+    "officialUrl": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_branded_food_json_2026-10-29.zip",
+    "rightsUrl": "https://fdc.nal.usda.gov/api-guide/",
+    "rights": "USDA public domain / CC0; attribute USDA FoodData Central",
     "required": [
-      "approved release and archive hash",
-      "market and exact product label identity",
-      "GTIN checksum and duplicate/update resolution",
-      "compatible per-100g nutrient and portion evidence",
-      "explicit review and redistribution approval"
+      "actual archive receipt and pin",
+      "exact product label identity and market",
+      "GTIN checksum and cross-record conflict review",
+      "compatible per100g and source gram serving",
+      "explicit semantic selection before promotion"
     ],
     "verifiedProductsAdded": 0
   }
