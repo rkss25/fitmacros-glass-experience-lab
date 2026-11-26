@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 1,
+  "batch": "cl1a-liquid-foods-v1",
+  "status": "source evidence reviewed; compilation pending",
+  "policy": "Density estimated from the same record's published mass and explicit volume, using NIST US customary conversions or SI units. Curator metric default is separate. No universal liquid density.",
+  "items": [
+    {
+      "id": "fm_food_000105",
+      "identityKey": "milk-whole-fortified",
+      "name": "Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "fatContent": "3.25% milkfat",
+      "variety": "Vitamin D added",
+      "aliases": [
+        "whole milk",
+        "full fat milk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171265",
+        "description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88315,
+        "expectedGrams": 30.5,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000106",
+      "identityKey": "milk-reduced-fat-2pct-fortified",
+      "name": "Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "fatContent": "2% milkfat",
+      "variety": "Vitamins A and D added",
+      "aliases": [
+        "2 percent milk",
+        "reduced fat milk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171267",
+        "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88321,
+        "expectedGrams": 30.5,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000107",
+      "identityKey": "milk-lowfat-1pct-fortified",
+      "name": "Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "fatContent": "1% milkfat",
+      "variety": "Vitamins A and D added",
+      "aliases": [
+        "1 percent milk",
+        "low fat milk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "170872",
+        "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 87460,
+        "expectedGrams": 30.5,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000108",
+      "identityKey": "milk-skim-fortified",
+      "name": "Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "fatContent": "Nonfat",
+      "variety": "Vitamins A and D added",
+      "aliases": [
+        "skim milk",
+        "nonfat milk",
+        "fat free milk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171269",
+        "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88326,
+        "expectedGrams": 30.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000109",
+      "identityKey": "goat-milk-fortified",
+      "name": "Goat Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "variety": "Vitamin D added",
+      "aliases": [
+        "goat's milk"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171278",
+        "description": "Milk, goat, fluid, with added vitamin D"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88349,
+        "expectedGrams": 30.5,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000110",
+      "identityKey": "water-bottled-generic",
+      "name": "Water",
+      "category": "beverages/water",
+      "preparation": null,
+      "variety": "Bottled",
+      "aliases": [
+        "bottled water",
+        "plain water"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174158",
+        "description": "Water, bottled, generic"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "ml"
+        ],
+        "factor": 1,
+        "sourcePortionId": 93847,
+        "expectedGrams": 1,
+        "sourceAmount": 1,
+        "volumeUnit": "ml",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000111",
+      "identityKey": "water-tap-drinking",
+      "name": "Water",
+      "category": "beverages/water",
+      "preparation": null,
+      "variety": "Tap",
+      "aliases": [
+        "tap water",
+        "drinking water"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173647",
+        "description": "Beverages, water, tap, drinking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "liter"
+        ],
+        "factor": 1,
+        "sourcePortionId": 93025,
+        "expectedGrams": 1000,
+        "sourceAmount": 1,
+        "volumeUnit": "liter",
+        "defaultMl": 250
+      }
+    },
+    {
+      "id": "fm_food_000112",
+      "identityKey": "orange-juice-raw",
+      "name": "Orange Juice",
+      "category": "beverages/juice",
+      "preparation": "raw",
+      "aliases": [
+        "raw orange juice",
+        "fresh orange juice"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "169098",
+        "description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 84232,
+        "expectedGrams": 31,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 200
+      }
+    },
+    {
+      "id": "fm_food_000113",
+      "identityKey": "coffee-brewed-tap-water",
+      "name": "Coffee",
+      "category": "beverages/coffee",
+      "preparation": null,
+      "variety": "Brewed, plain",
+      "aliases": [
+        "black coffee",
+        "brewed coffee"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171890",
+        "description": "Beverages, coffee, brewed, prepared with tap water"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 89518,
+        "expectedGrams": 29.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000114",
+      "identityKey": "espresso-restaurant",
+      "name": "Espresso",
+      "category": "beverages/coffee",
+      "preparation": null,
+      "variety": "Restaurant-prepared",
+      "aliases": [
+        "espresso coffee"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171891",
+        "description": "Beverages, coffee, brewed, espresso, restaurant-prepared"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 89521,
+        "expectedGrams": 29.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 30
+      }
+    },
+    {
+      "id": "fm_food_000115",
+      "identityKey": "green-tea-brewed-decaf",
+      "name": "Green Tea",
+      "category": "beverages/tea",
+      "preparation": null,
+      "variety": "Brewed, decaffeinated",
+      "aliases": [
+        "decaf green tea",
+        "decaffeinated green tea"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171910",
+        "description": "Beverages, tea, green, brewed, decaffeinated"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "ml"
+        ],
+        "factor": 1,
+        "sourcePortionId": 89546,
+        "expectedGrams": 240,
+        "sourceAmount": 240,
+        "volumeUnit": "ml",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000116",
+      "identityKey": "green-tea-brewed-regular",
+      "name": "Green Tea",
+      "category": "beverages/tea",
+      "preparation": null,
+      "variety": "Brewed, regular",
+      "aliases": [
+        "regular green tea",
+        "brewed green tea"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171917",
+        "description": "Beverages, tea, green, brewed, regular"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 89559,
+        "expectedGrams": 29.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000117",
+      "identityKey": "black-tea-brewed",
+      "name": "Black Tea",
+      "category": "beverages/tea",
+      "preparation": null,
+      "variety": "Brewed, plain",
+      "aliases": [
+        "plain black tea",
+        "brewed black tea"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "173227",
+        "description": "Beverages, tea, black, brewed, prepared with tap water"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 92145,
+        "expectedGrams": 29.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000118",
+      "identityKey": "chamomile-tea-brewed",
+      "name": "Chamomile Tea",
+      "category": "beverages/tea",
+      "preparation": null,
+      "variety": "Brewed",
+      "aliases": [
+        "camomile tea"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "174156",
+        "description": "Beverages, tea, herb, brewed, chamomile"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "fl oz"
+        ],
+        "factor": 1,
+        "sourcePortionId": 93841,
+        "expectedGrams": 29.6,
+        "sourceAmount": 1,
+        "volumeUnit": "fl_oz_us",
+        "defaultMl": 240
+      }
+    },
+    {
+      "id": "fm_food_000119",
+      "identityKey": "olive-oil-salad-cooking",
+      "name": "Olive Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "Salad or cooking",
+      "aliases": [
+        "olive cooking oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171413",
+        "description": "Oil, olive, salad or cooking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tablespoon"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88667,
+        "expectedGrams": 13.5,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000120",
+      "identityKey": "canola-oil",
+      "name": "Canola Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "aliases": [
+        "canola cooking oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172336",
+        "description": "Oil, canola"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1,
+        "sourcePortionId": 90374,
+        "expectedGrams": 14,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000121",
+      "identityKey": "sesame-oil-salad-cooking",
+      "name": "Sesame Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "Salad or cooking",
+      "aliases": [
+        "sesame cooking oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171016",
+        "description": "Oil, sesame, salad or cooking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tablespoon"
+        ],
+        "factor": 1,
+        "sourcePortionId": 87777,
+        "expectedGrams": 13.6,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000122",
+      "identityKey": "corn-oil",
+      "name": "Corn Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "All-purpose cooking",
+      "aliases": [
+        "maize oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171029",
+        "description": "Oil, corn, industrial and retail, all purpose salad or cooking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1,
+        "sourcePortionId": 87809,
+        "expectedGrams": 13.6,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000123",
+      "identityKey": "peanut-oil",
+      "name": "Peanut Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "Salad or cooking",
+      "aliases": [
+        "groundnut oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171410",
+        "description": "Oil, peanut, salad or cooking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88658,
+        "expectedGrams": 13.5,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000124",
+      "identityKey": "soybean-oil",
+      "name": "Soybean Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "Salad or cooking",
+      "aliases": [
+        "soya oil",
+        "soy oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "171411",
+        "description": "Oil, soybean, salad or cooking"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1,
+        "sourcePortionId": 88661,
+        "expectedGrams": 13.6,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    },
+    {
+      "id": "fm_food_000125",
+      "identityKey": "sunflower-oil-high-oleic",
+      "name": "Sunflower Oil",
+      "category": "oils_fats/plant",
+      "preparation": null,
+      "variety": "High oleic (70% and over)",
+      "aliases": [
+        "high oleic sunflower oil"
+      ],
+      "source": {
+        "datasetId": "usda-sr-2018-04",
+        "recordId": "172338",
+        "description": "Oil, sunflower, high oleic (70% and over)"
+      },
+      "portion": {
+        "unit": "mL",
+        "labels": [
+          "tbsp"
+        ],
+        "factor": 1,
+        "sourcePortionId": 90380,
+        "expectedGrams": 14,
+        "sourceAmount": 1,
+        "volumeUnit": "tbsp_us",
+        "defaultMl": 15
+      }
+    }
+  ]
+}

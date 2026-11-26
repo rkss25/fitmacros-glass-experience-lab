@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "batch": "cl1a-common-ingredients-v1",
+  "batch": "cl1a-common-ingredients-v2",
   "status": "explicit curation proposals; source and portion verification required before candidate inclusion",
-  "policy": "No automatic source merge or arbitrary count target. Exact source and explicit portion evidence only. Permanent IDs are reserved even when unresolved; do not renumber. Liquids need verified density and are deferred in this initial mass-only batch.",
+  "policy": "Exact pinned source record and explicit portion evidence. Permanent IDs unchanged; pre-activation source variants refined using run 45833295896. Published portion quantity may be fractional or multiple; curator mass factor applies to published gram mass, never assumes one unit.",
   "items": [
     {
       "id": "fm_food_000001",
@@ -119,15 +119,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Apples, raw, with skin"
+        "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "171688"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "medium (3\" dia)",
-          "medium"
+          "medium (3\" dia)"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 89193,
+        "expectedGrams": 182,
+        "sourceAmount": 1
       }
     },
     {
@@ -189,14 +192,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Grapefruit, raw, pink and red, all areas"
+        "description": "Grapefruit, raw, pink and red, all areas",
+        "recordId": "174673"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "fruit (3-3/4\" dia)"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 94729,
+        "expectedGrams": 123,
+        "sourceAmount": 0.5
       }
     },
     {
@@ -219,7 +226,8 @@
           "fruit"
         ],
         "factor": 1
-      }
+      },
+      "component": "Without peel"
     },
     {
       "id": "fm_food_000010",
@@ -547,16 +555,20 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Peaches, raw"
+        "description": "Peaches, yellow, raw",
+        "recordId": "169928"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "medium (2-2/3\" dia)",
-          "medium"
+          "medium (2-2/3\" dia)"
         ],
-        "factor": 1
-      }
+        "factor": 1,
+        "sourcePortionId": 85699,
+        "expectedGrams": 150,
+        "sourceAmount": 1
+      },
+      "variety": "Yellow"
     },
     {
       "id": "fm_food_000025",
@@ -609,22 +621,25 @@
       "name": "Raisin",
       "category": "fruits/dried",
       "preparation": null,
-      "variety": "Seedless",
+      "variety": "Dark, seedless",
       "aliases": [
         "raisins",
         "seedless raisins"
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Raisins, seedless"
+        "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "168165"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "small box (1.5 oz)",
-          "oz"
+          "oz (60 raisins)"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 82592,
+        "expectedGrams": 28.35,
+        "sourceAmount": 1
       }
     },
     {
@@ -685,15 +700,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Potatoes, flesh and skin, raw"
+        "description": "Potatoes, flesh and skin, raw",
+        "recordId": "170026"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "medium (2-1/4\" to 3-1/4\" dia)",
-          "medium"
+          "Potato medium (2-1/4\" to 3-1/4\" dia)"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 85919,
+        "expectedGrams": 213,
+        "sourceAmount": 1
       }
     },
     {
@@ -707,16 +725,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Sweet potato, raw, unprepared"
+        "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "168482"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "sweetpotato, 5\" long",
-          "cup, cubes",
-          "cup"
+          "sweetpotato, 5\" long"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 83167,
+        "expectedGrams": 130,
+        "sourceAmount": 1
       }
     },
     {
@@ -936,16 +956,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Cucumber, with peel, raw"
+        "description": "Cucumber, with peel, raw",
+        "recordId": "168409"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "cup slices",
-          "cup, slices",
-          "cup"
+          "cup slices"
         ],
-        "factor": 1
+        "factor": 2,
+        "sourcePortionId": 83049,
+        "expectedGrams": 52,
+        "sourceAmount": 0.5
       }
     },
     {
@@ -1150,21 +1172,24 @@
       "name": "Chicken Breast",
       "category": "meat_poultry/chicken",
       "preparation": "raw",
-      "component": "Meat only",
+      "component": "Boneless, skinless",
       "aliases": [
         "skinless chicken breast"
       ],
       "source": {
-        "datasetId": "usda-sr-2018-04",
-        "description": "Chicken, broilers or fryers, breast, meat only, raw"
+        "datasetId": "usda-foundation-2026-10",
+        "description": "Chicken, breast, boneless, skinless, raw",
+        "recordId": "2646170"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "breast, bone and skin removed",
-          "breast"
+          "RACC"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 312730,
+        "expectedGrams": 114,
+        "sourceAmount": 1
       }
     },
     {
@@ -1173,21 +1198,24 @@
       "name": "Chicken Thigh",
       "category": "meat_poultry/chicken",
       "preparation": "raw",
-      "component": "Meat only",
+      "component": "Boneless, skinless",
       "aliases": [
         "skinless chicken thigh"
       ],
       "source": {
-        "datasetId": "usda-sr-2018-04",
-        "description": "Chicken, broilers or fryers, thigh, meat only, raw"
+        "datasetId": "usda-foundation-2026-10",
+        "description": "Chicken, thigh, boneless, skinless, raw",
+        "recordId": "2646171"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "thigh, bone and skin removed",
-          "thigh"
+          "RACC"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 312731,
+        "expectedGrams": 114,
+        "sourceAmount": 1
       }
     },
     {
@@ -1203,14 +1231,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Beef, ground, 90% lean meat / 10% fat, raw"
+        "description": "Beef, ground, 90% lean meat / 10% fat, raw",
+        "recordId": "174030"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 93663,
+        "expectedGrams": 113,
+        "sourceAmount": 4
       }
     },
     {
@@ -1225,14 +1257,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Pork, fresh, loin, tenderloin, separable lean only, raw"
+        "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+        "recordId": "168249"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 82748,
+        "expectedGrams": 113,
+        "sourceAmount": 4
       }
     },
     {
@@ -1247,14 +1283,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Fish, salmon, Atlantic, farmed, raw"
+        "description": "Fish, salmon, Atlantic, farmed, raw",
+        "recordId": "175167"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 95786,
+        "expectedGrams": 85,
+        "sourceAmount": 3
       }
     },
     {
@@ -1269,14 +1309,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Fish, tuna, fresh, yellowfin, raw"
+        "description": "Fish, tuna, fresh, yellowfin, raw",
+        "recordId": "175159"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 95771,
+        "expectedGrams": 85,
+        "sourceAmount": 3
       }
     },
     {
@@ -1290,14 +1334,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Fish, tilapia, raw"
+        "description": "Fish, tilapia, raw",
+        "recordId": "175176"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "oz"
+          "fillet"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 95803,
+        "expectedGrams": 116,
+        "sourceAmount": 1
       }
     },
     {
@@ -1312,14 +1360,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Fish, cod, Atlantic, raw"
+        "description": "Fish, cod, Atlantic, raw",
+        "recordId": "171955"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 89620,
+        "expectedGrams": 85,
+        "sourceAmount": 3
       }
     },
     {
@@ -1328,20 +1380,24 @@
       "name": "Shrimp",
       "category": "fish_seafood/crustaceans",
       "preparation": "raw",
-      "variety": "Mixed species",
+      "variety": "Mixed species; may contain moisture-retaining additives",
       "aliases": [
         "shrimps"
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Crustaceans, shrimp, mixed species, raw"
+        "description": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+        "recordId": "174210"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "oz"
         ],
-        "factor": 3
+        "factor": 1,
+        "sourcePortionId": 93941,
+        "expectedGrams": 85,
+        "sourceAmount": 3
       }
     },
     {
@@ -1424,16 +1480,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Yogurt, Greek, plain, nonfat"
+        "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "170894"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "container (170 g)",
-          "container",
-          "cup"
+          "container"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 87513,
+        "expectedGrams": 170,
+        "sourceAmount": 1
       }
     },
     {
@@ -1447,15 +1505,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Cheese, cheddar"
+        "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "173414"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "oz",
-          "slice (1 oz)"
+          "oz"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 92470,
+        "expectedGrams": 28.35,
+        "sourceAmount": 1
       }
     },
     {
@@ -1513,14 +1574,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Cheese, cottage, lowfat, 2% milkfat"
+        "description": "Cheese, cottage, lowfat, 2% milkfat",
+        "recordId": "172182"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "cup"
+          "cup (not packed)"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 90042,
+        "expectedGrams": 226,
+        "sourceAmount": 1
       }
     },
     {
@@ -1603,14 +1668,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Rice, brown, long-grain, raw"
+        "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "169703"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "cup"
         ],
-        "factor": 0.25
+        "factor": 0.25,
+        "sourcePortionId": 85377,
+        "expectedGrams": 185,
+        "sourceAmount": 1
       }
     },
     {
@@ -1624,14 +1693,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Oats"
+        "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "169705"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "cup"
         ],
-        "factor": 0.25
+        "factor": 0.25,
+        "sourcePortionId": 85379,
+        "expectedGrams": 156,
+        "sourceAmount": 1
       }
     },
     {
@@ -2001,15 +2074,20 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Seeds, flaxseed"
+        "description": "Seeds, flaxseed",
+        "recordId": "169414"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tbsp"
+          "tbsp, whole"
         ],
-        "factor": 1
-      }
+        "factor": 1,
+        "sourcePortionId": 84816,
+        "expectedGrams": 10.3,
+        "sourceAmount": 1
+      },
+      "variety": "Whole"
     },
     {
       "id": "fm_food_000089",
@@ -2067,15 +2145,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Basil, fresh"
+        "description": "Basil, fresh",
+        "recordId": "172232"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tbsp, chopped",
-          "tablespoon"
+          "leaves"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 90125,
+        "expectedGrams": 2.5,
+        "sourceAmount": 5
       }
     },
     {
@@ -2112,15 +2193,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Coriander (cilantro) leaves, raw"
+        "description": "Coriander (cilantro) leaves, raw",
+        "recordId": "169997"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "cup",
-          "tbsp"
+          "cup"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 85844,
+        "expectedGrams": 4,
+        "sourceAmount": 0.25
       }
     },
     {
@@ -2200,15 +2284,20 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Spices, cumin seed"
+        "description": "Spices, cumin seed",
+        "recordId": "170923"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tsp"
+          "tsp, whole"
         ],
-        "factor": 1
-      }
+        "factor": 1,
+        "sourcePortionId": 87544,
+        "expectedGrams": 2.1,
+        "sourceAmount": 1
+      },
+      "variety": "Whole seed"
     },
     {
       "id": "fm_food_000098",
@@ -2221,15 +2310,20 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Spices, pepper, black"
+        "description": "Spices, pepper, black",
+        "recordId": "170931"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tsp"
+          "tsp, ground"
         ],
-        "factor": 1
-      }
+        "factor": 1,
+        "sourcePortionId": 87560,
+        "expectedGrams": 2.3,
+        "sourceAmount": 1
+      },
+      "variety": "Ground"
     },
     {
       "id": "fm_food_000099",
@@ -2263,15 +2357,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Mustard, prepared, yellow"
+        "description": "Mustard, prepared, yellow",
+        "recordId": "172234"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tsp",
-          "tbsp"
+          "tsp or 1 packet"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 90130,
+        "expectedGrams": 5,
+        "sourceAmount": 1
       }
     },
     {
@@ -2286,14 +2383,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Tomato products, canned, paste, without salt added"
+        "description": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+        "recordId": "170459"
       },
       "portion": {
         "unit": "g",
         "labels": [
           "tbsp"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 86698,
+        "expectedGrams": 16,
+        "sourceAmount": 1
       }
     },
     {
@@ -2330,15 +2431,18 @@
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",
-        "description": "Sugars, brown"
+        "description": "Sugars, brown",
+        "recordId": "168833"
       },
       "portion": {
         "unit": "g",
         "labels": [
-          "tsp",
-          "tbsp"
+          "tsp packed"
         ],
-        "factor": 1
+        "factor": 1,
+        "sourcePortionId": 83857,
+        "expectedGrams": 4.6,
+        "sourceAmount": 1
       }
     },
     {

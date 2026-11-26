@@ -728,6 +728,153 @@
       "identityKey": "cocoa-powder-unsweetened",
       "status": "reserved",
       "note": "CL-1A candidate; source and portion evidence required before activation"
+    },
+    {
+      "id": "fm_food_000105",
+      "kind": "food",
+      "identityKey": "milk-whole-fortified",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000106",
+      "kind": "food",
+      "identityKey": "milk-reduced-fat-2pct-fortified",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000107",
+      "kind": "food",
+      "identityKey": "milk-lowfat-1pct-fortified",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000108",
+      "kind": "food",
+      "identityKey": "milk-skim-fortified",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000109",
+      "kind": "food",
+      "identityKey": "goat-milk-fortified",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000110",
+      "kind": "food",
+      "identityKey": "water-bottled-generic",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000111",
+      "kind": "food",
+      "identityKey": "water-tap-drinking",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000112",
+      "kind": "food",
+      "identityKey": "orange-juice-raw",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000113",
+      "kind": "food",
+      "identityKey": "coffee-brewed-tap-water",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000114",
+      "kind": "food",
+      "identityKey": "espresso-restaurant",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000115",
+      "kind": "food",
+      "identityKey": "green-tea-brewed-decaf",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000116",
+      "kind": "food",
+      "identityKey": "green-tea-brewed-regular",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000117",
+      "kind": "food",
+      "identityKey": "black-tea-brewed",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000118",
+      "kind": "food",
+      "identityKey": "chamomile-tea-brewed",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000119",
+      "kind": "food",
+      "identityKey": "olive-oil-salad-cooking",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000120",
+      "kind": "food",
+      "identityKey": "canola-oil",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000121",
+      "kind": "food",
+      "identityKey": "sesame-oil-salad-cooking",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000122",
+      "kind": "food",
+      "identityKey": "corn-oil",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000123",
+      "kind": "food",
+      "identityKey": "peanut-oil",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000124",
+      "kind": "food",
+      "identityKey": "soybean-oil",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
+    },
+    {
+      "id": "fm_food_000125",
+      "kind": "food",
+      "identityKey": "sunflower-oil-high-oleic",
+      "status": "reserved",
+      "note": "CL-1A liquid candidate from exact source portion evidence; candidate build required"
     }
   ],
   "legacyReservations": [

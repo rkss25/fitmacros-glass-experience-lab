@@ -62,3 +62,6 @@ Read [runtime/search](../../../docs/CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026
 
 ## CL-1A (26 November 2026)
 CL-1 candidate requires source-backed mass or verified volume conversion; explicit fractions/multiples of source gram portions are documented curator defaults, not USDA serving claims. Keep source precision and all 37 nullable values. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).
+
+## CL-1A source portion and liquid density evidence
+Explicit published source amounts may be fractional or multiple. Preserve the published total gram weight and exact source portion ID. For liquids, derive an estimate from the same source record's mass and explicit volume using documented SI/NIST conversion; retain the density evidence, distinguish metric defaults from source amounts, and preserve per100g and internal mL. See [CL-1A](../../../docs/CURATED_LIBRARY_CL1A_2026_11_26.md).

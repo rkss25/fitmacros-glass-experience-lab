@@ -36,3 +36,26 @@ test('rejects unregistered IDs, liquid proposals without approved density and du
  const other={...proposal,id:'other',identityKey:'other'};
  assert.throws(()=>curateFoods([proposal,other],[row],{...options,registry:{identities:[...options.registry.identities,{id:'other',kind:'food',identityKey:'other',status:'reserved'}]}}),/multiple canonical/);
 });
+
+test('explicit published multiple and fractional source amounts preserve source mass',()=>{
+ const multiple={...row,portionCandidates:[{sourcePortionId:1,gramWeight:113,amount:4,modifier:'oz',measureUnit:'undetermined'}]};
+ const p={...proposal,source:{...proposal.source,recordId:'1'},portion:{unit:'g',labels:['oz'],factor:1,sourcePortionId:1,sourceAmount:4,expectedGrams:113}};
+ assert.equal(curateFoods([p],[multiple],options).selected[0].defaultAmount,113);
+ const fraction={...multiple,portionCandidates:[{...multiple.portionCandidates[0],gramWeight:52,amount:.5,modifier:'cup slices'}]};
+ const q={...p,portion:{...p.portion,labels:['cup slices'],factor:2,sourceAmount:.5,expectedGrams:52}};
+ assert.equal(curateFoods([q],[fraction],options).selected[0].defaultAmount,104);
+ assert.equal(selectFood(p,[{...multiple,recordId:'2'}]).pending.reason,'source_description_not_found');
+});
+test('liquid density comes from exact source mass and volume, not a universal conversion',()=>{
+ const p={...proposal,source:{...proposal.source,recordId:'1'},portion:{unit:'mL',labels:['fl oz'],factor:1,sourcePortionId:1,expectedGrams:30.5,sourceAmount:1,volumeUnit:'fl_oz_us',defaultMl:240}};
+ const r={...row,portionCandidates:[{sourcePortionId:1,gramWeight:30.5,amount:1,modifier:'fl oz',measureUnit:'undetermined'}]};
+ const {selected}=curateFoods([p],[r],options);const f=selected[0];
+ assert.equal(f.defaultAmount,240);assert.equal(f.measureUnit,'mL');assert.equal(f.gramsPerMl,30.5/29.57);
+ assert.equal(f.densityEvidence.portionId,1);
+ assert.throws(()=>curateFoods([{...p,portion:{...p.portion,labels:['cup']}}],[r],options),/Invalid portion/);
+ const db=createMaster();try{
+ populateFoodMaster(db,selected,options);
+ const rec=masterRuntimeRecords(db,{...options,registry:{identities:options.registry.identities.map(x=>({...x,status:'active'}))}});
+ const rt=buildRuntime(':memory:',rec,{mode:'curated'});try{const d=getRuntimeDetail(rt,p.id);assert.equal(d.measureUnit,'mL');assert.equal(d.gramsPerMl,30.5/29.57);assert.equal(d.defaultLogAmount,240);}finally{rt.close();}
+ }finally{db.close();}
+});

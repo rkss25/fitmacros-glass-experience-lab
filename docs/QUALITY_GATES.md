@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1A QUANTITY AND LIQUID EVIDENCE.** First run 19/19 and 75 selected. v2 requires exact source ID/portion ID/quantity/grams for liquid density; SI/NIST volume conversion and curator metric default documented; round-trip unit/density, nutritional precision and deterministic build required. [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md).
+
 > **26 NOV 2026 — CL-1A CANDIDATE GATES.** [CL-1A](CURATED_LIBRARY_CL1A_2026_11_26.md) requires exact source identity, four core values, evidence-backed portions, 37-slot round trip, alias retrieval, deterministic compiled SQLite and review queue; candidate build is not comprehensive coverage, legacy migration, or native release acceptance.
 
 > **26 NOV 2026 — CL-0B RUNNER EVIDENCE.** [Runtime/search](CURATED_LIBRARY_CL0B_RUNTIME_AND_SEARCH_2026_11_26.md): 16/16 catalog tests, pinned source verification, legacy reproduction, deterministic SQLite and indexed lookup plans PASS on Linux. Raw source names are not curated relevance acceptance; native package/clean install, memory/latency, full app/governance and device gates OPEN.
