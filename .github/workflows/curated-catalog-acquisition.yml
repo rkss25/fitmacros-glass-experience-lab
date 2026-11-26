@@ -31,7 +31,7 @@ jobs:
         run: node scripts/catalog/acquire.mjs --verify
       - name: Reproduce current catalog and inventory consumers
         run: node scripts/catalog/legacy-probe.mjs
-      - name: Build and benchmark SQLite query prototype
+      - name: Build and benchmark SQLite query prototype with real-source relevance gate
         run: node scripts/catalog/probe-runtime.mjs
       - name: Save acquisition evidence
         if: always()

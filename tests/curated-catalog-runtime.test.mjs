@@ -56,3 +56,14 @@ test('historical compatibility is available by exact ID but absent from ordinary
  const db=buildRuntime(':memory:',records,{compatibilityFoods:[old]});
  try{assert.deepEqual(getRuntimeDetail(db,old.id),old);assert.deepEqual(searchRuntime(db,'obsolete unique').rows,[]);assert.deepEqual(getRuntimeDetail(db,'fixture-egg-boiled').components.map(x=>x.id),['fixture-egg-raw']);}finally{db.close();}
 });
+
+test('whole tokens and leading food names outrank misleading prefix matches on raw descriptions',()=>{
+ const db=buildRuntime(':memory:',[
+  {...base,id:'eggplant',name:'Eggplant, raw',preparation:'raw'},
+  {...base,id:'whole-egg',name:'Egg, whole, raw, fresh',preparation:'raw'},
+  {...base,id:'milkfish',name:'Fish, milkfish, raw',preparation:'raw'},
+  {...base,id:'coconut',name:'Nuts, coconut milk, raw',preparation:'raw'},
+  {...base,id:'whole-milk',name:'Milk, whole, fluid',preparation:null}
+ ]);
+ try{assert.equal(searchRuntime(db,'egg').rows[0].id,'whole-egg');assert.equal(searchRuntime(db,'milk').rows[0].id,'whole-milk');assert.equal(searchRuntime(db,'eggp').rows[0].id,'eggplant');}finally{db.close();}
+});
