@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 1,
+  "status": "explicit review proposals; no active IDs until publication gate",
+  "sourceInventoryArtifact": 15143161987,
+  "sourceInventoryArtifactSha256": "327b0983630710e89e993d309272083197a2fbdde4295783bd203785845de1a0",
+  "items": [
+    {
+      "reviewKey": "cnf-6291",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "6291",
+        "measureCode": "415",
+        "expectedRawWeight": 235.41,
+        "measureTypeCode": "6"
+      },
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "2–3.9% milk fat",
+      "aliases": [
+        "milk kefir"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-6999",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "6999",
+        "measureCode": "415",
+        "expectedRawWeight": 235.41,
+        "measureTypeCode": "6"
+      },
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Plain, low fat (0.5–1.9% milk fat)",
+      "aliases": [
+        "low fat kefir"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7000",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7000",
+        "measureCode": "415",
+        "expectedRawWeight": 235.41,
+        "measureTypeCode": "6"
+      },
+      "name": "Kefir",
+      "category": "dairy_alternatives/yogurt",
+      "preparation": null,
+      "variety": "Fruit flavoured, low fat (0.5–1.9% milk fat)",
+      "aliases": [
+        "fruit flavored kefir"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-6995",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "6995",
+        "measureCode": "1455",
+        "expectedRawWeight": 100,
+        "measureTypeCode": "6"
+      },
+      "name": "Quark",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Fresh cheese-type yogurt, fat free, plain, unsalted",
+      "aliases": [
+        "plain fat free quark"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7743",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7743",
+        "measureCode": "196",
+        "expectedRawWeight": 30,
+        "measureTypeCode": "6"
+      },
+      "name": "Bocconcini",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [
+        "bocconcini cheese"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7744",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7744",
+        "measureCode": "196",
+        "expectedRawWeight": 30,
+        "measureTypeCode": "6"
+      },
+      "name": "Bocconcini",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Light",
+      "aliases": [
+        "light bocconcini"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7745",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7745",
+        "measureCode": "383",
+        "expectedRawWeight": 81.3,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheese Curds",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7757",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7757",
+        "measureCode": "502477",
+        "expectedRawWeight": 21.26,
+        "measureTypeCode": "6"
+      },
+      "name": "Havarti",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [
+        "havarti cheese"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7758",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7758",
+        "measureCode": "245",
+        "expectedRawWeight": 24.885,
+        "measureTypeCode": "6"
+      },
+      "name": "Havarti",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Light",
+      "aliases": [
+        "light havarti"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-19",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "19",
+        "measureCode": "1454",
+        "expectedRawWeight": 30,
+        "measureTypeCode": "6"
+      },
+      "name": "Brick Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Standard",
+      "aliases": [],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-48",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "48",
+        "measureCode": "1454",
+        "expectedRawWeight": 30,
+        "measureTypeCode": "6"
+      },
+      "name": "Tilsit",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Whole milk",
+      "aliases": [
+        "tilsit cheese"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-2406",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "2406",
+        "measureCode": "177",
+        "expectedRawWeight": 84.56,
+        "measureTypeCode": "6"
+      },
+      "name": "Parsnip",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "parsnips"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-2502",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "2502",
+        "measureCode": "1470",
+        "expectedRawWeight": 85,
+        "measureTypeCode": "6"
+      },
+      "name": "Fiddlehead Greens",
+      "category": "vegetables/leafy",
+      "preparation": null,
+      "variety": "Frozen, unprepared",
+      "aliases": [
+        "frozen fiddleheads"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-4906",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "4906",
+        "measureCode": "1470",
+        "expectedRawWeight": 85,
+        "measureTypeCode": "6"
+      },
+      "name": "Fiddlehead Greens",
+      "category": "vegetables/leafy",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "fiddlehead fern"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-2049",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "2049",
+        "measureCode": "1470",
+        "expectedRawWeight": 85,
+        "measureTypeCode": "6"
+      },
+      "name": "Celeriac",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "celery root"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-2199",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "2199",
+        "measureCode": "1470",
+        "expectedRawWeight": 85,
+        "measureTypeCode": "6"
+      },
+      "name": "Salsify",
+      "category": "vegetables/roots",
+      "preparation": "raw",
+      "variety": null,
+      "aliases": [
+        "oysterplant",
+        "vegetable oyster"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-4493",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "4493",
+        "measureCode": "1456",
+        "expectedRawWeight": 40,
+        "measureTypeCode": "6"
+      },
+      "name": "Oat Bran",
+      "category": "grains_staples/oats",
+      "preparation": null,
+      "variety": "Dry",
+      "aliases": [
+        "dry oat bran"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-4499",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "4499",
+        "measureCode": "1454",
+        "expectedRawWeight": 30,
+        "measureTypeCode": "6"
+      },
+      "name": "Rye Flour",
+      "category": "grains_staples/flour",
+      "preparation": null,
+      "variety": "Dark",
+      "aliases": [
+        "dark rye flour"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7802",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7802",
+        "measureCode": "415",
+        "expectedRawWeight": 247.2,
+        "measureTypeCode": "6"
+      },
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, fortified",
+      "aliases": [
+        "unsweetened almond milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7801",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7801",
+        "measureCode": "415",
+        "expectedRawWeight": 251.9,
+        "measureTypeCode": "6"
+      },
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, calcium-fortified, shelf-stable",
+      "aliases": [
+        "calcium fortified almond beverage"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7804",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7804",
+        "measureCode": "415",
+        "expectedRawWeight": 246.6,
+        "measureTypeCode": "6"
+      },
+      "name": "Almond Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Vanilla, unsweetened, fortified",
+      "aliases": [
+        "unsweetened vanilla almond milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7806",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7806",
+        "measureCode": "415",
+        "expectedRawWeight": 248.4,
+        "measureTypeCode": "6"
+      },
+      "name": "Coconut Beverage",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, sweetened, not fortified, shelf-stable",
+      "aliases": [
+        "coconut drinking milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7807",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7807",
+        "measureCode": "415",
+        "expectedRawWeight": 246.9,
+        "measureTypeCode": "6"
+      },
+      "name": "Hemp Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, calcium-fortified, shelf-stable",
+      "aliases": [
+        "hemp beverage"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7808",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7808",
+        "measureCode": "415",
+        "expectedRawWeight": 250.3,
+        "measureTypeCode": "6"
+      },
+      "name": "Oat and Quinoa Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Unsweetened, fortified, shelf-stable",
+      "aliases": [
+        "oat and quinoa beverage"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7810",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7810",
+        "measureCode": "415",
+        "expectedRawWeight": 262.8,
+        "measureTypeCode": "6"
+      },
+      "name": "Rice Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Vanilla, unsweetened, fortified, shelf-stable",
+      "aliases": [
+        "rice beverage"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7813",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7813",
+        "measureCode": "415",
+        "expectedRawWeight": 247.4,
+        "measureTypeCode": "6"
+      },
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, reduced fat, fortified, shelf-stable",
+      "aliases": [
+        "reduced fat fortified soy milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7814",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7814",
+        "measureCode": "415",
+        "expectedRawWeight": 251.3,
+        "measureTypeCode": "6"
+      },
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, not fortified, refrigerated",
+      "aliases": [
+        "unsweetened unfortified soy milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7812",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7812",
+        "measureCode": "415",
+        "expectedRawWeight": 249.1,
+        "measureTypeCode": "6"
+      },
+      "name": "Soy Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, reduced fat, not fortified, shelf-stable",
+      "aliases": [
+        "reduced fat unfortified soy milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7797",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7797",
+        "measureCode": "415",
+        "expectedRawWeight": 246,
+        "measureTypeCode": "6"
+      },
+      "name": "Almond and Coconut Milk",
+      "category": "dairy_alternatives/plant_alternatives",
+      "preparation": null,
+      "variety": "Plain, unsweetened, fortified, refrigerated",
+      "aliases": [
+        "almond and coconut beverage"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-72",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "72",
+        "measureCode": "415",
+        "expectedRawWeight": 257.819,
+        "measureTypeCode": "6"
+      },
+      "name": "Goat Milk",
+      "category": "dairy_alternatives/milk",
+      "preparation": null,
+      "variety": "Whole, vitamin D and folic acid added, 3.25% milk fat",
+      "aliases": [
+        "fortified whole goat milk"
+      ],
+      "portionProposal": {
+        "unit": "mL",
+        "defaultMl": 250,
+        "sourceLabel": "250 ml"
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7734",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7734",
+        "measureCode": "348",
+        "expectedRawWeight": 55.8,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Extra old",
+      "aliases": [
+        "extra old cheddar"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7735",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7735",
+        "measureCode": "348",
+        "expectedRawWeight": 55.8,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Old",
+      "aliases": [
+        "old cheddar"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7736",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7736",
+        "measureCode": "348",
+        "expectedRawWeight": 55.79,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Old, light",
+      "aliases": [
+        "old light cheddar"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7737",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7737",
+        "measureCode": "348",
+        "expectedRawWeight": 55.8,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Medium",
+      "aliases": [
+        "medium cheddar"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    },
+    {
+      "reviewKey": "cnf-7738",
+      "source": {
+        "datasetId": "ca-cnf-2026",
+        "foodCode": "7738",
+        "measureCode": "348",
+        "expectedRawWeight": 55.79,
+        "measureTypeCode": "6"
+      },
+      "name": "Cheddar Cheese",
+      "category": "dairy_alternatives/cheese",
+      "preparation": null,
+      "variety": "Medium, light",
+      "aliases": [
+        "medium light cheddar"
+      ],
+      "portionProposal": {
+        "unit": "g",
+        "factor": 1
+      },
+      "status": "pending-2026-guide-and-rights-review"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF SOURCE REVIEW PASS.** 33 tests; 5,993 source foods, 34 dictionary matches, 221,741 slots, no duplicate mapped nutrients/measures, one orphan measure held. Release guide/rights and exact candidate publication remain OPEN.
+
 > **26 NOV 2026 — CL-1D CNF GATES.** Verified acquisition, exact hash, current dictionary; require actual relational normalization, explicit duplicate/orphan review, current release guide, food-specific measure selection and existing master/runtime compiler validation before publication.
 
 > **26 NOV 2026 — CL-1D COFID REVIEW PASS.** 31 tests, 13 sheets, 2,887 rows, 106,819 slots and 687/historical preservation; all DB integrity checks verified. CNF redirect guard narrowed to official exact hostname, actual archive inspection pending. International publication/native/user migration OPEN.

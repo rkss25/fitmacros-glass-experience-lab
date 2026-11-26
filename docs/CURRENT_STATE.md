@@ -1,3 +1,5 @@
+> **26 NOV 2026 — CL-1D CNF NORMALIZATION VERIFIED.** 5,993 core-complete source foods, 5,890 positive user-defined measure foods, 33 focused tests, one orphan measure isolated. 35 exact source/measure proposals pending current guide/rights. No publication. See CL-1D evidence.
+
 > **26 NOV 2026 — CL-1D CNF ACQUISITION VERIFIED.** 5,993 foods, 565,409 nutrient observations, 29,868 measure rows; exact CNF archive checksum pinned separately. Relational normalization and exact 2026 guide inspection configured. Actual normalization and international Food publication pending; prior canonical/historical data unchanged.
 
 > **26 NOV 2026 — CL-1D COFID REVIEW VERIFIED.** Run 45869888930 passed 31 focused tests, 2,887 rows/2,886 codes, 106,819 review slots, duplicate rows quarantined, previous 687 and historical definitions unchanged. CNF redirect correction pending actual inspection. No international Foods published.

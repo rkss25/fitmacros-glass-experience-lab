@@ -37,7 +37,11 @@ def doc_evidence(z,out):
         data=z.read(name)
         r={"name":name,"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
         if not shutil.which("pdftotext"):
-            r["status"]="pdf-text-tool-unavailable"
+            # Exact embedded reference guides only, not the raw source archive.
+            # Private engineering evidence; no redistribution in the application.
+            filename="cnf-structure-guide.pdf" if "structure" in name else "cnf-users-guide.pdf"
+            (out/filename).write_bytes(data)
+            r.update(status="exact-pdf-for-review",pdfFile=filename)
             result.append(r);continue
         with tempfile.TemporaryDirectory(dir=ROOT) as td:
             p=pathlib.Path(td)/"guide.pdf";p.write_bytes(data)
