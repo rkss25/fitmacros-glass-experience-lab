@@ -40,16 +40,16 @@ const issues=validateReleaseMaster(master,masterOptions);
 if(issues.length)throw Error('Candidate master validation: '+JSON.stringify(issues));
 const records=masterRuntimeRecords(master,masterOptions);
 master.exec('vacuum');master.close();
-const version='cl1b-candidate-v1';
+const version='cl1b-candidate-v2';
 const db=buildRuntime(runtimePath,records,{mode:'curated',version});
 for(const f of selected){
  const detail=getRuntimeDetail(db,f.id);
  if(!detail||detail.name!==f.name||detail.defaultLogAmount!==f.defaultAmount||detail.measureUnit!==f.measureUnit||detail.gramsPerMl!==f.gramsPerMl||Object.keys(detail.per100).length!==37||Object.keys(units).some(k=>detail.per100[k]!==f.source.nutrients[k].amount))throw Error('Candidate round-trip mismatch '+f.id);
  for(const a of f.aliases)if(!searchRuntime(db,a,{limit:100}).rows.some(r=>r.id===f.id))throw Error('Candidate alias not retrievable '+f.id+' '+a);
 }
-const checks=['egg','eggs','banana','almonds','aubergine','brinjal','chikcen breast','rice','red delicious apple','milk','olive oil','ampalaya','kangkong','malunggay','saluyot','guyabano','jamun','urad','masoor dal','patis','shoyu','roti','tahini','fuji apple','wild atlantic salmon','zzxqnotfound'].map(query=>({query,...(()=>{const r=searchRuntime(db,query,{limit:10});return {corrected:r.corrected,results:r.rows.map(x=>({id:x.id,name:x.name,preparation:x.preparation,variety:x.variety,defaultAmount:x.default_amount}))};})()}));
+const checks=['egg','eggs','banana','almonds','aubergine','brinjal','chikcen breast','rice','red delicious apple','milk','olive oil','ampalaya','kangkong','malunggay','saluyot','guyabano','jamun','urad','masoor dal','patis','shoyu','roti','tahini','fuji apple','wild atlantic salmon','silverbeet','zzxqnotfound'].map(query=>({query,...(()=>{const r=searchRuntime(db,query,{limit:10});return {corrected:r.corrected,results:r.rows.map(x=>({id:x.id,name:x.name,preparation:x.preparation,variety:x.variety,defaultAmount:x.default_amount}))};})()}));
 if(checks.find(x=>x.query==='zzxqnotfound').results.length)throw Error('Unexpected unmatched search result');
-const requiredSearch={'egg':'Egg','eggs':'Egg','brinjal':'Eggplant','chikcen breast':'Chicken Breast','ampalaya':'Bitter Gourd','kangkong':'Water Spinach','malunggay':'Moringa Leaves','saluyot':'Jute Leaves','guyabano':'Soursop','jamun':'Java Plum','urad':'Black Gram','masoor dal':'Red Lentil','patis':'Fish Sauce','shoyu':'Soy Sauce','roti':'Roti','tahini':'Tahini','fuji apple':'Apple','wild atlantic salmon':'Salmon'};
+const requiredSearch={'egg':'Egg','eggs':'Egg','brinjal':'Eggplant','chikcen breast':'Chicken Breast','ampalaya':'Bitter Gourd','kangkong':'Water Spinach','malunggay':'Moringa Leaves','saluyot':'Jute Leaves','guyabano':'Soursop','jamun':'Java Plum','urad':'Black Gram','masoor dal':'Red Lentil','patis':'Fish Sauce','shoyu':'Soy Sauce','roti':'Roti','tahini':'Tahini','fuji apple':'Apple','wild atlantic salmon':'Salmon','silverbeet':'Swiss Chard'};
 for(const [query,name] of Object.entries(requiredSearch)){
  const check=checks.find(x=>x.query===query);
  if(check?.results[0]?.name!==name)throw Error('Curated search relevance regression '+query+': '+JSON.stringify(check));

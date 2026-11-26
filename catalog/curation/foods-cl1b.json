@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batch": "cl1b-reviewed-ingredient-expansion-v1",
+  "batch": "cl1b-reviewed-ingredient-expansion-v2",
   "selectionFormat": "locked-record-portion-v1",
   "status": "explicit source-inventory reviewed proposals; actual compilation required",
   "evidenceRun": 45834170500,
@@ -2353,7 +2353,8 @@
       "category": "vegetables/leafy",
       "preparation": "raw",
       "aliases": [
-        "chard"
+        "chard",
+        "silverbeet"
       ],
       "source": {
         "datasetId": "usda-sr-2018-04",

@@ -33,7 +33,7 @@ jobs:
         run: node scripts/catalog/legacy-probe.mjs
       - name: Build and benchmark SQLite query prototype with real-source relevance gate
         run: node scripts/catalog/probe-runtime.mjs
-      - name: Compile expanded CL-1B Foods with baseline preservation gate
+      - name: Compile expanded CL-1B Foods with regional alias and baseline preservation gates
         run: node scripts/catalog/build-curated-foods.mjs
       - name: Save acquisition evidence
         if: always()
