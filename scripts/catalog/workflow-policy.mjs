@@ -4,7 +4,7 @@ import {existsSync,readFileSync,readdirSync} from 'node:fs';
 const folder='.github/workflows';
 const name='curated-catalog-acquisition.yml';
 // Any modification to the approved workflow requires deliberate review of the runner/cost policy.
-const approved='c2083575443da74da99ddbd31da4074cbd269ab7';
+const approved='8682bb82ce0289762fa756b6d82c10a021d6f010';
 export function catalogWorkflowIssues({exists=existsSync,read=p=>readFileSync(p,'utf8'),list=p=>readdirSync(p)}={}){
  if(!exists(folder))return [];
  const entries=list(folder);

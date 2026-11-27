@@ -2,7 +2,8 @@
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {units} from './master.mjs';
-import {normalizeText,tokens,deletionKeys,searchRequest,queryParameters,typoMatch,gtin,SEARCH_SQL,DETAIL_SQL,LEGACY_SQL,BARCODE_SQL,SUMMARY} from './runtime-query.mjs';
+import {normalizeText,searchKey,searchTokens,deletionKeys,searchRequest,queryParameters,typoMatch,gtin,SEARCH_SQL,DETAIL_SQL,LEGACY_SQL,BARCODE_SQL,SUMMARY} from './runtime-query.mjs';
+import {foodRank} from './canonical-presentation.mjs';
 const keys=Object.keys(units);
 const byText=(a,b)=>a<b?-1:a>b?1:0;
 const schema=readFileSync(new URL('../../catalog/runtime-schema.sql',import.meta.url),'utf8');
@@ -11,11 +12,11 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
  if(clean&&(compatibilityFoods.length||historicalCollisions.length||records.some(r=>r.legacyIds?.length)))throw Error('Clean catalog cannot contain legacy definitions or aliases');
  const db=new DatabaseSync(path);
  try{
- db.exec(clean?schema.replace(/create table compatibility_foods\([^\n]+\n/,'').replace(/create table legacy_ids\([^\n]+\n/,'').replace('pragma user_version=3','pragma user_version=4'):schema);
+ db.exec(clean?schema.replace(/create table compatibility_foods\([^\n]+\n/,'').replace(/create table legacy_ids\([^\n]+\n/,'').replace('pragma user_version=3','pragma user_version=5'):schema);
  db.exec('create table profiles(item_id integer primary key references items(row_id),'+keys.map(k=>k+' real check('+k+'>=0 and '+k+'<1e308)').join(',')+') strict');
  const meta=db.prepare('insert into catalog_meta values (?,?)');
  for(const [k,v] of Object.entries({mode,version,nutrientBasis:'per100g',nutrientCount:String(keys.length)}))meta.run(k,v);
- const item=db.prepare('insert into items values ('+Array(17).fill('?').join(',')+')');
+ const item=db.prepare('insert into items values ('+Array(19).fill('?').join(',')+')');
  const profile=db.prepare('insert into profiles values ('+Array(keys.length+1).fill('?').join(',')+')');
  const alias=db.prepare('insert into aliases values (?,?,?,?)');
  const fts=db.prepare('insert into item_search(rowid,name,aliases,attributes) values (?,?,?,?)');
@@ -40,19 +41,19 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
   if(mode==='curated'&&['calories','protein','carbohydrates','total_fat'].some(k=>r.per100[k]===null))throw Error('Incomplete core: '+r.id);
   identifiers.set(r.id,rowId);
   const attributes=[r.preparation,r.variety,r.component,r.fatContent,r.brand].filter(Boolean).join(' ');
-  item.run(rowId,r.id,r.kind,r.name,normalizeText(r.name),r.category??null,r.preparation??null,r.variety??null,r.component??null,r.fatContent??null,r.brand??null,r.defaultAmount??null,r.measureUnit??null,r.gramsPerMl??null,r.quantityGrams??null,r.sourceLabel,r.sourceUrl);
+  item.run(rowId,r.id,r.kind,r.name,searchKey(r.name),r.category??null,r.preparation??null,r.variety??null,r.component??null,r.fatContent??null,r.brand??null,r.defaultAmount??null,r.measureUnit??null,r.gramsPerMl??null,r.quantityGrams??null,r.sourceLabel,r.sourceUrl,...foodRank(r));
   profile.run(rowId,...keys.map(k=>r.per100[k]));
   if(r.recipe!=null){if(r.kind!=='recipe'||typeof r.recipe!=='object'||!r.recipe.method)throw Error('Invalid recipe metadata '+r.id);recipe.run(rowId,JSON.stringify(r.recipe));}
   else if(mode==='curated'&&r.kind==='recipe')throw Error('Missing curated recipe metadata '+r.id);
   const aliasRows=[...(r.aliases??[])].sort((a,b)=>byText(normalizeText(a.alias),normalizeText(b.alias))||byText(a.locale??'',b.locale??'')||byText(a.alias,b.alias));
   const aliasKeys=new Set();
   for(const a of aliasRows){
-   const key=normalizeText(a.alias),locale=a.locale??'',identity=JSON.stringify([key,locale]);
+   const key=searchKey(a.alias),locale=a.locale??'',identity=JSON.stringify([key,locale]);
    if(!key||aliasKeys.has(identity))continue;aliasKeys.add(identity);alias.run(rowId,key,a.alias,locale);
   }
-  const aliasText=aliasRows.map(a=>normalizeText(a.alias)).join(' ');
-  fts.run(rowId,normalizeText(r.name),aliasText,normalizeText(attributes));
-  for(const t of tokens([r.name,aliasText,attributes].join(' ')))if(deletionKeys(t).length)allTerms.add(t);
+  const aliasText=aliasRows.map(a=>searchKey(a.alias)).join(' ');
+  fts.run(rowId,searchKey(r.name),aliasText,searchKey(attributes));
+  for(const t of searchTokens([r.name,aliasText,attributes].join(' ')))if(deletionKeys(t).length)allTerms.add(t);
   for(const code of [...(r.barcodes??[])].sort()){const normalized=gtin(code);if(!normalized)throw Error('Invalid GTIN: '+code);bar.run(normalized,rowId);}
  }
  for(const r of rows){
@@ -65,7 +66,7 @@ export function buildRuntime(path,records,{mode='probe',version='cl0b-probe',com
   }
  }
  for(const [key,ids] of Object.entries(searchPriorities).sort(([a],[b])=>byText(a,b))){
-  if(key!==normalizeText(key)||!key||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error('Invalid search priority '+key);
+  if(key!==searchKey(key)||!key||!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length)throw Error('Invalid search priority '+key);
   for(const [position,id] of ids.entries()){
    const rowId=identifiers.get(id);if(rowId===undefined)throw Error('Unknown priority ID '+id);
    if(!db.prepare('select rowid from item_search where item_search match ? and rowid=?').get(searchRequest(key).match,rowId))throw Error('Priority is not a matching search candidate '+id);
@@ -97,12 +98,12 @@ export function searchRuntime(db,input,options={}){
 }
 // Exact historical definition only. Caller must know the previous catalog generation; no implicit canonical fallback.
 export function getHistoricalRuntimeDetail(db,id){
- if(db.prepare('pragma user_version').get().user_version===4)return null;
+ if(db.prepare('pragma user_version').get().user_version===5)return null;
  const old=db.prepare('select food_json from compatibility_foods where id=?').get(id);return old?JSON.parse(old.food_json):null;
 }
 export function getRuntimeDetail(db,id){
  const direct=db.prepare(DETAIL_SQL).get(id);
- if(!direct&&db.prepare('pragma user_version').get().user_version===4)return null;
+ if(!direct&&db.prepare('pragma user_version').get().user_version===5)return null;
  const resolved=direct??(()=>{const x=db.prepare(LEGACY_SQL).get(id);return x?db.prepare(DETAIL_SQL).get(x.id):undefined;})();
  if(!resolved)return getHistoricalRuntimeDetail(db,id);
  const r=resolved;
@@ -112,5 +113,5 @@ export function getRuntimeDetail(db,id){
 export function findRuntimeBarcode(db,value){const normalized=gtin(value);if(!normalized)return null;const hit=db.prepare(BARCODE_SQL).get(normalized);return hit?getRuntimeDetail(db,hit.id):null;}
 export function queryPlan(db,input){
  const r=searchRequest(input);
- return {search:db.prepare('explain query plan '+SEARCH_SQL).all(...queryParameters(r)).map(x=>x.detail),detail:db.prepare('explain query plan '+DETAIL_SQL).all('x').map(x=>x.detail),barcode:db.prepare('explain query plan '+BARCODE_SQL).all('00016000275263').map(x=>x.detail),...(db.prepare('pragma user_version').get().user_version===4?{}:{legacy:db.prepare('explain query plan '+LEGACY_SQL).all('x').map(x=>x.detail)})};
+ return {search:db.prepare('explain query plan '+SEARCH_SQL).all(...queryParameters(r)).map(x=>x.detail),detail:db.prepare('explain query plan '+DETAIL_SQL).all('x').map(x=>x.detail),barcode:db.prepare('explain query plan '+BARCODE_SQL).all('00016000275263').map(x=>x.detail),...(db.prepare('pragma user_version').get().user_version===5?{}:{legacy:db.prepare('explain query plan '+LEGACY_SQL).all('x').map(x=>x.detail)})};
 }

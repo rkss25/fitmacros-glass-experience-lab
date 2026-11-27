@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {units} from '../scripts/catalog/master.mjs';
 import {buildRuntime,searchRuntime,getRuntimeDetail,getHistoricalRuntimeDetail,findRuntimeBarcode,queryPlan} from '../scripts/catalog/runtime.mjs';
+import {canonicalPresentation} from '../scripts/catalog/canonical-presentation.mjs';
 import {gtin,searchRequest,oneEdit} from '../scripts/catalog/runtime-query.mjs';
 const per100=Object.fromEntries(Object.keys(units).map(k=>[k,null]));Object.assign(per100,{calories:100,protein:5,carbohydrates:2,total_fat:8,water:0});
 const base={kind:'food',category:'eggs',sourceLabel:'Fixture only',sourceUrl:'https://example.invalid/fixture',defaultAmount:50,measureUnit:'g',per100};
@@ -88,7 +89,7 @@ test('clean runtime removes compatibility and legacy tables and fails closed on 
  const cleanRecords=records.map(({legacyIds,...r})=>r);
  const db=buildRuntime(':memory:',cleanRecords,{clean:true});
  try{
-  assert.equal(db.prepare('pragma user_version').get().user_version,4);
+  assert.equal(db.prepare('pragma user_version').get().user_version,5);
   assert.equal(db.prepare("select count(*) n from sqlite_schema where name in ('compatibility_foods','legacy_ids')").get().n,0);
   assert.equal(getRuntimeDetail(db,'old-egg'),null);
   assert.equal(getHistoricalRuntimeDetail(db,'fixture-egg-raw'),null);
@@ -99,4 +100,35 @@ test('clean runtime removes compatibility and legacy tables and fails closed on 
  }finally{db.close();}
  assert.throws(()=>buildRuntime(':memory:',records,{clean:true}),/Clean catalog cannot contain legacy/);
  assert.throws(()=>buildRuntime(':memory:',cleanRecords,{clean:true,compatibilityFoods:[{id:'retired'}]}),/Clean catalog cannot contain legacy/);
+});
+
+test('global canonical projection separates source qualifiers, raw whole wins, reordered explicit preparation wins',()=>{
+ const rows=[
+ {...base,id:'basic',name:'Potato',preparation:'raw',component:'Flesh and skin',category:'vegetables/tubers'},
+ {...base,id:'part',name:'Potatoes (Skin Only, Raw)',preparation:'raw',category:'vegetables/tubers'},
+ {...base,id:'russet',name:'Potatoes (Russet, without Skin, Raw)',preparation:'raw',category:'vegetables/tubers'},
+ {...base,id:'canned',name:'Potatoes (Canned, Drained Solids)',category:'vegetables/tubers'},
+ {...base,id:'cooked',name:'Potatoes (Boiled, Flesh, without Salt)',preparation:'cooked',category:'vegetables/tubers'},
+ {...base,id:'brand',name:'Brand Potato',brand:'Brand'},
+ {...base,id:'boil',kind:'recipe',name:'Potato, boiled, from fresh, peel not eaten, no added fat'},
+ {...base,id:'mash',kind:'recipe',name:'Potato, mashed, from fresh, made with whole milk'},
+ {...base,id:'meal',kind:'meal',name:'Whole Potato and Chicken'},
+ {...base,id:'bread',name:'Whole Wheat Bread',category:'grains_staples/bread'},
+ {...base,id:'carrot',name:'Carrots (Raw)',preparation:'raw',category:'vegetables/roots'},
+ {...base,id:'carrot-frozen',name:'Carrots (Frozen, Unprepared)',category:'vegetables/roots'},
+ ].map(canonicalPresentation);
+ assert.equal(rows.find(r=>r.id==='russet').name,'Potato');
+ assert.equal(rows.find(r=>r.id==='russet').preparation,'raw');
+ assert.match(rows.find(r=>r.id==='russet').variety,/Russet/);
+ assert.equal(rows.find(r=>r.id==='bread').name,'Whole Wheat Bread');
+ const db=buildRuntime(':memory:',rows,{clean:true});
+ try{
+  for(const q of ['potato','potatoes','whole potato','potato whole','raw potato','potato raw','uncooked potato'])assert.equal(searchRuntime(db,q).rows[0]?.id,'basic',q);
+  for(const q of ['russet potato','potato russet'])assert.equal(searchRuntime(db,q).rows[0]?.id,'russet',q);
+  for(const q of ['boiled potato','potato boiled'])assert.equal(searchRuntime(db,q).rows[0]?.id,'boil',q);
+  for(const q of ['mashed potato','potato mashed'])assert.equal(searchRuntime(db,q).rows[0]?.id,'mash',q);
+  assert.equal(searchRuntime(db,'carrots').rows[0]?.id,'carrot');
+  assert.equal(searchRuntime(db,'frozen carrot').rows[0]?.id,'carrot-frozen');
+  assert.equal(searchRuntime(db,'whole wheat bread').rows[0]?.id,'bread');
+ }finally{db.close();}
 });

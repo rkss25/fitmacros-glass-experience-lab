@@ -9,6 +9,7 @@ create table items(
  component text, fat_content text, brand text,
  default_amount real, measure_unit text check(measure_unit in ('g','mL')),
  grams_per_ml real, quantity_grams real, source_label text not null, source_url text not null,
+ form_rank integer not null check(form_rank>=0), variant_rank integer not null check(variant_rank>=0),
  check((default_amount is null and measure_unit is null and grams_per_ml is null) or
  (default_amount is not null and default_amount>0 and measure_unit is not null and
  ((measure_unit='g' and grams_per_ml is null and default_amount<=5000) or
