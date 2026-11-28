@@ -4,7 +4,7 @@
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {normalizeText,searchRequest} from './runtime-query.mjs';
+import {normalizeText,tokens} from './runtime-query.mjs';
 import {sourceKey} from './curate-foods.mjs';
 
 const strip=s=>String(s??'').replace(/\s*\(includes foods for usda.s food distribution program\)/gi,'').replace(/\s+/g,' ').trim();
@@ -13,7 +13,8 @@ const code=s=>String(s??'').replace(/^0+/,'');
 const positive=x=>Number.isFinite(x)&&x>0;
 const title=s=>strip(s).toLowerCase().replace(/(^|[\s(/-])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase()).replace(/\b(And|Or|With|Without|Of|In|To|From|For)\b/g,x=>x.toLowerCase()).replace(/^(.)/,x=>x.toUpperCase());
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,24);
-const nameValid=s=>{try{return !!s&&s.length<=110&&searchRequest(s).words.length<=12;}catch{return false;}};
+// Frozen selection eligibility is independent of runtime search inflection.
+const nameValid=s=>!!s&&s.length<=110&&normalizeText(s).length<=160&&tokens(s).length<=12;
 const invalid=/\b(?:nfs|ns as to|not specified|unspecified|baby|toddler|infant|formula|supplement|industrial|institutional|school|survey|composite|sample|brand unknown|not further specified|not applicable|dry, yields|quantity not|amount not|restaurant|fast food|frozen dinner|frozen meal|diet frozen|meal replacement|meal kit)\b/i;
 const clutter=/\b(?:artificial flavor|with added ascorbic acid|fortified with vitamin|fortified with calcium|with added vitamins|with added calcium|vitamin [a-z] added|reconstituted|not reconstituted|dehydrated, prepared|as purchased|as packaged|from frozen, ready|ready-to-heat|ready to heat|from mix|from refrigerated dough|cooked, ns|fat added, ns|dry, yields|part not specified)\b/i;
 const brandNoise=/\b(?:kraft|oscar mayer|hormel|pillsbury|nestle|nestlé|quaker|nabisco|campbell|pepperidge farm|uncle ben|general mills|kellogg|cheerios|vitasoy|mori-nu|nasoya|dole|del monte|kroger|walmart|trader joe|mcdonald|burger king|tyson|perdue|jimmy dean|hillshire|boar.s head|goldfish|nature valley|goya|glutino|bolthouse|naked juice|ocean spray|minute maid|tropicana|yoplait|stonyfield|chobani|fage|oatly|alpro|starbucks|red bull|coca cola|pepsi|weight watchers|lean cuisine|healthy choice|smart ones|unilever|kashi|schiff)\b/i;

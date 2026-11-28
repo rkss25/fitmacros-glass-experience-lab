@@ -143,3 +143,14 @@ test('whole-form query inherits staple preference only for matching candidates; 
  const db=buildRuntime(':memory:',rows,{clean:true,searchPriorities:{milk:['cow']}});
  try{assert.equal(searchRuntime(db,'whole milk').rows[0].id,'cow');assert.equal(searchRuntime(db,'sheep milk').rows[0].id,'sheep');assert.equal(searchRuntime(db,'potato boiled').rows[0].id,'potato');}finally{db.close();}
 });
+
+test('ordinary raw meat precedes isolated organ, skin and cured variants; explicit component remains searchable',()=>{
+ const rows=[
+ {...base,id:'whole',name:'Chicken (Broilers or Fryers, Meat and Skin, Raw)',category:'meat_poultry/chicken',preparation:'raw'},
+ {...base,id:'skin',name:'Chicken (Skin (Drumsticks and Thighs), Raw)',category:'meat_poultry/chicken',preparation:'raw'},
+ {...base,id:'organ',name:'Chicken (Gizzard, Raw)',category:'meat_poultry/chicken',preparation:'raw'},
+ {...base,id:'p',name:'Potato',category:'vegetables/tubers',preparation:'raw',component:'Flesh and skin'},
+ {...base,id:'ps',name:'Potato',category:'vegetables/tubers',preparation:'raw',variety:'Skin'},
+ ].map(canonicalPresentation);
+ const db=buildRuntime(':memory:',rows,{clean:true});try{for(const q of ['chicken','raw chicken'])assert.equal(searchRuntime(db,q).rows[0].id,'whole');assert.equal(searchRuntime(db,'chicken gizzard').rows[0].id,'organ');assert.equal(searchRuntime(db,'potato skin').rows[0].id,'ps');assert.equal(searchRuntime(db,'potato').rows[0].id,'p');}finally{db.close();}
+});

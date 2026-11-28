@@ -115,12 +115,18 @@ if(!checks.find(x=>x.query==='chikcen breast').corrected)throw Error('Typo fallb
 // Enforce rank and explicit intent on the compiled source-backed database.
 const expectedBasic={'potato':'fm_food_000030','potatoes':'fm_food_000030','potato whole':'fm_food_000030','whole potato':'fm_food_000030','raw potato':'fm_food_000030','potato raw':'fm_food_000030','uncooked potato':'fm_food_000030','potato uncooked':'fm_food_000030','egg':'fitmacros-egg-raw','eggs':'fitmacros-egg-raw','raw egg':'fitmacros-egg-raw','chicken breast':'fm_food_000050','breast chicken':'fm_food_000050','raw chicken breast':'fm_food_000050','apple':'fm_food_000005','banana':'fm_food_000001','carrot':'fm_food_000028','tomato':'fm_food_000043','rice':'fm_food_000069','milk':'fm_food_000105','whole milk':'fm_food_000105'};
 const intentChecks=[];
+if(entityCount!==8923||createHash('sha256').update(JSON.stringify([...activeIds].sort())).digest('hex')!=='f1a14260ea37302cbd645c0531da685ec78db7fdb4225c10bc1ae3006caf463e')throw Error('Corrective scope changed the frozen v1 identity set: '+entityCount);
+for(const query of ['chicken','raw chicken','beef','raw beef','pork','turkey']){
+ const result=searchRuntime(db,query,{limit:10}),first=result.rows[0];
+ intentChecks.push({query,expected:'raw ordinary meat, not isolated organ/skin/fat',top:result.rows.slice(0,5)});
+ if(!first||first.kind!=='food'||first.brand||first.preparation!=='raw'||/\b(?:spleen|pancreas|gizzard|brains?|liver|kidney|separable fat|backfat|mechanically deboned|skin only)\b|(?:^|·)\s*skin\s*\(/i.test([first.variety,first.component].join(' ')))throw Error('Basic meat rank regression '+query+' '+JSON.stringify(result.rows.slice(0,3)));
+}
 for(const [query,id] of Object.entries(expectedBasic)){
  const result=searchRuntime(db,query,{limit:10});
  intentChecks.push({query,expected:id,top:result.rows.slice(0,5)});
  if(result.rows[0]?.id!==id)throw Error('Canonical basic rank regression '+query+' '+JSON.stringify(result.rows.slice(0,3)));
 }
-for(const [query,expect] of Object.entries({'russet potato':{kind:'food',name:'Potato',attr:'russet'},'potato russet':{kind:'food',name:'Potato',attr:'russet'},'boiled potato':{kind:'recipe',name:'Boiled Potato'},'potato boiled':{kind:'recipe',name:'Boiled Potato'},'mashed potato':{kind:'recipe',name:'Mashed Potato'},'potato mashed':{kind:'recipe',name:'Mashed Potato'},'grilled chicken breast':{kind:'recipe',name:'Grilled Chicken Breast'},'black rice':{kind:'food',name:'Rice',attr:'black'}})){
+for(const [query,expect] of Object.entries({'potato skin':{kind:'food',name:'Potato',attr:'skin'},'russet potato':{kind:'food',name:'Potato',attr:'russet'},'potato russet':{kind:'food',name:'Potato',attr:'russet'},'boiled potato':{kind:'recipe',name:'Boiled Potato'},'potato boiled':{kind:'recipe',name:'Boiled Potato'},'mashed potato':{kind:'recipe',name:'Mashed Potato'},'potato mashed':{kind:'recipe',name:'Mashed Potato'},'grilled chicken breast':{kind:'recipe',name:'Grilled Chicken Breast'},'black rice':{kind:'food',name:'Rice',attr:'black'}})){
  const result=searchRuntime(db,query,{limit:10}),first=result.rows[0];
  intentChecks.push({query,expected:expect,top:result.rows.slice(0,5)});
  if(!first||first.kind!==expect.kind||first.name!==expect.name||expect.attr&&!String(first.variety??'').toLowerCase().includes(expect.attr))throw Error('Canonical explicit intent regression '+query+' '+JSON.stringify(result.rows.slice(0,3)));

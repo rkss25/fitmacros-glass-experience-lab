@@ -24,8 +24,8 @@ function unpack(name){
 }
 const wholeEvidence=/\b(?:flesh and skin|with skin|skin on|unpeeled|whole)\b/i;
 const partOnly=/^(?:skin|skin only|peel|flesh|flesh only|external fat|seam fat|fat|seeds only|kernels only|yolk|white|pulp)$/i;
-const altered=/\b(?:frozen|canned|dried|dehydrated|pickled|smoked|fermented|parboiled|instant|roasted|toasted|salted|sprouted|blanched|boiled|baked|fried|steamed|grilled|cooked|mashed|poached|braised|stewed|microwaved)\b/i;
-const partWords=/\b(?:skin only|peel only|external fat|seam fat|intermuscular fat|fat only|brain|lungs|kidney|liver|tongue|tripe|heart|giblets|feet|head|bones|skin, raw)\b/i;
+const altered=/\b(?:frozen|canned|dried|dehydrated|pickled|smoked|fermented|parboiled|instant|roasted|toasted|salted|sprouted|blanched|boiled|baked|fried|steamed|grilled|cooked|mashed|poached|braised|stewed|microwaved|cured)\b/i;
+const partWords=/\b(?:skin only|peel only|external fat|seam fat|intermuscular fat|fat only|separable fat|subcutaneous fat|backfat|brains?|lungs?|kidneys?|liver|tongue|tripe|heart|giblets?|gizzards?|feet|heads?|bones|skin, raw|spleen|pancreas|intestines?|chitterlings|sweetbreads?|mechanically deboned)\b/i;
 const standard=/^(?:whole|flesh and skin|with skin|skin on|unpeeled|boneless skinless|skinless boneless|boneless|red ripe|plain|regular)$/;
 const standardQualifier=x=>standard.test(normalizeText(x));
 const rawFamily=/^(?:fruits|vegetables|meat_poultry|fish_seafood|eggs|grains_staples|legumes|nuts_seeds)(?:\/|$)/;
@@ -70,6 +70,12 @@ export function canonicalPresentation(input){
   }
   if(whole){alias(r,r.name+' whole');alias(r,'whole '+r.name);}
   if(r.preparation==='raw'){alias(r,r.name+' raw');alias(r,'raw '+r.name);alias(r,r.name+' uncooked');}
+  for(const descriptor of [r.variety,r.component].flatMap(v=>String(v??'').split(/[,·]/)).map(compact)){
+   if(/^(?:skin|skin only|peel|yolk|white|liver|heart|kidney|gizzard|spleen|pancreas|tripe|tongue|brain)$/i.test(descriptor)){
+    if(/^white$/i.test(descriptor)&&!/^eggs(?:\/|$)/.test(r.category??''))continue;
+    const term=descriptor.replace(/ only$/i,'');alias(r,r.name+' '+term);alias(r,term+' '+r.name);
+   }
+  }
   if(/\b(?:without skin|skinless|peeled)\b/i.test(attrs)&&/^(?:fruits|vegetables)\//.test(r.category??'')){alias(r,r.name+' peeled');alias(r,'peeled '+r.name);}
  }else if(r.kind==='recipe'){
   let [base,...q]=unpack(old);
@@ -112,6 +118,12 @@ export function foodRank(r){
  let variant=descriptors.filter(x=>!standardQualifier(x)).length;
  if(descriptors.some(x=>partOnly.test(x)&&(!/^(?:white|yolk)$/i.test(x)||/^eggs(?:\/|$)/.test(r.category??'')))||partWords.test(a))variant+=20;
  if(/^vegetables\//.test(r.category??'')&&/\bred\s*[,·]?\s*ripe\b/i.test(a))variant=Math.max(0,variant-2);
+ if(/^meat_poultry\//.test(r.category??'')){
+  if(descriptors.some(x=>/^skin(?:\s*\(|\s+from\b|$)/i.test(x)))variant+=20;
+  if(/\b(?:added solution|stewing|capons?|cornish game hens|wild|light meat|dark meat)\b/i.test(a))variant+=4;
+  if(/\bwhole\b/i.test(a)&&/\bmeat and skin\b/i.test(a)&&!partWords.test(a))variant=Math.max(0,variant-1);
+ }
+ if(/^(?:bread|yogurt)$/i.test(r.name)&&/^(?:white wheat|plain)$/i.test(r.variety??'')&&!/\b(?:nonfat|skim|low fat)\b/i.test(a))variant=Math.max(0,variant-1);
  if(/\b(?:peeled|without skin|skinless|blanched)\b/i.test(a)&&/^(?:fruits|vegetables)\//.test(r.category??''))variant+=5;
  if(/\b(?:overripe|immature|green unripe|unripe|sprouted|imported|marble score|trim)\b/i.test(a))variant+=4;
  if(/(?:^|,|\s)raw(?:$|,|\s)/i.test(r.name)&&p!=='raw')variant+=1;
