@@ -110,7 +110,8 @@ export function foodRank(r){
  if(!p&&rawFamily.test(r.category??'')&&!altered.test(a)&&!/^(?:bread|flour|oil|butter|paste|sauce|powder|bran|meal|noodle|pasta|cheese|yogurt)$/i.test(r.name.split(' ').at(-1)??''))form=Math.max(form,1);
  const descriptors=[r.variety,r.component,r.fatContent].flatMap(v=>String(v??'').split(/[,·]/)).map(compact).filter(Boolean);
  let variant=descriptors.filter(x=>!standardQualifier(x)).length;
- if(descriptors.some(x=>partOnly.test(x))||partWords.test(a))variant+=20;
+ if(descriptors.some(x=>partOnly.test(x)&&(!/^(?:white|yolk)$/i.test(x)||/^eggs(?:\/|$)/.test(r.category??'')))||partWords.test(a))variant+=20;
+ if(/^vegetables\//.test(r.category??'')&&/\bred\s*[,·]?\s*ripe\b/i.test(a))variant=Math.max(0,variant-2);
  if(/\b(?:peeled|without skin|skinless|blanched)\b/i.test(a)&&/^(?:fruits|vegetables)\//.test(r.category??''))variant+=5;
  if(/\b(?:overripe|immature|green unripe|unripe|sprouted|imported|marble score|trim)\b/i.test(a))variant+=4;
  if(/(?:^|,|\s)raw(?:$|,|\s)/i.test(r.name)&&p!=='raw')variant+=1;

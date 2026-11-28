@@ -132,3 +132,14 @@ test('global canonical projection separates source qualifiers, raw whole wins, r
   assert.equal(searchRuntime(db,'whole wheat bread').rows[0]?.id,'bread');
  }finally{db.close();}
 });
+
+test('whole-form query inherits staple preference only for matching candidates; reordered cooking prefers shorter exact dish identity',()=>{
+ const rows=[
+ {...base,id:'cow',name:'Milk',category:'dairy_alternatives/milk',fatContent:'3.25% milkfat',aliases:[{alias:'whole milk'}]},
+ {...base,id:'sheep',name:'Milk',category:'dairy_alternatives/milk',variety:'Sheep',component:'Whole',aliases:[{alias:'whole milk'}]},
+ {...base,id:'potato',name:'Boiled Potato',kind:'recipe',preparation:'boiled'},
+ {...base,id:'sweet',name:'Boiled Sweet Potato',kind:'recipe',preparation:'boiled'},
+ ].map(canonicalPresentation);
+ const db=buildRuntime(':memory:',rows,{clean:true,searchPriorities:{milk:['cow']}});
+ try{assert.equal(searchRuntime(db,'whole milk').rows[0].id,'cow');assert.equal(searchRuntime(db,'sheep milk').rows[0].id,'sheep');assert.equal(searchRuntime(db,'potato boiled').rows[0].id,'potato');}finally{db.close();}
+});

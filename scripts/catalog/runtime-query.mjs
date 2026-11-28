@@ -36,6 +36,7 @@ export const SEARCH_SQL=`select ${SUMMARY} from item_search
  case when ?=1 then i.form_rank else 0 end,
  coalesce((select sp.position from search_priority sp where sp.query_key=? and sp.item_id=i.row_id),2147483647),
  case when ?=1 then i.variant_rank else 0 end,
+ case when ?=1 then length(i.name_key)-length(replace(i.name_key,' ','')) else 0 end,
  bm25(item_search,8.0,5.0,2.0),i.name_key,i.id limit ? offset ?`;
 export const DETAIL_SQL='select i.*,p.* from items i join profiles p on p.item_id=i.row_id where i.id=?';
 export const LEGACY_SQL='select i.id from legacy_ids l join items i on i.row_id=l.item_id where l.legacy_id=?';
@@ -53,7 +54,7 @@ export function oneEdit(a,b){
  if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);return diff.length===1||diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]];}
  const [long,short]=a.length>b.length?[a,b]:[b,a];let i=0;while(i<short.length&&long[i]===short[i])i++;return long.slice(i+1)===short.slice(i);
 }
-export function queryParameters(r,match=r.match){return [match,r.kind,r.kind,r.key,r.key,match===r.match?r.exactMatch:match.replaceAll('"*','"'),r.explicitCooking?1:0,r.explicitCooking?1:0,'name : ('+(match===r.match?r.exactMatch:match.replaceAll('"*','"'))+')',r.root,r.root+' %',r.explicitCooking?1:0,r.rawPriority,r.key,r.rawPriority,r.limit,r.offset];}
+export function queryParameters(r,match=r.match){return [match,r.kind,r.kind,r.key,r.key,match===r.match?r.exactMatch:match.replaceAll('"*','"'),r.explicitCooking?1:0,r.explicitCooking?1:0,'name : ('+(match===r.match?r.exactMatch:match.replaceAll('"*','"'))+')',r.root,r.root+' %',r.explicitCooking?1:0,r.rawPriority,r.rawPriority?r.root:r.key,r.rawPriority,r.explicitCooking?1:0,r.limit,r.offset];}
 // Bounded typo suggestions only after an empty primary result; never alter a valid exact search.
 export function typoMatch(r,lookup){
  const groups=[];
