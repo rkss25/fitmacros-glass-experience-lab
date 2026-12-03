@@ -1,10 +1,11 @@
 import React from 'react';
-import {Text,View,type ViewStyle} from 'react-native';
+import {Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import type {NutrientKey} from '../domain/types';
 import {gramsToMeasured} from '../domain/servingAmount';
 import {displayNumber} from './metricMath';
 import {MetricGlyph} from './MetricGlyph';
 import {NutrientStrip} from './NutrientIcons';
+import {compactTextLineLimit} from './compactTextLineLimit';
 import {colors,metricColor} from './tokens';
 
 /** Shared row geometry. The Logs Pressable and Log Food selection Pressable
@@ -31,11 +32,12 @@ export function FoodEntryContent({name,grams,measureUnit='g',gramsPerMl,nutrient
  name:string;grams:number;measureUnit?:'g'|'mL';gramsPerMl?:number;
  nutrients:Partial<Record<NutrientKey,number|null>>;
 }){
+ const {fontScale}=useWindowDimensions();
  const measured=gramsToMeasured(grams,measureUnit,gramsPerMl);
  const amount=Number.isFinite(measured)?measured:grams;
  const unit=Number.isFinite(measured)?(measureUnit==='mL'?'ml':'g'):'g';
  return <View style={{gap:5,minWidth:0}}>
-  <Text selectable={false} numberOfLines={2}
+  <Text selectable={false} numberOfLines={compactTextLineLimit(fontScale,2)}
    style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{name}</Text>
   <NutrientStrip compact nutrients={nutrients} leading={
    <View accessible accessibilityLabel={'Amount: '+displayNumber(amount)+' '+unit}

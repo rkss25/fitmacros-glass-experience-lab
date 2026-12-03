@@ -1,10 +1,11 @@
 import React from 'react';
-import {Text,View,type ViewStyle} from 'react-native';
+import {Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {ChevronRight,Search,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
 import {cardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
 import {useAppearance} from './appearance';
 import {groupedRowLabel} from './groupedRowLabel';
+import {compactTextLineLimit} from './compactTextLineLimit';
 
 /** Canonical grouped silhouette and separators for Library, Settings and
  * manager-style lists. Page-menu rows use one shared minimum geometry;
@@ -49,12 +50,14 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
  onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;manager?:boolean;
 }){
+ const {fontScale}=useWindowDimensions();
+ const lineLimit=compactTextLineLimit(fontScale,1);
  return <MatteAction grouped label={groupedRowLabel(label,subtitle)} kind="row" feedback="darken"
   testID={testID} onPress={onPress} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {Icon&&<Icon size={groupedMenuRow.iconSize} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:groupedMenuRow.labelGap}}>
-   <Text numberOfLines={1} style={{...(manager?managerMenuRow.label:textRoles.pageRowLabel),color:colors.ink}}>{label}</Text>
-   {!!subtitle&&<Text numberOfLines={1} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
+   <Text numberOfLines={lineLimit} style={{...(manager?managerMenuRow.label:textRoles.pageRowLabel),color:colors.ink}}>{label}</Text>
+   {!!subtitle&&<Text numberOfLines={lineLimit} style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{subtitle}</Text>}
   </View>
   {trailing===undefined?
    <ChevronRight size={19} color={colors.ink} opacity={.9}/>:
