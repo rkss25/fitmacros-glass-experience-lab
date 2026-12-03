@@ -14,8 +14,8 @@ test('Native FixedModal shares Logs top glass only after scrolling; never render
  assert.match(native,/glassHeight=\{headerHeight\}/);
  assert.match(native,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
  assert.match(native,/scrollHeaderGeometry\(headerHeight,spacing\.base\)/);
- assert.match(native,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
- assert.match(native,/scrollSession\.current\+=1/);
+ assert.match(native,/key=\{scrollSession\} ref=\{scrollRef\}/);
+ assert.match(native,/if\(presentation\.visible!==visible\)\{\s*setPresentation\(\{visible,scrollSession:scrollSession\+\(visible\?1:0\)\}\)/);
  assert.match(native,/setCompactTitle\(false\)/);
  assert.match(native,/const \[nativeHeaderScroll,setNativeHeaderScroll\]=useState\(0\)/);
  assert.match(native,/setNativeHeaderScroll\(previous=>previous===opticalOffset\?previous:opticalOffset\)/);
@@ -58,7 +58,8 @@ test('Glass dock and seamless Library viewport remain on last accepted source',(
  const shell=read('src/ui/Shell.tsx');
  const lib=read('app/(main)/library.tsx');
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{insets\.bottom\}/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);

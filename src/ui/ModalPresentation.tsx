@@ -337,15 +337,14 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const scrollRef=useRef<ScrollView>(null);
  // Reset reused sheet ScrollView scroll state on each fresh presentation;
  // do not retain old content coordinates beneath the header.
- const scrollSession=useRef(0);
+ const [presentation,setPresentation]=useState({visible,scrollSession:0});
+ const scrollSession=presentation.scrollSession;
  const lastScrollRequest=useRef(0);
- const dismissalNotified=useRef(false);
- const priorVisibility=useRef(visible);
- if(priorVisibility.current!==visible){
-  priorVisibility.current=visible;
+ const lastDismissedSession=useRef(-1);
+ if(presentation.visible!==visible){
+  setPresentation({visible,scrollSession:scrollSession+(visible?1:0)});
   if(visible){
-   scrollSession.current+=1;
-   dismissalNotified.current=false;setDiscard(false);
+   setDiscard(false);
    setCompactTitle(false);
    setNativeHeaderScroll(0);
   }
@@ -357,8 +356,8 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   onClose();
  };
  const onNativeDismiss=()=>{
-  if(dismissalNotified.current)return;
-  dismissalNotified.current=true;
+  if(lastDismissedSession.current>=scrollSession)return;
+  lastDismissedSession.current=scrollSession;
   // SwiftUI invokes this after the native transition finishes.
   onDismissComplete?.();
  };
@@ -431,10 +430,10 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     <RNHostView>
    {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}</View>:
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
-    {nativeScrollBody?<React.Fragment key={scrollSession.current}>{nativeScrollBody({
+    {nativeScrollBody?<React.Fragment key={scrollSession}>{nativeScrollBody({
       topInset:scrollChrome.contentStart,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
       horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll
-     })}</React.Fragment>:scrollContent?<ScrollView key={scrollSession.current} ref={scrollRef} scrollEnabled={contentScrollEnabled}
+     })}</React.Fragment>:scrollContent?<ScrollView key={scrollSession} ref={scrollRef} scrollEnabled={contentScrollEnabled}
      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
      contentInsetAdjustmentBehavior="never" onContentSizeChange={scrollToEnd}
      scrollEventThrottle={16} onScroll={e=>{

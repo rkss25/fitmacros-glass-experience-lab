@@ -36,8 +36,9 @@ test('Go to Date and date selection use the shared floating calendar; all Copy a
  assert.match(go,/<FloatingModal variant="calendar" scrollContent=\{false\}/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
  assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd/);
- assert.match(nativeTabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
- assert.match(nativeTabs,/const fullScreenFoodSearch=pathname==='\/log'/);
+ assert.match(nativeTabs,/hidden=\{taskPresented\}/);
+ assert.match(nativeTabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
+ assert.match(chrome,/return pathname==='\/log'\|\|entryRequested/);
  assert.match(chrome,/useBottomTaskTabHidden/);
  for(const file of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
   assert.match(src(file),/<FixedModal visible=\{visible\}/);
@@ -75,7 +76,7 @@ test('native fixed sheet has no fabricated full-width scroll-edge blur or painte
  assert.match(fixed,/<EdgeBlur edge="top" height=\{scrollChrome\.fadeBottom\}/);
  assert.match(fixed,/glassHeight=\{headerHeight\}/);
  assert.match(fixed,/strength=\{scrollBlurStrength\(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL\)\} fixedSheet/);
- assert.match(fixed,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
+ assert.match(fixed,/key=\{scrollSession\} ref=\{scrollRef\}/);
  assert.match(fixed,/ignoreSafeArea\(\{edges:'bottom',regions:'container'\}\)/);
  assert.match(fixed,/setNativeHeaderScroll\(previous=>previous===opticalOffset\?previous:opticalOffset\)/);
  assert.doesNotMatch(fixed,/ModalFooterBlur|EdgeBlur edge="bottom"|footerBlurStrength/);

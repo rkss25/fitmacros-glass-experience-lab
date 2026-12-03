@@ -74,9 +74,11 @@ test('Scroll-responsive native glass is single, top-only, with no rectangular fo
 test('Each new fixed-sheet presentation resets stale scroll position and header state',()=>{
  const modal=read('src/ui/ModalPresentation.tsx');
  const native=modal.slice(modal.indexOf('function NativeFixedModal('),modal.indexOf('/** One semantic FixedModal API'));
- assert.match(native,/const scrollSession=useRef\(0\)/);
- assert.match(native,/scrollSession\.current\+=1/);
- assert.match(native,/key=\{scrollSession\.current\} ref=\{scrollRef\}/);
+ assert.match(native,/const \[presentation,setPresentation\]=useState\(\{visible,scrollSession:0\}\)/);
+ assert.match(native,/if\(lastDismissedSession\.current>=scrollSession\)return;\s*lastDismissedSession\.current=scrollSession;/);
+ assert.match(native,/\{nativeScrollBody\?<React\.Fragment key=\{scrollSession\}>/);
+ assert.match(native,/if\(presentation\.visible!==visible\)\{\s*setPresentation\(\{visible,scrollSession:scrollSession\+\(visible\?1:0\)\}\)/);
+ assert.match(native,/key=\{scrollSession\} ref=\{scrollRef\}/);
  assert.match(native,/setCompactTitle\(false\)/);
  assert.match(native,/setNativeHeaderScroll\(0\)/);
  assert.match(native,/onScroll=\{e=>\{/);
@@ -89,5 +91,6 @@ test('Previously accepted Library and Quick Search structural owners are unchang
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{insets\.bottom\}/);
 });

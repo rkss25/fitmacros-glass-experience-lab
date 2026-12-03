@@ -94,7 +94,9 @@ assert.ok(!nativeFixedHeader.includes('backgroundColor:fixedModalFill')&&
  nativeFixed.includes('glassHeight={headerHeight}')&&
  nativeFixed.includes('strength={scrollBlurStrength(nativeHeaderScroll,0,SCROLL_HEADER_FADE_TAIL)} fixedSheet')&&
  nativeFixed.includes('scrollHeaderGeometry(headerHeight,spacing.base)')&&
- nativeFixed.includes('key={scrollSession.current} ref={scrollRef}')&&
+ nativeFixed.includes('key={scrollSession} ref={scrollRef}')&&
+ nativeFixed.includes('setPresentation({visible,scrollSession:scrollSession+(visible?1:0)})')&&
+ nativeFixed.includes('if(lastDismissedSession.current>=scrollSession)return;')&&
  nativeFixed.includes('setCompactTitle(false)')&&
  nativeFixed.includes("ignoreSafeArea({edges:'bottom',regions:'container'})")&&
  !nativeFixed.includes('EdgeBlur edge="bottom"'),
@@ -379,7 +381,7 @@ assert.ok(widgetManagerSource.includes('nativeScrollBody={supportsNativeWidgetLi
  widgetManagerSource.includes('<GroupedPressHighlight opacity={press.tone} color={pressed}/>')&&
  widgetManagerSource.includes('<MatteAction grouped immediate'),
  'One existing draft, save path and shared menu press feedback for both widget editors');
-assert.ok(nativeFixed.includes('{nativeScrollBody?<React.Fragment key={scrollSession.current}>')&&
+assert.ok(nativeFixed.includes('{nativeScrollBody?<React.Fragment key={scrollSession}>')&&
  nativeFixed.includes('horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll')&&
  widgetNative.includes('clearanceSection(geometry.topInset+spacing.xs)')&&
  widgetNative.includes('clearanceSection(geometry.bottomInset)')&&
