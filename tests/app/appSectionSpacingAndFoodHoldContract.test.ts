@@ -85,7 +85,11 @@ test('Native food row long press uses plain SwiftUI Menu primary action, NOT rai
  assert.match(meal,/if\(Platform\.OS==='ios'\)\{\s*return <View testID=\{'meal-entry-'/);
  assert.doesNotMatch(owner,/<ContextMenu\b|contextMenu\(/);
  assert.doesNotMatch(meal,/shadowOpacity|shadowRadius|elevation:|scale:1\.0[1-9]/);
- assert.match(meal,/onLongPress=\{Platform\.OS==='ios'\?undefined:/);
+ const rows=meal.match(/function FoodEntryRow[\s\S]*?(?=\nexport function|\nfunction)/)?.[0]??'';
+ const nativeRow=rows.match(/if\(Platform\.OS==='ios'\)\{\s*return (<View[\s\S]*?<\/View>);\s*\}/)?.[1]??'';
+ assert.ok(nativeRow,'native food rows expose a static label for the SwiftUI Menu');
+ assert.doesNotMatch(nativeRow,/\bon(?:LongPress|Press(?:In|Out)?)=/);
+ assert.match(rows,/<AnimatedPressable[\s\S]*?onLongPress=\{\(\)=>\{[\s\S]*?onHold\(/);
  assert.match(owner,/MenuView shouldOpenOnLongPress=\{longPress\}/);
 });
 
