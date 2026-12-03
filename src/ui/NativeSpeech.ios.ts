@@ -105,7 +105,12 @@ export function useNativeSpeech(){
   const appState=AppState.addEventListener('change',next=>{
    // Permission prompts may temporarily deactivate the app; do not cancel
    // that request. An actual live session cannot continue in the background.
-   if(next==='background'&&phase.current!=='idle')stop();
+   if(next==='background'&&phase.current!=='idle'){
+    // Stop revokes native callbacks, but the Voice Log sheet can stay mounted.
+    const interrupted=active.current;
+    stop();
+    interrupted?.onEnd();
+   }
   });
   return ()=>{
    invalidatePending();
