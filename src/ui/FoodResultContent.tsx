@@ -1,11 +1,10 @@
 import React from 'react';
 import {Text,View} from 'react-native';
 import type {Food,NutrientKey,LogEntry} from '../domain/types';
-import {defaultLogAmount,foodMeasureUnit} from '../domain/servingAmount';
+import {defaultLogAmount,foodMeasureUnit,measuredToGrams} from '../domain/servingAmount';
 import {useAppearance} from './appearance';
 import {NutrientStrip} from './NutrientIcons';
 import {FoodEntryContent} from './FoodEntryContent';
-import {measuredToGrams} from '../domain/servingAmount';
 import {colors} from './tokens';
 
 /** Shared result body. Parent retains geometry, tap lifecycle, navigation and trailing icon. */

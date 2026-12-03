@@ -3,7 +3,6 @@
 import {SEARCH_SQL,DETAIL_SQL,LEGACY_SQL,BARCODE_SQL,searchRequest,queryParameters,typoMatch,gtin} from '../../scripts/catalog/runtime-query.mjs';
 const expectedVersion='cl3-meals-candidate-v1';
 const kinds=['food','recipe','meal'];
-const core=['calories','protein','carbohydrates','total_fat'];
 const positive=x=>Number.isFinite(x)&&x>0;
 const historicAlias='legacy:fitmacros-egg-raw';
 export function createCuratedCatalog(query,nutrientKeys){

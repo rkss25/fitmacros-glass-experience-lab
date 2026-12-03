@@ -485,7 +485,7 @@ export function FixedModal(props:FixedProps){
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
  confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
- const {height,width}=useWindowDimensions(),insets=useSafeAreaInsets();
+ const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const headerPill=useHeaderPillBounds();
  const keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();

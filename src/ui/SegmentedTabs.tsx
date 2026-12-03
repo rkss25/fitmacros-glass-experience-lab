@@ -2,7 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View} from 'react-native';
 import {SlidingSelectionFill} from './GlassSurface';
 import {NativePeriodTabs} from './NativePeriodTabs';
-import {colors,flatTrackFill,spacing,sectionStackGap} from './tokens';
+import {colors,flatTrackFill,sectionStackGap} from './tokens';
 import {useReducedMotion} from './motionPreference';
 
 type Props={
