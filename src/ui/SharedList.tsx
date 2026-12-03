@@ -4,6 +4,7 @@ import {ChevronRight,Search,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
 import {cardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
 import {useAppearance} from './appearance';
+import {groupedRowLabel} from './groupedRowLabel';
 
 /** Canonical grouped silhouette and separators for Library, Settings and
  * manager-style lists. Page-menu rows use one shared minimum geometry;
@@ -48,7 +49,7 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
  onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;manager?:boolean;
 }){
- return <MatteAction grouped label={label} kind="row" feedback="darken"
+ return <MatteAction grouped label={groupedRowLabel(label,subtitle)} kind="row" feedback="darken"
   testID={testID} onPress={onPress} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {Icon&&<Icon size={groupedMenuRow.iconSize} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:groupedMenuRow.labelGap}}>
@@ -111,8 +112,8 @@ export function ListSearchEmptyState({title,description}:{
  </View>;
 }
 /** Native-like centered empty content; all categories use one composition. */
-export function ListEmptyState({title,description,Icon,onCreate}:{
- title:string;description:string;Icon:LucideIcon;onCreate:()=>void;
+export function ListEmptyState({title,description,Icon,onCreate,createLabel='Create item'}:{
+ title:string;description:string;Icon:LucideIcon;onCreate:()=>void;createLabel?:string;
 }){
  return <View testID="shared-list-empty-state" style={{alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:15}}>
   <Icon size={47} strokeWidth={1.8} color={colors.muted}/>
@@ -120,7 +121,7 @@ export function ListEmptyState({title,description,Icon,onCreate}:{
    textAlign:'center'}}>{title}</Text>
   <Text style={{fontSize:16,lineHeight:23,color:colors.muted,textAlign:'center',
    maxWidth:340,marginTop:-6}}>{description}</Text>
-  <MatteAction label={'Create '+title.replace(/^No /,'')}
+  <MatteAction label={createLabel}
    kind="accent" feedback="darken" onPress={onCreate}
    style={{minHeight:49,minWidth:144,borderRadius:26,paddingHorizontal:27,
     alignItems:'center',justifyContent:'center',marginTop:13}}>

@@ -7,7 +7,7 @@ import {Shell,ScreenHeader} from '../../src/ui/Shell';
 import type {PersonalKind,PersonalSelection} from '../../src/ui/PersonalLibraryEditor';
 import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost';
 import {personalLibraryKinds,usePersonalLibraryItems,recentlyAddedItems} from '../../src/ui/personalLibraryListing';
-import {ListGroup,ListRow} from '../../src/ui/SharedList';
+import {ListEmptyRow,ListGroup,ListRow} from '../../src/ui/SharedList';
 import {colors,spacing,sectionHeading,sectionStackGap} from '../../src/ui/tokens';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 
@@ -53,9 +53,7 @@ export default function Library(){
       key={item.id} label={item.name}
       subtitle={item.kind+' · '+item.subtitle}
       Icon={categoryIcon[item.kind]} onPress={()=>setEditing({kind:item.kind,id:item.id})}/>):
-      <Text style={{paddingHorizontal:16,paddingVertical:20,fontSize:14,lineHeight:21,color:colors.muted}}>
-       Your creations will appear here after you add them.
-      </Text>}
+      <ListEmptyRow message="Your creations will appear here after you add them."/>}
     </ListGroup>
    </View>
   </View>

@@ -12,7 +12,7 @@ export function SettingsPage({route,title,children,action}:{
  useAppearance();
  const {returnToMore}=useMoreNavigation();
  return <Shell active={route} stickyHeader={progress=><PageHeader title={title}
-  progress={progress} onBack={returnToMore} backPreviewLabel="More" action={action}/>}>
+  progress={progress} onBack={returnToMore} backPreviewLabel="Settings" action={action}/>}>
   <View style={{gap:sectionStackGap,paddingBottom:spacing.xl}}>{children}</View>
  </Shell>;
 }

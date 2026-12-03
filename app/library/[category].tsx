@@ -32,6 +32,7 @@ export default function LibraryCategoryPage(){
  const categoryItems=selectPersonalLibraryCategory(items,kind,query,order);
  const back=()=>{if(router.canGoBack())router.back();else router.replace('/library');};
  const create=()=>setEditing({kind});
+ const createLabel=kind==='Foods'?'Create food':kind==='Recipes'?'Create recipe':'Create meal';
  const native=Platform.OS==='ios';
  const sortOptions=[
   {label:'Recently Updated',onPress:()=>setOrder('recent')},
@@ -44,7 +45,7 @@ export default function LibraryCategoryPage(){
   description={normalized?'Try another search or clear the search field.':
    kind==='Foods'?'Foods saved to your library will appear here.':
    kind==='Recipes'?'Your saved recipes will appear here.':'Your saved meals will appear here.'}
-  onCreate={create}/>;
+  onCreate={create} createLabel={createLabel}/>;
  const nativeRows=categoryItems.map(item=>({
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})

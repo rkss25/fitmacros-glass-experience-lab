@@ -4,6 +4,7 @@ import {Host,List,Section,Button,HStack,VStack,Image,Spacer,Text as SwiftText,RN
 import {font,foregroundColor,listStyle,listSectionMargins,listRowInsets,frame,scrollContentBackground,listSectionSpacing,scrollEdgeEffectStyle,useScrollGeometryChange,alignmentGuide,accessibilityLabel} from '@expo/ui/swift-ui/modifiers';
 import {colors,groupedMenuRow,sectionStackGap} from './tokens';
 import {useAppearance} from './appearance';
+import {groupedRowLabel} from './groupedRowLabel';
 import {useShellNativeScroll,useShellContentInset} from './Shell';
 import type {NativeGroupSection} from './NativeGroupedList.types';
 
@@ -41,7 +42,7 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
        listRowInsets({top:groupedMenuRow.verticalInset,bottom:groupedMenuRow.verticalInset,
         leading:groupedMenuRow.horizontalInset,trailing:groupedMenuRow.horizontalInset}),
        alignmentGuide('listRowSeparatorLeading',0),
-       accessibilityLabel(row.subtitle ? row.title + ", " + row.subtitle : row.title)
+       accessibilityLabel(groupedRowLabel(row.title,row.subtitle))
       ]}>
       <HStack spacing={groupedMenuRow.contentGap}
        modifiers={[frame({minHeight:groupedMenuRow.minHeight-2*groupedMenuRow.verticalInset})]}>
