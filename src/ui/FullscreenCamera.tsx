@@ -3,6 +3,7 @@ import {Modal,Platform,Pressable,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {X} from 'lucide-react-native';
 import {CameraCapture} from './CameraCapture';
+import {createCameraDeliveryGate} from './cameraDeliveryGate';
 import {FixedModal,useFixedModalRetention} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {colors,flatSelectionColor,spacing} from './tokens';
@@ -15,20 +16,35 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
 }){
  const [nativeNotice,setNativeNotice]=React.useState('');
  const cameraRetention=useFixedModalRetention(visible?'camera':null);
- const report=(value:string)=>{
-  if(Platform.OS==='ios')setNativeNotice(value);
-  onMessage(value);
+ const [deliveryGate]=React.useState(createCameraDeliveryGate);
+ const presentation=React.useMemo(()=>visible?Symbol('camera-presentation'):null,[visible]);
+ React.useLayoutEffect(()=>{
+  deliveryGate.open(presentation);
+  return ()=>{deliveryGate.close(presentation);};
+ },[deliveryGate,presentation]);
+ const closeNative=()=>{
+  // Both the chrome X and native sheet gesture close before retention ends.
+  if(!deliveryGate.close(presentation))return;
+  onClose();
  };
+ const relay=<Args extends unknown[],>(callback:(...args:Args)=>void)=>(...args:Args)=>{
+  if(deliveryGate.accepts(presentation))callback(...args);
+ };
+ const report=relay((value:string)=>{
+  setNativeNotice(value);
+  onMessage(value);
+ });
  // The iOS camera is an immersive CONTENT variant of the SAME canonical
  // native FixedModal. It never presents a competing full-screen UIKit Modal.
  if(Platform.OS==='ios')return <FixedModal visible={visible} title="Camera"
   immersive scrollContent={false} testID="camera-fixed-modal"
-  onClose={onClose} onDismissComplete={()=>{setNativeNotice('');cameraRetention.onDismissComplete();onDismiss?.();}}>
-  {cameraRetention.value?<CameraCapture mode={mode} immersive onClose={onClose} onModeChange={onModeChange}
+  onClose={closeNative} onDismissComplete={()=>{setNativeNotice('');cameraRetention.onDismissComplete();onDismiss?.();}}>
+  {cameraRetention.value?<CameraCapture mode={mode} immersive onClose={closeNative} onModeChange={relay(onModeChange)}
    feedback={feedback||nativeNotice} barcode={barcode}
-   onBarcodeChange={onBarcodeChange} onBarcodeLookup={onBarcodeLookup}
-   onPhoto={uri=>{setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');onPhoto(uri);}}
-   onBarcode={onBarcode} onMessage={report}/>:null}
+   onBarcodeChange={onBarcodeChange?relay(onBarcodeChange):undefined}
+   onBarcodeLookup={onBarcodeLookup?relay(onBarcodeLookup):undefined}
+   onPhoto={relay((uri:string)=>{setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');onPhoto(uri);})}
+   onBarcode={relay(onBarcode)} onMessage={report}/>:null}
  </FixedModal>;
  return <Modal visible={visible} transparent={false} animationType="slide"
   presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}>

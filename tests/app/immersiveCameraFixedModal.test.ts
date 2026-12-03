@@ -26,7 +26,7 @@ test('iOS Quick Search camera is the existing native FixedModal with immersive c
  assert.match(native,/<BottomSheet isPresented=\{visible\}/);
  assert.match(native,/presentationDetents\(\[\{height:Math\.round\(sheetHeight\)\}\]\)/);
  assert.match(native,/presentationBackground\(fixedModalFill\)/);
- assert.match(native,/interactiveDismissDisabled\(hasChanges\)/);
+ assert.match(native,/interactiveDismissDisabled\(hasChanges\|\|dismissDisabled\)/);
  assert.equal((native.match(/<RNHostView>/g)||[]).length,1);
  assert.equal((native.match(/<\/RNHostView>/g)||[]).length,1);
  assert.equal((native.match(/<BottomSheet isPresented=/g)||[]).length,1);
