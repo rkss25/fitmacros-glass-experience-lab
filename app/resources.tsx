@@ -22,8 +22,8 @@ export default function Resources(){
    <SettingsNavigationRow title="Open Library" testID="help-open-library" onPress={()=>router.push('/library')}/>
   </SettingsCard>
   <SettingsCard title="Explore a scenario">
-   <HelperText>Outlook estimates a potential weight trend from your selected scenario. Its projections are illustrative, not guaranteed outcomes. You can edit the scenario without changing your saved profile and export the same report through the PDF action.</HelperText>
-   <SettingsNavigationRow title="Open Outlook" testID="help-open-outlook" onPress={()=>router.push('/outlook')}/>
+   <HelperText>Simulator estimates a potential weight trend from your selected scenario. Its projections are illustrative, not guaranteed outcomes. You can edit the scenario without changing your saved profile and export the same report through the PDF action.</HelperText>
+   <SettingsNavigationRow title="Open Simulator" testID="help-open-outlook" onPress={()=>router.push('/outlook')}/>
   </SettingsCard>
   <SettingsCard title="Your demonstration data">
    <HelperText>This Lab stores sample data on your device. It does not provide a live account, production synchronization or AI nutrition estimation. To start again, use Demo Tools and confirm Reset Demo Data.</HelperText>

@@ -6,7 +6,7 @@ import {SettingsPage,SettingsNavigationRow,HelperText} from '../src/ui/SettingsP
 const mainPages=[
  {title:'Logs',route:'/today'},
  {title:'Insights',route:'/insights'},
- {title:'Outlook',route:'/outlook'},
+ {title:'Simulator',route:'/outlook'},
  {title:'Library',route:'/library'}
 ] as const;
 const accountPages=[
