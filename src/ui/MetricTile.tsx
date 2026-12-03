@@ -46,11 +46,11 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
  const ratio=hasTarget&&value!==null?Math.max(0,Math.min(1,value/goal)):0;
  const ringRadius=21,ringCircumference=2*Math.PI*ringRadius;
  const valueLabel=displayNumber(value);
- const goalLabel=hasTarget?' / '+displayNumber(goal)+' '+unit:unit;
+ const goalLabel=hasTarget?' / '+displayNumber(goal)+' '+unit:' '+unit;
  const detail=value===null?'Not reported':hasTarget?
   displayNumber(Math.abs(goal-value))+' '+unit+(value>goal?' over':' remaining'):
   partial?'Partial nutrient data':'No daily target';
- return <View style={{width:'100%',height:widgetHeight.daily}}>
+ return <View style={{width:'100%',minHeight:widgetHeight.daily,flexGrow:1}}>
   <AnimatedPressable testID={'metric-daily-'+metric} accessibilityRole="button"
    accessibilityLabel={'View '+widgetLabel(metric)+' goal details'}
    accessibilityHint={valueLabel+goalLabel+'. '+detail}
@@ -82,7 +82,7 @@ function DailyGoalTile({metric,value,goal=null,partial=false,onPress,selectedDay
       <Text numberOfLines={1} adjustsFontSizeToFit style={{fontSize:10.5,
        color:colors.muted,flexShrink:1}}>{goalLabel}</Text>
      </View>
-     <Text numberOfLines={1} style={{fontSize:10.5,color:colors.muted}}>{detail}</Text>
+     <Text style={{fontSize:10.5,color:colors.muted}}>{detail}</Text>
     </View>
    </Animated.View>
   </AnimatedPressable>

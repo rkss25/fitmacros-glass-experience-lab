@@ -28,7 +28,7 @@ export function metricUnit(key:WidgetMetric){
  if(key==='weight')return 'kg';
  if(key==='entries')return 'foods';
  if(key==='streak')return 'days';
- if(key==='water')return 'mL';
+ if(key==='water')return 'ml';
  if(key==='combined_macros')return 'kcal';
  if(['cholesterol','caffeine','vitamin_c','vitamin_e','vitamin_b1','vitamin_b2','vitamin_b3','vitamin_b6','calcium','iron','magnesium','potassium','sodium','zinc','phosphorus','copper'].includes(key))return 'mg';
  if(['vitamin_a','vitamin_d','vitamin_k','vitamin_b9','vitamin_b12','selenium'].includes(key))return 'µg';
