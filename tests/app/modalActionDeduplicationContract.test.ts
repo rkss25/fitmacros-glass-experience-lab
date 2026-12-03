@@ -17,12 +17,11 @@ test('Manual Food has one accessible header Check and no duplicate body Save',()
 });
 test('Review logging shares its one save handler with the header Check',()=>{
  const s=src('src/ui/LoggingModal.tsx');
- assert.match(s,/onConfirm=\{screen==='review'\?save:undefined\}/);
- assert.match(s,/confirmLabel=\{screen==='review'\?'Confirm food log':'Save changes'\}/);
+ assert.match(s,/<FixedModal visible=\{reviewVisible\} title="Confirm Food"[\s\S]*?onConfirm=\{save\}/);
+ assert.match(s,/confirmLabel=\{savePending\?'Saving food log':'Confirm food log'\}/);
  assert.doesNotMatch(s,/logging-confirm-save|Confirm & Save/);
- assert.match(s,/items\.forEach\(\(part,i\)=>addEntry\(makeEntry/);
  assert.match(s,/setMessage\('Enter a valid weight or volume \(up to 5000 g equivalent\)\.'\);return;/);
- assert.match(s,/saveGate\.current\.run\(/);
+ assert.match(s,/const gate=saveGate\.current;[\s\S]*?void gate\.run\(/);
 });
 test('Food Search editor preserves add/edit via Check and keeps Delete independent',()=>{
  const s=src('app/food-log.tsx');
@@ -47,9 +46,9 @@ test('original FixedModal Check, X and dirty-discard behavior remains authoritat
  assert.match(s,/const action=rightAction\?\?\(onConfirm\?'check':'none'\)/);
  assert.match(s,/<GlassControl variant="solidAccent"[\s\S]*?testID="fixed-modal-confirm" label=\{confirmLabel\}/);
  assert.match(s,/onPress=\{onConfirm\}/);
- assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
+ assert.match(s,/<GlassControl label=\{dismissLabel\} onPress=\{dismiss\} disabled=\{dismissDisabled\} holdPreview=\{false\} style=\{\{width:headerActionSize,height:headerActionSize\}\}>/);
  assert.doesNotMatch(s,/<SystemGlassAction label=\{dismissLabel\}/);
- assert.match(s,/const dismiss=useCallback\(\(\)=>\{\s*if\(dirty\)\{setDiscard\(true\);return;\}\s*onClose\(\);/);
+ assert.match(s,/const dismiss=useCallback\(\(\)=>\{\s*if\(dismissDisabled\)return;\s*if\(dirty\)\{setDiscard\(true\);return;\}\s*onClose\(\);/);
 });
 test('destructive confirmation reuses the one submission gate and resets by dialog visibility',()=>{
  const confirm=src('src/ui/ConfirmationActions.tsx');

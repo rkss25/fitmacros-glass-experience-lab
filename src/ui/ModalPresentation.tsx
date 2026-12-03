@@ -282,7 +282,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
 export type NativeFixedScrollBody={topInset:number;bottomInset:number;horizontalInset:number;onScroll:(offsetY:number)=>void};
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
- dirty?:boolean;confirmDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
+ dirty?:boolean;confirmDisabled?:boolean;dismissDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
  /** Optional bounded size for short fixed-modal content; the same shell/controls stay canonical. */
  contentHeightHint?:number;
  /** Opt-in native scrolling content: never nest a SwiftUI List inside the RN ScrollView. */
@@ -322,7 +322,7 @@ export function useFixedModalRetention<T>(current:T|null){
  * Neither PanResponder nor guessed iPhone corner radii drive this presenter.
  */
 function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
- confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
+ confirmDisabled=false,dismissDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,
  rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',
  confirmLabel='Save changes',floatingOverlay,contentHeightHint,immersive=false,nativeScrollBody}:FixedProps){
  const {height}=useWindowDimensions();
@@ -352,6 +352,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const hasChanges=dirty===true;
  const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
  const dismiss=()=>{
+  if(dismissDisabled)return;
   if(hasChanges){setDiscard(true);return;}
   onClose();
  };
@@ -394,7 +395,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const nativeHeader=<View testID="fixed-modal-header" style={{
   height:headerHeight,paddingHorizontal:sideInset,flexDirection:'row',
   alignItems:'center',justifyContent:'space-between',gap:10}}>
-  <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false}
+  <GlassControl label={dismissLabel} onPress={dismiss} disabled={dismissDisabled} holdPreview={false}
    style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>
    <ModalActionGlyph role="close"/>
   </GlassControl>
@@ -417,7 +418,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  </View>;
  return <Host style={{width:1,height:1}}>
   <BottomSheet isPresented={visible} onDismiss={onNativeDismiss}
-   onIsPresentedChange={next=>{if(!next&&visible&&!hasChanges)onClose();}}>
+   onIsPresentedChange={next=>{if(!next&&visible&&!hasChanges&&!dismissDisabled)onClose();}}>
    <Group modifiers={[
     presentationDetents([{height:Math.round(sheetHeight)}]),
     presentationBackground(fixedModalFill),
@@ -425,7 +426,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     // otherwise its ScrollView is cut short at the container safe-area
     // boundary, producing the straight black stripe in Edit Goals.
     ignoreSafeArea({edges:'bottom',regions:'container'}),
-    interactiveDismissDisabled(hasChanges)
+    interactiveDismissDisabled(hasChanges||dismissDisabled)
    ]}>
     <RNHostView>
    {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}</View>:
@@ -483,7 +484,7 @@ export function FixedModal(props:FixedProps){
 /** Historic non-iOS renderer, not reachable on the authorized iOS Lab. */
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
- confirmDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ confirmDisabled=false,dismissDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const headerPill=useHeaderPillBounds();
@@ -569,11 +570,12 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  // Existing task sheet owns confirmation, on all platforms. Never stack
  // an iOS Alert over the React Native Modal containing the edited draft.
  const dismiss=useCallback(()=>{
+  if(dismissDisabled)return;
   if(dirty){setDiscard(true);return;}
   onClose();
- },[dirty,onClose]);
+ },[dirty,dismissDisabled,onClose]);
  const pan=useMemo(()=>PanResponder.create({
-  onMoveShouldSetPanResponder:(_,g)=>scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
+  onMoveShouldSetPanResponder:(_,g)=>!dismissDisabled&&scrollAtTop&&g.dy>20&&Math.abs(g.dy)>Math.abs(g.dx)*1.5,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>145||(g.dy>55&&g.vy>1.2)){
@@ -588,7 +590,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
    if(reduceMotion)drag.setValue(0);
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   }
- }),[drag,scrollAtTop,dismiss,reduceMotion]);
+ }),[drag,scrollAtTop,dismiss,reduceMotion,dismissDisabled]);
  const action=rightAction??(onConfirm?'check':'none');
  const saveDisabled=fixedModalCheckDisabled(confirmDisabled,dirty);
  const headerHeight=Platform.OS==='ios'?IOS_FIXED_MODAL_HEADER_HEIGHT:FIXED_MODAL_HEADER_HEIGHT;
@@ -606,7 +608,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
    <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':undefined}
     style={{flex:1,justifyContent:'flex-end'}}>
     <Pressable testID="fixed-modal-backdrop" accessibilityRole="button" accessibilityLabel="Dismiss sheet"
-     onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
+     disabled={dismissDisabled} onPress={dismiss} style={{position:'absolute',top:0,bottom:0,left:0,right:0,
       backgroundColor:isDark?fixedModalElevation.darkBackdrop:fixedModalElevation.lightBackdrop}}/>
     <Animated.View testID={testID??'fixed-modal'} style={{height:sheetHeight,width:'100%',
      borderTopLeftRadius:topRadius,borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),
@@ -645,7 +647,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
        height:headerHeight,flexDirection:'row',alignItems:'center',
         paddingTop:headerVertical.top,paddingBottom:headerVertical.bottom,
        paddingHorizontal:headerSideInset,justifyContent:'space-between',gap:10}}>
-       <GlassControl label={dismissLabel} onPress={dismiss} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
+       <GlassControl label={dismissLabel} onPress={dismiss} disabled={dismissDisabled} holdPreview={false} style={{width:headerActionSize,height:headerActionSize}}>
         <ModalActionGlyph role="close"/>
        </GlassControl>
        <Animated.Text {...pan.panHandlers} accessibilityRole="header" numberOfLines={1} style={{flex:1,textAlign:'center',

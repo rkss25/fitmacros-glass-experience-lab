@@ -95,10 +95,11 @@ function LogFoodResultRow({item,onPress,index}:{
 export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
  const insets=useSafeAreaInsets();
- const router=useRouter(),pathname=usePathname(),{state,addEntry,toggleFavoriteFood}=useDemo();
+ const router=useRouter(),pathname=usePathname(),{state,updateEntries,toggleFavoriteFood}=useDemo();
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
+ const [savePending,setSavePending]=useState(false),[saveError,setSaveError]=useState('');
  const open=pathname==='/log-entry'||pathname==='/log';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
@@ -223,6 +224,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[screen,dirty,hide]);
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
+  setSavePending(false);setSaveError('');
   const draftDay=input.day??dateKey(),draftMeal=input.meal??fallbackMeal();
   setDay(draftDay);setMeal(draftMeal);
   setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setExpanded({});setItems([]);setPortions([]);
@@ -250,6 +252,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
   setReviewBaseline({day,meal,portions:next.flatMap(p=>[p.serving,p.weight])});
   setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();
+  setSavePending(false);setSaveError('');
   setItems(parts);setPortions(next);if(activate)setScreen('review');setMessage('');
  };
  const select=(food:Food,fromCamera=false,previous?:LogEntry)=>{
@@ -323,10 +326,21 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(amounts.length!==items.length||amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
-  void saveGate.current.run(()=>{
-   items.forEach((part,i)=>addEntry({...makeEntry(part.food,amounts[i]!,meal,day,'log-'+Date.now()+'-'+i+'-'+Math.random().toString(36).slice(2),Date.now()+i),portion:portionSnapshot(portions[i]!)}));
+  const gate=saveGate.current;
+  setSavePending(true);setSaveError('');Keyboard.dismiss();
+  void gate.run(async()=>{
+   const now=Date.now();
+   const changes=items.map((part,i)=>({...makeEntry(part.food,amounts[i]!,meal,day,
+    'log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2),now+i),
+    portion:portionSnapshot(portions[i]!)}));
+   await updateEntries(changes);
+   if(saveGate.current!==gate)return;
    closeVoice();closeReview(day);
-  }).catch(()=>setMessage('Unable to save this food log. Please review the entries and retry.'));
+  }).catch(()=>{
+   if(saveGate.current===gate)setSaveError('This entry was not saved on this device. Try again.');
+  }).finally(()=>{
+   if(saveGate.current===gate)setSavePending(false);
+  });
  };
  const reviewVisible=open&&screen==='review'&&cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen;
  const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!validPortion(portion,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
@@ -543,9 +557,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   }}>{children}
   <FixedModal visible={reviewVisible} title="Confirm Food" testID="confirm-food-fixed-modal"
    onClose={()=>{if(!saveGate.current.locked)closeReview();}} onDismissComplete={finishReviewDismissal}
-   onConfirm={save} dirty={dirty?true:undefined} confirmDisabled={reviewInvalid}
-   confirmLabel="Confirm food log" dismissLabel="Cancel food log">
-   <View style={{gap:sectionStackGap}}>
+   onConfirm={save} dirty={dirty?true:undefined} confirmDisabled={reviewInvalid||savePending}
+   dismissDisabled={savePending} confirmLabel={savePending?'Saving food log':'Confirm food log'} dismissLabel="Cancel food log">
+   <View style={{gap:sectionStackGap}} pointerEvents={savePending?'none':'auto'}>
+    {saveError!==''&&<Text accessibilityRole="alert" style={{fontSize:14,color:colors.danger}}>{saveError}</Text>}
       {items.map((part,i)=><FoodDetailsContent key={part.food.id+'-'+i}
        food={part.food} portion={portions[i]??newPortion(defaultLogAmount(part.food))}
        reference={defaultLogAmount(part.food)} onPortionChange={value=>setPortions(old=>old.map((item,j)=>j===i?value:item))}
