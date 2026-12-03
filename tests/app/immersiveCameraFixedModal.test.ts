@@ -12,11 +12,16 @@ test('iOS Quick Search camera is the existing native FixedModal with immersive c
  assert.match(host,/import \{FixedModal,useFixedModalRetention\} from '\.\/ModalPresentation'/);
  assert.match(host,/if\(Platform\.OS==='ios'\)return <FixedModal visible=\{visible\} title="Camera"/);
  assert.match(host,/immersive scrollContent=\{false\} testID="camera-fixed-modal"/);
- assert.match(host,/cameraRetention\.onDismissComplete\(\);onDismiss\?\.\(\)/);
+ assert.match(host,/onDismissComplete=\{\(\)=>\{setNativeNotice\(''\);cameraRetention\.onDismissComplete\(\);onDismiss\?\.\(\);\}\}/);
+ assert.doesNotMatch(host,/useEffect[\s\S]*setNativeNotice/);
+ assert.match(host,/feedback=\{feedback\|\|nativeNotice\}/);
+ const fallback=host.slice(host.indexOf(' return <Modal visible={visible}'));
+ assert.doesNotMatch(fallback,/Platform\.OS==='ios'|setNativeNotice/);
+ assert.match(fallback,/<CameraCapture key=\{mode\} mode=\{mode\}/);
  assert.match(host,/cameraRetention\.value\?<CameraCapture mode=\{mode\} immersive/);
  assert.match(host,/return <Modal visible=\{visible\} transparent=\{false\}/);
  assert.match(modal,/immersive\?:boolean/);
- assert.match(native,/contentHeightHint,immersive=false\}:FixedProps/);
+ assert.match(native,/contentHeightHint,immersive=false,nativeScrollBody\}:FixedProps/);
  assert.match(native,/\{immersive\?<View testID=\{testID\?\?'fixed-modal-immersive'\}/);
  assert.match(native,/<BottomSheet isPresented=\{visible\}/);
  assert.match(native,/presentationDetents\(\[\{height:Math\.round\(sheetHeight\)\}\]\)/);
@@ -28,7 +33,7 @@ test('iOS Quick Search camera is the existing native FixedModal with immersive c
  assert.match(native,/scrollContent\?<ScrollView/);
  assert.match(native,/testID="fixed-modal-header"/);
  assert.match(provider,/<FullscreenCamera visible=\{open&&\(screen==='photo'\|\|screen==='barcode'\)/);
- assert.match(provider,/onBarcode=\{code=>\{setBarcode\(code\);const found=findByBarcode\(allFoods,code\)/);
+ assert.match(provider,/onBarcode=\{code=>\{setBarcode\(code\);const found=catalog\.barcode\(code\)\?\?findByBarcode\(userFoods,code\)/);
  assert.match(provider,/onPhoto=\{\(\)=>setMessage\('Photo captured\. AI image nutrition analysis is not connected/);
 });
 

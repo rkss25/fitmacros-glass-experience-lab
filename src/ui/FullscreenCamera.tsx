@@ -19,21 +19,19 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
   if(Platform.OS==='ios')setNativeNotice(value);
   onMessage(value);
  };
- React.useEffect(()=>{if(visible&&Platform.OS==='ios')setNativeNotice('');},[visible]);
  // The iOS camera is an immersive CONTENT variant of the SAME canonical
  // native FixedModal. It never presents a competing full-screen UIKit Modal.
  if(Platform.OS==='ios')return <FixedModal visible={visible} title="Camera"
   immersive scrollContent={false} testID="camera-fixed-modal"
-  onClose={onClose} onDismissComplete={()=>{cameraRetention.onDismissComplete();onDismiss?.();}}>
+  onClose={onClose} onDismissComplete={()=>{setNativeNotice('');cameraRetention.onDismissComplete();onDismiss?.();}}>
   {cameraRetention.value?<CameraCapture mode={mode} immersive onClose={onClose} onModeChange={onModeChange}
    feedback={feedback||nativeNotice} barcode={barcode}
    onBarcodeChange={onBarcodeChange} onBarcodeLookup={onBarcodeLookup}
    onPhoto={uri=>{setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');onPhoto(uri);}}
    onBarcode={onBarcode} onMessage={report}/>:null}
  </FixedModal>;
- return <Modal visible={visible} transparent={false} animationType={Platform.OS==='ios'?'none':'slide'}
-  presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}
-  onShow={Platform.OS==='ios'?()=>setNativeNotice(''):undefined}>
+ return <Modal visible={visible} transparent={false} animationType="slide"
+  presentationStyle="fullScreen" onRequestClose={onClose} onDismiss={onDismiss}>
   <SafeAreaView edges={['top','bottom']} style={{flex:1,backgroundColor:colors.canvas,
    paddingHorizontal:spacing.screen,paddingBottom:spacing.sm}}>
    <View style={{height:59,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
@@ -45,14 +43,9 @@ export function FullscreenCamera({visible,mode,onClose,onDismiss,onModeChange,on
     </SystemGlassAction>
    </View>
    <View style={{flex:1,minHeight:0}}>
-    {visible&&<CameraCapture key={Platform.OS==='ios'?'persistent-native-camera':mode} mode={mode}
-     onPhoto={uri=>{
-      if(Platform.OS==='ios')setNativeNotice('Photo captured. Automatic photo nutrition analysis is not connected in the Lab.');
-      onPhoto(uri);
-     }} onBarcode={onBarcode} onMessage={report}/>}
+    {visible&&<CameraCapture key={mode} mode={mode}
+     onPhoto={onPhoto} onBarcode={onBarcode} onMessage={onMessage}/>}
    </View>
-   {Platform.OS==='ios'&&!!(feedback||nativeNotice)&&<Text accessibilityRole="alert"
-    style={{color:colors.ink,fontSize:13,textAlign:'center',paddingVertical:5}}>{feedback||nativeNotice}</Text>}
    {mode==='barcode'&&onBarcodeChange&&onBarcodeLookup&&<View style={{flexDirection:'row',gap:8,marginTop:10}}>
     <TextInput accessibilityLabel="Barcode number" placeholder="Enter UPC / EAN"
      value={barcode} onChangeText={onBarcodeChange} keyboardType="number-pad"
