@@ -19,6 +19,12 @@ test('Confirm Food owns one native fixed sheet and retains its browsing page unt
  assert.match(log,/cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen/);
  assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen/);
  assert.match(log,/if\(exit.savedDay\)\{router.replace/);
+ assert.match(log,/const \[reviewBaseline,setReviewBaseline\]=useState/);
+ assert.match(log,/setReviewBaseline\(\{day,meal,portions:next\.flatMap/);
+ assert.match(log,/day!==reviewBaseline\.day/);
+ assert.match(log,/reviewExit\.current=\{savedDay,restoreDay:reviewBaseline\.day,restoreMeal:reviewBaseline\.meal\}/);
+ assert.match(log,/setDay\(exit\.restoreDay\);setMeal\(exit\.restoreMeal\)/);
+ assert.doesNotMatch(log,/reviewBaseline\.current/);
  assert.doesNotMatch(log,/logging-page-discard|savePage|<ShellContentScrollView[^>]*>\s*\{items.map/);
  assert.doesNotMatch(screen,/savePage|icon:'check'/);
 });

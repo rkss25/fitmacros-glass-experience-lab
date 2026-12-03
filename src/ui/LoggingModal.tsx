@@ -109,9 +109,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [trailingActionWidth,setTrailingActionWidth]=useState(44);
  const [compactTextWraps,setCompactTextWraps]=useState(false);
  const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
- const reviewBaseline=useRef<{day:string;meal:Meal;portions:string[]}>({day:dateKey(),meal:'Breakfast',portions:[]});
+ const [reviewBaseline,setReviewBaseline]=useState<{day:string;meal:Meal;portions:string[]}>(()=>({day:dateKey(),meal:'Breakfast',portions:[]}));
  const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
- const reviewExit=useRef<{savedDay?:string}|null>(null);
+ const reviewExit=useRef<{savedDay?:string;restoreDay:string;restoreMeal:Meal}|null>(null);
  const [items,setItems]=useState<ResolvedFood[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
@@ -197,22 +197,22 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    if(router.canGoBack())router.back();else router.replace('/today');
   }
  },[closeVoice,pathname,router,lastMainRoute]);
- const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline.current)||
-  (screen==='review'&&day!==reviewBaseline.current.day);
+ const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
+  (screen==='review'&&day!==reviewBaseline.day);
  const finishReviewDismissal=useCallback(()=>{
   const exit=reviewExit.current;
   if(!exit)return;
   reviewExit.current=null;
   setItems([]);setPortions([]);setMessage('');
   if(exit.savedDay){router.replace({pathname:'/today',params:{day:exit.savedDay}});return;}
-  setDay(reviewBaseline.current.day);setMeal(reviewBaseline.current.meal);
+  setDay(exit.restoreDay);setMeal(exit.restoreMeal);
  },[router]);
  const closeReview=useCallback((savedDay?:string)=>{
   if(reviewExit.current)return;
-  Keyboard.dismiss();reviewExit.current={savedDay};
+  Keyboard.dismiss();reviewExit.current={savedDay,restoreDay:reviewBaseline.day,restoreMeal:reviewBaseline.meal};
   setScreen(reviewOrigin);
   if(!nativeIos)finishReviewDismissal();
- },[reviewOrigin,nativeIos,finishReviewDismissal]);
+ },[reviewOrigin,nativeIos,finishReviewDismissal,reviewBaseline.day,reviewBaseline.meal]);
  const requestClose=useCallback(()=>{
   // The presented FixedModal owns X, swipe and dirty discard, not the underlying route.
   if(screen==='review'||reviewExit.current)return;
@@ -223,9 +223,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[screen,dirty,hide]);
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
-  setDay(input.day??dateKey());setMeal(input.meal??fallbackMeal());
+  const draftDay=input.day??dateKey(),draftMeal=input.meal??fallbackMeal();
+  setDay(draftDay);setMeal(draftMeal);
   setScreen('suggestions');setQuery('');setCompactTextWraps(false);setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);setExpanded({});setItems([]);setPortions([]);
-  reviewBaseline.current={day:input.day??dateKey(),meal:input.meal??fallbackMeal(),portions:[]};
+  setReviewBaseline({day:draftDay,meal:draftMeal,portions:[]});
   setReviewOrigin('suggestions');reviewExit.current=null;
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');
  },[]);
@@ -247,7 +248,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const enterReview=(parts:ResolvedFood[],amounts:string[],from:'suggestions'|'search',
   activate=true,recall?:PortionDraft)=>{
   const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
-  reviewBaseline.current={day,meal,portions:next.flatMap(p=>[p.serving,p.weight])};
+  setReviewBaseline({day,meal,portions:next.flatMap(p=>[p.serving,p.weight])});
   setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();
   setItems(parts);setPortions(next);if(activate)setScreen('review');setMessage('');
  };
