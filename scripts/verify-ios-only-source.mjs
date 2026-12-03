@@ -213,7 +213,8 @@ assert.ok(voiceModal.includes('variant="bottomTask" fixedHeight={voiceSheetHeigh
  modalShell.includes("paddingBottom:isBottomTask?spacing.sm:insets.bottom+keyboardHeight")&&
  modalShell.includes("height:isBottomTask?'100%':undefined"),
  'Voice uses the existing floating shell, bottom-anchored with one fixed 352pt height');
-assert.ok(logging.includes("(screen==='suggestions'||screen==='search')&&!voiceOpen&&voicePhase==='idle'&&")&&
+assert.ok(logging.includes("const browseScreen=screen==='review'?reviewOrigin:screen;")&&
+ logging.includes("(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&")&&
  logging.includes('onDismissComplete={nativeIos?voiceDidDismiss:undefined}')&&
  logging.includes("if(nativeIos&&voicePhase==='closing')setVoicePhase('idle')"),
  'Quick Search is hidden through the native voice dismissal rather than behind the sheet');
@@ -260,7 +261,7 @@ assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!
  listEmptySource.includes('export function ListSearchEmptyState')&&
  logDiscoverySource.includes('return sections.some(section=>section.items.length>0)')&&
  logFoodSource.includes('const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty)')&&
- logFoodSource.includes('{showLogFoodFeedback?<Text accessibilityRole="alert"')&&
+ logFoodSource.includes('{screen!==\'review\'&&showLogFoodFeedback?<Text accessibilityRole="alert"')&&
  !logFoodSource.includes('{message?<Text accessibilityRole="alert"')&&
  read('src/ui/logFoodFeedback.ts').includes("screen==='search'&&allSearchSectionsEmpty&&routineNoMatchMessages.has(message)"),
  'Only completely empty multi-source searches show one centered shared no-results state');

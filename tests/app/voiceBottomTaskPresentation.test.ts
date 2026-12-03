@@ -26,7 +26,8 @@ test('Voice uses the canonical floating shell as an 8pt inset, fixed-height bott
 
 test('quick search dock stays absent from opening through native voice dismissal',()=>{
  const log=read('src/ui/LoggingModal.tsx');
- assert.match(log,/\(screen==='suggestions'\|\|screen==='search'\)&&!voiceOpen&&voicePhase==='idle'&&/);
+ assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen;/);
+ assert.match(log,/\(browseScreen==='suggestions'\|\|browseScreen==='search'\)&&!voiceOpen&&voicePhase==='idle'&&/);
  assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
  assert.match(log,/const openVoice=\(\)=>\{\s*Keyboard\.dismiss\(\);\s*setVoiceOpen\(true\)/);
  assert.match(log,/if\(nativeIos\)\{\s*\/\/ The routed page remains mounted underneath the native voice presentation\.\s*setVoicePhase\('presented'\)/);
