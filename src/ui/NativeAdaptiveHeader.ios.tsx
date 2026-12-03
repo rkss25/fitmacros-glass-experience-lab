@@ -33,7 +33,9 @@ export function NativeAdaptiveHeader({items,menuItems,onAction,fixedHostWidth=tr
  const groupWidth=headerPillWidth(grouped.length);
  const width=groupWidth+(grouped.length&&isolated.length?SEPARATION:0)+
   isolated.length*SIZE+Math.max(0,isolated.length-1)*SEPARATION;
- const signature=items.map(item=>item.id).join('|');
+ // Expo's SwiftUI bridge accepts a number or boolean, not a string.
+ const signature=items.map(item=>item.id).join('|').split('').reduce((value,character)=>
+  (Math.imul(value,31)+character.charCodeAt(0))>>>0,0);
  const glyph=(item:NativeHeaderItem)=>{
   const Icon=item.Icon;
   return <RNHostView matchContents>

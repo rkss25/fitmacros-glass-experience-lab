@@ -17,7 +17,7 @@ export type NativeActionItem={
  */
 export function NativeActionMenu({items,longPress=false,onPrimaryAction,children}:{
  items:NativeActionItem[];longPress?:boolean;
- onPrimaryAction?:()=>void;children:React.ReactNode;
+ onPrimaryAction?:()=>void;children:React.ReactElement;
 }){
  if(Platform.OS==='ios'&&longPress){
   return <Host matchContents style={{width:'100%'}}>

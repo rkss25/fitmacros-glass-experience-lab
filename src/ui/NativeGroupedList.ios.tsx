@@ -23,7 +23,7 @@ export function NativeGroupedList({sections}:{sections:readonly NativeGroupSecti
  return <Host style={{flex:1}} ignoreSafeArea={topContentInset>0?'all':undefined}
   testID="native-grouped-page-list">
   <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),
-   listSectionSpacing(sectionStackGap),scrollEdgeEffectStyle('soft','top'),geometryModifier]}>
+   listSectionSpacing(sectionStackGap),scrollEdgeEffectStyle('soft','top'),...(geometryModifier?[geometryModifier]:[])]}>
    {sections.map((section,index)=><Section key={section.key}
     // A native Section otherwise adds its own heading top margin ON TOP of
     // listSectionSpacing. Zero subsequent top margins; the first has only the

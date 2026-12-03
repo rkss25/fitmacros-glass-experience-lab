@@ -52,7 +52,9 @@ test('default and calendar modal presentation remain distinct and untouched by t
  assert.doesNotMatch(voice,/BottomSheet|new Modal|createPortal/);
  for(const path of ['src/ui/ModalPresentation.tsx','src/ui/VoiceRecorderModal.tsx','src/ui/LoggingModal.tsx']){
   const src=read(path);
-  const syntax=ts.createSourceFile(path,src,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-  assert.deepEqual(syntax.parseDiagnostics.map(issue=>ts.flattenDiagnosticMessageText(issue.messageText,' ')),[],path+' must be parseable TSX');
+  const diagnostics=ts.transpileModule(src,{fileName:path,reportDiagnostics:true,
+   compilerOptions:{jsx:ts.JsxEmit.ReactJSX}}).diagnostics??[];
+  assert.deepEqual(diagnostics.filter(issue=>issue.category===ts.DiagnosticCategory.Error)
+   .map(issue=>ts.flattenDiagnosticMessageText(issue.messageText,' ')),[],path+' must be parseable TSX');
  }
 });

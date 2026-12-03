@@ -192,7 +192,7 @@ function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,o
  return <Host style={{flex:1}} ignoreSafeArea="container" colorScheme={isDark?'dark':'light'}>
   <List modifiers={[listStyle('insetGrouped'),scrollContentBackground('hidden'),
    environment('editMode','active'),listSectionSpacing(sectionStackGap),
-   scrollIndicators('hidden','vertical'),scrollGeometry]}>
+   scrollIndicators('hidden','vertical'),...(scrollGeometry?[scrollGeometry]:[])]}>
    {clearanceSection(geometry.topInset+spacing.xs)}
    <Section header={header('Active Metrics')} modifiers={sectionModifiers}>
     <>

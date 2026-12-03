@@ -26,6 +26,7 @@ test('every secondary route inherits a single Stack push preset, while main tabs
  assert.ok(screens.length>=17,'expected canonical registered secondary destinations');
  for(const [,name,options] of screens){
   if(name==='(main)'||name==='log-entry')continue;
+  assert.ok(options!==undefined,'registered screen must contain the captured attribute group');
   assert.doesNotMatch(options,/animation:|options=/,'secondary screen '+name+' must inherit root shared preset');
  }
  assert.match(root,/<Stack.Screen name="log-entry" options=\{\{gestureEnabled:false\}\}\/>/);

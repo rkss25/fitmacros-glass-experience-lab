@@ -7,6 +7,9 @@ test('iOS header delegates menu actions to system controls without JS press dela
  const shell=src('src/ui/Shell.tsx'),native=src('src/ui/NativeAdaptiveHeader.ios.tsx');
  assert.match(shell,/<NativeAdaptiveHeader/);
  assert.match(native,/<Menu key=\{item.id\}/);
+ assert.match(native,/const signature=items\.map\(item=>item\.id\)\.join\('\|'\)\.split\(''\)\.reduce/);
+ assert.match(native,/Math\.imul\(value,31\).*>>>0/);
+ assert.match(native,/animation\(Animation\.spring\(\{duration:0\.36\}\),signature\)/);
  assert.doesNotMatch(native,/useMattePress|setTimeout|onPressIn/);
 });
 test('iOS meal bulk and long-press entry menus use actual native Menu and ContextMenu',()=>{
@@ -28,7 +31,7 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  assert.match(src('src/ui/NativeActionMenu.tsx'),/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/attributes:\{destructive:true\}/);
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);
- assert.doesNotMatch(fallback,/MenuView|Modal/);
+ assert.doesNotMatch(fallback,/<(?:MenuView|Modal)\b|import[\s\S]*?from ['"]@expo\/ui/);
 });
 test('Destination/Source use the same option set with native single and multi semantics',()=>{
  const sheet=src('src/ui/MealDestinationSheet.tsx'),copy=src('src/ui/CopyDaySheet.tsx');

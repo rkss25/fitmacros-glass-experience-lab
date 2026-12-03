@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 
+function parseErrors(source:string,fileName:string){
+ return (ts.transpileModule(source,{fileName,reportDiagnostics:true,
+  compilerOptions:{jsx:ts.JsxEmit.ReactJSX}}).diagnostics??[])
+  .filter(item=>item.category===ts.DiagnosticCategory.Error)
+  .map(item=>ts.flattenDiagnosticMessageText(item.messageText,' '));
+}
+
 /** Real compiler parse gate: text matching alone did not catch a comment
  * consuming NativeFixedModal's declaration and stray duplicated JSX tail. */
 test('native fixed modal TSX parses and has one intact function boundary',()=>{
  const source=readFileSync('src/ui/ModalPresentation.tsx','utf8');
- const syntax=ts.createSourceFile('ModalPresentation.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
- const errors=syntax.parseDiagnostics.map(d=>ts.flattenDiagnosticMessageText(d.messageText,' '));
+ const errors=parseErrors(source,'ModalPresentation.tsx');
  assert.deepEqual(errors,[],'Metro must receive grammatically valid TSX');
  assert.equal((source.match(/^function NativeFixedModal\(/gm)||[]).length,1);
  assert.match(source,/\* Neither PanResponder nor guessed iPhone corner radii drive this presenter\.\n \*\/\nfunction NativeFixedModal\(/);
@@ -27,6 +33,6 @@ test('iOS doctor checks TSX syntax rather than source tokens alone',()=>{
  assert.match(doctor,/ts\.createSourceFile\(path,/);
  assert.match(doctor,/syntax\.parseDiagnostics/);
  assert.match(doctor,/for\(const dir of \['app','src','modules'\]\)/);
- const broken=ts.createSourceFile('broken.tsx','/** unclosed comment\nfunction Broken(){return <View/>}',ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
- assert.ok(broken.parseDiagnostics.length>0,'A swallowed declaration must trigger the doctor');
+ const broken=parseErrors('/** unclosed comment\nfunction Broken(){return <View/>}','broken.tsx');
+ assert.ok(broken.length>0,'A swallowed declaration must trigger the doctor');
 });

@@ -10,7 +10,7 @@ export type {NativeMealAction} from './mealActionModel';
  */
 export function NativeMealActionMenu({items,shouldOpenOnLongPress=false,onPrimaryAction,children}:{
  items:NativeMealAction[];shouldOpenOnLongPress?:boolean;
- onPrimaryAction?:()=>void;children:React.ReactNode;
+ onPrimaryAction?:()=>void;children:React.ReactElement;
 }){
  return <NativeActionMenu longPress={shouldOpenOnLongPress}
   onPrimaryAction={onPrimaryAction} items={items}>
