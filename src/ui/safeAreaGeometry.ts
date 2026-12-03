@@ -23,7 +23,7 @@ export function calendarFloatingWidth(viewportWidth:number):number{
  * only once INSIDE the popup. Unrelated floating modal variants are not
  * consumers of this calendar-specific geometry.
  */
-export function bottomFloatingModalInsets(bottomInset:number,sideInset=calendarFloatingEdgeInset):{
+export function bottomFloatingModalInsets(bottomInset:number,sideInset:number=calendarFloatingEdgeInset):{
  outer:number;inner:number;
 }{
  const safe=Number.isFinite(bottomInset)?Math.max(0,bottomInset):0;

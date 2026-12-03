@@ -120,7 +120,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    Animated.timing(entrance,{toValue:0,duration:reduceMotion?0:floatingPreset.enterMs,
     easing:Easing.out(Easing.cubic),useNativeDriver:true}),
    Animated.timing(appearScale,{toValue:1,
-    duration:reduceMotion||Platform.OS==='ios'?0:floatingPreset.enterMs,
+    duration:reduceMotion?0:floatingPreset.enterMs,
     easing:Easing.out(Easing.cubic),useNativeDriver:true})
   ]).start();
  },[visible,floatingPreset,reduceMotion,entrance,drag,appearScale]);

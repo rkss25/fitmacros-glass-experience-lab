@@ -174,7 +174,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    const kind=section.key==='topResults'?'food':section.key==='recipes'?'recipe':section.key==='meals'?'meal':null;
    if(!kind)return section;
    const limit=expanded[section.key]?500:section.initialCount+1;
-   const indexed=searchCatalogPages(catalog,query,kind,limit).map(food=>({food}));
+   const indexed:LogFoodResult[]=searchCatalogPages(catalog,query,kind,limit).map(food=>({food}));
    const seen=new Set(section.items.map(i=>i.food.id));
    return {...section,items:[...section.items,...indexed.filter(i=>!seen.has(i.food.id))]};
   });

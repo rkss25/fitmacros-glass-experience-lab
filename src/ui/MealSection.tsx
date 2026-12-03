@@ -51,7 +51,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
    trigger();didHold.current=false;
    holdPoint.current={x:e.nativeEvent.pageX,y:e.nativeEvent.pageY};
   }}
-  onLongPress={Platform.OS==='ios'?undefined:()=>{
+  onLongPress={()=>{
    didHold.current=true;release();
    onHold(holdPoint.current.x,holdPoint.current.y);
   }}

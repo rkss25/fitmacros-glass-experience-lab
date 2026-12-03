@@ -99,6 +99,6 @@ test('calendar floating popup and full-screen dock share one safe-area clearance
  assert.match(floating,/paddingBottom:calendarInsets\.inner,gap:10/);
  const safe=read('src/ui/safeAreaGeometry.ts');
  assert.match(safe,/export function bottomFloatingClearance\(bottomInset:number\):number/);
- assert.match(safe,/export function bottomFloatingModalInsets\(bottomInset:number\)/);
+ assert.match(safe,/export function bottomFloatingModalInsets\(bottomInset:number,sideInset:number=calendarFloatingEdgeInset\)/);
  assert.doesNotMatch(floating,/paddingTop:insets\.top\+8,paddingBottom:8\}\}>/);
 });
