@@ -1,5 +1,8 @@
-# FitMacros product website replacement (not for deployment)
+# FitMacros iPhone product website
 
-This source is for implementation and review only. The current lab site remains unchanged. Serve this directory locally and see PRODUCT_SITE_BRIEF.md for the design and release criteria.
+This is the release candidate, not the public deployment. Its static pages share one navigation and footer and do not require any framework or service. See PRODUCT_SITE_BRIEF.md for the visual direction and final review.
 
-The four capture slots deliberately have no simulated app UI. Replace them with genuine approved captures and record the source revision. Before publishing, verify all four scenes with final imagery, remove capture placeholders, confirm availability routes, and do visual and interaction checks in WebKit and Chromium. Do not include this work-in-progress directory in a Vercel upload.
+- To inspect incomplete work locally: `node build.mjs --preview /tmp/fitmacros-site-preview` (use a new directory), then serve that output locally. Never upload this output.
+- To produce the release artifact: `node build.mjs /tmp/fitmacros-site-release` (use a new directory). This fails before creating output until four native captures are available.
+- Store WebP files under `captures/` with a `captures.json` mapping for `logs`, `confirm-food`, `insights`, and `library`. Each value has `file`, the actual pixel `width` and `height`, `alt`, native source `revision`, `device` and `appearance`. Verify each capture is genuine and contains no personal data. The build only checks structure and file headers; it is not an authenticity detector.
+- Review the final rendered imagery, motion, layout, page links and release availability copy in Safari/WebKit and Chromium before uploading a release artifact. Keep noindex and review protection until public launch is approved. No official download link is asserted by this repository.
