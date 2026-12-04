@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pages} from './site-content.mjs';
+import {captureKeys,validateCaptures} from './captures.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const args = process.argv.slice(2);
@@ -24,18 +25,13 @@ const manifest = preview ? null : await readFile(join(root,'captures.json'),'utf
  throw new Error('Release blocked: authentic iPhone captures and captures.json are required.');
 });
 let markup = home.replace('<!-- SITE HEADER -->',header('home')).replace('<!-- SITE FOOTER -->',footer('home'));
-const assets = [];
-if (manifest) {
- if (slots.length !== 4 || new Set(slots.map(([,key])=>key)).size !== 4) throw new Error('Expected four unique capture slots.');
+let assets;
+if (!preview) {
+ const expected = new Set(captureKeys);
+ if (slots.length !== expected.size || slots.some(([,key])=>!expected.delete(key))) throw new Error('Expected four unique capture slots.');
+ assets = await validateCaptures(manifest, file=>readFile(join(root,'captures',file)));
  for (const [slot,key] of slots) {
-  const item = manifest[key];
-  if (!item || !/^[a-z0-9-]+\.webp$/.test(item.file) || !/^[a-f0-9]{40}$/.test(item.revision) ||
-   !Number.isSafeInteger(item.width) || !Number.isSafeInteger(item.height) || item.width < 320 || item.height <= item.width ||
-   typeof item.alt !== 'string' || !item.alt.trim() || !item.device || !item.appearance) throw new Error('Invalid or missing capture record: '+key);
-  const file=join(root,'captures',item.file);
-  const bytes=await readFile(file);
-  if(bytes.length<5000 || bytes.length>550000 || bytes.toString('ascii',0,4)!=='RIFF' || bytes.toString('ascii',8,12)!=='WEBP') throw new Error('Invalid WebP or file size: '+key);
-  assets.push({file,name:item.file});
+  const item=assets.get(key);
   const img='<img class="native-capture" src="captures/'+item.file+'" width="'+item.width+'" height="'+item.height+'" alt="'+esc(item.alt)+'"'+
    (key==='logs'?' fetchpriority="high"':' loading="lazy"')+' decoding="async">';
   markup=markup.replace(slot,img);
@@ -54,7 +50,7 @@ const render=(key,page)=>`<!doctype html><html lang="en"><head>
 await mkdir(out);
 await Promise.all([writeFile(join(out,'index.html'),markup),...Object.entries(pages).map(([key,p])=>writeFile(join(out,key+'.html'),render(key,p))),
  ...['site.css','site.js'].map(file=>copyFile(join(root,file),join(out,file)))]);
-if(assets.length){
+if(assets){
  await mkdir(join(out,'captures'));
- await Promise.all(assets.map(({file,name})=>copyFile(file,join(out,'captures',name))));
+ await Promise.all([...assets.values()].map(({file,bytes})=>writeFile(join(out,'captures',file),bytes)));
 }
