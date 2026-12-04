@@ -284,7 +284,10 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
      items={allButtons.filter(button=>actions.includes(button.action)).map(button=>({
       id:button.action,label:button.label,Icon:button.Icon
      }))}
-     menuItems={menuItems} onAction={id=>handle(id as HeaderAction)}/>:
+     persistentGroupItems={allButtons.filter(button=>button.action==='share'||button.action==='settings').map(button=>({
+      id:button.action,label:button.label,Icon:button.Icon
+     }))}
+     menuItems={menuItems} onAction={id=>{if(latestHeaderPath.current===pathname&&actions.includes(id as HeaderAction))handle(id as HeaderAction);}}/>:
     <>
      {/* Animate the shared capsule with ordinary motion, without faux glass bloom. */}
      <Animated.View testID="header-fallback-material" pointerEvents="none"
