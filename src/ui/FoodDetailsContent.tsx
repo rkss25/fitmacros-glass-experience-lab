@@ -63,20 +63,25 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
  const referenceMass=measuredToGrams(reference,unit,food.gramsPerMl);
  const composition=valid&&food.composition?.length&&Number.isFinite(referenceMass)&&referenceMass>0?
   scaleComposition(food.composition,mass/referenceMass):[];
+ const hasSource=showSource&&!!food.source?.trim();
+ const hasMetadata=!!accessory||hasSource;
+ const summary=<View testID={summaryTestID} style={hasMetadata?undefined:managerListRowStyle(0)}>
+  <View style={hasMetadata?{minWidth:0}:{flex:1,minWidth:0}}>
+   <FoodEntryContent name={food.name} grams={valid?mass:NaN}
+    measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/>
+  </View>
+ </View>;
  return <View style={{gap:sectionStackGap}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   <View testID={summaryTestID} style={managerListRowStyle(0)}>
-    <View style={{flex:1,minWidth:0}}><FoodEntryContent name={food.name} grams={valid?mass:NaN}
-     measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/></View>
-   </View>
-   {(accessory||(showSource&&!!food.source?.trim()))&&<View style={{flexDirection:'row',
-    alignItems:'center',justifyContent:'space-between',gap:spacing.sm,paddingHorizontal:spacing.md,
-    paddingBottom:spacing.xs}}>
-    <View style={{flex:1,minWidth:0}}>
-     {showSource&&!!food.source?.trim()&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Source: {food.source}</Text>}
+   {hasMetadata?<View style={{paddingHorizontal:managerMenuRow.horizontalInset,paddingTop:spacing.md,gap:spacing.xs}}>
+    {summary}
+    <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:managerMenuRow.contentGap}}>
+     <View style={{flex:1,minWidth:0}}>
+      {hasSource&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Source: {food.source}</Text>}
+     </View>
+     {accessory}
     </View>
-    {accessory}
-   </View>}
+   </View>:summary}
   </ListGroup>
   <View style={{gap:spacing.xs}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>

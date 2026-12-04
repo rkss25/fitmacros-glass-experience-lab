@@ -569,7 +569,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        accessory={<MatteAction kind="text" immediate
         label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
         onPress={()=>toggleFavoriteFood(part.food.id)}
-        style={{minWidth:44,minHeight:44,paddingHorizontal:spacing.xs,flexDirection:'row',alignItems:'center',justifyContent:'center',gap:spacing.xs}}>
+        style={{minWidth:44,minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:spacing.xs}}>
         <Star size={16} color={colors.accent}
          fill={(state.favoriteFoodIds??[]).includes(part.food.id)?colors.accent:'none'}/>
         <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>
