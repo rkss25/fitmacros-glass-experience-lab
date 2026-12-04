@@ -14,7 +14,7 @@ import {PortionFields} from './PortionFields';
 import {MetricGlyph} from './MetricGlyph';
 import {MatteAction} from './MatteAction';
 import {displayNumber,metricUnit} from './metricMath';
-import {colors,fixedModalCardFill,spacing,sectionStackGap,textRoles} from './tokens';
+import {colors,fixedModalCardFill,groupedMenuRow,spacing,sectionStackGap,textRoles} from './tokens';
 
 const categories:{value:Meal;label:string}[]=['Breakfast','Lunch','Dinner','Snack'].map(value=>({value:value as Meal,label:value}));
 const unknownNutrients=Object.fromEntries(nutrientKeys.map(key=>[key,null])) as Nutrients;
@@ -73,7 +73,7 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
  </View>;
  return <View style={{gap:sectionStackGap}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   {hasMetadata?<View style={{paddingHorizontal:managerMenuRow.horizontalInset,paddingTop:spacing.md,gap:spacing.xs}}>
+   {hasMetadata?<View style={{paddingHorizontal:groupedMenuRow.horizontalInset,paddingTop:spacing.md,gap:spacing.xs}}>
     {summary}
     <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:managerMenuRow.contentGap}}>
      <View style={{flex:1,minWidth:0}}>
