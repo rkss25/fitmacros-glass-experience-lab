@@ -1,4 +1,4 @@
-import React,{createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
+import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {dateKey,estimateTargets,makeEntry} from '../domain/logic';
 import type {DemoState,InsightWidget,LogEntry,Profile,WidgetMetric,Food,Targets} from '../domain/types';
@@ -7,6 +7,7 @@ import {migrateCatalogReferences} from '../domain/catalogReference';
 import type {LibraryCollection} from '../domain/personalLibrary';
 import {generateDemoHistory} from './demoHistory';
 import {upsertStoredEntries,visibleDiaryEntries} from './diaryEntries';
+import {createDemoStateWriter} from './demoStateWriter';
 import {defaultGoalMetrics,defaultInsightMetrics,normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
 
 const KEY='fitmacros-lab-demo-v1';
@@ -54,8 +55,12 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
  const [state,setState]=useState<DemoState>(newState);
  const [hydrated,setHydrated]=useState(false);
  const [storageError,setStorageError]=useState<string|null>(null);
- const saveChain=useRef(Promise.resolve());
- useEffect(()=>{let live=true;AsyncStorage.getItem(KEY).then(json=>{
+ const [writer]=useState(()=>createDemoStateWriter<DemoState>(state,{
+  write:snapshot=>AsyncStorage.setItem(KEY,JSON.stringify(snapshot)),
+  publish:setState,
+  report:failed=>setStorageError(failed?'Could not save demo changes on this device.':null),
+ }));
+ useEffect(()=>{let live=true;let restored:DemoState|undefined;AsyncStorage.getItem(KEY).then(json=>{
   if(!live)return;
   if(json){try{
     const parsed=JSON.parse(json) as DemoState;
@@ -68,30 +73,19 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
       parsed.userCollections??=[];
       parsed.favoriteFoodIds=Array.isArray(parsed.favoriteFoodIds)?
        [...new Set(parsed.favoriteFoodIds.filter((id:unknown):id is string=>typeof id==='string'))]:[];
-      setState(catalog.curated?migrateCatalogReferences(parsed):parsed);
+      restored=catalog.curated?migrateCatalogReferences(parsed):parsed;
     }
   }catch{setStorageError('Saved demo data was unreadable. Use Reset Demo Data to recover.');}}
  }).catch(()=>{if(live)setStorageError('Local storage is unavailable. Changes may not survive restart.');})
- .finally(()=>{if(live)setHydrated(true)});return()=>{live=false};},[catalog]);
- useEffect(()=>{if(!hydrated)return;
-  saveChain.current=saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(state)))
-   .then(()=>setStorageError(null)).catch(()=>setStorageError('Could not save demo changes on this device.'));
- },[state,hydrated]);
- const update=(f:(s:DemoState)=>DemoState)=>setState(s=>f(s));
+ .finally(()=>{if(live){writer.update(current=>restored??current);setHydrated(true);}});
+ return()=>{live=false};},[catalog,writer]);
+ const update=writer.update;
  const combined=useMemo(()=>({...state,entries:visibleDiaryEntries(state,history)}),[state,history]);
- /** The one durable diary-edit owner: new records, existing records and generated
-  * historical records all upsert by ID. Never acknowledge a failed storage write.
-  * Serializing after prior state saves prevents an older hydration write overtaking it. */
+ /** New, existing and generated historical records all use the same durable
+  * upsert. Confirm Food and Edit Food only close after acknowledgment. */
  const saveEditedEntries=(changes:LogEntry[]):Promise<void>=>{
   if(!changes.length)return Promise.resolve();
-  const next={...state,entries:upsertStoredEntries(state.entries,changes)};
-  const durable=saveChain.current.then(()=>AsyncStorage.setItem(KEY,JSON.stringify(next)));
-  saveChain.current=durable.then(()=>setStorageError(null))
-   .catch(()=>setStorageError('Could not save demo changes on this device.'));
-  return durable.then(()=>{
-   // Preserve any unrelated UI/state changes made while storage was pending.
-   setState(current=>({...current,entries:upsertStoredEntries(current.entries,changes)}));
-  });
+  return writer.commit(current=>({...current,entries:upsertStoredEntries(current.entries,changes)}));
  };
  const value:DemoContextValue={
   state:combined,hydrated,storageError,
@@ -100,7 +94,7 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   finishOnboarding:profile=>update(s=>{const day=dateKey();const proposed=estimateTargets(profile,day);
    const existing=s.targets.filter(t=>t.effectiveDate!==day);
    return {...s,mode:'active',profile,targets:[...existing,proposed]};}),
-  reset:()=>setState(newState()),
+  reset:()=>update(()=>newState()),
   updateProfile:profile=>update(s=>{const d=dateKey();const t=estimateTargets(profile,d);
    return {...s,profile,targets:[...s.targets.filter(x=>x.effectiveDate!==d),t]};}),
   updateGoals:(profile,targets)=>update(s=>{const d=dateKey();

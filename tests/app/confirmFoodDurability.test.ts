@@ -12,7 +12,9 @@ test('Confirm Food writes one durable batch before closing the review',()=>{
  assert.doesNotMatch(save,/\baddEntr(?:y|ies)\(/);
  const store=read('src/data/demo.tsx');
  assert.match(store,/updateEntries:entries=>saveEditedEntries\(entries\)/);
- assert.match(store,/const durable=saveChain\.current\.then\(\(\)=>AsyncStorage\.setItem/);
+ assert.match(store,/return writer\.commit\(current=>\(\{\.\.\.current,entries:upsertStoredEntries\(current\.entries,changes\)\}\)\)/);
+ assert.match(store,/write:snapshot=>AsyncStorage\.setItem\(KEY,JSON\.stringify\(snapshot\)\)/);
+ assert.doesNotMatch(store,/JSON\.stringify\(state\)|saveChain/);
 });
 
 test('Confirm Food cannot be dismissed or submitted again while writing, and exposes a retry error',()=>{
