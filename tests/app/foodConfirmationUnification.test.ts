@@ -18,7 +18,7 @@ test('Confirm Food owns one native fixed sheet and retains its browsing page unt
  assert.match(log,/onConfirm=\{save\} dirty=\{dirty\?true:undefined\}/);
  assert.match(log,/cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen/);
  assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen/);
- assert.match(log,/if\(exit.savedDay\)\{router.replace/);
+ assert.match(log,/else router.replace\(\{pathname:'\/today',params:\{day:exit.savedDay\}/);
  assert.match(log,/const \[reviewBaseline,setReviewBaseline\]=useState/);
  assert.match(log,/setReviewBaseline\(\{day,meal,portions:next\.flatMap/);
  assert.match(log,/day!==reviewBaseline\.day/);
@@ -33,14 +33,14 @@ test('all copy/move confirmations share compact destination controls and exact s
  for(const path of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx']){
   const body=read(path);
   assert.match(body,/<FixedModal visible=\{visible\}/);
-  assert.match(body,/<LogTaskTotal entries=/);
+  assert.match(body,/<LogTaskTotal items=/);
   assert.match(body,/<DateSelectionField /);
   assert.match(body,/<MealChoiceField /);
   assert.match(body,/createSubmissionGate\(\)/);
  }
- assert.match(summary,/nutrients=\{single.nutrients\}/);
- assert.match(summary,/<FoodNutrientSections nutrients=\{single\?single.nutrients:logTaskNutrients\(entries\)\}/);
- assert.match(summary,/entryPortionDraft\(single,unit\)/);
+ assert.match(summary,/<ConfirmationContent items=/);
+ assert.match(summary,/applyLoggedPortion/);
+ assert.match(read('src/domain/confirmationDraft.ts'),/original.nutrients/);
  assert.doesNotMatch(summary,/makeEntry\(|makeNutrients\(|<PortionFields/);
  assert.match(fields,/multiple\?draft:selectedDays/);
  assert.match(fields,/onConfirm=\{multiple\?\(\)=>\{onChange\(draft\);setOpen\(false\);\}/);

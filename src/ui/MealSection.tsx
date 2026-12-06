@@ -19,7 +19,7 @@ import {buildMealActions} from './mealActionModel';
 
 type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
  onAdd:()=>void;onDetails:(entry:LogEntry)=>void;onDelete:(entry:LogEntry)=>void;
- onCopy:()=>void;onMove:()=>void;onDeleteAll:()=>void;
+ onCopy:()=>void;onMove:()=>void;onDeleteAll:()=>void;onHistory:()=>void;
  onCopyEntry:(entry:LogEntry)=>void;onMoveEntry:(entry:LogEntry)=>void;};
 const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
 const noSelection=Platform.OS==='web'?({userSelect:'none',WebkitUserSelect:'none'} as unknown as ViewStyle):{};
@@ -72,7 +72,7 @@ function MenuAction({label,accessibilityLabel,color,Icon,onPress,index}:{
   <Text selectable={false} style={{...textRoles.contextualLabel,color}}>{label}</Text>
  </MatteAction>;
 }
-export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry}:Props){
+export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry,onHistory}:Props){
  const [collapsed,setCollapsed]=useState(false);
  const [menuOpen,setMenuOpen]=useState(false);
  const [menuAnchor,setMenuAnchor]=useState<Rect|null>(null);
@@ -90,7 +90,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
  // One canonical set of commands feeds SwiftUI/MenuView and fallback popup.
  const actionsFor=(entry:LogEntry|null)=>buildMealActions(meal,entry,{
   onCopy,onMove,onDeleteAll,onCopyEntry,onMoveEntry,onDelete
- });
+ },{hasEntries:foods.length>0,onHistory});
  const menuItems=actionsFor(entryMenu).map(item=>({
   ...item,label:item.title,
   color:item.destructive?colors.danger:colors.ink,
@@ -110,7 +110,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
     <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
      <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
-     {foods.length>0&&(Platform.OS==='ios'?
+     {(Platform.OS==='ios'?
       <View style={{position:'absolute',right:0,top:-9,width:44,height:44}}>
        <NativeMealActionMenu items={actionsFor(null)}>
         <View testID={'meal-ellipsis-'+meal} accessible accessibilityRole="button"

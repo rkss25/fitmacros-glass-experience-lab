@@ -30,7 +30,7 @@ type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
  getHeader:(route:string)=>HeaderConfig|undefined;
- lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/library'>};
+ lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/outlook'|'/library'>};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 /** Native SwiftUI List and RN ScrollView feed the SAME main-header
@@ -75,8 +75,8 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const pathname=usePathname();
- const lastMainRoute=useRef<'/today'|'/insights'|'/library'>('/today');
- useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
+ const lastMainRoute=useRef<'/today'|'/insights'|'/outlook'|'/library'>('/today');
+ useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/outlook'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
  const openMore=useCallback(()=>router.push('/settings-hub'),[router]);
  const returnToMore=useCallback(()=>{
   if(router.canGoBack())router.back();else router.replace('/settings-hub');
@@ -128,6 +128,7 @@ type HeaderAction='share'|'settings'|'more'|'edit'|'configure'|'create'|'close';
 const routeActions:Record<string,HeaderAction[]>={
  '/today':['share','settings','more'],
  '/insights':['edit'],
+ '/outlook':['configure'],
  '/library':['create']
 };
 const nativeActionGlass=Platform.OS==='ios'&&isGlassEffectAPIAvailable()&&isLiquidGlassAvailable();
@@ -350,7 +351,7 @@ const PersistentHeaderActions=memo(function PersistentHeaderActions({getHeader,s
  </View>;
 });
 export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,subtitle,compact=false,progress,contextAction,menuActions}:{
- route:'/today'|'/insights'|'/library';
+ route:'/today'|'/insights'|'/outlook'|'/library';
  title:string;actions?:HeaderAction[];onEdit?:()=>void;onClose?:()=>void;shareText?:string;
  subtitle?:string;compact?:boolean;progress?:number;dateProgress?:number;
  contextAction?:{label:string;onPress:()=>void};menuActions?:HeaderMenuAction[];

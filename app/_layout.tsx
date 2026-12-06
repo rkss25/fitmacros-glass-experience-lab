@@ -31,7 +31,6 @@ function Routes(){
    <Stack.Screen name="log-entry" options={{gestureEnabled:false}}/>
    <Stack.Screen name="manual"/>
    <Stack.Screen name="simulator"/>
-   <Stack.Screen name="outlook"/>
    <Stack.Screen name="settings"/>
    <Stack.Screen name="settings-hub"/>
    <Stack.Screen name="notifications"/>

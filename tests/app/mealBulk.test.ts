@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type {LogEntry} from '../../src/domain/types';
-import {copyDayEntries,copyMealEntries,copyMealEntriesCartesian,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
+import {copyDayEntries,copyMealEntries,copyMealEntriesCartesian,mealEntryIds,moveMealEntries,pastMealDays} from '../../src/domain/mealBulk';
 
 const breakfast={
  id:'source-breakfast',foodId:'food',foodName:'Oatmeal',date:'2026-10-22',
@@ -100,4 +100,18 @@ test('Copy Day selection filters source meals before duplicating, preserving ori
  assert.equal(copied[1]?.nutrients.calories,null);
  assert.notEqual(copied[1]?.nutrients,dinner.nutrients);
  assert.deepEqual(originals,[breakfast,lunch,dinner]);
+});
+
+test('Past Meals uses the last 30 calendar days inclusive, only actual entries and the requested category',()=>{
+ const make=(id:string,date:string,createdAt=1,meal:LogEntry['meal']='Breakfast'):LogEntry=>({...breakfast,id,date,createdAt,meal});
+ const entries=[make('a','2026-12-07',2),make('b','2026-12-07',1),make('edge','2026-11-08'),
+  make('outside','2026-11-07'),make('seed-demo','2026-12-07'),make('demo-history-example','2026-12-06'),
+  make('other','2026-12-07',1,'Lunch'),make('future','2026-12-08')];
+ const result=pastMealDays(entries,'Breakfast','2026-12-07');
+ assert.deepEqual(result.map(d=>[d.day,d.section,d.entries.map(e=>e.id)]),[
+  ['2026-12-07','recent',['b','a']],['2026-11-08','2026-11',['edge']]
+ ]);
+ assert.equal(entries[0]!.id,'a','source order not mutated');
+ assert.deepEqual(pastMealDays(entries,'Dinner','2026-12-07'),[]);
+ assert.deepEqual(pastMealDays(entries,'Breakfast','invalid'),[]);
 });

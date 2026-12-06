@@ -1,6 +1,6 @@
 import {useAppearance} from '../../src/ui/appearance';
-import React,{useMemo,useRef,useState} from 'react';
-import {useLocalSearchParams,useRouter} from 'expo-router';
+import React,{useMemo,useState} from 'react';
+import {Redirect,useLocalSearchParams} from 'expo-router';
 import {Platform,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../../src/data/demo';
 import {normalizeInsightMetrics} from '../../src/ui/widgetPresets';
@@ -11,23 +11,16 @@ import {MetricTile} from '../../src/ui/MetricTile';
 import {metricDaily} from '../../src/ui/metricMath';
 import {weekDates} from '../../src/ui/weekCalendar';
 import {spacing} from '../../src/ui/tokens';
-import {SegmentedTabs} from '../../src/ui/SegmentedTabs';
-import {SimulatorPanel,type SimulatorPanelHandle} from '../simulator';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
 
-type InsightsSection='insights'|'simulator';
-
 export default function Insights(){
+ const {view}=useLocalSearchParams<{view?:string}>();
+ if(view==='simulator')return <Redirect href="/outlook"/>;
+ return <InsightsContent/>;
+}
+function InsightsContent(){
  useAppearance();
  const {state}=useDemo(),{width}=useWindowDimensions(),[editing,setEditing]=useState(false);
- const router=useRouter(),{view}=useLocalSearchParams<{view?:string}>();
- const active:InsightsSection=view==='simulator'?'simulator':'insights';
- const simulator=useRef<SimulatorPanelHandle>(null);
- const changeSection=(next:InsightsSection)=>{
-  if(active===next)return;
-  if(editing)setEditing(false);
-  router.setParams({view:next});
- };
  const today=dateKey();
  const wide=isDesktopExperience(Platform.OS,width);
  const usableWidth=wide?Math.min(width-244,1160)-60:width>=850?Math.min(width,900)-60:width-34;
@@ -35,15 +28,8 @@ export default function Insights(){
  const days=useMemo(()=>weekDates(today),[today]);
  const weekEntries=useMemo(()=>state.entries.filter(e=>e.date>=days[0]!&&e.date<=today),[state.entries,days,today]);
  return <Shell active="/insights" stickyHeader={progress=><ScreenHeader route="/insights"
-   title="Insights" subtitle={active==='insights'?'Analytics':'Scenarios & Projections'} progress={progress}
-   actions={[active==='insights'?'edit':'configure']}
-   contextAction={active==='insights'?
-    {label:'Edit widgets',onPress:()=>setEditing(true)}:
-    {label:'Configure Simulator',onPress:()=>simulator.current?.openEditor()}}/>}>
-  <SegmentedTabs testID="insights-section-tabs" items={['Insights','Simulator']}
-   selectedIndex={active==='insights'?0:1}
-   onSelect={index=>changeSection(index===1?'simulator':'insights')}/>
-  <View style={{display:active==='insights'?'flex':'none'}}>
+   title="Insights" subtitle="Analytics" progress={progress}
+   actions={['edit']} contextAction={{label:'Edit widgets',onPress:()=>setEditing(true)}}/>}>
   <View style={{flexDirection:'row',flexWrap:'wrap',columnGap:spacing.widgetGap,rowGap:spacing.widgetGap}}>
    {normalizeInsightMetrics(state.widgets.map(w=>w.metric)).map(metric=>{
     const points=days.map(day=>day>today?{value:0,known:false,partial:false}:metricDaily(state.entries,metric,day,state.profile.weightKg));
@@ -59,9 +45,5 @@ export default function Insights(){
    })}
   </View>
   <WidgetManager kind="insights" visible={editing} onClose={()=>setEditing(false)}/>
-  </View>
-  <View style={{display:active==='simulator'?'flex':'none'}}>
-   <SimulatorPanel ref={simulator}/>
-  </View>
  </Shell>;
 }

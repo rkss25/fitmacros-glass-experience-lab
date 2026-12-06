@@ -19,8 +19,8 @@ test('one theme-adaptive accent palette supplies UI controls and native iOS tab 
  assert.match(tokens,/accentTint:accentPalette.dark.tint/);
  assert.match(tabs,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(tabs,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/#007AFF|#0A84FF/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);
 });
@@ -59,3 +59,12 @@ test('Go to Date preserves normal modal dimensions while toggling native wheel',
  assert.match(swift,/\.onChange\(of: focusRequest\)/);
  assert.doesNotMatch(sheet,/onConfirm=/);
 });
+
+ test('weekly date lens uses the app accent in native glass and opaque accessibility fallback',()=>{
+ const glass=read('src/ui/GlassSurface.tsx'),week=read('src/ui/DayCarousel.tsx');
+ assert.match(glass,/nativeTint=variant==='solidAccent'\|\|variant==='dateLens'\?colors\.accent/);
+ assert.match(glass,/const rest=variant==='solidAccent'\|\|variant==='dateLens'\?colors\.accent/);
+ assert.match(week,/variant="dateLens"/);
+ assert.match(week,/color:highlighted\?'#FFFFFF':isToday\?colors\.accent:colors\.muted/);
+ assert.match(week,/color:highlighted\?'#FFFFFF':isToday\?colors\.accent:colors\.ink/);
+ });

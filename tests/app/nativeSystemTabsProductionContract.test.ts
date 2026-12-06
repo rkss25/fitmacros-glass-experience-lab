@@ -14,28 +14,22 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(src('src/ui/SegmentedTabs.tsx'),/fontWeight:index===selectedIndex\?'600':'500'/);
 });
-test('three native tabs keep Insights and Simulator together with legacy routes',()=>{
- for(const key of ['today','insights','library'])
-  assert.match(src('app/(main)/'+key+'.tsx'),/from '..\/..\/src\//);
- assert.match(src('app/(main)/insights.tsx'),/<SegmentedTabs testID="insights-section-tabs"/);
- assert.match(src('app/metric.tsx'),/<SegmentedTabs testID="metric-period-tabs"/);
- assert.ok(!existsSync('src/ui/InsightsSectionTabs.tsx'));
- assert.match(src('src/ui/SegmentedTabs.tsx'),/from '.\/NativePeriodTabs'/);
- assert.match(src('src/ui/SegmentedTabs.tsx'),/SlidingSelectionFill/);
- assert.match(src('app/(main)/insights.tsx'),/SimulatorPanel ref/);
- assert.match(src('app/outlook.tsx'),/view:'simulator'/);
- assert.ok(!existsSync('app/(main)/outlook.tsx'));
+test('unified native tabs keep Outlook dedicated and legacy Simulator links intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
- assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);
- assert.match(src('app/(main)/log/index.tsx'),/from '..\/..\/..\/src\/ui\/LogFoodScreen'/);
- assert.match(src('app/log-entry.tsx'),/from '..\/src\/ui\/LogFoodScreen'/);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
+ assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
+ assert.match(src('app/(main)/log/index.tsx'),/return null/);
+ assert.match(src('src/ui/LoggingModal.tsx'),/testID="plus-log-food-fixed-modal"/);
+ assert.match(src('app/log-entry.tsx'),/LogFoodScreen/);
  assert.match(src('app/(main)/log/_layout.tsx'),/<Slot\/>/);
- assert.doesNotMatch(src('app/(main)/_layout.ios.tsx'),/name="outlook"/);
- assert.match(src('app/simulator.tsx'),/from '..\/src\//);
- assert.match(src('app/(main)/_layout.tsx'),/export \{default\} from '.\/_layout.ios'/);
- assert.match(src('app/_layout.tsx'),/<Stack.Screen name="simulator"/);
+ assert.doesNotMatch(src('app/(main)/insights.tsx'),/<SimulatorPanel/);
+ assert.match(src('app/(main)/outlook.tsx'),/<SimulatorPanel/);
+ assert.match(src('app/simulator.tsx'),/\/outlook/);
+ assert.ok(!existsSync('app/outlook.tsx'));
+ assert.match(src('app/metric.tsx'),/<SegmentedTabs testID="metric-period-tabs"/);
+ assert.match(src('src/ui/SegmentedTabs.tsx'),/NativePeriodTabs/);
  assert.equal(JSON.parse(src('package.json')).dependencies['@expo/ui'],'~58.0.25');
 });
 test('obsolete pilot pages and links are completely gone',()=>{

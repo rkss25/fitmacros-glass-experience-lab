@@ -151,26 +151,22 @@ for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx'])
 for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.tsx','src/ui/NativeDetachedLogAction.ios.tsx','src/ui/LiquidPlusAction.ios.tsx','src/ui/NativeLiquidButton.ios.tsx','src/ui/NativeLiquidButton.tsx','vercel.json','playwright.config.ts'])
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
-assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','log']);
-assert.ok(tabs.includes('<NativeTabs.Trigger name="log" role="search"'),'Plus must remain the native Search-role tab');
-assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>'),'Native SF Plus must use a monochrome selected glyph with shared dynamic accent');
-assert.ok(tabs.includes('listeners={{tabPress:()=>setBottomTaskTabHidden(logSearchEntryToken,true)}}'),'Native search role requests tab hide before JS navigation dispatch');
-assert.ok(tabs.includes('const taskPresented=bottomTaskTabChromeHidden(pathname,entryRequested)')&&
- tabs.includes("if(pathname==='/log'&&entryRequested)")&&
- !tabs.includes('setBottomTaskTabHidden(logSearchEntryToken,fullScreenFoodSearch)'),
- 'Route drives NativeTabs.hidden during its own render; pre-entry tab-press signal is consumed after route handoff');
-assert.ok(tabs.includes('disableHiddenAnimation hidden={taskPresented}')&&!tabs.includes('hidden={taskPresented||fullScreenFoodSearch}'),'One shared native tab visibility owner without competing pathname boolean');
+assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
+assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
+ assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
+assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="plus-log-food-fixed-modal"'),'Plus uses shared fixed modal');
 const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
 assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
 assert.ok(shellSource.includes('paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8)')&&
  read('src/ui/BottomTaskDockTransition.tsx').includes('taskDockSafeAreaCompensation(rootBottomInset)'),
  'Full-screen scroll reaches bottom; transparent dock owns home-indicator clearance without a clipping footer');
 assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
- read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>')&&
+ read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>')&&
  read('src/ui/BottomTaskDockTransition.tsx').includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
  !read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?taskDockKeyboardPadding():0'),
  'KAV resizes the ONE flexible inner viewport; absolute dock anchored inside it keeps 16pt keyboard gap');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>'),'One shared dock mounted inside KAV flexible viewport');
+assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>'),'One shared dock mounted inside KAV flexible viewport');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
  !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing'),
@@ -180,8 +176,8 @@ assert.ok(read('src/ui/LoggingModal.tsx').includes('const insets=useSafeAreaInse
  !dockTransitionSource.includes('useSafeAreaInsets'),
  'Floating dock takes physical safe-area inset from the provider above NativeTabs, not mutable tab-scene insets');
 assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'),'React Native 0.88 removed InteractionManager');
-assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'Do not break detached Search-role placement');
-assert.ok(read('app/(main)/log/index.tsx').includes("from '../../../src/ui/LogFoodScreen'"),'Search-role Plus reuses canonical Log Food screen');
+assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'No detached search-role placement');
+assert.ok(read('app/(main)/log/index.tsx').includes("return null"),'Plus route contains no separate page');
 assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');
 assert.ok(read('app/(main)/log/_layout.tsx').includes('<Slot/>'),'Log tab must not inject a separate native SearchBar');
 assert.ok(!read('src/ui/Shell.tsx').includes('function PersistentBottomNav()'));

@@ -59,7 +59,7 @@ test('Glass dock and seamless Library viewport remain on last accepted source',(
  const lib=read('app/(main)/library.tsx');
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{insets\.bottom\}/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{composerMounted\?0:insets\.bottom\}/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);

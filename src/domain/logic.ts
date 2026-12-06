@@ -51,7 +51,7 @@ export function searchFoods(catalog: Food[], term: string, limit=80): Food[] {
     return rank(a)-rank(b)||a.name.length-b.name.length||a.name.localeCompare(b.name);
   }).slice(0,max);
 }
-export function sumNutrient(entries: LogEntry[], metric: keyof Nutrients) {
+export function sumNutrient(entries: readonly Pick<LogEntry,'nutrients'>[], metric: keyof Nutrients) {
   const known=entries.filter(e=>e.nutrients[metric]!==null);
   return {value: Math.round(known.reduce((sum,e)=>sum+(e.nutrients[metric]??0),0)*10)/10,
     complete:known.length===entries.length && entries.length>0,

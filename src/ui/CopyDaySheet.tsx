@@ -3,7 +3,7 @@ import {Text,View} from 'react-native';
 import type {LogEntry,Meal} from '../domain/types';
 import {FixedModal} from './ModalPresentation';
 import {DateSelectionField} from './FormDropdowns';
-import {LogTaskTotal} from './LogTaskSummary';
+import {LogTaskTotal,useLogTaskDraft} from './LogTaskSummary';
 import {MealChoiceField} from './MealChoiceField';
 import {updateMealSelection} from './mealSelection';
 import {createSubmissionGate} from './submissionGate';
@@ -15,7 +15,7 @@ const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
  */
 export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismissComplete}:{
  visible:boolean;sourceDay:string;entries:LogEntry[];onClose:()=>void;
- onCopy:(days:string[],sourceMeals:Meal[])=>void|Promise<void>;
+ onCopy:(days:string[],sourceMeals:Meal[],entries:LogEntry[])=>void|Promise<void>;
  onDismissComplete?:()=>void;
 }){
  const available=meals.filter(meal=>entries.some(entry=>entry.meal===meal));
@@ -24,12 +24,12 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  const [error,setError]=useState('');
  const [saving,setSaving]=useState(false);
  const gate=useRef(createSubmissionGate());
- const source=entries.filter(entry=>selectedMeals.includes(entry.meal));
- const count=selectedDays.length*source.length;
+ const draft=useLogTaskDraft(entries,selectedMeals);
+ const count=selectedDays.length*draft.entries.length;
  const confirm=async()=>{
-  if(!count||gate.current.locked)return;
+  if(!count||!draft.valid||gate.current.locked)return;
   setSaving(true);setError('');
-  try{await gate.current.run(()=>onCopy([...selectedDays].sort(),[...selectedMeals]));}
+  try{await gate.current.run(()=>onCopy([...selectedDays].sort(),[...selectedMeals],draft.entries));}
   catch{setError('Could not copy the selected meals. Try again.');}
   finally{setSaving(false);}
  };
@@ -40,10 +40,11 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
  return <FixedModal visible={visible} title="Copy Day"
   onClose={()=>{if(!gate.current.locked)onClose();}}
   onDismissComplete={onDismissComplete} onConfirm={confirm}
-  confirmDisabled={!count||saving} confirmLabel="Confirm Copy Day"
+  dirty={draft.dirty||selectedDays.length>0||selectedMeals.length!==available.length?true:undefined} dismissDisabled={saving}
+  confirmDisabled={!count||!draft.valid||saving} confirmLabel="Confirm Copy Day"
   dismissLabel="Cancel" testID="logs-copy-day-modal">
-  <View testID="copy-day-task-content" style={{width:'100%',gap:spacing.sm}}>
-   <LogTaskTotal entries={source} subtitle="Nutrition shown for the selected source foods."
+  <View testID="copy-day-task-content" style={{width:'100%',gap:spacing.sm}} pointerEvents={saving?'none':'auto'}>
+   <LogTaskTotal items={draft.items} groupByMeal
     feedback={error?<View testID="copy-day-food-preview" style={{width:'100%'}}>
     {error?<Text accessibilityRole="alert"
      style={{color:colors.danger,fontSize:12}}>{error}</Text>:null}

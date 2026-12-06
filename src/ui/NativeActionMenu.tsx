@@ -6,7 +6,7 @@ import {buttonStyle,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 
 export type NativeActionItem={
  id:string;title:string;image?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'|
- 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle';
+ 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle'|'clock.arrow.circlepath';
  destructive?:boolean;onPress:()=>void;
 };
 

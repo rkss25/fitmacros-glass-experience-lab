@@ -9,15 +9,15 @@ test('Copy Meal restores Destination; Copy Day filters available source meals',(
  const meal=src('src/ui/MealDestinationSheet.tsx');
  const field=src('src/ui/MealChoiceField.tsx');
  assert.match(today,/const destinationMeals=destMeals/);
- assert.match(today,/entries.filter\(entry=>sourceMeals.includes\(entry.meal\)\)/);
+ assert.match(today,/draft.filter\(entry=>sourceMeals.includes\(entry.meal\)\)/);
  assert.doesNotMatch(meal,/copyAll\?|actualMeals=copyAll/);
  assert.match(meal,/<MealChoiceField label="Destination"/);
  assert.match(copy,/const available=meals.filter\(meal=>entries.some/);
  assert.match(copy,/useState<Meal\[\]>\(\(\)=>available\)/);
  assert.match(copy,/label="Source Meals"/);
  assert.doesNotMatch(copy,/allowAll|__all/);
- assert.match(copy,/selectedMeals.includes\(entry.meal\)/);
- assert.match(copy,/onCopy\(\[\.\.\.selectedDays\].sort\(\),\[\.\.\.selectedMeals\]\)/);
+ assert.match(copy,/useLogTaskDraft\(entries,selectedMeals\)/);
+ assert.match(copy,/onCopy\(\[\.\.\.selectedDays\].sort\(\),\[\.\.\.selectedMeals\],draft.entries\)/);
  assert.doesNotMatch(field,/value:'__all'|All Meals/);
  assert.match(field,/<NativeValueMenu<Meal>/);
  assert.match(field,/placement="anchored"/);
@@ -43,15 +43,15 @@ test('Go to Date and bulk-copy tasks share date selection and month/year navigat
  assert.match(src('src/ui/FormDropdowns.tsx'),/<DateCalendar /);
  assert.match(src('src/ui/GoToDateSheet.tsx'),/<DateCalendar /);
 });
-test('Total expands inline and source data is untouched',()=>{
+test('All selected entries are visible inline and source data is untouched',()=>{
  const copy=src('src/ui/CopyDaySheet.tsx');
  const bulk=src('src/domain/mealBulk.ts');
  const summary=src('src/ui/LogTaskSummary.tsx');
- assert.match(copy,/<LogTaskTotal entries=/);
- assert.match(summary,/testID="task-source-total"/);
- assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
- assert.match(summary,/accessibilityState=\{\{expanded\}\}/);
- assert.match(summary,/<NutrientStrip nutrients=\{logTaskNutrients\(entries\)\}/);
+ assert.match(copy,/<LogTaskTotal items=/);
+ assert.match(summary,/<ConfirmationContent items=/);
+ assert.match(summary,/applyLoggedPortion/);
+ assert.doesNotMatch(summary,/accessibilityState=\{\{expanded\}\}/);
+ assert.match(src('src/ui/FoodDetailsContent.tsx'),/confirmationNutrients\(reviewed\)/);
  assert.match(bulk,/meal:entry.meal,nutrients:\{\.\.\.entry.nutrients\}/);
  assert.match(copy,/createSubmissionGate\(\)/);
  assert.doesNotMatch(copy,/showDetails|View Details|destinationMeals/);

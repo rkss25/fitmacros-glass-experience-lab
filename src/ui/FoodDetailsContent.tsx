@@ -1,105 +1,123 @@
 import React,{useState} from 'react';
 import {Text,View} from 'react-native';
-import {ChevronDown,ChevronRight} from 'lucide-react-native';
-import {makeNutrients} from '../domain/logic';
+import {Ellipsis} from 'lucide-react-native';
 import {foodNutrientGroups} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
-import {scaleComposition} from '../domain/personalLibrary';
-import {foodMeasureUnit,measuredToGrams,portionMass,type PortionDraft} from '../domain/servingAmount';
-import {nutrientKeys,type Food,type FoodCompositionItem,type Meal,type Nutrients} from '../domain/types';
+import {reviewFood,confirmationNutrients} from '../domain/confirmationDraft';
+import type {PortionDraft} from '../domain/servingAmount';
+import type {Food,FoodCompositionItem,LogEntry,Meal,Nutrients} from '../domain/types';
 import {FoodEntryContent} from './FoodEntryContent';
+import {NutrientStrip} from './NutrientIcons';
 import {DatePickerField,SelectDropdown} from './FormDropdowns';
-import {ListGroup,ListRow,ListValueRow,ManagerSectionHeading,managerListRowStyle,managerMenuRow} from './SharedList';
+import {ListGroup,ListValueRow,ManagerSectionHeading,ListEmptyRow,managerMenuRow} from './SharedList';
 import {PortionFields} from './PortionFields';
 import {MetricGlyph} from './MetricGlyph';
-import {MatteAction} from './MatteAction';
+import {NativeActionMenu} from './NativeActionMenu';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,fixedModalCardFill,groupedMenuRow,spacing,sectionStackGap,textRoles} from './tokens';
 
 const categories:{value:Meal;label:string}[]=['Breakfast','Lunch','Dinner','Snack'].map(value=>({value:value as Meal,label:value}));
-const unknownNutrients=Object.fromEntries(nutrientKeys.map(key=>[key,null])) as Nutrients;
 const displayUnit=(unit:string)=>unit==='mL'?'ml':unit;
 const valueText=(amount:number|null|undefined,unit:string)=>amount==null||!Number.isFinite(amount)?'—':displayNumber(amount)+' '+displayUnit(unit);
 type Context={day:string;meal:Meal;onDayChange:(day:string)=>void;onMealChange:(meal:Meal)=>void};
+export type ConfirmationItem={
+ key:string;food:Food;portion:PortionDraft;reference:number;original?:LogEntry;
+ onPortionChange:(portion:PortionDraft)=>void;onRemove:()=>void;
+ accessory?:React.ReactNode;showSource?:boolean;amountTestID?:string;
+};
 
-export function Ingredients({items}:{items:FoodCompositionItem[]}){
- const [expanded,setExpanded]=useState<Record<string,boolean>>({});
- const [showAll,setShowAll]=useState(false);
- if(!items.length)return null;
- return <View>
-  <ManagerSectionHeading label="Ingredients"/>
-  <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   {(showAll?items:items.slice(0,3)).map((item,index)=>{
-    const key=item.id+'-'+index;
-    const open=!!expanded[key],hasChildren=!!item.items?.length;
-    return <React.Fragment key={key}>
-     {hasChildren?<ListRow manager index={index} label={item.name}
-      onPress={()=>setExpanded(old=>({...old,[key]:!open}))}
-      trailing={<View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-       <Text style={{...managerMenuRow.value,color:colors.muted}}>{valueText(item.grams,'g')}</Text>
-       {open?<ChevronDown color={colors.muted} size={17}/>:<ChevronRight color={colors.muted} size={17}/>}
-      </View>}/>:<ListValueRow manager index={index} label={item.name} value={valueText(item.grams,'g')}/>}
-     {open&&item.items?.map((child,i)=><ListValueRow manager key={child.id+'-'+i} index={1}
-      leading={<View style={{width:spacing.md}}/>} label={child.name} value={valueText(child.grams,'g')}/>)}
-    </React.Fragment>;
-   })}
-   {items.length>3&&<MatteAction grouped kind="row" immediate label={showAll?'Show Less':'Show All'}
-    onPress={()=>setShowAll(old=>!old)} style={{...managerListRowStyle(1),justifyContent:'center'}}>
-    <Text style={{color:colors.accent,fontSize:14}}>{showAll?'Show Less':'Show All'}</Text>
-   </MatteAction>}
-  </ListGroup>
- </View>;
+/** Read-only recursive reference composition. No additional food rows/actions,
+ * collapse, truncation or second nutrition calculation for nested ingredients. */
+export function Ingredients({items,depth=0}:{items:FoodCompositionItem[];depth?:number}){
+ return <>{items.map((item,index)=><React.Fragment key={item.id+'-'+index}>
+  <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm,
+   paddingLeft:Math.min(depth+1,5)*spacing.sm,paddingVertical:spacing.xs}}>
+   <Text style={{...textRoles.pageRowSubtitle,color:colors.ink,flex:1}}>{item.name}</Text>
+   <Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{valueText(item.grams,'g')}</Text>
+  </View>
+  {!!item.items?.length&&<Ingredients items={item.items} depth={depth+1}/>}
+ </React.Fragment>)}</>;
 }
-/** Canonical confirmation/edit body. Route and modal owners retain their
- * individual lifecycle, save gates and navigation. Composition is read-only. */
-export function FoodDetailsContent({food,portion,reference,onPortionChange,context,accessory,showSource=false,summaryTestID,amountTestID}:{
- food:Food;portion:PortionDraft;reference:number;onPortionChange:(portion:PortionDraft)=>void;
- context?:Context;accessory?:React.ReactNode;showSource?:boolean;summaryTestID?:string;amountTestID?:string;
+
+/** One confirmation first-card owner for every entry point. Exactly one row
+ * per log entry; all nested components stay read-only in that same card. */
+export function ConfirmationContent({items,context,children,feedback,summaryTestID,removedMessage,groupByMeal=false}:{
+ items:ConfirmationItem[];context?:Context;children?:React.ReactNode;feedback?:React.ReactNode;
+ summaryTestID?:string;removedMessage?:string;groupByMeal?:boolean;
 }){
- const unit=foodMeasureUnit(food);
- const mass=portionMass(portion,unit,food.gramsPerMl);
- const valid=Number.isFinite(mass)&&mass>0&&mass<=5000;
- const nutrients=valid?makeNutrients(food,mass):unknownNutrients;
- const referenceMass=measuredToGrams(reference,unit,food.gramsPerMl);
- const composition=valid&&food.composition?.length&&Number.isFinite(referenceMass)&&referenceMass>0?
-  scaleComposition(food.composition,mass/referenceMass):[];
- const hasSource=showSource&&!!food.source?.trim();
- const hasMetadata=!!accessory||hasSource;
- const summary=<View testID={summaryTestID} style={hasMetadata?undefined:managerListRowStyle(0)}>
-  <View style={hasMetadata?{minWidth:0}:{flex:1,minWidth:0}}>
-   <FoodEntryContent name={food.name} grams={valid?mass:NaN}
-    measureUnit={unit} gramsPerMl={food.gramsPerMl} nutrients={nutrients}/>
-  </View>
- </View>;
- return <View style={{gap:sectionStackGap}}>
+ const [editing,setEditing]=useState<string|null>(()=>items.length===1?items[0]!.key:null);
+ const reviewed=items.map(item=>({item,...reviewFood(item.food,item.portion,item.reference,item.original)}));
+ const nutrients=confirmationNutrients(reviewed);
+ const single=reviewed.length===1?reviewed[0]:undefined;
+ const singleEditor=single&&editing===single.item.key;
+ const portionFields=(row:typeof reviewed[number],index:number)=><PortionFields index={index}
+  portion={row.item.portion} onChange={row.item.onPortionChange} unit={row.unit}
+  gramsPerMl={row.item.food.gramsPerMl} amountTestID={row.item.amountTestID??('confirmation-amount-'+row.item.key)}/>;
+ return <View style={{gap:sectionStackGap,width:'100%'}}>
   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   {hasMetadata?<View style={{paddingHorizontal:groupedMenuRow.horizontalInset,paddingTop:spacing.md,gap:spacing.xs}}>
-    {summary}
-    <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:managerMenuRow.contentGap}}>
-     <View style={{flex:1,minWidth:0}}>
-      {hasSource&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Source: {food.source}</Text>}
+   {!reviewed.length?<ListEmptyRow message={removedMessage??'No entries selected.'}/>:null}
+   {reviewed.length>1&&<View style={{paddingHorizontal:groupedMenuRow.horizontalInset,paddingTop:spacing.md,paddingBottom:spacing.sm,gap:spacing.xs}}>
+    <Text style={{fontSize:15,fontWeight:'500',color:colors.ink}}>Total · {reviewed.length} entries</Text>
+    <NutrientStrip nutrients={nutrients}/>
+   </View>}
+   {reviewed.map((row,index)=>{
+    const {item}=row;
+    const group=groupByMeal&&item.original?.meal!==reviewed[index-1]?.item.original?.meal?item.original?.meal:undefined;
+    return <View key={item.key} testID={index===0?summaryTestID:undefined}
+     style={{paddingHorizontal:groupedMenuRow.horizontalInset,paddingTop:spacing.md,paddingBottom:spacing.sm,
+      gap:spacing.xs,borderTopWidth:index||reviewed.length>1?1:0,borderTopColor:colors.line}}>
+     {group&&<Text accessibilityRole="header" style={{color:colors.muted,fontSize:13}}>{group}</Text>}
+     <FoodEntryContent name={item.food.name} grams={row.grams}
+      measureUnit={row.unit} gramsPerMl={item.food.gramsPerMl} nutrients={row.nutrients}/>
+     <View style={{minHeight:44,flexDirection:'row',alignItems:'center',gap:managerMenuRow.contentGap}}>
+      <View style={{flex:1,minWidth:0}}>
+       {item.showSource&&!!item.food.source?.trim()&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Source: {item.food.source}</Text>}
+      </View>
+      {item.accessory}
+      <NativeActionMenu items={[
+       {id:'portion',title:'Edit Portion',onPress:()=>setEditing(item.key)},
+       {id:'remove',title:'Remove',image:'trash',destructive:true,onPress:()=>{if(editing===item.key)setEditing(null);item.onRemove();}}
+      ]}>
+       <View accessible accessibilityRole="button" accessibilityLabel={'More actions for '+item.food.name}
+        style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+        <Ellipsis size={21} color={colors.ink}/>
+       </View>
+      </NativeActionMenu>
      </View>
-     {accessory}
-    </View>
-   </View>:summary}
+     {!!row.composition.length&&<Ingredients items={row.composition}/>}
+     {!single&&editing===item.key&&<View style={{marginHorizontal:-groupedMenuRow.horizontalInset}}>
+      {portionFields(row,1)}
+     </View>}
+    </View>;
+   })}
   </ListGroup>
-  <View style={{gap:spacing.xs}}>
-  <ListGroup style={{backgroundColor:fixedModalCardFill}}>
-   {context&&<>
-    <DatePickerField value={context.day} onChange={context.onDayChange} groupIndex={0}/>
-    <SelectDropdown label="Category" options={categories} value={context.meal}
-     onChange={context.onMealChange} groupIndex={1} testID="food-details-meal"/>
-   </>}
-   <PortionFields index={context?2:0} portion={portion} onChange={onPortionChange}
-    unit={unit} gramsPerMl={food.gramsPerMl} amountTestID={amountTestID}/>
-  </ListGroup>
-   <Text style={{...textRoles.pageRowSubtitle,color:colors.muted,paddingHorizontal:spacing.md}}>
-    {unit==='mL'?'Serving × volume per serving':'Serving × weight per serving'} = total portion.
-   </Text>
-  </View>
-  <Ingredients items={composition}/>
+  {(context||children||singleEditor)&&<View style={{gap:spacing.xs}}>
+   <ListGroup style={{backgroundColor:fixedModalCardFill}}>
+    {context&&<>
+     <DatePickerField value={context.day} onChange={context.onDayChange} groupIndex={0}/>
+     <SelectDropdown label="Category" options={categories} value={context.meal}
+      onChange={context.onMealChange} groupIndex={1} testID="food-details-meal"/>
+    </>}
+    {children}
+    {singleEditor&&portionFields(single,context||children?2:0)}
+   </ListGroup>
+   {singleEditor&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted,paddingHorizontal:spacing.md}}>
+    {single.unit==='mL'?'Serving × volume per serving':'Serving × weight per serving'} = total portion.
+   </Text>}
+  </View>}
+  {feedback}
   <FoodNutrientSections nutrients={nutrients}/>
  </View>;
+}
+
+/** Thin single-entry adapter: no separate summary/card implementation. */
+export function FoodDetailsContent({food,portion,reference,onPortionChange,context,accessory,showSource=false,summaryTestID,amountTestID,original,onRemove,removed=false}:{
+ food:Food;portion:PortionDraft;reference:number;onPortionChange:(portion:PortionDraft)=>void;
+ context?:Context;accessory?:React.ReactNode;showSource?:boolean;summaryTestID?:string;amountTestID?:string;
+ original?:LogEntry;onRemove:()=>void;removed?:boolean;
+}){
+ return <ConfirmationContent key={original?.id??food.id} items={removed?[]:[{key:original?.id??food.id,food,portion,reference,onPortionChange,accessory,showSource,amountTestID,original,onRemove}]}
+  context={removed?undefined:context} summaryTestID={summaryTestID} removedMessage={original?'Entry will be removed when confirmed.':'No entries selected.'}/>;
 }
 
 /** Shared, read-only nutrient review for logging, editing, and copy/move. */

@@ -42,7 +42,7 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  // Apple continuous corners belong to modal shells only. The default iOS
  // glass controls and every fallback/ordinary card retain circular corners.
  const curve=Platform.OS==='ios'?{borderCurve:modalShell?'continuous' as const:'circular' as const}:{};
- const nativeTint=variant==='solidAccent'?colors.accent:variant==='accent'?'#E6F2FF':undefined;
+ const nativeTint=variant==='solidAccent'||variant==='dateLens'?colors.accent:variant==='accent'?'#E6F2FF':undefined;
  // An opaque solid-accent button must remain opaque on native iOS.
  if(Platform.OS==='ios'&&variant==='solidAccent'&&(!canNativeGlass||reduced)){
   return <View {...props} style={[{backgroundColor:colors.accent,borderRadius:radius,overflow:'hidden'},style]}>
@@ -58,8 +58,8 @@ export function GlassSurface({variant='floating',radius=radii.button,interactive
  // Traditional offset depth communicates layering, without a halo or fake rim.
  const finish=fallbackFinishes[variant];
  const lifted=elevated??finish.raised;
- const rest=variant==='solidAccent'?colors.accent:
-  variant==='selection'||variant==='tabHighlight'||variant==='dateLens'?flatSelectionSolid:
+ const rest=variant==='solidAccent'||variant==='dateLens'?colors.accent:
+  variant==='selection'||variant==='tabHighlight'?flatSelectionSolid:
   isDark?finish.dark:finish.light;
  const fallback:ViewStyle={
   backgroundColor:rest,borderRadius:radius,...curve,

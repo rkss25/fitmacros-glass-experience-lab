@@ -23,7 +23,7 @@ test('every secondary route inherits a single Stack push preset, while main tabs
  assert.match(motion,/detailPage:Platform.OS==='ios'\?/);
  assert.match(motion,/animation:'simple_push' as const,animationDuration:290/);
  const screens=[...root.matchAll(/<Stack.Screen name="([^"]+)"([^>]*)\/>/g)];
- assert.ok(screens.length>=17,'expected canonical registered secondary destinations');
+ assert.ok(screens.length>=16,'expected canonical registered secondary destinations');
  for(const [,name,options] of screens){
   if(name==='(main)'||name==='log-entry')continue;
   assert.ok(options!==undefined,'registered screen must contain the captured attribute group');
@@ -31,16 +31,15 @@ test('every secondary route inherits a single Stack push preset, while main tabs
  }
  assert.match(root,/<Stack.Screen name="log-entry" options=\{\{gestureEnabled:false\}\}\/>/);
 });
-test('search-role Plus owns native tab switching without a second hide animation or search screen',()=>{
+test('center Plus restores the content tab and opens the shared fixed modal',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('src/ui/LoggingModal.tsx');
- assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
- assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
- assert.doesNotMatch(source('src/ui/BottomTaskDockTransition.tsx'),/requestIdleCallback|Animated\.timing|onLayout=/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
- assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|Stack.SearchBar/);
- assert.match(log,/React\.useLayoutEffect\(\(\)=>\{\s*if\(pathname==='\/log'\)resetDraft\(\);/);
- assert.match(source('app/(main)/log/index.tsx'),/LogFoodScreen/);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
+ assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
+ assert.match(source('app/(main)/log/index.tsx'),/return null/);
+ assert.match(log,/router.navigate\(lastMainRoute\)/);
+ assert.match(log,/testID="plus-log-food-fixed-modal"/);
  assert.match(source('app/log-entry.tsx'),/LogFoodScreen/);
 });

@@ -40,6 +40,8 @@ type DemoContextValue={
  addEntry:(entry:LogEntry)=>void; addEntries:(entries:LogEntry[])=>void;
  updateEntry:(entry:LogEntry)=>Promise<void>; updateEntries:(entries:LogEntry[])=>Promise<void>;
  deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
+ commitDiaryDeletion:(ids:string[])=>Promise<void>;
+ commitManualFood:(food:Food,entry:LogEntry)=>Promise<void>;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
  setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;
@@ -87,6 +89,11 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   if(!changes.length)return Promise.resolve();
   return writer.commit(current=>({...current,entries:upsertStoredEntries(current.entries,changes)}));
  };
+ const removeEntries=(current:DemoState,ids:string[]):DemoState=>{
+  const removed=new Set(ids),hidden=ids.filter(id=>id.startsWith('demo-history-'));
+  return {...current,entries:current.entries.filter(x=>!removed.has(x.id)),
+   deletedDemoEntryIds:hidden.length?[...new Set([...(current.deletedDemoEntryIds??[]),...hidden])]:current.deletedDemoEntryIds};
+ };
  const value:DemoContextValue={
   state:combined,hydrated,storageError,
   enterDemo:()=>update(s=>({...s,mode:'active'})),
@@ -103,14 +110,12 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   addEntries:entries=>update(s=>({...s,entries:[...s.entries,...entries]})),
   updateEntry:entry=>saveEditedEntries([entry]),
   updateEntries:entries=>saveEditedEntries(entries),
-  deleteEntry:id=>update(s=>({...s,entries:s.entries.filter(x=>x.id!==id),
-   deletedDemoEntryIds:id.startsWith('demo-history-')?[...(s.deletedDemoEntryIds??[]),id]:s.deletedDemoEntryIds})),
-  deleteEntries:ids=>update(s=>{
-   const removed=new Set(ids);
-   const hidden=ids.filter(id=>id.startsWith('demo-history-'));
-   return {...s,entries:s.entries.filter(x=>!removed.has(x.id)),
-    deletedDemoEntryIds:hidden.length?[...new Set([...(s.deletedDemoEntryIds??[]),...hidden])]:s.deletedDemoEntryIds};
-  }),
+  deleteEntry:id=>update(current=>removeEntries(current,[id])),
+  deleteEntries:ids=>update(current=>removeEntries(current,ids)),
+  commitDiaryDeletion:ids=>writer.commit(current=>removeEntries(current,ids)),
+  commitManualFood:(food,entry)=>writer.commit(current=>({...current,
+   userFoods:[...(current.userFoods??[]).filter(item=>item.id!==food.id),food],
+   entries:upsertStoredEntries(current.entries,[entry])})),
   addWidget:metric=>update(s=>({...s,widgets:[...s.widgets,{id:'widget-'+Date.now()+'-'+Math.random().toString(36).slice(2),metric}]})),
   removeWidget:id=>update(s=>({...s,widgets:s.widgets.filter(w=>w.id!==id)})),
   moveWidget:(id,delta)=>update(s=>{const next=[...s.widgets],a=next.findIndex(w=>w.id===id),b=a+delta;

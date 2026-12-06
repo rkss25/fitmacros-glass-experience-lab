@@ -1,4 +1,5 @@
 import type {LogEntry,Meal} from './types';
+import {isActualLoggedEntry} from './logFoodDiscovery';
 
 /** Bulk actions are always selected from the active diary day and meal. */
 export function mealEntryIds(entries:LogEntry[],day:string,meal:Meal):string[]{
@@ -68,4 +69,22 @@ export function moveMealEntries(entries:LogEntry[],destinationDay:string,destina
  if(!isISODate(destinationDay)||!MEALS.includes(destinationMeal))return [];
  return entries.map(entry=>({...entry,date:destinationDay,meal:destinationMeal,
   nutrients:{...entry.nutrients}}));
+}
+
+/** Last 30 local calendar dates, including today. No catalog lookups. */
+export type PastMealDay={day:string;entries:LogEntry[];section:string};
+export function pastMealDays(entries:readonly LogEntry[],meal:Meal,today:string):PastMealDay[]{
+ if(!isISODate(today))return [];
+ const previous=(days:number)=>new Date(Date.parse(today+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
+ const earliest=previous(29),recent=previous(6);
+ const byDay=new Map<string,LogEntry[]>();
+ for(const entry of entries){
+  if(entry.meal!==meal||!isActualLoggedEntry(entry)||!isISODate(entry.date)||entry.date<earliest||entry.date>today)continue;
+  const list=byDay.get(entry.date)??[];
+  list.push(entry);byDay.set(entry.date,list);
+ }
+ return [...byDay].sort(([a],[b])=>b.localeCompare(a)).map(([day,list])=>({
+  day,entries:list.sort((a,b)=>a.createdAt-b.createdAt),
+  section:day>=recent?'recent':day.slice(0,7)
+ }));
 }

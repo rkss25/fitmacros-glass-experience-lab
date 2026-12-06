@@ -74,9 +74,9 @@ test('food details keep source/favorite inside the summary and use legible muted
  const shared=read('src/ui/SharedList.tsx');
  const picker=read('src/ui/NativeValueMenu.ios.tsx');
  const dropdown=read('src/ui/FormDropdowns.tsx');
- const summary=details.slice(details.indexOf('<View testID={summaryTestID}'),details.indexOf('</ListGroup>',details.indexOf('<View testID={summaryTestID}')));
- assert.match(summary,/Source: \{food.source\}/);
- assert.match(summary,/\{accessory\}/);
+ const summary=details.slice(details.indexOf('return <View key={item.key}'),details.indexOf('</ListGroup>',details.indexOf('return <View key={item.key}')));
+ assert.match(summary,/Source: \{item.food.source\}/);
+ assert.match(summary,/\{item.accessory\}/);
  assert.match(shared,/value:\{fontSize:16,fontWeight:'400'\}/);
  assert.match(shared,/manager\?managerMenuRow.value:textRoles.pageRowSubtitle/);
  assert.match(dropdown,/color=\{groupIndex!==undefined\?colors.muted:undefined\}/);

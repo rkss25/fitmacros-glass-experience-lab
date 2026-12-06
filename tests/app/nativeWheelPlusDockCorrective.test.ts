@@ -23,14 +23,14 @@ test('one compact two-column native wheel stays in the same calendar slot (devic
  assert.doesNotMatch(read('src/ui/GoToDateSheet.tsx'),/LayoutAnimation|resizePickerShell/);
 });
 
-test('native Search-role Plus draws a monochrome selected icon with the shared theme accent',()=>{
+test('native center Plus draws a monochrome selected icon with the shared theme accent',()=>{
  const native=read('app/(main)/_layout.ios.tsx');
  const palette=read('src/ui/tokens.ts');
  assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
  assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(native,/<NativeTabs.Trigger name="log" role="search"/);
- assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" selectedColor=\{nativeAccent\} renderingMode="template"\/>/);
+ assert.match(native,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });
 
@@ -39,19 +39,17 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  const shell=read('src/ui/Shell.tsx');
  const screen=read('src/ui/LogFoodScreen.tsx');
  const content=read('src/ui/LoggingModal.tsx');
- assert.match(tabs,/listeners=\{\{tabPress:\(\)=>setBottomTaskTabHidden\(logSearchEntryToken,true\)\}\}/);
- assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
- assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
- assert.doesNotMatch(tabs,/hidden=\{taskPresented\|\|fullScreenFoodSearch\}/);
+ assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|role="search"/);
+ assert.match(content,/testID="plus-log-food-fixed-modal"/);
  assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
+ assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{composerMounted\?0:insets\.bottom\}>/);
  assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
   /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(content,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
+ assert.match(content,/paddingHorizontal:composerMounted\?0:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
  assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(content,/testID="quick-add-dock"/);

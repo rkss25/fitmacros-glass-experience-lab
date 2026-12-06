@@ -12,7 +12,7 @@ test('Copy Food, Copy Meal, Move Food and Move Meal share the header-aligned Fix
  assert.match(task,/<FixedModal visible=\{visible\}/);
  assert.doesNotMatch(task,/<FloatingModal/);
  assert.match(task,/mode:'copy'\|'move'/);
- assert.match(task,/const title=\(copy\?'Copy ':'Move '\)\+\(single\?'Food':sourceMeal\)/);
+ assert.match(task,/const title=initialDestinationDay\?'Confirm '\+sourceMeal:\(copy\?'Copy ':'Move '\)\+\(single\?'Food':sourceMeal\)/);
  assert.match(task,/await gate\.current\.run\(\(\)=>copy\?/);
  assert.match(task,/<MealChoiceField label="Destination"/);
  assert.match(logs,/useFixedModalRetention\(copyMealChoice\)/);
@@ -40,7 +40,7 @@ test('FixedModal retains scroll ownership and inline source review',()=>{
  assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd\(\{animated:true\}\)/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
  assert.match(modal,/maximumSheetHeight=Math\.max\(0,usable-modalTop\)/);
- assert.match(summary,/<LogTaskSourceDetails entries=\{entries\}/);
+ assert.match(summary,/<ConfirmationContent items=/);
 });
 
 test('Go to Date keeps its large, content-sized, non-scrollable floating calendar',()=>{
@@ -65,6 +65,6 @@ test('native picker controls and app navigation remain untouched by modal owners
  assert.match(native,/NativeCalendarView/);
  assert.match(choices,/<Toggle key=\{option.value\}/);
  assert.match(choices,/onIsOnChange=\{nextSelected=>onSelect\(option.value,nextSelected\)\}/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,4);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
 });

@@ -129,10 +129,11 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(modal,/suggestions\.map\(\(food,index\)=>/);
  assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
  assert.match(modal,/createSubmissionGate\(\)/);
- assert.match(modal,/router\.replace\(\{pathname:'\/today',params:\{day\}\}\)/);
+ assert.match(modal,/router\.replace\(\{pathname:'\/today',params:\{day:exit.savedDay\}\}\)/);
  assert.match(src('src/ui/MealSection.tsx'),/FoodEntryContent/);
  assert.match(src('src/ui/FoodResultContent.tsx'),/FoodEntryContent/);
- assert.match(src('src/ui/LogTaskSummary.tsx'),/FoodEntryContent/);
+ assert.match(src('src/ui/LogTaskSummary.tsx'),/ConfirmationContent/);
+ assert.match(src('src/ui/FoodDetailsContent.tsx'),/FoodEntryContent/);
  assert.match(screen,/LoggingPage/);
 });
 

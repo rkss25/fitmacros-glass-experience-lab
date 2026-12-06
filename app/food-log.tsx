@@ -5,22 +5,20 @@ import {ActivityIndicator,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {useCatalog,searchCatalogPages,uniqueFoods} from '../src/data/catalogAccess';
-import {catalogSnapshot} from '../src/domain/catalogReference';
+import {applyLoggedPortion,snapshotFood,loggedMeasureUnit} from '../src/domain/confirmationDraft';
 import {suggestedFoods} from '../src/domain/smartLog';
 import {dateKey,makeEntry,makeNutrients} from '../src/domain/logic';
-import {defaultLogAmount,entryReferenceAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
+import {defaultLogAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell} from '../src/ui/Shell';
 import {MatteAction} from '../src/ui/MatteAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {SearchField} from '../src/ui/SearchField';
-import {FixedModal,FloatingModal} from '../src/ui/ModalPresentation';
+import {FixedModal} from '../src/ui/ModalPresentation';
 import {colors,spacing,flatCardSurface} from '../src/ui/tokens';
 import {FoodDetailsContent} from '../src/ui/FoodDetailsContent';
-import {loggedMeasureUnit} from '../src/ui/FoodDetailsSheet';
 import {FoodResultContent} from '../src/ui/FoodResultContent';
-import {ConfirmationActions} from '../src/ui/ConfirmationActions';
 
 type Filter='All'|'Ingredients'|'Prepared dishes';
 // Called from the Save event only. Never obtain timestamps or randomness during render.
@@ -40,21 +38,12 @@ export default function FoodLogRoute(){
 function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;foodId?:string;dayParam?:string;mealParam?:Meal}){
  const {isDark}=useAppearance();
  const router=useRouter(),pathname=usePathname();
- const {state,updateEntry,deleteEntry}=useDemo();
+ const {state,updateEntry,commitDiaryDeletion}=useDemo();
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
  const catalog=useCatalog();
  const initialFood=foodId?catalog.detail(foodId):null;
- const savedSnapshot:Food|null=initialEntry?{
-  ...catalogSnapshot(initialEntry),
-  id:initialEntry.foodId,name:initialEntry.foodName,subtitle:'Logged snapshot',source:'Saved food snapshot',
-  servingGrams:initialEntry.servingGrams,quantityGrams:initialEntry.quantityGrams,
-  measureUnit:loggedMeasureUnit(initialEntry),gramsPerMl:initialEntry.gramsPerMl,
-  defaultLogAmount:entryReferenceAmount(initialEntry,loggedMeasureUnit(initialEntry)),composition:initialEntry.composition,
-  sourceUrl:'',barcode:null,
-  per100:Object.fromEntries(Object.entries(initialEntry.nutrients).map(([key,amount])=>[
-   key,amount===null?null:amount*100/initialEntry.grams])) as Food['per100']
- }:null;
+ const savedSnapshot=initialEntry?snapshotFood(initialEntry):null;
  const [selected,setSelected]=useState<Food|null>(savedSnapshot??initialFood),[editing,setEditing]=useState<LogEntry|null>(initialEntry);
  const [mode,setMode]=useState<'search'|'barcode'>('search');
  const [query,setQuery]=useState(''),[barcode,setBarcode]=useState('');
@@ -64,7 +53,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   newPortion(initialFood?defaultLogAmount(initialFood):100));
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
  const [selectedDay,setSelectedDay]=useState(initialEntry?.date??today);
- const [confirmDelete,setConfirmDelete]=useState(false);
+ const [removed,setRemoved]=useState(false);
  const [formError,setFormError]=useState('');
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
@@ -73,7 +62,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   newPortion(selected?defaultLogAmount(selected):100);
  const unchanged=samePortion(portion,baselinePortion);
  const enteredGrams=editing&&unchanged?editing.grams:portionMass(portion,activeUnit,selected?.gramsPerMl);
- const dirtySelection=Boolean(selected&&(!unchanged||
+ const dirtySelection=removed||Boolean(selected&&(!unchanged||
   meal!==(editing?.meal??mealParam??'Breakfast')||selectedDay!==(editing?.date??today)));
  const results=useMemo(()=>{
   if(mode==='barcode'){const found=barcodeAsked?catalog.barcode(barcode):null;return found?[found]:[];}
@@ -84,20 +73,26 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  },[barcode,barcodeAsked,filter,limit,mode,query,catalog,meal]);
  const shown=results.slice(0,limit);
  function choose(food:Food){setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
-  setSelectedDay(today);setConfirmDelete(false);setFormError('');}
- function close(){setSelected(null);setEditing(null);setConfirmDelete(false);setFormError('');}
+  setSelectedDay(today);setRemoved(false);setFormError('');}
+ function close(){setSelected(null);setEditing(null);setRemoved(false);setFormError('');}
  function done(){const returnDay=selectedDay;close();router.replace({pathname:'/today',params:{day:returnDay}});}
  async function save(){
   if(!selected||savePending.current)return;
   const n=enteredGrams;
-  if(!validPortion(portion,activeUnit,selected.gramsPerMl)||!Number.isFinite(n)||n<=0||n>5000){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
+  if(!removed&&(!validPortion(portion,activeUnit,selected.gramsPerMl)||!Number.isFinite(n)||n<=0||n>5000)){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
   savePending.current=true;setSaving(true);setFormError('');
   try{
-   const stamp=newLogStamp();
-   const entry={...makeEntry(selected,n,meal,selectedDay,
-    editing?.id??stamp.id,editing?.createdAt??stamp.createdAt),portion:portionSnapshot(portion)};
-   // updateEntry upserts new and existing IDs; only navigate after durable acknowledgement.
-   await updateEntry(editing&&n===editing.grams?{...entry,nutrients:editing.nutrients}:entry);
+   if(removed){
+    if(editing)await commitDiaryDeletion([editing.id]);
+    else {close();return;}
+   }else if(editing){
+    const snapshot=applyLoggedPortion(editing,portion);
+    if(!snapshot)throw Error('Invalid portion');
+    await updateEntry({...snapshot,meal,date:selectedDay});
+   }else{
+    const stamp=newLogStamp();
+    await updateEntry({...makeEntry(selected,n,meal,selectedDay,stamp.id,stamp.createdAt),portion:portionSnapshot(portion)});
+   }
    done();
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food. Try again.');}
   finally{savePending.current=false;setSaving(false);}
@@ -163,24 +158,15 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   </Text>
   <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
    onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
-    confirmDisabled={saving||!validPortion(portion,activeUnit,selected?.gramsPerMl)||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000}
-     confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:undefined}
+    dismissDisabled={saving} confirmDisabled={saving||(removed?!editing:!validPortion(portion,activeUnit,selected?.gramsPerMl)||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000)}
+     confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:dirtySelection?true:undefined}
    testID="food-serving-fixed-modal">
-     <View style={{gap:spacing.md}}>
+     <View style={{gap:spacing.md}} pointerEvents={saving?'none':'auto'}>
       {selected&&<FoodDetailsContent food={selected} portion={portion} reference={defaultLogAmount(selected)}
        onPortionChange={setPortion} context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}}
-       amountTestID="serving-grams"/>}
+       original={editing??undefined} removed={removed} onRemove={()=>setRemoved(true)} amountTestID="serving-grams"/>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
-      {editing&&<Button title="Delete this entry" kind="danger"
-       onPress={()=>setConfirmDelete(true)} testID="delete-food"/>}
      </View>
   </FixedModal>
-  <FloatingModal visible={confirmDelete} title="Delete this food entry?" titleAlign="left"
-   onClose={()=>setConfirmDelete(false)} maxWidth={390}>
-   <ConfirmationActions visible={confirmDelete} message="This entry will be removed from your diary."
-    cancelLabel="Cancel" confirmLabel="Delete" confirmTestID="confirm-delete"
-    onCancel={()=>setConfirmDelete(false)}
-    onConfirm={()=>{if(editing){deleteEntry(editing.id);done();}}}/>
-  </FloatingModal>
  </Shell>;
 }

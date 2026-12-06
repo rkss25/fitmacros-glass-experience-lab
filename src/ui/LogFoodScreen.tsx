@@ -3,9 +3,8 @@ import {LoggingPage,useLogging} from './LoggingModal';
 import {Shell} from './Shell';
 import {PageHeader} from './PageHeader';
 
-/** The one approved full-page Log Food experience for native Search-tab Plus
- * and all non-tab Add Food actions. Owns no duplicate logging state/input.
- * Header, search dock, keyboard and save continue through shared owners. */
+/** Explicit Add Food retains the existing page. The center Plus uses
+ * the same LoggingProvider content inside the shared FixedModal. */
 export default function LogFoodScreen(){
  const {pageTitle,requestClose}=useLogging();
  return <Shell active="/log-entry" scrollContent={false} fullScreenTask

@@ -8,10 +8,7 @@ test('data provider owns one serialized durable upsert for generated and persist
  assert.match(data,/import \{upsertStoredEntries,visibleDiaryEntries\} from '\.\/diaryEntries'/);
  assert.match(data,/visibleDiaryEntries\(state,history\)/);
  assert.match(data,/const saveEditedEntries=\(changes:LogEntry\[\]\):Promise<void>=>/);
- assert.match(data,/entries:upsertStoredEntries\(state\.entries,changes\)/);
- assert.match(data,/const durable=saveChain\.current\.then\(\(\)=>AsyncStorage\.setItem\(KEY,JSON\.stringify\(next\)\)\)/);
- assert.match(data,/return durable\.then\(\(\)=>\{/);
- assert.match(data,/setState\(current=>\(\{\.\.\.current,entries:upsertStoredEntries\(current\.entries,changes\)\}\)\)/);
+ assert.match(data,/writer.commit\(current=>\(\{\.\.\.current,entries:upsertStoredEntries\(current.entries,changes\)\}\)\)/);
  assert.match(data,/updateEntry:entry=>saveEditedEntries\(\[entry\]\)/);
  assert.match(data,/updateEntries:entries=>saveEditedEntries\(entries\)/);
  assert.doesNotMatch(data,/const replacements=new Map\(entries|void updateEntries\(/);
@@ -26,7 +23,7 @@ test('Food Search and Food Details do not dismiss on failed async writes or dupl
   assert.match(content,/confirmDisabled=\{[^}]*\bsaving\b[^}]*\}/);
   assert.match(content,/finally\{savePending\.current=false;setSaving\(false\);\}/);
  }
- assert.match(search,/await updateEntry\(editing&&n===editing\.grams\?\{\.\.\.entry,nutrients:editing\.nutrients\}:entry\);\s*done\(\)/);
+ assert.match(search,/await updateEntry\(\{\.\.\.snapshot,meal,date:selectedDay\}\)/);
  assert.doesNotMatch(search,/if\(editing\)updateEntry\(entry\);else addEntry\(entry\)/);
  assert.match(details,/try\{await onSave\(/);
  assert.match(details,/catch\{setError\('Could not save this edit\. Try again\.'\)/);
@@ -37,9 +34,9 @@ test('Move acknowledges successful storage only, and an error leaves the destina
  assert.match(today,/const performMove=async\(/);
  assert.match(today,/await updateEntries\(source\);\s*setCopyFeedback\(/);
  assert.doesNotMatch(today,/void updateEntries\(source\)/);
- assert.match(sheet,/onMove\?:\(day:string,meal:Meal\)=>void\|Promise<void>/);
+ assert.match(sheet,/onMove\?:\(day:string,meal:Meal,entries:LogEntry\[\]\)=>void\|Promise<void>/);
  assert.match(sheet,/await gate\.current\.run\(\(\)=>copy\?/);
- assert.match(sheet,/onMove\?\.\(chosenDay,chosenMeal\)/);
+ assert.match(sheet,/onMove\?\.\(chosenDay,chosenMeal,draft.entries\)/);
  assert.match(sheet,/copy\?'Could not copy entries\. Try again\.':'Could not move entries\. Try again\.'/);
  assert.match(sheet,/confirmDisabled=\{!valid\|\|saving\}/);
  assert.match(sheet,/<Text accessibilityRole="alert"/);

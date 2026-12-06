@@ -10,10 +10,11 @@ import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
 import {favoriteFoods,hasLogFoodSearchResults,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
  type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
-import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionMass,portionSnapshot,validPortion,type PortionDraft} from '../domain/servingAmount';
+import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
-import {FoodDetailsContent} from './FoodDetailsContent';
+import {ConfirmationContent} from './FoodDetailsContent';
+import {applyLoggedPortion,loggedMeasureUnit,snapshotFood,reviewFood} from '../domain/confirmationDraft';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
 import {colors,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAccentTintActionStyle} from './tokens';
@@ -100,7 +101,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
  const [savePending,setSavePending]=useState(false),[saveError,setSaveError]=useState('');
- const open=pathname==='/log-entry'||pathname==='/log';
+ const [composerPhase,setComposerPhase]=useState<'idle'|'open'|'closing'>('idle');
+ const pendingComposerRoute=useRef<{day:string;meal?:Meal}|null>(null);
+ const composerMounted=composerPhase!=='idle';
+ const open=pathname==='/log-entry'||composerPhase==='open'&&pathname!=='/log';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState('');
@@ -113,7 +117,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [reviewBaseline,setReviewBaseline]=useState<{day:string;meal:Meal;portions:string[]}>(()=>({day:dateKey(),meal:'Breakfast',portions:[]}));
  const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
  const reviewExit=useRef<{savedDay?:string;restoreDay:string;restoreMeal:Meal}|null>(null);
- const [items,setItems]=useState<ResolvedFood[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
+ const [items,setItems]=useState<(ResolvedFood&{reviewKey:string;original?:LogEntry;favoriteId?:string})[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
+ const reviewEpoch=useRef(0);
+ const finishComposerDismissal=useCallback(()=>{
+  const destination=pendingComposerRoute.current;pendingComposerRoute.current=null;
+  setComposerPhase('idle');
+  if(destination?.meal)router.push({pathname:'/manual',params:{day:destination.day,meal:destination.meal}});
+  else if(destination)router.replace({pathname:'/today',params:{day:destination.day}});
+ },[router]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
@@ -193,11 +204,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const hide=useCallback(()=>{
   closeVoice();setMessage('');
-  if(pathname==='/log')router.replace(lastMainRoute);
+  if(composerMounted){Keyboard.dismiss();setComposerPhase('closing');}
   else if(pathname==='/log-entry'){
    if(router.canGoBack())router.back();else router.replace('/today');
   }
- },[closeVoice,pathname,router,lastMainRoute]);
+ },[closeVoice,pathname,router,composerMounted]);
  const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
   (screen==='review'&&day!==reviewBaseline.day);
  const finishReviewDismissal=useCallback(()=>{
@@ -205,9 +216,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(!exit)return;
   reviewExit.current=null;
   setItems([]);setPortions([]);setMessage('');
-  if(exit.savedDay){router.replace({pathname:'/today',params:{day:exit.savedDay}});return;}
+  if(exit.savedDay){
+   if(composerMounted){pendingComposerRoute.current={day:exit.savedDay};setComposerPhase('closing');}
+   else router.replace({pathname:'/today',params:{day:exit.savedDay}});
+   return;
+  }
   setDay(exit.restoreDay);setMeal(exit.restoreMeal);
- },[router]);
+ },[router,composerMounted]);
  const closeReview=useCallback((savedDay?:string)=>{
   if(reviewExit.current)return;
   Keyboard.dismiss();reviewExit.current={savedDay,restoreDay:reviewBaseline.day,restoreMeal:reviewBaseline.meal};
@@ -234,29 +249,36 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[]);
  const start=useCallback((input:Start={})=>{
   resetDraft(input);
-  if(pathname!=='/log-entry')router.push('/log-entry');
- },[pathname,router,resetDraft]);
- // Reset the shared Log Food draft before the Search-tab's first visible frame.
- // A passive effect can reveal a previous draft during native navigation.
- // The search tab remains a genuine destination, never a transient redirect.
+  if(!composerMounted&&pathname!=='/log-entry')router.push('/log-entry');
+ },[pathname,router,resetDraft,composerMounted]);
+ // NativeTabs does not promise a cancellable selection event. The action
+ // route has no composer/page UI. Restore the last content destination
+ // before presenting the one existing native FixedModal.
  React.useLayoutEffect(()=>{
-  if(pathname==='/log')resetDraft();
- },[pathname,resetDraft]);
+  if(pathname!=='/log')return;
+  if(composerPhase==='idle'){
+   resetDraft();pendingComposerRoute.current=null;setComposerPhase('open');
+  }
+  router.navigate(lastMainRoute);
+ },[pathname,resetDraft,router,lastMainRoute,composerPhase]);
  const setSearchQuery=useCallback((value:string)=>{
   setQuery(value);if(!value.length){setCompactTextWraps(false);
    setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);}
   setScreen('search');setExpanded({});setMessage('');
  },[]);
  const enterReview=(parts:ResolvedFood[],amounts:string[],from:'suggestions'|'search',
-  activate=true,recall?:PortionDraft)=>{
+  activate=true,recall?:PortionDraft,original?:LogEntry,favoriteId?:string)=>{
   const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
   setReviewBaseline({day,meal,portions:next.flatMap(p=>[p.serving,p.weight])});
   setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();
   setSavePending(false);setSaveError('');
-  setItems(parts);setPortions(next);if(activate)setScreen('review');setMessage('');
+  const epoch=++reviewEpoch.current;
+  setItems(parts.map((part,index)=>({...part,reviewKey:epoch+'-'+index,original:index===0?original:undefined,favoriteId:index===0?favoriteId:undefined})));setPortions(next);if(activate)setScreen('review');setMessage('');
  };
  const select=(food:Food,fromCamera=false,previous?:LogEntry)=>{
-  const unit=foodMeasureUnit(food);
+  const favoriteId=food.id;
+  if(previous)food=snapshotFood(previous);
+  const unit=previous?loggedMeasureUnit(previous):foodMeasureUnit(food);
   const amount=previous?gramsToMeasured(previous.grams,unit,food.gramsPerMl):
    defaultLogAmount(food);
   const mass=previous?.grams??measuredToGrams(amount,unit,food.gramsPerMl);
@@ -267,7 +289,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   const portions=[numberText(amount)];
   enterReview([{food,grams:mass,source:'library',phrase:food.name}],portions,
    screen==='search'||!!query.trim()?'search':'suggestions',!fromCamera,
-   previous?entryPortionDraft(previous,unit,food.gramsPerMl):undefined);
+   previous?entryPortionDraft(previous,unit,food.gramsPerMl):undefined,previous,favoriteId);
   // Keep the native camera mounted until its dismissal callback completes.
   if(fromCamera)closeCameraTo('review');
  };
@@ -322,7 +344,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const save=()=>{
   if(!items.length||portions.length!==items.length||saveGate.current.locked)return;
-  const amounts=portions.map((value,i)=>portionMass(value,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
+  const amounts=portions.map((value,i)=>reviewFood(items[i]!.food,value,defaultLogAmount(items[i]!.food),items[i]!.original).grams);
   if(amounts.length!==items.length||amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
@@ -330,9 +352,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setSavePending(true);setSaveError('');Keyboard.dismiss();
   void gate.run(async()=>{
    const now=Date.now();
-   const changes=items.map((part,i)=>({...makeEntry(part.food,amounts[i]!,meal,day,
-    'log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2),now+i),
-    portion:portionSnapshot(portions[i]!)}));
+   const changes=items.map((part,i)=>{
+    const id='log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2);
+    if(part.original){
+     const snapshot=applyLoggedPortion(part.original,portions[i]!);
+     if(!snapshot)throw Error('Invalid portion');
+     return {...snapshot,id,createdAt:now+i,meal,date:day};
+    }
+    return {...makeEntry(part.food,amounts[i]!,meal,day,id,now+i),portion:portionSnapshot(portions[i]!)};
+   });
    await updateEntries(changes);
    if(saveGate.current!==gate)return;
    closeVoice();closeReview(day);
@@ -343,13 +371,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   });
  };
  const reviewVisible=open&&screen==='review'&&cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen;
- const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!validPortion(portion,foodMeasureUnit(items[i]!.food),items[i]!.food.gramsPerMl));
+ const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.original).valid);
  const browseScreen=screen==='review'?reviewOrigin:screen;
- return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,
-  pageTitle:browseScreen==='search'?'Search or Ask':'Log Food',page:
-  <>
+ const pageTitle=browseScreen==='search'?'Search or Ask':'Log Food';
+ const page=<>
    <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
-    paddingHorizontal:spacing.screen,paddingTop:0,gap:spacing.md}}
+    paddingHorizontal:composerMounted?0:spacing.screen,paddingTop:0,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
     {/*
       This single flexible content viewport is what KAV RESIZES when the
@@ -396,7 +423,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </ListGroup>
       </View>
       <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
-       onPress={()=>{Keyboard.dismiss();closeVoice();router.replace({pathname:'/manual',params:{day,meal}});}}
+       onPress={()=>{Keyboard.dismiss();closeVoice();if(composerMounted){pendingComposerRoute.current={day,meal};setComposerPhase('closing');}else router.replace({pathname:'/manual',params:{day,meal}});}}
        style={{...fullWidthAccentTintActionStyle}}>
        <Plus size={18} color={colors.accent}/>
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
@@ -439,7 +466,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {/* Voice exclusively owns the bottom task area until its native modal
          dismissal completes; never reveal Quick Search behind the glass. */}
      {(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&
-     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>
+     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>
      <View pointerEvents="box-none" style={{
       // Resting controls stay narrower. With Search focused, this extra
       // inset becomes zero and the dock fills the standard page gutter.
@@ -553,29 +580,32 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      </BottomTaskDockTransition>}
     </View>
    </KeyboardAvoidingView>
-  </>
-  }}>{children}
+  </>;
+ const overlays=<>
   <FixedModal visible={reviewVisible} title="Confirm Food" testID="confirm-food-fixed-modal"
    onClose={()=>{if(!saveGate.current.locked)closeReview();}} onDismissComplete={finishReviewDismissal}
    onConfirm={save} dirty={dirty?true:undefined} confirmDisabled={reviewInvalid||savePending}
    dismissDisabled={savePending} confirmLabel={savePending?'Saving food log':'Confirm food log'} dismissLabel="Cancel food log">
    <View style={{gap:sectionStackGap}} pointerEvents={savePending?'none':'auto'}>
     {saveError!==''&&<Text accessibilityRole="alert" style={{fontSize:14,color:colors.danger}}>{saveError}</Text>}
-      {items.map((part,i)=><FoodDetailsContent key={part.food.id+'-'+i}
-       food={part.food} portion={portions[i]??newPortion(defaultLogAmount(part.food))}
-       reference={defaultLogAmount(part.food)} onPortionChange={value=>setPortions(old=>old.map((item,j)=>j===i?value:item))}
-       context={i===0?{day,meal,onDayChange:setDay,onMealChange:setMeal}:undefined}
-       showSource
-       accessory={<MatteAction kind="text" immediate
-        label={(state.favoriteFoodIds??[]).includes(part.food.id)?'Remove from Favorites':'Add to Favorites'}
-        onPress={()=>toggleFavoriteFood(part.food.id)}
+    <ConfirmationContent key={items[0]?.reviewKey.split('-')[0]??'empty'}
+     context={{day,meal,onDayChange:setDay,onMealChange:setMeal}}
+     items={items.map((part,i)=>({
+      key:part.reviewKey,food:part.food,original:part.original,
+      portion:portions[i]??newPortion(defaultLogAmount(part.food)),reference:defaultLogAmount(part.food),
+      onPortionChange:value=>setPortions(old=>old.map((item,j)=>j===i?value:item)),
+      onRemove:()=>{setItems(old=>old.filter((_,j)=>j!==i));setPortions(old=>old.filter((_,j)=>j!==i));},
+      showSource:true,accessory:<MatteAction kind="text" immediate
+        label={(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?'Remove from Favorites':'Add to Favorites'}
+        onPress={()=>toggleFavoriteFood((part.favoriteId??part.food.id))}
         style={{minWidth:44,minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:spacing.xs}}>
         <Star size={16} color={colors.accent}
-         fill={(state.favoriteFoodIds??[]).includes(part.food.id)?colors.accent:'none'}/>
+         fill={(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?colors.accent:'none'}/>
         <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>
-         {(state.favoriteFoodIds??[]).includes(part.food.id)?'Favorited':'Favorite'}
+         {(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?'Favorited':'Favorite'}
         </Text>
-       </MatteAction>}/>)}
+       </MatteAction>
+     }))}/>
     {message!==''&&<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger}}>{message}</Text>}
    </View>
   </FixedModal>
@@ -602,5 +632,13 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       foodMeasureUnit(v.food),v.food.gramsPerMl))),'search');
     }else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':logFoodNoMatchFeedback.voice);}
    }}/>
+ </>;
+ return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,pageTitle,page}}>{children}
+  {composerMounted?<FixedModal visible={composerPhase==='open'&&pathname!=='/log'} title={pageTitle}
+   testID="plus-log-food-fixed-modal" scrollContent={false} onClose={hide} dismissLabel="Close Log Food"
+   dismissDisabled={savePending||screen==='review'||cameraPhase!=='idle'||voicePhase!=='idle'||voiceOpen}
+   onDismissComplete={finishComposerDismissal}>
+   {page}{overlays}
+  </FixedModal>:overlays}
  </Context.Provider>;
 }

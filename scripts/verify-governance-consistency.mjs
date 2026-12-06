@@ -118,40 +118,31 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail('src/ui/DateCalendar.ios.tsx','shared native iOS calendar integration/one-owner contract missing');
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','log'])||
-  !layout.includes('<NativeTabs.Trigger name="log" role="search"')||
-  !layout.includes('<NativeTabs.Trigger.Icon sf=')||
-  layout.includes('assets/nav/plus.png'))
-  fail('app/(main)/_layout.ios.tsx','native three content tabs and system Search-role Plus missing');
- const logTab=src('app/(main)/log/index.tsx');
- const logEntry=src('app/log-entry.tsx');
- const logLayout=src('app/(main)/log/_layout.tsx');
- if(!layout.includes('<NativeTabs.Trigger.Icon sf="plus" selectedColor={nativeAccent} renderingMode="template"/>')||
-  layout.includes('disableAutomaticSearchActivation')||
-  !logTab.includes("from '../../../src/ui/LogFoodScreen'")||
-  !logEntry.includes("from '../src/ui/LogFoodScreen'")||
-  !logLayout.includes('<Slot/>')||logLayout.includes('Stack.SearchBar'))
-  fail('app/(main)/log/index.tsx','one shared Log Food screen / native Search-role tab contract broken');
- const shell=src('src/ui/Shell.tsx');
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','log','outlook','library'])||
+  !layout.includes('<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"')||
+  !layout.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>')||
+  /role="search"|role="prominent"|NativeDetachedLogAction/.test(layout))
+  fail('app/(main)/_layout.ios.tsx','unified native bar contract missing');
+ const log=src('src/ui/LoggingModal.tsx');
+ if(!src('app/(main)/log/index.tsx').includes('return null')||
+  !log.includes('testID="plus-log-food-fixed-modal"')||
+  !log.includes('router.navigate(lastMainRoute)')||
+  !src('app/log-entry.tsx').includes('LogFoodScreen')||
+  !src('app/(main)/log/_layout.tsx').includes('<Slot/>'))
+  fail('src/ui/LoggingModal.tsx','shared logging presentation contract broken');
  const insights=src('app/(main)/insights.tsx');
- const simulator=src('app/simulator.tsx');
- const legacyOutlook=src('app/outlook.tsx');
- if(!insights.includes('<SegmentedTabs testID="insights-section-tabs"')||
+ const outlook=src('app/(main)/outlook.tsx');
+ if(insights.includes('<SimulatorPanel')||!outlook.includes('<SimulatorPanel')||
+  !src('src/ui/SimulatorPanel.tsx').includes('export const SimulatorPanel=forwardRef')||
+  !src('app/simulator.tsx').includes('/outlook')||exists('app/outlook.tsx')||
   !src('app/metric.tsx').includes('<SegmentedTabs testID="metric-period-tabs"')||
   !src('src/ui/SegmentedTabs.tsx').includes('NativePeriodTabs')||
   !src('src/ui/SegmentedTabs.tsx').includes('SlidingSelectionFill')||
-  exists('src/ui/InsightsSectionTabs.tsx')||
-  !insights.includes('<SimulatorPanel ref={simulator}/>')||
-  !simulator.includes('export const SimulatorPanel=forwardRef')||
-  !legacyOutlook.includes("view:'simulator'")||
-  exists('app/(main)/outlook.tsx'))
-  fail('app/(main)/insights.tsx','shared segmented selector, Insights Simulator integration or legacy Outlook redirect missing');
- if(shell.includes("{route:'/log' as const")||
-  shell.includes("{route:'/outlook' as const")||
-  shell.includes("nav.filter(item=>item.route!=='/log')")||
-  shell.includes('<NativeDetachedLogAction/>')||
-  !src('src/ui/WidgetManager.tsx').includes('InsetPressHighlight'))
-  fail('src/ui/Shell.tsx','fallback three-route capsule plus independent Log action or Widget Manager feedback missing');
+  exists('src/ui/InsightsSectionTabs.tsx'))
+  fail('app/(main)/outlook.tsx','single Outlook owner or legacy route contract broken');
+ if(src('src/ui/Shell.tsx').includes('<NativeDetachedLogAction/>')||
+  !src('src/ui/WidgetManager.tsx').includes('GroupedPressHighlight'))
+  fail('src/ui/Shell.tsx','detached action or missing shared widget feedback');
  if(!src('src/ui/NativeAdaptiveHeader.ios.tsx').includes('@expo/ui/swift-ui'))
   fail('src/ui/NativeAdaptiveHeader.ios.tsx','real native SwiftUI owner not located');
  for(const p of historicalSupersessions){

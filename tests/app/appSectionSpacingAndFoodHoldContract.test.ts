@@ -55,7 +55,7 @@ test('Shared outer section rhythm across Log Food, Library, Insights and setting
  const settings=source('src/ui/SettingsPage.tsx');
  const notifications=source('app/notifications.tsx');
  const tabs=source('src/ui/SegmentedTabs.tsx');
- const simulator=source('app/simulator.tsx');
+ const simulator=source('src/ui/SimulatorPanel.tsx');
  const grouped=source('src/ui/SharedList.tsx');
  assert.match(more,/gap:sectionStackGap,paddingBottom:spacing\.lg/);
  assert.match(settings,/gap:sectionStackGap,paddingBottom:spacing\.xl/);
