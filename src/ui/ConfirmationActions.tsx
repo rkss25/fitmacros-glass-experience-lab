@@ -1,19 +1,30 @@
-import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {Text,View} from 'react-native';
+import {useContext,useEffect,useRef,useState,type ReactNode} from 'react';
+import {Text,View,useWindowDimensions} from 'react-native';
 import {MatteAction} from './MatteAction';
 import {createSubmissionGate} from './submissionGate';
-import {colors,spacing,textRoles,controlSizes} from './tokens';
+import {colors,spacing,textRoles,controlSizes,compactDialogLayout} from './tokens';
+import {CompactDialogSurfaceContext} from './presentationSurface';
+import {useAppearance} from './appearance';
 
 /** Shared confirmation content and controls for all destructive app actions.
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
  */
 export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
- onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive'}:{
+ onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive',layout}:{
  message?:string;cancelLabel?:string;confirmLabel:string;children?:ReactNode;
  confirmDisabled?:boolean;confirmTone?:'destructive'|'accent';
  onCancel:()=>void;onConfirm:()=>void|Promise<void>;showConfirm?:boolean;visible?:boolean;
  confirmTestID?:string;
+ /** Short interactive action pairs can stay horizontal when there is room. */
+ layout?:'stacked'|'horizontal';
 }){
+ useAppearance();
+ const compact=useContext(CompactDialogSurfaceContext);
+ const {width,fontScale}=useWindowDimensions();
+ const stacked=compact&&(layout!=='horizontal'||width<350||fontScale>1.25);
+ const actionStyle={...(stacked?{}:{flex:1}),minHeight:controlSizes.confirmation,
+  borderRadius:controlSizes.confirmation/2,justifyContent:'center' as const,alignItems:'center' as const,
+  ...(compact?{paddingHorizontal:spacing.sm,paddingVertical:spacing.sm}:{})};
  const gate=useRef(createSubmissionGate());
  const [error,setError]=useState('');
  const [pending,setPending]=useState(false);
@@ -42,21 +53,23 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
    if(generation.current===request)setPending(false);
   });
  };
- return <View style={{gap:spacing.base}}>
-  {message&&<Text style={{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>}
-  {children}
-  {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
-  <View style={{flexDirection:'row',gap:spacing.sm}}>
-   <MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending}
-    onPress={()=>{if(gate.current.locked)return;setError('');onCancel();}} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
-     justifyContent:'center',alignItems:'center'}}>
-    <Text style={{...textRoles.confirmationAction,color:colors.ink}}>{cancelLabel}</Text>
-   </MatteAction>
-   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending||confirmDisabled}
-    onPress={confirm} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
-     justifyContent:'center',alignItems:'center'}}>
-    <Text style={{...textRoles.confirmationAction,color:confirmTone==='accent'?colors.accent:colors.danger}}>{confirmLabel}</Text>
-   </MatteAction>}
+ const cancelAction=<MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending}
+  onPress={()=>{if(gate.current.locked)return;setError('');onCancel();}} style={actionStyle}>
+  <Text style={{...textRoles.confirmationAction,color:colors.ink,...(compact?{textAlign:'center' as const}:{})}}>{cancelLabel}</Text>
+ </MatteAction>;
+ const confirmAction=showConfirm?<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending||confirmDisabled}
+  onPress={confirm} style={actionStyle}>
+  <Text style={{...textRoles.confirmationAction,color:confirmTone==='accent'?colors.accent:colors.danger,
+   ...(compact?{textAlign:'center' as const}:{})}}>{confirmLabel}</Text>
+ </MatteAction>:null;
+ return <View style={{gap:compact?compactDialogLayout.bodyGap:spacing.base}}>
+  {message&&<Text style={compact?{...textRoles.floatingDialogBody,color:colors.muted,
+   paddingHorizontal:compactDialogLayout.textInset}:{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>}
+  {compact&&children?<View style={{paddingHorizontal:compactDialogLayout.textInset,gap:compactDialogLayout.bodyGap}}>{children}</View>:children}
+  {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13,
+   ...(compact?{paddingHorizontal:compactDialogLayout.textInset}:{})}}>{error}</Text>:null}
+  <View style={{flexDirection:stacked?'column':'row',gap:compact?compactDialogLayout.actionGap:spacing.sm}}>
+   {stacked?<>{confirmAction}{cancelAction}</>:<>{cancelAction}{confirmAction}</>}
   </View>
  </View>;
 }

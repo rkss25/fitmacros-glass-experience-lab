@@ -55,13 +55,13 @@ function IndividualPortionEditor({item,visible,onClose,onDismissComplete}:{item:
   testID="individual-portion-floating-modal" maxWidth={390} scrollContent
   onClose={close} onDismissComplete={onDismissComplete}>
   <ConfirmationActions visible={visible} message={item.food.name} confirmLabel="Apply"
-   cancelLabel="Cancel" confirmTone="accent" confirmDisabled={!review.valid} onCancel={close}
+   cancelLabel="Cancel" confirmTone="accent" layout="horizontal" confirmDisabled={!review.valid} onCancel={close}
    onConfirm={()=>{if(completed.current||!review.valid)return;item.onPortionChange(draft);close();}}
    confirmTestID="individual-portion-apply">
-   <ListGroup>
+   <View style={{gap:spacing.xs}}>
     <PortionFields portion={draft} onChange={setDraft} unit={review.unit} gramsPerMl={item.food.gramsPerMl}
      amountTestID="individual-portion-amount" servingTestID="individual-portion-serving"/>
-   </ListGroup>
+   </View>
    <Text style={{...textRoles.pageRowSubtitle,color:review.valid?colors.muted:colors.danger}}>
     {review.valid?'Total portion: '+valueText(amount,review.unit):'Enter a valid portion up to 5000 g equivalent.'}
    </Text>
@@ -173,7 +173,7 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
    <ConfirmationActions visible={editing.visible} message={editor.food.name} cancelLabel="Close"
     confirmLabel="Open Source" confirmTone="accent" showConfirm={!!sourceLink} onCancel={closeEditor}
     onConfirm={async()=>{if(sourceLink)await Linking.openURL(sourceLink);}}>
-    <ListGroup><ListValueRow manager label="Source" value={sourceLabel}/></ListGroup>
+    <Text style={{...textRoles.confirmationBody,fontWeight:'500',color:colors.ink}}>{sourceLabel}</Text>
     {!!sourceNote&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{sourceNote}</Text>}
    </ConfirmationActions>
   </FloatingModal>}

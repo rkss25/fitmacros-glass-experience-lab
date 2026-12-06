@@ -82,7 +82,7 @@ export function DateSelectionField({selectedDays,initialDay,multiple,onChange,co
    </MatteAction>
   </SelectionField>
   <FloatingModal visible={open} title={multiple?'Choose dates':'Choose date'} onClose={()=>setOpen(false)} maxWidth={400}
-   variant={multiple?'calendar':'default'} onConfirm={multiple?()=>{onChange(draft);setOpen(false);}:undefined}
+   variant={multiple?'calendar':'default'} compactDialog={false} onConfirm={multiple?()=>{onChange(draft);setOpen(false);}:undefined}
    confirmLabel="Confirm dates">
    <DateCalendar key={open?'date-open':'date-closed'} multiple={multiple} selectedDays={multiple?draft:selectedDays}
     initialDay={selectedDays[0]??initialDay}

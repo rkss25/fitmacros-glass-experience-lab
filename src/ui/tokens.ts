@@ -15,10 +15,16 @@ export const textRoles={
  contextualLabel:{fontSize:14.5,fontWeight:'400' as const},
  fieldLabel:{fontSize:15,fontWeight:'500' as const},
  confirmationBody:{fontSize:16,lineHeight:23,fontWeight:'400' as const},
- confirmationAction:{fontSize:16,fontWeight:'500' as const}
+ confirmationAction:{fontSize:16,fontWeight:'500' as const},
+ floatingDialogTitle:{fontSize:17,fontWeight:'600' as const},
+ floatingDialogBody:{fontSize:15,lineHeight:20,fontWeight:'400' as const}
 } as const;
 // Shared four-point design rhythm. Keep platform-specific safe-area calculations in Shell.
 export const spacing={hair:2,xs:4,sm:8,md:12,base:16,lg:20,xl:24,xxl:32,section:16,screen:17,widgetGap:10} as const;
+/** Compact centered dialog composition, not a device-corner-radius contract. */
+export const compactDialogLayout={maxWidth:340,sideInset:spacing.xxl,accessibleSideInset:spacing.screen,
+ contentInset:spacing.base,textInset:spacing.md,headerGap:spacing.sm,bodyGap:spacing.md,
+ actionGap:spacing.sm,backdrop:'rgba(0,0,0,.24)'} as const;
 /** Match the EXISTING 14pt Logs meal-section stack on other list screens. */
 /** Canonical grouped page-menu row geometry for RN and SwiftUI renderers.
  * Rich food/nutrient rows can grow to fit their approved contents; contextual

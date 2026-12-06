@@ -10,8 +10,8 @@ import {GlassControl,GlassSurface} from './GlassSurface';
 import {ConfirmActionGlyph} from './HeaderActionGlyph';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
-import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
-import {FixedModalSurfaceContext} from './presentationSurface';
+import {colors,fixedModalElevation,fixedModalFill,spacing,radii,textRoles,compactDialogLayout} from './tokens';
+import {FixedModalSurfaceContext,CompactDialogSurfaceContext} from './presentationSurface';
 import {useAppearance} from './appearance';
 import {bottomFloatingModalInsets,calendarFloatingWidth} from './safeAreaGeometry';
 import {transitions} from './interactionMotion';
@@ -59,12 +59,14 @@ type FloatingProps={
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
  /** Floating UI inside its existing FixedModal, not another UIKit Modal. */
  embedded?:boolean;
+ /** Centered short dialogs use the compact grammar; larger calendar content opts out. */
+ compactDialog?:boolean;
 };
 export function FloatingModal({visible,title,onClose,children,variant='default',
  onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
  placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
- titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false,fixedHeight}:FloatingProps){
- const {width,height}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
+ titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false,fixedHeight,compactDialog=true}:FloatingProps){
+ const {width,height,fontScale}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
  const [anchor,setAnchor]=useState<Rect|null>(null),[contentHeight,setContentHeight]=useState<number|null>(null);
  const [drag]=useState(()=>new Animated.Value(0)),[entrance]=useState(()=>new Animated.Value(16));
  const [appearScale]=useState(()=>new Animated.Value(1));
@@ -108,6 +110,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   onDismissComplete?.();
  };
  const open=!isCalendar&&!isBottomTask&&placement==='anchored';
+ const compact=compactDialog&&!isCalendar&&!isBottomTask&&!open;
  const floatingPreset=Platform.OS==='ios'?transitions.floating.ios:
   open?transitions.floating.anchored:transitions.floating.centered;
  const usableHeight=Math.max(240,height-keyboardHeight-insets.top-insets.bottom);
@@ -167,8 +170,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   }
  }),[drag,requestClose,scrollAtTop,open,reduceMotion]);
- const contentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*(isBottomTask?spacing.sm:spacing.screen));
- const maxHeight=Math.max(180,usableHeight-24);
+ const originalContentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*(isBottomTask?spacing.sm:spacing.screen));
+ const accessibleDialog=fontScale>1.25||width<350;
+ const contentWidth=compact?Math.min(originalContentWidth,accessibleDialog?maxWidth:compactDialogLayout.maxWidth,
+  width-2*(accessibleDialog?compactDialogLayout.accessibleSideInset:compactDialogLayout.sideInset)):originalContentWidth;
+ const maxHeight=compact?Math.max(0,height-keyboardHeight-insets.top-insets.bottom-24):Math.max(180,usableHeight-24);
  // Voice has one fixed task height, independent of transcript size or keyboard
  // dismiss animation; clamp solely when the physical viewport is smaller.
  const bottomTaskHeight=isBottomTask?Math.min(fixedHeight??352,
@@ -199,7 +205,9 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   calendarHeaderHeight-calendarHeaderVertical.top-calendarHeaderVertical.bottom,HEADER_ACTION_SIZE,
   calendarHeaderTopPadding+calendarHeaderVertical.top);
  const modalCurve=Platform.OS==='ios'?{borderCurve:'continuous' as const}:{};
- const floatingRadius=Platform.OS==='ios'&&!open?iosModalCornerRadius(insets.top,(width-contentWidth)/2):radii.floating;
+ // Preserve the existing unresolved radius proxy; narrower content is not
+ // evidence of native adaptive curvature and must not extend that proxy.
+ const floatingRadius=Platform.OS==='ios'&&!open?iosModalCornerRadius(insets.top,(width-originalContentWidth)/2):radii.floating;
  const calendarMaxHeight=Math.max(320,height-insets.top-insets.bottom-16);
  const calendarInsets=bottomFloatingModalInsets(insets.bottom,calendarSideInset);
  const calendarBody=<View style={{flex:1,alignItems:'center',justifyContent:'flex-end',
@@ -237,7 +245,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
     accessibilityLabel="Dismiss dialog" onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,
-     backgroundColor:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
+     backgroundColor:compact?compactDialogLayout.backdrop:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
    <Animated.View testID={testID??'floating-modal'} pointerEvents={needsPosition?'none':'auto'}
     accessibilityRole="none" accessibilityElementsHidden={needsPosition}
     importantForAccessibility={needsPosition?'no-hide-descendants':'auto'}
@@ -251,17 +259,21 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
     <GlassSurface testID={testID?testID+'-glass':undefined} variant="popup" radius={floatingRadius} modalShell style={{width:'100%',borderRadius:floatingRadius,...modalCurve,
      height:isBottomTask?'100%':undefined,maxHeight:placementInfo?.height??maxHeight}}>
      <View style={{borderRadius:floatingRadius,...modalCurve,overflow:'hidden',...(isBottomTask?{flex:1}:{}),
-      paddingTop:open?radii.floatingInset:spacing.base,
-      paddingBottom:isBottomTask?Math.max(spacing.base,insets.bottom-spacing.sm):open?radii.floatingInset:spacing.base,
-      paddingHorizontal:open?0:spacing.base}}>
+      ...(compact?{maxHeight,flexShrink:1}:{}),
+      paddingTop:open?radii.floatingInset:compact?compactDialogLayout.contentInset:spacing.base,
+      paddingBottom:isBottomTask?Math.max(spacing.base,insets.bottom-spacing.sm):open?radii.floatingInset:compact?compactDialogLayout.contentInset:spacing.base,
+      paddingHorizontal:open?0:compact?compactDialogLayout.contentInset:spacing.base}}>
+     <CompactDialogSurfaceContext.Provider value={compact}>
      {title?<View {...(!open&&Platform.OS!=='ios'?pan.panHandlers:{})}
-      style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
-      <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
-      color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,
-      paddingHorizontal:open?9:0,marginBottom:open?0:8}}>{title}</Text></View>:null}
-     {scrollContent?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
-      style={{flexShrink:1}} onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)}
+      style={{flexDirection:'row',justifyContent:compact||titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8,
+       ...(compact?{paddingHorizontal:compactDialogLayout.textInset,marginBottom:compactDialogLayout.headerGap}:{})}}>{titleIcon}
+      <Text accessibilityRole="header" style={{...(compact?textRoles.floatingDialogTitle:{fontSize:open?15:18,fontWeight:'600' as const}),
+      color:colors.ink,textAlign:compact||open?'left':titleAlign,paddingVertical:compact?4:open?8:6,
+      paddingHorizontal:open?9:0,marginBottom:compact||open?0:8,...(compact?{flexShrink:1}:{})}}>{title}</Text></View>:null}
+     {scrollContent||compact?<ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
+      style={{flexShrink:1,...(compact?{flexGrow:0}:{})}} onScroll={e=>setScrollAtTop(e.nativeEvent.contentOffset.y<=1)}
       scrollEventThrottle={16}>{children}</ScrollView>:children}
+     </CompactDialogSurfaceContext.Provider>
      </View>
     </GlassSurface>
    </Animated.View>
