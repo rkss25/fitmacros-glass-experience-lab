@@ -1,0 +1,21 @@
+# Food entry and portion corrective — 7 December 2026
+
+Baseline f019eb77db2f2d7cade26dcff2c741226c40d7f6. Workflow A. Source delivery only.
+
+## Canonical ownership and behavior
+
+- FoodEntryContent owns Name / effective weight or volume then serving count / existing core nutrient badges, including water. Neutral Weight and exact Lucide Numbers glyph, not Utensils. Existing NutrientStrip single-line scrolling keeps badges legible. MealSection and FoodResultContent consume the canonical row; saved entries use their reconciled stored portion and new definitions use the curated default at one serving.
+- MoreActionLabel provides the same 44pt native More label as Logs. Confirmation uses one upper-right More per top-level entry, not a separate action row. Source/favorite and recursive read-only constituents remain in the wrapper.
+- ConfirmationContent uses the existing FloatingModal with X/Check and PortionFields for individual edits. Only Apply updates the pending item; Cancel/outside dismissal cannot mutate it. Retain the iOS presentation through dismissal. Whole-confirmation controls are separate from this draft. Single-item edit/manual/direct editor use the same content and independent portion fields.
+- useConfirmationPortion coordinates effective drafts in LoggingModal and useLogTaskDraft. Copy/Move/Copy Day/Past Meals share LogTaskTotal. The existing save owners receive the updated effective drafts; no new stored group, recipe or nutrient model. combinedPortionBasis/scaleCombinedPortions use the existing reviewFood and portion math. Mixed units aggregate g; all verified-volume entries aggregate mL. Count and per-serving weight of the group scale the set by one ratio, retaining individual per-serving weights when valid and adjusting count. Below the existing 0.25 count minimum, adjust per-serving weight instead. An individual edit rebases group weight at the last valid combined count and preserves other entries. Removal/filter changes rebase the selected set. Invalid combined input disables Save and retains the last valid effective entries. Individual 5000 g limits, immutable reference composition, null values, exact unchanged snapshots, and durable save semantics remain.
+- NumbersGlyph incorporates the exact upstream Lucide SVG paths from blob 656d986c63badd96b237ff0e6b622b7fb9076e24 with its ISC notice. Existing SVG dependency only; no package upgrade.
+
+## Open Plus visual defect
+
+User confirmed on iPhone that the native highlighter still moves before Plus opens the modal after f019eb7. Expo Router 58.0.28 and react-native-screens 4.30.1 prevent logical selection, but the exact UIKit touch animation is not proven suppressible via a supported public API. No speculative native alteration, private view traversal, custom navigator, select-and-restore or regression to detached Plus. The visual defect remains open, not accepted. Require native-device investigation and actual stationary-highlight evidence. The existing non-selecting trigger and one shared Log Food modal remain.
+
+## Evidence and device gates
+
+21 focused assertions executed using exact candidate portion function bodies with TypeScript annotations erased and a minimal useState harness. Checked equal scaling, exact reference restoration, normalized mixed mass, volume, per-entry limits, invalid input and recovery, snapshot/null preservation, 350+300=650 individual edit, subsequent scaling, removal, new session. This is not React, Metro, Xcode or full repository test execution. Added domain and ownership regressions; affected historical assertions updated. Full lint/typecheck/test suite, native build, actual FloatingModal layering/keyboard, visual sizing/Dynamic Type and iPhone QA are NOT RUN.
+
+Device acceptance: compare Logs, favorites/recents/search, single edit, multi-entry review, manual, Copy/Move/Copy Day/Past Meals. Verify upper-right More, three rows, individual cancel/apply, live effective portions/nutrient totals, combined→individual→combined adjustment, invalid/oversize input, removal, all-liquid/mixed units, save and reopen, dark/light and large text. Plus remains a separate open native visual defect. No external agents, native dependency, nutrition catalog, persisted schema or production changes.

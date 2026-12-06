@@ -111,7 +111,7 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(modal,/reviewHasUnsavedChanges\(/);
  assert.doesNotMatch(modal,/LibraryTab|setTab\(|results\.slice\(0,24\)/);
  assert.equal((modal.match(/testID="food-quick-search-input"/g)||[]).length,1);
- assert.match(row,/<MetricGlyph metric="weight" size=\{19\} badge\/>/);
+ assert.match(row,/<Weight size=\{17\} strokeWidth=\{2\} color=\{colors.muted\}\/>/);
  assert.match(row,/foodEntryLogRowLayout:ViewStyle/);
  assert.match(src('src/ui/MealSection.tsx'),/style=\{\{\.\.\.foodEntryLogRowLayout,gap:0,/);
  assert.match(modal,/<ListGroup>/);

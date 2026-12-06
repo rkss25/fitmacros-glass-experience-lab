@@ -23,13 +23,14 @@ export function PortionNumberPill({label,value,onChange,leading,trailing,testID}
  </View>;
 }
 const inputDraft=(text:string)=>text.replace(',','.');
-export function PortionFields({portion,onChange,unit,gramsPerMl,index=0,amountTestID='food-details-amount'}:{
- portion:PortionDraft;onChange:(portion:PortionDraft)=>void;unit:MeasureUnit;gramsPerMl?:number;index?:number;amountTestID?:string;
+export function PortionFields({portion,onChange,unit,gramsPerMl,index=0,amountTestID='food-details-amount',servingTestID='food-details-serving',validateDraft}:{
+ portion:PortionDraft;onChange:(portion:PortionDraft)=>void;unit:MeasureUnit;gramsPerMl?:number;index?:number;amountTestID?:string;servingTestID?:string;validateDraft?:(draft:PortionDraft)=>boolean;
 }){
  const serving=parsePortion(portion.serving);
  const next=(direction:-1|1)=>({...portion,serving:stepServing(portion.serving,direction)});
- const canDecrease=Number.isFinite(serving)&&serving>MIN_SERVING&&validPortion(next(-1),unit,gramsPerMl);
- const canIncrease=validPortion(next(1),unit,gramsPerMl);
+ const validate=validateDraft??((draft:PortionDraft)=>validPortion(draft,unit,gramsPerMl));
+ const canDecrease=Number.isFinite(serving)&&serving>MIN_SERVING&&validate(next(-1));
+ const canIncrease=validate(next(1));
  const weightLabel=unit==='mL'?'Weight (ml)':'Weight (g)';
  return <>
   <View style={managerListRowStyle(index)}>
@@ -40,7 +41,7 @@ export function PortionFields({portion,onChange,unit,gramsPerMl,index=0,amountTe
   <View style={managerListRowStyle(index+1)}>
    <Text numberOfLines={1} style={{...managerMenuRow.label,color:colors.ink,flex:1}}>Serving</Text>
    <PortionNumberPill label="Serving" value={portion.serving} onChange={text=>onChange({...portion,serving:inputDraft(text)})}
-    testID="food-details-serving"
+    testID={servingTestID}
     leading={<FlatIconAction immediate label="Decrease serving by 0.25" disabled={!canDecrease}
      onPress={()=>{if(canDecrease)onChange(next(-1));}}>
      <Minus size={17} color={colors.accent} opacity={canDecrease?1:.35}/></FlatIconAction>}

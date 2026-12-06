@@ -11,7 +11,7 @@ test('Confirm Food summary uses the same horizontal inset as its Log Food source
  assert.match(card,/paddingHorizontal:groupedMenuRow\.horizontalInset,paddingTop:spacing\.md,paddingBottom:spacing\.sm,\s*gap:spacing\.xs/);
  assert.match(card,/Source: \{item\.food\.source\}/);
  assert.equal((card.match(/paddingHorizontal/g)??[]).length,1);
- assert.match(card,/minHeight:44,flexDirection:'row',alignItems:'center',gap:managerMenuRow\.contentGap/);
+ assert.match(card,/flexDirection:'row',alignItems:'center',gap:managerMenuRow\.contentGap/);
  const log=read('src/ui/LoggingModal.tsx');
  const result=log.slice(log.indexOf('function LogFoodResultRow('));
  assert.match(result,/<ListContentRow index=\{index\} label=\{'Review '\+food\.name\}/);

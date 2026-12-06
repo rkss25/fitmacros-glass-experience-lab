@@ -1,12 +1,14 @@
 import React from 'react';
-import {Platform} from 'react-native';
+import {Platform,View} from 'react-native';
+import {Ellipsis} from 'lucide-react-native';
+import {colors} from './tokens';
 import {MenuView} from '@expo/ui/community/menu';
 import {Host,Menu,Button,RNHostView} from '@expo/ui/swift-ui';
 import {buttonStyle,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 
 export type NativeActionItem={
  id:string;title:string;image?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'|
- 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle'|'clock.arrow.circlepath';
+ 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle'|'clock.arrow.circlepath'|'pencil';
  destructive?:boolean;onPress:()=>void;
 };
 
@@ -39,4 +41,12 @@ export function NativeActionMenu({items,longPress=false,onPrimaryAction,children
   onPressAction={event=>{
    items.find(item=>item.id===event.nativeEvent.event)?.onPress();
   }}>{children}</MenuView>;
+}
+
+/** Canonical 44pt label for native More menus (Logs and confirmation). */
+export function MoreActionLabel({label,testID}:{label:string;testID?:string}){
+ return <View testID={testID} accessible accessibilityRole="button" accessibilityLabel={label}
+  style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
+  <Ellipsis size={21} color={colors.ink}/>
+ </View>;
 }

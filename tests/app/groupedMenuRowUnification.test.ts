@@ -43,7 +43,7 @@ test('food detail rows remain content-adaptive; native pop-up menus retain their
  const pop=read('src/ui/ContextualMenu.tsx');
  assert.match(shared,/<View style=\{\{flex:1,minWidth:0\}\}>\{children\}<\/View>/);
  assert.match(logging,/<FoodResultContent presentation="compact"/);
- assert.match(food,/<NutrientStrip compact nutrients=\{nutrients\} leading=/);
+ assert.match(food,/<NutrientStrip compact singleLine nutrients=\{nutrients\}/);
  assert.match(pop,/export function sharedMenuRowStyle\(_index:number,minHeight=50\)/);
  const contentRow=shared.slice(shared.indexOf('export function ListContentRow'),shared.indexOf('/** The empty row'));
  assert.doesNotMatch(contentRow,/height:groupedMenuRow\.minHeight|maxHeight:groupedMenuRow\.minHeight|overflow:'hidden'/);

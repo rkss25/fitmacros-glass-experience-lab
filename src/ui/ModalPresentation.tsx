@@ -254,7 +254,14 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
       paddingTop:open?radii.floatingInset:spacing.base,
       paddingBottom:isBottomTask?Math.max(spacing.base,insets.bottom-spacing.sm):open?radii.floatingInset:spacing.base,
       paddingHorizontal:open?0:spacing.base}}>
-     {title?<View {...(!open&&Platform.OS!=='ios'?pan.panHandlers:{})}
+     {title&&onConfirm&&!open&&variant==='default'?<View testID="floating-editor-header"
+      style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:spacing.sm}}>
+      <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
+       style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><ModalActionGlyph role="close"/></GlassControl>
+      <Text accessibilityRole="header" numberOfLines={2} style={{flex:1,textAlign:'center',fontSize:18,fontWeight:'600',color:colors.ink}}>{title}</Text>
+      <GlassControl variant="solidAccent" testID="floating-editor-confirm" label={confirmLabel} onPress={onConfirm}
+       disabled={confirmDisabled} holdPreview={false} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><ModalActionGlyph role="confirm"/></GlassControl>
+     </View>:title?<View {...(!open&&Platform.OS!=='ios'?pan.panHandlers:{})}
       style={{flexDirection:'row',justifyContent:titleAlign==='left'?'flex-start':'center',alignItems:'center',gap:8}}>{titleIcon}
       <Text accessibilityRole="header" style={{fontSize:open?15:18,fontWeight:'600',
       color:colors.ink,textAlign:open?'left':titleAlign,paddingVertical:open?8:6,

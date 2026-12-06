@@ -19,14 +19,14 @@ export function NutrientIcon({metric,size=21}:{metric:VisibleNutrient;size?:numb
   <Icon size={Math.round(size*.59)} strokeWidth={2.45} color="#FFFFFF"/>
  </View>;
 }
-/** When leading is supplied, the canonical food row keeps ALL KPIs on one
+/** When leading or singleLine is supplied, the canonical food row keeps ALL KPIs on one
  * horizontally pannable line at original icon sizes. All other usages retain
  * their existing wrapping behavior and geometry.
  */
-export function NutrientStrip({nutrients,compact=true,leading}:{
- nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean;leading?:React.ReactNode;
+export function NutrientStrip({nutrients,compact=true,leading,singleLine=false}:{
+ nutrients:Partial<Record<NutrientKey,number|null>>;compact?:boolean;leading?:React.ReactNode;singleLine?:boolean;
 }){
- const body=<View style={{flexDirection:'row',flexWrap:leading?'nowrap':'wrap',
+ const body=<View style={{flexDirection:'row',flexWrap:leading||singleLine?'nowrap':'wrap',
   alignItems:'center',columnGap:compact?8:12,rowGap:6}}>
   {leading}
   {visibleNutrients.map(metric=><View key={metric} accessibilityLabel={nutrientDisplayLabel(metric,'full')+': '+(nutrients[metric]==null?'not reported':format(nutrients[metric])+(metric==='calories'?' kcal':metric==='water'?' mL':' g'))}
@@ -37,7 +37,7 @@ export function NutrientStrip({nutrients,compact=true,leading}:{
    </Text>
   </View>)}
  </View>;
- if(!leading)return body;
+ if(!leading&&!singleLine)return body;
  return <ScrollView horizontal directionalLockEnabled showsHorizontalScrollIndicator={false}
   style={{width:'100%'}}
   contentContainerStyle={{alignItems:'center'}}>{body}</ScrollView>;

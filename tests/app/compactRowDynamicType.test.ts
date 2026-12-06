@@ -16,9 +16,9 @@ test('food names adapt without altering the approved nutrient strip or its origi
  const s=source('src/ui/FoodEntryContent.tsx');
  assert.match(s,/const \{fontScale\}=useWindowDimensions\(\)/);
  assert.match(s,/numberOfLines=\{compactTextLineLimit\(fontScale,2\)\}/);
- assert.match(s,/<NutrientStrip compact nutrients=\{nutrients\} leading=/);
- assert.match(s,/width:'100%',minHeight:76/);
- assert.match(s,/\.\.\.foodEntryRowLayout,minHeight:54/);
+ assert.match(s,/<NutrientStrip compact singleLine nutrients=\{nutrients\}/);
+ assert.match(s,/width:'100%',minHeight:88/);
+ assert.match(s,/\.\.\.foodEntryRowLayout,minHeight:74/);
 });
 
 test('line limits yield to the system font scale but preserve both compact defaults',async()=>{

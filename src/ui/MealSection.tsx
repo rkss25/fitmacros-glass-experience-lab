@@ -4,7 +4,9 @@ import {Ellipsis,type LucideIcon} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {NutrientStrip} from './NutrientIcons';
-import {entryMeasureUnit} from '../domain/servingAmount';
+import {entryPortionDraft,parsePortion} from '../domain/servingAmount';
+import {loggedMeasureUnit} from '../domain/confirmationDraft';
+import {MoreActionLabel} from './NativeActionMenu';
 import {FoodEntryContent,foodEntryLogRowLayout} from './FoodEntryContent';
 import {colors,flatCardSurface,spacing,textRoles,controlSizes,sectionHeading} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
@@ -33,8 +35,9 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
  // The remaining RN Pressable is used only by the non-iOS fallback.
  const holdPoint=useRef({x:0,y:0});
  const didHold=useRef(false);
+ const unit=loggedMeasureUnit(entry);
  const content=<FoodEntryContent name={entry.foodName} grams={entry.grams}
-  measureUnit={entryMeasureUnit(entry)} gramsPerMl={entry.gramsPerMl}
+  serving={parsePortion(entryPortionDraft(entry,unit).serving)} measureUnit={unit} gramsPerMl={entry.gramsPerMl}
   nutrients={entry.nutrients}/>;
  if(Platform.OS==='ios'){
   return <View testID={'meal-entry-'+entry.id}
@@ -113,11 +116,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
      {(Platform.OS==='ios'?
       <View style={{position:'absolute',right:0,top:-9,width:44,height:44}}>
        <NativeMealActionMenu items={actionsFor(null)}>
-        <View testID={'meal-ellipsis-'+meal} accessible accessibilityRole="button"
-         accessibilityLabel={'More '+meal+' entry actions'}
-         style={{width:44,height:44,alignItems:'center',justifyContent:'center'}}>
-         <Ellipsis size={21} color={colors.ink}/>
-        </View>
+        <MoreActionLabel testID={'meal-ellipsis-'+meal} label={'More '+meal+' entry actions'}/>
        </NativeMealActionMenu>
       </View>:<Pressable ref={trigger} testID={'meal-ellipsis-'+meal} accessibilityRole="button"
       accessibilityLabel={'More '+meal+' entry actions'} accessibilityState={{expanded:menuOpen}}

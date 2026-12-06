@@ -44,7 +44,7 @@ export function CopyDaySheet({visible,sourceDay,entries,onClose,onCopy,onDismiss
   confirmDisabled={!count||!draft.valid||saving} confirmLabel="Confirm Copy Day"
   dismissLabel="Cancel" testID="logs-copy-day-modal">
   <View testID="copy-day-task-content" style={{width:'100%',gap:spacing.sm}} pointerEvents={saving?'none':'auto'}>
-   <LogTaskTotal items={draft.items} groupByMeal
+   <LogTaskTotal items={draft.items} overall={draft.overall} groupByMeal
     feedback={error?<View testID="copy-day-food-preview" style={{width:'100%'}}>
     {error?<Text accessibilityRole="alert"
      style={{color:colors.danger,fontSize:12}}>{error}</Text>:null}
