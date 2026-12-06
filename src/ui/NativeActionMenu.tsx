@@ -1,5 +1,5 @@
 import React from 'react';
-import {Platform,View} from 'react-native';
+import {Platform,View,type ViewStyle} from 'react-native';
 import {Ellipsis} from 'lucide-react-native';
 import {colors} from './tokens';
 import {MenuView} from '@expo/ui/community/menu';
@@ -8,7 +8,7 @@ import {buttonStyle,menuIndicator,menuStyle} from '@expo/ui/swift-ui/modifiers';
 
 export type NativeActionItem={
  id:string;title:string;image?:'calendar'|'trash'|'carrot'|'fork.knife'|'plus'|
- 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle'|'clock.arrow.circlepath'|'pencil';
+ 'doc.on.doc'|'arrow.left.arrow.right'|'camera'|'photo.on.rectangle'|'clock.arrow.circlepath'|'pencil'|'star'|'star.fill'|'info.circle';
  destructive?:boolean;onPress:()=>void;
 };
 
@@ -42,6 +42,10 @@ export function NativeActionMenu({items,longPress=false,onPrimaryAction,children
    items.find(item=>item.id===event.nativeEvent.event)?.onPress();
   }}>{children}</MenuView>;
 }
+
+/** Shared Logs title/action geometry; hitbox does not determine title height. */
+export const moreActionTitleHeight=26;
+export const moreActionPlacement:ViewStyle={position:'absolute',right:0,top:-9,width:44,height:44};
 
 /** Canonical 44pt label for native More menus (Logs and confirmation). */
 export function MoreActionLabel({label,testID}:{label:string;testID?:string}){

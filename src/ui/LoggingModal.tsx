@@ -1,6 +1,6 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
 import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
-import {Mic,Plus,ScanBarcode,Search,Sparkles,Star,X} from 'lucide-react-native';
+import {Mic,Plus,ScanBarcode,Search,Sparkles,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
 import {useCatalog,referencedCatalogFoods,uniqueFoods,searchCatalogPages} from '../data/catalogAccess';
@@ -85,7 +85,7 @@ function LogFoodResultRow({item,onPress,index}:{
 
 export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
- const router=useRouter(),pathname=usePathname(),{state,updateEntries,toggleFavoriteFood}=useDemo();
+ const router=useRouter(),pathname=usePathname(),{state,updateEntries}=useDemo();
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
@@ -166,7 +166,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[catalog,state.favoriteFoodIds,state.entries]);
  const allFoods=useMemo(()=>uniqueFoods([...personalFoods,...savedFoods]),[personalFoods,savedFoods]);
  const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods,catalog.curated),[state.entries,allFoods,catalog]);
- const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods).slice(0,4),[state.favoriteFoodIds,allFoods]);
+ const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods,state.entries,catalog.curated).slice(0,4),[state.favoriteFoodIds,allFoods,state.entries,catalog.curated]);
  const indexedSearch=useCallback((term:string,limit:number)=>catalog.search(term,{limit}),[catalog]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,
   state.entries.slice(-20).reverse().map(e=>savedEntryCatalogId(e,catalog.curated)),meal,catalog.curated?indexedSearch:undefined).slice(0,4),
@@ -207,16 +207,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       portion:portions[i]??newPortion(defaultLogAmount(part.food)),reference:defaultLogAmount(part.food),
       onPortionChange:value=>setPortions(old=>old.map((item,j)=>j===i?value:item)),
       onRemove:()=>{setItems(old=>old.filter((_,j)=>j!==i));setPortions(old=>old.filter((_,j)=>j!==i));},
-      showSource:true,accessory:<MatteAction kind="text" immediate
-        label={(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?'Remove from Favorites':'Add to Favorites'}
-        onPress={()=>toggleFavoriteFood((part.favoriteId??part.food.id))}
-        style={{minWidth:44,minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:spacing.xs}}>
-        <Star size={16} color={colors.accent}
-         fill={(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?colors.accent:'none'}/>
-        <Text style={{fontSize:14,fontWeight:'600',color:colors.accent}}>
-         {(state.favoriteFoodIds??[]).includes((part.favoriteId??part.food.id))?'Favorited':'Favorite'}
-        </Text>
-       </MatteAction>
+      favoriteId:part.favoriteId,
      }));
  const overall=useConfirmationPortion(reviewItems,changes=>setPortions(old=>items.map((part,index)=>
   changes[part.reviewKey]??old[index]??newPortion(defaultLogAmount(part.food)))),String(reviewEpoch.current));
@@ -398,8 +389,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <ListGroup>
         {favoriteRows.length?favoriteRows.map((item,index)=>
          <LogFoodResultRow key={item.food.id} index={index} item={item}
-          onPress={()=>select(item.food)}/>):
-         <ListEmptyRow message="No favorites yet. Favorite foods from their confirmation screen."/>}
+          onPress={()=>select(item.food,false,item.loggedEntry)}/>):
+         <ListEmptyRow message="No favorites yet. Use More on a confirmation entry to add a favorite."/>}
        </ListGroup>
       </View>
       <View style={{gap:spacing.xs}}>

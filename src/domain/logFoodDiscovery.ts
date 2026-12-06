@@ -1,5 +1,6 @@
 import type {Food,LogEntry,Meal} from './types';
 import {savedEntryCatalogId} from './catalogReference';
+import {snapshotFood} from './confirmationDraft';
 import {searchFoods} from './logic';
 
 /** Pure source-aware list model for the ONE two-page Log Food experience.
@@ -33,11 +34,17 @@ export function recentLoggedFoods(entries:readonly LogEntry[],foods:readonly Foo
  });
 }
 
-export function favoriteFoods(ids:readonly string[],foods:readonly Food[]):LogFoodResult[]{
+export function favoriteFoods(ids:readonly string[],foods:readonly Food[],entries:readonly LogEntry[]=[],curated=false):LogFoodResult[]{
  const lookup=new Map(foods.map(food=>[food.id,food]));
- return [...new Set(ids)].flatMap(id=>{
+ const snapshots=new Map<string,LogEntry>();
+ for(const entry of entries.filter(isActualLoggedEntry).sort((a,b)=>b.createdAt-a.createdAt)){
+  const id=savedEntryCatalogId(entry,curated);if(!snapshots.has(id))snapshots.set(id,entry);
+ }
+ return [...new Set(ids)].flatMap<LogFoodResult>(id=>{
   const food=lookup.get(id);
-  return food?[{food}]:[];
+  if(food)return [{food}];
+  const loggedEntry=snapshots.get(id);
+  return loggedEntry?[{food:{...snapshotFood(loggedEntry),id},loggedEntry}]:[];
  });
 }
 

@@ -80,9 +80,14 @@ export function ListValueRow({label,value,index=0,leading,manager=false}:{label:
  * This is for food/nutrient contents, not a separate card or shadow surface.
  */
 export function ListContentRow({index,label,onPress,children,testID}:{
- index:number;label:string;onPress:()=>void;children:React.ReactNode;testID?:string;
+ index:number;label:string;onPress?:()=>void;children:React.ReactNode;testID?:string;
 }){
  const modal=React.useContext(FixedModalSurfaceContext);
+ // Static confirmation rows share the same exact content geometry, without
+ // wrapping interactive More menus in a second pressable.
+ if(!onPress)return <View testID={testID} style={{...sharedListRowStyle(index),width:'100%',gap:0}}>
+  <View style={{flex:1,minWidth:0}}>{children}</View>
+ </View>;
  return <MatteAction grouped surface={modal?'modal-card':'content'} label={label} kind="row" feedback="darken"
   immediate onPress={onPress} testID={testID} style={{
    ...sharedListRowStyle(index),width:'100%',gap:0

@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Text,View} from 'react-native';
 import {MatteAction} from './MatteAction';
 import {createSubmissionGate} from './submissionGate';
@@ -8,8 +8,9 @@ import {colors,spacing,textRoles,controlSizes} from './tokens';
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
  */
 export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
- onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID}:{
- message:string;cancelLabel?:string;confirmLabel:string;
+ onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive'}:{
+ message?:string;cancelLabel?:string;confirmLabel:string;children?:ReactNode;
+ confirmDisabled?:boolean;confirmTone?:'destructive'|'accent';
  onCancel:()=>void;onConfirm:()=>void|Promise<void>;showConfirm?:boolean;visible?:boolean;
  confirmTestID?:string;
 }){
@@ -31,7 +32,7 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
   if(visible)gate.current=createSubmissionGate();
  },[visible]);
  const confirm=()=>{
-  if(!visible||gate.current.locked)return;
+  if(!visible||gate.current.locked||confirmDisabled)return;
   const request=generation.current;
   setPending(true);
   setError('');
@@ -42,7 +43,8 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
   });
  };
  return <View style={{gap:spacing.base}}>
-  <Text style={{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>
+  {message&&<Text style={{...textRoles.confirmationBody,color:colors.ink}}>{message}</Text>}
+  {children}
   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
   <View style={{flexDirection:'row',gap:spacing.sm}}>
    <MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending}
@@ -50,10 +52,10 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
      justifyContent:'center',alignItems:'center'}}>
     <Text style={{...textRoles.confirmationAction,color:colors.ink}}>{cancelLabel}</Text>
    </MatteAction>
-   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending}
+   {showConfirm&&<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending||confirmDisabled}
     onPress={confirm} style={{flex:1,minHeight:controlSizes.confirmation,borderRadius:controlSizes.confirmation/2,
      justifyContent:'center',alignItems:'center'}}>
-    <Text style={{...textRoles.confirmationAction,color:colors.danger}}>{confirmLabel}</Text>
+    <Text style={{...textRoles.confirmationAction,color:confirmTone==='accent'?colors.accent:colors.danger}}>{confirmLabel}</Text>
    </MatteAction>}
   </View>
  </View>;

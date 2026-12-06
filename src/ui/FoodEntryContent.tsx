@@ -1,13 +1,13 @@
 import React from 'react';
 import {Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
-import {Weight} from 'lucide-react-native';
 import type {NutrientKey} from '../domain/types';
 import {gramsToMeasured} from '../domain/servingAmount';
 import {displayNumber} from './metricMath';
-import {NumbersGlyph} from './NumbersGlyph';
-import {NutrientStrip} from './NutrientIcons';
+import {MetricGlyph} from './MetricGlyph';
+import {NutrientStrip,visibleNutrients} from './NutrientIcons';
 import {compactTextLineLimit} from './compactTextLineLimit';
-import {colors} from './tokens';
+import {colors,spacing} from './tokens';
+import {moreActionPlacement,moreActionTitleHeight} from './NativeActionMenu';
 
 /** The shared row grows to its actual content: three lines, no fixed clip. */
 export const foodEntryRowLayout:ViewStyle={
@@ -18,35 +18,66 @@ export const foodEntryLogRowLayout:ViewStyle={
  ...foodEntryRowLayout,minHeight:74,paddingHorizontal:0,paddingVertical:4
 };
 
+type MetricValues=Partial<Record<NutrientKey,number|null>>;
+type EntryMetricValues={grams:number;measureUnit?:'g'|'mL';gramsPerMl?:number;nutrients:MetricValues};
+function measuredText({grams,measureUnit='g',gramsPerMl}:Omit<EntryMetricValues,'nutrients'>){
+ const measured=gramsToMeasured(grams,measureUnit,gramsPerMl);
+ return displayNumber(Number.isFinite(measured)?measured:grams)+' '+(Number.isFinite(measured)&&measureUnit==='mL'?'ml':'g');
+}
+/** One compact grid for the entire card, with room for larger values and
+ * Dynamic Type. All metric badges retain the canonical 19pt circle. */
+export function foodEntryMetricColumnWidth(fontScale:number,entries:readonly EntryMetricValues[],totals?:MetricValues){
+ const values=[...entries.flatMap(entry=>[measuredText(entry),...visibleNutrients.map(metric=>displayNumber(entry.nutrients[metric]))]),
+  ...visibleNutrients.map(metric=>displayNumber(totals?.[metric]))];
+ return Math.max(58,23+Math.ceil(Math.max(5,...values.map(value=>value.length))*7*Math.max(1,fontScale)));
+}
+
 /** All diary, discovery and confirmation entries use this three-row body.
  * The name alone reserves More space; portion and nutrition use full width.
  * An entry's parent owns hitboxes, menu actions and persistence. */
-export function FoodEntryContent({name,grams,serving,measureUnit='g',gramsPerMl,nutrients,trailingAction}:{
+export function FoodEntryContent({name,grams,serving,measureUnit='g',gramsPerMl,nutrients,trailingAction,metricColumnWidth}:{
  name:string;grams:number;serving:number;measureUnit?:'g'|'mL';gramsPerMl?:number;
- nutrients:Partial<Record<NutrientKey,number|null>>;trailingAction?:React.ReactNode;
+ nutrients:MetricValues;trailingAction?:React.ReactNode;metricColumnWidth?:number;
 }){
  const {fontScale}=useWindowDimensions();
- const measured=gramsToMeasured(grams,measureUnit,gramsPerMl);
- const amount=Number.isFinite(measured)?measured:grams;
- const unit=Number.isFinite(measured)?(measureUnit==='mL'?'ml':'g'):'g';
+ const amountText=measuredText({grams,measureUnit,gramsPerMl});
  const count=Number.isFinite(serving)?serving.toLocaleString(undefined,{maximumFractionDigits:6}):'—';
- return <View style={{gap:5,minWidth:0}}>
-  <View testID="food-entry-name-row" style={{minHeight:trailingAction?44:undefined,justifyContent:'center',
+ const columnWidth=metricColumnWidth??foodEntryMetricColumnWidth(fontScale,[{grams,measureUnit,gramsPerMl,nutrients}]);
+ return <View style={{gap:6,minWidth:0}}>
+  <View testID="food-entry-name-row" style={{minHeight:trailingAction?moreActionTitleHeight:undefined,justifyContent:'center',
    paddingRight:trailingAction?48:0}}>
    <Text selectable={false} numberOfLines={compactTextLineLimit(fontScale,2)}
     style={{fontSize:15,fontWeight:'500',color:colors.ink}}>{name}</Text>
-   {trailingAction&&<View style={{position:'absolute',right:0,top:0,width:44,height:44,zIndex:1}}>{trailingAction}</View>}
+   {trailingAction&&<View style={{...moreActionPlacement,zIndex:1}}>{trailingAction}</View>}
   </View>
-  <View testID="food-entry-portion-row" style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',columnGap:16,rowGap:4}}>
-   <View accessible accessibilityLabel={'Amount: '+displayNumber(amount)+' '+unit} style={{flexDirection:'row',alignItems:'center',gap:4}}>
-    <Weight size={17} strokeWidth={2} color={colors.muted}/>
-    <Text style={{fontSize:12,fontWeight:'500',color:colors.muted,fontVariant:['tabular-nums']}}>{displayNumber(amount)} {unit}</Text>
+  <View testID="food-entry-portion-row" style={{flexDirection:'row',flexWrap:'wrap',alignItems:'center',columnGap:spacing.sm,rowGap:spacing.xs}}>
+   <View accessible accessibilityLabel={'Amount: '+amountText} style={{width:columnWidth,flexShrink:0,flexDirection:'row',alignItems:'center',gap:4}}>
+    <MetricGlyph metric="weight" size={19} badge/>
+    <Text style={{fontSize:12,fontWeight:'500',color:colors.muted,fontVariant:['tabular-nums']}}>{amountText}</Text>
    </View>
    <View accessible accessibilityLabel={count+(serving===1?' serving':' servings')} style={{flexDirection:'row',alignItems:'center',gap:4}}>
-    <NumbersGlyph size={17} color={colors.muted}/>
+    <MetricGlyph metric="serving" size={19} badge/>
     <Text style={{fontSize:12,fontWeight:'500',color:colors.muted,fontVariant:['tabular-nums']}}>{count} {serving===1?'serving':'servings'}</Text>
    </View>
   </View>
-  <View testID="food-entry-nutrients-row"><NutrientStrip compact singleLine nutrients={nutrients}/></View>
+  <View testID="food-entry-nutrients-row"><NutrientStrip compact singleLine nutrients={nutrients} columnWidth={columnWidth}/></View>
+ </View>;
+}
+
+/** Shared Logs/confirmation Total header. Only the caller decides whether
+ * the More trigger is available; the summary presentation is identical. */
+export function FoodEntryTotal({count,nutrients,trailingAction,nutrientsTestID,metricColumnWidth}:{
+ count:number;nutrients:Partial<Record<NutrientKey,number|null>>;
+ trailingAction?:React.ReactNode;nutrientsTestID?:string;metricColumnWidth?:number;
+}){
+ return <View style={{gap:spacing.xs}}>
+  <View style={{minHeight:moreActionTitleHeight,justifyContent:'center',paddingRight:trailingAction?48:0}}>
+   <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
+   {trailingAction&&<View style={moreActionPlacement}>{trailingAction}</View>}
+  </View>
+  <Text style={{fontSize:12.5,color:colors.muted}}>{count} {count===1?'Entry':'Entries'}</Text>
+  <View testID={nutrientsTestID} style={{paddingTop:spacing.xs}}>
+   <NutrientStrip nutrients={nutrients} singleLine={metricColumnWidth!==undefined} columnWidth={metricColumnWidth}/>
+  </View>
  </View>;
 }

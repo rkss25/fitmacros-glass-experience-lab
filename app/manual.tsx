@@ -23,6 +23,7 @@ export default function ManualFood(){
  const [carbs,setCarbs]=useState(''),[fat,setFat]=useState('');
  const [meal,setMeal]=useState<Meal>(mealParam??'Breakfast'),[error,setError]=useState('');
  const [food,setFood]=useState<Food|null>(null),[portion,setPortion]=useState(newPortion(100));
+ const [favorite,setFavorite]=useState(false);
  const [removed,setRemoved]=useState(false),[saving,setSaving]=useState(false);
  const gate=useRef(false),saved=useRef(false);
  const [visible,setVisible]=useState(true);
@@ -39,7 +40,7 @@ export default function ManualFood(){
    source:'Manual demo entry',sourceUrl:'',barcode:null,defaultLogAmount:g,per100:{
     calories:(values[1]??0)*factor,protein:(values[2]??0)*factor,
     carbohydrates:(values[3]??0)*factor,total_fat:(values[4]??0)*factor}};
-  setFood(food);setPortion(newPortion(g));setRemoved(false);setError('');
+  setFood(food);setPortion(newPortion(g));setRemoved(false);setFavorite(false);setError('');
  }
  async function save(){
   if(!food||removed||gate.current||!validPortion(portion,'g'))return;
@@ -47,7 +48,7 @@ export default function ManualFood(){
   try{
    const now=Date.now();
    await commitManualFood(food,{...makeEntry(food,portionMass(portion,'g'),meal,selectedDay,
-    'log-'+now+'-'+Math.random().toString(36).slice(2),now),portion:portionSnapshot(portion)});
+    'log-'+now+'-'+Math.random().toString(36).slice(2),now),portion:portionSnapshot(portion)},favorite);
    saved.current=true;setVisible(false);
   }catch{setError('Could not save this food. Try again.');}
   finally{gate.current=false;setSaving(false);}
@@ -64,7 +65,7 @@ export default function ManualFood(){
    testID="manual-food-fixed-modal">
    {food?<View pointerEvents={saving?'none':'auto'} style={{gap:spacing.sm}}>
     <FoodDetailsContent food={food} portion={portion} reference={food.defaultLogAmount??100} onPortionChange={setPortion}
-     context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}} onRemove={()=>setRemoved(true)} removed={removed} showSource/>
+     context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}} onRemove={()=>setRemoved(true)} removed={removed} favorite={{selected:favorite,onToggle:()=>setFavorite(value=>!value)}}/>
     {!!error&&<Text accessibilityRole="alert" style={{color:colors.danger}}>{error}</Text>}
    </View>:<>
    <Text style={{fontSize:13,color:colors.muted,marginBottom:12}}>

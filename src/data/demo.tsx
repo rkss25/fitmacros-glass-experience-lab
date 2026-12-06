@@ -41,7 +41,7 @@ type DemoContextValue={
  updateEntry:(entry:LogEntry)=>Promise<void>; updateEntries:(entries:LogEntry[])=>Promise<void>;
  deleteEntry:(id:string)=>void; deleteEntries:(ids:string[])=>void;
  commitDiaryDeletion:(ids:string[])=>Promise<void>;
- commitManualFood:(food:Food,entry:LogEntry)=>Promise<void>;
+ commitManualFood:(food:Food,entry:LogEntry,favorite?:boolean)=>Promise<void>;
  addWidget:(metric:InsightWidget['metric'])=>void;removeWidget:(id:string)=>void;
  moveWidget:(id:string,delta:-1|1)=>void;setWidgetMetric:(id:string,metric:InsightWidget['metric'])=>void;
  setGoalsWidgets:(keys:WidgetMetric[])=>void;setInsightsWidgets:(keys:WidgetMetric[])=>void;
@@ -113,7 +113,8 @@ export function DemoProvider({children}:{children:React.ReactNode}) {
   deleteEntry:id=>update(current=>removeEntries(current,[id])),
   deleteEntries:ids=>update(current=>removeEntries(current,ids)),
   commitDiaryDeletion:ids=>writer.commit(current=>removeEntries(current,ids)),
-  commitManualFood:(food,entry)=>writer.commit(current=>({...current,
+  commitManualFood:(food,entry,favorite=false)=>writer.commit(current=>({...current,
+   ...(favorite?{favoriteFoodIds:[...new Set([...(current.favoriteFoodIds??[]),food.id])]}:{}),
    userFoods:[...(current.userFoods??[]).filter(item=>item.id!==food.id),food],
    entries:upsertStoredEntries(current.entries,[entry])})),
   addWidget:metric=>update(s=>({...s,widgets:[...s.widgets,{id:'widget-'+Date.now()+'-'+Math.random().toString(36).slice(2),metric}]})),

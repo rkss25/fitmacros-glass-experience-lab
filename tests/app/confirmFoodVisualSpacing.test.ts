@@ -1,24 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-
 const read=(p:string)=>readFileSync(p,'utf8');
-
-test('Confirm Food summary uses the same horizontal inset as its Log Food source row',()=>{
+test('confirmation and discovery use the same shared grouped content row; Total uses the Logs owner',()=>{
  const details=read('src/ui/FoodDetailsContent.tsx');
- const card=details.slice(details.indexOf('return <View key={item.key}'),details.indexOf('</ListGroup>',details.indexOf('return <View key={item.key}')));
+ const card=details.slice(details.indexOf('<ListContentRow index={0} label="Total">'),details.indexOf('</ListGroup>',details.indexOf('<ListContentRow index={0} label="Total">')));
+ assert.match(card,/<FoodEntryTotal count=\{reviewed.length\} nutrients=\{nutrients\} metricColumnWidth=\{metricColumnWidth\}/);
+ assert.match(card,/<ListContentRow key=\{item.key\} index=\{index\+1\}/);
  assert.match(card,/<FoodEntryContent/);
- assert.match(card,/paddingHorizontal:groupedMenuRow\.horizontalInset,paddingTop:spacing\.md,paddingBottom:spacing\.sm,\s*gap:spacing\.xs/);
- assert.match(card,/Source: \{item\.food\.source\}/);
- assert.equal((card.match(/paddingHorizontal/g)??[]).length,1);
- assert.match(card,/flexDirection:'row',alignItems:'center',gap:managerMenuRow\.contentGap/);
+ assert.doesNotMatch(card,/paddingHorizontal:|paddingTop:spacing.md|item.accessory|Source: \{/);
  const log=read('src/ui/LoggingModal.tsx');
- const result=log.slice(log.indexOf('function LogFoodResultRow('));
- assert.match(result,/<ListContentRow index=\{index\} label=\{'Review '\+food\.name\}/);
+ assert.match(log,/<ListContentRow index=\{index\} label=\{'Review '\+food\.name\}/);
+ assert.match(read('src/ui/MealSection.tsx'),/<FoodEntryTotal count=\{foods.length\}/);
  const list=read('src/ui/SharedList.tsx');
- assert.match(list,/function sharedListRowStyle\([^)]*\):ViewStyle\{\s*return \{[^\n]*paddingHorizontal:groupedMenuRow\.horizontalInset/);
+ assert.match(list,/if\(!onPress\)return <View testID=\{testID\} style=\{\{\.\.\.sharedListRowStyle\(index\)/);
  assert.match(list,/function ListContentRow[\s\S]*?\.\.\.sharedListRowStyle\(index\)/);
- const action=log.slice(log.indexOf('accessory:<MatteAction'),log.indexOf('<Star size={16}'));
- assert.match(action,/minWidth:44,minHeight:44/);
- assert.doesNotMatch(action,/paddingHorizontal/);
+});
+test('all top-level confirmations expose the same More actions and shared confirmation dialog',()=>{
+ const details=read('src/ui/FoodDetailsContent.tsx');
+ for(const action of ['portion','favorite','source','remove'])assert.ok(details.includes("{id:'"+action+"'"));
+ assert.match(details,/title:'View Source'/);
+ assert.match(details,/title:favorited\?'Remove from Favorites':'Add to Favorites'/);
+ assert.match(details,/title="Edit Portion" titleAlign="left"/);
+ assert.match(details,/<ConfirmationActions visible=\{visible\}/);
+ assert.doesNotMatch(details,/showSource|accessory/);
+ assert.doesNotMatch(read('src/ui/LoggingModal.tsx'),/accessory:<MatteAction|<Star size=/);
+ assert.match(read('src/ui/NativeActionMenu.tsx'),/moreActionTitleHeight=26/);
 });

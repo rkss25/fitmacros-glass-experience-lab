@@ -24,6 +24,19 @@ test('Favorites are explicit persisted IDs, never invented recent favorites',()=
  assert.deepEqual(favoriteFoods(['b','b','deleted','a'],[a,b]).map(row=>row.food.id),['b','a']);
 });
 
+test('Favorite identities work for foods, recipes, meals and actual orphaned historical snapshots',()=>{
+ const a=food('food-a','Apple'),r=food('recipe-r','Recipe','Personal recipe'),m=food('meal-m','Meal','Personal meal');
+ const old=food('historical','Old logged food','Original reference');
+ const latest=entry(old,150,3),earlier=entry(old,100,1),demo={...entry(old,999,4),id:'demo-history-1-1'};
+ const rows=favoriteFoods(['food-a','recipe-r','meal-m','historical','missing'],[a,r,m],[earlier,latest,demo]);
+ assert.deepEqual(rows.map(row=>row.food.id),['food-a','recipe-r','meal-m','historical']);
+ assert.equal(rows[3]?.loggedEntry,latest);
+ assert.equal(rows[3]?.loggedEntry?.nutrients.calories,150);
+ assert.equal(rows[3]?.food.source,'Logged food snapshot');
+ assert.deepEqual(favoriteFoods(['historical'],[],[demo]),[]);
+ assert.deepEqual(favoriteFoods([],[],[latest]),[]);
+});
+
 test('Recent selections are distinct, newest first and retain the logged portion snapshot',()=>{
  const a=food('a','Apple'),b=food('b','Banana');
  const logged=[entry(a,100,2),entry(b,90,3),entry(a,185,4),
@@ -111,7 +124,7 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(modal,/reviewHasUnsavedChanges\(/);
  assert.doesNotMatch(modal,/LibraryTab|setTab\(|results\.slice\(0,24\)/);
  assert.equal((modal.match(/testID="food-quick-search-input"/g)||[]).length,1);
- assert.match(row,/<Weight size=\{17\} strokeWidth=\{2\} color=\{colors.muted\}\/>/);
+ assert.match(row,/<MetricGlyph metric="weight" size=\{19\} badge\/>/);
  assert.match(row,/foodEntryLogRowLayout:ViewStyle/);
  assert.match(src('src/ui/MealSection.tsx'),/style=\{\{\.\.\.foodEntryLogRowLayout,gap:0,/);
  assert.match(modal,/<ListGroup>/);

@@ -4,6 +4,7 @@
     "slug": "fitmacros-glass-experience-lab",
     "scheme": "fitmacros-lab",
     "orientation": "portrait",
+    "icon": "./assets/brand/fitmacros-app-icon.png",
     "userInterfaceStyle": "light",
     "plugins": [
       "expo-router",

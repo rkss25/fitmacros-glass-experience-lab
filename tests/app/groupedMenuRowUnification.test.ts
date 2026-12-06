@@ -69,14 +69,15 @@ test('food details reuse manager row geometry and the native grouped value trigg
  assert.match(read('src/ui/PageHeader.tsx'),/action\?\.icon==='check'\?<GlassControl variant="solidAccent"/);
 });
 
-test('food details keep source/favorite inside the summary and use legible muted values',()=>{
+test('food details put source/favorite inside More and use legible muted values',()=>{
  const details=read('src/ui/FoodDetailsContent.tsx');
  const shared=read('src/ui/SharedList.tsx');
  const picker=read('src/ui/NativeValueMenu.ios.tsx');
  const dropdown=read('src/ui/FormDropdowns.tsx');
- const summary=details.slice(details.indexOf('return <View key={item.key}'),details.indexOf('</ListGroup>',details.indexOf('return <View key={item.key}')));
- assert.match(summary,/Source: \{item.food.source\}/);
- assert.match(summary,/\{item.accessory\}/);
+ assert.match(details,/title:'View Source'/);
+ assert.match(details,/title:favorited\?'Remove from Favorites':'Add to Favorites'/);
+ assert.match(details,/<ListContentRow key=\{item.key\}/);
+ assert.doesNotMatch(details,/item.accessory|showSource/);
  assert.match(shared,/value:\{fontSize:16,fontWeight:'400'\}/);
  assert.match(shared,/manager\?managerMenuRow.value:textRoles.pageRowSubtitle/);
  assert.match(dropdown,/color=\{groupIndex!==undefined\?colors.muted:undefined\}/);

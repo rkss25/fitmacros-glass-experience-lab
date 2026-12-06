@@ -1,13 +1,12 @@
 import React,{useRef,useState} from 'react';
-import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
+import {Animated,Platform,Pressable,Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {Ellipsis,type LucideIcon} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
-import {NutrientStrip} from './NutrientIcons';
 import {entryPortionDraft,parsePortion} from '../domain/servingAmount';
 import {loggedMeasureUnit} from '../domain/confirmationDraft';
 import {MoreActionLabel} from './NativeActionMenu';
-import {FoodEntryContent,foodEntryLogRowLayout} from './FoodEntryContent';
+import {FoodEntryContent,FoodEntryTotal,foodEntryLogRowLayout,foodEntryMetricColumnWidth} from './FoodEntryContent';
 import {colors,flatCardSurface,spacing,textRoles,controlSizes,sectionHeading} from './tokens';
 import {GroupedMenu,sharedMenuRowStyle,sharedMenuEstimatedHeight} from './ContextualMenu';
 import {FloatingModal} from './ModalPresentation';
@@ -26,8 +25,8 @@ type Props={meal:Meal;foods:LogEntry[];totals:Nutrients|null;
 const AnimatedPressable=Animated.createAnimatedComponent(Pressable);
 const noSelection=Platform.OS==='web'?({userSelect:'none',WebkitUserSelect:'none'} as unknown as ViewStyle):{};
 
-function FoodEntryRow({entry,onDetails,onHold,focused}:{
- entry:LogEntry;onDetails:()=>void;onHold:(x:number,y:number)=>void;focused:boolean;
+function FoodEntryRow({entry,onDetails,onHold,focused,metricColumnWidth}:{
+ entry:LogEntry;onDetails:()=>void;onHold:(x:number,y:number)=>void;focused:boolean;metricColumnWidth:number;
 }){
  const {color,trigger,release,cancel,runAction}=useMattePress();
  // The native SwiftUI Menu(primaryAction:) owns BOTH tap and hold on iOS.
@@ -38,7 +37,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused}:{
  const unit=loggedMeasureUnit(entry);
  const content=<FoodEntryContent name={entry.foodName} grams={entry.grams}
   serving={parsePortion(entryPortionDraft(entry,unit).serving)} measureUnit={unit} gramsPerMl={entry.gramsPerMl}
-  nutrients={entry.nutrients}/>;
+  nutrients={entry.nutrients} metricColumnWidth={metricColumnWidth}/>;
  if(Platform.OS==='ios'){
   return <View testID={'meal-entry-'+entry.id}
    accessible accessibilityRole="button" accessibilityLabel={'Edit '+entry.foodName}
@@ -99,6 +98,9 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
   color:item.destructive?colors.danger:colors.ink,
   onPress:()=>{closeMenus();item.onPress();}
  }));
+ const {fontScale}=useWindowDimensions();
+ const metricColumnWidth=foodEntryMetricColumnWidth(fontScale,foods.map(entry=>({grams:entry.grams,
+  measureUnit:loggedMeasureUnit(entry),gramsPerMl:entry.gramsPerMl,nutrients:entry.nutrients})),totals??{});
  return <View style={{gap:spacing.xs,zIndex:menuOpen||entryMenu?10:0}}>
   <View style={{minHeight:sectionHeading.minHeight,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
    <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>{meal}</Text>
@@ -110,11 +112,10 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
    </MatteAction>}
   </View>
   <View style={{...flatCardSurface,overflow:'visible',padding:spacing.base,gap:spacing.md}}>
-   <View testID={'meal-summary-'+meal} style={{gap:spacing.xs,zIndex:menuOpen?30:1}}>
-    <View style={{height:26,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{fontSize:15,fontWeight:'600',color:colors.ink}}>Total</Text>
-     {(Platform.OS==='ios'?
-      <View style={{position:'absolute',right:0,top:-9,width:44,height:44}}>
+   <View testID={'meal-summary-'+meal} style={{zIndex:menuOpen?30:1}}>
+    <FoodEntryTotal count={foods.length} nutrients={totals??{}} nutrientsTestID={'meal-nutrients-'+meal} metricColumnWidth={metricColumnWidth}
+     trailingAction={(Platform.OS==='ios'?
+      <View>
        <NativeMealActionMenu items={actionsFor(null)}>
         <MoreActionLabel testID={'meal-ellipsis-'+meal} label={'More '+meal+' entry actions'}/>
        </NativeMealActionMenu>
@@ -123,18 +124,13 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
       onPressIn={moreDown} onPressOut={moreUp} onTouchCancel={moreCancel}
       onPress={e=>{const x=e.nativeEvent.pageX,y=e.nativeEvent.pageY;
        moreAction(()=>openBulk(x,y));}}
-      style={{position:'absolute',right:0,top:-9,width:44,height:44,
+      style={{width:44,height:44,
        alignItems:'center',justifyContent:'center'}}>
       <Animated.View style={{width:44,height:44,alignItems:'center',justifyContent:'center',
        transform:[{scale:smallMore}]}}>
        <Ellipsis size={21} color={colors.ink}/>
       </Animated.View>
-     </Pressable>)}
-    </View>
-    <Text style={{fontSize:12.5,color:colors.muted}}>{foods.length} {foods.length===1?'Entry':'Entries'}</Text>
-    <View testID={'meal-nutrients-'+meal} style={{paddingTop:spacing.xs}}>
-     <NutrientStrip nutrients={totals??{}}/>
-    </View>
+     </Pressable>)}/>
    </View>
    {foods.length>0&&<CollapsibleContent expanded={!collapsed}><View style={{gap:0}}>
     <View testID={'entries-divider-'+meal} style={{flexDirection:'row',alignItems:'center',
@@ -147,7 +143,7 @@ export function MealSection({meal,foods,totals,onAdd,onDetails,onDelete,onCopy,o
      {index>0&&<View style={{height:1,backgroundColor:colors.line,marginVertical:spacing.xs}}/>}
      <NativeMealActionMenu shouldOpenOnLongPress items={actionsFor(entry)}
       onPrimaryAction={()=>onDetails(entry)}>
-      <FoodEntryRow entry={entry} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
+      <FoodEntryRow entry={entry} metricColumnWidth={metricColumnWidth} onDetails={()=>onDetails(entry)} focused={entryMenu?.id===entry.id}
        onHold={(x,y)=>{setMenuOpen(false);
         setEntryAnchor({x:x-22,y:y-20,width:44,height:40});setEntryMenu(entry);}}/>
      </NativeMealActionMenu>
