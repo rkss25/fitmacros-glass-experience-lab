@@ -12,13 +12,13 @@ test('ordinary Widget Manager feedback uses the shared full-row plane without ch
  assert.match(widget,/onMove=\{\(indices,destination\)=>onMove\(movable,indices,destination\)\}/);
 });
 test('Confirm Food owns one native fixed sheet and retains its browsing page until dismissal',()=>{
- const log=read('src/ui/LoggingModal.tsx'),screen=read('src/ui/LogFoodScreen.tsx');
+ const log=read('src/ui/LoggingModal.tsx');
  assert.match(log,/<FixedModal visible=\{reviewVisible\} title="Confirm Food"/);
  assert.match(log,/onDismissComplete=\{finishReviewDismissal\}/);
  assert.match(log,/onConfirm=\{save\} dirty=\{dirty\?true:undefined\}/);
  assert.match(log,/cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen/);
  assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen/);
- assert.match(log,/else router.replace\(\{pathname:'\/today',params:\{day:exit.savedDay\}/);
+ assert.match(log,/pendingComposerRoute.current=\{day:exit.savedDay\};closeComposer\(\)/);
  assert.match(log,/const \[reviewBaseline,setReviewBaseline\]=useState/);
  assert.match(log,/setReviewBaseline\(\{day,meal,portions:next\.flatMap/);
  assert.match(log,/day!==reviewBaseline\.day/);
@@ -26,7 +26,7 @@ test('Confirm Food owns one native fixed sheet and retains its browsing page unt
  assert.match(log,/setDay\(exit\.restoreDay\);setMeal\(exit\.restoreMeal\)/);
  assert.doesNotMatch(log,/reviewBaseline\.current/);
  assert.doesNotMatch(log,/logging-page-discard|savePage|<ShellContentScrollView[^>]*>\s*\{items.map/);
- assert.doesNotMatch(screen,/savePage|icon:'check'/);
+ assert.doesNotMatch(log,/savePage|LoggingPage/);
 });
 test('all copy/move confirmations share compact destination controls and exact source snapshot review',()=>{
  const summary=read('src/ui/LogTaskSummary.tsx'),fields=read('src/ui/FormDropdowns.tsx'),native=read('src/ui/NativeValueMenu.ios.tsx');

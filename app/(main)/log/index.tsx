@@ -1,3 +1,2 @@
-/** Action-only route. LoggingProvider restores the originating tab and
- * presents the canonical Log Food FixedModal. No second composer or page. */
+/** Non-selecting native action slot. Layout opens the shared modal directly. */
 export default function LogFoodAction(){return null;}

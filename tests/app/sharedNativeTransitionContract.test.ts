@@ -29,17 +29,18 @@ test('every secondary route inherits a single Stack push preset, while main tabs
   assert.ok(options!==undefined,'registered screen must contain the captured attribute group');
   assert.doesNotMatch(options,/animation:|options=/,'secondary screen '+name+' must inherit root shared preset');
  }
- assert.match(root,/<Stack.Screen name="log-entry" options=\{\{gestureEnabled:false\}\}\/>/);
+ assert.match(root,/<Stack.Screen name="log-entry" options=\{\{animation:'none',gestureEnabled:false\}\}\/>/);
 });
 test('center Plus restores the content tab and opens the shared fixed modal',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('src/ui/LoggingModal.tsx');
  assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(source('app/(main)/log/index.tsx'),/return null/);
- assert.match(log,/router.navigate\(lastMainRoute\)/);
- assert.match(log,/testID="plus-log-food-fixed-modal"/);
- assert.match(source('app/log-entry.tsx'),/LogFoodScreen/);
+ assert.match(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
+ assert.doesNotMatch(log,/router.navigate\(lastMainRoute\)|router.push\('\/log-entry'\)/);
+ assert.match(log,/testID="log-food-fixed-modal"/);
+ assert.match(source('app/log-entry.tsx'),/return null/);
 });

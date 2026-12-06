@@ -30,30 +30,16 @@ test('Library uses the exact Logs Shell scrolling and grouped menu primitives',(
  assert.match(library,/<PersonalLibraryEditorHost selection=\{editing\}/);
 });
 
-test('Plus shares main-header vertical geometry but retains its own Back and Save',()=>{
- const main=read('src/ui/Shell.tsx');
- const page=read('src/ui/PageHeader.tsx');
- const log=read('src/ui/LogFoodScreen.tsx');
- const header=read('src/ui/headerMaterialMath.ts');
- assert.match(header,/export const MAIN_SCREEN_HEADER_HEIGHT=74/);
- assert.match(main,/height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row'/);
- assert.match(page,/mainShellChrome\?MAIN_SCREEN_HEADER_HEIGHT:62/);
- assert.match(page,/mainShellChrome&&Platform\.OS==='ios'\?\[\{translateY:-6\}\]:undefined/);
- assert.match(log,/stickyHeader=\{progress=><PageHeader title=\{pageTitle\} progress=\{progress\}\s*mainShellChrome/);
- assert.match(log,/backPreviewLabel="Logs" onBack=\{requestClose\}/);
- assert.match(main,/export function ShellContentScrollView/);
+test('Log Food uses shared FixedModal chrome rather than a parallel page header',()=>{
  const modal=read('src/ui/LoggingModal.tsx');
- assert.match(modal,/import \{ShellContentScrollView,useLastMainRoute\} from '\.\/Shell'/);
- assert.equal((modal.match(/<ShellContentScrollView/g)||[]).length,3,
-  'Review, Log Food and Search share the main top-nav scroll owner');
- assert.equal((modal.match(/<\/ShellContentScrollView>/g)||[]).length,3);
- assert.match(main,/updateHeader\?\.\(event\.nativeEvent\.contentOffset\.y\)/);
+ const fixed=read('src/ui/ModalPresentation.tsx');
+ assert.match(modal,/testID="log-food-fixed-modal"/);
+ assert.match(modal,/nativeScrollBody=\{geometry=>/);
+ assert.equal((modal.match(/geometry.onScroll\(event.nativeEvent.contentOffset.y\)/g)||[]).length,2);
+ assert.match(fixed,/onScroll:handleNativeBodyScroll/);
  assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
- assert.match(log,/action=\{savePage\?\{label:'Save',onPress:savePage\}:undefined\}/);
- assert.match(page,/<GlassControl label="Back to previous screen"/);
- assert.doesNotMatch(log,/<ScreenHeader|new .*Header/);
+ assert.doesNotMatch(modal,/ShellContentScrollView|<PageHeader|<ScreenHeader/);
 });
-
 test('Header scroll is clamped and does not modify screen content insets',()=>{
  const shell=read('src/ui/Shell.tsx');
  const native=read('src/ui/NativeGroupedList.ios.tsx');

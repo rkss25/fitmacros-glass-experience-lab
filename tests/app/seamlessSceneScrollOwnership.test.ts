@@ -31,8 +31,8 @@ test('Full-screen Log Food scroll reaches physical bottom behind the floating do
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.equal((log.match(/<ShellContentScrollView[^>]*style=\{\{flex:1\}\}/g)||[]).length,3);
- assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,2);
+ assert.equal((log.match(/<ScrollView[^>]*testID="log-food-page-(one|two)" style=\{\{flex:1\}\}/g)||[]).length,2);
+ assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
  assert.match(dock,/position:'absolute',left:0,right:0,zIndex:1/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|borderWidth|shadowOpacity|GlassSurface/);

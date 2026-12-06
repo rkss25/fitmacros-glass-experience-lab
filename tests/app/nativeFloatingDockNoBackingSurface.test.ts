@@ -13,10 +13,10 @@ test('quick search uses native glass controls in an absolutely floating transpar
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
  assert.match(dock,/zIndex:1/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets.bottom\}>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(log,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
  assert.match(log,/View pointerEvents="box-none" style=\{\{/);
- const dockStart=log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={insets.bottom}>');
+ const dockStart=log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>');
  assert.ok(dockStart>0,'Quick Search dock must be present');
  const dockRegion=log.slice(dockStart,log.indexOf('</BottomTaskDockTransition>',dockStart));
  // The only inner absolute element is the compact action row (and an
@@ -48,12 +48,12 @@ test('both logging pages scroll underneath the floating dock with adequate botto
  const geometry=read('src/ui/taskDockGeometry.ts');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(log,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
- assert.match(log,/<KeyboardAvoidingView testID="logging-full-page"/);
+ assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
  assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
 });

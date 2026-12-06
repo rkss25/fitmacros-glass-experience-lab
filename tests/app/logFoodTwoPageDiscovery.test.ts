@@ -102,7 +102,6 @@ test('Search and viewing never open discard; only real review portion/category e
 test('One active Log Food renderer, grouped sections, one Search field and shared row',()=>{
  const src=(path:string)=>readFileSync(path,'utf8');
  const modal=src('src/ui/LoggingModal.tsx');
- const screen=src('src/ui/LogFoodScreen.tsx');
  const row=src('src/ui/FoodEntryContent.tsx');
  assert.match(modal,/testID="log-food-page-one"/);
  assert.match(modal,/testID="log-food-page-two"/);
@@ -129,12 +128,12 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(modal,/suggestions\.map\(\(food,index\)=>/);
  assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
  assert.match(modal,/createSubmissionGate\(\)/);
- assert.match(modal,/router\.replace\(\{pathname:'\/today',params:\{day:exit.savedDay\}\}\)/);
+ assert.match(modal,/router\.replace\(\{pathname:'\/today',params:\{day:destination.day\}\}\)/);
  assert.match(src('src/ui/MealSection.tsx'),/FoodEntryContent/);
  assert.match(src('src/ui/FoodResultContent.tsx'),/FoodEntryContent/);
  assert.match(src('src/ui/LogTaskSummary.tsx'),/ConfirmationContent/);
  assert.match(src('src/ui/FoodDetailsContent.tsx'),/FoodEntryContent/);
- assert.match(screen,/LoggingPage/);
+ assert.match(modal,/nativeScrollBody=\{geometry=>/);
 });
 
 test('Go to Date Today refreshes native displayed month as well as Logs selection',()=>{
@@ -164,10 +163,10 @@ test('Log Food uses the actual Logs section spacing and appearance-aware list ma
  const tokens=src('src/ui/tokens.ts');
  assert.match(tokens,/export const sectionStackGap=14/);
  assert.match(diary,/gap:sectionStackGap,flex:wide\?1/);
- assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
- assert.match(quick,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
+ assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shared,/const \{isDark\}=useAppearance\(\)/);
- assert.match(shared,/backgroundColor:cardFillForAppearance\(isDark\)/);
+ assert.match(shared,/backgroundColor:modal\?fixedModalCardFillForAppearance\(isDark\):cardFillForAppearance\(isDark\)/);
  assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);
  assert.match(tokens,/export function cardFillForAppearance\(dark:boolean\)/);
  assert.match(appearance,/applyAppearancePalette\(value==='dark'\|\|\(value==='system'&&Appearance\.getColorScheme\(\)==='dark'\)\)/);

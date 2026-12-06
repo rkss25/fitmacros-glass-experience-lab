@@ -9,7 +9,7 @@ import {controlSizes} from './tokens';
  *
  * Do not place another absolute View inside this wrapper, attach a backing
  * surface, move the keyboard gap to KeyboardAvoidingView padding, or reserve
- * a non-scrolling footer. NativeTabs owns tab transition effects.
+ * a non-scrolling footer. The presenting sheet owns safe-area geometry.
  */
 export function BottomTaskDockTransition({children,keyboardFocused=false,rootBottomInset}:{
  children:React.ReactNode;keyboardFocused?:boolean;rootBottomInset:number;

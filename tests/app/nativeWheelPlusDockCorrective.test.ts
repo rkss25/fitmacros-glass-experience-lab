@@ -29,7 +29,7 @@ test('native center Plus draws a monochrome selected icon with the shared theme 
  assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
  assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(native,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(native,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
  assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });
@@ -37,19 +37,18 @@ test('native center Plus draws a monochrome selected icon with the shared theme 
 test('one native tab visibility owner and stationary safe-area compensated dock',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const shell=read('src/ui/Shell.tsx');
- const screen=read('src/ui/LogFoodScreen.tsx');
  const content=read('src/ui/LoggingModal.tsx');
  assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|role="search"/);
- assert.match(content,/testID="plus-log-food-fixed-modal"/);
- assert.match(screen,/<Shell active="\/log-entry" scrollContent=\{false\} fullScreenTask/);
+ assert.match(content,/testID="log-food-fixed-modal"/);
+ assert.match(content,/nativeScrollBody=\{geometry=>/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{composerMounted\?0:insets\.bottom\}>/);
+ assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
   /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(content,/paddingHorizontal:composerMounted\?0:spacing\.screen,paddingTop:0,gap:spacing\.md/);
+ assert.match(content,/paddingHorizontal:geometry.horizontalInset,gap:spacing\.md/);
  assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
  assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.match(content,/testID="quick-add-dock"/);

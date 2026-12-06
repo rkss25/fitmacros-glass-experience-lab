@@ -11,6 +11,7 @@ import {ConfirmActionGlyph} from './HeaderActionGlyph';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
 import {colors,fixedModalElevation,fixedModalFill,spacing,radii} from './tokens';
+import {FixedModalSurfaceContext} from './presentationSurface';
 import {useAppearance} from './appearance';
 import {bottomFloatingModalInsets,calendarFloatingWidth} from './safeAreaGeometry';
 import {transitions} from './interactionMotion';
@@ -278,8 +279,8 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   {isCalendar?calendarBody:body}
  </Modal>;
 }
-/** A native list may own its scroll viewport while the existing FixedModal keeps all chrome. */
-export type NativeFixedScrollBody={topInset:number;bottomInset:number;horizontalInset:number;onScroll:(offsetY:number)=>void};
+/** A native list or keyboard-aware task owns its viewport; FixedModal owns geometry and chrome. */
+export type NativeFixedScrollBody={topInset:number;bottomInset:number;horizontalInset:number;safeAreaBottom:number;onScroll:(offsetY:number)=>void};
 type FixedProps={
  visible:boolean;title:string;onClose:()=>void;onDismissComplete?:()=>void;onConfirm?:()=>void;children:React.ReactNode;
  dirty?:boolean;confirmDisabled?:boolean;dismissDisabled?:boolean;scrollContent?:boolean;scrollToEndSignal?:number;testID?:string;
@@ -433,7 +434,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
     {nativeScrollBody?<React.Fragment key={scrollSession}>{nativeScrollBody({
       topInset:scrollChrome.contentStart,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
-      horizontalInset:spacing.screen,onScroll:handleNativeBodyScroll
+      horizontalInset:spacing.screen,safeAreaBottom:insets.bottom,onScroll:handleNativeBodyScroll
      })}</React.Fragment>:scrollContent?<ScrollView key={scrollSession} ref={scrollRef} scrollEnabled={contentScrollEnabled}
      keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
      contentInsetAdjustmentBehavior="never" onContentSizeChange={scrollToEnd}
@@ -478,13 +479,15 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
 /** One semantic FixedModal API: native SwiftUI on iOS, retained legacy
  * renderer only for non-iOS compatibility, never a parallel iOS route. */
 export function FixedModal(props:FixedProps){
- return Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>;
+ return <FixedModalSurfaceContext.Provider value={true}>
+  {Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>}
+ </FixedModalSurfaceContext.Provider>;
 }
 
 /** Historic non-iOS renderer, not reachable on the authorized iOS Lab. */
 /** Fixed presentation: backdrop appears at once, and only the bottom sheet moves. */
 function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,children,dirty,
- confirmDisabled=false,dismissDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint}:FixedProps){
+ confirmDisabled=false,dismissDisabled=false,scrollContent=true,contentScrollEnabled=true,scrollToEndSignal=0,testID,rightAction,onShare,onErase,eraseDisabled=false,dismissLabel='Cancel changes',confirmLabel='Save changes',floatingOverlay,contentHeightHint,nativeScrollBody}:FixedProps){
  const {height}=useWindowDimensions(),insets=useSafeAreaInsets();
  const {isDark}=useAppearance();
  const headerPill=useHeaderPillBounds();
@@ -620,7 +623,10 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
      transform:[{translateY:Animated.add(sheetY,drag)}]}}>
      <View style={{flex:1,backgroundColor:fixedModalFill,borderTopLeftRadius:topRadius,
       borderTopRightRadius:topRadius,...(Platform.OS==='ios'?{borderCurve:'continuous' as const}:{}),overflow:'hidden'}}>
-     {scrollContent?<ScrollView scrollEnabled={contentScrollEnabled} ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
+     {nativeScrollBody?nativeScrollBody({topInset:contentInset,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
+      horizontalInset:spacing.screen,safeAreaBottom:insets.bottom,onScroll:y=>{
+       scrollY.setValue(y);const progress=Math.min(24,Math.max(0,Math.round(y)));setBlurOffset(previous=>previous===progress?previous:progress);setScrollAtTop(y<=1);
+      }}):scrollContent?<ScrollView scrollEnabled={contentScrollEnabled} ref={contentScrollRef} onContentSizeChange={onFixedContentSizeChange}
       keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}
       style={{flex:1}} contentInsetAdjustmentBehavior="never"
       scrollEventThrottle={16}

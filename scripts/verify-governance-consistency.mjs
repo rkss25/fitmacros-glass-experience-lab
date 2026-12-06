@@ -119,15 +119,17 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','log','outlook','library'])||
-  !layout.includes('<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"')||
+  !layout.includes('<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"')||
   !layout.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>')||
+  !layout.includes('listeners={{tabPress:()=>logging.open()}}')||
   /role="search"|role="prominent"|NativeDetachedLogAction/.test(layout))
   fail('app/(main)/_layout.ios.tsx','unified native bar contract missing');
  const log=src('src/ui/LoggingModal.tsx');
  if(!src('app/(main)/log/index.tsx').includes('return null')||
-  !log.includes('testID="plus-log-food-fixed-modal"')||
-  !log.includes('router.navigate(lastMainRoute)')||
-  !src('app/log-entry.tsx').includes('LogFoodScreen')||
+  !log.includes('testID="log-food-fixed-modal"')||
+  !log.includes('nativeScrollBody={geometry=>')||
+  log.includes("router.push('/log-entry')")||exists('src/ui/LogFoodScreen.tsx')||
+  !src('app/log-entry.tsx').includes('return null')||
   !src('app/(main)/log/_layout.tsx').includes('<Slot/>'))
   fail('src/ui/LoggingModal.tsx','shared logging presentation contract broken');
  const insights=src('app/(main)/insights.tsx');

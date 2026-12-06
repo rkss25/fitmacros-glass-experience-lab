@@ -23,7 +23,7 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  assert.equal(0+taskDockSafeAreaCompensation(34),
   taskDockSafeAreaCompensation(34)+0,
   'Safe-area compensation moved from the clipping parent to the floating dock');
- assert.match(page,/paddingHorizontal:composerMounted\?0:spacing\.screen,paddingTop:0,gap:spacing\.md/);
+ assert.match(page,/paddingHorizontal:geometry.horizontalInset,gap:spacing\.md/);
  assert.doesNotMatch(page,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation/);
  assert.match(page,/testID="quick-add-dock"/);
@@ -41,7 +41,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|browseScreen==='search'\)/);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{composerMounted\?0:insets\.bottom\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
@@ -57,20 +57,21 @@ test('dock has one constant width and native-tab-owned transition, without opaci
   assert.equal(insets.inner,Math.max(spacing.screen,inset-calendarFloatingEdgeInset));
   assert.ok(insets.outer+insets.inner>=inset);
  }
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{composerMounted\?0:insets\.bottom\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
 });
 
 test('center Plus restores the content tab and opens the shared fixed modal',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const log=read('src/ui/LoggingModal.tsx');
  assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(read('app/(main)/log/index.tsx'),/return null/);
- assert.match(log,/router.navigate\(lastMainRoute\)/);
- assert.match(log,/testID="plus-log-food-fixed-modal"/);
- assert.match(read('app/log-entry.tsx'),/LogFoodScreen/);
+ assert.match(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
+ assert.doesNotMatch(log,/router.navigate\(lastMainRoute\)|router.push\('\/log-entry'\)/);
+ assert.match(log,/testID="log-food-fixed-modal"/);
+ assert.match(read('app/log-entry.tsx'),/return null/);
 });
 
 test('calendar floating popup and full-screen dock share one safe-area clearance contract',()=>{

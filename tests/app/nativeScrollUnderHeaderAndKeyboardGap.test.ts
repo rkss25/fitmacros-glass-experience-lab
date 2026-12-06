@@ -36,47 +36,35 @@ test('Library and Logs use ONE full-scene Shell ScrollView; other native lists k
  }
 });
 
-test('All three Plus vertical scroll views travel behind the fading shared header',()=>{
- const shell=source('src/ui/Shell.tsx');
+test('both Log Food scrollers feed the same shared FixedModal header',()=>{
  const log=source('src/ui/LoggingModal.tsx');
- const screen=source('src/ui/LogFoodScreen.tsx');
- assert.match(screen,/scrollContent=\{false\} fullScreenTask/);
- assert.match(shell,/const ShellContentInsetContext=createContext\(0\)/);
- assert.match(shell,/const inset=useShellContentInset\(\)/);
- assert.match(shell,/contentContainerStyle=\{\[inset\?\{paddingTop:inset\}:null,contentContainerStyle\]\}/);
- assert.equal((log.match(/<ShellContentScrollView/g)||[]).length,3);
- assert.equal((log.match(/<\/ShellContentScrollView>/g)||[]).length,3);
- assert.match(shell,/<EdgeBlur edge="top" height=\{fadeBottom\} strength=\{blurStrength\}/);
- assert.match(shell,/zIndex:12/);
- assert.doesNotMatch(log,/paddingTop:headerBottom|marginTop:headerBottom/,
-  'No page-specific header heights');
+ const modal=source('src/ui/ModalPresentation.tsx');
+ assert.match(log,/nativeScrollBody=\{geometry=>/);
+ assert.equal((log.match(/<ScrollView[^>]*testID="log-food-page-(one|two)"/g)||[]).length,2);
+ assert.equal((log.match(/paddingTop:geometry.topInset/g)||[]).length,2);
+ assert.equal((log.match(/geometry.onScroll\(event.nativeEvent.contentOffset.y\)/g)||[]).length,2);
+ assert.doesNotMatch(log,/ShellContentScrollView|paddingTop:headerBottom|marginTop:headerBottom/);
+ assert.match(modal,/onScroll:handleNativeBodyScroll/);
 });
-
-test('Keyboard avoidance cannot overwrite the 16pt dock-to-keyboard gap',()=>{
+test('keyboard gap and physical bottom clearance are owned by one floating dock',()=>{
  const log=source('src/ui/LoggingModal.tsx');
  const geometry=source('src/ui/taskDockGeometry.ts');
+ const dock=source('src/ui/BottomTaskDockTransition.tsx');
  assert.equal(taskDockKeyboardPadding(),16);
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
- assert.match(log,/<KeyboardAvoidingView testID="logging-full-page" style=\{\{flex:1,\s*paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md\}\}/);
+ assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
  assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
- assert.match(source('src/ui/BottomTaskDockTransition.tsx'),
-  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):0/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(rootBottomInset\)/);
  const viewportStart=log.indexOf('testID="logging-avoiding-viewport"');
- const dockStart=log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused}>');
+ const dockStart=log.indexOf('<BottomTaskDockTransition ');
  const viewportEnd=log.indexOf('</View>\n   </KeyboardAvoidingView>');
- assert.ok(viewportStart>0&&dockStart>viewportStart&&viewportEnd>dockStart,
-  'Absolute dock must be INSIDE the flexible child that KAV resizes');
+ assert.ok(viewportStart>0&&dockStart>viewportStart&&viewportEnd>dockStart);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
- assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|screen==='search'\)/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
- assert.match(source('src/ui/Shell.tsx'),/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
- assert.match(source('src/ui/BottomTaskDockTransition.tsx'),
-  /taskDockSafeAreaCompensation\(insets\.bottom\)/);
+ assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|browseScreen==='search'\)/);
 });
-
 test('No unrelated visual geometry, data logic or navigation was altered',()=>{
  const log=source('src/ui/LoggingModal.tsx');
  const native=source('src/ui/NativeGroupedList.ios.tsx');
@@ -86,5 +74,5 @@ test('No unrelated visual geometry, data logic or navigation was altered',()=>{
  assert.match(native,/listRowInsets\(\{top:12,bottom:12,leading:16,trailing:16\}\)/);
  assert.match(native,/listStyle\('insetGrouped'\)/);
  assert.match(shell,/height:MAIN_SCREEN_HEADER_HEIGHT,flexDirection:'row'/);
- assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
 });

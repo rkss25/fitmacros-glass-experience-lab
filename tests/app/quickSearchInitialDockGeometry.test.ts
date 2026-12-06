@@ -13,8 +13,8 @@ test('resting Quick Search uses the root physical safe area rather than transien
  assert.match(root,/<SafeAreaProvider>/);
  assert.match(root,/<LoggingProvider><StatusBar/);
  assert.match(root,/<Stack screenOptions=/);
- assert.match(page,/const insets=useSafeAreaInsets\(\);/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
+ assert.match(read('src/ui/ModalPresentation.tsx'),/safeAreaBottom:insets.bottom/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(dock,/rootBottomInset:number/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets|taskDockSafeAreaCompensation\(insets\.bottom\)/);
@@ -47,11 +47,11 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
- assert.match(tabs,/disableHiddenAnimation hidden=\{taskPresented\}/);
- assert.match(tabs,/const taskPresented=bottomTaskTabChromeHidden\(pathname,entryRequested\)/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search"/);
+ assert.doesNotMatch(tabs,/hidden=\{taskPresented\}/);
+ assert.match(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
  assert.equal(taskDockKeyboardPadding(),16);
  assert.equal(controlSizes.confirmation,48);
  assert.equal(taskDockExtraSideInset(false),spacing.md);

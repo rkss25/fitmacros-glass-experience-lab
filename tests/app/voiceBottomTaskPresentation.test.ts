@@ -28,7 +28,7 @@ test('quick search dock stays absent from opening through native voice dismissal
  const log=read('src/ui/LoggingModal.tsx');
  assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen;/);
  assert.match(log,/\(browseScreen==='suggestions'\|\|browseScreen==='search'\)&&!voiceOpen&&voicePhase==='idle'&&/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(log,/const openVoice=\(\)=>\{\s*Keyboard\.dismiss\(\);\s*setVoiceOpen\(true\)/);
  assert.match(log,/if\(nativeIos\)\{\s*\/\/ The routed page remains mounted underneath the native voice presentation\.\s*setVoicePhase\('presented'\)/);
  assert.match(log,/if\(nativeIos&&voicePhase!=='idle'\)setVoicePhase\('closing'\)/);

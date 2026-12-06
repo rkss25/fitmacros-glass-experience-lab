@@ -152,35 +152,33 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
-assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
- assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
-assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="plus-log-food-fixed-modal"'),'Plus uses shared fixed modal');
-const foodScreen=read('src/ui/LogFoodScreen.tsx'),shellSource=read('src/ui/Shell.tsx');
-assert.ok(foodScreen.includes('scrollContent={false} fullScreenTask'),'One Log Food page requests full-screen edge-to-edge bottom layout');
-assert.ok(shellSource.includes('paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8)')&&
- read('src/ui/BottomTaskDockTransition.tsx').includes('taskDockSafeAreaCompensation(rootBottomInset)'),
- 'Full-screen scroll reaches bottom; transparent dock owns home-indicator clearance without a clipping footer');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
- read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>')&&
- read('src/ui/BottomTaskDockTransition.tsx').includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
- !read('src/ui/LoggingModal.tsx').includes('marginBottom:inputFocused?taskDockKeyboardPadding():0'),
- 'KAV resizes the ONE flexible inner viewport; absolute dock anchored inside it keeps 16pt keyboard gap');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>'),'One shared dock mounted inside KAV flexible viewport');
+assert.ok(tabs.includes('name="log" disabled accessibilityLabel="Log Food"')&&
+ tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native selection is blocked before Plus opens the modal');
+assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>'));
+assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
+const logModal=read('src/ui/LoggingModal.tsx');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
+assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes('nativeScrollBody={geometry=>')&&
+ logModal.includes('paddingTop:geometry.topInset')&&logModal.includes('geometry.onScroll(event.nativeEvent.contentOffset.y)')&&
+ !logModal.includes('ShellContentScrollView')&&!logModal.includes("router.push('/log-entry')"),
+ 'One shared Log Food FixedModal; no page presenter or page scroll ownership');
+assert.ok(read('app/(main)/today.tsx').includes('logging.open({day:selected,meal})'),'Add Food preserves selected date/category');
+assert.ok(logModal.includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
+ logModal.includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>')&&
+ dockTransitionSource.includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
+ dockTransitionSource.includes('taskDockSafeAreaCompensation(rootBottomInset)'),
+ 'One keyboard-aware viewport receives physical safe-area geometry from the fixed sheet');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
- !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing'),
- 'Apple NativeTabs owns the transition; dock has no competing opacity/idle reveal');
-assert.ok(read('src/ui/LoggingModal.tsx').includes('const insets=useSafeAreaInsets();')&&
- dockTransitionSource.includes('rootBottomInset:number')&&
- !dockTransitionSource.includes('useSafeAreaInsets'),
- 'Floating dock takes physical safe-area inset from the provider above NativeTabs, not mutable tab-scene insets');
-assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'),'React Native 0.88 removed InteractionManager');
-assert.ok(!tabs.includes('disableAutomaticSearchActivation'),'No detached search-role placement');
-assert.ok(read('app/(main)/log/index.tsx').includes("return null"),'Plus route contains no separate page');
-assert.ok(read('app/log-entry.tsx').includes("from '../src/ui/LogFoodScreen'"),'Direct Log Food route shares the same screen');
-assert.ok(read('app/(main)/log/_layout.tsx').includes('<Slot/>'),'Log tab must not inject a separate native SearchBar');
+ !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing')&&
+ !dockTransitionSource.includes('useSafeAreaInsets'),'No competing dock or transition');
+assert.ok(!dockTransitionSource.includes('InteractionManager.runAfterInteractions'));
+assert.ok(read('app/(main)/log/index.tsx').includes('return null')&&read('app/log-entry.tsx').includes('return null')&&
+ !existsSync('src/ui/LogFoodScreen.tsx'),'Retire both legacy page renderers');
+assert.ok(read('app/(main)/log/_layout.tsx').includes('<Slot/>'));
 assert.ok(!read('src/ui/Shell.tsx').includes('function PersistentBottomNav()'));
+assert.ok(read('src/ui/ModalPresentation.tsx').includes('<FixedModalSurfaceContext.Provider value={true}>')&&
+ read('src/ui/SharedList.tsx').includes('modal?fixedModalCardFillForAppearance(isDark):cardFillForAppearance(isDark)'),
+ 'Shared grouped lists inherit fixed-sheet surfaces');
 // One grouped-page menu row geometry across RN and native SwiftUI; rich food
 // content may grow, while system contextual menus keep their native density.
 const rowSource=read('src/ui/SharedList.tsx');
@@ -231,7 +229,7 @@ assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&sear
  logFoodSource.includes('quickSearchExpandedTextWidth(composerWidth)')&&
  logFoodSource.includes('testID="quick-search-action-row"')&&
  logFoodSource.includes("composerStacked?{}:{position:'absolute'")&&
- logFoodSource.includes('paddingBottom:allSearchSectionsEmpty?taskDockEmptySearchClearance:')&&
+ logFoodSource.includes('paddingBottom:(allSearchSectionsEmpty?taskDockEmptySearchClearance:')&&
  logFoodSource.includes('taskDockContentClearance(searchInputHeight,composerStacked)')&&
  !logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight')&&
  dockGeometrySource.includes('export function quickSearchInputGeometry(lines:')&&

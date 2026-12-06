@@ -47,8 +47,8 @@ test('Log Food page-one and page-two section headers use identical Logs rhythm',
  assert.match(meal,/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/);
  assert.equal((log.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4);
  assert.equal((log.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);
- assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingBottom:taskDockScrollClearance\}\}/);
- assert.match(log,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
+ assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.equal((log.match(/<ListGroup>/g)||[]).length,4); 
  assert.match(log,/label="Manual Entry"/);
 });
@@ -59,7 +59,7 @@ test('Glass dock and seamless Library viewport remain on last accepted source',(
  const lib=read('app/(main)/library.tsx');
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{composerMounted\?0:insets\.bottom\}/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{geometry.safeAreaBottom\}/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);

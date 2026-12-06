@@ -1,2 +1,2 @@
-/** Direct Add Food actions use the same approved full-screen composer. */
-export {default} from '../src/ui/LogFoodScreen';
+/** Compatibility route only; LoggingProvider resolves explicit legacy links. */
+export default function LegacyLogEntry(){return null;}

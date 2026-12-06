@@ -87,7 +87,7 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  const shared=read('src/ui/SharedList.tsx');
  assert.match(page,/const allSearchSectionsEmpty=!!query\.trim\(\)&&!hasLogFoodSearchResults\(sections\)/);
  assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
- assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
+ assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(page,/\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)/);
  assert.match(read('src/ui/taskDockGeometry.ts'),/export const taskDockEmptySearchClearance=taskDockScrollClearance/);
  assert.match(page,/sections\.map\(section=><View key=\{section\.key\}/);
@@ -122,8 +122,8 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.match(page,/submitBehavior="blurAndSubmit"/);
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
- assert.match(page,/paddingBottom:allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{insets\.bottom\}>/);
+ assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);
  assert.doesNotMatch(page,/onContentSizeChange=\{event=>setSearchInputHeight/);

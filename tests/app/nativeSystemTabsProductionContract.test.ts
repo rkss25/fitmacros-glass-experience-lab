@@ -17,12 +17,12 @@ test('period tabs use system segmented control and retain neutral semantic selec
 test('unified native tabs keep Outlook dedicated and legacy Simulator links intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(src('app/(main)/log/index.tsx'),/return null/);
- assert.match(src('src/ui/LoggingModal.tsx'),/testID="plus-log-food-fixed-modal"/);
- assert.match(src('app/log-entry.tsx'),/LogFoodScreen/);
+ assert.match(src('src/ui/LoggingModal.tsx'),/testID="log-food-fixed-modal"/);
+ assert.match(src('app/log-entry.tsx'),/return null/);
  assert.match(src('app/(main)/log/_layout.tsx'),/<Slot\/>/);
  assert.doesNotMatch(src('app/(main)/insights.tsx'),/<SimulatorPanel/);
  assert.match(src('app/(main)/outlook.tsx'),/<SimulatorPanel/);

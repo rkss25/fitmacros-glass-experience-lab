@@ -2,7 +2,8 @@ import React from 'react';
 import {Text,View,useWindowDimensions,type ViewStyle} from 'react-native';
 import {ChevronRight,Search,type LucideIcon} from 'lucide-react-native';
 import {MatteAction} from './MatteAction';
-import {cardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
+import {FixedModalSurfaceContext} from './presentationSurface';
+import {cardFillForAppearance,fixedModalCardFillForAppearance,colors,flatCardSurface,groupedMenuRow,radii,spacing,textRoles} from './tokens';
 import {useAppearance} from './appearance';
 import {groupedRowLabel} from './groupedRowLabel';
 import {compactTextLineLimit} from './compactTextLineLimit';
@@ -12,9 +13,10 @@ import {compactTextLineLimit} from './compactTextLineLimit';
  * richer approved contents can grow without a competing density variant. */
 export function ListGroup({children,style}:{children:React.ReactNode;style?:ViewStyle}){
  const {isDark}=useAppearance();
+ const modal=React.useContext(FixedModalSurfaceContext);
  // Derive directly from context; a previously painted light card must
  // never survive the navigation/theme commit when its screen is dark.
- return <View style={[flatCardSurface,{backgroundColor:cardFillForAppearance(isDark),
+ return <View style={[flatCardSurface,{backgroundColor:modal?fixedModalCardFillForAppearance(isDark):cardFillForAppearance(isDark),
   borderRadius:radii.panel,overflow:'hidden'},style]}>
   {children}
  </View>;
@@ -50,9 +52,10 @@ export function ListRow({label,subtitle,Icon,iconColor,index=0,onPress,
  label:string;subtitle?:string;Icon?:LucideIcon;iconColor?:string;index?:number;
  onPress:()=>void;trailing?:React.ReactNode|false;testID?:string;manager?:boolean;
 }){
+ const modal=React.useContext(FixedModalSurfaceContext);
  const {fontScale}=useWindowDimensions();
  const lineLimit=compactTextLineLimit(fontScale,1);
- return <MatteAction grouped label={groupedRowLabel(label,subtitle)} kind="row" feedback="darken"
+ return <MatteAction grouped surface={modal?'modal-card':'content'} label={groupedRowLabel(label,subtitle)} kind="row" feedback="darken"
   testID={testID} onPress={onPress} style={manager?managerListRowStyle(index):sharedListRowStyle(index)}>
   {Icon&&<Icon size={groupedMenuRow.iconSize} color={iconColor??colors.accent}/>}
   <View style={{flex:1,minWidth:0,gap:groupedMenuRow.labelGap}}>
@@ -79,7 +82,8 @@ export function ListValueRow({label,value,index=0,leading,manager=false}:{label:
 export function ListContentRow({index,label,onPress,children,testID}:{
  index:number;label:string;onPress:()=>void;children:React.ReactNode;testID?:string;
 }){
- return <MatteAction grouped label={label} kind="row" feedback="darken"
+ const modal=React.useContext(FixedModalSurfaceContext);
+ return <MatteAction grouped surface={modal?'modal-card':'content'} label={label} kind="row" feedback="darken"
   immediate onPress={onPress} testID={testID} style={{
    ...sharedListRowStyle(index),width:'100%',gap:0
   }}>

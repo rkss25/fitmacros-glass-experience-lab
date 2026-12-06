@@ -1,14 +1,13 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {BackHandler,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
+import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search,Sparkles,Star,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useDemo} from '../data/demo';
 import {useCatalog,referencedCatalogFoods,uniqueFoods,searchCatalogPages} from '../data/catalogAccess';
 import {savedEntryCatalogId} from '../domain/catalogReference';
 import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
-import {favoriteFoods,hasLogFoodSearchResults,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
+import {favoriteFoods,hasLogFoodSearchResults,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
  type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
 import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
@@ -21,17 +20,17 @@ import {colors,spacing,sectionStackGap,sectionHeading,controlSizes,fullWidthAcce
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {VoiceRecorderModal} from './VoiceRecorderModal';
-import {FixedModal} from './ModalPresentation';
+import {FixedModal,type NativeFixedScrollBody} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance} from './taskDockGeometry';
+import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
-import {ShellContentScrollView,useLastMainRoute} from './Shell';
+import {useLastMainRoute} from './Shell';
 import {useAppearance} from './appearance';
 import {logFoodNoMatchFeedback,shouldShowLogFoodFeedback} from './logFoodFeedback';
 
@@ -43,19 +42,9 @@ type SpeechRecognizer={
 };
 type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type Start={day?:string;meal?:Meal};
-type LoggingContextType={open:(start?:Start)=>void;close:()=>void;requestClose:()=>void;isOpen:boolean;page:React.ReactNode;pageTitle:string};
+type LoggingContextType={open:(start?:Start)=>void;close:()=>void;isOpen:boolean};
 const Context=createContext<LoggingContextType|null>(null);
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
-/** Full-screen route consumes the existing LoggingProvider, never a parallel logging state. */
-export function LoggingPage(){
- const {page,requestClose}=useLogging();
- React.useEffect(()=>{
-  if(Platform.OS!=='android')return;
-  const subscription=BackHandler.addEventListener('hardwareBackPress',()=>{requestClose();return true;});
-  return ()=>subscription.remove();
- },[requestClose]);
- return <>{page}</>;
-}
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 /** A search suggestion is one shared menu-list row with a fixed glyph
  * and horizontally scrollable name. Press cancels when the name is dragged.
@@ -95,16 +84,17 @@ function LogFoodResultRow({item,onPress,index}:{
 
 export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
- const insets=useSafeAreaInsets();
  const router=useRouter(),pathname=usePathname(),{state,updateEntries,toggleFavoriteFood}=useDemo();
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
  const [savePending,setSavePending]=useState(false),[saveError,setSaveError]=useState('');
  const [composerPhase,setComposerPhase]=useState<'idle'|'open'|'closing'>('idle');
+ const composerPhaseRef=useRef<'idle'|'open'|'closing'>('idle');
+ const legacyPending=useRef(false);
  const pendingComposerRoute=useRef<{day:string;meal?:Meal}|null>(null);
  const composerMounted=composerPhase!=='idle';
- const open=pathname==='/log-entry'||composerPhase==='open'&&pathname!=='/log';
+ const open=composerPhase==='open';
  const [screen,setScreen]=useState<Source>('suggestions');
  const [day,setDay]=useState(dateKey()),[meal,setMeal]=useState<Meal>('Breakfast');
  const [query,setQuery]=useState('');
@@ -120,8 +110,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [items,setItems]=useState<(ResolvedFood&{reviewKey:string;original?:LogEntry;favoriteId?:string})[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
  const reviewEpoch=useRef(0);
  const finishComposerDismissal=useCallback(()=>{
+  if(composerPhaseRef.current==='idle')return;
   const destination=pendingComposerRoute.current;pendingComposerRoute.current=null;
-  setComposerPhase('idle');
+  composerPhaseRef.current='idle';setComposerPhase('idle');
   if(destination?.meal)router.push({pathname:'/manual',params:{day:destination.day,meal:destination.meal}});
   else if(destination)router.replace({pathname:'/today',params:{day:destination.day}});
  },[router]);
@@ -132,7 +123,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [recognizer,setRecognizer]=useState<{stop:()=>void}|null>(null);
  const {start:startNativeSpeech,stop:stopNativeSpeech}=useNativeSpeech(),nativeIos=Platform.OS==='ios';
  const nativeSpeechDevice=Platform.OS==='ios'||Platform.OS==='android';
- // The routed Log Food page remains mounted beneath the native immersive camera FixedModal.
+ // The same Log Food sheet remains mounted beneath camera and voice.
  const [cameraPhase,setCameraPhase]=useState<'idle'|'waiting'|'presented'|'closing'>('idle');
  const cameraReturn=useRef<Source>('suggestions');
  const openCamera=()=>{Keyboard.dismiss();if(nativeIos){setMessage('');setCameraPhase('presented');}setScreen('photo');};
@@ -202,13 +193,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&voicePhase!=='idle')setVoicePhase('closing');
   setVoiceOpen(false);
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
+ const closeComposer=useCallback(()=>{
+  if(composerPhaseRef.current!=='open')return;
+  composerPhaseRef.current='closing';Keyboard.dismiss();setComposerPhase('closing');
+ },[]);
  const hide=useCallback(()=>{
-  closeVoice();setMessage('');
-  if(composerMounted){Keyboard.dismiss();setComposerPhase('closing');}
-  else if(pathname==='/log-entry'){
-   if(router.canGoBack())router.back();else router.replace('/today');
-  }
- },[closeVoice,pathname,router,composerMounted]);
+  if(composerPhaseRef.current!=='open'||saveGate.current.locked||reviewExit.current)return;
+  closeVoice();setMessage('');closeComposer();
+ },[closeVoice,closeComposer]);
  const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
   (screen==='review'&&day!==reviewBaseline.day);
  const finishReviewDismissal=useCallback(()=>{
@@ -217,26 +209,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   reviewExit.current=null;
   setItems([]);setPortions([]);setMessage('');
   if(exit.savedDay){
-   if(composerMounted){pendingComposerRoute.current={day:exit.savedDay};setComposerPhase('closing');}
-   else router.replace({pathname:'/today',params:{day:exit.savedDay}});
+   pendingComposerRoute.current={day:exit.savedDay};closeComposer();
    return;
   }
   setDay(exit.restoreDay);setMeal(exit.restoreMeal);
- },[router,composerMounted]);
+ },[closeComposer]);
  const closeReview=useCallback((savedDay?:string)=>{
   if(reviewExit.current)return;
   Keyboard.dismiss();reviewExit.current={savedDay,restoreDay:reviewBaseline.day,restoreMeal:reviewBaseline.meal};
   setScreen(reviewOrigin);
   if(!nativeIos)finishReviewDismissal();
  },[reviewOrigin,nativeIos,finishReviewDismissal,reviewBaseline.day,reviewBaseline.meal]);
- const requestClose=useCallback(()=>{
-  // The presented FixedModal owns X, swipe and dirty discard, not the underlying route.
-  if(screen==='review'||reviewExit.current)return;
-  const action=logFoodBackTarget(screen,dirty);
-  if(action==='pageOne'){
-   Keyboard.dismiss();setInputFocused(false);setScreen('suggestions');setMessage('');
-  }else hide();
- },[screen,dirty,hide]);
  const resetDraft=useCallback((input:Start={})=>{
   saveGate.current=createSubmissionGate();
   setSavePending(false);setSaveError('');
@@ -248,19 +231,18 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setMessage('');setBarcode('');setVoiceOpen(false);setInputFocused(false);setVoicePhase('idle');setCameraPhase('idle');
  },[]);
  const start=useCallback((input:Start={})=>{
-  resetDraft(input);
-  if(!composerMounted&&pathname!=='/log-entry')router.push('/log-entry');
- },[pathname,router,resetDraft,composerMounted]);
- // NativeTabs does not promise a cancellable selection event. The action
- // route has no composer/page UI. Restore the last content destination
- // before presenting the one existing native FixedModal.
- React.useLayoutEffect(()=>{
-  if(pathname!=='/log')return;
-  if(composerPhase==='idle'){
-   resetDraft();pendingComposerRoute.current=null;setComposerPhase('open');
+  if(composerPhaseRef.current!=='idle')return;
+  composerPhaseRef.current='open';
+  resetDraft(input);pendingComposerRoute.current=null;setComposerPhase('open');
+ },[resetDraft]);
+ // Explicit legacy links only. Neither Add Food nor native Plus navigates here.
+ React.useEffect(()=>{
+  if(pathname==='/log'||pathname==='/log-entry'){
+   if(!legacyPending.current){legacyPending.current=true;router.replace(lastMainRoute);}
+   return;
   }
-  router.navigate(lastMainRoute);
- },[pathname,resetDraft,router,lastMainRoute,composerPhase]);
+  if(legacyPending.current){legacyPending.current=false;start();}
+ },[pathname,router,lastMainRoute,start]);
  const setSearchQuery=useCallback((value:string)=>{
   setQuery(value);if(!value.length){setCompactTextWraps(false);
    setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);}
@@ -335,7 +317,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   Keyboard.dismiss();
   setVoiceOpen(true);
   if(nativeIos){
-   // The routed page remains mounted underneath the native voice presentation.
+   // The shared Log Food sheet remains mounted underneath voice.
    setVoicePhase('presented');
   }else startVoice();
  };
@@ -374,9 +356,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.original).valid);
  const browseScreen=screen==='review'?reviewOrigin:screen;
  const pageTitle=browseScreen==='search'?'Search or Ask':'Log Food';
- const page=<>
-   <KeyboardAvoidingView testID="logging-full-page" style={{flex:1,
-    paddingHorizontal:composerMounted?0:spacing.screen,paddingTop:0,gap:spacing.md}}
+ const renderBody=(geometry:NativeFixedScrollBody)=> <>
+   <KeyboardAvoidingView testID="logging-modal-body" style={{flex:1,
+    paddingHorizontal:geometry.horizontalInset,gap:spacing.md}}
     behavior={Platform.OS==='ios'?'padding':undefined}>
     {/*
       This single flexible content viewport is what KAV RESIZES when the
@@ -386,9 +368,10 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     */}
     <View testID="logging-avoiding-viewport" style={{flex:1}}>
      {browseScreen==='suggestions'?
-     <ShellContentScrollView testID="log-food-page-one" style={{flex:1}} keyboardShouldPersistTaps="handled"
+     <ScrollView contentInsetAdjustmentBehavior="never" onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16} testID="log-food-page-one" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingBottom:taskDockScrollClearance}}>
+      contentContainerStyle={{gap:sectionStackGap,paddingTop:geometry.topInset,
+       paddingBottom:taskDockScrollClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)}}>
       <View style={{gap:spacing.xs}}>
        <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
         <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>Favorites</Text>
@@ -423,19 +406,19 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        </ListGroup>
       </View>
       <MatteAction kind="accentTint" feedback="darken" immediate label="Manual Entry"
-       onPress={()=>{Keyboard.dismiss();closeVoice();if(composerMounted){pendingComposerRoute.current={day,meal};setComposerPhase('closing');}else router.replace({pathname:'/manual',params:{day,meal}});}}
+       onPress={()=>{Keyboard.dismiss();closeVoice();pendingComposerRoute.current={day,meal};closeComposer();}}
        style={{...fullWidthAccentTintActionStyle}}>
        <Plus size={18} color={colors.accent}/>
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
       </MatteAction>
-     </ShellContentScrollView>:
-     <ShellContentScrollView testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
+     </ScrollView>:
+     <ScrollView contentInsetAdjustmentBehavior="never" onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16} testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,
+      contentContainerStyle={{gap:sectionStackGap,paddingTop:geometry.topInset,
        // Empty-state centering uses a fixed four-line reserve. Populated
        // results alone follow the actual growing input height.
-       paddingBottom:allSearchSectionsEmpty?taskDockEmptySearchClearance:
-        taskDockContentClearance(searchInputHeight,composerStacked),
+       paddingBottom:(allSearchSectionsEmpty?taskDockEmptySearchClearance:
+        taskDockContentClearance(searchInputHeight,composerStacked))+taskDockSafeAreaCompensation(geometry.safeAreaBottom),
        ...(allSearchSectionsEmpty?{flexGrow:1}:{})}}>
       {allSearchSectionsEmpty?
        <ListSearchEmptyState title="No Results Found"
@@ -461,12 +444,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
          </Text>
         </MatteAction>}
       </View>)}
-     </ShellContentScrollView>}
+     </ScrollView>}
      {screen!=='review'&&showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {/* Voice exclusively owns the bottom task area until its native modal
          dismissal completes; never reveal Quick Search behind the glass. */}
      {(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&
-     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={composerMounted?0:insets.bottom}>
+     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>
      <View pointerEvents="box-none" style={{
       // Resting controls stay narrower. With Search focused, this extra
       // inset becomes zero and the dock fills the standard page gutter.
@@ -633,12 +616,14 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     }else{setScreen('search');setMessage(resolution.status==='ambiguous'?'Choose the closest match in the library.':logFoodNoMatchFeedback.voice);}
    }}/>
  </>;
- return <Context.Provider value={{open:start,close:hide,requestClose,isOpen:open,pageTitle,page}}>{children}
-  {composerMounted?<FixedModal visible={composerPhase==='open'&&pathname!=='/log'} title={pageTitle}
-   testID="plus-log-food-fixed-modal" scrollContent={false} onClose={hide} dismissLabel="Close Log Food"
+ const loggingContext=useMemo(()=>({open:start,close:hide,isOpen:open}),[start,hide,open]);
+ return <Context.Provider value={loggingContext}>{children}
+  {composerMounted&&<FixedModal visible={open} title={pageTitle}
+   testID="log-food-fixed-modal" onClose={hide} dismissLabel="Close Log Food"
    dismissDisabled={savePending||screen==='review'||cameraPhase!=='idle'||voicePhase!=='idle'||voiceOpen}
-   onDismissComplete={finishComposerDismissal}>
-   {page}{overlays}
-  </FixedModal>:overlays}
+   onDismissComplete={finishComposerDismissal}
+   nativeScrollBody={geometry=><>{renderBody(geometry)}{overlays}</>}>
+   {null}
+  </FixedModal>}
  </Context.Provider>;
 }

@@ -71,7 +71,10 @@ export const flatTrackSurface:ViewStyle={backgroundColor:flatTrackFill,borderRad
 export const flatCardSurface:ViewStyle={backgroundColor:cardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 /** Reusable FixedModal material roles, never substitutions for ordinary page cards. */
 export let fixedModalFill='#F2F2F6';
-export let fixedModalCardFill=cardFill;
+export function fixedModalCardFillForAppearance(dark:boolean):string{
+ return dark?'#2C2C2D':cardFillForAppearance(false);
+}
+export let fixedModalCardFill=fixedModalCardFillForAppearance(false);
 export const fixedModalCardSurface:ViewStyle={backgroundColor:fixedModalCardFill,borderRadius:radii.card,borderWidth:0,elevation:0,shadowOpacity:0};
 /** One canonical blue accent for native iOS and React Native consumers.
  * Theme variants live here only. Buttons, calendar, tabs and text read this. */
@@ -168,7 +171,7 @@ export function applyAppearancePalette(dark:boolean){
  pressOverlayFill=dark?'rgba(255,255,255,.18)':'rgba(255,255,255,.42)';
  searchFieldFill=dark?'#2C2C2D':'#E9E9ED';
  fixedModalFill=dark?'#1C1C1D':colors.canvas;
- fixedModalCardFill=dark?'#2C2C2D':cardFill;
+ fixedModalCardFill=fixedModalCardFillForAppearance(dark);
  flatCardSurface.backgroundColor=cardFill;flatTrackSurface.backgroundColor=cardFill;
  fixedModalCardSurface.backgroundColor=fixedModalCardFill;
  Object.assign(nutrientTracks,dark?{calories:'#492528',protein:'#482F20',carbohydrates:'#1D3D2C',total_fat:'#3F371D',water:'#1A333C'}:lightTracks);

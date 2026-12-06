@@ -92,5 +92,5 @@ test('Previously accepted Library and Quick Search structural owners are unchang
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{insets\.bottom\}/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{geometry.safeAreaBottom\}/);
 });
