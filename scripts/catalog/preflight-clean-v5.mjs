@@ -25,7 +25,8 @@ try{
  assert.equal(all('pragma table_info(profiles)').filter(c=>c.name!=='item_id').length,37);
  assert.equal(db.prepare('select count(*) n from barcodes').get().n,3047);
  assert.deepEqual(all("select name from sqlite_master where type='table' and name in ('compatibility_foods','legacy_ids')"),[]);
- const search=db.prepare(SEARCH_SQL),first=q=>search.get(...queryParameters(searchRequest(q,{limit:1})));
+ const search=db.prepare(SEARCH_SQL);
+ const first=(q,kind=null)=>search.get(...queryParameters(searchRequest(q,{kind,limit:1})));
  const cases=[
   ...['potato','potatoes','raw potato','potato raw','whole potato','potato whole','whole raw potato','potato raw whole'].map(q=>[q,'fm_food_000030','Potato','raw']),
   ...['russet potato','potato russet'].map(q=>[q,'fm_food_000250','Potato','raw']),
@@ -38,6 +39,36 @@ try{
   const row=first(query);
   assert.deepEqual([row?.id,row?.name,row?.preparation],[id,name,preparation],query);
  }
+ // Quick Log queries each indexed section by kind rather than displaying the global rank.
+ const sectionCases=[
+  ['potato','food','fm_food_000030'],['potato whole','food','fm_food_000030'],
+  ['whole potato','food','fm_food_000030'],['potato russet','food','fm_food_000250'],
+  ['potato skin','food','fm_food_000976'],
+  ['boiled potato','recipe','fm_recipe_000096'],['mashed potato','recipe','fm_recipe_000097']
+ ];
+ for(const [query,kind,id] of sectionCases)assert.equal(first(query,kind)?.id,id,query+' in '+kind);
+ const sameTitleVariants=search.all(...queryParameters(searchRequest('potato',{kind:'food',limit:8})));
+ assert.equal(sameTitleVariants.length,8);
+ assert.ok(sameTitleVariants.every(r=>r.name==='Potato'&&r.preparation==='raw'));
+ assert.ok(sameTitleVariants.some(r=>r.id==='fm_food_000976'));
+ const qualifiers=r=>[r.component,r.variety,r.preparation,r.fat_content,r.brand].filter(Boolean);
+ assert.equal(new Set(sameTitleVariants.map(r=>qualifiers(r).join(' · '))).size,sameTitleVariants.length,
+  'Known same-title results must have distinct source qualifiers');
+ // Fixed IDs are useful for a future demo fixture; never substitute search rank for identity.
+ const identity=db.prepare('select id,kind,name,preparation from items where id=?');
+ const seedCandidates=[['fm_food_000001','Banana'],['fitmacros-egg-raw','Egg']];
+ for(const [id,name] of seedCandidates){
+  const r=identity.get(id);
+  assert.deepEqual([r?.kind,r?.name,r?.preparation],['food',name,'raw'],id);
+ }
+ const historicalIds=JSON.parse(readFileSync(new URL('../../catalog/demo-history-reference-ids.json',import.meta.url),'utf8'));
+ const exactMatches=historicalIds.filter(id=>identity.get(id));
+ assert.deepEqual(exactMatches,['fitmacros-egg-raw'],'Old demo compatibility assumptions changed');
  const describe=q=>{const r=first(q);return {query:q,id:r?.id??null,name:r?.name??null,variety:r?.variety??null};};
- console.log(JSON.stringify({status:'artifact-preflight-only',sha256,version:meta.version,entries:8923,verifiedQueries:cases.length,rankingObservations:[describe('milk whole'),describe('pork')],nativeAppStaged:false},null,2));
+ console.log(JSON.stringify({status:'artifact-preflight-only',sha256,version:meta.version,entries:8923,verifiedQueries:cases.length,
+  verifiedSectionQueries:sectionCases.length,
+  defaultPotatoRows:sameTitleVariants.map(r=>({id:r.id,name:r.name,qualifiers:qualifiers(r)})),
+  seedCandidates:seedCandidates.map(([id])=>id),
+  historicalReferenceCheck:{total:historicalIds.length,exactMatches,missing:historicalIds.length-exactMatches.length},
+  rankingObservations:[describe('milk whole'),describe('pork')],nativeAppStaged:false},null,2));
 }finally{db.close();}
