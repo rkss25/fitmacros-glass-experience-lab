@@ -17,7 +17,7 @@ test('period tabs use system segmented control and retain neutral semantic selec
 test('four native content tabs and Search-role Plus keep Outlook dedicated and legacy Simulator links intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(src('app/(main)/log/index.tsx'),/return null/);

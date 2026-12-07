@@ -119,12 +119,14 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','outlook','log'])||
-  !layout.includes('<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"')||
+  !layout.includes('<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"')||
   !layout.includes('<NativeTabs.Trigger.Icon sf="plus"/>')||
-  !layout.includes('listeners={{tabPress:()=>logging.open()}}')||
+  layout.includes('listeners={{tabPress:()=>logging.open()}}')||
   /role="prominent"|prominent disabled|NativeDetachedLogAction/.test(layout))
   fail('app/(main)/_layout.ios.tsx','native four content tabs and Search-role Plus contract missing');
  const log=src('src/ui/LoggingModal.tsx');
+ if(!log.includes('router.replace(lastMainRoute)')||!log.includes('if(legacyPending.current){legacyPending.current=false;start();}'))
+  fail('src/ui/LoggingModal.tsx','native Search activation trial must recover before opening');
  if(!src('app/(main)/log/index.tsx').includes('return null')||
   !log.includes('testID="log-food-fixed-modal"')||
   !log.includes('nativeScrollBody={geometry=>')||
@@ -197,5 +199,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only four native content tabs, Search-role nonselecting Plus, shared Log Food, dedicated Outlook, redirect and governance; native build/device NOT TESTED');
+ else console.log('PASS source-only four native content tabs, Search-role Plus activation trial, shared Log Food, dedicated Outlook, redirect and governance; native build/device NOT TESTED');
 }

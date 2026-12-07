@@ -245,7 +245,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   composerPhaseRef.current='open';
   resetDraft(input);pendingComposerRoute.current=null;setComposerPhase('open');
  },[resetDraft]);
- // Explicit legacy links only. Neither Add Food nor native Plus navigates here.
+ // Native Search activation trial and legacy links share this route recovery.
+ // Restore the previous content route before opening; Add Food remains direct.
  React.useEffect(()=>{
   if(pathname==='/log'||pathname==='/log-entry'){
    if(!legacyPending.current){legacyPending.current=true;router.replace(lastMainRoute);}

@@ -19,7 +19,7 @@ test('one theme-adaptive accent palette supplies UI controls and native iOS tab 
  assert.match(tokens,/accentTint:accentPalette.dark.tint/);
  assert.match(tabs,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(tabs,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(tabs,/#007AFF|#0A84FF/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation|<Stack.SearchBar/);

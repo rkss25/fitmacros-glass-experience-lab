@@ -152,11 +152,12 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
-assert.ok(tabs.includes('name="log" role="search" disabled accessibilityLabel="Log Food"')&&
- tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native selection is blocked before Plus opens the modal');
+assert.ok(tabs.includes('name="log" role="search" accessibilityLabel="Log Food"')&&
+ !tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native Search trial uses one route recovery path');
 assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'));
 assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
 const logModal=read('src/ui/LoggingModal.tsx');
+assert.ok(logModal.includes('router.replace(lastMainRoute)')&&logModal.includes('if(legacyPending.current){legacyPending.current=false;start();}'),'Search route recovers before opening');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes('nativeScrollBody={geometry=>')&&
  logModal.includes('paddingTop:geometry.topInset')&&logModal.includes('geometry.onScroll(event.nativeEvent.contentOffset.y)')&&
@@ -394,3 +395,6 @@ if(!lock.includes('  - FitmacrosCalendar ('))
 if(!lock.includes('  - FitmacrosCameraSelector ('))
  console.log('NATIVE LINK NOT VERIFIED: camera selection UIKit pod is absent in this source Podfile.lock. On Mac run npm run ios:prepare before building.');
 console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');
+
+const libraryKeyboardPage=read('app/library/[category].tsx');
+assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');

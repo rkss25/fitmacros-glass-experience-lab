@@ -29,7 +29,7 @@ test('native Search-role Plus preserves system-owned tint and shared destination
  assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
  assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(native,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(native,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(native,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });

@@ -87,16 +87,17 @@ test('FloatingModal and FixedModal consume centrally owned role-specific timing'
 test('Library category search is a single bottom dock and empty content centers in the remaining section',()=>{
  const page=source('app/library/[category].tsx');
  const header=page.indexOf('<PageHeader'),body=page.indexOf('testID="library-category-content"'),dock=page.indexOf('testID="library-category-bottom-search"');
- assert.ok(header>=0&&header<body&&body<dock);
+ assert.ok(header>=0&&body>=0&&body<dock);
  assert.equal((page.match(/<SearchField /g)||[]).length,1);
  assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
- assert.match(page,/<KeyboardAvoidingView behavior=\{native\?'padding':undefined\} style=\{\{flex:1\}\}>/);
+ assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<RNHostView>\{content\}<\/RNHostView>/);
+ assert.doesNotMatch(page,/KeyboardAvoidingView|Keyboard\.addListener|Animated\./);
  assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?\x27flex-start\x27:\x27center\x27\}\}/);
  assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.match(page,/paddingTop:spacing\.sm,paddingBottom:taskDockKeyboardGap/);
  assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
  assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);
- assert.doesNotMatch(page.slice(dock,page.indexOf('</KeyboardAvoidingView>')),/backgroundColor|position:'absolute'|<GlassSurface/);
+ assert.doesNotMatch(page.slice(dock,page.indexOf('return <Shell',dock)),/backgroundColor|position:'absolute'|<GlassSurface/);
 });
 
 test('secondary header and Library content reserve share actual row height',()=>{

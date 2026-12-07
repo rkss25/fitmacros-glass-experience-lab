@@ -22,12 +22,12 @@ test('static source reads in app contract tests resolve to tracked paths',()=>{
  }
 });
 
-test('navigation source contracts reference the current non-selecting native action slot',()=>{
+test('navigation source contracts reference the native Search activation trial slot',()=>{
  const tabs=readFileSync('app/(main)/_layout.ios.tsx','utf8');
  const tabRoute=readFileSync('app/(main)/log/index.tsx','utf8');
  const directRoute=readFileSync('app/log-entry.tsx','utf8');
  const tabLayout=readFileSync('app/(main)/log/_layout.tsx','utf8');
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(tabs,/disableAutomaticSearchActivation/);
  assert.match(tabRoute,/return null/);

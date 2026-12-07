@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
-import {KeyboardAvoidingView,Platform,View} from 'react-native';
+import {Platform,View} from 'react-native';
+import {Host,RNHostView} from '@expo/ui/swift-ui';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';
@@ -51,13 +52,9 @@ export default function LibraryCategoryPage(){
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})
  }));
- return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} stickyHeader={progress=><PageHeader
-  title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
-  actionGroup={{sortOptions,onCreate:create}}/>}>
-  {/* Secondary Stack screen, not the Log Food native sheet: one keyboard
-      avoider resizes the list and its bottom search together. Shell already
-      reserves the home-indicator inset. No second scroll or glass surface. */}
-  <KeyboardAvoidingView behavior={native?'padding':undefined} style={{flex:1}}>
+ // The SwiftUI host proposes the keyboard-resized viewport to this one
+ // persistent RN layout. Shell already owns the physical container insets.
+ const content=<View style={{flex:1,minHeight:0}}>
   <View testID="library-category-content" style={{flex:1,minHeight:0,
    justifyContent:categoryItems.length?'flex-start':'center'}}>
   {/* The entire empty composition is one child of the actual available
@@ -81,7 +78,13 @@ export default function LibraryCategoryPage(){
    <SearchField presentation="glass" value={query} onChangeText={setQuery}
     placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"/>
   </View>
-  </KeyboardAvoidingView>
+ </View>;
+ return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} stickyHeader={progress=><PageHeader
+  title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
+  actionGroup={{sortOptions,onCreate:create}}/>}>
+  {native?<Host style={{flex:1}} ignoreSafeArea="container" testID="library-native-keyboard-viewport">
+   <RNHostView>{content}</RNHostView>
+  </Host>:content}
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }

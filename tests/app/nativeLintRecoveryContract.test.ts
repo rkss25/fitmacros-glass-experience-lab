@@ -23,14 +23,14 @@ test('native segmented control has a lint-safe official default import alias',()
  assert.doesNotMatch(fallback,/import React from 'react'/);
 });
 
-test('native navigation retains four content tabs and the non-selecting Plus without duplicate Log Food',()=>{
+test('native navigation retains four content tabs and the Search-role Plus trial without duplicate Log Food',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
  assert.match(tabs,/from 'expo-router\/native-tabs'/);
  assert.doesNotMatch(tabs,/<NativeTabs.BottomAccessory>/);
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.match(readFileSync('app/(main)/log/index.tsx','utf8'),/return null/);
  assert.match(readFileSync('app/log-entry.tsx','utf8'),/return null/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
- assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four content destinations and one non-selecting action.
+ assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four content destinations and one native Search action.
 });

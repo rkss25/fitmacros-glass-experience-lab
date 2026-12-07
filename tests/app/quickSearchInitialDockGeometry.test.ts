@@ -50,8 +50,8 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\}/);
- assert.match(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.doesNotMatch(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.equal(taskDockKeyboardPadding(),16);
  assert.equal(controlSizes.confirmation,48);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
