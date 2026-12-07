@@ -17,7 +17,7 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  assert.equal(taskDockSafeAreaCompensation(Number.POSITIVE_INFINITY),0);
  const shell=read('src/ui/Shell.tsx');
  const page=read('src/ui/LoggingModal.tsx');
- assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
   /taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.equal(0+taskDockSafeAreaCompensation(34),

@@ -403,12 +403,14 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
-export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false,nativeScrollUnderHeader=false,headerRowHeight=MAIN_SCREEN_HEADER_HEIGHT}:{
+export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false,nativeScrollUnderHeader=false,headerRowHeight=MAIN_SCREEN_HEADER_HEIGHT,nativeDockOwnsBottomInset=false}:{
  active:string;children:React.ReactNode;
  stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);
  scrollContent?:boolean;fullScreenTask?:boolean;
  /** The sticky header's actual row height, not an assumed main-screen height. */
  headerRowHeight?:number;
+ /** Native floating dock owns its bottom clearance, not the clipping Shell. */
+ nativeDockOwnsBottomInset?:boolean;
  /** Only for screens whose native List scrolls the COMPLETE content body.
   * Secondary pages with separate fixed search fields retain their existing
   * viewport until those fields become part of the same scroll owner.
@@ -473,7 +475,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
    // A padding-bottom on this VIEW clips its scroll viewport at a hard
    // horizontal line. The transparent dock, not the viewport, owns safe
    // bottom clearance through BottomTaskDockTransition.
-   paddingBottom:fullScreenTask?0:Math.max(insets.bottom,8),
+   paddingBottom:nativeDockOwnsBottomInset?0:fullScreenTask?0:Math.max(insets.bottom,8),
    alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>

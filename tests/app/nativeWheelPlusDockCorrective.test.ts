@@ -41,7 +41,7 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|prominent disabled/);
  assert.match(content,/testID="log-food-fixed-modal"/);
  assert.match(content,/nativeScrollBody=\{geometry=>/);
- assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
+ assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
  assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);

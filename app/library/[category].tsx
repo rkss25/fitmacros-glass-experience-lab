@@ -1,7 +1,9 @@
 import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
 import {Platform,View} from 'react-native';
-import {Host,RNHostView} from '@expo/ui/swift-ui';
+import {Host,RNHostView,VStack} from '@expo/ui/swift-ui';
+import {padding} from '@expo/ui/swift-ui/modifiers';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';
@@ -14,7 +16,7 @@ import type {PersonalSelection} from '../../src/ui/PersonalLibraryEditor';
 import {ListEmptyState,ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {spacing} from '../../src/ui/tokens';
-import {taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
+import {taskDockSafeAreaCompensation,taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
 import {SECONDARY_SCREEN_HEADER_HEIGHT} from '../../src/ui/headerMaterialMath';
 
 /** Category pages reuse the same native secondary header, local search field,
@@ -24,6 +26,7 @@ import {SECONDARY_SCREEN_HEADER_HEIGHT} from '../../src/ui/headerMaterialMath';
 export default function LibraryCategoryPage(){
  useAppearance();
  const router=useRouter();
+ const insets=useSafeAreaInsets();
  const {category:slug}=useLocalSearchParams<{category:string}>();
  const kind=personalLibraryKindFromSlug(slug);
  const items=usePersonalLibraryItems();
@@ -52,10 +55,9 @@ export default function LibraryCategoryPage(){
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})
  }));
- // The SwiftUI host proposes the keyboard-resized viewport to this one
- // persistent RN layout. Shell already owns the physical container insets.
- const content=<View style={{flex:1,minHeight:0}}>
-  <View testID="library-category-content" style={{flex:1,minHeight:0,
+ // SwiftUI positions the flexible results and intrinsic-height search as
+ // separate native stack siblings. RN never calculates keyboard travel.
+ const content=<View testID="library-category-content" style={{flex:1,minHeight:0,
    justifyContent:categoryItems.length?'flex-start':'center'}}>
   {/* The entire empty composition is one child of the actual available
       viewport. No second flexible empty wrapper or independent button alignment. */}
@@ -72,19 +74,25 @@ export default function LibraryCategoryPage(){
     style={{width:'100%',paddingHorizontal:native?spacing.screen:0}}>
     {emptyState}
    </View>}
-  </View>
-  <View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0,
-   paddingTop:spacing.sm,paddingBottom:taskDockKeyboardGap}}>
+  </View>;
+ const search=<View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0}}>
    <SearchField presentation="glass" value={query} onChangeText={setQuery}
     placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"/>
-  </View>
- </View>;
- return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} stickyHeader={progress=><PageHeader
+  </View>;
+ // Match Quick Search's resting clearance once. A single constant inset
+ // avoids a focus-driven vertical jump while the system keyboard animates.
+ const dockClearance=Math.max(spacing.sm,taskDockSafeAreaCompensation(insets.bottom));
+ return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} nativeDockOwnsBottomInset={native} stickyHeader={progress=><PageHeader
   title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
   actionGroup={{sortOptions,onCreate:create}}/>}>
   {native?<Host style={{flex:1}} ignoreSafeArea="container" testID="library-native-keyboard-viewport">
-   <RNHostView>{content}</RNHostView>
-  </Host>:content}
+   <VStack spacing={spacing.sm} modifiers={[padding({bottom:dockClearance})]}>
+    <RNHostView>{content}</RNHostView>
+    <RNHostView matchContents={{vertical:true}}>{search}</RNHostView>
+   </VStack>
+  </Host>:<View style={{flex:1,minHeight:0,gap:spacing.sm,paddingBottom:taskDockKeyboardGap}}>
+   {content}{search}
+  </View>}
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }

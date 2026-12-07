@@ -397,4 +397,4 @@ if(!lock.includes('  - FitmacrosCameraSelector ('))
 console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');
 
 const libraryKeyboardPage=read('app/library/[category].tsx');
-assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');
+assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('padding({bottom:dockClearance})')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');

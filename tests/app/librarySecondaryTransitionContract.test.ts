@@ -20,7 +20,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  const detail=source('app/library/[category].tsx');
  const page=source('src/ui/PageHeader.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\} stickyHeader=\{progress=><PageHeader/);
+ assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\} nativeDockOwnsBottomInset=\{native\} stickyHeader=\{progress=><PageHeader/);
  assert.match(detail,/title=\{presentation\.title\} onBack=\{back\} backPreviewLabel="Library"/);
  assert.match(detail,/actionGroup=\{\{sortOptions,onCreate:create\}\}/);
  assert.match(page,/<NativeAdaptiveHeader fixedHostWidth=\{false\}/);
@@ -90,11 +90,13 @@ test('Library category search is a single bottom dock and empty content centers 
  assert.ok(header>=0&&body>=0&&body<dock);
  assert.equal((page.match(/<SearchField /g)||[]).length,1);
  assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
- assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<RNHostView>\{content\}<\/RNHostView>/);
+ assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<VStack spacing=\{spacing\.sm\} modifiers=\{\[padding\(\{bottom:dockClearance\}\)\]\}>/);
+ assert.match(page,/<RNHostView>\{content\}<\/RNHostView>\s*<RNHostView matchContents=\{\{vertical:true\}\}>\{search\}<\/RNHostView>/);
  assert.doesNotMatch(page,/KeyboardAvoidingView|Keyboard\.addListener|Animated\./);
  assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?\x27flex-start\x27:\x27center\x27\}\}/);
  assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
- assert.match(page,/paddingTop:spacing\.sm,paddingBottom:taskDockKeyboardGap/);
+ assert.match(page,/const dockClearance=Math\.max\(spacing\.sm,taskDockSafeAreaCompensation\(insets\.bottom\)\)/);
+ assert.match(page,/nativeDockOwnsBottomInset=\{native\}/);
  assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
  assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);
  assert.doesNotMatch(page.slice(dock,page.indexOf('return <Shell',dock)),/backgroundColor|position:'absolute'|<GlassSurface/);
