@@ -49,7 +49,7 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onDeleteFood=\{deleteUserFood\}/);
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
  assert.match(detail,/title=\{normalized\?'No Matching '\+presentation\.title:'No '\+presentation\.title\}/);
- assert.match(detail,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
+ assert.match(detail,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.match(detail,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
 });
 
@@ -91,8 +91,8 @@ test('Library category search is a single bottom dock and empty content centers 
  assert.equal((page.match(/<SearchField /g)||[]).length,1);
  assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
  assert.match(page,/<KeyboardAvoidingView behavior=\{native\?'padding':undefined\} style=\{\{flex:1\}\}>/);
- assert.match(page,/testID="library-category-content" style=\{\{flex:1\}\}/);
- assert.match(page,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
+ assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?\x27flex-start\x27:\x27center\x27\}\}/);
+ assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.match(page,/paddingTop:spacing\.sm,paddingBottom:taskDockKeyboardGap/);
  assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
  assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);
@@ -105,4 +105,14 @@ test('secondary header and Library content reserve share actual row height',()=>
  assert.match(header,/height:mainShellChrome\?MAIN_SCREEN_HEADER_HEIGHT:SECONDARY_SCREEN_HEADER_HEIGHT/);
  assert.match(shell,/headerRowHeight=MAIN_SCREEN_HEADER_HEIGHT/);
  assert.match(shell,/const headerBottom=Math.max\(insets.top,8\)\+headerRowHeight/);
+});
+
+test('one viewport centers the complete shared empty composition including Create',()=>{
+ const page=source('app/library/[category].tsx'),shared=source('src/ui/SharedList.tsx');
+ assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?'flex-start':'center'\}\}/);
+ assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}>\s*\{emptyState\}/);
+ const empty=shared.slice(shared.indexOf('export function ListEmptyState('));
+ assert.match(empty,/width:'100%',alignItems:'center',justifyContent:'center',paddingHorizontal:spacing\.lg,gap:spacing\.base/);
+ assert.match(empty,/<MatteAction label=\{createLabel\}/);
+ assert.doesNotMatch(empty,/marginTop|position:'absolute'|translateY/);
 });

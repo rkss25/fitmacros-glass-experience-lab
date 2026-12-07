@@ -127,16 +127,16 @@ export function ListSearchEmptyState({title,description}:{
 export function ListEmptyState({title,description,Icon,onCreate,createLabel='Create item'}:{
  title:string;description:string;Icon:LucideIcon;onCreate:()=>void;createLabel?:string;
 }){
- return <View testID="shared-list-empty-state" style={{alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:15}}>
+ return <View testID="shared-list-empty-state" style={{width:'100%',alignItems:'center',justifyContent:'center',paddingHorizontal:spacing.lg,gap:spacing.base}}>
   <Icon size={47} strokeWidth={1.8} color={colors.muted}/>
   <Text accessibilityRole="header" style={{fontSize:22,fontWeight:'600',color:colors.ink,
    textAlign:'center'}}>{title}</Text>
   <Text style={{fontSize:16,lineHeight:23,color:colors.muted,textAlign:'center',
-   maxWidth:340,marginTop:-6}}>{description}</Text>
+   maxWidth:340}}>{description}</Text>
   <MatteAction label={createLabel}
    kind="accent" feedback="darken" onPress={onCreate}
    style={{minHeight:49,minWidth:144,borderRadius:26,paddingHorizontal:27,
-    alignItems:'center',justifyContent:'center',marginTop:13}}>
+    alignItems:'center',justifyContent:'center'}}>
    <Text style={{color:'#FFFFFF',fontSize:16,fontWeight:'600'}}>Create</Text>
   </MatteAction>
  </View>;

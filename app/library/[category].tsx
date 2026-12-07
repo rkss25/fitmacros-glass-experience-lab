@@ -58,9 +58,10 @@ export default function LibraryCategoryPage(){
       avoider resizes the list and its bottom search together. Shell already
       reserves the home-indicator inset. No second scroll or glass surface. */}
   <KeyboardAvoidingView behavior={native?'padding':undefined} style={{flex:1}}>
-  <View testID="library-category-content" style={{flex:1}}>
-  {/* Center the entire empty composition in this actual list viewport, not
-      the window or the header/search controls. Shell uses the real row height. */}
+  <View testID="library-category-content" style={{flex:1,minHeight:0,
+   justifyContent:categoryItems.length?'flex-start':'center'}}>
+  {/* The entire empty composition is one child of the actual available
+      viewport. No second flexible empty wrapper or independent button alignment. */}
   {categoryItems.length?(native?
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
    <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
@@ -71,7 +72,7 @@ export default function LibraryCategoryPage(){
     </ListGroup>
    </View>):
    <View testID={'personal-library-category-'+kind.toLowerCase()}
-    style={{flex:1,justifyContent:'center',paddingHorizontal:native?spacing.screen:0}}>
+    style={{width:'100%',paddingHorizontal:native?spacing.screen:0}}>
     {emptyState}
    </View>}
   </View>
