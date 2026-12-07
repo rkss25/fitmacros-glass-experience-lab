@@ -16,7 +16,7 @@ test('resting Quick Search uses the root physical safe area rather than transien
  assert.match(read('src/ui/ModalPresentation.tsx'),/safeAreaBottom:insets.bottom/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(dock,/rootBottomInset:number/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets|taskDockSafeAreaCompensation\(insets\.bottom\)/);
  // A transient tab-inclusive inset must not feed the dock's resting geometry.
  for(const physicalBottom of [0,17,34,47]){
@@ -35,7 +35,7 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  const tabs=read('app/(main)/_layout.ios.tsx');
  assert.match(dock,/position:'absolute',left:0,right:0,zIndex:1/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  assert.doesNotMatch(dock,/setTimeout|requestAnimationFrame|requestIdleCallback|Animated\.|transform:|opacity:|backgroundColor|borderWidth/);
  assert.equal((page.match(/<BottomTaskDockTransition /g)||[]).length,1);
  const dockChild=page.slice(page.indexOf('<BottomTaskDockTransition '),page.indexOf('</BottomTaskDockTransition>'));

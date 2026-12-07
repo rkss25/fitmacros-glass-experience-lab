@@ -56,7 +56,7 @@ test('keyboard gap and physical bottom clearance are owned by one floating dock'
  assert.match(log,/enabled=\{!nativeIos\}/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  const viewportStart=log.indexOf('testID="logging-avoiding-viewport"');
  const dockStart=log.indexOf('<BottomTaskDockTransition ');
  const viewportEnd=log.indexOf('</View>\n   </KeyboardAvoidingView>');

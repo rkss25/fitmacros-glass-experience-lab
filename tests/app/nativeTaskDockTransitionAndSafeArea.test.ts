@@ -19,7 +19,7 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
-  /taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+  /taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  assert.equal(0+taskDockSafeAreaCompensation(34),
   taskDockSafeAreaCompensation(34)+0,
   'Safe-area compensation moved from the clipping parent to the floating dock');
@@ -42,8 +42,8 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(dock,/paddingHorizontal:taskDockExtraSideInset\(active\)/);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
  assert.doesNotMatch(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
@@ -104,11 +104,20 @@ test('shared dock separates physical resting clearance from compact keyboard cle
  const field=read('src/ui/SearchField.tsx'),page=read('src/ui/LoggingModal.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx');
  for(const inset of [0,8,17,34,47]){
   assert.equal(taskDockBottomClearance(inset,true),spacing.sm);
-  assert.equal(taskDockBottomClearance(inset,false),Math.max(spacing.sm,taskDockSafeAreaCompensation(inset)));
+  assert.equal(taskDockBottomClearance(inset,false,false),Math.max(spacing.screen+taskDockExtraSideInset(false),taskDockSafeAreaCompensation(inset)));
+  assert.equal(taskDockBottomClearance(inset,false,true),Math.max(spacing.screen,taskDockSafeAreaCompensation(inset)));
+  assert.equal(taskDockBottomClearance(inset,true,true),8);
  }
  assert.match(field,/<BottomTaskDockTransition placement="inline" keyboardFocused=\{keyboardFocused\} active=\{active\} rootBottomInset=\{rootBottomInset\}>/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\}/);
  assert.match(dock,/paddingHorizontal:taskDockExtraSideInset\(active\)/);
  assert.match(dock,/placement==='inline'\?\{paddingBottom:clearance\}:\{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance\}/);
  assert.match(field,/onBlur=\{\(\)=>setKeyboardFocused\(false\)\}/);
+});
+
+test('resting bottom equals both side gutters on standard iPhone safe areas',()=>{
+ for(const inset of [0,8,17,34]) assert.equal(taskDockBottomClearance(inset,false,false),29);
+ assert.equal(taskDockBottomClearance(47,false,false),30);
+ assert.equal(taskDockBottomClearance(34,false,true),17);
+ assert.equal(taskDockBottomClearance(34,true,true),8);
 });

@@ -120,6 +120,8 @@ export function taskDockSafeAreaCompensation(bottomInset:number):number{
 }
 
 /** One vertical clearance policy for both native bottom search placements. */
-export function taskDockBottomClearance(rootBottomInset:number,keyboardFocused:boolean):number{
- return keyboardFocused?taskDockKeyboardPadding():Math.max(spacing.sm,taskDockSafeAreaCompensation(rootBottomInset));
+export function taskDockBottomClearance(rootBottomInset:number,keyboardFocused:boolean,active=keyboardFocused):number{
+ // At rest the physical bottom matches the total horizontal gutter (17+12).
+ // Respect larger safe-area compensation; the keyboard has its own 8pt gap.
+ return keyboardFocused?taskDockKeyboardPadding():Math.max(spacing.screen+taskDockExtraSideInset(active),taskDockSafeAreaCompensation(rootBottomInset));
 }

@@ -127,7 +127,7 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
  assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
  assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);
  assert.doesNotMatch(page,/onContentSizeChange=\{event=>setSearchInputHeight/);
  assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);

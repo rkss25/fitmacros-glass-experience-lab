@@ -13,7 +13,7 @@ export function BottomTaskDockTransition({children,keyboardFocused=false,active=
  children:React.ReactNode;keyboardFocused?:boolean;active?:boolean;rootBottomInset:number;
  placement?:'overlay'|'inline';
 }){
- const clearance=taskDockBottomClearance(rootBottomInset,keyboardFocused);
+ const clearance=taskDockBottomClearance(rootBottomInset,keyboardFocused,active);
  return <View pointerEvents="box-none" testID="bottom-task-dock-transition"
   style={[{minHeight:controlSizes.confirmation,paddingHorizontal:taskDockExtraSideInset(active)},
    placement==='inline'?{paddingBottom:clearance}:{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance}]}>

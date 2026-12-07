@@ -166,7 +166,7 @@ assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes(
 assert.ok(read('app/(main)/today.tsx').includes('logging.open({day:selected,meal})'),'Add Food preserves selected date/category');
 assert.ok(logModal.includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
  logModal.includes("<BottomTaskDockTransition keyboardFocused={inputFocused} active={inputFocused||browseScreen==='search'} rootBottomInset={geometry.safeAreaBottom}>")&&
- dockTransitionSource.includes('taskDockBottomClearance(rootBottomInset,keyboardFocused)')&&
+ dockTransitionSource.includes('taskDockBottomClearance(rootBottomInset,keyboardFocused,active)')&&
  dockTransitionSource.includes('paddingHorizontal:taskDockExtraSideInset(active)'),
  'One keyboard-aware viewport receives physical safe-area geometry from the fixed sheet');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
