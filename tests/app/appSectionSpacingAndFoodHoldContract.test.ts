@@ -103,7 +103,7 @@ test('Copy, Move, Delete and total ellipsis menu survive, with no duplicate nati
  assert.match(model,/id:'copy'/);
  assert.match(model,/id:'move'/);
  assert.match(model,/id:'delete'/);
- assert.match(native,/onPress=\{item\.onPress\}/);
- assert.match(native,/items\.find\(item=>item\.id===event\.nativeEvent\.event\)\?\.onPress\(\)/);
+ assert.match(native,/onPress=\{\(\)=>invoke\(item\)\}/);
+ assert.match(native,/const item=items\.find\(item=>item\.id===event\.nativeEvent\.event\)/);
  assert.match(fallback,/onPrimaryAction\?:\(\)=>void/);
 });

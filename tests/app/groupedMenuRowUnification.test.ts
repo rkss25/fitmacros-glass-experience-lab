@@ -74,8 +74,8 @@ test('food details put source/favorite inside More and use legible muted values'
  const shared=read('src/ui/SharedList.tsx');
  const picker=read('src/ui/NativeValueMenu.ios.tsx');
  const dropdown=read('src/ui/FormDropdowns.tsx');
- assert.match(details,/title:'View Source'/);
- assert.match(details,/title:favorited\?'Remove from Favorites':'Add to Favorites'/);
+ assert.match(details,/title:'Source'/);
+ assert.match(details,/title:favorited\?'Unfavorite':'Favorite'/);
  assert.match(details,/<ListContentRow key=\{item.key\}/);
  assert.doesNotMatch(details,/item.accessory|showSource/);
  assert.match(shared,/value:\{fontSize:16,fontWeight:'400'\}/);

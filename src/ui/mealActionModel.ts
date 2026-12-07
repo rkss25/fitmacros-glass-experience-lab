@@ -7,7 +7,7 @@ import type {LogEntry,Meal} from '../domain/types';
 export type NativeMealAction={
  id:'copy'|'move'|'delete'|'history';title:string;
  image:'doc.on.doc'|'arrow.left.arrow.right'|'trash'|'clock.arrow.circlepath';
- destructive?:boolean;onPress:()=>void;
+ destructive?:boolean;sectionStart?:boolean;onPress:()=>void;
 };
 export type MealAction=NativeMealAction&{Icon:LucideIcon;accessibilityLabel:string};
 export type MealActionHandlers={
@@ -22,13 +22,13 @@ export const pastMealTitle=(meal:Meal)=>({Breakfast:'Past Breakfasts',Lunch:'Pas
 export function buildMealActions(meal:Meal,entry:LogEntry|null,handlers:MealActionHandlers,
  history?:{hasEntries:boolean;onHistory:()=>void}):MealAction[]{
  const actions:MealAction[]=[
-  {id:'copy',title:entry?'Copy':'Copy All',image:'doc.on.doc',Icon:Copy,
+  {id:'copy',title:entry?'Copy':'Copy All',image:'doc.on.doc',Icon:Copy,sectionStart:!entry,
    accessibilityLabel:entry?'Copy selected food entry':'Copy '+meal+' entries',
    onPress:()=>{if(entry)handlers.onCopyEntry(entry);else handlers.onCopy();}},
   {id:'move',title:entry?'Move':'Move All',image:'arrow.left.arrow.right',Icon:ArrowRightLeft,
    accessibilityLabel:entry?'Move selected food entry':'Move all '+meal+' entries',
    onPress:()=>{if(entry)handlers.onMoveEntry(entry);else handlers.onMove();}},
-  {id:'delete',title:entry?'Delete':'Delete All',image:'trash',Icon:Trash2,destructive:true,
+  {id:'delete',title:entry?'Delete':'Delete All',image:'trash',Icon:Trash2,destructive:true,sectionStart:true,
    accessibilityLabel:entry?'Delete selected food entry':'Delete all '+meal+' entries',
    onPress:()=>{if(entry)handlers.onDelete(entry);else handlers.onDeleteAll();}}
  ];

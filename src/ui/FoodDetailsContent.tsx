@@ -16,7 +16,6 @@ import {MetricGlyph} from './MetricGlyph';
 import {NativeActionMenu,MoreActionLabel} from './NativeActionMenu';
 import {FloatingModal} from './ModalPresentation';
 import {ConfirmationActions} from './ConfirmationActions';
-import type {OverallPortion} from './useConfirmationPortion';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,fixedModalCardFill,spacing,sectionStackGap,textRoles} from './tokens';
 
@@ -49,31 +48,31 @@ function IndividualPortionEditor({item,visible,onClose,onDismissComplete}:{item:
  const [draft,setDraft]=useState<PortionDraft>(()=>({...item.portion}));
  const completed=useRef(false);
  const review=reviewFood(item.food,draft,item.reference,item.original);
- const amount=parsePortion(draft.serving)*parsePortion(draft.weight);
  const close=()=>{if(completed.current)return;completed.current=true;Keyboard.dismiss();onClose();};
  return <FloatingModal visible={visible} title="Edit Portion" titleAlign="left"
   testID="individual-portion-floating-modal" maxWidth={390} scrollContent
   onClose={close} onDismissComplete={onDismissComplete}>
-  <ConfirmationActions visible={visible} message={item.food.name} confirmLabel="Apply"
-   cancelLabel="Cancel" confirmTone="accent" layout="horizontal" confirmDisabled={!review.valid} onCancel={close}
+  <ConfirmationActions visible={visible} confirmLabel="Apply"
+   cancelLabel="Cancel" confirmTone="accent" confirmDisabled={!review.valid} onCancel={close}
    onConfirm={()=>{if(completed.current||!review.valid)return;item.onPortionChange(draft);close();}}
    confirmTestID="individual-portion-apply">
+   <FoodEntryContent name={item.food.name} grams={review.grams} serving={parsePortion(draft.serving)}
+    measureUnit={review.unit} gramsPerMl={item.food.gramsPerMl} nutrients={review.nutrients}/>
    <View style={{gap:spacing.xs}}>
     <PortionFields portion={draft} onChange={setDraft} unit={review.unit} gramsPerMl={item.food.gramsPerMl}
-     amountTestID="individual-portion-amount" servingTestID="individual-portion-serving"/>
+     amountTestID={item.amountTestID??"individual-portion-amount"} servingTestID="individual-portion-serving"/>
    </View>
    <Text style={{...textRoles.pageRowSubtitle,color:review.valid?colors.muted:colors.danger}}>
-    {review.valid?'Total portion: '+valueText(amount,review.unit):'Enter a valid portion up to 5000 g equivalent.'}
+    {review.valid?(review.unit==='mL'?'Set the volume per serving and the number of servings consumed.':'Set the weight per serving and the number of servings consumed.'):'Enter a valid portion up to 5000 g equivalent.'}
    </Text>
   </ConfirmationActions>
  </FloatingModal>;
 }
 
-/** One first-card owner for every entry point. Individual actions never
- * insert portion fields inline. The separate confirmation controls own the
- * whole selected set (or the one food when there is only one). */
-export function ConfirmationContent({items,overall,context,children,feedback,summaryTestID,removedMessage,groupByMeal=false}:{
- items:ConfirmationItem[];overall?:OverallPortion;context?:Context;children?:React.ReactNode;feedback?:React.ReactNode;
+/** One first-card owner for every entry point. All portion editing is
+ * individual and modal-only. An explicit existing-entry edit may delete. */
+export function ConfirmationContent({items,context,children,feedback,summaryTestID,removedMessage,groupByMeal=false,allowLastRemoval=false}:{
+ items:ConfirmationItem[];context?:Context;children?:React.ReactNode;feedback?:React.ReactNode;allowLastRemoval?:boolean;
  summaryTestID?:string;removedMessage?:string;groupByMeal?:boolean;
 }){
  const {state,toggleFavoriteFood}=useDemo();
@@ -84,7 +83,7 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
  const {fontScale}=useWindowDimensions();
  const metricColumnWidth=foodEntryMetricColumnWidth(fontScale,reviewed.map(row=>({grams:row.grams,
   measureUnit:row.unit,gramsPerMl:row.item.food.gramsPerMl,nutrients:row.nutrients})),nutrients);
- const single=reviewed.length===1?reviewed[0]:undefined;
+ const canRemove=items.length>1||allowLastRemoval;
  const editor=items.find(item=>item.key===editing?.key);
  const closeEditor=()=>setEditing(current=>current&&Platform.OS==='ios'?{...current,visible:false}:null);
  const finishEditor=()=>setEditing(null);
@@ -112,11 +111,6 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
  }
  const sourceLink=/^https?:\/\//i.test(sourceUrl)?sourceUrl:'';
 
- const portionControl=overall??(single?{
-  portion:single.item.portion,unit:single.unit,gramsPerMl:single.item.food.gramsPerMl,
-  grouped:false,valid:single.valid,onChange:single.item.onPortionChange,
-  validate:(draft:PortionDraft)=>reviewFood(single.item.food,draft,single.item.reference,single.item.original).valid
- }:undefined);
  return <View style={{gap:sectionStackGap,width:'100%'}}>
   <ListGroup>
    <ListContentRow index={0} label="Total">
@@ -134,17 +128,18 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
       <FoodEntryContent name={item.food.name} grams={row.grams} serving={parsePortion(item.portion.serving)}
        measureUnit={row.unit} gramsPerMl={item.food.gramsPerMl} nutrients={row.nutrients} metricColumnWidth={metricColumnWidth}
        trailingAction={<NativeActionMenu items={[
-        {id:'portion',title:'Edit Portion',image:'pencil',onPress:()=>showEditor(item.key,'portion')},
-        {id:'favorite',title:favorited?'Remove from Favorites':'Add to Favorites',image:favorited?'star.fill':'star',onPress:()=>toggleFavorite(item)},
-        {id:'source',title:'View Source',image:'info.circle',onPress:()=>showEditor(item.key,'source')},
-        {id:'remove',title:'Remove',image:'trash',destructive:true,onPress:()=>{if(editing?.key===item.key)setEditing(null);item.onRemove();}}
+        {id:'favorite',title:favorited?'Unfavorite':'Favorite',image:favorited?'star.fill':'star',onPress:()=>toggleFavorite(item)},
+        {id:'source',title:'Source',image:'info.circle',onPress:()=>showEditor(item.key,'source')},
+        {id:'portion',title:'Edit Portion',image:'pencil',sectionStart:true,onPress:()=>showEditor(item.key,'portion')},
+        {id:'remove',title:'Remove',image:'trash',destructive:true,sectionStart:true,disabled:!canRemove,
+         onPress:()=>{if(!canRemove)return;if(editing?.key===item.key)setEditing(null);item.onRemove();}}
        ]}><MoreActionLabel testID={'confirmation-more-'+item.key} label={'More actions for '+item.food.name}/></NativeActionMenu>}/>
       {!!row.composition.length&&<Ingredients items={row.composition}/>}
      </View>
     </ListContentRow>;
    })}
   </ListGroup>
-  {(context||children||portionControl&&items.length>0)&&<View style={{gap:spacing.xs}}>
+  {(context||children)&&<View style={{gap:spacing.xs}}>
    <ListGroup>
     {context&&<>
      <DatePickerField value={context.day} onChange={context.onDayChange} groupIndex={0}/>
@@ -152,17 +147,7 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
       onChange={context.onMealChange} groupIndex={1} testID="food-details-meal"/>
     </>}
     {children}
-    {portionControl&&items.length>0&&<PortionFields index={context||children?2:0}
-     portion={portionControl.portion} onChange={portionControl.onChange} unit={portionControl.unit}
-     gramsPerMl={portionControl.gramsPerMl} validateDraft={portionControl.validate}
-     amountTestID={portionControl.grouped?'combined-portion-amount':single?.item.amountTestID??'confirmation-amount'}/>}
    </ListGroup>
-   {portionControl&&items.length>0&&<Text style={{...textRoles.pageRowSubtitle,
-    color:portionControl.valid?colors.muted:colors.danger,paddingHorizontal:spacing.md}}>
-    {!portionControl.valid?'Enter a valid portion for every included entry.':
-     portionControl.grouped?'Combined portion: serving × weight per serving scales all included entries proportionally.':
-     (portionControl.unit==='mL'?'Serving × volume per serving':'Serving × weight per serving')+' = total portion.'}
-   </Text>}
   </View>}
   {feedback}
   <FoodNutrientSections nutrients={nutrients}/>
@@ -171,7 +156,7 @@ export function ConfirmationContent({items,overall,context,children,feedback,sum
   {editor&&editing?.kind==='source'&&<FloatingModal visible={editing.visible} title="Source" titleAlign="left"
    maxWidth={390} scrollContent testID="food-source-floating-modal" onClose={closeEditor} onDismissComplete={finishEditor}>
    <ConfirmationActions visible={editing.visible} message={editor.food.name} cancelLabel="Close"
-    confirmLabel="Open Source" confirmTone="accent" showConfirm={!!sourceLink} onCancel={closeEditor}
+    confirmLabel="Open" repeatable confirmTone="accent" showConfirm={!!sourceLink} onCancel={closeEditor}
     onConfirm={async()=>{if(sourceLink)await Linking.openURL(sourceLink);}}>
     <Text style={{...textRoles.confirmationBody,fontWeight:'500',color:colors.ink}}>{sourceLabel}</Text>
     {!!sourceNote&&<Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>{sourceNote}</Text>}
@@ -187,7 +172,7 @@ export function FoodDetailsContent({food,portion,reference,onPortionChange,conte
  original?:LogEntry;onRemove:()=>void;removed?:boolean;
 }){
  return <ConfirmationContent key={original?.id??food.id} items={removed?[]:[{key:original?.id??food.id,food,portion,reference,onPortionChange,favorite,amountTestID,original,onRemove}]}
-  context={removed?undefined:context} summaryTestID={summaryTestID} removedMessage={original?'Entry will be removed when confirmed.':'No entries selected.'}/>;
+  context={removed?undefined:context} allowLastRemoval={!!original} summaryTestID={summaryTestID} removedMessage={original?'Entry will be removed when confirmed.':'No entries selected.'}/>;
 }
 
 /** Shared, read-only nutrient review for logging, editing, and copy/move. */

@@ -28,8 +28,8 @@ test('iOS meal bulk and long-press entry menus use actual native Menu and Contex
  assert.match(src('src/ui/NativeActionMenu.tsx'),/<Menu label=\{<RNHostView matchContents>/);
  assert.match(src('src/ui/NativeActionMenu.tsx'),/buttonStyle\('plain'\)/);
  assert.doesNotMatch(src('src/ui/MealSection.tsx'),/onLongPress=\{Platform.OS==='ios'\?\(\)=>/);
- assert.match(src('src/ui/NativeActionMenu.tsx'),/items.find\(item=>item.id===event.nativeEvent.event\)\?\.onPress\(\)/);
- assert.match(src('src/ui/NativeActionMenu.tsx'),/attributes:\{destructive:true\}/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/const item=items.find\(item=>item.id===event.nativeEvent.event\)/);
+ assert.match(src('src/ui/NativeActionMenu.tsx'),/attributes:\{destructive:item.destructive,disabled:item.disabled\}/);
  assert.match(meal,/visible=\{Platform.OS!=='ios'&&\(menuOpen\|\|entryMenu!==null\)\}/);
  assert.doesNotMatch(fallback,/<(?:MenuView|Modal)\b|import[\s\S]*?from ['"]@expo\/ui/);
 });

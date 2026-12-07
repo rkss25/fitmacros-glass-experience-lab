@@ -19,8 +19,8 @@ test('confirmation and discovery use the same shared grouped content row; Total 
 test('all top-level confirmations expose the same More actions and shared confirmation dialog',()=>{
  const details=read('src/ui/FoodDetailsContent.tsx');
  for(const action of ['portion','favorite','source','remove'])assert.ok(details.includes("{id:'"+action+"'"));
- assert.match(details,/title:'View Source'/);
- assert.match(details,/title:favorited\?'Remove from Favorites':'Add to Favorites'/);
+ assert.match(details,/title:'Source'/);
+ assert.match(details,/title:favorited\?'Unfavorite':'Favorite'/);
  assert.match(details,/title="Edit Portion" titleAlign="left"/);
  assert.match(details,/<ConfirmationActions visible=\{visible\}/);
  assert.doesNotMatch(details,/showSource|accessory/);

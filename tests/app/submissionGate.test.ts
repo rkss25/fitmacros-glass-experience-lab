@@ -40,3 +40,23 @@ test('new dialog operation permits an independent intentional copy',async()=>{
  assert.equal(await second.run(()=>{entries++;}),true);
  assert.equal(entries,2);
 });
+
+test('repeatable external action prevents concurrent calls but unlocks after success',async()=>{
+ const gate=createSubmissionGate(true);
+ let resolve!:()=>void,calls=0;
+ const first=gate.run(()=>{calls++;return new Promise<void>(done=>{resolve=done;});});
+ assert.equal(gate.locked,true);
+ assert.equal(await gate.run(()=>{calls++;}),false);
+ resolve();
+ assert.equal(await first,true);
+ assert.equal(gate.locked,false);
+ assert.equal(await gate.run(()=>{calls++;}),true);
+ assert.equal(gate.locked,false);
+ assert.equal(calls,2);
+});
+test('repeatable external action unlocks after failure',async()=>{
+ const gate=createSubmissionGate(true);
+ await assert.rejects(gate.run(()=>{throw Error('launch failed');}),/launch failed/);
+ assert.equal(gate.locked,false);
+ assert.equal(await gate.run(()=>{}),true);
+});

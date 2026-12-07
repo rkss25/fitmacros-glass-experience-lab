@@ -13,7 +13,6 @@ import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberT
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {ConfirmationContent,type ConfirmationItem} from './FoodDetailsContent';
-import {useConfirmationPortion} from './useConfirmationPortion';
 import {applyLoggedPortion,loggedMeasureUnit,snapshotFood,reviewFood} from '../domain/confirmationDraft';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
@@ -209,9 +208,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       onRemove:()=>{setItems(old=>old.filter((_,j)=>j!==i));setPortions(old=>old.filter((_,j)=>j!==i));},
       favoriteId:part.favoriteId,
      }));
- const overall=useConfirmationPortion(reviewItems,changes=>setPortions(old=>items.map((part,index)=>
-  changes[part.reviewKey]??old[index]??newPortion(defaultLogAmount(part.food)))),String(reviewEpoch.current));
- const dirty=(screen==='review'&&overall.dirty)||reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
+ const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.original).valid);
+ const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
   (screen==='review'&&day!==reviewBaseline.day);
  const finishReviewDismissal=useCallback(()=>{
   const exit=reviewExit.current;
@@ -335,7 +333,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(nativeIos&&voicePhase==='closing')setVoicePhase('idle');
  };
  const save=()=>{
-  if(!overall.valid||!items.length||portions.length!==items.length||saveGate.current.locked)return;
+  if(reviewInvalid||saveGate.current.locked)return;
   const amounts=portions.map((value,i)=>reviewFood(items[i]!.food,value,defaultLogAmount(items[i]!.food),items[i]!.original).grams);
   if(amounts.length!==items.length||amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
@@ -363,7 +361,6 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   });
  };
  const reviewVisible=open&&screen==='review'&&cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen;
- const reviewInvalid=!overall.valid||portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.original).valid);
  const browseScreen=screen==='review'?reviewOrigin:screen;
  const pageTitle=browseScreen==='search'?'Search or Ask':'Log Food';
  const renderBody=(geometry:NativeFixedScrollBody)=> <>
@@ -584,7 +581,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     {saveError!==''&&<Text accessibilityRole="alert" style={{fontSize:14,color:colors.danger}}>{saveError}</Text>}
     <ConfirmationContent key={items[0]?.reviewKey.split('-')[0]??'empty'}
      context={{day,meal,onDayChange:setDay,onMealChange:setMeal}}
-     items={reviewItems} overall={overall}/>
+     items={reviewItems}/>
     {message!==''&&<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger}}>{message}</Text>}
    </View>
   </FixedModal>

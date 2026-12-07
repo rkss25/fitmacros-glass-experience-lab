@@ -10,22 +10,22 @@ import {useAppearance} from './appearance';
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
  */
 export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
- onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive',layout}:{
+ onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive',repeatable=false}:{
  message?:string;cancelLabel?:string;confirmLabel:string;children?:ReactNode;
  confirmDisabled?:boolean;confirmTone?:'destructive'|'accent';
  onCancel:()=>void;onConfirm:()=>void|Promise<void>;showConfirm?:boolean;visible?:boolean;
  confirmTestID?:string;
- /** Short interactive action pairs can stay horizontal when there is room. */
- layout?:'stacked'|'horizontal';
+ /** External navigation does not consume a confirmation or lock Close. */
+ repeatable?:boolean;
 }){
  useAppearance();
  const compact=useContext(CompactDialogSurfaceContext);
  const {width,fontScale}=useWindowDimensions();
- const stacked=compact&&(layout!=='horizontal'||width<350||fontScale>1.25);
+ const stacked=compact&&showConfirm&&(width<350||fontScale>1.25);
  const actionStyle={...(stacked?{}:{flex:1}),minHeight:controlSizes.confirmation,
   borderRadius:controlSizes.confirmation/2,justifyContent:'center' as const,alignItems:'center' as const,
   ...(compact?{paddingHorizontal:spacing.sm,paddingVertical:spacing.sm}:{})};
- const gate=useRef(createSubmissionGate());
+ const gate=useRef(createSubmissionGate(repeatable));
  const [error,setError]=useState('');
  const [pending,setPending]=useState(false);
  const generation=useRef(0);
@@ -40,8 +40,9 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
  useEffect(()=>{
   // Any late promise from an older opening is ignored by its generation.
   generation.current+=1;
-  if(visible)gate.current=createSubmissionGate();
- },[visible]);
+  if(visible)gate.current=createSubmissionGate(repeatable);
+  return ()=>{generation.current+=1;};
+ },[visible,repeatable]);
  const confirm=()=>{
   if(!visible||gate.current.locked||confirmDisabled)return;
   const request=generation.current;
@@ -53,8 +54,8 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
    if(generation.current===request)setPending(false);
   });
  };
- const cancelAction=<MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending}
-  onPress={()=>{if(gate.current.locked)return;setError('');onCancel();}} style={actionStyle}>
+ const cancelAction=<MatteAction label={cancelLabel} kind="confirmation" feedback="lighten" disabled={pending&&!repeatable}
+  onPress={()=>{if(!repeatable&&gate.current.locked)return;setError('');onCancel();}} style={actionStyle}>
   <Text style={{...textRoles.confirmationAction,color:colors.ink,...(compact?{textAlign:'center' as const}:{})}}>{cancelLabel}</Text>
  </MatteAction>;
  const confirmAction=showConfirm?<MatteAction label={confirmLabel} testID={confirmTestID} kind="confirmation" feedback="lighten" disabled={pending||confirmDisabled}
@@ -69,7 +70,7 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13,
    ...(compact?{paddingHorizontal:compactDialogLayout.textInset}:{})}}>{error}</Text>:null}
   <View style={{flexDirection:stacked?'column':'row',gap:compact?compactDialogLayout.actionGap:spacing.sm}}>
-   {stacked?<>{confirmAction}{cancelAction}</>:<>{cancelAction}{confirmAction}</>}
+   {cancelAction}{confirmAction}
   </View>
  </View>;
 }

@@ -25,23 +25,30 @@ test('shared food entry owns three rows, numeric serving glyph and full-width nu
  }
  assert.match(src('src/ui/MealSection.tsx'),/<MoreActionLabel/);
 });
-test('individual pending edit lives in a floating editor; the shared confirmation controls scale the selected set',()=>{
+test('every confirmation edits only individual portions in the shared floating editor',()=>{
  const details=src('src/ui/FoodDetailsContent.tsx');
  assert.match(details,/trailingAction=\{<NativeActionMenu/);
  assert.match(details,/<MoreActionLabel/);
- assert.match(details,/<FloatingModal visible=\{visible\} title="Edit Portion"/);
- assert.match(details,/item.onPortionChange\(draft\);close\(\)/);
- assert.match(details,/<ConfirmationActions visible=\{visible\} message=\{item.food.name\} confirmLabel="Apply"/);
- assert.match(details,/cancelLabel="Cancel" confirmTone="accent"/);
- assert.doesNotMatch(src('src/ui/ModalPresentation.tsx'),/floating-editor-header|floating-editor-confirm/);
- assert.match(details,/portion=\{portionControl.portion\} onChange=\{portionControl.onChange\}/);
- assert.doesNotMatch(details,/singleEditor|editing===item.key&&<View/);
- const log=src('src/ui/LoggingModal.tsx');
- const bulk=src('src/ui/LogTaskSummary.tsx');
- assert.match(log,/useConfirmationPortion\(reviewItems,/);
- assert.match(log,/const reviewInvalid=!overall.valid/);
- assert.match(bulk,/useConfirmationPortion\(items,/);
- assert.match(bulk,/valid:overall.valid&&/);
+ const editor=details.slice(details.indexOf('function IndividualPortionEditor'),details.indexOf('export function ConfirmationContent'));
+ const confirmation=details.slice(details.indexOf('export function ConfirmationContent'));
+ assert.match(editor,/<FloatingModal visible=\{visible\} title="Edit Portion"/);
+ assert.match(editor,/<FoodEntryContent name=\{item.food.name\} grams=\{review.grams\} serving=\{parsePortion\(draft.serving\)\}/);
+ assert.match(editor,/nutrients=\{review.nutrients\}/);
+ assert.match(editor,/item.onPortionChange\(draft\);close\(\)/);
+ assert.match(editor,/<ConfirmationActions visible=\{visible\} confirmLabel="Apply"/);
+ assert.match(editor,/cancelLabel="Cancel" confirmTone="accent"/);
+ assert.match(editor,/<PortionFields portion=\{draft\}/);
+ assert.ok(editor.indexOf('Set the weight per serving')>editor.indexOf('<PortionFields'));
+ assert.doesNotMatch(editor,/ListGroup|FoodEntryTotal|message=\{item.food.name\}|trailingAction=|Total portion:/);
+ assert.doesNotMatch(confirmation,/<PortionFields|portionControl|overall/);
+ assert.match(confirmation,/const canRemove=items.length>1\|\|allowLastRemoval/);
+ assert.match(confirmation,/disabled:!canRemove/);
+ assert.match(confirmation,/if\(!canRemove\)return/);
+ assert.match(confirmation,/allowLastRemoval=\{!!original\}/);
+ const log=src('src/ui/LoggingModal.tsx'),bulk=src('src/ui/LogTaskSummary.tsx');
+ assert.doesNotMatch(log+bulk,/useConfirmationPortion|overall\.valid|overall\.dirty/);
+ assert.match(log,/const reviewInvalid=portions.length!==items.length/);
+ assert.match(bulk,/valid:changes.length>0&&changes.every\(Boolean\)/);
  for(const path of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx'])
-  assert.match(src(path),/<LogTaskTotal items=\{draft.items\} overall=\{draft.overall\}/);
+  assert.match(src(path),/<LogTaskTotal items=\{draft.items\}/);
 });

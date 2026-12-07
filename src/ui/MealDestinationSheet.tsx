@@ -55,7 +55,7 @@ export function MealDestinationSheet({mode,sourceMeal,sourceDay,single,sourceEnt
   confirmLabel={copy?'Confirm copy':'Confirm move'} dismissLabel="Cancel"
   testID="meal-destination-fixed-modal">
   <View testID="meal-bottom-task-content" style={{width:'100%',gap:spacing.sm}} pointerEvents={saving?'none':'auto'}>
-   <LogTaskTotal items={draft.items} overall={draft.overall}
+   <LogTaskTotal items={draft.items}
     feedback={error?<View testID="task-accessory" style={{width:'100%'}}>
     {error?<Text accessibilityRole="alert" style={{fontSize:12,color:colors.danger}}>
      {error}</Text>:null}

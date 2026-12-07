@@ -476,7 +476,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
      titleAlign="left" maxWidth={390} spotlight onClose={()=>setDiscard(false)}
      testID="native-inline-discard-confirmation">
      <ConfirmationActions visible={discard&&visible}
-      message="Your unsaved changes will be lost." cancelLabel="Keep Editing"
+      message="Your unsaved changes will be lost." cancelLabel="Keep"
       confirmLabel="Discard" onCancel={()=>setDiscard(false)}
       onConfirm={()=>{setDiscard(false);onClose();}}/>
     </FloatingModal>
@@ -685,7 +685,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
        onClose={()=>setDiscard(false)} testID="native-inline-discard-confirmation">
        <ConfirmationActions visible={discard&&visible}
         message="Your unsaved changes will be lost."
-        cancelLabel="Keep Editing" confirmLabel="Discard"
+        cancelLabel="Keep" confirmLabel="Discard"
         onCancel={()=>setDiscard(false)}
         onConfirm={()=>{setDiscard(false);onClose();}}/>
       </FloatingModal>

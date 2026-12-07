@@ -1,5 +1,5 @@
 import {nutrientKeys,type Food,type LogEntry,type Nutrients} from './types';
-import {entryMeasureUnit,entryPortionDraft,entryReferenceAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,parsePortion,MIN_SERVING,portionMass,portionSnapshot,samePortion,validPortion,type MeasureUnit,type PortionDraft} from './servingAmount';
+import {entryMeasureUnit,entryPortionDraft,entryReferenceAmount,foodMeasureUnit,measuredToGrams,portionMass,portionSnapshot,samePortion,validPortion,type MeasureUnit,type PortionDraft} from './servingAmount';
 import {makeNutrients,sumNutrient} from './logic';
 import {scaleComposition} from './personalLibrary';
 import {catalogSnapshot} from './catalogReference';
@@ -45,43 +45,4 @@ export function confirmationNutrients(entries:readonly {nutrients:Nutrients}[]):
   totals[key]=entries.length&&result.missing===entries.length?null:result.value;
  }
  return totals;
-}
-
-/** The source of truth is the effective draft of every top-level item.
- * A group is a transient scaling reference, not a saved recipe or diary entry. */
-export type ConfirmationPortionSubject={key:string;food:Food;portion:PortionDraft;reference:number;original?:LogEntry};
-export type CombinedPortionBasis={unit:MeasureUnit;total:number;items:ConfirmationPortionSubject[]};
-export function combinedPortionBasis(items:readonly ConfirmationPortionSubject[]):CombinedPortionBasis{
- const reviewed=items.map(item=>({item,...reviewFood(item.food,item.portion,item.reference,item.original)}));
- const unit=reviewed.length>0&&reviewed.every(item=>item.unit==='mL')?'mL':'g';
- const total=reviewed.reduce((sum,item)=>sum+(unit==='mL'?gramsToMeasured(item.grams,unit,item.item.food.gramsPerMl):item.grams),0);
- return {unit,total,items:items.map(({key,food,portion,reference,original})=>({key,food,portion:{...portion},reference,original}))};
-}
-/** A combined serving scales every reference by the same ratio. Preserve
- * per-serving weights where the count remains valid; tiny counts use the
- * existing minimum serving and reduce weight instead. No new global 5kg cap:
- * each resulting item must satisfy the existing individual mass limit. */
-export function scaleCombinedPortions(basis:CombinedPortionBasis,portion:PortionDraft):Record<string,PortionDraft>|null{
- const count=parsePortion(portion.serving),weight=parsePortion(portion.weight);
- const target=count*weight;
- if(!basis.items.length||!Number.isFinite(basis.total)||basis.total<=0||!Number.isFinite(target)||count<MIN_SERVING||weight<=0)return null;
- const factor=target/basis.total;
- const changes:Record<string,PortionDraft>={};
- for(const item of basis.items){
-  const current=reviewFood(item.food,item.portion,item.reference,item.original);
-  if(!current.valid)return null;
-  // Returning to the reference restores exact source snapshots, including
-  // original count/weight representation and nullable nutrient values.
-  if(Math.abs(target-basis.total)<=Math.max(1e-6,basis.total*1e-9)){
-   changes[item.key]={...item.portion};continue;
-  }
-  const grams=current.grams*factor;
-  if(!Number.isFinite(grams)||grams<=0||grams>5000)return null;
-  const amount=gramsToMeasured(grams,current.unit,item.food.gramsPerMl);
-  const serving=numberText(Math.max(MIN_SERVING,parsePortion(item.portion.serving)*factor));
-  const next={serving,weight:numberText(amount/parsePortion(serving))};
-  if(!validPortion(next,current.unit,item.food.gramsPerMl))return null;
-  changes[item.key]=next;
- }
- return changes;
 }

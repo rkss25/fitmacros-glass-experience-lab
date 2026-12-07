@@ -46,7 +46,7 @@ export function PortionFields({portion,onChange,unit,gramsPerMl,index=0,amountTe
  const validate=validateDraft??((draft:PortionDraft)=>validPortion(draft,unit,gramsPerMl));
  const canDecrease=Number.isFinite(serving)&&serving>MIN_SERVING&&validate(next(-1));
  const canIncrease=validate(next(1));
- const weightLabel=unit==='mL'?'Weight (ml)':'Weight (g)';
+ const weightLabel=unit==='mL'?'Volume (ml)':'Weight (g)';
  return <>
   <View style={rowStyle(index)}>
    <Text numberOfLines={compact?undefined:1} style={labelStyle}>{weightLabel}</Text>
