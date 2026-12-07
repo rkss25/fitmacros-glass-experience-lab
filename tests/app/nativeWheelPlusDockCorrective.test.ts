@@ -23,13 +23,13 @@ test('one compact two-column native wheel stays in the same calendar slot (devic
  assert.doesNotMatch(read('src/ui/GoToDateSheet.tsx'),/LayoutAnimation|resizePickerShell/);
 });
 
-test('native center Plus draws a monochrome selected icon with the shared theme accent',()=>{
+test('native prominent Plus preserves system-owned tint and shared destination accent',()=>{
  const native=read('app/(main)/_layout.ios.tsx');
  const palette=read('src/ui/tokens.ts');
  assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
  assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(native,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
+ assert.match(native,/<NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food"/);
  assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });

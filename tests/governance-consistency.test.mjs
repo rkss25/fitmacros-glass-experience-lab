@@ -16,7 +16,7 @@ test('missing native-first policy is rejected',()=>{
 });
 test('native navigation destinations remain reachable',()=>{
  const issues=inspect('app/(main)/_layout.ios.tsx',s=>s.replace('name="log"','name="obsolete"'));
- assert.ok(issues.some(x=>x.includes('native three content tabs')));
+ assert.ok(issues.some(x=>x.includes('native four content tabs')));
 });
 test('broken active-doc pointers are reported',()=>{
  const issues=inspect('README.md',s=>s+'\n[Missing](docs/THIS_FILE_DOES_NOT_EXIST.md)\n');

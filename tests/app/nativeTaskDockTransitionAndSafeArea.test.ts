@@ -60,11 +60,11 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
 });
 
-test('center Plus restores the content tab and opens the shared fixed modal',()=>{
+test('prominent Plus restores the content tab and opens the shared fixed modal',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const log=read('src/ui/LoggingModal.tsx');
- assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(read('app/(main)/log/index.tsx'),/return null/);

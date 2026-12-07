@@ -118,12 +118,12 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail('src/ui/DateCalendar.ios.tsx','shared native iOS calendar integration/one-owner contract missing');
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','log','outlook','library'])||
-  !layout.includes('<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"')||
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','outlook','log'])||
+  !layout.includes('<NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food"')||
   !layout.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>')||
   !layout.includes('listeners={{tabPress:()=>logging.open()}}')||
   /role="search"|role="prominent"|NativeDetachedLogAction/.test(layout))
-  fail('app/(main)/_layout.ios.tsx','unified native bar contract missing');
+  fail('app/(main)/_layout.ios.tsx','native four content tabs and prominent Plus contract missing');
  const log=src('src/ui/LoggingModal.tsx');
  if(!src('app/(main)/log/index.tsx').includes('return null')||
   !log.includes('testID="log-food-fixed-modal"')||
@@ -197,5 +197,5 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const errors=checkGovernance();
  if(errors.length){console.error('FAIL governance consistency:\n'+errors.map(x=>'- '+x).join('\n'));process.exitCode=1}
- else console.log('PASS source-only three native tabs, Search-role Plus, shared Log Food, Insights Simulator, redirect and governance; native build/device NOT TESTED');
+ else console.log('PASS source-only four native content tabs, prominent nonselecting Plus, shared Log Food, dedicated Outlook, redirect and governance; native build/device NOT TESTED');
 }

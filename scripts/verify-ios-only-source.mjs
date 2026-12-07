@@ -151,8 +151,8 @@ for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx'])
 for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.tsx','src/ui/NativeDetachedLogAction.ios.tsx','src/ui/LiquidPlusAction.ios.tsx','src/ui/NativeLiquidButton.ios.tsx','src/ui/NativeLiquidButton.tsx','vercel.json','playwright.config.ts'])
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
-assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
-assert.ok(tabs.includes('name="log" disabled accessibilityLabel="Log Food"')&&
+assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
+assert.ok(tabs.includes('name="log" prominent disabled accessibilityLabel="Log Food"')&&
  tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native selection is blocked before Plus opens the modal');
 assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>'));
 assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);

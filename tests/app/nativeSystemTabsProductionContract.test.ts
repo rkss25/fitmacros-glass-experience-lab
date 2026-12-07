@@ -14,10 +14,10 @@ test('period tabs use system segmented control and retain neutral semantic selec
  assert.match(detail,/setPeriod\(name\);setViewAnchor\(anchor\);setSelectedIndex\(null\)/);
  assert.match(src('src/ui/SegmentedTabs.tsx'),/fontWeight:index===selectedIndex\?'600':'500'/);
 });
-test('unified native tabs keep Outlook dedicated and legacy Simulator links intact',()=>{
+test('four native content tabs and prominent Plus keep Outlook dedicated and legacy Simulator links intact',()=>{
  const tabs=src('app/(main)/_layout.ios.tsx');
- assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','log','outlook','library']);
- assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
  assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
  assert.match(src('app/(main)/log/index.tsx'),/return null/);
