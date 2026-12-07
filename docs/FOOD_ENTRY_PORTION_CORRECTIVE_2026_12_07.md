@@ -1,3 +1,5 @@
+> **07 DEC 2026 — LATEST USER-APPROVED SEARCH-ROLE PLUS AND SERVING ICON (SOURCE; DEVICE QA OPEN).** Keep Logs | Insights | Library | Outlook and separate native Search-role SF Plus; retain prevented selection, direct shared Log Food FixedModal callback, canonical appearance-aware accent, native automatic search activation and system-owned glass/interaction. Serving now uses Lucide `ConciergeBell` via `MetricGlyph`, with the same `metricColor` fallback (`colors.micro`) as Weight and the existing circular badge. Earlier prominent-only, no-Search, neutral-only and Numbers glyph requirements are superseded, not the logging/portion behavior or RH-0. Native visual/gesture/selection/search activation, compile and full app acceptance remain open. [Scope and evidence](IOS_SEARCH_ROLE_PLUS_SERVING_GLYPH_2026_12_07.md).
+
 # Food entry and portion corrective — 7 December 2026
 
 Baseline f019eb77db2f2d7cade26dcff2c741226c40d7f6. Workflow A. Source delivery only.

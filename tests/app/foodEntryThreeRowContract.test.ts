@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=(p:string)=>readFileSync(p,'utf8');
-test('shared food entry owns three rows, numeric serving glyph and full-width nutrient line',()=>{
+test('shared food entry owns three rows, ConciergeBell serving glyph and full-width nutrient line',()=>{
  const row=src('src/ui/FoodEntryContent.tsx');
  const name=row.indexOf('testID="food-entry-name-row"');
  const portion=row.indexOf('testID="food-entry-portion-row"');
@@ -16,8 +16,9 @@ test('shared food entry owns three rows, numeric serving glyph and full-width nu
  assert.match(src('src/ui/NativeActionMenu.tsx'),/moreActionPlacement:ViewStyle=\{position:'absolute',right:0,top:-9,width:44,height:44\}/);
  assert.match(row,/columnWidth=\{columnWidth\}/);
  assert.equal((fields.match(/<MetricGlyph metric="(weight|serving)" size=\{19\} badge\/>/g)||[]).length,2);
- assert.match(src('src/ui/MetricGlyph.tsx'),/weight:Weight,serving:NumbersGlyph/);
+ assert.match(src('src/ui/MetricGlyph.tsx'),/weight:Weight,serving:ConciergeBell/);
  assert.match(src('src/ui/MetricGlyph.tsx'),/<CircularMetricBadge/);
+ assert.match(src('src/ui/tokens.ts'),/return macroColors\[metric as keyof typeof macroColors\]\?\?\(metric==='streak'\?'#C69B32':colors\.micro\);/);
  assert.match(src('src/ui/NutrientIcons.tsx'),/<CircularMetricBadge color=\{nutrientColors\[metric\]\}/);
  for(const path of ['src/ui/FoodResultContent.tsx','src/ui/MealSection.tsx','src/ui/FoodDetailsContent.tsx']){
   assert.match(src(path),/<FoodEntryContent/);

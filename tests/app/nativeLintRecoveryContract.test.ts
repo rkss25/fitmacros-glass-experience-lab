@@ -30,7 +30,7 @@ test('native navigation retains four content tabs and the non-selecting Plus wit
  assert.doesNotMatch(tabs,/log-food-action|prominent disabled|plus-accent/);
  assert.match(readFileSync('app/(main)/log/index.tsx','utf8'),/return null/);
  assert.match(readFileSync('app/log-entry.tsx','utf8'),/return null/);
- assert.match(tabs,/<NativeTabs.Trigger name="log" disabled accessibilityLabel="Log Food"/);
- assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
+ assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.equal((tabs.match(/<NativeTabs.Trigger name=/g)||[]).length,5); // Four content destinations and one non-selecting action.
 });

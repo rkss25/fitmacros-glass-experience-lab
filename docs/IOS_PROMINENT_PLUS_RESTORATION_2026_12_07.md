@@ -1,3 +1,5 @@
+> **SUPERSEDED IN PART — 07 DEC 2026:** The user subsequently approved the native Search-role Plus trial with the same four content destinations and prevented selection. The earlier neutral/prominent-only instruction is historical. See [latest decision and open gates](IOS_SEARCH_ROLE_PLUS_SERVING_GLYPH_2026_12_07.md).
+
 # 7 December 2026 — Restore native prominent Plus
 
 User-approved order: **Logs | Insights | Library | Outlook** plus one separate trailing neutral Plus. Base: `9a8b96592a2dc5e75aedae54bf46317c9572f344`. The user explicitly approved the proposed restoration and moved Outlook after Library. Restore the native system prominent presentation, not the older full-page logging route or custom detached overlay.

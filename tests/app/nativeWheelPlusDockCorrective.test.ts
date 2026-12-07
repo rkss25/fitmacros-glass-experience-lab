@@ -23,14 +23,14 @@ test('one compact two-column native wheel stays in the same calendar slot (devic
  assert.doesNotMatch(read('src/ui/GoToDateSheet.tsx'),/LayoutAnimation|resizePickerShell/);
 });
 
-test('native prominent Plus preserves system-owned tint and shared destination accent',()=>{
+test('native Search-role Plus preserves system-owned tint and shared destination accent',()=>{
  const native=read('app/(main)/_layout.ios.tsx');
  const palette=read('src/ui/tokens.ts');
  assert.match(palette,/export function accentColorForAppearance\(dark:boolean\)/);
  assert.match(native,/DynamicColorIOS\(\{\s*light:accentColorForAppearance\(false\),dark:accentColorForAppearance\(true\)/);
  assert.match(native,/<NativeTabs tintColor=\{nativeAccent\}/);
- assert.match(native,/<NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food"/);
- assert.match(native,/<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"\/>/);
+ assert.match(native,/<NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food"/);
+ assert.match(native,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(native,/#007AFF|#0A84FF|backgroundColor:.*accent|disableAutomaticSearchActivation/);
 });
 
@@ -38,7 +38,7 @@ test('one native tab visibility owner and stationary safe-area compensated dock'
  const tabs=read('app/(main)/_layout.ios.tsx');
  const shell=read('src/ui/Shell.tsx');
  const content=read('src/ui/LoggingModal.tsx');
- assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|role="search"/);
+ assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|prominent disabled/);
  assert.match(content,/testID="log-food-fixed-modal"/);
  assert.match(content,/nativeScrollBody=\{geometry=>/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);

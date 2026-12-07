@@ -152,10 +152,10 @@ for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.t
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
 assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
-assert.ok(tabs.includes('name="log" prominent disabled accessibilityLabel="Log Food"')&&
+assert.ok(tabs.includes('name="log" role="search" disabled accessibilityLabel="Log Food"')&&
  tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native selection is blocked before Plus opens the modal');
-assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>'));
-assert.doesNotMatch(tabs,/role="search"|role="prominent"|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
+assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'));
+assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
 const logModal=read('src/ui/LoggingModal.tsx');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes('nativeScrollBody={geometry=>')&&

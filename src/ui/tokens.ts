@@ -110,7 +110,7 @@ export const mealColors={
  Breakfast:'#A855F7',Lunch:'#3B82F6',Dinner:'#FF5F8F',Snack:'#14C8B0',
 } as const;
 export function metricColor(metric:string):string{
- return macroColors[metric as keyof typeof macroColors]??(metric==='streak'?'#C69B32':metric==='serving'?'#727278':colors.micro);
+ return macroColors[metric as keyof typeof macroColors]??(metric==='streak'?'#C69B32':colors.micro);
 }
 
 export type MatteSurface='content'|'modal-card'|'modal-sheet'|'floating';

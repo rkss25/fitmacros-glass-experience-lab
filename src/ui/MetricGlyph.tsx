@@ -1,7 +1,6 @@
 import React from 'react';
-import {Atom,Beer,Candy,Carrot,Coffee,Droplet,Layers,Leaf,Pill,Trophy,UtensilsCrossed,Weight} from 'lucide-react-native';
+import {Atom,Beer,Candy,Carrot,Coffee,ConciergeBell,Droplet,Layers,Leaf,Pill,Trophy,UtensilsCrossed,Weight} from 'lucide-react-native';
 import type {WidgetMetric} from '../domain/types';
-import {NumbersGlyph} from './NumbersGlyph';
 import {metricColor} from './tokens';
 import {CircularMetricBadge,nutrientIconComponents} from './NutrientIcons';
 
@@ -14,7 +13,7 @@ const glyphs={
  total_sugars:Candy,added_sugars:Candy,sugar_alcohols:Candy,
  saturated_fat:Droplet,trans_fat:Droplet,monounsaturated_fat:Droplet,
  polyunsaturated_fat:Droplet,cholesterol:Droplet,
- caffeine:Coffee,weight:Weight,serving:NumbersGlyph,entries:UtensilsCrossed,alcohol:Beer,
+ caffeine:Coffee,weight:Weight,serving:ConciergeBell,entries:UtensilsCrossed,alcohol:Beer,
 } as const;
 export function MetricGlyph({metric,size=18,badge=false}:{metric:WidgetMetric|'serving';size?:number;badge?:boolean}){
  const Icon=metric.startsWith('vitamin_')?Pill:

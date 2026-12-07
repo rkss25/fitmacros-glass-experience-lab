@@ -8,7 +8,7 @@ import {accentColorForAppearance} from '../../src/ui/tokens';
 const nativeAccent=DynamicColorIOS({
  light:accentColorForAppearance(false),dark:accentColorForAppearance(true)
 });
-/** Apple owns the four-tab capsule and trailing prominent Plus. SDK 58.0.28
+/** Apple owns the four-tab capsule and trailing native Search-role Plus. SDK 58.0.28
  * emits tabPress for prevented native selection without changing tabs. */
 export default function NativeMainTabLayout(){
  useAppearance();
@@ -30,9 +30,9 @@ export default function NativeMainTabLayout(){
    <NativeTabs.Trigger.Icon src={require('../../assets/nav/file-sliders.png')} renderingMode="template"/>
    <NativeTabs.Trigger.Label>Outlook</NativeTabs.Trigger.Label>
   </NativeTabs.Trigger>
-  <NativeTabs.Trigger name="log" prominent disabled accessibilityLabel="Log Food" testID="today-log-food"
+  <NativeTabs.Trigger name="log" role="search" disabled accessibilityLabel="Log Food" testID="today-log-food"
    listeners={{tabPress:()=>logging.open()}}>
-   <NativeTabs.Trigger.Icon sf="plus" renderingMode="template"/>
+   <NativeTabs.Trigger.Icon sf="plus"/>
    <NativeTabs.Trigger.Label hidden/>
   </NativeTabs.Trigger>
  </NativeTabs>;
