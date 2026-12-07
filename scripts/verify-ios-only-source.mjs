@@ -285,7 +285,7 @@ assert.ok(glassOwnerSource.includes('GlassContainer,GlassView,isGlassEffectAPIAv
  glassOwnerSource.includes('<GlassContainer {...props} spacing={mergeDistance}>')&&
  glassOwnerSource.includes('<View {...props}>{children}</View>'),
  'Native GlassInteractionGroup must use Apple glass availability and reduced-transparency fallback');
-assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={spacing.md} testID="quick-add-dock" style={{flexDirection:\'row\',alignItems:\'flex-end\',')&&
+assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={searchGlassMergeDistance} testID="quick-add-dock" style={{flexDirection:\'row\',alignItems:\'flex-end\',')&&
  quickSearchGlassSource.includes('minHeight:controlSizes.confirmation,gap:spacing.sm}}>')&&
  quickSearchGlassSource.includes('</GlassInteractionGroup>')&&
  quickSearchGlassSource.includes('<GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive')&&

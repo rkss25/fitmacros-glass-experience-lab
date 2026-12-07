@@ -13,7 +13,7 @@ test('Library uses the approved inline grouped empty state under Recently Added'
 
 test('Library create action describes the item, not the current empty search headline',()=>{
  const detail=src('app/library/[category].tsx'),list=src('src/ui/SharedList.tsx');
- assert.match(detail,/const createLabel=kind==='Foods'\?'Create food':kind==='Recipes'\?'Create recipe':'Create meal'/);
+ assert.match(detail,/const createLabel='Create '\+presentation\.singular\.toLowerCase\(\)/);
  assert.match(detail,/createLabel=\{createLabel\}/);
  assert.match(list,/<MatteAction label=\{createLabel\}\s+kind="accent"/);
  assert.doesNotMatch(list,/title\.replace\(\/\^No/);

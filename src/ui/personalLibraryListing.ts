@@ -3,6 +3,7 @@ import {useDemo} from '../data/demo';
 import type {Food} from '../domain/types';
 import type {LibraryCollection} from '../domain/personalLibrary';
 import type {PersonalKind} from './PersonalLibraryEditor';
+export {personalLibraryKindFromSlug} from './personalLibraryCategory';
 
 export const personalLibraryKinds=['Foods','Recipes','Meals'] as const satisfies readonly PersonalKind[];
 export type PersonalLibraryListItem={id:string;kind:PersonalKind;name:string;subtitle:string;updatedAt:number;createdAt?:number};
@@ -17,15 +18,10 @@ export function usePersonalLibraryItems():readonly PersonalLibraryListItem[]{
  const foods=state.userFoods??emptyFoods,collections=state.userCollections??emptyCollections;
  return useMemo(()=>[
   ...foods.map(food=>({id:food.id,kind:'Foods' as const,name:food.name,
-   subtitle:food.subtitle,updatedAt:food.updatedAt??0,createdAt:food.createdAt})),
+   subtitle:food.subtitle==='Your food'?'Your ingredient':food.subtitle==='Custom food'?'Custom ingredient':food.subtitle,updatedAt:food.updatedAt??0,createdAt:food.createdAt})),
   ...collections.map(item=>({id:item.id,kind:(item.kind==='recipe'?'Recipes':'Meals') as PersonalKind,
    name:item.name,subtitle:item.ingredients.length+(item.kind==='meal'?' items':' ingredients'),updatedAt:item.updatedAt,createdAt:item.createdAt}))
  ],[foods,collections]);
-}
-
-export function personalLibraryKindFromSlug(value:string|string[]|undefined):PersonalKind|null{
- if(typeof value!=='string')return null;
- return personalLibraryKinds.find(kind=>kind.toLowerCase()===value.toLowerCase())??null;
 }
 
 /** Real creation date descending. Older records with unknown creation time

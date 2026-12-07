@@ -21,7 +21,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  const page=source('src/ui/PageHeader.tsx');
  const shell=source('src/ui/Shell.tsx');
  assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} stickyHeader=\{progress=><PageHeader/);
- assert.match(detail,/title=\{kind\} onBack=\{back\} backPreviewLabel="Library"/);
+ assert.match(detail,/title=\{presentation\.title\} onBack=\{back\} backPreviewLabel="Library"/);
  assert.match(detail,/actionGroup=\{\{sortOptions,onCreate:create\}\}/);
  assert.match(page,/<NativeAdaptiveHeader fixedHostWidth=\{false\}/);
  assert.match(page,/onAction=\{id=>\{if\(id==='plus'\)actionGroup.onCreate\(\);\}\}/);
@@ -48,7 +48,7 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onSaveCollection=\{saveUserCollection\}/);
  assert.match(host,/onDeleteFood=\{deleteUserFood\}/);
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
- assert.match(detail,/title=\{normalized\?'No Matching '\+kind:'No '\+kind\}/);
+ assert.match(detail,/title=\{normalized\?'No Matching '\+presentation\.title:'No '\+presentation\.title\}/);
  assert.match(detail,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.match(detail,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
 });
@@ -82,4 +82,18 @@ test('FloatingModal and FixedModal consume centrally owned role-specific timing'
  assert.match(motion,/fixed:\{enterMs:280,exitMs:230\}/);
  assert.match(motion,/ios:\{enterY:6,enterScale:1,enterMs:145,exitY:6,exitScale:1,exitMs:105/);
  assert.match(modal,/onDismiss=\{Platform.OS==='ios'\?reportDismiss:undefined\}/);
+});
+
+test('Library category search is a single bottom dock and empty content centers in the remaining section',()=>{
+ const page=source('app/library/[category].tsx');
+ const header=page.indexOf('<PageHeader'),body=page.indexOf('testID="library-category-content"'),dock=page.indexOf('testID="library-category-bottom-search"');
+ assert.ok(header>=0&&header<body&&body<dock);
+ assert.equal((page.match(/<SearchField /g)||[]).length,1);
+ assert.match(page,/<KeyboardAvoidingView behavior=\{native\?'padding':undefined\} style=\{\{flex:1\}\}>/);
+ assert.match(page,/testID="library-category-content" style=\{\{flex:1\}\}/);
+ assert.match(page,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
+ assert.match(page,/paddingTop:spacing\.sm,paddingBottom:taskDockKeyboardGap/);
+ assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
+ assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);
+ assert.doesNotMatch(page.slice(dock,page.indexOf('</KeyboardAvoidingView>')),/backgroundColor|position:'absolute'|<GlassSurface/);
 });

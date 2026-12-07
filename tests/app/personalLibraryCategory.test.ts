@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {selectPersonalLibraryCategory} from '../../src/ui/personalLibraryCategory';
+import {personalLibraryPresentation,personalLibraryKindFromSlug,selectPersonalLibraryCategory} from '../../src/ui/personalLibraryCategory';
 import type {PersonalLibraryListItem} from '../../src/ui/personalLibraryListing';
 
 const items:PersonalLibraryListItem[]=[
@@ -20,4 +20,17 @@ test('Library category sorts by recent edits or either name direction without mu
  assert.deepEqual(selectPersonalLibraryCategory(items,'Foods','','name-asc').map(x=>x.id),['p1','p3','p2']);
  assert.deepEqual(selectPersonalLibraryCategory(items,'Foods','','name-desc').map(x=>x.id),['p2','p3','p1']);
  assert.deepEqual(items.map(x=>x.id),original);
+});
+
+test('canonical Library labels and new slugs keep legacy category identities and links',()=>{
+ assert.deepEqual(Object.values(personalLibraryPresentation).map(item=>item.title),['Ingredients','Dishes','Meals']);
+ assert.equal(personalLibraryPresentation.Foods.singular,'Ingredient');
+ assert.equal(personalLibraryPresentation.Recipes.singular,'Dish');
+ for(const [slug,kind] of [['ingredients','Foods'],['foods','Foods'],['dishes','Recipes'],['recipes','Recipes'],['meals','Meals'],['DISHES','Recipes']] as const)
+  assert.equal(personalLibraryKindFromSlug(slug),kind);
+ assert.equal(personalLibraryKindFromSlug('unknown'),null);
+ assert.equal(personalLibraryKindFromSlug(['ingredients']),null);
+ assert.equal(personalLibraryKindFromSlug(undefined),null);
+ assert.deepEqual(selectPersonalLibraryCategory(items,personalLibraryKindFromSlug('ingredients')!,'app','recent').map(item=>item.id),['p1']);
+ assert.deepEqual(selectPersonalLibraryCategory(items,personalLibraryKindFromSlug('dishes')!,'app','recent').map(item=>item.id),['r1']);
 });

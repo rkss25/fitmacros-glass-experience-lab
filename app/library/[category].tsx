@@ -1,18 +1,19 @@
 import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
-import {Platform,View} from 'react-native';
+import {KeyboardAvoidingView,Platform,View} from 'react-native';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';
 import {SearchField} from '../../src/ui/SearchField';
 import {useAppearance} from '../../src/ui/appearance';
 import {usePersonalLibraryItems,personalLibraryKindFromSlug} from '../../src/ui/personalLibraryListing';
-import {selectPersonalLibraryCategory,type PersonalLibrarySort} from '../../src/ui/personalLibraryCategory';
+import {personalLibraryPresentation,selectPersonalLibraryCategory,type PersonalLibrarySort} from '../../src/ui/personalLibraryCategory';
 import {PersonalLibraryEditorHost} from '../../src/ui/PersonalLibraryEditorHost';
 import type {PersonalSelection} from '../../src/ui/PersonalLibraryEditor';
 import {ListEmptyState,ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {spacing} from '../../src/ui/tokens';
+import {taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
 
 /** Category pages reuse the same native secondary header, local search field,
  * grouped glass actions and Apple page-list owner as the rest of the Library.
@@ -28,11 +29,12 @@ export default function LibraryCategoryPage(){
  const [order,setOrder]=useState<PersonalLibrarySort>('recent');
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
  if(!kind)return <Redirect href="/library"/>;
+ const presentation=personalLibraryPresentation[kind];
  const normalized=query.trim().toLocaleLowerCase();
  const categoryItems=selectPersonalLibraryCategory(items,kind,query,order);
  const back=()=>{if(router.canGoBack())router.back();else router.replace('/library');};
  const create=()=>setEditing({kind});
- const createLabel=kind==='Foods'?'Create food':kind==='Recipes'?'Create recipe':'Create meal';
+ const createLabel='Create '+presentation.singular.toLowerCase();
  const native=Platform.OS==='ios';
  const sortOptions=[
   {label:'Recently Updated',onPress:()=>setOrder('recent')},
@@ -40,23 +42,22 @@ export default function LibraryCategoryPage(){
   {label:'Name Z–A',onPress:()=>setOrder('name-desc')}
  ];
  const emptyState=<ListEmptyState
-  title={normalized?'No Matching '+kind:'No '+kind}
+  title={normalized?'No Matching '+presentation.title:'No '+presentation.title}
   Icon={kind==='Foods'?Apple:kind==='Recipes'?CookingPot:UtensilsCrossed}
-  description={normalized?'Try another search or clear the search field.':
-   kind==='Foods'?'Foods saved to your library will appear here.':
-   kind==='Recipes'?'Your saved recipes will appear here.':'Your saved meals will appear here.'}
+  description={normalized?'Try another search or clear the search field.':presentation.emptyDescription}
   onCreate={create} createLabel={createLabel}/>;
  const nativeRows=categoryItems.map(item=>({
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})
  }));
  return <Shell active="/library" scrollContent={!native} stickyHeader={progress=><PageHeader
-  title={kind} onBack={back} backPreviewLabel="Library" progress={progress}
+  title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
   actionGroup={{sortOptions,onCreate:create}}/>}>
-  <View style={{paddingHorizontal:native?spacing.screen:0,marginBottom:spacing.sm}}>
-   <SearchField presentation="glass" value={query} onChangeText={setQuery}
-    placeholder={'Search '+kind} label={'Search '+kind} testID="library-category-search"/>
-  </View>
+  {/* Secondary Stack screen, not the Log Food native sheet: one keyboard
+      avoider resizes the list and its bottom search together. Shell already
+      reserves the home-indicator inset. No second scroll or glass surface. */}
+  <KeyboardAvoidingView behavior={native?'padding':undefined} style={{flex:1}}>
+  <View testID="library-category-content" style={{flex:1}}>
   {categoryItems.length?(native?
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
    <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
@@ -70,6 +71,13 @@ export default function LibraryCategoryPage(){
     style={{flex:1,justifyContent:'center',paddingHorizontal:native?spacing.screen:0}}>
     {emptyState}
    </View>}
+  </View>
+  <View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0,
+   paddingTop:spacing.sm,paddingBottom:taskDockKeyboardGap}}>
+   <SearchField presentation="glass" value={query} onChangeText={setQuery}
+    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"/>
+  </View>
+  </KeyboardAvoidingView>
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>
  </Shell>;
 }

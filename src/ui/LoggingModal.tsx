@@ -25,7 +25,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
+import {searchGlassMergeDistance,quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -466,7 +466,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
       // inset becomes zero and the dock fills the standard page gutter.
       paddingHorizontal:taskDockExtraSideInset(inputFocused||browseScreen==='search')
      }}>
-     <GlassInteractionGroup spacing={spacing.md} testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
+     <GlassInteractionGroup spacing={searchGlassMergeDistance} testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
       {/* One genuine glass shell and ONE persistent TextInput. When compact
            text no longer fits beside Plus and Ask/Mic, it becomes a full-width

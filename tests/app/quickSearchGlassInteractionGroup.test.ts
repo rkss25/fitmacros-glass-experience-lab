@@ -4,14 +4,14 @@ import {readFileSync} from 'node:fs';
 
 const read=(path:string)=>readFileSync(path,'utf8');
 
-test('Quick Search alone groups its two unchanged native glass controls for optical merging',()=>{
+test('Quick Search groups its two unchanged native glass controls for optical merging',()=>{
  const log=read('src/ui/LoggingModal.tsx');
  const glass=read('src/ui/GlassSurface.tsx');
  const action=read('src/ui/SystemGlassAction.tsx');
  assert.match(glass,/import \{GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable\} from 'expo-glass-effect'/);
  assert.match(glass,/export function GlassInteractionGroup\(\{spacing:mergeDistance,children,\.\.\.props\}:/);
  assert.match(glass,/return canNativeGlass&&!reduced\?\s*<GlassContainer \{\.\.\.props\} spacing=\{mergeDistance\}>\{children\}<\/GlassContainer>:\s*<View \{\.\.\.props\}>\{children\}<\/View>/);
- assert.match(log,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock"/);
+ assert.match(log,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="quick-add-dock"/);
  assert.equal((log.match(/<GlassInteractionGroup /g)||[]).length,1);
  assert.equal((log.match(/<\/GlassInteractionGroup>/g)||[]).length,1);
  assert.match(log,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
@@ -24,8 +24,8 @@ test('glass grouping does not change Quick Search sizing, spacing, button action
  const log=read('src/ui/LoggingModal.tsx');
  const glass=read('src/ui/GlassSurface.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
- const region=log.slice(log.indexOf('<GlassInteractionGroup spacing={spacing.md}'),log.indexOf('</GlassInteractionGroup>')+'</GlassInteractionGroup>'.length);
- assert.match(region,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}>/);
+ const region=log.slice(log.indexOf('<GlassInteractionGroup spacing={searchGlassMergeDistance}'),log.indexOf('</GlassInteractionGroup>')+'</GlassInteractionGroup>'.length);
+ assert.match(region,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}>/);
  assert.match(region,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
  assert.match(region,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
  assert.match(region,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
@@ -50,4 +50,14 @@ test('native GlassContainer is reduced-transparency aware and has plain View fal
  assert.match(group,/<GlassContainer \{\.\.\.props\} spacing=\{mergeDistance\}>/);
  assert.match(group,/<View \{\.\.\.props\}>\{children\}<\/View>/);
  assert.doesNotMatch(group,/padding|margin|gap|height:|width:|borderRadius|opacity|zIndex/);
+});
+
+test('Search dock families use one reduced native merge distance without changing the physical gap',()=>{
+ const geometry=read('src/ui/taskDockGeometry.ts'),tokens=read('src/ui/tokens.ts');
+ const field=read('src/ui/SearchField.tsx');
+ assert.match(geometry,/export const searchGlassMergeDistance=spacing\.xs/);
+ assert.match(tokens,/export const spacing=\{hair:2,xs:4,sm:8,/);
+ assert.match(field,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="library-search-glass-group"/);
+ assert.match(field,/controlSizes\.confirmation\+spacing\.sm/);
+ assert.match(field,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
 });

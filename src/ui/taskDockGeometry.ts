@@ -25,6 +25,9 @@ export const quickSearchEditorMetrics={
  expandedHorizontalInset:spacing.md,
  expandedActionGap:spacing.sm
 } as const;
+/** Native glass proximity is separate from the 8pt physical control gap.
+ * Keep search controls individually rounded at rest; retain native morphing. */
+export const searchGlassMergeDistance=spacing.xs;
 export const quickSearchLeadingActionWidth=44;
 export const quickSearchComposerInset=4;
 export function quickSearchCompactTextWidth(composerWidth:number,trailingWidth:number):number{

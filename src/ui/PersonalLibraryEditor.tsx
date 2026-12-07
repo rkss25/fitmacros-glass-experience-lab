@@ -16,6 +16,7 @@ import {useDurableAction} from './useDurableAction';
 import {FlatIconAction} from './FlatIconAction';
 import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
+import {personalLibraryPresentation} from './personalLibraryCategory';
 
 export type PersonalKind='Foods'|'Recipes'|'Meals';
 export type PersonalSelection={kind:PersonalKind;id?:string};
@@ -32,6 +33,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  onDeleteFood,onDeleteCollection}:Props){
  useAppearance();
  const {kind,id}=selection,isFood=kind==='Foods',type=kind==='Recipes'?'recipe':'meal';
+ const presentation=personalLibraryPresentation[kind];
  const currentFood=id&&isFood?foods.find(food=>food.id===id):undefined;
  const currentCollection=id&&!isFood?collections.find(item=>item.id===id):undefined;
  const [name,setName]=useState(currentFood?.name??currentCollection?.name??'');
@@ -122,7 +124,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   });
  };
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete}
-  title={(id?'Edit ':'Create ')+(isFood?'Food':kind==='Recipes'?'Recipe':'Meal')}
+  title={(id?'Edit ':'Create ')+presentation.singular}
   onClose={()=>{if(!action.isPending())onClose();}}
   onConfirm={searching||deleting?undefined:save} confirmDisabled={!canSave||action.pending} dismissDisabled={action.pending}
   dirty={dirty}
@@ -142,8 +144,8 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    </MatteAction>
    <View style={{backgroundColor:searchFieldFill,borderRadius:18,paddingHorizontal:12,flexDirection:'row',alignItems:'center',gap:8}}>
     <Search size={20} color={colors.muted}/>
-    <TextInput testID="library-ingredient-search" accessibilityLabel="Search ingredients"
-     placeholder={type==='meal'?'Find recipes or foods':'Find an ingredient'} placeholderTextColor={colors.muted}
+    <TextInput testID="library-ingredient-search" accessibilityLabel={type==='meal'?'Search dishes and ingredients':'Search ingredients'}
+     placeholder={type==='meal'?'Find dishes or ingredients':'Find an ingredient'} placeholderTextColor={colors.muted}
      value={query} onChangeText={setQuery} autoCapitalize="none"
      style={{flex:1,height:52,fontSize:16,color:colors.ink}}/>
     {query!==''&&<FlatIconAction label="Clear ingredient search" onPress={()=>setQuery('')}
@@ -151,7 +153,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    </View>
    <View style={{...fixedModalCardSurface,borderRadius:radii.innerCard,paddingHorizontal:14}}>
     {results.slice(0,30).map((food,i)=><MatteAction kind="row" surface="modal-card" feedback="darken"
-     key={food.id} label={'Add '+(food.source==='Personal recipe'?'recipe ':'ingredient ')+food.name} testID={'ingredient-result-'+food.id}
+     key={food.id} label={'Add '+((food.source==='Personal recipe'||(food as CatalogFood).catalogKind==='recipe')?'dish ':'ingredient ')+food.name} testID={'ingredient-result-'+food.id}
      onPress={()=>{
       const grams=measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl);
       if(!Number.isFinite(grams)||grams<=0){setError('This item needs a verified serving mass.');return;}
@@ -165,10 +167,10 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
       <Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>{food.subtitle}</Text></View>
      <Plus size={20} color={colors.accent}/>
     </MatteAction>)}
-    {!results.length&&<Text style={{padding:16,color:colors.muted}}>No matching ingredients.</Text>}
+    {!results.length&&<Text style={{padding:16,color:colors.muted,textAlign:'center'}}>{type==='meal'?'No matching dishes or ingredients.':'No matching ingredients.'}</Text>}
    </View>
   </View>:<View style={{gap:spacing.md}}>
-   <Field label={isFood?'Food name':type==='recipe'?'Recipe name':'Meal name'} value={name}
+   <Field label={presentation.singular+' name'} value={name}
     onChangeText={setName} placeholder={isFood?'e.g. Homemade granola':type==='recipe'?'e.g. Scrambled eggs':'e.g. Breakfast plate'}/>
    {isFood?<View style={{...fixedModalCardSurface,borderRadius:radii.innerCard,padding:spacing.md,gap:spacing.md}}>
     <Field label="Serving weight (g)" value={grams} onChangeText={setGrams} keyboardType="decimal-pad"/>
@@ -178,20 +180,20 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     <Text style={{fontSize:12,color:colors.muted,lineHeight:18}}>Leave unknown nutrients blank. Values are entered for the serving weight above and stored per 100 g.</Text>
    </View>:<>
     <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-     <Text style={{color:colors.ink,fontSize:16,fontWeight:'600'}}>{type==='meal'?'Recipes & Foods':'Ingredients'}</Text>
-     <MatteAction label={type==='meal'?'Search and add recipes or foods':'Search and add ingredients'} immediate onPress={()=>{setSearching(true);setError('');}}
+     <Text style={{color:colors.ink,fontSize:16,fontWeight:'600'}}>{type==='meal'?'Dishes & Ingredients':'Ingredients'}</Text>
+     <MatteAction label={type==='meal'?'Search and add dishes or ingredients':'Search and add ingredients'} immediate onPress={()=>{setSearching(true);setError('');}}
       testID="library-add-ingredient" style={{minHeight:44,paddingHorizontal:14,borderRadius:22,
        flexDirection:'row',alignItems:'center',gap:6,backgroundColor:colors.paper}}>
-      <Plus size={18} color={colors.accent}/><Text style={{color:colors.accent,fontWeight:'600'}}>{type==='meal'?'Add Recipe or Food':'Add Ingredient'}</Text>
+      <Plus size={18} color={colors.accent}/><Text style={{color:colors.accent,fontWeight:'600'}}>{type==='meal'?'Add Dish or Ingredient':'Add Ingredient'}</Text>
      </MatteAction>
     </View>
     <View style={{...fixedModalCardSurface,padding:spacing.md,borderRadius:20,gap:12}}>
-     {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>{type==='meal'?'Add recipes and individual foods to build a meal.':'Search ingredients and adjust each amount to match your recipe.'}</Text>}
+     {parts.length===0&&<Text style={{fontSize:14,color:colors.muted}}>{type==='meal'?'Add dishes and individual ingredients to build a meal.':'Search ingredients and adjust each amount to match your dish.'}</Text>}
      {parts.map((part,index)=>{
       const ingredient=sources.find(food=>food.id===(part.recipeId??part.foodId));
       return <View key={(part.recipeId??part.foodId)+'-'+index} style={{flexDirection:'row',alignItems:'center',gap:9,minHeight:54}}>
        <View style={{flex:1}}><Text numberOfLines={2} style={{fontSize:14,color:colors.ink,fontWeight:'600'}}>{ingredient?.name??'Missing ingredient'}</Text>
-        <Text style={{fontSize:12,color:colors.muted}}>{part.recipeId?'Recipe portion (g)':'Weight (g)'}</Text></View>
+        <Text style={{fontSize:12,color:colors.muted}}>{part.recipeId?'Dish portion (g)':'Weight (g)'}</Text></View>
        <TextInput accessibilityLabel={'Weight for '+(ingredient?.name??'ingredient')}
         keyboardType="decimal-pad" value={weightInputs[index]??String(part.grams)}
         onChangeText={value=>{
@@ -217,7 +219,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
    {id&&<MatteAction kind="confirmation" feedback="lighten" label={'Delete '+name}
     onPress={()=>setDeleting(true)} style={{minHeight:46,alignSelf:'flex-start',paddingHorizontal:14,borderRadius:22,
     flexDirection:'row',alignItems:'center',gap:7}}>
-    <Trash2 size={18} color={colors.danger}/><Text style={{color:colors.danger,fontWeight:'600'}}>Delete {isFood?'Food':kind==='Recipes'?'Recipe':'Meal'}</Text>
+    <Trash2 size={18} color={colors.danger}/><Text style={{color:colors.danger,fontWeight:'600'}}>Delete {presentation.singular}</Text>
    </MatteAction>}
   </View>}
   </View>
