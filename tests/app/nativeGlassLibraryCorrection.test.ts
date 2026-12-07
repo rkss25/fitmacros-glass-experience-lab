@@ -78,6 +78,9 @@ test('Library home uses Logs shared scrolling; native grouped List remains on se
  const settings=src('app/settings-hub.tsx');
  assert.match(field,/borderRadius:controlSizes\.field\/2/);
  assert.match(field,/minHeight:controlSizes\.field/);
+ assert.match(field,/height:quickSearchInputMinHeight,alignSelf:'center',paddingVertical:0/);
+ assert.match(field,/lineHeight:quickSearchEditorMetrics\.lineHeight/);
+ assert.match(category,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
  assert.match(category,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
  assert.match(category,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.doesNotMatch(empty,/minHeight:390/);

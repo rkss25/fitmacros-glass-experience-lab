@@ -6,7 +6,7 @@ import {GlassControl} from './GlassSurface';
 import {MatteAction} from './MatteAction';
 import {colors,spacing} from './tokens';
 import {HeaderActionGlyph,ConfirmActionGlyph} from './HeaderActionGlyph';
-import {HEADER_ACTION_SIZE,MAIN_SCREEN_HEADER_HEIGHT} from './headerMaterialMath';
+import {HEADER_ACTION_SIZE,MAIN_SCREEN_HEADER_HEIGHT,SECONDARY_SCREEN_HEADER_HEIGHT} from './headerMaterialMath';
 
 /** Secondary-page title chrome; sticky placement and graduated blur owned by Shell. */
 export function PageHeader({title,onBack,progress=0,action,actionGroup,backPreviewLabel,mainShellChrome=false}:{
@@ -21,7 +21,7 @@ export function PageHeader({title,onBack,progress=0,action,actionGroup,backPrevi
 }){
  const p=Math.max(0,Math.min(1,progress));
  return <View testID="secondary-page-header"
-  style={{height:mainShellChrome?MAIN_SCREEN_HEADER_HEIGHT:62,
+  style={{height:mainShellChrome?MAIN_SCREEN_HEADER_HEIGHT:SECONDARY_SCREEN_HEADER_HEIGHT,
    flexDirection:'row',alignItems:'center',justifyContent:'space-between',
    transform:mainShellChrome&&Platform.OS==='ios'?[{translateY:-6}]:undefined}}>
   <GlassControl label="Back to previous screen" holdLabel={backPreviewLabel} onPress={onBack} style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}>

@@ -7,7 +7,7 @@ import {SystemGlassAction} from './SystemGlassAction';
 import {useReducedMotion} from './motionPreference';
 import {motion} from './interactionMotion';
 import {colors,controlSizes,searchFieldFill,radii,spacing} from './tokens';
-import {quickSearchEditorMetrics,searchGlassMergeDistance} from './taskDockGeometry';
+import {quickSearchEditorMetrics,quickSearchInputMinHeight,searchGlassMergeDistance} from './taskDockGeometry';
 
 /** Canonical local-query field. Library uses compact glass; legacy direct
  * food search keeps its ordinary field. Query ownership stays with callers. */
@@ -38,8 +38,11 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
  const input=<TextInput ref={inputRef} accessibilityLabel={label} testID={testID} value={value}
   onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={colors.muted}
   onFocus={glass?()=>setActivated(true):undefined} autoCapitalize="none" returnKeyType="search"
-  style={{minHeight:glass?controlSizes.confirmation:52,flex:1,minWidth:0,color:colors.ink,
-   fontSize:glass?quickSearchEditorMetrics.fontSize:16,...(glass?{paddingVertical:0}:{})}}/>;
+  hitSlop={glass?{top:(controlSizes.confirmation-quickSearchInputMinHeight)/2,bottom:(controlSizes.confirmation-quickSearchInputMinHeight)/2}:undefined}
+  style={{flex:1,minWidth:0,color:colors.ink,
+   fontSize:glass?quickSearchEditorMetrics.fontSize:16,
+   ...(glass?{height:quickSearchInputMinHeight,alignSelf:'center',paddingVertical:0,
+    lineHeight:quickSearchEditorMetrics.lineHeight}:{minHeight:52})}}/>;
  if(glass)return <GlassInteractionGroup spacing={searchGlassMergeDistance} testID="library-search-glass-group"
   style={{width:'100%',flexDirection:'row',alignItems:'center',minHeight:controlSizes.confirmation}}>
   <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive

@@ -403,10 +403,12 @@ export function ScreenHeader({route,title,actions=[],onEdit,onClose,shareText,su
   {actions.length>0&&<View pointerEvents="none" style={{width:headerPillWidth(actions.length),height:HEADER_ACTION_PILL_HEIGHT}}/>}
  </View>;
 }
-export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false,nativeScrollUnderHeader=false}:{
+export function Shell({active,children,stickyHeader,scrollContent=true,fullScreenTask=false,nativeScrollUnderHeader=false,headerRowHeight=MAIN_SCREEN_HEADER_HEIGHT}:{
  active:string;children:React.ReactNode;
  stickyHeader?:React.ReactNode|((progress:number,dateProgress:number)=>React.ReactNode);
  scrollContent?:boolean;fullScreenTask?:boolean;
+ /** The sticky header's actual row height, not an assumed main-screen height. */
+ headerRowHeight?:number;
  /** Only for screens whose native List scrolls the COMPLETE content body.
   * Secondary pages with separate fixed search fields retain their existing
   * viewport until those fields become part of the same scroll owner.
@@ -434,7 +436,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
   setScrollY(previous=>previous===next?previous:next);
   if(Platform.OS==='ios')setNativeHeaderScroll?.(active,next/170);
  },[hasHeader,active,setNativeHeaderScroll]);
- const headerBottom=Math.max(insets.top,8)+MAIN_SCREEN_HEADER_HEIGHT;
+ const headerBottom=Math.max(insets.top,8)+headerRowHeight;
  // Logs/Insights keep their approved ordinary ScrollView content inset.
  // A native List or full-screen task instead fills the entire viewport:
  // its FIRST scrollable section owns the header clearance, so content

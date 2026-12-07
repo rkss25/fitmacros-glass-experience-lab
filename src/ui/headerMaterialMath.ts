@@ -2,6 +2,8 @@ import {useSyncExternalStore} from 'react';
 
 /** Shared vertical geometry for major-screen chrome on every platform. */
 export const MAIN_SCREEN_HEADER_HEIGHT=74;
+/** Compact secondary-page header; its visible row and content reserve agree. */
+export const SECONDARY_SCREEN_HEADER_HEIGHT=62;
 export const HEADER_ACTION_PILL_HEIGHT=44;
 /** Shared icon and slot anatomy for main and secondary headers.
  * The native capsule renders with SwiftUI and fixed page actions render with

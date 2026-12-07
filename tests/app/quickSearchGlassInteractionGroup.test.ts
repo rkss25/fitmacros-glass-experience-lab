@@ -59,5 +59,6 @@ test('Search dock families use one reduced native merge distance without changin
  assert.match(tokens,/export const spacing=\{hair:2,xs:4,sm:8,/);
  assert.match(field,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="library-search-glass-group"/);
  assert.match(field,/controlSizes\.confirmation\+spacing\.sm/);
+ assert.match(field,/height:quickSearchInputMinHeight,alignSelf:'center',paddingVertical:0/);
  assert.match(field,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
 });

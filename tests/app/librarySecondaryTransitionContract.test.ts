@@ -20,7 +20,7 @@ test('all Library detail pages reuse the Profile secondary-page chrome without t
  const detail=source('app/library/[category].tsx');
  const page=source('src/ui/PageHeader.tsx');
  const shell=source('src/ui/Shell.tsx');
- assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} stickyHeader=\{progress=><PageHeader/);
+ assert.match(detail,/<Shell active="\/library" scrollContent=\{!native\} headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\} stickyHeader=\{progress=><PageHeader/);
  assert.match(detail,/title=\{presentation\.title\} onBack=\{back\} backPreviewLabel="Library"/);
  assert.match(detail,/actionGroup=\{\{sortOptions,onCreate:create\}\}/);
  assert.match(page,/<NativeAdaptiveHeader fixedHostWidth=\{false\}/);
@@ -89,6 +89,7 @@ test('Library category search is a single bottom dock and empty content centers 
  const header=page.indexOf('<PageHeader'),body=page.indexOf('testID="library-category-content"'),dock=page.indexOf('testID="library-category-bottom-search"');
  assert.ok(header>=0&&header<body&&body<dock);
  assert.equal((page.match(/<SearchField /g)||[]).length,1);
+ assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
  assert.match(page,/<KeyboardAvoidingView behavior=\{native\?'padding':undefined\} style=\{\{flex:1\}\}>/);
  assert.match(page,/testID="library-category-content" style=\{\{flex:1\}\}/);
  assert.match(page,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
@@ -96,4 +97,12 @@ test('Library category search is a single bottom dock and empty content centers 
  assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
  assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);
  assert.doesNotMatch(page.slice(dock,page.indexOf('</KeyboardAvoidingView>')),/backgroundColor|position:'absolute'|<GlassSurface/);
+});
+
+test('secondary header and Library content reserve share actual row height',()=>{
+ const shell=source('src/ui/Shell.tsx'),header=source('src/ui/PageHeader.tsx'),geometry=source('src/ui/headerMaterialMath.ts');
+ assert.match(geometry,/export const SECONDARY_SCREEN_HEADER_HEIGHT=62/);
+ assert.match(header,/height:mainShellChrome\?MAIN_SCREEN_HEADER_HEIGHT:SECONDARY_SCREEN_HEADER_HEIGHT/);
+ assert.match(shell,/headerRowHeight=MAIN_SCREEN_HEADER_HEIGHT/);
+ assert.match(shell,/const headerBottom=Math.max\(insets.top,8\)\+headerRowHeight/);
 });

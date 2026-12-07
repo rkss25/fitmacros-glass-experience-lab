@@ -14,6 +14,7 @@ import {ListEmptyState,ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {spacing} from '../../src/ui/tokens';
 import {taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
+import {SECONDARY_SCREEN_HEADER_HEIGHT} from '../../src/ui/headerMaterialMath';
 
 /** Category pages reuse the same native secondary header, local search field,
  * grouped glass actions and Apple page-list owner as the rest of the Library.
@@ -50,7 +51,7 @@ export default function LibraryCategoryPage(){
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})
  }));
- return <Shell active="/library" scrollContent={!native} stickyHeader={progress=><PageHeader
+ return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} stickyHeader={progress=><PageHeader
   title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
   actionGroup={{sortOptions,onCreate:create}}/>}>
   {/* Secondary Stack screen, not the Log Food native sheet: one keyboard
@@ -58,6 +59,8 @@ export default function LibraryCategoryPage(){
       reserves the home-indicator inset. No second scroll or glass surface. */}
   <KeyboardAvoidingView behavior={native?'padding':undefined} style={{flex:1}}>
   <View testID="library-category-content" style={{flex:1}}>
+  {/* Center the entire empty composition in this actual list viewport, not
+      the window or the header/search controls. Shell uses the real row height. */}
   {categoryItems.length?(native?
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
    <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
