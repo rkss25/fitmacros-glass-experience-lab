@@ -3,11 +3,12 @@ import {Animated,Easing,Keyboard,TextInput,View} from 'react-native';
 import {Search,X} from 'lucide-react-native';
 import {FlatIconAction} from './FlatIconAction';
 import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
+import {GlassSearchInput} from './GlassSearchInput';
 import {SystemGlassAction} from './SystemGlassAction';
 import {useReducedMotion} from './motionPreference';
 import {motion} from './interactionMotion';
 import {colors,controlSizes,searchFieldFill,radii,spacing} from './tokens';
-import {quickSearchEditorMetrics,quickSearchInputMinHeight,searchGlassMergeDistance} from './taskDockGeometry';
+import {quickSearchComposerInset,quickSearchEditorMetrics,quickSearchInputMinHeight,quickSearchLeadingActionWidth,searchGlassMergeDistance} from './taskDockGeometry';
 
 /** Canonical local-query field. Library uses compact glass; legacy direct
  * food search keeps its ordinary field. Query ownership stays with callers. */
@@ -35,21 +36,27 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
  const close=()=>{
   inputRef.current?.blur();Keyboard.dismiss();onChangeText('');setActivated(false);
  };
- const input=<TextInput ref={inputRef} accessibilityLabel={label} testID={testID} value={value}
-  onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={colors.muted}
-  onFocus={glass?()=>setActivated(true):undefined} autoCapitalize="none" returnKeyType="search"
-  hitSlop={glass?{top:(controlSizes.confirmation-quickSearchInputMinHeight)/2,bottom:(controlSizes.confirmation-quickSearchInputMinHeight)/2}:undefined}
-  style={{flex:1,minWidth:0,color:colors.ink,
-   fontSize:glass?quickSearchEditorMetrics.fontSize:16,
-   ...(glass?{height:quickSearchInputMinHeight,alignSelf:'center',paddingVertical:0,
-    lineHeight:quickSearchEditorMetrics.lineHeight}:{minHeight:52})}}/>;
  if(glass)return <GlassInteractionGroup spacing={searchGlassMergeDistance} testID="library-search-glass-group"
   style={{width:'100%',flexDirection:'row',alignItems:'center',minHeight:controlSizes.confirmation}}>
   <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
-   style={{flex:1,minWidth:0,minHeight:controlSizes.confirmation,paddingHorizontal:spacing.md,
-    flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-   <Search size={20} color={colors.muted}/>
-   {input}
+   style={{flex:1,minWidth:0,minHeight:controlSizes.confirmation,
+    borderRadius:controlSizes.confirmation/2,paddingHorizontal:quickSearchComposerInset,
+    justifyContent:'center',paddingTop:quickSearchEditorMetrics.compactVerticalInset,
+    paddingBottom:quickSearchEditorMetrics.compactVerticalInset}}>
+   <GlassSearchInput ref={inputRef} accessibilityLabel={label} testID={testID} value={value}
+    onChangeText={text=>onChangeText(text.replace(/[\r\n]+/g,' '))} placeholder={placeholder}
+    onFocus={()=>setActivated(true)} scrollEnabled
+    hitSlop={{top:(controlSizes.confirmation-quickSearchInputMinHeight)/2,
+     bottom:(controlSizes.confirmation-quickSearchInputMinHeight)/2}}
+    style={{height:quickSearchInputMinHeight,
+     paddingLeft:quickSearchLeadingActionWidth+quickSearchComposerInset,
+     paddingRight:spacing.md}}/>
+   <View pointerEvents="none" accessible={false} accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants"
+    style={{position:'absolute',left:quickSearchComposerInset,bottom:quickSearchEditorMetrics.compactVerticalInset,
+     width:quickSearchLeadingActionWidth,height:quickSearchLeadingActionWidth,alignItems:'center',justifyContent:'center'}}>
+    <Search size={20} color={colors.muted}/>
+   </View>
   </GlassSurface>
   <Animated.View pointerEvents={active?'auto':'none'} accessibilityElementsHidden={!active}
    importantForAccessibility={active?'auto':'no-hide-descendants'}
@@ -61,7 +68,10 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
  return <View style={{backgroundColor:searchFieldFill,borderRadius:controlSizes.field/2,
   paddingHorizontal:12,minHeight:controlSizes.field,flexDirection:'row',alignItems:'center',gap:9}}>
   <Search size={20} color={colors.muted}/>
-  {input}
+  <TextInput ref={inputRef} accessibilityLabel={label} testID={testID} value={value}
+   onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={colors.muted}
+   autoCapitalize="none" returnKeyType="search"
+   style={{minHeight:52,flex:1,minWidth:0,color:colors.ink,fontSize:16}}/>
   {value.length>0?<FlatIconAction label="Clear search" onPress={()=>onChangeText('')}
    style={{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:radii.button}}>
    <X color={colors.muted} size={19}/>

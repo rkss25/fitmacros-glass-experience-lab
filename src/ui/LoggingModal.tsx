@@ -1,5 +1,5 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,TextInput,View} from 'react-native';
+import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,View} from 'react-native';
 import {Mic,Plus,ScanBarcode,Search,Sparkles,X} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
@@ -23,6 +23,7 @@ import {VoiceRecorderModal} from './VoiceRecorderModal';
 import {FixedModal,type NativeFixedScrollBody} from './ModalPresentation';
 import {SystemGlassAction} from './SystemGlassAction';
 import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
+import {GlassSearchInput} from './GlassSearchInput';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
 import {searchGlassMergeDistance,quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
@@ -511,21 +512,17 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
           {query.endsWith('\n')?query+'\u200b':query}
          </Text>
         </View>:null}
-       <TextInput testID="food-quick-search-input"
+       <GlassSearchInput testID="food-quick-search-input"
         accessibilityLabel="Search or Ask food" placeholder="Search or Ask"
-        placeholderTextColor={colors.muted} value={query}
+        value={query}
         onFocus={()=>{setInputFocused(true);setScreen(current=>current==='suggestions'?'search':current);}}
         onBlur={()=>setInputFocused(false)}
         onChangeText={setSearchQuery}
-        multiline scrollEnabled={composerStacked&&searchInputScrollEnabled}
-        submitBehavior="blurAndSubmit" autoCapitalize="none" returnKeyType="search"
-        textAlignVertical="top"
-        style={{width:'100%',minWidth:0,height:composerStacked?searchInputHeight:quickSearchInputMinHeight,
+        scrollEnabled={composerStacked&&searchInputScrollEnabled}
+        style={{height:composerStacked?searchInputHeight:quickSearchInputMinHeight,
          paddingLeft:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:quickSearchLeadingActionWidth+quickSearchComposerInset,
          paddingRight:composerStacked?quickSearchEditorMetrics.expandedHorizontalInset:Math.max(44,trailingActionWidth)+quickSearchComposerInset,
          marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0,
-         color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,
-         lineHeight:quickSearchEditorMetrics.lineHeight,paddingVertical:0,
          ...(Platform.OS==='web'?({outlineWidth:0} as object):{})}}/>
        <View pointerEvents="box-none" testID="quick-search-action-row"
         style={{height:quickSearchLeadingActionWidth,flexDirection:'row',

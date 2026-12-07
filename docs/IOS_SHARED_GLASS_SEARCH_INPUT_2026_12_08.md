@@ -1,0 +1,11 @@
+# Shared native glass search input — 8 December 2026
+
+Base: eae720a2aac4eb2a84d81aa1bd8cf52275de4b27. User reports Library still has low placeholder alignment and looks typographically different from the existing Plus Quick Search, despite the preceding frame-only corrective.
+
+## Root cause and correction
+Source comparison found the actual native renderer was different: Library's glass TextInput was single-line (UITextField on iOS), while Quick Search uses multiline (UITextView). Equal font size and frame height do not prove equal glyph baseline between these controls. Extract the existing Quick Search native TextInput configuration and typography to GlassSearchInput. Both callers now use that component; preserve Quick Search's previous measured height, padding, wrap/scroll state, focus, actions and shared native glass grouping. Do not introduce a second visual style or modify the standard nonglass search.
+
+Library uses the same compact shell geometry as Quick Search, including the 44pt leading glyph slot, 30pt native editor frame, 48pt pill, 4pt horizontal inset and 2pt vertical padding. The magnifier is a noninteractive decorative glyph; the native editor remains the accessible input. No in-pill trailing action or auto-expansion is introduced; long query editing scrolls within the compact field, return submits/blurs, pasted newlines normalize to spaces. Existing X clears/blurs and preserves horizontal animation and 4pt native merge spacing. Category data, scroll owner, labels and previous empty-state geometry are not modified.
+
+## Verification
+Focused source checks and detached exact diff validation are distinct from actual runtime. Native build, dependency typecheck/lint/full app suite and iPhone visual acceptance are not run in this connector environment. Compare both fields side by side on the same physical iPhone, same Dynamic Type/appearance, with placeholder and typed short text: identical font/line height/visual baseline and correctly aligned glyph. Verify long text editing, paste, clear/dismiss, keyboard, scrolling, reduced transparency/motion and accessibility. Quick Search must still grow to four rows and scroll, with all existing actions. If rendered parity fails, keep this defect open. No Plus behavior change or native activation trial promotion.

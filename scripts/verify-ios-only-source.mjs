@@ -219,12 +219,17 @@ assert.ok(logging.includes("const browseScreen=screen==='review'?reviewOrigin:sc
 // state only if every source fails to match; no extra modal/input owner.
 const logFoodSource=read('src/ui/LoggingModal.tsx');
 const dockGeometrySource=read('src/ui/taskDockGeometry.ts');
+const sharedSearchInputSource=read('src/ui/GlassSearchInput.tsx');
+const librarySearchSource=read('src/ui/SearchField.tsx');
 const listEmptySource=read('src/ui/SharedList.tsx');
 const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
-assert.ok(logFoodSource.includes('multiline scrollEnabled={composerStacked&&searchInputScrollEnabled}')&&
+assert.ok(logFoodSource.includes('<GlassSearchInput testID="food-quick-search-input"')&&
+ logFoodSource.includes('scrollEnabled={composerStacked&&searchInputScrollEnabled}')&&
+ librarySearchSource.includes('<GlassSearchInput ref={inputRef}')&&
+ sharedSearchInputSource.includes('ref={ref} multiline submitBehavior="blurAndSubmit"')&&
  logFoodSource.includes('height:composerStacked?searchInputHeight:quickSearchInputMinHeight')&&
  logFoodSource.includes("justifyContent:composerStacked?'flex-start':'center'")&&
- logFoodSource.includes('textAlignVertical="top"')&&
+ sharedSearchInputSource.includes('textAlignVertical="top"')&&
  logFoodSource.includes('quickSearchInputGeometry(event.nativeEvent.lines)')&&
  logFoodSource.includes('quickSearchExpandedTextWidth(composerWidth)')&&
  logFoodSource.includes('testID="quick-search-action-row"')&&
@@ -246,7 +251,8 @@ assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')
  dockGeometrySource.includes('fontSize:18,')&&
  dockGeometrySource.includes('lineHeight:26,')&&
  logFoodSource.includes('style={{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,')&&
- logFoodSource.includes('color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,')&&
+ sharedSearchInputSource.includes('color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,')&&
+ sharedSearchInputSource.includes('lineHeight:quickSearchEditorMetrics.lineHeight,paddingVertical:0')&&
  logFoodSource.includes('paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset')&&
  logFoodSource.includes('paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset')&&
  logFoodSource.includes('marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0')&&

@@ -106,8 +106,11 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
  assert.match(page,/justifyContent:composerStacked\?'flex-start':'center'/);
  assert.match(page,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
- assert.match(page,/textAlignVertical="top"/);
- assert.match(page,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
+ const input=read('src/ui/GlassSearchInput.tsx');
+ assert.match(page,/<GlassSearchInput testID="food-quick-search-input"/);
+ assert.match(input,/textAlignVertical="top"/);
+ assert.match(input,/ref=\{ref\} multiline/);
+ assert.match(page,/scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
  assert.match(page,/const expandedMeasureWidth=quickSearchExpandedTextWidth\(composerWidth\)/);
  assert.match(page,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
  assert.match(page,/setSearchInputHeight\(previous=>previous===next\.height\?previous:next\.height\)/);
@@ -119,7 +122,7 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.match(page,/paddingLeft:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
  assert.match(page,/testID="quick-search-action-row"/);
  assert.match(page,/composerStacked\?\{\}:\{position:'absolute'/);
- assert.match(page,/submitBehavior="blurAndSubmit"/);
+ assert.match(input,/submitBehavior="blurAndSubmit"/);
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
  assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);

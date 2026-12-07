@@ -29,7 +29,7 @@ test('glass grouping does not change Quick Search sizing, spacing, button action
  assert.match(region,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
  assert.match(region,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
  assert.match(region,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
- assert.match(region,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
+ assert.match(region,/scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
  assert.match(region,/onPress=\{resetSearch\}/);
  assert.match(region,/onPress=\{openScanner\}/);
  assert.match(region,/onPress=\{openVoice\}/);
@@ -59,6 +59,10 @@ test('Search dock families use one reduced native merge distance without changin
  assert.match(tokens,/export const spacing=\{hair:2,xs:4,sm:8,/);
  assert.match(field,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="library-search-glass-group"/);
  assert.match(field,/controlSizes\.confirmation\+spacing\.sm/);
- assert.match(field,/height:quickSearchInputMinHeight,alignSelf:'center',paddingVertical:0/);
+ assert.match(field,/<GlassSearchInput ref=\{inputRef\}/);
+ assert.match(field,/height:quickSearchInputMinHeight,/);
+ assert.match(field,/paddingLeft:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
+ assert.match(field,/paddingTop:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(field,/paddingBottom:quickSearchEditorMetrics\.compactVerticalInset/);
  assert.match(field,/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/);
 });
