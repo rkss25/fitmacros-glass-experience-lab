@@ -11,6 +11,7 @@ import {colors,spacing} from '../src/ui/tokens';
 import {Logo} from '../src/ui/Shell';
 import {MatteAction} from '../src/ui/MatteAction';
 import {DateOfBirthField} from '../src/ui/DateOfBirthField';
+import {useDurableAction} from '../src/ui/useDurableAction';
 const onboardingActivityChoices:readonly ChoiceOption<Activity>[]=[
  {value:'sedentary',label:'Mostly seated'},
  {value:'light',label:'Lightly active'},
@@ -27,8 +28,16 @@ export default function Onboarding(){
  const {state,finishOnboarding,enterDemo}=useDemo();
  const [profile,setProfile]=useState<Profile>({...state.profile});
  const [touched,setTouched]=useState(false);const router=useRouter();
+ const action=useDurableAction();
+ const [saveError,setSaveError]=useState('');
+ const enter=async(operation:()=>Promise<void>)=>{
+  if(action.isPending())return;
+  setSaveError('');
+  try{await action.run(async()=>{await operation();router.replace('/today');});}
+  catch{setSaveError('Could not save your onboarding changes. Please try again.');}
+ };
  const {width}=useWindowDimensions();const wide=width>=750;
- const update=<K extends keyof Profile>(key:K,v:Profile[K])=>setProfile(p=>({...p,[key]:v}));
+ const update=<K extends keyof Profile>(key:K,v:Profile[K])=>{if(!action.isPending())setProfile(p=>({...p,[key]:v}));};
  let error=validateProfile(profile,dateKey());
  let proposal:ReturnType<typeof estimateTargets>|null=null;
  if(!error){try{proposal=estimateTargets(profile,dateKey())}catch(e){error=e instanceof Error?e.message:'Cannot estimate targets at this pace'}}
@@ -37,7 +46,7 @@ export default function Onboarding(){
     paddingHorizontal:spacing.screen,paddingTop:spacing.xl,paddingBottom:65}}>
    <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:spacing.xl}}>
     <Logo/><MatteAction kind="text" immediate label="Skip to demo"
-     onPress={()=>{enterDemo();router.replace('/today')}} style={{minHeight:44,paddingHorizontal:10,justifyContent:'center'}}>
+     disabled={action.pending} onPress={()=>void enter(enterDemo)} style={{minHeight:44,paddingHorizontal:10,justifyContent:'center'}}>
      <Text style={{color:colors.muted,fontWeight:'500'}}>Skip to demo</Text>
     </MatteAction>
    </View>
@@ -65,7 +74,7 @@ export default function Onboarding(){
       onChange={k=>update('activity',k)}/>
      <FormGroupLabel>Your goal</FormGroupLabel>
      <ChoiceOptions options={onboardingGoalChoices} selected={profile.goal}
-      onChange={k=>{setProfile(p=>({...p,goal:k,
+      onChange={k=>{if(action.isPending())return;setProfile(p=>({...p,goal:k,
        weeklyPaceFraction:defaultWeeklyPace(k),
        targetWeightKg:k==='lose'?Math.round((p.weightKg-3)*10)/10:
         k==='gain'?Math.round((p.weightKg+3)*10)/10:p.weightKg}));}}/>
@@ -93,8 +102,9 @@ export default function Onboarding(){
         <View key={label}><Text style={{fontSize:12,color:colors.muted}}>{label}</Text>
          <Text style={{fontSize:21,color:colors.ink,fontWeight:'700'}}>{n}<Text style={{fontSize:12}}> {u}</Text></Text></View>)}
       </View>:<Text style={{color:colors.muted}}>Complete your details to see targets.</Text>}
-     <Button title="Save & enter fitmacros" testID="onboarding-save" onPress={()=>{
-      setTouched(true);if(error)return;finishOnboarding(profile);router.replace('/today');
+     {saveError?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{saveError}</Text>:null}
+     <Button title="Save & enter fitmacros" testID="onboarding-save" disabled={action.pending} onPress={()=>{
+      setTouched(true);if(error)return;void enter(()=>finishOnboarding(profile));
      }}/>
     </Panel>
    </View>

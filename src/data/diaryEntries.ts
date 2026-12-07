@@ -22,3 +22,11 @@ export function visibleDiaryEntries(state:Pick<DemoState,'entries'|'deletedDemoE
  const overridden=new Set(state.entries.map(e=>e.id));
  return [...history.filter(e=>!deleted.has(e.id)&&!overridden.has(e.id)),...state.entries];
 }
+
+/** Delete stored overrides and tombstone generated history IDs together.
+ * Retained entries keep their complete immutable nutrient snapshots. */
+export function removeStoredEntries(current:DemoState,ids:string[]):DemoState{
+ const removed=new Set(ids),hidden=ids.filter(id=>id.startsWith('demo-history-'));
+ return {...current,entries:current.entries.filter(x=>!removed.has(x.id)),
+  deletedDemoEntryIds:hidden.length?[...new Set([...(current.deletedDemoEntryIds??[]),...hidden])]:current.deletedDemoEntryIds};
+}

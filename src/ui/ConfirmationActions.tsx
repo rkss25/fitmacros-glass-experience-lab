@@ -10,13 +10,14 @@ import {useAppearance} from './appearance';
  * Inline rendering inside FixedModal avoids stacking native Modal presenters.
  */
 export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
- onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive',repeatable=false}:{
+ onCancel,onConfirm,showConfirm=true,visible=true,confirmTestID,children,confirmDisabled=false,confirmTone='destructive',repeatable=false,failureMessage}:{
  message?:string;cancelLabel?:string;confirmLabel:string;children?:ReactNode;
  confirmDisabled?:boolean;confirmTone?:'destructive'|'accent';
  onCancel:()=>void;onConfirm:()=>void|Promise<void>;showConfirm?:boolean;visible?:boolean;
  confirmTestID?:string;
  /** External navigation does not consume a confirmation or lock Close. */
  repeatable?:boolean;
+ failureMessage?:(error:unknown)=>string;
 }){
  useAppearance();
  const compact=useContext(CompactDialogSurfaceContext);
@@ -48,8 +49,8 @@ export function ConfirmationActions({message,cancelLabel='Cancel',confirmLabel,
   const request=generation.current;
   setPending(true);
   setError('');
-  void gate.current.run(onConfirm).catch(()=>{
-   if(generation.current===request)setError('The action could not be completed. Please try again.');
+  void gate.current.run(onConfirm).catch(error=>{
+   if(generation.current===request)setError(failureMessage?.(error)??'The action could not be completed. Please try again.');
   }).finally(()=>{
    if(generation.current===request)setPending(false);
   });

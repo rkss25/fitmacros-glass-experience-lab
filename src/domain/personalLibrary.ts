@@ -1,5 +1,5 @@
 import type {CatalogFood} from './catalogReference';
-import {nutrientKeys,type Food,type FoodCompositionItem,type NutrientKey} from './types';
+import {nutrientKeys,type DemoState,type Food,type FoodCompositionItem,type NutrientKey} from './types';
 
 /** Personal Foods and reference ingredients are building blocks, not FNDDS
  * prepared dishes. The full USDA dataset remains available to food logging.
@@ -72,4 +72,28 @@ export function collectionTotals(collection:LibraryCollection,foods:readonly Foo
  const derived=collectionAsFood(collection,foods,collections);
  const weight=collection.ingredients.reduce((sum,part)=>sum+part.grams,0);
  return {weight,per100:derived?.per100??null};
+}
+
+/** Check against the latest queued library state, before deleting either the
+ * definition or its favorite reference. Logged nutrient snapshots are independent. */
+export class LibraryDependencyError extends Error{
+ constructor(message:string){super(message);this.name='LibraryDependencyError';}
+}
+export function assertLibraryDeletionAllowed(kind:'food'|'recipe',id:string,collections:readonly LibraryCollection[]):void{
+ if(kind==='food'&&collections.some(item=>item.ingredients.some(part=>part.foodId===id)))
+  throw new LibraryDependencyError('This food is used in a saved recipe or meal. Remove it from those ingredients before deleting.');
+ if(kind==='recipe'&&collections.some(item=>item.kind==='meal'&&item.ingredients.some(part=>part.recipeId===id)))
+  throw new LibraryDependencyError('This recipe is used in a saved meal. Remove it from that meal before deleting.');
+}
+
+export function deleteLibraryFood(state:DemoState,id:string):DemoState{
+ assertLibraryDeletionAllowed('food',id,state.userCollections??[]);
+ return {...state,userFoods:(state.userFoods??[]).filter(food=>food.id!==id),
+  favoriteFoodIds:(state.favoriteFoodIds??[]).filter(value=>value!==id)};
+}
+export function deleteLibraryCollection(state:DemoState,id:string):DemoState{
+ const collections=state.userCollections??[];
+ if(collections.some(item=>item.id===id&&item.kind==='recipe'))assertLibraryDeletionAllowed('recipe',id,collections);
+ return {...state,userCollections:collections.filter(item=>item.id!==id),
+  favoriteFoodIds:(state.favoriteFoodIds??[]).filter(value=>value!==id)};
 }

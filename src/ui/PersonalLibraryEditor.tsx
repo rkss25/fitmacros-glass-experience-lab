@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useMemo,useRef,useState} from 'react';
 import {Text,TextInput,View} from 'react-native';
 import {ChevronLeft,Plus,Search,Trash2,X} from 'lucide-react-native';
 import {useCatalog,referencedCatalogFoods,uniqueFoods} from '../data/catalogAccess';
@@ -6,12 +6,13 @@ import type {CatalogFood} from '../domain/catalogReference';
 import {defaultLogAmount,foodMeasureUnit,measuredToGrams} from '../domain/servingAmount';
 import {suggestedFoods} from '../domain/smartLog';
 import type {Food,NutrientKey} from '../domain/types';
-import {collectionAsFood,ingredientReferenceFoods,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
+import {collectionAsFood,ingredientReferenceFoods,LibraryDependencyError,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
 import {searchFoods} from '../domain/logic';
 import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
 import {MatteAction} from './MatteAction';
 import {ConfirmationActions} from './ConfirmationActions';
+import {useDurableAction} from './useDurableAction';
 import {FlatIconAction} from './FlatIconAction';
 import {colors,fixedModalCardSurface,searchFieldFill,spacing,radii} from './tokens';
 import {useAppearance} from './appearance';
@@ -21,8 +22,8 @@ export type PersonalSelection={kind:PersonalKind;id?:string};
 type Props={
  selection:PersonalSelection;visible:boolean;onDismissComplete?:()=>void;
  foods:readonly Food[];collections:readonly LibraryCollection[];
- onClose:()=>void;onSaveFood:(food:Food)=>void;onSaveCollection:(item:LibraryCollection)=>void;
- onDeleteFood:(id:string)=>void;onDeleteCollection:(id:string)=>void;
+ onClose:()=>void;onSaveFood:(food:Food)=>Promise<void>;onSaveCollection:(item:LibraryCollection)=>Promise<void>;
+ onDeleteFood:(id:string)=>Promise<void>;onDeleteCollection:(id:string)=>Promise<void>;
 };
 /** The search results and the ingredient/weight editor are alternate content
  * states INSIDE one FixedModal; never stack another native Modal or screen.
@@ -43,6 +44,8 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
  const [weightInputs,setWeightInputs]=useState<Record<number,string>>({});
  const [searching,setSearching]=useState(false),[query,setQuery]=useState('');
  const [deleting,setDeleting]=useState(false),[error,setError]=useState('');
+ const action=useDurableAction();
+ const draftStamp=useRef<string|null>(id??null);
  const catalog=useCatalog();
  const refs=useMemo(()=>catalog.curated?referencedCatalogFoods(catalog,collections,parts):catalog.demoFoods(),[catalog,collections,parts]);
  const publishedRecipes=useMemo(()=>refs.filter(f=>(f as CatalogFood).catalogKind==='recipe'),[refs]);
@@ -84,8 +87,12 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
   name!==(currentCollection?.name??'')||
   JSON.stringify(parts)!==JSON.stringify(currentCollection?.ingredients??[]);
  const text=(v:number|null|undefined,unit:string)=>v==null?'Unknown':(Math.round(v*10)/10)+' '+unit;
- const save=()=>{
+ const save=async()=>{
+  if(action.isPending())return;
   if(!canSave){setError('Enter a name and valid positive portions. Nutrient values must be nonnegative.');return;}
+  setError('');
+  try{await action.run(async()=>{
+  const draftId=draftStamp.current??(draftStamp.current='personal-'+(isFood?'food':type)+'-'+Date.now()+'-'+Math.random().toString(36).slice(2));
   if(isFood){
    const per100:Food['per100']={};
    const fields:Record<string,string>={calories,protein,carbohydrates:carbs,total_fat:fat};
@@ -93,46 +100,41 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     per100[key as NutrientKey]=value.trim()?Number(value)*100/amount:null;
    }
    // Revisions keep stable identities; existing unedited nutrients retain provenance.
-   const updated:Food={...(currentFood??{id:'personal-food-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+   const updated:Food={...(currentFood??{id:draftId,
     name:'',subtitle:'Custom food',source:'Personal food',sourceUrl:'',barcode:null,per100:{}}),
     name:name.trim(),per100:{...currentFood?.per100,...per100},defaultLogAmount:amount,
     source:'Personal food',subtitle:'Your food',curated:true,
      createdAt:currentFood?.createdAt??(!currentFood?Date.now():undefined),updatedAt:Date.now()};
-   onSaveFood(updated);
+   await onSaveFood(updated);
   }else{
-   onSaveCollection({...draft,id:id??'personal-'+type+'-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+   await onSaveCollection({...draft,id:draftId,
     name:name.trim(),createdAt:currentCollection?.createdAt??(!currentCollection?Date.now():undefined),
      updatedAt:Date.now()});
   }
   onClose();
+  });}catch(failure){setError(failure instanceof LibraryDependencyError?failure.message:'Could not save to your Library. Please try again.');}
  };
- const remove=()=>{
+ const remove=async()=>{
   if(!id)return;
-  if(isFood&&collections.some(item=>item.ingredients.some(part=>part.foodId===id))){
-   setDeleting(false);
-   setError('This food is used in a saved recipe or meal. Remove it from those ingredients before deleting.');
-   return;
-  }
-  if(!isFood&&type==='recipe'&&collections.some(item=>item.kind==='meal'&&
-   item.ingredients.some(part=>part.recipeId===id))){
-   setDeleting(false);setError('This recipe is used in a saved meal. Remove it from that meal before deleting.');
-   return;
-  }
-  if(isFood)onDeleteFood(id);else onDeleteCollection(id);
-  onClose();
+  await action.run(async()=>{
+   if(isFood)await onDeleteFood(id);else await onDeleteCollection(id);
+   onClose();
+  });
  };
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete}
   title={(id?'Edit ':'Create ')+(isFood?'Food':kind==='Recipes'?'Recipe':'Meal')}
-  onClose={onClose}
-  onConfirm={searching||deleting?undefined:save} confirmDisabled={!canSave}
+  onClose={()=>{if(!action.isPending())onClose();}}
+  onConfirm={searching||deleting?undefined:save} confirmDisabled={!canSave||action.pending} dismissDisabled={action.pending}
   dirty={dirty}
   confirmLabel={id?'Save changes':'Save to Library'}
   testID="personal-library-editor">
+  <View pointerEvents={action.pending?'none':'auto'}>
   {deleting?<View testID="library-delete-confirm" style={{...fixedModalCardSurface,padding:spacing.lg,gap:spacing.md}}>
    <Text style={{fontSize:19,fontWeight:'600',color:colors.ink}}>Delete {name}?</Text>
    <ConfirmationActions visible={deleting}
     message="This removes it from your personal Library. Already logged entries retain their nutrition snapshots."
-    cancelLabel="Keep" confirmLabel="Delete" onCancel={()=>setDeleting(false)} onConfirm={remove}/>
+    cancelLabel="Keep" confirmLabel="Delete" onCancel={()=>setDeleting(false)} onConfirm={remove}
+    failureMessage={failure=>failure instanceof LibraryDependencyError?failure.message:'Could not delete this item. Please try again.'}/>
   </View>:searching?<View testID="library-inline-ingredient-search" style={{gap:spacing.md}}>
    <MatteAction kind="text" label="Back to ingredients" immediate onPress={()=>{setSearching(false);setQuery('');}}
     style={{height:44,flexDirection:'row',alignItems:'center',gap:8}}>
@@ -218,5 +220,6 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     <Trash2 size={18} color={colors.danger}/><Text style={{color:colors.danger,fontWeight:'600'}}>Delete {isFood?'Food':kind==='Recipes'?'Recipe':'Meal'}</Text>
    </MatteAction>}
   </View>}
+  </View>
  </FixedModal>;
 }

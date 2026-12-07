@@ -31,11 +31,14 @@ export function copyMealEntries(foods:LogEntry[],destinationDays:string[],source
  const meal=foods.find(entry=>entry.date===sourceDay)?.meal;
  return meal?copyMealEntriesCartesian(foods,destinationDays,[meal],sourceDay,salt,timestamp):[];
 }
+export type CopyStamp={salt:string;timestamp:number};
+export function newCopyStamp():CopyStamp{
+ const timestamp=Date.now();
+ return {salt:timestamp.toString(36)+'-'+Math.random().toString(36).slice(2),timestamp};
+}
 export function copyMealEntriesForDestinations(foods:LogEntry[],destinationDays:string[],
- destinationMeals:Meal[],sourceDay:string):LogEntry[]{
- const now=Date.now();
- return copyMealEntriesCartesian(foods,destinationDays,destinationMeals,sourceDay,
-  now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+ destinationMeals:Meal[],sourceDay:string,stamp=newCopyStamp()):LogEntry[]{
+ return copyMealEntriesCartesian(foods,destinationDays,destinationMeals,sourceDay,stamp.salt,stamp.timestamp);
 }
 /** Clock and unique IDs live outside a render function; invoked only by Copy. */
 export function copyMealEntriesForDays(foods:LogEntry[],destinationDays:string[],sourceDay:string):LogEntry[]{
@@ -58,10 +61,8 @@ export function copyDayEntries(foods:LogEntry[],destinationDays:string[],sourceD
   return {...entry,id,date:day,meal:entry.meal,nutrients:{...entry.nutrients},createdAt};
  }));
 }
-export function copyDayEntriesForDates(foods:LogEntry[],destinationDays:string[],sourceDay:string):LogEntry[]{
- const now=Date.now();
- return copyDayEntries(foods,destinationDays,sourceDay,
-  now.toString(36)+'-'+Math.random().toString(36).slice(2),now);
+export function copyDayEntriesForDates(foods:LogEntry[],destinationDays:string[],sourceDay:string,stamp=newCopyStamp()):LogEntry[]{
+ return copyDayEntries(foods,destinationDays,sourceDay,stamp.salt,stamp.timestamp);
 }
 
 /** Move original logged snapshots, retaining stable IDs and all reported/null nutrients. */

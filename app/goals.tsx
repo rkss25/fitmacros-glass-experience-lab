@@ -5,6 +5,7 @@ import type {Goal,Profile,Targets} from '../src/domain/types';
 import {Button,ChoiceOptions,Field,FormGroupLabel} from '../src/ui/kit';
 import {defaultWeeklyPace,settingsActivityChoices,weeklyPaceChoices} from '../src/ui/choicePresets';
 import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
+import {useDurableAction} from '../src/ui/useDurableAction';
 
 const goals:{value:Goal;label:string}[]=[
  {value:'lose',label:'Lose Weight'},{value:'maintain',label:'Maintain Weight'},{value:'gain',label:'Gain Weight'}
@@ -19,7 +20,9 @@ export default function Goals(){
   carbohydrates:String(original.carbohydrates),total_fat:String(original.total_fat)
  });
  const [error,setError]=useState(''),[saved,setSaved]=useState(false);
+ const action=useDurableAction();
  const changeGoal=(goal:Goal)=>{
+  if(action.isPending())return;
   const next={...profile,goal,weeklyPaceFraction:profile.goal===goal?
    profile.weeklyPaceFraction:defaultWeeklyPace(goal)};
   if(goal==='maintain'){next.targetWeightKg=next.weightKg;setWeight(String(next.weightKg));}
@@ -28,6 +31,7 @@ export default function Goals(){
  const draft:Profile={...profile,targetWeightKg:Number(weight),
   weeklyPaceFraction:profile.weeklyPaceFraction};
  const recalc=()=>{
+  if(action.isPending())return;
   const invalid=validateProfile(draft,today);
   if(invalid){setError(invalid);return;}
   try{
@@ -37,7 +41,8 @@ export default function Goals(){
    setError('');setSaved(false);
   }catch(e){setError(e instanceof Error?e.message:'Could not estimate targets.');}
  };
- const save=()=>{
+ const save=async()=>{
+  if(action.isPending())return;
   const invalid=validateProfile(draft,today);
   if(invalid){setError(invalid);return;}
   if(draft.goal==='lose'&&draft.targetWeightKg>=draft.weightKg){setError('Choose a weight below your current weight.');return;}
@@ -48,10 +53,12 @@ export default function Goals(){
    [values.protein,values.carbohydrates,values.total_fat].some(v=>!Number.isFinite(v)||v<0||v>2500)){
    setError('Enter valid calorie and macronutrient amounts.');return;
   }
-  try{updateGoals(draft,{...values,effectiveDate:today});setError('');setSaved(true);}
+  setError('');setSaved(false);
+  try{await action.run(async()=>{await updateGoals(draft,{...values,effectiveDate:today});setSaved(true);});}
   catch(e){setError(e instanceof Error?e.message:'Could not save goals.');}
  };
  const changeMacro=(key:keyof typeof macros,value:string)=>{
+  if(action.isPending())return;
   setMacros(p=>({...p,[key]:value}));setSaved(false);
  };
  return <SettingsPage route="/goals" title="Goals">
@@ -60,17 +67,17 @@ export default function Goals(){
    <ChoiceOptions options={goals} selected={profile.goal} onChange={changeGoal}/>
    {profile.goal!=='maintain'&&<>
     <Field label="Target Weight (kg)" keyboardType="decimal-pad" value={weight}
-     onChangeText={v=>{setWeight(v);setSaved(false);}}/>
+     onChangeText={v=>{if(!action.isPending()){setWeight(v);setSaved(false);}}}/>
     <FormGroupLabel>Weekly weight-goal pace</FormGroupLabel>
     <ChoiceOptions options={weeklyPaceChoices(profile.goal)} selected={profile.weeklyPaceFraction}
-     onChange={rate=>{setProfile(p=>({...p,weeklyPaceFraction:rate}));setSaved(false);}}/>
+     onChange={rate=>{if(!action.isPending()){setProfile(p=>({...p,weeklyPaceFraction:rate}));setSaved(false);}}}/>
     <HelperText>About {(profile.weightKg*profile.weeklyPaceFraction).toFixed(2)} kg/week, estimated—not guaranteed.</HelperText>
    </>}
    <HelperText>Saving updates the current active targets without rewriting earlier Food Logs.</HelperText>
   </SettingsCard>
   <SettingsCard title="Activity Level">
    <ChoiceOptions options={settingsActivityChoices} selected={profile.activity}
-    onChange={a=>{setProfile(p=>({...p,activity:a}));setSaved(false);}}/>
+    onChange={a=>{if(!action.isPending()){setProfile(p=>({...p,activity:a}));setSaved(false);}}}/>
   </SettingsCard>
   <SettingsCard title="Nutrition Targets">
    <HelperText>Targets apply from the save date. Choose recommended values or enter your own.</HelperText>
@@ -82,10 +89,10 @@ export default function Goals(){
     onChangeText={v=>changeMacro('carbohydrates',v)}/>
    <Field label="Total Fat (g)" keyboardType="decimal-pad" value={macros.total_fat}
     onChangeText={v=>changeMacro('total_fat',v)}/>
-   <Button title="Use Recommended Targets" kind="secondary" onPress={recalc}/>
+   <Button title="Use Recommended Targets" kind="secondary" disabled={action.pending} onPress={recalc}/>
   </SettingsCard>
   {error&&<HelperText error>{error}</HelperText>}
-  <Button title="Save Goals & Targets" onPress={save}/>
+  <Button title="Save Goals & Targets" disabled={action.pending} onPress={save}/>
   {saved&&<HelperText>Saved. Goals and Insights now use these targets.</HelperText>}
  </SettingsPage>;
 }

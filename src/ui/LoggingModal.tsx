@@ -88,6 +88,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const lastMainRoute=useLastMainRoute();
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
+ const saveStamps=useRef(new Map<string,{id:string;createdAt:number}>());
  const [savePending,setSavePending]=useState(false),[saveError,setSaveError]=useState('');
  const [composerPhase,setComposerPhase]=useState<'idle'|'open'|'closing'>('idle');
  const composerPhaseRef=useRef<'idle'|'open'|'closing'>('idle');
@@ -260,7 +261,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   activate=true,recall?:PortionDraft,original?:LogEntry,favoriteId?:string)=>{
   const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
   setReviewBaseline({day,meal,portions:next.flatMap(p=>[p.serving,p.weight])});
-  setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();
+  setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();saveStamps.current.clear();
   setSavePending(false);setSaveError('');
   const epoch=++reviewEpoch.current;
   setItems(parts.map((part,index)=>({...part,reviewKey:epoch+'-'+index,original:index===0?original:undefined,favoriteId:index===0?favoriteId:undefined})));setPortions(next);if(activate)setScreen('review');setMessage('');
@@ -343,13 +344,15 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   void gate.run(async()=>{
    const now=Date.now();
    const changes=items.map((part,i)=>{
-    const id='log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2);
+    let stamp=saveStamps.current.get(part.reviewKey);
+    if(!stamp){stamp={id:'log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2),createdAt:now+i};saveStamps.current.set(part.reviewKey,stamp);}
+    const {id,createdAt}=stamp;
     if(part.original){
      const snapshot=applyLoggedPortion(part.original,portions[i]!);
      if(!snapshot)throw Error('Invalid portion');
-     return {...snapshot,id,createdAt:now+i,meal,date:day};
+     return {...snapshot,id,createdAt,meal,date:day};
     }
-    return {...makeEntry(part.food,amounts[i]!,meal,day,id,now+i),portion:portionSnapshot(portions[i]!)};
+    return {...makeEntry(part.food,amounts[i]!,meal,day,id,createdAt),portion:portionSnapshot(portions[i]!)};
    });
    await updateEntries(changes);
    if(saveGate.current!==gate)return;

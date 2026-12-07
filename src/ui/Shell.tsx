@@ -18,6 +18,7 @@ import {EdgeBlur} from './HeaderChrome';
 import {scrollBlurStrength,scrollHeaderGeometry,MAIN_SCREEN_HEADER_HEIGHT,HEADER_ACTION_PILL_HEIGHT,HEADER_ACTION_SIZE,HEADER_ACTION_GAP,HEADER_ACTION_GROUP_INSET,headerPillWidth,centeredHeaderOffset,headerTitlePresentation,publishHeaderPillBounds,clearHeaderPillBounds} from './headerMaterialMath';
 import {HeaderActionGlyph} from './HeaderActionGlyph';
 import {MatteAction} from './MatteAction';
+import {useDurableAction} from './useDurableAction';
 import {NativeAdaptiveHeader} from './NativeAdaptiveHeader';
 import {isGlassEffectAPIAvailable,isLiquidGlassAvailable} from 'expo-glass-effect';
 export {GlassSurface} from './GlassSurface';
@@ -412,7 +413,15 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
   */
  nativeScrollUnderHeader?:boolean;
 }){
- const insets=useSafeAreaInsets(),{storageError}=useDemo();
+ const insets=useSafeAreaInsets(),{storageError,retryStorageWrite}=useDemo();
+ const storageAction=useDurableAction();
+ const retryStorage=()=>{void storageAction.run(retryStorageWrite).catch(()=>{});};
+ const storageNotice=storageError?<>
+  <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError} Retry a failed confirmed action in its editor.</Text>
+  <MatteAction kind="text" label="Retry pending changes" immediate disabled={storageAction.pending} onPress={retryStorage} style={{minHeight:44,justifyContent:'center'}}>
+   <Text style={{fontSize:13,color:colors.accent}}>Retry pending changes</Text>
+  </MatteAction>
+ </>:null;
  const focused=active==='/food-log'||active==='/manual'||active==='/metric';
  const [scrollY,setScrollY]=useState(0);
  const motion=useContext(NavContext);
@@ -451,7 +460,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
     paddingTop:contentTop,
     paddingBottom:focused?spacing.xxl:Math.max(insets.bottom,8)+180,flexGrow:1,alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
-    <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
+    {storageNotice}
    </View>}
    <ShellScrollContext.Provider value={Math.max(0,Math.min(1,scrollY/170))}>{children}</ShellScrollContext.Provider>
   </ScrollView>:<View testID="screen-native-list-container" style={{
@@ -466,7 +475,7 @@ export function Shell({active,children,stickyHeader,scrollContent=true,fullScree
    alignSelf:'center',width:'100%',maxWidth:900}}>
    {storageError&&<View style={{padding:12,marginHorizontal:spacing.screen,
     backgroundColor:colors.paper,borderRadius:12,marginBottom:12}}>
-    <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{storageError}</Text>
+    {storageNotice}
    </View>}
    <ShellNativeScrollContext.Provider value={hasHeader?updateHeaderScroll:null}>
     <ShellContentInsetContext.Provider value={nativeContentInset}>

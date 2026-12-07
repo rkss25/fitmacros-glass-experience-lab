@@ -7,6 +7,7 @@ import {motion} from './interactionMotion';
 import {LockKeyhole,Minus,MoveDown,MoveUp,Plus} from 'lucide-react-native';
 import {FixedModal,useFixedModalRetention,type NativeFixedScrollBody} from './ModalPresentation';
 import {useDemo} from '../data/demo';
+import {useDurableAction} from './useDurableAction';
 import type {WidgetMetric} from '../domain/types';
 import {widgetMetricGroups as sections,type WidgetMetricGroup} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
@@ -148,8 +149,8 @@ function NativeAvailableWidgetRow({metric,onAdd}:{metric:WidgetMetric;onAdd:()=>
 /** A single native editable List for BOTH WidgetManager consumers.
  * Non-iOS retains the existing compatibility renderer; no duplicate draft,
  * persistence, modal, or nested scrolling owner is introduced. */
-function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,onMoveBy}:{
- geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:WidgetMetricGroup[];
+function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,onMoveBy,error}:{
+ geometry:NativeFixedScrollBody;active:WidgetMetric[];locked:WidgetMetric[];groups:WidgetMetricGroup[];error:string;
  onAdd:(metric:WidgetMetric)=>void;onRemove:(metric:WidgetMetric)=>void;
  onMove:(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>void;
  onMoveBy:(metric:WidgetMetric,direction:-1|1)=>void;
@@ -194,6 +195,9 @@ function NativeWidgetList({geometry,active,locked,groups,onAdd,onRemove,onMove,o
    environment('editMode','active'),listSectionSpacing(sectionStackGap),
    scrollIndicators('hidden','vertical'),...(scrollGeometry?[scrollGeometry]:[])]}>
    {clearanceSection(geometry.topInset+spacing.xs)}
+   {error?<Section modifiers={sectionModifiers}><HStack modifiers={rowModifiers}><RNHostView matchContents={{vertical:true}}>
+    <Text accessibilityRole="alert" style={{color:colors.danger,padding:spacing.md,fontSize:13}}>{error}</Text>
+   </RNHostView></HStack></Section>:null}
    <Section header={header('Active Metrics')} modifiers={sectionModifiers}>
     <>
      {locked.map(metric=>active.includes(metric)?activeRow(metric,true,-1):null)}
@@ -225,16 +229,23 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
  kind:Kind;visible:boolean;onDismissComplete:()=>void;onClose:()=>void;
 }){
  const {state,setGoalsWidgets,setInsightsWidgets}=useDemo();
+ const action=useDurableAction();
+ const [error,setError]=useState('');
  const [movingMetric,setMovingMetric]=useState<WidgetMetric|null>(null);
  const [active,setActive]=useState<WidgetMetric[]>(()=>kind==='goals'?
   normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric)));
  const locked:WidgetMetric[]=kind==='insights'?['streak','calories']:['calories'];
- const save=()=>{
-  if(kind==='goals')setGoalsWidgets(normalizeGoalMetrics(active));
-  else setInsightsWidgets(normalizeInsightMetrics(active));
-  onClose();
+ const save=async()=>{
+  if(action.isPending())return;
+  setError('');
+  try{await action.run(async()=>{
+   if(kind==='goals')await setGoalsWidgets(normalizeGoalMetrics(active));
+   else await setInsightsWidgets(normalizeInsightMetrics(active));
+   onClose();
+  });}catch{setError('Could not save metrics. Please try again.');}
  };
  const reorder=(metric:WidgetMetric,direction:-1|1)=>{
+  if(action.isPending())return;
   // iOS: deterministic React key reconciliation avoids combining native LayoutAnimation
   // with Animated row fill while the crash is being diagnosed on a physical device.
   // The moving row retains a brief localized highlight; non-iOS FLIP is unchanged.
@@ -242,26 +253,31 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
   setActive(old=>moveMetric(old,metric,direction,kind));
  };
  const remove=(metric:WidgetMetric)=>{
+  if(action.isPending())return;
   if(locked.includes(metric))return;
   setMovingMetric(null);setActive(old=>old.filter(m=>m!==metric));
  };
  const add=(metric:WidgetMetric)=>{
+  if(action.isPending())return;
   setMovingMetric(null);setActive(old=>kind==='goals'?
    normalizeGoalMetrics([...old,metric]):normalizeInsightMetrics([...old,metric]));
  };
  const moveNative=(snapshot:readonly WidgetMetric[],indices:number[],destination:number)=>{
+  if(action.isPending())return;
   setActive(old=>reorderMovableWidgets(old,snapshot,indices,destination,kind));
  };
  const groups=sections.map(group=>({...group,metrics:group.metrics.filter(metric=>
   (kind==='insights'||isGoalMetric(metric))&&!active.includes(metric))
  })).filter(group=>group.metrics.length>0);
- return <FixedModal visible={visible} onDismissComplete={onDismissComplete} onClose={onClose} onConfirm={save}
+ return <FixedModal visible={visible} onDismissComplete={onDismissComplete} onClose={()=>{if(!action.isPending())onClose();}} onConfirm={save}
+  dismissDisabled={action.pending} confirmDisabled={action.pending}
   dirty={active.join('|')!==(kind==='goals'?normalizeGoalMetrics(state.goalsWidgets):normalizeInsightMetrics(state.widgets.map(w=>w.metric))).join('|')}
   title={kind==='goals'?'Edit Goals':'Edit Insights'}
   nativeScrollBody={supportsNativeWidgetList?geometry=><NativeWidgetList geometry={geometry}
-   active={active} locked={locked} groups={groups}
-   onAdd={add} onRemove={remove} onMove={moveNative} onMoveBy={(metric,direction)=>setActive(old=>moveMetric(old,metric,direction,kind))}/>:undefined}>
-  <View style={{gap:spacing.md,paddingTop:spacing.xs}}>
+   active={active} locked={locked} groups={groups} error={error}
+   onAdd={add} onRemove={remove} onMove={moveNative} onMoveBy={(metric,direction)=>{if(!action.isPending())setActive(old=>moveMetric(old,metric,direction,kind));}}/>:undefined}>
+  <View style={{gap:spacing.md,paddingTop:spacing.xs}} pointerEvents={action.pending?'none':'auto'}>
+   {error?<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>:null}
    <View>
     <ManagerSectionHeading label="Active Metrics"/>
     <View style={{...fixedModalCardSurface,overflow:'hidden'}}>

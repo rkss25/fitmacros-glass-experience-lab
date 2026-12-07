@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const src=(path:string)=>readFileSync(path,'utf8');
 test('data provider owns one serialized durable upsert for generated and persisted log IDs',()=>{
  const data=src('src/data/demo.tsx');
- assert.match(data,/import \{upsertStoredEntries,visibleDiaryEntries\} from '\.\/diaryEntries'/);
+ assert.match(data,/import \{upsertStoredEntries,visibleDiaryEntries,removeStoredEntries\} from '\.\/diaryEntries'/);
  assert.match(data,/visibleDiaryEntries\(state,history\)/);
  assert.match(data,/const saveEditedEntries=\(changes:LogEntry\[\]\):Promise<void>=>/);
  assert.match(data,/writer.commit\(current=>\(\{\.\.\.current,entries:upsertStoredEntries\(current.entries,changes\)\}\)\)/);

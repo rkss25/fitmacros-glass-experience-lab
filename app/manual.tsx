@@ -26,6 +26,7 @@ export default function ManualFood(){
  const [favorite,setFavorite]=useState(false);
  const [removed,setRemoved]=useState(false),[saving,setSaving]=useState(false);
  const gate=useRef(false),saved=useRef(false);
+ const saveStamp=useRef<{id:string;createdAt:number}|null>(null);
  const [visible,setVisible]=useState(true);
  const numbers=[grams,calories,protein,carbs,fat].map(Number);
  const serving=numbers[0]??0;
@@ -40,15 +41,17 @@ export default function ManualFood(){
    source:'Manual demo entry',sourceUrl:'',barcode:null,defaultLogAmount:g,per100:{
     calories:(values[1]??0)*factor,protein:(values[2]??0)*factor,
     carbohydrates:(values[3]??0)*factor,total_fat:(values[4]??0)*factor}};
+  saveStamp.current=null;
   setFood(food);setPortion(newPortion(g));setRemoved(false);setFavorite(false);setError('');
  }
  async function save(){
   if(!food||removed||gate.current||!validPortion(portion,'g'))return;
   gate.current=true;setSaving(true);setError('');
   try{
-   const now=Date.now();
+   if(!saveStamp.current){const now=Date.now();saveStamp.current={id:'log-'+now+'-'+Math.random().toString(36).slice(2),createdAt:now};}
+   const stamp=saveStamp.current;
    await commitManualFood(food,{...makeEntry(food,portionMass(portion,'g'),meal,selectedDay,
-    'log-'+now+'-'+Math.random().toString(36).slice(2),now),portion:portionSnapshot(portion)},favorite);
+    stamp.id,stamp.createdAt),portion:portionSnapshot(portion)},favorite);
    saved.current=true;setVisible(false);
   }catch{setError('Could not save this food. Try again.');}
   finally{gate.current=false;setSaving(false);}

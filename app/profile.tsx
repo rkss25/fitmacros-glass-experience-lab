@@ -9,6 +9,7 @@ import {SettingsCard,SettingsPage,HelperText} from '../src/ui/SettingsPage';
 import {colors} from '../src/ui/tokens';
 import {MatteAction} from '../src/ui/MatteAction';
 import {DateOfBirthField} from '../src/ui/DateOfBirthField';
+import {useDurableAction} from '../src/ui/useDurableAction';
 
 function Info({label,value}:{label:string;value:string}){
  return <View style={{minHeight:47,justifyContent:'center',gap:4}}>
@@ -23,21 +24,24 @@ export default function Profile(){
  const [weight,setWeight]=useState(String(state.profile.weightKg));
  const [height,setHeight]=useState(String(state.profile.heightCm));
  const [error,setError]=useState(''),[saved,setSaved]=useState(false);
+ const actionState=useDurableAction();
  const live=state.profile;
  const target=targetsForDay(state.targets,dateKey());
- const update=<K extends keyof ProfileData>(key:K,value:ProfileData[K])=>{setDraft(p=>({...p,[key]:value}));setSaved(false);};
+ const update=<K extends keyof ProfileData>(key:K,value:ProfileData[K])=>{if(actionState.isPending())return;setDraft(p=>({...p,[key]:value}));setSaved(false);};
  const editing=personal||body;
- const save=()=>{
+ const save=async()=>{
+  if(actionState.isPending())return;
   const next={...draft,heightCm:Number(height),weightKg:Number(weight)};
   if(next.goal==='maintain')next.targetWeightKg=next.weightKg;
   const invalid=validateProfile(next,dateKey());
   if(invalid){setError(invalid);return;}
-  try{updateProfile(next);setPersonal(false);setBody(false);setError('');setSaved(true);}
+  setError('');setSaved(false);
+  try{await actionState.run(async()=>{await updateProfile(next);setPersonal(false);setBody(false);setSaved(true);});}
   catch(e){setError(e instanceof Error?e.message:'Could not save your profile.');}
  };
  const action=(section:string,open:boolean,toggle:()=>void)=>(
   <MatteAction kind="text" immediate label={(open?'Done editing ':'Edit ')+section}
-   onPress={toggle} style={{minWidth:44,minHeight:44,borderRadius:12,
+   onPress={toggle} disabled={actionState.pending} style={{minWidth:44,minHeight:44,borderRadius:12,
     paddingHorizontal:8,alignItems:'center',justifyContent:'center'}}>
    <Text style={{color:colors.accent,fontSize:14,fontWeight:'500'}}>{open?'Done':'Edit'}</Text>
   </MatteAction>);
@@ -71,9 +75,9 @@ export default function Profile(){
     {action('Body Details',body,()=>setBody(v=>!v))}
    </View>
    {body?<>
-    <Field label="Current Weight (kg)" value={weight} onChangeText={v=>{setWeight(v);setSaved(false);}}
+    <Field label="Current Weight (kg)" value={weight} onChangeText={v=>{if(!actionState.isPending()){setWeight(v);setSaved(false);}}}
      keyboardType="decimal-pad"/>
-    <Field label="Height (cm)" value={height} onChangeText={v=>{setHeight(v);setSaved(false);}}
+    <Field label="Height (cm)" value={height} onChangeText={v=>{if(!actionState.isPending()){setHeight(v);setSaved(false);}}}
      keyboardType="decimal-pad"/>
     <FormGroupLabel>Activity Level</FormGroupLabel>
     <ChoiceOptions options={settingsActivityChoices} selected={draft.activity}
@@ -85,7 +89,7 @@ export default function Profile(){
    </>}
   </SettingsCard>
   {error?<HelperText error>{error}</HelperText>:null}
-  {editing&&<Button title="Save Profile Changes" onPress={save}/>}
+  {editing&&<Button title="Save Profile Changes" disabled={actionState.pending} onPress={save}/>}
   {saved&&<HelperText>Profile saved locally. Nutrition targets have been recalculated using your saved profile.</HelperText>}
  </SettingsPage>;
 }

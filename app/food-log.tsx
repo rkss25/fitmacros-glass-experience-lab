@@ -57,6 +57,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [formError,setFormError]=useState('');
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
+ const saveStamp=useRef<ReturnType<typeof newLogStamp>|null>(null);
  const activeUnit=selected?foodMeasureUnit(selected):'g';
  const baselinePortion=editing?entryPortionDraft(editing,loggedMeasureUnit(editing)):
   newPortion(selected?defaultLogAmount(selected):100);
@@ -72,9 +73,9 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   return searchCatalogPages(catalog,query,filter==='Ingredients'?'food':null,Math.min(500,limit+1));
  },[barcode,barcodeAsked,filter,limit,mode,query,catalog,meal]);
  const shown=results.slice(0,limit);
- function choose(food:Food){setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
+ function choose(food:Food){saveStamp.current=null;setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
   setSelectedDay(today);setRemoved(false);setFormError('');}
- function close(){setSelected(null);setEditing(null);setRemoved(false);setFormError('');}
+ function close(){saveStamp.current=null;setSelected(null);setEditing(null);setRemoved(false);setFormError('');}
  function done(){const returnDay=selectedDay;close();router.replace({pathname:'/today',params:{day:returnDay}});}
  async function save(){
   if(!selected||savePending.current)return;
@@ -90,7 +91,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     if(!snapshot)throw Error('Invalid portion');
     await updateEntry({...snapshot,meal,date:selectedDay});
    }else{
-    const stamp=newLogStamp();
+    const stamp=saveStamp.current??(saveStamp.current=newLogStamp());
     await updateEntry({...makeEntry(selected,n,meal,selectedDay,stamp.id,stamp.createdAt),portion:portionSnapshot(portion)});
    }
    done();

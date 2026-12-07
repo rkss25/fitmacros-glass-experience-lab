@@ -16,6 +16,8 @@ import {MetricGlyph} from './MetricGlyph';
 import {NativeActionMenu,MoreActionLabel} from './NativeActionMenu';
 import {FloatingModal} from './ModalPresentation';
 import {ConfirmationActions} from './ConfirmationActions';
+import {MatteAction} from './MatteAction';
+import {useDurableAction} from './useDurableAction';
 import {displayNumber,metricUnit} from './metricMath';
 import {colors,fixedModalCardFill,spacing,sectionStackGap,textRoles} from './tokens';
 
@@ -75,7 +77,9 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
  items:ConfirmationItem[];context?:Context;children?:React.ReactNode;feedback?:React.ReactNode;allowLastRemoval?:boolean;
  summaryTestID?:string;removedMessage?:string;groupByMeal?:boolean;
 }){
- const {state,toggleFavoriteFood}=useDemo();
+ const {state,toggleFavoriteFood,storageError,retryStorageWrite}=useDemo();
+ const [favoriteFailure,setFavoriteFailure]=useState(false);
+ const favoriteRetry=useDurableAction();
  const catalog=useCatalog();
  const [editing,setEditing]=useState<{key:string;kind:'portion'|'source';visible:boolean}|null>(null);
  const reviewed=items.map(item=>({item,...reviewFood(item.food,item.portion,item.reference,item.original)}));
@@ -89,7 +93,10 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
  const finishEditor=()=>setEditing(null);
  const favoriteKey=(item:ConfirmationItem)=>item.favoriteId??(item.original?savedEntryCatalogId(item.original,catalog.curated):item.food.id);
  const isFavorite=(item:ConfirmationItem)=>item.favorite?.selected??(state.favoriteFoodIds??[]).includes(favoriteKey(item));
- const toggleFavorite=(item:ConfirmationItem)=>item.favorite?item.favorite.onToggle():toggleFavoriteFood(favoriteKey(item));
+ const toggleFavorite=(item:ConfirmationItem)=>{
+  if(item.favorite){item.favorite.onToggle();return;}
+  void toggleFavoriteFood(favoriteKey(item)).catch(()=>setFavoriteFailure(true));
+ };
  const showEditor=(key:string,kind:'portion'|'source')=>{if(editing)return;Keyboard.dismiss();setEditing({key,kind,visible:true});};
  // Old snapshots do not retain original source metadata. Show the matching
  // current reference explicitly as such; never use it to recalculate nutrition.
@@ -149,6 +156,13 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
     {children}
    </ListGroup>
   </View>}
+  {favoriteFailure&&storageError?<View style={{gap:spacing.xs}}>
+   <Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>The favorite change is not saved yet.</Text>
+   <MatteAction kind="text" label="Retry favorite changes" immediate disabled={favoriteRetry.pending}
+    onPress={()=>{void favoriteRetry.run(retryStorageWrite).catch(()=>{});}} style={{minHeight:44,justifyContent:'center'}}>
+    <Text style={{fontSize:13,color:colors.accent}}>Retry</Text>
+   </MatteAction>
+  </View>:null}
   {feedback}
   <FoodNutrientSections nutrients={nutrients}/>
   {editor&&editing?.kind==='portion'&&<IndividualPortionEditor key={editor.key} item={editor} visible={editing.visible}

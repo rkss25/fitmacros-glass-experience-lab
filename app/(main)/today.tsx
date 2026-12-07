@@ -1,5 +1,5 @@
 import {useAppearance} from '../../src/ui/appearance';
-import React,{useState} from 'react';
+import React,{useRef,useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
 import {CalendarDays,Copy,FileText,Trash2} from 'lucide-react-native';
@@ -12,7 +12,7 @@ import {MealSection} from '../../src/ui/MealSection';
 import {PastMealSheet} from '../../src/ui/PastMealSheet';
 import {MealDestinationSheet} from '../../src/ui/MealDestinationSheet';
 import {CopyDaySheet} from '../../src/ui/CopyDaySheet';
-import {copyDayEntriesForDates,copyMealEntriesForDestinations,mealEntryIds,moveMealEntries} from '../../src/domain/mealBulk';
+import {copyDayEntriesForDates,copyMealEntriesForDestinations,mealEntryIds,moveMealEntries,newCopyStamp,type CopyStamp} from '../../src/domain/mealBulk';
 import {DayCarousel} from '../../src/ui/DayCarousel';
 import {MetricTile} from '../../src/ui/MetricTile';
 import {displayNumber} from '../../src/ui/metricMath';
@@ -21,6 +21,7 @@ import {FoodDetailsSheet} from '../../src/ui/FoodDetailsSheet';
 import {MatteAction} from '../../src/ui/MatteAction';
 import {FloatingModal,useFixedModalRetention} from '../../src/ui/ModalPresentation';
 import {ConfirmationActions} from '../../src/ui/ConfirmationActions';
+import {useDurableAction} from '../../src/ui/useDurableAction';
 import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
@@ -48,17 +49,20 @@ export default function Today(){
  return <Diary key={key} initialDay={key}/>;
 }
 function Diary({initialDay}:{initialDay:string}){
- const {state,deleteEntry,deleteEntries,updateEntry,updateEntries,commitDiaryDeletion}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
+ const {state,updateEntry,updateEntries,commitDiaryDeletion}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
  const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
- const [copyMealChoice,setCopyMealChoice]=useState<MealChoice|null>(null);
+ const [copyMealChoice,setCopyMealChoiceState]=useState<MealChoice|null>(null);
+ const copyStamp=useRef<CopyStamp|null>(null),dayCopyStamp=useRef<CopyStamp|null>(null);
+ const setCopyMealChoice=(choice:MealChoice|null)=>{if(choice)copyStamp.current=null;setCopyMealChoiceState(choice);};
  const [historyMeal,setHistoryMeal]=useState<Meal|null>(null);
  const historySheet=useFixedModalRetention(historyMeal);
  const [moveChoice,setMoveChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [datePickerOpen,setDatePickerOpen]=useState(false),[clearDayOpen,setClearDayOpen]=useState(false);
+ const clearAction=useDurableAction(),deleteAction=useDurableAction();
  const [copyDayOpen,setCopyDayOpen]=useState(false);
  const [copyDayEpoch,setCopyDayEpoch]=useState(0);
  const [selectedMetric,setSelectedMetric]=useState<NutrientKey|null>(null);
@@ -80,7 +84,8 @@ function Diary({initialDay}:{initialDay:string}){
    (!choice.entryId||entry.id===choice.entryId)&&(!choice.sourceIds||choice.sourceIds.includes(entry.id)));
  const performCopy=async(choice:MealChoice,days:string[],destMeals:Meal[],selectedFoods:LogEntry[])=>{
   const destinationMeals=destMeals;
-   const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,choice.sourceDay??selected);
+   const stamp=copyStamp.current??(copyStamp.current=newCopyStamp());
+   const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,choice.sourceDay??selected,stamp);
   if(copies.length){
    await updateEntries(copies);
    const destinations=new Set(copies.map(entry=>entry.date)).size;
@@ -92,7 +97,8 @@ function Diary({initialDay}:{initialDay:string}){
  };
  const performCopyDay=async(days:string[],sourceMeals:Meal[],draft:LogEntry[])=>{
   const selectedSource=draft.filter(entry=>sourceMeals.includes(entry.meal));
-  const copies=copyDayEntriesForDates(selectedSource,days,selected);
+  const stamp=dayCopyStamp.current??(dayCopyStamp.current=newCopyStamp());
+  const copies=copyDayEntriesForDates(selectedSource,days,selected,stamp);
   if(copies.length){
    await updateEntries(copies);
    const count=new Set(copies.map(entry=>entry.date)).size;
@@ -129,7 +135,7 @@ function Diary({initialDay}:{initialDay:string}){
    {label:'Go to Date',Icon:CalendarDays,nativeAssetName:nativeMenuGlyphAssets.calendarDays,
     systemImage:'calendar',onPress:()=>setDatePickerOpen(true)},
    {label:'Copy Day',Icon:Copy,nativeAssetName:nativeMenuGlyphAssets.copy,
-    systemImage:'doc.on.doc',onPress:()=>{setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
+    systemImage:'doc.on.doc',onPress:()=>{dayCopyStamp.current=null;setCopyDayEpoch(v=>v+1);setCopyDayOpen(true);}},
    {label:'Clear Day',Icon:Trash2,nativeAssetName:nativeMenuGlyphAssets.trash2,
     systemImage:'trash',onPress:()=>setClearDayOpen(true),destructive:true}
   ]}/>}>
@@ -187,12 +193,12 @@ function Diary({initialDay}:{initialDay:string}){
    sourceDay={selected} entries={entries} onClose={()=>setCopyDayOpen(false)}
    onCopy={performCopyDay}/>
   <FloatingModal visible={clearDayOpen} title="Clear Day" titleAlign="left" maxWidth={390}
-   onClose={()=>setClearDayOpen(false)} testID="logs-clear-day-confirmation">
+   dismissDisabled={clearAction.pending} canDismiss={()=>!clearAction.isPending()} onClose={()=>{if(!clearAction.isPending())setClearDayOpen(false);}} testID="logs-clear-day-confirmation">
    <ConfirmationActions
     message={entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
     cancelLabel="Cancel" confirmLabel="Clear" visible={clearDayOpen} showConfirm={entries.length>0}
     onCancel={()=>setClearDayOpen(false)}
-    onConfirm={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}/>
+    onConfirm={async()=>{await clearAction.run(async()=>{await commitDiaryDeletion(entries.map(entry=>entry.id));setClearDayOpen(false);});}}/>
   </FloatingModal>
   {historySheet.value!==null&&<PastMealSheet meal={historySheet.value} entries={state.entries}
     visible={historySheet.visible} onDismissComplete={historySheet.onDismissComplete}
@@ -216,7 +222,8 @@ function Diary({initialDay}:{initialDay:string}){
   <FoodDetailsSheet entry={food} onClose={()=>setFood(null)}
    onSave={async updated=>{if(updated)await updateEntry(updated);else if(food)await commitDiaryDeletion([food.id]);setFood(null);}}/>
   <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
-   onClose={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
+   dismissDisabled={deleteAction.pending} canDismiss={()=>!deleteAction.isPending()}
+   onClose={()=>{if(!deleteAction.isPending()){setPendingDelete(null);setPendingDeleteMeal(null);}}}
    title={pendingDeleteMeal?'Delete all '+pendingDeleteMeal+'?':'Delete logged food?'}
    maxWidth={390} titleAlign="left" testID="meal-delete-floating">
    <ConfirmationActions
@@ -225,9 +232,11 @@ function Diary({initialDay}:{initialDay:string}){
     cancelLabel="Cancel" visible={pendingDelete!==null||pendingDeleteMeal!==null}
     confirmLabel="Delete"
     onCancel={()=>{setPendingDelete(null);setPendingDeleteMeal(null);}}
-    onConfirm={()=>{if(pendingDeleteMeal)deleteEntries(mealEntryIds(state.entries,selected,pendingDeleteMeal));
-     else if(pendingDelete)deleteEntry(pendingDelete.id);
-     setPendingDelete(null);setPendingDeleteMeal(null);}}/>
+    onConfirm={async()=>{await deleteAction.run(async()=>{
+     if(pendingDeleteMeal)await commitDiaryDeletion(mealEntryIds(state.entries,selected,pendingDeleteMeal));
+     else if(pendingDelete)await commitDiaryDeletion([pendingDelete.id]);
+     setPendingDelete(null);setPendingDeleteMeal(null);
+    });}}/>
   </FloatingModal>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}
    nutrients={totals} day={selected} calorieGoal={target.calories}

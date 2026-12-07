@@ -53,7 +53,7 @@ type FloatingProps={
  /** Go to Date is the only content-sized, non-scrollable large floating calendar. */
  variant?:'default'|'calendar'|'bottomTask';
  fixedHeight?:number;
- onConfirm?:()=>void;confirmDisabled?:boolean;confirmLabel?:string;dismissLabel?:string;
+ onConfirm?:()=>void;confirmDisabled?:boolean;dismissDisabled?:boolean;canDismiss?:()=>boolean;confirmLabel?:string;dismissLabel?:string;
  placement?:'center'|'anchored';anchorRef?:React.RefObject<View|null>;anchorRect?:Rect|null;
  maxWidth?:number;scrollContent?:boolean;testID?:string;titleAlign?:'left'|'center';estimatedHeight?:number;
  spotlight?:boolean;onDismissComplete?:()=>void;onShow?:()=>void;
@@ -63,7 +63,7 @@ type FloatingProps={
  compactDialog?:boolean;
 };
 export function FloatingModal({visible,title,onClose,children,variant='default',
- onConfirm,confirmDisabled=false,confirmLabel='Confirm',dismissLabel='Cancel',
+ onConfirm,confirmDisabled=false,dismissDisabled=false,canDismiss,confirmLabel='Confirm',dismissLabel='Cancel',
  placement='center',anchorRef,anchorRect,maxWidth=570,scrollContent=false,testID,
  titleAlign='center',estimatedHeight,titleIcon,spotlight=false,onDismissComplete,onShow,embedded=false,fixedHeight,compactDialog=true}:FloatingProps){
  const {width,height,fontScale}=useWindowDimensions(),insets=useSafeAreaInsets(),keyboardHeight=useKeyboardHeight(visible),reduceMotion=useReducedMotion();
@@ -140,6 +140,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   return ()=>{window.removeEventListener('resize',update);window.removeEventListener('scroll',update,true);};
  },[visible,open,anchorRef,width,height,keyboardHeight,dismissGate]);
  const requestClose=useCallback(()=>{
+  if(dismissDisabled||canDismiss?.()===false)return;
   const cycle=dismissGate.begin();
   if(cycle===null)return;
   if(Platform.OS==='ios'||reduceMotion){onClose();return;}
@@ -152,11 +153,11 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    if(!finished){dismissGate.cancel(cycle);return;}
    if(dismissGate.shouldComplete(cycle))onClose();
   });
- },[dismissGate,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
+ },[dismissGate,dismissDisabled,canDismiss,reduceMotion,onClose,entrance,floatingPreset,appearScale]);
  const pan=useMemo(()=>PanResponder.create({
   // The title alone owns drag dismissal. Content, scroll, controls and
   // anchored contextual options never enter this PanResponder.
-  onMoveShouldSetPanResponder:(_,g)=>!open&&scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
+  onMoveShouldSetPanResponder:(_,g)=>!dismissDisabled&&!open&&scrollAtTop&&g.dy>17&&Math.abs(g.dy)>Math.abs(g.dx)*1.4,
   onPanResponderMove:(_,g)=>drag.setValue(Math.max(0,g.dy)),
   onPanResponderRelease:(_,g)=>{
    if(g.dy>120||(g.dy>38&&g.vy>1.15)){
@@ -169,7 +170,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
    if(reduceMotion)drag.setValue(0);
    else Animated.spring(drag,{toValue:0,useNativeDriver:true}).start();
   }
- }),[drag,requestClose,scrollAtTop,open,reduceMotion]);
+ }),[drag,requestClose,scrollAtTop,open,reduceMotion,dismissDisabled]);
  const originalContentWidth=open?Math.min(230,width-24):Math.min(maxWidth,width-2*(isBottomTask?spacing.sm:spacing.screen));
  const accessibleDialog=fontScale>1.25||width<350;
  const contentWidth=compact?Math.min(originalContentWidth,accessibleDialog?maxWidth:compactDialogLayout.maxWidth,
@@ -225,7 +226,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
      <View testID="floating-calendar-header" style={{height:calendarHeaderHeight,flexDirection:'row',
        paddingTop:calendarHeaderVertical.top,paddingBottom:calendarHeaderVertical.bottom,
       alignItems:'center',justifyContent:'space-between',gap:10}}>
-      <GlassControl label={dismissLabel} onPress={requestClose} holdPreview={false}
+      <GlassControl label={dismissLabel} onPress={requestClose} disabled={dismissDisabled} holdPreview={false}
        style={{width:HEADER_ACTION_SIZE,height:HEADER_ACTION_SIZE}}><ModalActionGlyph role="close"/></GlassControl>
       <Text accessibilityRole="header" numberOfLines={1}
        style={{flex:1,textAlign:'center',fontSize:16,fontWeight:'600',color:colors.ink}}>{title}</Text>
@@ -243,7 +244,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  const body=<View style={{flex:1,alignItems:'center',justifyContent:isBottomTask?'flex-end':'center',
    paddingTop:insets.top,paddingBottom:isBottomTask?spacing.sm:insets.bottom+keyboardHeight}}>
    <Pressable testID="floating-outside-dismiss" accessibilityRole="button"
-    accessibilityLabel="Dismiss dialog" onPress={requestClose}
+    accessibilityLabel="Dismiss dialog" disabled={dismissDisabled} onPress={requestClose}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,
      backgroundColor:compact?compactDialogLayout.backdrop:spotlight?'rgba(20,26,32,.18)':'transparent'}}/>
    <Animated.View testID={testID??'floating-modal'} pointerEvents={needsPosition?'none':'auto'}

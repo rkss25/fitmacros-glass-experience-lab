@@ -6,6 +6,7 @@ import {StatusBar} from 'expo-status-bar';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {CatalogProvider} from '../src/data/catalogBinding';
 import {DemoProvider} from '../src/data/demo';
+import {DemoStorageGate} from '../src/ui/DemoStorageGate';
 import {AppearanceProvider,useAppearance} from '../src/ui/appearance';
 import {NavMotionProvider} from '../src/ui/Shell';
 import {LoggingProvider} from '../src/ui/LoggingModal';
@@ -22,7 +23,7 @@ function Routes(){
   const base=isDark?DarkTheme:DefaultTheme;
   return {...base,colors:{...base.colors,background:navigationSurface,card:navigationSurface}};
  },[isDark,navigationSurface]);
- return <ThemeProvider value={navigationTheme}><CatalogProvider><DemoProvider><NavMotionProvider><LoggingProvider><StatusBar style={isDark?'light':'dark'}/>
+ return <ThemeProvider value={navigationTheme}><CatalogProvider><DemoProvider><DemoStorageGate><NavMotionProvider><LoggingProvider><StatusBar style={isDark?'light':'dark'}/>
   <Stack screenOptions={{headerShown:false,...transitions.detailPage,
    contentStyle:{backgroundColor:navigationSurface}}}>
    <Stack.Screen name="(main)" options={transitions.tabRoot}/>
@@ -43,7 +44,7 @@ function Routes(){
    <Stack.Screen name="resources"/>
    <Stack.Screen name="about"/>
   </Stack>
- </LoggingProvider></NavMotionProvider></DemoProvider></CatalogProvider></ThemeProvider>;
+ </LoggingProvider></NavMotionProvider></DemoStorageGate></DemoProvider></CatalogProvider></ThemeProvider>;
 }
 export default function RootLayout(){
  return <SafeAreaProvider>{Platform.OS==='ios'?

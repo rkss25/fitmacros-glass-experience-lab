@@ -27,7 +27,7 @@ export function SettingsCard({title,children}:{
 }
 export function HelperText({children,error=false}:{children:React.ReactNode;error?:boolean}){
  useAppearance();
- return <Text style={{fontSize:13,lineHeight:19,color:error?colors.danger:colors.muted}}>{children}</Text>;
+ return <Text accessibilityRole={error?'alert':undefined} style={{fontSize:13,lineHeight:19,color:error?colors.danger:colors.muted}}>{children}</Text>;
 }
 
 /** Settings destination rows reuse the Library/More grouped row and feedback owner. */
