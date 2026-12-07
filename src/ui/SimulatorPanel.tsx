@@ -1,5 +1,6 @@
+import {showToast} from './ToastMaster';
 import React,{forwardRef,useImperativeHandle,useMemo,useRef,useState} from 'react';
-import {Alert,Platform,Text,View} from 'react-native';
+import {Text,View} from 'react-native';
 import {ChevronDown,ChevronUp,FileDown,Info,Pencil,RotateCcw,TrendingUp} from 'lucide-react-native';
 import {useAppearance} from './appearance';
 import {useDemo} from '../data/demo';
@@ -158,11 +159,8 @@ export const SimulatorPanel=forwardRef<SimulatorPanelHandle>(function SimulatorP
   setExporting(true);
   try{
    await exportSimulatorPdf({scenario,projection:results,summary,influences,guide});
-  }catch(error){
-   const message=error instanceof Error&&error.message?error.message:
-    'Please try exporting the PDF again.';
-   if(Platform.OS==='web'&&typeof window!=='undefined')window.alert(message);
-   else Alert.alert('Unable to export PDF',message);
+  }catch{
+   showToast('failure','PDF export failed');
   }finally{
    exportInFlight.current=false;
    setExporting(false);

@@ -1,3 +1,4 @@
+import {showToast} from '../src/ui/ToastMaster';
 import React,{useState} from 'react';
 import {useDemo} from '../src/data/demo';
 import {dateKey,estimateTargets,targetsForDay,validateProfile} from '../src/domain/logic';
@@ -19,14 +20,14 @@ export default function Goals(){
   calories:String(original.calories),protein:String(original.protein),
   carbohydrates:String(original.carbohydrates),total_fat:String(original.total_fat)
  });
- const [error,setError]=useState(''),[saved,setSaved]=useState(false);
+ const [error,setError]=useState('');
  const action=useDurableAction();
  const changeGoal=(goal:Goal)=>{
   if(action.isPending())return;
   const next={...profile,goal,weeklyPaceFraction:profile.goal===goal?
    profile.weeklyPaceFraction:defaultWeeklyPace(goal)};
   if(goal==='maintain'){next.targetWeightKg=next.weightKg;setWeight(String(next.weightKg));}
-  setProfile(next);setSaved(false);
+  setProfile(next);
  };
  const draft:Profile={...profile,targetWeightKg:Number(weight),
   weeklyPaceFraction:profile.weeklyPaceFraction};
@@ -38,7 +39,7 @@ export default function Goals(){
    const t=estimateTargets(draft,today);
    setMacros({calories:String(t.calories),protein:String(t.protein),
     carbohydrates:String(t.carbohydrates),total_fat:String(t.total_fat)});
-   setError('');setSaved(false);
+   setError('');
   }catch(e){setError(e instanceof Error?e.message:'Could not estimate targets.');}
  };
  const save=async()=>{
@@ -53,13 +54,13 @@ export default function Goals(){
    [values.protein,values.carbohydrates,values.total_fat].some(v=>!Number.isFinite(v)||v<0||v>2500)){
    setError('Enter valid calorie and macronutrient amounts.');return;
   }
-  setError('');setSaved(false);
-  try{await action.run(async()=>{await updateGoals(draft,{...values,effectiveDate:today});setSaved(true);});}
+  setError('');
+  try{await action.run(async()=>{await updateGoals(draft,{...values,effectiveDate:today});showToast('success','Goals saved');});}
   catch(e){setError(e instanceof Error?e.message:'Could not save goals.');}
  };
  const changeMacro=(key:keyof typeof macros,value:string)=>{
   if(action.isPending())return;
-  setMacros(p=>({...p,[key]:value}));setSaved(false);
+  setMacros(p=>({...p,[key]:value}));
  };
  return <SettingsPage route="/goals" title="Goals">
   <SettingsCard title="Goal & Timeframe">
@@ -67,17 +68,17 @@ export default function Goals(){
    <ChoiceOptions options={goals} selected={profile.goal} onChange={changeGoal}/>
    {profile.goal!=='maintain'&&<>
     <Field label="Target Weight (kg)" keyboardType="decimal-pad" value={weight}
-     onChangeText={v=>{if(!action.isPending()){setWeight(v);setSaved(false);}}}/>
+     onChangeText={v=>{if(!action.isPending()){setWeight(v);}}}/>
     <FormGroupLabel>Weekly weight-goal pace</FormGroupLabel>
     <ChoiceOptions options={weeklyPaceChoices(profile.goal)} selected={profile.weeklyPaceFraction}
-     onChange={rate=>{if(!action.isPending()){setProfile(p=>({...p,weeklyPaceFraction:rate}));setSaved(false);}}}/>
+     onChange={rate=>{if(!action.isPending()){setProfile(p=>({...p,weeklyPaceFraction:rate}));}}}/>
     <HelperText>About {(profile.weightKg*profile.weeklyPaceFraction).toFixed(2)} kg/week, estimated—not guaranteed.</HelperText>
    </>}
    <HelperText>Saving updates the current active targets without rewriting earlier Food Logs.</HelperText>
   </SettingsCard>
   <SettingsCard title="Activity Level">
    <ChoiceOptions options={settingsActivityChoices} selected={profile.activity}
-    onChange={a=>{if(!action.isPending()){setProfile(p=>({...p,activity:a}));setSaved(false);}}}/>
+    onChange={a=>{if(!action.isPending()){setProfile(p=>({...p,activity:a}));}}}/>
   </SettingsCard>
   <SettingsCard title="Nutrition Targets">
    <HelperText>Targets apply from the save date. Choose recommended values or enter your own.</HelperText>
@@ -93,6 +94,5 @@ export default function Goals(){
   </SettingsCard>
   {error&&<HelperText error>{error}</HelperText>}
   <Button title="Save Goals & Targets" disabled={action.pending} onPress={save}/>
-  {saved&&<HelperText>Saved. Goals and Insights now use these targets.</HelperText>}
  </SettingsPage>;
 }

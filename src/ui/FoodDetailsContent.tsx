@@ -1,3 +1,4 @@
+import {showToast} from './ToastMaster';
 import React,{useRef,useState} from 'react';
 import {Keyboard,Linking,Platform,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../data/demo';
@@ -95,7 +96,7 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
  const isFavorite=(item:ConfirmationItem)=>item.favorite?.selected??(state.favoriteFoodIds??[]).includes(favoriteKey(item));
  const toggleFavorite=(item:ConfirmationItem)=>{
   if(item.favorite){item.favorite.onToggle();return;}
-  void toggleFavoriteFood(favoriteKey(item)).catch(()=>setFavoriteFailure(true));
+  void toggleFavoriteFood(favoriteKey(item)).then(()=>showToast('success','Favorites updated')).catch(()=>setFavoriteFailure(true));
  };
  const showEditor=(key:string,kind:'portion'|'source')=>{if(editing)return;Keyboard.dismiss();setEditing({key,kind,visible:true});};
  // Old snapshots do not retain original source metadata. Show the matching

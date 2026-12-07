@@ -46,6 +46,9 @@ async function main() {
   if (!podLock.includes('  - FitmacrosCameraSelector (')) {
     throw new Error('CocoaPods did not link FitmacrosCameraSelector. A JS-only camera tab animation is not an acceptable fallback.');
   }
+  if (!podLock.includes('  - ExpoHaptics (')) {
+    throw new Error('CocoaPods did not link ExpoHaptics. Install the SDK-matched dependencies before preparing iOS.');
+  }
   const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
   const options = app.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-build-properties')[1];
   // Apply only the approved build-property and Xcode mods. No template regeneration,

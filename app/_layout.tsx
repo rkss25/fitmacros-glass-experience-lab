@@ -10,6 +10,7 @@ import {DemoStorageGate} from '../src/ui/DemoStorageGate';
 import {AppearanceProvider,useAppearance} from '../src/ui/appearance';
 import {NavMotionProvider} from '../src/ui/Shell';
 import {LoggingProvider} from '../src/ui/LoggingModal';
+import {ToastMaster} from '../src/ui/ToastMaster';
 import {transitions} from '../src/ui/interactionMotion';
 import {navigationCanvasColor} from '../src/ui/tokens';
 // Main tabs retain their own interaction; every secondary page shares the same push/pop.
@@ -44,6 +45,7 @@ function Routes(){
    <Stack.Screen name="resources"/>
    <Stack.Screen name="about"/>
   </Stack>
+   <ToastMaster/>
  </LoggingProvider></NavMotionProvider></DemoStorageGate></DemoProvider></CatalogProvider></ThemeProvider>;
 }
 export default function RootLayout(){

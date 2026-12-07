@@ -26,6 +26,7 @@ import {WidgetManager} from '../../src/ui/WidgetManager';
 import {GoalWeekSheet} from '../../src/ui/GoalWeekSheet';
 import {GoToDateSheet} from '../../src/ui/GoToDateSheet';
 import {useLogging} from '../../src/ui/LoggingModal';
+import {showToast} from '../../src/ui/ToastMaster';
 import {nativeMenuGlyphAssets} from '../../src/ui/nativeMenuGlyphAssets';
 import {colors,spacing,sectionStackGap,fullWidthAccentTintActionStyle} from '../../src/ui/tokens';
 import {isDesktopExperience} from '../../src/ui/platformLayout';
@@ -59,7 +60,6 @@ function Diary({initialDay}:{initialDay:string}){
  const [historyMeal,setHistoryMeal]=useState<Meal|null>(null);
  const historySheet=useFixedModalRetention(historyMeal);
  const [moveChoice,setMoveChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
- const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
  const [datePickerOpen,setDatePickerOpen]=useState(false),[clearDayOpen,setClearDayOpen]=useState(false);
  const clearAction=useDurableAction(),deleteAction=useDurableAction();
@@ -88,11 +88,8 @@ function Diary({initialDay}:{initialDay:string}){
    const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,choice.sourceDay??selected,stamp);
   if(copies.length){
    await updateEntries(copies);
-   const destinations=new Set(copies.map(entry=>entry.date)).size;
-   setCopyFeedback(copies.length+' new '+(copies.length===1?'entry':'entries')+
-    ' copied to '+destinations+' '+(destinations===1?'date':'dates')+
-    ' and '+destinationMeals.length+' '+(destinationMeals.length===1?'meal':'meals'));
-  }
+   showToast('success',copies.length+(copies.length===1?' entry copied':' entries copied'));
+  }else showToast('warning','No entries copied');
   setCopyMealChoice(null);
  };
  const performCopyDay=async(days:string[],sourceMeals:Meal[],draft:LogEntry[])=>{
@@ -101,21 +98,17 @@ function Diary({initialDay}:{initialDay:string}){
   const copies=copyDayEntriesForDates(selectedSource,days,selected,stamp);
   if(copies.length){
    await updateEntries(copies);
-   const count=new Set(copies.map(entry=>entry.date)).size;
-   setCopyFeedback(copies.length+' '+(copies.length===1?'food entry':'food entries')+
-    ' copied to '+count+' '+(count===1?'day':'days')+
-    ' with original meal categories');
-  }
+   showToast('success',copies.length+(copies.length===1?' entry copied':' entries copied'));
+  }else showToast('warning','No entries copied');
   setCopyDayOpen(false);
  };
  const performMove=async(choice:{meal:Meal;entryId?:string},date:string,meal:Meal,draft:LogEntry[])=>{
   if(date===selected&&meal===choice.meal)return;
   const source=moveMealEntries(draft,date,meal);
-  if(!source.length)return;
+  if(!source.length){showToast('warning','No entries to move');return;}
   // Keep Move open on a storage failure. The destination sheet owns the retry error.
   await updateEntries(source);
-  setCopyFeedback(source.length+' '+(source.length===1?'entry':'entries')+
-   ' moved to '+meal+' on '+formatLogDate(date));
+  showToast('success',source.length+(source.length===1?' entry moved':' entries moved'));
   setMoveChoice(null);
  };
  const copyDestination=copySheet.value!==null&&<MealDestinationSheet
@@ -181,11 +174,7 @@ function Diary({initialDay}:{initialDay:string}){
    })}
   </View>
   </View>
-  {copyFeedback!==''&&<MatteAction kind="chip" immediate accessibilityState={{selected:false}}
-   label="Dismiss copy confirmation" onPress={()=>setCopyFeedback('')}
-   style={{paddingVertical:10,paddingHorizontal:14,borderRadius:14,marginVertical:8}}>
-   <Text accessibilityRole="alert" style={{color:colors.accent,fontSize:13}}>{copyFeedback} · Dismiss</Text>
-  </MatteAction>}
+
   <WidgetManager kind="goals" visible={manage} onClose={()=>setManage(false)}/>
   <GoToDateSheet visible={datePickerOpen} selected={selected}
    onClose={()=>setDatePickerOpen(false)} onSelect={setSelected}/>
@@ -198,7 +187,7 @@ function Diary({initialDay}:{initialDay:string}){
     message={entries.length?'Remove all '+entries.length+' food '+(entries.length===1?'entry':'entries')+' from '+when+'? This cannot be undone.':'No food entries to clear on '+when+'.'}
     cancelLabel="Cancel" confirmLabel="Clear" visible={clearDayOpen} showConfirm={entries.length>0}
     onCancel={()=>setClearDayOpen(false)}
-    onConfirm={async()=>{await clearAction.run(async()=>{await commitDiaryDeletion(entries.map(entry=>entry.id));setClearDayOpen(false);});}}/>
+    onConfirm={async()=>{await clearAction.run(async()=>{await commitDiaryDeletion(entries.map(entry=>entry.id));showToast('success','Day cleared');setClearDayOpen(false);});}}/>
   </FloatingModal>
   {historySheet.value!==null&&<PastMealSheet meal={historySheet.value} entries={state.entries}
     visible={historySheet.visible} onDismissComplete={historySheet.onDismissComplete}
@@ -220,7 +209,7 @@ function Diary({initialDay}:{initialDay:string}){
     onMove={(date,meal,draft)=>moveSheet.value?performMove(moveSheet.value,date,meal,draft):Promise.resolve()}/>}
   <GoalWeekSheet visible={selectedMetric!==null} onClose={()=>setSelectedMetric(null)} metric={selectedMetric} day={selected}/>
   <FoodDetailsSheet entry={food} onClose={()=>setFood(null)}
-   onSave={async updated=>{if(updated)await updateEntry(updated);else if(food)await commitDiaryDeletion([food.id]);setFood(null);}}/>
+   onSave={async updated=>{if(updated){await updateEntry(updated);showToast('success','Entry saved');}else if(food){await commitDiaryDeletion([food.id]);showToast('success','Entry deleted');}setFood(null);}}/>
   <FloatingModal visible={pendingDelete!==null||pendingDeleteMeal!==null}
    dismissDisabled={deleteAction.pending} canDismiss={()=>!deleteAction.isPending()}
    onClose={()=>{if(!deleteAction.isPending()){setPendingDelete(null);setPendingDeleteMeal(null);}}}
@@ -235,7 +224,8 @@ function Diary({initialDay}:{initialDay:string}){
     onConfirm={async()=>{await deleteAction.run(async()=>{
      if(pendingDeleteMeal)await commitDiaryDeletion(mealEntryIds(state.entries,selected,pendingDeleteMeal));
      else if(pendingDelete)await commitDiaryDeletion([pendingDelete.id]);
-     setPendingDelete(null);setPendingDeleteMeal(null);
+      showToast('success',pendingDeleteMeal?'Meal cleared':'Entry deleted');
+      setPendingDelete(null);setPendingDeleteMeal(null);
     });}}/>
   </FloatingModal>
   <NutrientTotalsSheet visible={totalsOpen} onClose={()=>setTotalsOpen(false)}

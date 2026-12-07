@@ -399,3 +399,8 @@ console.log('PASS static iOS-only shared-modal/button ownership, grouped-list co
 
 const libraryKeyboardPage=read('app/library/[category].tsx');
 assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('<VStack spacing={spacing.sm}>')&&librarySearchSource.includes('<BottomTaskDockTransition placement="inline" keyboardFocused={keyboardFocused} active={active} rootBottomInset={rootBottomInset}>')&&dockGeometrySource.includes('export const taskDockKeyboardGap=spacing.sm;')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');
+
+// Global transient feedback must use the native glass owner without a new modal.
+const toastMaster=read('src/ui/ToastMaster.tsx');
+assert.ok(toastMaster.includes('<GlassSurface variant="popup"')&&toastMaster.includes('pointerEvents="none"')&&toastMaster.includes('numberOfLines={1}')&&!toastMaster.includes('<Modal '),'Shared status toast remains nonblocking native glass');
+assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/ModalPresentation.tsx').includes('<ToastHost enabled={visible}')&&!read('app/(main)/today.tsx').includes('setCopyFeedback'),'Root and modal layers use one transient status owner');

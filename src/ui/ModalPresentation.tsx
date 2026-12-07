@@ -7,6 +7,7 @@ import {Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {EdgeBlur,ModalHeaderBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,scrollHeaderGeometry,SCROLL_HEADER_FADE_TAIL,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
+import {ToastHost,ToastLayer} from './ToastMaster';
 import {ConfirmActionGlyph} from './HeaderActionGlyph';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -281,16 +282,18 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   </View>;
  // Embedded presentation is retained for existing short-lived overlays
  // inside a FixedModal; the large calendar is always a standalone FloatingModal.
- if(embedded)return visible?<View testID={testID?testID+'-host':undefined}
+ if(embedded)return visible?<ToastLayer><View testID={testID?testID+'-host':undefined}
   accessibilityViewIsModal
   style={{position:'absolute',top:0,right:0,bottom:0,left:0,zIndex:30}}>
   {body}
- </View>:null;
- return <Modal visible={visible} transparent animationType={Platform.OS==='ios'?'fade':'none'} onRequestClose={isCalendar?()=>{}:requestClose}
+ <ToastHost top={spacing.sm}/>
+ </View></ToastLayer>:null;
+ return <ToastLayer><Modal visible={visible} transparent animationType={Platform.OS==='ios'?'fade':'none'} onRequestClose={isCalendar?()=>{}:requestClose}
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {isCalendar?calendarBody:body}
- </Modal>;
+ <ToastHost enabled={visible} top={insets.top+spacing.sm}/>
+ </Modal></ToastLayer>;
 }
 /** A native list or keyboard-aware task owns its viewport; FixedModal owns geometry and chrome. */
 export type NativeFixedScrollBody={topInset:number;bottomInset:number;horizontalInset:number;safeAreaBottom:number;onScroll:(offsetY:number)=>void};
@@ -443,7 +446,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     interactiveDismissDisabled(hasChanges||dismissDisabled)
    ]}>
     <RNHostView>
-   {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}</View>:
+   {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}<ToastHost enabled={visible} top={spacing.sm}/></View>:
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
     {nativeScrollBody?<React.Fragment key={scrollSession}>{nativeScrollBody({
       topInset:scrollChrome.contentStart,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
@@ -482,6 +485,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       onConfirm={()=>{setDiscard(false);onClose();}}/>
     </FloatingModal>
     {floatingOverlay}
+   <ToastHost enabled={visible} top={spacing.sm}/>
    </View>}
     </RNHostView>
    </Group>
@@ -492,9 +496,9 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
 /** One semantic FixedModal API: native SwiftUI on iOS, retained legacy
  * renderer only for non-iOS compatibility, never a parallel iOS route. */
 export function FixedModal(props:FixedProps){
- return <FixedModalSurfaceContext.Provider value={true}>
+ return <FixedModalSurfaceContext.Provider value={true}><ToastLayer>
   {Platform.OS==='ios'?<NativeFixedModal {...props}/>:<LegacyFixedModal {...props}/>}
- </FixedModalSurfaceContext.Provider>;
+ </ToastLayer></FixedModalSurfaceContext.Provider>;
 }
 
 /** Historic non-iOS renderer, not reachable on the authorized iOS Lab. */
@@ -693,6 +697,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
      </View>
     </Animated.View>
     {floatingOverlay}
+   <ToastHost enabled={visible} top={insets.top+spacing.sm}/>
    </KeyboardAvoidingView>
   </Modal>
   {/* Confirmation uses the same in-sheet owner on native iOS and fallback. */}

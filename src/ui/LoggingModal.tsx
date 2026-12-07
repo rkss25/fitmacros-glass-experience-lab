@@ -33,6 +33,7 @@ import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
 import {useLastMainRoute} from './Shell';
 import {useAppearance} from './appearance';
+import {showToast} from './ToastMaster';
 import {logFoodNoMatchFeedback,shouldShowLogFoodFeedback} from './logFoodFeedback';
 
 type SpeechRecognizer={
@@ -197,8 +198,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[recognizer,stopNativeSpeech,nativeIos,voicePhase]);
  const closeComposer=useCallback(()=>{
   if(composerPhaseRef.current!=='open')return;
-  composerPhaseRef.current='closing';Keyboard.dismiss();setComposerPhase('closing');
- },[]);
+  // Native SwiftUI owns first-responder teardown during its dismissal.
+  composerPhaseRef.current='closing';if(!nativeIos)Keyboard.dismiss();setComposerPhase('closing');
+ },[nativeIos]);
  const hide=useCallback(()=>{
   if(composerPhaseRef.current!=='open'||saveGate.current.locked||reviewExit.current)return;
   closeVoice();setMessage('');closeComposer();
@@ -358,6 +360,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
    });
    await updateEntries(changes);
    if(saveGate.current!==gate)return;
+   showToast('success',changes.length===1?'Food logged':changes.length+' entries logged');
    closeVoice();closeReview(day);
   }).catch(()=>{
    if(saveGate.current===gate)setSaveError('This entry was not saved on this device. Try again.');

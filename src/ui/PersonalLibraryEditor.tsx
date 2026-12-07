@@ -1,3 +1,4 @@
+import {showToast} from './ToastMaster';
 import React,{useMemo,useRef,useState} from 'react';
 import {Text,TextInput,View} from 'react-native';
 import {ChevronLeft,Plus,Search,Trash2,X} from 'lucide-react-native';
@@ -113,14 +114,14 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
     name:name.trim(),createdAt:currentCollection?.createdAt??(!currentCollection?Date.now():undefined),
      updatedAt:Date.now()});
   }
-  onClose();
+  showToast('success','Library item saved');onClose();
   });}catch(failure){setError(failure instanceof LibraryDependencyError?failure.message:'Could not save to your Library. Please try again.');}
  };
  const remove=async()=>{
   if(!id)return;
   await action.run(async()=>{
    if(isFood)await onDeleteFood(id);else await onDeleteCollection(id);
-   onClose();
+   showToast('success','Library item deleted');onClose();
   });
  };
  return <FixedModal visible={visible} onDismissComplete={onDismissComplete}

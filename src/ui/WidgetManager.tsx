@@ -1,3 +1,4 @@
+import {showToast} from './ToastMaster';
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Animated,Platform,Pressable,Text,View,type ViewStyle} from 'react-native';
 import {Host,List,Section,HStack,Spacer,RNHostView} from '@expo/ui/swift-ui';
@@ -241,7 +242,7 @@ function ManagerContents({kind,visible,onDismissComplete,onClose}:{
   try{await action.run(async()=>{
    if(kind==='goals')await setGoalsWidgets(normalizeGoalMetrics(active));
    else await setInsightsWidgets(normalizeInsightMetrics(active));
-   onClose();
+   showToast('success','Widgets saved');onClose();
   });}catch{setError('Could not save metrics. Please try again.');}
  };
  const reorder=(metric:WidgetMetric,direction:-1|1)=>{

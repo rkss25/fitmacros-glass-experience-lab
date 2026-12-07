@@ -1,3 +1,4 @@
+import {showToast} from '../src/ui/ToastMaster';
 import {useAppearance} from '../src/ui/appearance';
 import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,usePathname,useRouter} from 'expo-router';
@@ -94,7 +95,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     const stamp=saveStamp.current??(saveStamp.current=newLogStamp());
     await updateEntry({...makeEntry(selected,n,meal,selectedDay,stamp.id,stamp.createdAt),portion:portionSnapshot(portion)});
    }
-   done();
+   showToast('success',removed?'Entry deleted':editing?'Entry saved':'Food logged');done();
   }catch(e){setFormError(e instanceof Error?e.message:'Unable to save this food. Try again.');}
   finally{savePending.current=false;setSaving(false);}
  }

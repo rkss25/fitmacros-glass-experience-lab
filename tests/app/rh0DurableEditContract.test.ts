@@ -32,7 +32,7 @@ test('Move acknowledges successful storage only, and an error leaves the destina
  const today=src('app/(main)/today.tsx');
  const sheet=src('src/ui/MealDestinationSheet.tsx');
  assert.match(today,/const performMove=async\(/);
- assert.match(today,/await updateEntries\(source\);\s*setCopyFeedback\(/);
+ assert.match(today,/await updateEntries\(source\);\s*showToast\('success',/);
  assert.doesNotMatch(today,/void updateEntries\(source\)/);
  assert.match(sheet,/onMove\?:\(day:string,meal:Meal,entries:LogEntry\[\]\)=>void\|Promise<void>/);
  assert.match(sheet,/await gate\.current\.run\(\(\)=>copy\?/);

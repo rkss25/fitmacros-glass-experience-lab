@@ -15,8 +15,9 @@ export function BottomTaskDockTransition({children,keyboardFocused=false,active=
 }){
  const clearance=taskDockBottomClearance(rootBottomInset,keyboardFocused,active);
  return <View pointerEvents="box-none" testID="bottom-task-dock-transition"
-  style={[{minHeight:controlSizes.confirmation,paddingHorizontal:taskDockExtraSideInset(active)},
+  style={[{minHeight:controlSizes.confirmation},
    placement==='inline'?{paddingBottom:clearance}:{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance}]}>
-  {children}
+  {/* Restore the pre-consolidation width wrapper; preserve shared geometry. */}
+  <View pointerEvents="box-none" style={{paddingHorizontal:taskDockExtraSideInset(active)}}>{children}</View>
  </View>;
 }

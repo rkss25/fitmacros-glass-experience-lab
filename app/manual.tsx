@@ -1,3 +1,4 @@
+import {showToast} from '../src/ui/ToastMaster';
 import {useAppearance} from '../src/ui/appearance';
 import React,{useRef,useState} from 'react';
 import {useRouter,useLocalSearchParams} from 'expo-router';
@@ -52,7 +53,7 @@ export default function ManualFood(){
    const stamp=saveStamp.current;
    await commitManualFood(food,{...makeEntry(food,portionMass(portion,'g'),meal,selectedDay,
     stamp.id,stamp.createdAt),portion:portionSnapshot(portion)},favorite);
-   saved.current=true;setVisible(false);
+   showToast('success','Food logged');saved.current=true;setVisible(false);
   }catch{setError('Could not save this food. Try again.');}
   finally{gate.current=false;setSaving(false);}
  }
