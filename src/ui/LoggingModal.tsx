@@ -26,7 +26,7 @@ import {GlassInteractionGroup,GlassSurface} from './GlassSurface';
 import {GlassSearchInput} from './GlassSearchInput';
 import {FlatIconAction} from './FlatIconAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
-import {searchGlassMergeDistance,quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockExtraSideInset,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
+import {searchGlassMergeDistance,quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,quickSearchExpandedTextWidth,quickSearchInputGeometry,quickSearchLeadingActionWidth,quickSearchNeedsExpandedComposer,quickSearchInputMinHeight,taskDockContentClearance,taskDockEmptySearchClearance,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
@@ -462,12 +462,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {/* Voice exclusively owns the bottom task area until its native modal
          dismissal completes; never reveal Quick Search behind the glass. */}
      {(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&
-     <BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>
-     <View pointerEvents="box-none" style={{
-      // Resting controls stay narrower. With Search focused, this extra
-      // inset becomes zero and the dock fills the standard page gutter.
-      paddingHorizontal:taskDockExtraSideInset(inputFocused||browseScreen==='search')
-     }}>
+     <BottomTaskDockTransition keyboardFocused={inputFocused} active={inputFocused||browseScreen==='search'} rootBottomInset={geometry.safeAreaBottom}>
      <GlassInteractionGroup spacing={searchGlassMergeDistance} testID="quick-add-dock" style={{flexDirection:'row',alignItems:'flex-end',
       minHeight:controlSizes.confirmation,gap:spacing.sm}}>
       {/* One genuine glass shell and ONE persistent TextInput. When compact
@@ -568,7 +563,6 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
         <ScanBarcode size={22} color={colors.ink}/>
        </SystemGlassAction>}
      </GlassInteractionGroup>
-     </View>
      </BottomTaskDockTransition>}
     </View>
    </KeyboardAvoidingView>

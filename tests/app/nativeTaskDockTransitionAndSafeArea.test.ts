@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {taskDockSafeAreaCompensation,taskDockExtraSideInset,taskDockKeyboardPadding,taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
+import {taskDockSafeAreaCompensation,taskDockExtraSideInset,taskDockKeyboardPadding,taskDockKeyboardGap,taskDockBottomClearance} from '../../src/ui/taskDockGeometry';
 import {bottomFloatingClearance,bottomFloatingModalInsets,calendarFloatingWidth,calendarFloatingEdgeInset} from '../../src/ui/safeAreaGeometry';
 import {spacing} from '../../src/ui/tokens';
 
@@ -19,7 +19,7 @@ test('one safe-area owner restores home-indicator clearance without double paddi
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
-  /taskDockSafeAreaCompensation\(rootBottomInset\)/);
+  /taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
  assert.equal(0+taskDockSafeAreaCompensation(34),
   taskDockSafeAreaCompensation(34)+0,
   'Safe-area compensation moved from the clipping parent to the floating dock');
@@ -38,18 +38,18 @@ test('dock has one constant width and native-tab-owned transition, without opaci
  assert.doesNotMatch(dock,/requestIdleCallback\(|requestAnimationFrame\(|Animated\.timing\(|style=\{\{opacity\}\}|onLayout=|setTimeout\(/);
  assert.doesNotMatch(motion,/taskDock:\{revealMs:/);
  assert.match(geometry,/export function taskDockExtraSideInset\(active:boolean\)/);
- assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
- assert.match(page,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|browseScreen==='search'\)/);
+ assert.match(geometry,/export const taskDockKeyboardGap=spacing\.sm/);
+ assert.match(dock,/paddingHorizontal:taskDockExtraSideInset\(active\)/);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
  assert.doesNotMatch(page,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.equal(taskDockExtraSideInset(false),spacing.md);
  assert.equal(taskDockExtraSideInset(true),0);
- assert.equal(taskDockKeyboardPadding(),spacing.base);
- assert.equal(taskDockKeyboardGap,spacing.base);
+ assert.equal(taskDockKeyboardPadding(),spacing.sm);
+ assert.equal(taskDockKeyboardGap,spacing.sm);
  for(const inset of [0,8,17,34,47]){
   assert.equal(bottomFloatingClearance(inset),Math.max(spacing.screen,inset));
   const insets=bottomFloatingModalInsets(inset);
@@ -57,7 +57,7 @@ test('dock has one constant width and native-tab-owned transition, without opaci
   assert.equal(insets.inner,Math.max(spacing.screen,inset-calendarFloatingEdgeInset));
   assert.ok(insets.outer+insets.inner>=inset);
  }
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
 });
 
 test('Search-role Plus trial routes through the shared fixed-modal recovery path',()=>{
@@ -98,4 +98,17 @@ test('calendar floating popup and full-screen dock share one safe-area clearance
  assert.match(safe,/export function bottomFloatingClearance\(bottomInset:number\):number/);
  assert.match(safe,/export function bottomFloatingModalInsets\(bottomInset:number,sideInset:number=calendarFloatingEdgeInset\)/);
  assert.doesNotMatch(floating,/paddingTop:insets\.top\+8,paddingBottom:8\}\}>/);
+});
+
+test('shared dock separates physical resting clearance from compact keyboard clearance',()=>{
+ const field=read('src/ui/SearchField.tsx'),page=read('src/ui/LoggingModal.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx');
+ for(const inset of [0,8,17,34,47]){
+  assert.equal(taskDockBottomClearance(inset,true),spacing.sm);
+  assert.equal(taskDockBottomClearance(inset,false),Math.max(spacing.sm,taskDockSafeAreaCompensation(inset)));
+ }
+ assert.match(field,/<BottomTaskDockTransition placement="inline" keyboardFocused=\{keyboardFocused\} active=\{active\} rootBottomInset=\{rootBottomInset\}>/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\}/);
+ assert.match(dock,/paddingHorizontal:taskDockExtraSideInset\(active\)/);
+ assert.match(dock,/placement==='inline'\?\{paddingBottom:clearance\}:\{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance\}/);
+ assert.match(field,/onBlur=\{\(\)=>setKeyboardFocused\(false\)\}/);
 });

@@ -78,11 +78,13 @@ export function quickSearchExpandedTextWidth(composerWidth:number):number{
  return Math.max(1,composerWidth-2*(quickSearchComposerInset+
   quickSearchEditorMetrics.expandedHorizontalInset));
 }
-export const taskDockKeyboardGap=spacing.base;
+// Both native search docks sit closer to the keyboard than to the physical bottom.
+export const taskDockKeyboardGap=spacing.sm;
 /** Scroll clearance is content-only; the 48pt dock is a transparent overlay,
  * never a solid footer below the scroll viewport.
  */
-export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;
+// Preserve the existing result-list and empty-state reserve independent of the smaller keyboard gap.
+export const taskDockScrollClearance=48+spacing.base+spacing.xxl;
 
 /** The result list must scroll fully above the actual growing composer.
  * The compact bar still consumes only its original 48pt clearance.
@@ -107,13 +109,17 @@ export function taskDockContentClearance(inputHeight:number,stacked=false):numbe
  */
 export const taskDockEmptySearchClearance=taskDockScrollClearance;
 
-/** KeyboardAvoidingView owns the keyboard displacement. It MUST retain
- * an independent, non-zero visual gap above the keyboard; the Shell's
- * HOME INDICATOR compensation cannot be subtracted from this gap.
+/** Native SwiftUI owns keyboard displacement on iOS. Keyboard clearance
+ * is independent of the physical home-indicator clearance.
  */
 export function taskDockKeyboardPadding():number{
  return taskDockKeyboardGap;
 }
 export function taskDockSafeAreaCompensation(bottomInset:number):number{
  return bottomFloatingClearance(bottomInset)-spacing.screen;
+}
+
+/** One vertical clearance policy for both native bottom search placements. */
+export function taskDockBottomClearance(rootBottomInset:number,keyboardFocused:boolean):number{
+ return keyboardFocused?taskDockKeyboardPadding():Math.max(spacing.sm,taskDockSafeAreaCompensation(rootBottomInset));
 }

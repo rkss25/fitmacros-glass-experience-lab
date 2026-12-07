@@ -2,7 +2,6 @@ import React,{useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
 import {Platform,View} from 'react-native';
 import {Host,RNHostView,VStack} from '@expo/ui/swift-ui';
-import {padding} from '@expo/ui/swift-ui/modifiers';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
@@ -16,7 +15,6 @@ import type {PersonalSelection} from '../../src/ui/PersonalLibraryEditor';
 import {ListEmptyState,ListGroup,ListRow} from '../../src/ui/SharedList';
 import {NativeGroupedList} from '../../src/ui/NativeGroupedList';
 import {spacing} from '../../src/ui/tokens';
-import {taskDockSafeAreaCompensation,taskDockKeyboardGap} from '../../src/ui/taskDockGeometry';
 import {SECONDARY_SCREEN_HEADER_HEIGHT} from '../../src/ui/headerMaterialMath';
 
 /** Category pages reuse the same native secondary header, local search field,
@@ -77,20 +75,18 @@ export default function LibraryCategoryPage(){
   </View>;
  const search=<View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0}}>
    <SearchField presentation="glass" value={query} onChangeText={setQuery}
-    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"/>
+    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search" rootBottomInset={insets.bottom}/>
   </View>;
- // Match Quick Search's resting clearance once. A single constant inset
- // avoids a focus-driven vertical jump while the system keyboard animates.
- const dockClearance=Math.max(spacing.sm,taskDockSafeAreaCompensation(insets.bottom));
+ // The shared search dock owns both resting and focused clearance.
  return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} nativeDockOwnsBottomInset={native} stickyHeader={progress=><PageHeader
   title={presentation.title} onBack={back} backPreviewLabel="Library" progress={progress}
   actionGroup={{sortOptions,onCreate:create}}/>}>
   {native?<Host style={{flex:1}} ignoreSafeArea="container" testID="library-native-keyboard-viewport">
-   <VStack spacing={spacing.sm} modifiers={[padding({bottom:dockClearance})]}>
+   <VStack spacing={spacing.sm}>
     <RNHostView>{content}</RNHostView>
     <RNHostView matchContents={{vertical:true}}>{search}</RNHostView>
    </VStack>
-  </Host>:<View style={{flex:1,minHeight:0,gap:spacing.sm,paddingBottom:taskDockKeyboardGap}}>
+  </Host>:<View style={{flex:1,minHeight:0,gap:spacing.sm}}>
    {content}{search}
   </View>}
   <PersonalLibraryEditorHost selection={editing} onClose={()=>setEditing(null)}/>

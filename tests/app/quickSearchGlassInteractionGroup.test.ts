@@ -35,8 +35,8 @@ test('glass grouping does not change Quick Search sizing, spacing, button action
  assert.match(region,/onPress=\{openVoice\}/);
  assert.match(region,/onPress=\{interpret\}/);
  assert.match(region,/gap:spacing\.sm/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
  assert.doesNotMatch(region,/backgroundColor|borderColor|borderWidth|setTimeout|Animated\.|transform:/);
  assert.doesNotMatch(glass.slice(glass.indexOf('export function GlassInteractionGroup'),glass.indexOf('/** A content-only neutral selection')),/backgroundColor|shadowOpacity|borderWidth|transform:|setTimeout/);
  assert.equal((region.match(/testID="food-quick-search-input"/g)||[]).length,1);

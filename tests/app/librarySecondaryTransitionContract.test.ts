@@ -90,12 +90,13 @@ test('Library category search is a single bottom dock and empty content centers 
  assert.ok(header>=0&&body>=0&&body<dock);
  assert.equal((page.match(/<SearchField /g)||[]).length,1);
  assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
- assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<VStack spacing=\{spacing\.sm\} modifiers=\{\[padding\(\{bottom:dockClearance\}\)\]\}>/);
+ assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<VStack spacing=\{spacing\.sm\}>/);
  assert.match(page,/<RNHostView>\{content\}<\/RNHostView>\s*<RNHostView matchContents=\{\{vertical:true\}\}>\{search\}<\/RNHostView>/);
  assert.doesNotMatch(page,/KeyboardAvoidingView|Keyboard\.addListener|Animated\./);
  assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?\x27flex-start\x27:\x27center\x27\}\}/);
  assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
- assert.match(page,/const dockClearance=Math\.max\(spacing\.sm,taskDockSafeAreaCompensation\(insets\.bottom\)\)/);
+ assert.match(page,/rootBottomInset=\{insets\.bottom\}/);
+ assert.doesNotMatch(page,/dockClearance|padding\(\{bottom:/);
  assert.match(page,/nativeDockOwnsBottomInset=\{native\}/);
  assert.match(page,/placeholder=\{'Search '\+presentation\.title\}/);
  assert.match(page,/description=\{normalized\?'Try another search or clear the search field\.':presentation\.emptyDescription\}/);

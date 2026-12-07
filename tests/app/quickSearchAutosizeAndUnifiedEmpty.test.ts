@@ -72,7 +72,7 @@ test('result scroll clearance reflects one full new action row and each native t
   assert.ok(taskDockContentClearance(actualHeight,true)>=taskDockEmptySearchClearance,
    'Populated results alone use extra clearance for the growing composer');
  }
- assert.equal(taskDockKeyboardPadding(),16);
+ assert.equal(taskDockKeyboardPadding(),8);
 });
 
 test('Only a complete no-match search uses one shared centered unboxed empty state',()=>{
@@ -126,8 +126,8 @@ test('one persistent native iOS TextInput is vertically centered compact and add
  assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
  assert.match(page,/onChangeText=\{setSearchQuery\}/);
  assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
  assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);
  assert.doesNotMatch(page,/onContentSizeChange=\{event=>setSearchInputHeight/);
  assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);

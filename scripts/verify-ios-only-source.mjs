@@ -165,9 +165,9 @@ assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes(
  'One shared Log Food FixedModal; no page presenter or page scroll ownership');
 assert.ok(read('app/(main)/today.tsx').includes('logging.open({day:selected,meal})'),'Add Food preserves selected date/category');
 assert.ok(logModal.includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
- logModal.includes('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>')&&
- dockTransitionSource.includes('bottom:keyboardFocused?taskDockKeyboardPadding():')&&
- dockTransitionSource.includes('taskDockSafeAreaCompensation(rootBottomInset)'),
+ logModal.includes("<BottomTaskDockTransition keyboardFocused={inputFocused} active={inputFocused||browseScreen==='search'} rootBottomInset={geometry.safeAreaBottom}>")&&
+ dockTransitionSource.includes('taskDockBottomClearance(rootBottomInset,keyboardFocused)')&&
+ dockTransitionSource.includes('paddingHorizontal:taskDockExtraSideInset(active)'),
  'One keyboard-aware viewport receives physical safe-area geometry from the fixed sheet');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
  !dockTransitionSource.includes('requestIdleCallback')&&!dockTransitionSource.includes('Animated.timing')&&
@@ -227,6 +227,7 @@ const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
 assert.ok(logFoodSource.includes('<GlassSearchInput testID="food-quick-search-input"')&&
  logFoodSource.includes('scrollEnabled={composerStacked&&searchInputScrollEnabled}')&&
  librarySearchSource.includes('<GlassSearchInput ref={inputRef}')&&
+ librarySearchSource.includes('onBlur={()=>setKeyboardFocused(false)}')&&
  sharedSearchInputSource.includes('ref={ref} multiline submitBehavior="blurAndSubmit"')&&
  logFoodSource.includes('height:composerStacked?searchInputHeight:quickSearchInputMinHeight')&&
  logFoodSource.includes("justifyContent:composerStacked?'flex-start':'center'")&&
@@ -245,7 +246,7 @@ assert.ok(logFoodSource.includes('<GlassSearchInput testID="food-quick-search-in
  dockGeometrySource.includes('export const quickSearchVisibleLineLimit=4')&&
  dockGeometrySource.includes('export const taskDockEmptySearchClearance=taskDockScrollClearance;')&&
  !dockGeometrySource.includes('taskDockEmptySearchClearance=\n taskDockContentClearance(quickSearchInputMaxHeight,true)')&&
- dockGeometrySource.includes('export const taskDockScrollClearance=48+taskDockKeyboardGap+spacing.xxl;')&&
+ dockGeometrySource.includes('export const taskDockScrollClearance=48+spacing.base+spacing.xxl;')&&
  logFoodSource.includes('...(allSearchSectionsEmpty?{flexGrow:1}:{})'),
  'UIKit-backed Quick Search centers compact text, grows to four visible lines, then scrolls; global empty results retain fixed centering');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
@@ -397,4 +398,4 @@ if(!lock.includes('  - FitmacrosCameraSelector ('))
 console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');
 
 const libraryKeyboardPage=read('app/library/[category].tsx');
-assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('padding({bottom:dockClearance})')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');
+assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('<VStack spacing={spacing.sm}>')&&librarySearchSource.includes('<BottomTaskDockTransition placement="inline" keyboardFocused={keyboardFocused} active={active} rootBottomInset={rootBottomInset}>')&&dockGeometrySource.includes('export const taskDockKeyboardGap=spacing.sm;')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');

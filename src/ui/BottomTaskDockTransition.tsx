@@ -1,28 +1,22 @@
 import React from 'react';
 import {View} from 'react-native';
-import {taskDockKeyboardPadding,taskDockSafeAreaCompensation} from './taskDockGeometry';
+import {taskDockBottomClearance,taskDockExtraSideInset} from './taskDockGeometry';
 import {controlSizes} from './tokens';
 
-/** One transparent floating dock anchored to the *flexible inner viewport*
- * of the native fixed sheet. SwiftUI owns keyboard safe-area resizing on
- * iOS; the inner viewport follows that layout without a second RN offset.
- *
- * Do not place another absolute View inside this wrapper, attach a backing
- * surface, move the keyboard gap to KeyboardAvoidingView padding, or reserve
- * a non-scrolling footer. The presenting sheet owns safe-area geometry.
+/** Shared transparent search dock. The native SwiftUI viewport owns keyboard
+ * displacement; this owner supplies only the same horizontal expansion and
+ * bottom clearance for both surfaces. The fixed sheet overlays its scrolling
+ * body; the native secondary-page VStack reserves an intrinsic footer instead.
+ * Neither role adds glass, clipping, keyboard-height math or animation timers.
  */
-export function BottomTaskDockTransition({children,keyboardFocused=false,rootBottomInset}:{
- children:React.ReactNode;keyboardFocused?:boolean;rootBottomInset:number;
+export function BottomTaskDockTransition({children,keyboardFocused=false,active=keyboardFocused,rootBottomInset,placement='overlay'}:{
+ children:React.ReactNode;keyboardFocused?:boolean;active?:boolean;rootBottomInset:number;
+ placement?:'overlay'|'inline';
 }){
+ const clearance=taskDockBottomClearance(rootBottomInset,keyboardFocused);
  return <View pointerEvents="box-none" testID="bottom-task-dock-transition"
-  style={{position:'absolute',left:0,right:0,zIndex:1,
-   minHeight:controlSizes.confirmation,
-   // Root SafeAreaProvider reports the physical home-indicator inset. Do
-   // not read this from the NativeTabs scene: its tab-inclusive inset may
-   // change while the Search-role tab bar disappears during navigation.
-   // The native sheet owns displacement; this dock owns only the 16pt gap.
-   bottom:keyboardFocused?taskDockKeyboardPadding():
-    taskDockSafeAreaCompensation(rootBottomInset)}}>
+  style={[{minHeight:controlSizes.confirmation,paddingHorizontal:taskDockExtraSideInset(active)},
+   placement==='inline'?{paddingBottom:clearance}:{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance}]}>
   {children}
  </View>;
 }

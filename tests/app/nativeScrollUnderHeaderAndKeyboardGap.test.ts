@@ -50,20 +50,20 @@ test('keyboard gap and physical bottom clearance are owned by one floating dock'
  const log=source('src/ui/LoggingModal.tsx');
  const geometry=source('src/ui/taskDockGeometry.ts');
  const dock=source('src/ui/BottomTaskDockTransition.tsx');
- assert.equal(taskDockKeyboardPadding(),16);
- assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
+ assert.equal(taskDockKeyboardPadding(),8);
+ assert.match(geometry,/export const taskDockKeyboardGap=spacing\.sm/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
  assert.match(log,/enabled=\{!nativeIos\}/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused\)/);
  const viewportStart=log.indexOf('testID="logging-avoiding-viewport"');
  const dockStart=log.indexOf('<BottomTaskDockTransition ');
  const viewportEnd=log.indexOf('</View>\n   </KeyboardAvoidingView>');
  assert.ok(viewportStart>0&&dockStart>viewportStart&&viewportEnd>dockStart);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
- assert.match(log,/paddingHorizontal:taskDockExtraSideInset\(inputFocused\|\|browseScreen==='search'\)/);
+ assert.match(dock,/paddingHorizontal:taskDockExtraSideInset\(active\)/);
 });
 test('No unrelated visual geometry, data logic or navigation was altered',()=>{
  const log=source('src/ui/LoggingModal.tsx');
