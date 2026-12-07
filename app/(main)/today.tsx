@@ -1,5 +1,5 @@
 import {useAppearance} from '../../src/ui/appearance';
-import React,{useRef,useState} from 'react';
+import React,{useState} from 'react';
 import {useLocalSearchParams} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
 import {CalendarDays,Copy,FileText,Trash2} from 'lucide-react-native';
@@ -55,7 +55,6 @@ function Diary({initialDay}:{initialDay:string}){
  const [copyMealChoice,setCopyMealChoice]=useState<MealChoice|null>(null);
  const [historyMeal,setHistoryMeal]=useState<Meal|null>(null);
  const historySheet=useFixedModalRetention(historyMeal);
- const pendingHistoryChoice=useRef<MealChoice|null>(null);
  const [moveChoice,setMoveChoice]=useState<{meal:Meal;entryId?:string}|null>(null);
  const [copyFeedback,setCopyFeedback]=useState('');
  const [totalsOpen,setTotalsOpen]=useState(false),[manage,setManage]=useState(false);
@@ -79,11 +78,6 @@ function Diary({initialDay}:{initialDay:string}){
  const chosenEntries=(choice:MealChoice)=>
   state.entries.filter(entry=>entry.date===(choice.sourceDay??selected)&&entry.meal===choice.meal&&
    (!choice.entryId||entry.id===choice.entryId)&&(!choice.sourceIds||choice.sourceIds.includes(entry.id)));
- const finishHistory=()=>{
-  historySheet.onDismissComplete();
-  const choice=pendingHistoryChoice.current;pendingHistoryChoice.current=null;
-  if(choice)setCopyMealChoice(choice);
- };
  const performCopy=async(choice:MealChoice,days:string[],destMeals:Meal[],selectedFoods:LogEntry[])=>{
   const destinationMeals=destMeals;
    const copies=copyMealEntriesForDestinations(selectedFoods,days,destinationMeals,choice.sourceDay??selected);
@@ -118,6 +112,15 @@ function Diary({initialDay}:{initialDay:string}){
    ' moved to '+meal+' on '+formatLogDate(date));
   setMoveChoice(null);
  };
+ const copyDestination=copySheet.value!==null&&<MealDestinationSheet
+    key={'copy-'+copySheet.value.meal+'-'+(copySheet.value.entryId??'all')+'-'+selected}
+    visible={copySheet.visible} onDismissComplete={copySheet.onDismissComplete}
+    mode="copy" sourceMeal={copySheet.value.meal} sourceDay={copySheet.value.sourceDay??selected}
+    initialDestinationDay={copySheet.value.initialDestinationDay}
+    sourceEntries={chosenEntries(copySheet.value)}
+     single={Boolean(copySheet.value.entryId)}
+    onClose={()=>setCopyMealChoice(null)}
+    onCopy={(days,meals,draft)=>copySheet.value?performCopy(copySheet.value,days,meals,draft):Promise.resolve()}/>;
  const shareText=when+' · '+displayNumber(totals.calories)+' kcal · Protein '+displayNumber(totals.protein)+' g · Carbohydrates '+displayNumber(totals.carbohydrates)+' g · Total Fat '+displayNumber(totals.total_fat)+' g';
  return <Shell active="/today" stickyHeader={(progress:number,dateProgress:number)=><ScreenHeader route="/today" title="Logs"
   progress={progress} dateProgress={dateProgress} subtitle={when} shareText={shareText}
@@ -164,7 +167,7 @@ function Diary({initialDay}:{initialDay:string}){
     const foods=entries.filter(e=>e.meal===meal).sort((a,b)=>a.createdAt-b.createdAt);
     return <MealSection key={meal} meal={meal} foods={foods} totals={foods.length?aggregate(foods):null}
      onAdd={()=>add(meal)} onDetails={setFood} onDelete={setPendingDelete}
-     onHistory={()=>{pendingHistoryChoice.current=null;setHistoryMeal(meal);}}
+     onHistory={()=>setHistoryMeal(meal)}
      onCopy={()=>setCopyMealChoice({meal})} onMove={()=>setMoveChoice({meal})}
      onCopyEntry={entry=>setCopyMealChoice({meal,entryId:entry.id})}
      onMoveEntry={entry=>setMoveChoice({meal,entryId:entry.id})}
@@ -192,24 +195,15 @@ function Diary({initialDay}:{initialDay:string}){
     onConfirm={()=>{deleteEntries(entries.map(entry=>entry.id));setClearDayOpen(false);}}/>
   </FloatingModal>
   {historySheet.value!==null&&<PastMealSheet meal={historySheet.value} entries={state.entries}
-    visible={historySheet.visible} onDismissComplete={finishHistory}
-    onClose={()=>{pendingHistoryChoice.current=null;setHistoryMeal(null);}}
+    visible={historySheet.visible} onDismissComplete={historySheet.onDismissComplete}
+    onClose={()=>setHistoryMeal(null)} selectionPresented={copySheet.value!==null}
+    confirmation={copyDestination}
     onSelect={day=>{
-     if(!historyMeal)return;
-     pendingHistoryChoice.current={meal:historyMeal,sourceDay:day.day,
-      sourceIds:day.entries.map(entry=>entry.id),initialDestinationDay:selected};
-     setHistoryMeal(null);
-     if(Platform.OS!=='ios')finishHistory();
+     if(!historyMeal||copySheet.value!==null)return;
+     setCopyMealChoice({meal:historyMeal,sourceDay:day.day,
+      sourceIds:day.entries.map(entry=>entry.id),initialDestinationDay:selected});
     }}/>}
-  {copySheet.value!==null&&<MealDestinationSheet
-    key={'copy-'+copySheet.value.meal+'-'+(copySheet.value.entryId??'all')+'-'+selected}
-    visible={copySheet.visible} onDismissComplete={copySheet.onDismissComplete}
-    mode="copy" sourceMeal={copySheet.value.meal} sourceDay={copySheet.value.sourceDay??selected}
-    initialDestinationDay={copySheet.value.initialDestinationDay}
-    sourceEntries={chosenEntries(copySheet.value)}
-     single={Boolean(copySheet.value.entryId)}
-    onClose={()=>setCopyMealChoice(null)}
-    onCopy={(days,meals,draft)=>copySheet.value?performCopy(copySheet.value,days,meals,draft):Promise.resolve()}/>}
+  {historySheet.value===null?copyDestination:null}
   {moveSheet.value!==null&&<MealDestinationSheet
     key={'move-'+moveSheet.value.meal+'-'+(moveSheet.value.entryId??'all')+'-'+selected}
     visible={moveSheet.visible} onDismissComplete={moveSheet.onDismissComplete}

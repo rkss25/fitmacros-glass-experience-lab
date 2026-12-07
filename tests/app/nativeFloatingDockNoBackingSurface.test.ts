@@ -55,5 +55,5 @@ test('both logging pages scroll underneath the floating dock with adequate botto
  assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
- assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
+ assert.match(log,/enabled=\{!nativeIos\}/);
 });

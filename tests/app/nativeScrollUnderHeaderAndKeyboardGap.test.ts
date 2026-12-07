@@ -53,7 +53,7 @@ test('keyboard gap and physical bottom clearance are owned by one floating dock'
  assert.equal(taskDockKeyboardPadding(),16);
  assert.match(geometry,/export const taskDockKeyboardGap=spacing\.base/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
- assert.match(log,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
+ assert.match(log,/enabled=\{!nativeIos\}/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
  assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(rootBottomInset\)/);

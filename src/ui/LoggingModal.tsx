@@ -369,11 +369,12 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const renderBody=(geometry:NativeFixedScrollBody)=> <>
    <KeyboardAvoidingView testID="logging-modal-body" style={{flex:1,
     paddingHorizontal:geometry.horizontalInset,gap:spacing.md}}
-    behavior={Platform.OS==='ios'?'padding':undefined}>
+    enabled={!nativeIos}>
     {/*
-      This single flexible content viewport is what KAV RESIZES when the
-      keyboard opens. The scroll view and absolute dock are both children
-      of it, so the dock cannot remain anchored below the keyboard.
+      The native SwiftUI fixed sheet owns keyboard safe-area resizing.
+      Disable RN KeyboardAvoidingView on iOS to avoid a competing
+      screen-coordinate offset inside the nested RNHostView.
+      The scroll view and dock share this one flexible sheet viewport.
       No opaque footer, second glass layer, or nested absolute wrapper.
     */}
     <View testID="logging-avoiding-viewport" style={{flex:1}}>

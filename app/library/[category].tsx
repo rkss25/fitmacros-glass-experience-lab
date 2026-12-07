@@ -54,7 +54,7 @@ export default function LibraryCategoryPage(){
   title={kind} onBack={back} backPreviewLabel="Library" progress={progress}
   actionGroup={{sortOptions,onCreate:create}}/>}>
   <View style={{paddingHorizontal:native?spacing.screen:0,marginBottom:spacing.sm}}>
-   <SearchField value={query} onChangeText={setQuery}
+   <SearchField presentation="glass" value={query} onChangeText={setQuery}
     placeholder={'Search '+kind} label={'Search '+kind} testID="library-category-search"/>
   </View>
   {categoryItems.length?(native?

@@ -50,7 +50,7 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
  assert.match(detail,/title=\{normalized\?'No Matching '\+kind:'No '\+kind\}/);
  assert.match(detail,/style=\{\{flex:1,justifyContent:'center',paddingHorizontal:native\?spacing.screen:0\}\}/);
- assert.match(detail,/<SearchField value=\{query\} onChangeText=\{setQuery\}/);
+ assert.match(detail,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
 });
 
 test('all secondary page routes consume the same transition preset, including Library',()=>{

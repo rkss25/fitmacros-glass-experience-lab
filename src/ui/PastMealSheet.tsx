@@ -12,15 +12,17 @@ import {pastMealTitle} from './mealActionModel';
 import {formatLogDate} from './periodNavigation';
 import {colors,spacing} from './tokens';
 
-export function PastMealSheet({meal,entries,visible,onClose,onDismissComplete,onSelect}:{
+export function PastMealSheet({meal,entries,visible,onClose,onDismissComplete,onSelect,selectionPresented=false,confirmation}:{
  meal:Meal;entries:LogEntry[];visible:boolean;onClose:()=>void;onDismissComplete:()=>void;
  onSelect:(day:PastMealDay)=>void;
+ selectionPresented?:boolean;confirmation?:React.ReactNode;
 }){
  const days=pastMealDays(entries,meal,dateKey());
  const sections=[...new Set(days.map(day=>day.section))];
  return <FixedModal visible={visible} title={pastMealTitle(meal)} dismissLabel="Close"
-  onClose={onClose} onDismissComplete={onDismissComplete} testID="past-meal-sheet">
-  <View style={{gap:spacing.md}}>
+  onClose={onClose} onDismissComplete={onDismissComplete} dismissDisabled={selectionPresented}
+  floatingOverlay={confirmation} testID="past-meal-sheet">
+  <View pointerEvents={selectionPresented?'none':'auto'} style={{gap:spacing.md}}>
    {!days.length&&<ListGroup><ListEmptyRow message={'No '+meal.toLowerCase()+' entries logged in the last 30 days.'}/></ListGroup>}
    {sections.map(section=><ListSection key={section} title={section==='recent'?'Last 7 days':
     new Date(section+'-01T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})}>

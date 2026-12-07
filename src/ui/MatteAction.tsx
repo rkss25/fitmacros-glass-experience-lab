@@ -57,7 +57,12 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
   disabled={disabled} onPressIn={tap?trigger:undefined}
   onPressOut={tap?release:undefined} onTouchCancel={tap?cancel:undefined}
-  onPress={()=>immediate||!tap?onPress():runAction(onPress)}
+  onPress={()=>{
+   // Clear transient grouped row paint before a route/sheet can freeze its
+   // outgoing RN scene. Selection state and manager reorder feedback are separate.
+   if(grouped&&kind==='row'&&tap){cancel();onPress();return;}
+   if(immediate||!tap)onPress();else runAction(onPress);
+  }}
   style={[!grouped&&kind==='row'&&feedback==='darken'?{borderRadius:radii.field,overflow:'hidden'}:null,
    !grouped&&(kind==='row'||kind==='selection')&&surface==='floating'&&indicatorSize===undefined?
     {borderRadius:radii.floatingOption}:null,

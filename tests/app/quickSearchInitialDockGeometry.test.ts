@@ -45,7 +45,7 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.match(dockChild,/testID="quick-search-action-row"/);
  assert.equal((dockChild.match(/<GlassSurface variant="floating"/g)||[]).length,1);
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(page,/behavior=\{Platform\.OS==='ios'\?'padding':undefined\}/);
+ assert.match(page,/enabled=\{!nativeIos\}/);
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
  assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
