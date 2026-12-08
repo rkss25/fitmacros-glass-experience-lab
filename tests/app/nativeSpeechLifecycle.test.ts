@@ -190,3 +190,29 @@ test('backgrounding inline voice cancels rather than committing an unfinished qu
  assert.equal(interrupted,1);
  voice.dispose();
 });
+
+test('last owner unmount retains the stopping lease until native end, blocking new owners and late events',async()=>{
+ const first=mount(),a=observer(),b=observer();
+ await first.start(a.handlers);first.event('start');first.dispose();
+ assert.equal(first.native.aborts,1);
+ const next=first.another();
+ assert.equal(await next.start(b.handlers),false);
+ assert.match(b.events[0]!,/Another microphone session is finishing/);
+ first.event('result',{results:[{transcript:'obsolete'}]});first.event('end');
+ assert.deepEqual(a.events,['start']);
+ const fresh=observer();assert.equal(await next.start(fresh.handlers),true);
+ first.event('start');first.event('result',{results:[{transcript:'fresh'}]});
+ next.finish();first.event('end');assert.deepEqual(fresh.events,['start','fresh','end']);
+ next.dispose();
+});
+test('unexpected native abort interrupts rather than committing partial speech; queued retry interruption clears requesting',async()=>{
+ const voice=mount(),capture=observer(),waiting=observer();let interrupted=0,queuedInterrupted=0;
+ await voice.start({...capture.handlers,onInterrupted:()=>interrupted++});voice.event('start');
+ voice.event('result',{results:[{transcript:'partial'}]});voice.event('error',{error:'aborted'});
+ assert.equal(interrupted,1);
+ assert.equal(await voice.start({...waiting.handlers,onInterrupted:()=>queuedInterrupted++}),false);
+ voice.state('background');voice.event('end');
+ assert.equal(queuedInterrupted,1);assert.equal(voice.native.starts,1);
+ assert.deepEqual(capture.events,['start','partial']);assert.deepEqual(waiting.events,[]);
+ voice.dispose();
+});

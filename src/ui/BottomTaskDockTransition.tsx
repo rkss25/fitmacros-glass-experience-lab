@@ -9,11 +9,11 @@ import {controlSizes} from './tokens';
  * body; the native secondary-page VStack reserves an intrinsic footer instead.
  * Neither role adds glass, clipping, keyboard-height math or animation timers.
  */
-export function BottomTaskDockTransition({children,keyboardFocused=false,active=keyboardFocused,rootBottomInset,placement='overlay'}:{
- children:React.ReactNode;keyboardFocused?:boolean;active?:boolean;rootBottomInset:number;
+export function BottomTaskDockTransition({children,keyboardPresented=false,active=keyboardPresented,rootBottomInset,placement='overlay'}:{
+ children:React.ReactNode;keyboardPresented?:boolean;active?:boolean;rootBottomInset:number;
  placement?:'overlay'|'inline';
 }){
- const clearance=taskDockBottomClearance(rootBottomInset,keyboardFocused,active);
+ const clearance=taskDockBottomClearance(rootBottomInset,keyboardPresented,active);
  return <View pointerEvents="box-none" testID="bottom-task-dock-transition"
   style={[{minHeight:controlSizes.confirmation},
    placement==='inline'?{paddingBottom:clearance}:{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance}]}>

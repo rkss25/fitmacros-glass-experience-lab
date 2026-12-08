@@ -12,7 +12,9 @@ test('iOS-only scope retains the one native speech and permissions owner',()=>{
  const logging=source('src/ui/LoggingModal.tsx');
  assert.match(native,/ExpoSpeechRecognitionModule/);
  assert.match(native,/export function useNativeSpeech\(\)/);
- assert.match(logging,/start:startNativeSpeech,stop:stopNativeSpeech/);
+ assert.match(logging,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask"/);
+ assert.match(source('src/ui/QuickSearch.tsx'),/useInlineSpeechSearch\(/);
+ assert.match(source('src/ui/useInlineSpeechSearch.ts'),/const \{start,stop,finish\}=useNativeSpeech\(\)/);
  assert.match(source('app.json'),/"microphonePermission"/);
  assert.match(source('app.json'),/"speechRecognitionPermission"/);
 });
@@ -31,13 +33,15 @@ test('iOS recognizer serializes permissions, native restart and background clean
  assert.match(native,/listeners\.forEach\(listener=>listener\.remove\(\)\)/);
 });
 
-test('shared Log Food defers native voice restart until modal dismissal',()=>{
- const logging=source('src/ui/LoggingModal.tsx');
- const native=source('src/ui/NativeSpeech.ios.ts');
- assert.match(logging,/const voiceDidDismiss=\(\)=>/);
- assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
- assert.match(logging,/onShown=\{nativeIos\?startVoice:undefined\}/);
+test('shared Log Food speech uses one native lease and no superseded recorder modal',()=>{
+ const logging=source('src/ui/LoggingModal.tsx'),native=source('src/ui/NativeSpeech.ios.ts');
+ const inline=source('src/ui/useInlineSpeechSearch.ts');
+ assert.equal(existsSync('src/ui/VoiceRecorderModal.tsx'),false);
+ assert.doesNotMatch(logging,/voiceDidDismiss|voicePhase|startNativeSpeech|VoiceRecorderModal/);
+ assert.match(logging,/cancelSearchSpeech\(\);setMessage\(''\);closeComposer\(\)/);
+ assert.match(inline,/onTranscript/);
  assert.match(native,/if\(phase==='idle'\|\|phase==='permission'\)return/);
+ assert.match(native,/if\(--users===0\)\{queued=null;detachIfIdle\(\);\}/);
 });
 
 test('Pages offers actual primary and secondary routes rather than a partial placeholder',()=>{

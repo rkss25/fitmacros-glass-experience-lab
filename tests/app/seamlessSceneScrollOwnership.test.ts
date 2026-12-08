@@ -28,7 +28,7 @@ test('Full-screen Log Food scroll reaches physical bottom behind the floating do
  const shell=read('src/ui/Shell.tsx');
  const log=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
- assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.doesNotMatch(shell,/paddingBottom:fullScreenTask\?taskDockSafeAreaCompensation/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.equal((log.match(/<ScrollView[^>]*testID="log-food-page-(one|two)" style=\{\{flex:1\}\}/g)||[]).length,2);
@@ -36,21 +36,22 @@ test('Full-screen Log Food scroll reaches physical bottom behind the floating do
  assert.match(dock,/position:'absolute',left:0,right:0,zIndex:1/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|borderWidth|shadowOpacity|GlassSurface/);
- assert.match(log,/<GlassSurface variant="floating"/);
+ assert.match(read('src/ui/QuickSearch.tsx'),/<GlassSurface variant="floating"/);
 });
 
 test('Home-indicator clearance moved, not increased; keyboard separation is untouched',()=>{
  const shell=read('src/ui/Shell.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
- assert.match(shell,/paddingBottom:fullScreenTask\?0:/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):\s*taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.doesNotMatch(dock,/useSafeAreaInsets\(\)/);
  for(const bottom of [0,8,17,34,47]){
   const previous=taskDockSafeAreaCompensation(bottom)+0;
   const current=0+taskDockSafeAreaCompensation(bottom);
   assert.equal(current,previous,'Resting glass height from screen bottom must not change');
  }
- assert.equal(taskDockKeyboardPadding(),spacing.base);
+ assert.equal(taskDockKeyboardPadding(),spacing.sm);
+ assert.equal(spacing.sm,8);
  assert.equal(spacing.base,16);
 });
 

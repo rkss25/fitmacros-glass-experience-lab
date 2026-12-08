@@ -13,7 +13,11 @@ let active:Session|null=null;
 let queued:Session|null=null;
 let generation=0;
 let users=0;
-let detach:()=>void=()=>{};
+let detach:(()=>void)|null=null;
+function detachIfIdle(){
+ if(users!==0||phase!=='idle'||!detach)return;
+ const release=detach;detach=null;release();
+}
 const reset=()=>{phase='idle';active=null;};
 
 async function begin(session:Session):Promise<boolean>{
@@ -95,10 +99,15 @@ function attach(){
    queued=null;reset();
    handler?.onEnd();
    if(next)void begin(next);
+   else detachIfIdle();
   }),
   ExpoSpeechRecognitionModule.addListener('error',event=>{
-   if(event.error==='aborted'||!active||(phase!=='starting'&&phase!=='listening'&&phase!=='finishing'))return;
+   if(!active||(phase!=='starting'&&phase!=='listening'&&phase!=='finishing'))return;
    const session=active;
+   if(event.error==='aborted'){
+    generation++;phase='stopping';
+    (session.handlers.onInterrupted??session.handlers.onEnd)();return;
+   }
    // Suppress any later result from a failed/canceled capture.
    cancel(session.owner);
    session.handlers.onError(event.message||event.error);
@@ -106,7 +115,8 @@ function attach(){
  ];
  const appState=AppState.addEventListener('change',next=>{
   if(next!=='background')return;
-  queued=null;
+  const waiting=queued;queued=null;
+  waiting?.handlers.onInterrupted?.();
   if(active&&phase!=='stopping'){
    const session=active;cancel(session.owner);
    (session.handlers.onInterrupted??session.handlers.onEnd)();
@@ -121,10 +131,10 @@ export function useNativeSpeech(){
  const stop=useCallback(()=>cancel(owner),[owner]);
  const complete=useCallback(()=>finish(owner),[owner]);
  useEffect(()=>{
-  if(users++===0)detach=attach();
+  users++;if(!detach)detach=attach();
   return ()=>{
    cancel(owner);
-   if(--users===0){detach();queued=null;generation++;reset();}
+   if(--users===0){queued=null;detachIfIdle();}
   };
  },[owner]);
  return {start,stop,finish:complete};

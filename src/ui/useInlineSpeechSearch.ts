@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Animated,Easing,Platform} from 'react-native';
 import {useFocusEffect} from 'expo-router';
 import {useNativeSpeech} from './NativeSpeech';
@@ -10,7 +10,7 @@ const waveformBars=25;
 const idleLevel=0.11;
 function meterLevel(value:number){return Math.max(idleLevel,Math.min(1,Number.isFinite(value)?value/10:0));}
 
-/** Library voice is a query input, not AI food interpretation. One native
+/** Inline speech is a query input, not AI food interpretation. One native
  * recognition lease serves both this and Log Food; no saved audio or new modal.
  * Waveform updates are native-driver transforms, not a screen render loop. */
 export function useInlineSpeechSearch({enabled,onTranscript}:{enabled:boolean;onTranscript:(text:string)=>void}){
@@ -21,7 +21,8 @@ export function useInlineSpeechSearch({enabled,onTranscript}:{enabled:boolean;on
  const generation=useRef(0);
  const transcript=useRef('');
  const callback=useRef(onTranscript);
- useEffect(()=>{callback.current=onTranscript;},[onTranscript]);
+ const enabledRef=useRef(enabled);
+ useLayoutEffect(()=>{callback.current=onTranscript;enabledRef.current=enabled;},[enabled,onTranscript]);
  const [bars]=useState(()=>Array.from({length:waveformBars},()=>new Animated.Value(idleLevel)));
  const history=useRef(Array<number>(waveformBars).fill(idleLevel));
  const animation=useRef<Animated.CompositeAnimation|null>(null);
@@ -35,7 +36,7 @@ export function useInlineSpeechSearch({enabled,onTranscript}:{enabled:boolean;on
   generation.current++;stop();transcript.current='';resetWave();set('idle');
  },[resetWave,set,stop]);
  useFocusEffect(useCallback(()=>()=>cancel(),[cancel]));
- useEffect(()=>{if(!enabled)cancel();},[enabled,cancel]);
+ useLayoutEffect(()=>{if(!enabled)cancel();},[enabled,cancel]);
  useEffect(()=>()=>{generation.current++;stop();animation.current?.stop();},[stop]);
 
  const begin=useCallback(()=>{
@@ -43,9 +44,9 @@ export function useInlineSpeechSearch({enabled,onTranscript}:{enabled:boolean;on
   if(Platform.OS!=='ios'){showToast('warning','Voice search unavailable');return;}
   const token=++generation.current;
   transcript.current='';resetWave();set('requesting');
-  const current=()=>generation.current===token;
+  const current=()=>generation.current===token&&enabledRef.current;
   void start({
-   onStart:()=>{if(current())set('recording');},
+   onStart:()=>{if(current()&&phaseRef.current==='requesting')set('recording');},
    onResult:words=>{if(current())transcript.current=words;},
    onVolume:value=>{
     if(!current()||phaseRef.current!=='recording'||reduced)return;

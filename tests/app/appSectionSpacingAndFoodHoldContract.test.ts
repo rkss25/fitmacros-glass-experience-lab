@@ -36,7 +36,7 @@ test('Apple inset-grouped List adopts the same inter-section rhythm without chan
 test('Shared outer section rhythm across Log Food, Library, Insights and settings; internal layout stays distinct',()=>{
  const quick=source('src/ui/LoggingModal.tsx');
  assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
- assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.equal((quick.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4,
   'Favorites, Recents, Search and page-two categories must use Logs 44pt section headings');
  assert.equal((quick.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);

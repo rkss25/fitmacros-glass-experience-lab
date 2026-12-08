@@ -177,7 +177,7 @@ test('Log Food uses the actual Logs section spacing and appearance-aware list ma
  assert.match(tokens,/export const sectionStackGap=14/);
  assert.match(diary,/gap:sectionStackGap,flex:wide\?1/);
  assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
- assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shared,/const \{isDark\}=useAppearance\(\)/);
  assert.match(shared,/backgroundColor:modal\?fixedModalCardFillForAppearance\(isDark\):cardFillForAppearance\(isDark\)/);
  assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);

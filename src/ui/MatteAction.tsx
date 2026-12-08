@@ -1,5 +1,5 @@
 import React from 'react';
-import {Animated,Platform,Pressable,type ViewStyle} from 'react-native';
+import {Animated,Platform,Pressable,type ViewStyle,type PressableProps} from 'react-native';
 import {useAppearance} from './appearance';
 import {mattePaint,radii,type MatteKind,type MatteSurface,type MatteFeedback} from './tokens';
 import {useMattePress,type MattePressMode} from './useMattePress';
@@ -15,7 +15,7 @@ type Props={
  feedback?:MatteFeedback;
  /** 'tap' gives immediate transient feedback; 'selection' follows selected state. */
  pressMode?:MattePressMode;
- style?:ViewStyle;disabled?:boolean;testID?:string;immediate?:boolean;
+ style?:ViewStyle;disabled?:boolean;testID?:string;immediate?:boolean;hitSlop?:PressableProps['hitSlop'];
  /** The parent owns corners; grouped rows paint a stable-base pressed opacity. */
  grouped?:boolean;
  /** Reuse menu-style inset feedback on other rows where approved. */
@@ -40,7 +40,7 @@ export function InsetPressHighlight({opacity,color}:{opacity:Animated.Value;colo
   borderRadius:999,backgroundColor:color,opacity}}/>;
 }
 export function MatteAction({label,onPress,children,kind='row',surface='content',style,
- disabled=false,testID,immediate=false,grouped=false,insetPress=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
+ disabled=false,testID,immediate=false,hitSlop,grouped=false,insetPress=false,indicatorSize,selectionTone='neutral',feedback='none',pressMode='tap',
  accessibilityRole='button',accessibilityState}:Props){
  useAppearance();
  const isContextualMenu=React.useContext(ContextualMenuSurface);
@@ -55,7 +55,7 @@ export function MatteAction({label,onPress,children,kind='row',surface='content'
   ({WebkitTapHighlightColor:'transparent'} as unknown as ViewStyle):undefined;
  return <AnimatedPressable testID={testID} accessibilityRole={accessibilityRole}
   accessibilityLabel={label} accessibilityState={{...accessibilityState,disabled}}
-  disabled={disabled} onPressIn={tap?trigger:undefined}
+  disabled={disabled} hitSlop={hitSlop} onPressIn={tap?trigger:undefined}
   onPressOut={tap?release:undefined} onTouchCancel={tap?cancel:undefined}
   onPress={()=>{
    // Clear transient grouped row paint before a route/sheet can freeze its

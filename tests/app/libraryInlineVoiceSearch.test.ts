@@ -4,31 +4,29 @@ import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 const read=(path:string)=>readFileSync(path,'utf8');
 
-test('Library uses the original glass dock, one inline query, and four real voice states',()=>{
- const field=read('src/ui/SearchField.tsx'),voice=read('src/ui/useInlineSpeechSearch.ts'),page=read('app/library/[category].tsx');
- assert.equal((field.match(/<GlassSearchInput /g)||[]).length,1);
- assert.match(field,/<BottomTaskDockTransition placement="inline" keyboardFocused=\{keyboardFocused\} active=\{active\} rootBottomInset=\{rootBottomInset\}>/);
- assert.match(field,/testID="library-search-mic"/);
- assert.match(field,/<Search size=\{20\} color=\{colors.ink\} accessible=\{false\}\/>/);
- assert.match(field,/<Mic size=\{21\} color=\{colors.ink\}\/>/);
- assert.match(field,/testID="library-voice-cancel" onPress=\{voice.cancel\}/);
- assert.match(field,/testID="library-voice-stop"/);
- assert.match(field,/onPress=\{voice.complete\}/);
- assert.match(field,/testID="library-voice-waveform"/);
- assert.match(field,/'Starting…':'Transcribing'/);
- assert.match(field,/<ActivityIndicator /);
- assert.match(field,/value.length>0\?/);
- assert.match(field,/testID="library-search-clear-text" onPress=\{\(\)=>onChangeText\(''\)\}/);
- assert.match(field,/onTranscript:onChangeText/);
- assert.match(field,/const active=glass&&activated;/);
- assert.doesNotMatch(field,/const active=[^;]*(?:voice\.busy|value\.length)/);
- assert.match(field,/active&&\(voice.busy\?<View pointerEvents="none" accessible=\{false\} accessibilityElementsHidden/);
- assert.match(field,/importantForAccessibility="no-hide-descendants" style=\{\{width:controlSizes\.confirmation,height:controlSizes\.confirmation,flexShrink:0\}\}/);
- assert.match(field,/<InnerSearchClearAction label="Cancel recording"/);
- assert.match(field,/<InnerSearchClearAction label="Clear search text"/);
- assert.match(field,/function InnerSearchClearAction[\s\S]*?<FlatIconAction label=\{label\} immediate testID=\{testID\} onPress=\{onPress\}>[\s\S]*?width:32,height:32,borderRadius:16[\s\S]*?<X size=\{20\} color=\{colors\.ink\}\/>/);
- assert.match(page,/voiceEnabled=\{editing===null\}/);
- assert.doesNotMatch(field,/<FloatingModal|<FixedModal|<VoiceRecorderModal|<Modal /);
+test('both modes use one persistent native editor and the same four inline speech phases',()=>{
+ const quick=read('src/ui/QuickSearch.tsx'),voice=read('src/ui/useInlineSpeechSearch.ts');
+ const page=read('app/library/[category].tsx'),log=read('src/ui/LoggingModal.tsx');
+ assert.equal((quick.match(/<GlassSearchInput /g)||[]).length,1);
+ assert.match(quick,/testID="quick-search-mic"/);
+ assert.match(quick,/<Search size=\{20\} color=\{colors.ink\} accessible=\{false\}\/>/);
+ assert.match(quick,/<Mic size=\{21\} color=\{colors.ink\}\/>/);
+ assert.match(quick,/testID="quick-search-voice-cancel" onPress=\{voice.cancel\}/);
+ assert.match(quick,/testID="quick-search-voice-stop"/);
+ assert.match(quick,/onPress=\{voice.complete\}/);
+ assert.match(quick,/testID="quick-search-waveform"/);
+ assert.match(quick,/'Starting…':'Transcribing'/);
+ assert.match(quick,/<ActivityIndicator /);
+ assert.match(quick,/testID="quick-search-clear-text" onPress=\{\(\)=>changeText\(''\)\}/);
+ assert.match(quick,/onTranscript:changeText/);
+ assert.match(quick,/activate\(\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\);voice.begin\(\)/);
+ assert.match(quick,/\{active\?<SystemGlassAction size=\{controlSizes.confirmation\} label="Close search"/);
+ assert.match(quick,/<InnerAction label="Cancel recording"/);
+ assert.match(quick,/<InnerAction label="Clear search text"/);
+ assert.match(quick,/function InnerAction[\s\S]*?<FlatIconAction label=\{label\} testID=\{testID\} immediate[\s\S]*?width:32,height:32,borderRadius:16[\s\S]*?<X size=\{20\} color=\{colors.ink\}\/>/);
+ assert.match(page,/enabled=\{editing===null\}/);
+ assert.match(log,/enabled=\{open&&screen!=='review'&&cameraPhase==='idle'\}/);
+ assert.doesNotMatch(quick+log,/<VoiceRecorderModal/);
  assert.match(voice,/onVolume:value=>/);
  assert.match(voice,/history.current.push\(meterLevel\(value\)\);history.current.shift\(\)/);
  assert.match(voice,/useNativeDriver:true/);
@@ -37,7 +35,7 @@ test('Library uses the original glass dock, one inline query, and four real voic
  assert.match(voice,/generation.current\+\+;stop\(\)/);
  assert.match(voice,/useFocusEffect/);
  assert.match(voice,/onInterrupted/);
- assert.doesNotMatch(voice,/setTimeout|setInterval|Math.random|ExpoSpeechRecognitionModule/);
+ assert.doesNotMatch(voice,/setTimeout|setInterval|Math.random|ExpoSpeechRecognitionModule|libraryInterpret/);
 });
 
 test('Plus preserves detached native Search-role presentation and automatic activation',()=>{
@@ -52,7 +50,7 @@ test('Plus preserves detached native Search-role presentation and automatic acti
 });
 
 test('changed speech, search, and tab sources parse as TypeScript',()=>{
- for(const fileName of ['src/ui/SearchField.tsx','src/ui/useInlineSpeechSearch.ts','src/ui/NativeSpeech.ios.ts','src/ui/NativeSpeech.ts','app/library/[category].tsx','app/(main)/_layout.ios.tsx']){
+ for(const fileName of ['src/ui/QuickSearch.tsx','src/ui/SearchField.tsx','src/ui/quickSearchKeyboard.ts','src/ui/useInlineSpeechSearch.ts','src/ui/NativeSpeech.ios.ts','src/ui/NativeSpeech.ts','app/library/[category].tsx','app/(main)/_layout.ios.tsx']){
   const compiled=ts.transpileModule(read(fileName),{fileName,reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX}});
   assert.deepEqual(compiled.diagnostics?.filter(issue=>issue.category===ts.DiagnosticCategory.Error),[],fileName);
  }

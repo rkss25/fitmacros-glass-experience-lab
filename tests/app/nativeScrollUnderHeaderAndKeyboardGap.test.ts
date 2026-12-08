@@ -55,11 +55,11 @@ test('keyboard gap and physical bottom clearance are owned by one floating dock'
  assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
  assert.match(log,/enabled=\{!nativeIos\}/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
+ assert.match(log,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"[\s\S]*?rootBottomInset=\{geometry.safeAreaBottom\}/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  const viewportStart=log.indexOf('testID="logging-avoiding-viewport"');
- const dockStart=log.indexOf('<BottomTaskDockTransition ');
- const viewportEnd=log.indexOf('</View>\n   </KeyboardAvoidingView>');
+ const dockStart=log.indexOf('<QuickSearch ');
+ const viewportEnd=log.indexOf('</KeyboardAvoidingView>',dockStart);
  assert.ok(viewportStart>0&&dockStart>viewportStart&&viewportEnd>dockStart);
  assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
  assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);

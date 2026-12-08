@@ -43,8 +43,8 @@ test('The working Quick Search dock was not modified by native sheet recovery',(
  const quick=read('src/ui/LoggingModal.tsx');
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(quick,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(quick,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\}>/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+ assert.match(quick,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"[\s\S]*?rootBottomInset=\{geometry.safeAreaBottom\}/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.match(dock,/taskDockSafeAreaCompensation\(insets\.bottom\)/);
  assert.match(dock,/minHeight:controlSizes\.confirmation/);
 });

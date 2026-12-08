@@ -50,7 +50,7 @@ test('category and home share listing/editor ownership and preserve creation and
  assert.match(host,/onDeleteCollection=\{deleteUserCollection\}/);
  assert.match(detail,/title=\{normalized\?'No Matching '\+presentation\.title:'No '\+presentation\.title\}/);
  assert.match(detail,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
- assert.match(detail,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
+ assert.match(detail,/<QuickSearch ref=\{quickSearch\} mode="search" placement="inline" value=\{query\} onChangeText=\{setQuery\}/);
 });
 
 test('all secondary page routes consume the same transition preset, including Library',()=>{
@@ -88,7 +88,7 @@ test('Library category search is a single bottom dock and empty content centers 
  const page=source('app/library/[category].tsx');
  const header=page.indexOf('<PageHeader'),body=page.indexOf('testID="library-category-content"'),dock=page.indexOf('testID="library-category-bottom-search"');
  assert.ok(header>=0&&body>=0&&body<dock);
- assert.equal((page.match(/<SearchField /g)||[]).length,1);
+ assert.equal((page.match(/<QuickSearch /g)||[]).length,1);
  assert.match(page,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
  assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<VStack spacing=\{spacing\.sm\}>/);
  assert.match(page,/<RNHostView>\{content\}<\/RNHostView>\s*<RNHostView matchContents=\{\{vertical:true\}\}>\{search\}<\/RNHostView>/);

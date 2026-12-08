@@ -45,7 +45,7 @@ test('one master routes the same nonblocking native capsule to the foremost pres
 test('Log Food restoration candidate retains native dismissal ownership and shared dock geometry',()=>{
  const log=read('src/ui/LoggingModal.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx'),geo=read('src/ui/taskDockGeometry.ts');
  assert.match(log,/composerPhaseRef.current='closing';if\(!nativeIos\)Keyboard.dismiss\(\);setComposerPhase\('closing'\)/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.match(dock,/<View pointerEvents="box-none" style=\{\{paddingHorizontal:taskDockExtraSideInset\(active\)\}\}>\{children\}<\/View>/);
  assert.match(geo,/spacing.screen\+taskDockExtraSideInset\(active\)/);
  assert.match(geo,/export const taskDockKeyboardGap=spacing.sm/);

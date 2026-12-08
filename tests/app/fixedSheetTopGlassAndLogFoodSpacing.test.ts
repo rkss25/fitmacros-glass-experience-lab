@@ -48,7 +48,7 @@ test('Log Food page-one and page-two section headers use identical Logs rhythm',
  assert.equal((log.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4);
  assert.equal((log.match(/fontSize:sectionHeading\.fontSize,fontWeight:sectionHeading\.fontWeight/g)||[]).length,4);
  assert.match(log,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
- assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.equal((log.match(/<ListGroup>/g)||[]).length,4); 
  assert.match(log,/label="Manual Entry"/);
 });
@@ -57,10 +57,10 @@ test('Glass dock and seamless Library viewport remain on last accepted source',(
  const dock=read('src/ui/BottomTaskDockTransition.tsx');
  const shell=read('src/ui/Shell.tsx');
  const lib=read('app/(main)/library.tsx');
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
- assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{geometry.safeAreaBottom\}/);
- assert.match(shell,/paddingBottom:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"[\s\S]*?rootBottomInset=\{geometry.safeAreaBottom\}/);
+ assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);
 });

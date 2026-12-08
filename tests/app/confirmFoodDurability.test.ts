@@ -8,7 +8,7 @@ test('Confirm Food writes one durable batch before closing the review',()=>{
  const save=log.slice(log.indexOf('const save=()=>{'),log.indexOf('const reviewVisible='));
  assert.match(save,/const changes=items\.map\(/);
  assert.match(save,/portion:portionSnapshot\(portions\[i\]!\)/);
- assert.match(save,/await updateEntries\(changes\);\s*if\(saveGate\.current!==gate\)return;\s*closeVoice\(\);closeReview\(day\);/);
+ assert.match(save,/await updateEntries\(changes\);\s*if\(saveGate\.current!==gate\)return;\s*showToast\('success',[^\n]*\);\s*cancelSearchSpeech\(\);closeReview\(day\);/);
  assert.doesNotMatch(save,/\baddEntr(?:y|ies)\(/);
  const store=read('src/data/demo.tsx');
  assert.match(store,/updateEntries:entries=>saveEditedEntries\(entries\)/);

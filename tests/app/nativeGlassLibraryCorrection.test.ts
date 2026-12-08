@@ -71,21 +71,21 @@ test('native action menus are shared and delegate feedback to SwiftUI rather tha
 test('Library home uses Logs shared scrolling; native grouped List remains on secondary screens',()=>{
  const library=src('app/(main)/library.tsx');
  const category=src('app/library/[category].tsx');
- const field=src('src/ui/SearchField.tsx');
+ const field=src('src/ui/SearchField.tsx'),quick=src('src/ui/QuickSearch.tsx');
  const empty=src('src/ui/SharedList.tsx');
  const grouped=src('src/ui/NativeGroupedList.ios.tsx');
  const notifications=src('app/notifications.tsx');
  const settings=src('app/settings-hub.tsx');
  assert.match(field,/borderRadius:controlSizes\.field\/2/);
  assert.match(field,/minHeight:controlSizes\.field/);
- assert.match(field,/<GlassSearchInput ref=\{inputRef\}/);
- assert.match(field,/height:quickSearchInputMinHeight,/);
- assert.match(field,/paddingLeft:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
- assert.match(field,/paddingTop:quickSearchEditorMetrics\.compactVerticalInset/);
- assert.match(field,/paddingBottom:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(quick,/<GlassSearchInput ref=\{inputRef\}/);
+ assert.match(quick,/height:inputHeight,/);
+ assert.match(quick,/paddingLeft:stacked\?quickSearchEditorMetrics.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
+ assert.match(quick,/paddingTop:stacked\?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset/);
+ assert.match(quick,/paddingBottom:stacked\?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset/);
  assert.match(src('src/ui/GlassSearchInput.tsx'),/lineHeight:quickSearchEditorMetrics\.lineHeight,paddingVertical:0/);
  assert.match(category,/headerRowHeight=\{SECONDARY_SCREEN_HEADER_HEIGHT\}/);
- assert.match(category,/<SearchField presentation="glass" value=\{query\} onChangeText=\{setQuery\}/);
+ assert.match(category,/<QuickSearch ref=\{quickSearch\} mode="search" placement="inline" value=\{query\} onChangeText=\{setQuery\}/);
  assert.match(category,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.doesNotMatch(empty,/minHeight:390/);
  assert.match(grouped,/listStyle\('insetGrouped'\)/);

@@ -89,12 +89,12 @@ export const taskDockScrollClearance=48+spacing.base+spacing.xxl;
 /** The result list must scroll fully above the actual growing composer.
  * The compact bar still consumes only its original 48pt clearance.
  */
-export function taskDockContentClearance(inputHeight:number,stacked=false):number{
+export function taskDockContentClearance(inputHeight:number,stacked=false,actionRowHeight=quickSearchLeadingActionWidth):number{
  if(!stacked)return taskDockScrollClearance;
  // The expanded glass has its own writing-area insets and a gap before the
  // action row. Account for its FULL physical height above the result list.
  const compactHeight=48;
- const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+quickSearchLeadingActionWidth+
+ const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+Math.max(quickSearchLeadingActionWidth,actionRowHeight)+
   quickSearchEditorMetrics.expandedTopInset+quickSearchEditorMetrics.expandedBottomInset+
   quickSearchEditorMetrics.expandedActionGap;
  return taskDockScrollClearance+expandedHeight-compactHeight;
@@ -120,8 +120,8 @@ export function taskDockSafeAreaCompensation(bottomInset:number):number{
 }
 
 /** One vertical clearance policy for both native bottom search placements. */
-export function taskDockBottomClearance(rootBottomInset:number,keyboardFocused:boolean,active=keyboardFocused):number{
+export function taskDockBottomClearance(rootBottomInset:number,keyboardPresented:boolean,active=keyboardPresented):number{
  // At rest the physical bottom matches the total horizontal gutter (17+12).
  // Respect larger safe-area compensation; the keyboard has its own 8pt gap.
- return keyboardFocused?taskDockKeyboardPadding():Math.max(spacing.screen+taskDockExtraSideInset(active),taskDockSafeAreaCompensation(rootBottomInset));
+ return keyboardPresented?taskDockKeyboardPadding():Math.max(spacing.screen+taskDockExtraSideInset(active),taskDockSafeAreaCompensation(rootBottomInset));
 }

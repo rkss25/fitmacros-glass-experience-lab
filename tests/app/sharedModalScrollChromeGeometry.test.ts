@@ -90,7 +90,7 @@ test('Previously accepted Library and Quick Search structural owners are unchang
  const lib=read('app/(main)/library.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(lib,/<Shell active="\/library"/);
  assert.doesNotMatch(lib,/NativeGroupedList|nativeScrollUnderHeader/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.match(read('src/ui/LoggingModal.tsx'),/<BottomTaskDockTransition[^>]*rootBottomInset=\{geometry.safeAreaBottom\}/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.match(read('src/ui/LoggingModal.tsx'),/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"[\s\S]*?rootBottomInset=\{geometry.safeAreaBottom\}/);
 });

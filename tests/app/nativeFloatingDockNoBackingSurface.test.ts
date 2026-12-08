@@ -1,59 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {taskDockBottomClearance,taskDockContentClearance,taskDockScrollClearance,taskDockEmptySearchClearance} from '../../src/ui/taskDockGeometry';
 
 const read=(path:string)=>readFileSync(path,'utf8');
-test('quick search uses native glass controls in an absolutely floating transparent dock',()=>{
- const log=read('src/ui/LoggingModal.tsx');
- const dock=read('src/ui/BottomTaskDockTransition.tsx');
+
+test('QuickSearch retains exactly one transparent dock, normal-flow glass controls and one persistent native editor',()=>{
+ const log=read('src/ui/LoggingModal.tsx'),quick=read('src/ui/QuickSearch.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx');
  assert.match(dock,/pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(dock,/position:'absolute',left:0,right:0,/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.match(dock,/minHeight:controlSizes\.confirmation/);
- assert.match(dock,/zIndex:1/);
+ assert.match(dock,/position:'absolute',left:0,right:0,zIndex:1,bottom:clearance/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.match(dock,/minHeight:controlSizes.confirmation/);
  assert.match(log,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
- assert.match(log,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(log,/paddingHorizontal:spacing\.screen,paddingTop:0,gap:spacing\.md/);
- assert.match(log,/View pointerEvents="box-none" style=\{\{/);
- const dockStart=log.indexOf('<BottomTaskDockTransition keyboardFocused={inputFocused} rootBottomInset={geometry.safeAreaBottom}>');
- assert.ok(dockStart>0,'Quick Search dock must be present');
- const dockRegion=log.slice(dockStart,log.indexOf('</BottomTaskDockTransition>',dockStart));
- // The only inner absolute element is the compact action row (and an
- // inert measuring Text). This is NOT another absolute dock or backdrop.
- assert.equal((dockRegion.match(/<GlassSurface variant="floating"/g)||[]).length,1);
- assert.equal((dockRegion.match(/<GlassInteractionGroup /g)||[]).length,1);
- assert.equal((dockRegion.match(/<\/GlassInteractionGroup>/g)||[]).length,1);
- assert.doesNotMatch(dockRegion,/<View testID="quick-add-dock"/);
- assert.match(dockRegion,/testID="quick-search-action-row"/);
- assert.match(dockRegion,/composerStacked\?\{\}:\{position:'absolute'/);
- assert.doesNotMatch(dockRegion,/backgroundColor|borderWidth|borderColor|shadowOpacity/);
- assert.match(dockRegion,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock" style=\{\{flexDirection:'row',alignItems:'flex-end',\s*minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
- assert.match(dockRegion,/style=\{\{flex:1,minHeight:controlSizes\.confirmation,/);
- assert.doesNotMatch(dockRegion,/flex:1,height:controlSizes\.confirmation/);
- assert.match(dockRegion,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
- assert.match(dockRegion,/justifyContent:composerStacked\?'flex-start':'center'/);
- assert.match(dockRegion,/multiline scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
- assert.doesNotMatch(dockRegion,/onContentSizeChange=\{event=>setSearchInputHeight/);
- assert.match(dockRegion,/onTextLayout=\{event=>/);
- assert.match(dockRegion,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
- assert.match(log,/testID="quick-add-dock"/);
- assert.match(log,/<GlassSurface variant="floating"/);
- assert.match(log,/<SystemGlassAction size=\{controlSizes\.confirmation\}/);
+ assert.match(log,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"/);
+ assert.match(log,/paddingHorizontal:geometry.horizontalInset,gap:spacing.md/);
+ assert.equal((quick.match(/<BottomTaskDockTransition /g)||[]).length,1);
+ assert.equal((quick.match(/<GlassSurface variant="floating"/g)||[]).length,1);
+ assert.equal((quick.match(/<GlassInteractionGroup /g)||[]).length,1);
+ assert.equal((quick.match(/<GlassSearchInput /g)||[]).length,1);
+ assert.match(quick,/testID="quick-search-action-row"/);
+ assert.match(quick,/stacked\?\{\}:\{position:'absolute'/);
+ assert.match(quick,/style=\{\{flex:1,minWidth:0,minHeight:pillMinHeight/);
+ assert.match(quick,/quickSearchInputGeometry\(measurement.expanded!\)/);
+ assert.match(quick,/justifyContent:stacked\?'flex-start':'center'/);
+ assert.match(quick,/scrollEnabled=\{stacked&&geometry.scrollEnabled\}/);
+ assert.match(quick,/onTextLayout=\{event=>/);
+ assert.doesNotMatch(quick,/onContentSizeChange=|<View testID="quick-add-dock"/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|borderWidth|blurRadius|GlassSurface/);
- assert.doesNotMatch(dockRegion,/backgroundColor|borderWidth|borderColor|shadowOpacity/);
+ assert.doesNotMatch(quick.slice(quick.indexOf('<GlassInteractionGroup'),quick.indexOf('<GlassSurface variant="floating"')),/backgroundColor|borderWidth|borderColor|shadowOpacity|position:'absolute'/);
 });
-test('both logging pages scroll underneath the floating dock with adequate bottom clearance',()=>{
- const log=read('src/ui/LoggingModal.tsx');
- const geometry=read('src/ui/taskDockGeometry.ts');
- const dock=read('src/ui/BottomTaskDockTransition.tsx');
+test('both logging pages keep transparent scroll-under and reserve the actual expanded composer height',()=>{
+ const log=read('src/ui/LoggingModal.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx'),quick=read('src/ui/QuickSearch.tsx');
  assert.equal((log.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
- assert.match(geometry,/export const taskDockScrollClearance=48\+taskDockKeyboardGap\+spacing\.xxl/);
- assert.doesNotMatch(log,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
- assert.match(dock,/bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
- assert.match(dock,/taskDockSafeAreaCompensation\(rootBottomInset\)/);
- assert.doesNotMatch(log,/paddingBottom:inputFocused\?taskDockKeyboardPadding\(\)/);
+ assert.match(log,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(log,/onContentClearanceChange=\{setSearchDockClearance\}/);
+ assert.match(quick,/taskDockContentClearance\(inputHeight,stacked,actionRowHeight\)/);
+ assert.equal(taskDockContentClearance(108,true),taskDockScrollClearance+122);
+ assert.equal(taskDockEmptySearchClearance,taskDockScrollClearance);
+ assert.equal(taskDockBottomClearance(34,true,true),8);
+ assert.equal(taskDockBottomClearance(34,false,true),17);
+ assert.doesNotMatch(log,/marginBottom:inputFocused|paddingBottom:inputFocused/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.match(log,/<KeyboardAvoidingView testID="logging-modal-body"/);
  assert.match(log,/enabled=\{!nativeIos\}/);
 });

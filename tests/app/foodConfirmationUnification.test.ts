@@ -16,7 +16,9 @@ test('Confirm Food owns one native fixed sheet and retains its browsing page unt
  assert.match(log,/<FixedModal visible=\{reviewVisible\} title="Confirm Food"/);
  assert.match(log,/onDismissComplete=\{finishReviewDismissal\}/);
  assert.match(log,/onConfirm=\{save\} dirty=\{dirty\?true:undefined\}/);
- assert.match(log,/cameraPhase==='idle'&&voicePhase==='idle'&&!voiceOpen/);
+ assert.match(log,/const reviewVisible=open&&screen==='review'&&cameraPhase==='idle'/);
+ assert.match(log,/cancelSearchSpeech\(\);Keyboard.dismiss\(\);\s*const portions=/);
+ assert.match(log,/enabled=\{open&&screen!=='review'&&cameraPhase==='idle'\}/);
  assert.match(log,/const browseScreen=screen==='review'\?reviewOrigin:screen/);
  assert.match(log,/pendingComposerRoute.current=\{day:exit.savedDay\};closeComposer\(\)/);
  assert.match(log,/const \[reviewBaseline,setReviewBaseline\]=useState/);

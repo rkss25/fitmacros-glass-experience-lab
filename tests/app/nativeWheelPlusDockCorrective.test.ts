@@ -37,23 +37,23 @@ test('native Search-role Plus preserves system-owned tint and shared destination
 test('one native tab visibility owner and stationary safe-area compensated dock',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const shell=read('src/ui/Shell.tsx');
- const content=read('src/ui/LoggingModal.tsx');
+ const content=read('src/ui/LoggingModal.tsx'),quick=read('src/ui/QuickSearch.tsx');
  assert.doesNotMatch(tabs,/bottomTaskTabChromeHidden|setBottomTaskTabHidden|prominent disabled/);
  assert.match(content,/testID="log-food-fixed-modal"/);
  assert.match(content,/nativeScrollBody=\{geometry=>/);
  assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets.bottom,8\)/);
- assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockSafeAreaCompensation\(rootBottomInset\)/);
+ assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),/return <View pointerEvents="box-none" testID="bottom-task-dock-transition"/);
- assert.match(content,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
+ assert.match(content,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"[\s\S]*?rootBottomInset=\{geometry.safeAreaBottom\}/);
  assert.match(content,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(read('src/ui/BottomTaskDockTransition.tsx'),
-  /bottom:keyboardFocused\?taskDockKeyboardPadding\(\):/);
+  /taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
  assert.match(content,/paddingHorizontal:geometry.horizontalInset,gap:spacing\.md/);
- assert.match(content,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
+ assert.match(quick,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
  assert.doesNotMatch(content,/marginBottom:inputFocused\?taskDockKeyboardPadding\(\):0/);
- assert.match(content,/testID="quick-add-dock"/);
- assert.match(content,/testID="quick-search-action-row"/);
- assert.match(content,/composerStacked\?\{\}:\{position:'absolute'/);
+ assert.match(quick,/testID="quick-search-glass-group"/);
+ assert.match(quick,/testID="quick-search-action-row"/);
+ assert.match(quick,/stacked\?\{\}:\{position:'absolute'/);
  assert.doesNotMatch(content,/bottom:\d+,\s*position:'absolute'/);
  assert.doesNotMatch(tabs,/setTimeout|Animated\.spring|<Stack\.SearchBar|<NativeTabs\.BottomAccessory/);
 });

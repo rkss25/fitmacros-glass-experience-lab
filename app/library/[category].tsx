@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useMemo,useRef,useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
 import {Platform,View} from 'react-native';
 import {Host,RNHostView,VStack} from '@expo/ui/swift-ui';
@@ -6,7 +6,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';
-import {SearchField} from '../../src/ui/SearchField';
+import {QuickSearch,type QuickSearchHandle} from '../../src/ui/QuickSearch';
 import {useCatalog} from '../../src/data/catalogAccess';
 import {useAppearance} from '../../src/ui/appearance';
 import {usePersonalLibraryItems,personalLibraryKindFromSlug} from '../../src/ui/personalLibraryListing';
@@ -30,6 +30,8 @@ export default function LibraryCategoryPage(){
  const kind=personalLibraryKindFromSlug(slug);
  const items=usePersonalLibraryItems();
  const [query,setQuery]=useState('');
+ const [searchActive,setSearchActive]=useState(false);
+ const quickSearch=useRef<QuickSearchHandle>(null);
  const [order,setOrder]=useState<PersonalLibrarySort>('recent');
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
  const catalog=useCatalog();
@@ -38,8 +40,8 @@ export default function LibraryCategoryPage(){
  const presentation=personalLibraryPresentation[kind];
  const normalized=query.trim().toLocaleLowerCase();
  const categoryItems=selectPersonalLibraryCategory(items,kind,query,order);
- const back=()=>{if(router.canGoBack())router.back();else router.replace('/library');};
- const create=()=>setEditing({kind});
+ const back=()=>{quickSearch.current?.cancelSpeech();if(router.canGoBack())router.back();else router.replace('/library');};
+ const create=()=>{quickSearch.current?.cancelSpeech();setEditing({kind});};
  const createLabel='Create '+presentation.singular.toLowerCase();
  const native=Platform.OS==='ios';
  const sortOptions=[
@@ -54,10 +56,10 @@ export default function LibraryCategoryPage(){
   onCreate={create} createLabel={createLabel}/>;
  const nativeRows=[...published.map(food=>({
   key:food.id,title:food.name,subtitle:food.resultQualifier??food.subtitle,
-  onPress:()=>router.push({pathname:'/recipe/[id]',params:{id:food.id}})
+  onPress:()=>{quickSearch.current?.cancelSpeech();router.push({pathname:'/recipe/[id]',params:{id:food.id}});}
  })),...categoryItems.map(item=>({
   key:item.id,title:item.name,subtitle:item.subtitle,
-  onPress:()=>setEditing({kind,id:item.id})
+  onPress:()=>{quickSearch.current?.cancelSpeech();setEditing({kind,id:item.id});}
  }))];
  // SwiftUI positions the flexible results and intrinsic-height search as
  // separate native stack siblings. RN never calculates keyboard travel.
@@ -80,8 +82,10 @@ export default function LibraryCategoryPage(){
    </View>}
   </View>;
  const search=<View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0}}>
-   <SearchField presentation="glass" value={query} onChangeText={setQuery}
-    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search" rootBottomInset={insets.bottom} voiceEnabled={editing===null}/>
+   <QuickSearch ref={quickSearch} mode="search" placement="inline" value={query} onChangeText={setQuery}
+    active={searchActive} onActivate={()=>setSearchActive(true)} onClose={()=>setSearchActive(false)}
+    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"
+    rootBottomInset={insets.bottom} enabled={editing===null}/>
   </View>;
  // The shared search dock owns both resting and focused clearance.
  return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} nativeDockOwnsBottomInset={native} stickyHeader={progress=><PageHeader

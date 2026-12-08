@@ -114,8 +114,9 @@ test('immersive camera never changes the rest of native FixedModal, Quick Search
  assert.match(modal,/return Platform\.OS==='ios'\?<NativeFixedModal \{\.\.\.props\}\/>:<LegacyFixedModal \{\.\.\.props\}\/>/);
  assert.match(camera,/presentationStyle="fullScreen"/);
  assert.match(provider,/onBarcodeLookup=\{\(\)=>/);
- assert.match(provider,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock"/);
- assert.match(provider,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
+ assert.match(provider,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"/);
+ assert.match(src('src/ui/QuickSearch.tsx'),/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="quick-search-glass-group"/);
+ assert.match(src('src/ui/QuickSearch.tsx'),/quickSearchInputGeometry\(measurement.expanded!\)/);
  assert.match(provider,/taskDockEmptySearchClearance/);
  assert.match(surface,/export function GlassInteractionGroup/);
  assert.doesNotMatch(src('src/ui/CameraChrome.tsx'),/setTimeout|Animated\.|PanResponder|<Modal|<BottomSheet/);

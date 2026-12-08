@@ -101,5 +101,6 @@ test('camera controls do not introduce competing native press animation or alter
  assert.match(preview,/testID="camera-manual-barcode"/);
  assert.match(modal,/immersive\?:boolean/);
  assert.match(logging,/taskDockEmptySearchClearance/);
- assert.match(logging,/<GlassInteractionGroup spacing=\{spacing\.md\} testID="quick-add-dock"/);
+ assert.match(logging,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"/);
+ assert.match(read('src/ui/QuickSearch.tsx'),/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="quick-search-glass-group"/);
 });

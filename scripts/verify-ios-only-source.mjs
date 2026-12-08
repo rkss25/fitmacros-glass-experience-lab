@@ -159,14 +159,16 @@ assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHi
 const logModal=read('src/ui/LoggingModal.tsx');
 assert.ok(logModal.includes('router.replace(restoreMainRoute(lastMainRoute,diary.getSnapshot()))')&&logModal.includes('if(legacyPending.current){legacyPending.current=false;start();}'),'Search route recovers before opening');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
+const canonicalQuickSearch=read('src/ui/QuickSearch.tsx');
 assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes('nativeScrollBody={geometry=>')&&
  logModal.includes('paddingTop:geometry.topInset')&&logModal.includes('geometry.onScroll(event.nativeEvent.contentOffset.y)')&&
  !logModal.includes('ShellContentScrollView')&&!logModal.includes("router.push('/log-entry')"),
  'One shared Log Food FixedModal; no page presenter or page scroll ownership');
 assert.ok(read('app/(main)/today.tsx').includes('logging.open({day:selected,meal})'),'Add Food preserves selected date/category');
 assert.ok(logModal.includes('testID="logging-avoiding-viewport" style={{flex:1}}')&&
- logModal.includes("<BottomTaskDockTransition keyboardFocused={inputFocused} active={inputFocused||browseScreen==='search'} rootBottomInset={geometry.safeAreaBottom}>")&&
- dockTransitionSource.includes('taskDockBottomClearance(rootBottomInset,keyboardFocused,active)')&&
+ logModal.includes('mode="search-and-ask" placement="overlay"')&&logModal.includes('rootBottomInset={geometry.safeAreaBottom}')&&
+ canonicalQuickSearch.includes('keyboardPresented={enabled&&keyboardPresented}')&&
+ dockTransitionSource.includes('taskDockBottomClearance(rootBottomInset,keyboardPresented,active)')&&
  dockTransitionSource.includes('paddingHorizontal:taskDockExtraSideInset(active)'),
  'One keyboard-aware viewport receives physical safe-area geometry from the fixed sheet');
 assert.ok(dockTransitionSource.includes('return <View pointerEvents="box-none" testID="bottom-task-dock-transition"')&&
@@ -198,68 +200,64 @@ assert.ok(!rowSource.includes("density==='compact'")&&
  !read('src/ui/SettingsPage.tsx').includes('density="compact"'),
  'No compact/regular grouped page-menu row height overrides survive');
 
-// Voice bottom-task is a fixed-height variant of the ONE FloatingModal.
-// The Quick Search dock is not present until the native dismissal finishes.
-const voiceModal=read('src/ui/VoiceRecorderModal.tsx');
+// One inline voice owner; no separate native voice presentation or competing input.
 const modalShell=read('src/ui/ModalPresentation.tsx');
 const logging=read('src/ui/LoggingModal.tsx');
-assert.ok(voiceModal.includes('variant="bottomTask" fixedHeight={voiceSheetHeight}')&&
- voiceModal.includes('export const voiceSheetHeight=352')&&
- modalShell.includes("const isBottomTask=variant==='bottomTask'")&&
- modalShell.includes("justifyContent:isBottomTask?'flex-end':'center'")&&
- modalShell.includes("paddingBottom:isBottomTask?spacing.sm:insets.bottom+keyboardHeight")&&
- modalShell.includes("height:isBottomTask?'100%':undefined"),
- 'Voice uses the existing floating shell, bottom-anchored with one fixed 352pt height');
-assert.ok(logging.includes("const browseScreen=screen==='review'?reviewOrigin:screen;")&&
- logging.includes("(browseScreen==='suggestions'||browseScreen==='search')&&!voiceOpen&&voicePhase==='idle'&&")&&
- logging.includes('onDismissComplete={nativeIos?voiceDidDismiss:undefined}')&&
- logging.includes("if(nativeIos&&voicePhase==='closing')setVoicePhase('idle')"),
- 'Quick Search is hidden through the native voice dismissal rather than behind the sheet');
-
+assert.equal(existsSync('src/ui/VoiceRecorderModal.tsx'),false,'Retire standalone voice recorder modal');
+assert.ok(canonicalQuickSearch.includes('useInlineSpeechSearch({enabled:enabled&&voiceEnabled,onTranscript:changeText})')&&
+ canonicalQuickSearch.includes('testID="quick-search-voice-cancel"')&&
+ canonicalQuickSearch.includes('testID="quick-search-voice-stop"')&&
+ canonicalQuickSearch.includes('testID="quick-search-close"')&&
+ logging.includes('const browseScreen=screen===\'review\'?reviewOrigin:screen;')&&
+ !logging.includes('voiceDidDismiss')&&!logging.includes('VoiceRecorderModal'),
+ 'Inline speech retains the canonical dock and explicit close; no voice modal');
+ 
 // One growing Quick Search TextInput, and one unboxed global no-results
 // state only if every source fails to match; no extra modal/input owner.
 const logFoodSource=read('src/ui/LoggingModal.tsx');
 const dockGeometrySource=read('src/ui/taskDockGeometry.ts');
 const sharedSearchInputSource=read('src/ui/GlassSearchInput.tsx');
 const librarySearchSource=read('src/ui/SearchField.tsx');
+const libraryCategorySource=read('app/library/[category].tsx');
 const listEmptySource=read('src/ui/SharedList.tsx');
 const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
-assert.ok(logFoodSource.includes('<GlassSearchInput testID="food-quick-search-input"')&&
- logFoodSource.includes('scrollEnabled={composerStacked&&searchInputScrollEnabled}')&&
- librarySearchSource.includes('<GlassSearchInput ref={inputRef}')&&
- librarySearchSource.includes('onBlur={()=>setKeyboardFocused(false)}')&&
+assert.equal((canonicalQuickSearch.match(/<GlassSearchInput /g)||[]).length,1,'One persistent native input in shared owner');
+assert.ok(logFoodSource.includes('mode="search-and-ask" placement="overlay"')&&
+ libraryCategorySource.includes('mode="search" placement="inline"')&&
+ !librarySearchSource.includes('GlassSearchInput')&&!logFoodSource.includes('<GlassSearchInput')&&
  sharedSearchInputSource.includes('ref={ref} multiline submitBehavior="blurAndSubmit"')&&
- logFoodSource.includes('height:composerStacked?searchInputHeight:quickSearchInputMinHeight')&&
- logFoodSource.includes("justifyContent:composerStacked?'flex-start':'center'")&&
+ canonicalQuickSearch.includes('scrollEnabled={stacked&&geometry.scrollEnabled}')&&
+ canonicalQuickSearch.includes('height:inputHeight')&&
+ canonicalQuickSearch.includes("justifyContent:stacked?'flex-start':'center'")&&
  sharedSearchInputSource.includes('textAlignVertical="top"')&&
- logFoodSource.includes('quickSearchInputGeometry(event.nativeEvent.lines)')&&
- logFoodSource.includes('quickSearchExpandedTextWidth(composerWidth)')&&
- logFoodSource.includes('testID="quick-search-action-row"')&&
- logFoodSource.includes("composerStacked?{}:{position:'absolute'")&&
+ canonicalQuickSearch.includes('quickSearchInputGeometry(measurement.expanded!)')&&
+ canonicalQuickSearch.includes('quickSearchExpandedTextWidth(composerWidth)')&&
+ canonicalQuickSearch.includes('currentMeasurement.current!==measurement')&&
+ canonicalQuickSearch.includes('testID="quick-search-action-row"')&&
+ canonicalQuickSearch.includes("stacked?{}:{position:'absolute'")&&
  logFoodSource.includes('paddingBottom:(allSearchSectionsEmpty?taskDockEmptySearchClearance:')&&
- logFoodSource.includes('taskDockContentClearance(searchInputHeight,composerStacked)')&&
- !logFoodSource.includes('onContentSizeChange={event=>setSearchInputHeight')&&
+ logFoodSource.includes('onContentClearanceChange={setSearchDockClearance}')&&
+ canonicalQuickSearch.includes('taskDockContentClearance(inputHeight,stacked,actionRowHeight)')&&
+ !canonicalQuickSearch.includes('onContentSizeChange=')&&
  dockGeometrySource.includes('export function quickSearchInputGeometry(lines:')&&
  dockGeometrySource.includes('export function quickSearchCompactTextWidth(')&&
- dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false)')&&
+ dockGeometrySource.includes('export function taskDockContentClearance(inputHeight:number,stacked=false,actionRowHeight=')&&
  dockGeometrySource.includes('export const quickSearchInputMinHeight=30')&&
  dockGeometrySource.includes('export const quickSearchVisibleLineLimit=4')&&
  dockGeometrySource.includes('export const taskDockEmptySearchClearance=taskDockScrollClearance;')&&
- !dockGeometrySource.includes('taskDockEmptySearchClearance=\n taskDockContentClearance(quickSearchInputMaxHeight,true)')&&
  dockGeometrySource.includes('export const taskDockScrollClearance=48+spacing.base+spacing.xxl;')&&
  logFoodSource.includes('...(allSearchSectionsEmpty?{flexGrow:1}:{})'),
- 'UIKit-backed Quick Search centers compact text, grows to four visible lines, then scrolls; global empty results retain fixed centering');
+ 'Shared UIKit search grows to four lines, rejects stale measurement and reserves actual height; empty state stays fixed');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
- dockGeometrySource.includes('fontSize:18,')&&
- dockGeometrySource.includes('lineHeight:26,')&&
- logFoodSource.includes('style={{width:compactMeasureWidth,fontSize:quickSearchEditorMetrics.fontSize,')&&
+ dockGeometrySource.includes('fontSize:18,')&&dockGeometrySource.includes('lineHeight:26,')&&
+ canonicalQuickSearch.includes('style={{width:compactWidth,fontSize:quickSearchEditorMetrics.fontSize,')&&
  sharedSearchInputSource.includes('color:colors.ink,fontSize:quickSearchEditorMetrics.fontSize,')&&
  sharedSearchInputSource.includes('lineHeight:quickSearchEditorMetrics.lineHeight,paddingVertical:0')&&
- logFoodSource.includes('paddingTop:composerStacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset')&&
- logFoodSource.includes('paddingBottom:composerStacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset')&&
- logFoodSource.includes('marginBottom:composerStacked?quickSearchEditorMetrics.expandedActionGap:0')&&
- dockGeometrySource.includes('const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+quickSearchLeadingActionWidth+'),
- 'Expanded Quick Search uses readable typography, identical wrap metrics, proper glass insets and accurate scroll clearance');
+ canonicalQuickSearch.includes('paddingTop:stacked?quickSearchEditorMetrics.expandedTopInset:quickSearchEditorMetrics.compactVerticalInset')&&
+ canonicalQuickSearch.includes('paddingBottom:stacked?quickSearchEditorMetrics.expandedBottomInset:quickSearchEditorMetrics.compactVerticalInset')&&
+ canonicalQuickSearch.includes('marginBottom:stacked?quickSearchEditorMetrics.expandedActionGap:0')&&
+ dockGeometrySource.includes('const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+Math.max(quickSearchLeadingActionWidth,actionRowHeight)+'),
+ 'Shared QuickSearch preserves typography, actual action-row height, glass insets and scroll clearance');
 assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
  logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
  listEmptySource.includes('export function ListSearchEmptyState')&&
@@ -286,14 +284,15 @@ assert.ok(sharedSectionTokens.includes('export const sectionStackGap=14')&&
 // Only the Quick Search pill + Scan/X action share a native iOS glass
 // grouping. This changes native optical coordination, NEVER their layout.
 const glassOwnerSource=read('src/ui/GlassSurface.tsx');
-const quickSearchGlassSource=read('src/ui/LoggingModal.tsx');
+const quickSearchGlassSource=canonicalQuickSearch;
 assert.ok(glassOwnerSource.includes('GlassContainer,GlassView,isGlassEffectAPIAvailable,isLiquidGlassAvailable')&&
  glassOwnerSource.includes('export function GlassInteractionGroup(')&&
  glassOwnerSource.includes('canNativeGlass&&!reduced?')&&
  glassOwnerSource.includes('<GlassContainer {...props} spacing={mergeDistance}>')&&
  glassOwnerSource.includes('<View {...props}>{children}</View>'),
  'Native GlassInteractionGroup must use Apple glass availability and reduced-transparency fallback');
-assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={searchGlassMergeDistance} testID="quick-add-dock" style={{flexDirection:\'row\',alignItems:\'flex-end\',')&&
+assert.ok(quickSearchGlassSource.includes('<GlassInteractionGroup spacing={searchGlassMergeDistance} testID="quick-search-glass-group"')&&
+ quickSearchGlassSource.includes("style={{width:'100%',flexDirection:'row',alignItems:'flex-end',")&&
  quickSearchGlassSource.includes('minHeight:controlSizes.confirmation,gap:spacing.sm}}>')&&
  quickSearchGlassSource.includes('</GlassInteractionGroup>')&&
  quickSearchGlassSource.includes('<GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive')&&
@@ -398,16 +397,19 @@ if(!lock.includes('  - FitmacrosCameraSelector ('))
 console.log('PASS static iOS-only shared-modal/button ownership, grouped-list consumers, Search-role Plus and canonical Log Food routes; native build, install, gestures and device QA NOT TESTED');
 
 const libraryKeyboardPage=read('app/library/[category].tsx');
-assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('<VStack spacing={spacing.sm}>')&&librarySearchSource.includes('<BottomTaskDockTransition placement="inline" keyboardFocused={keyboardFocused} active={active} rootBottomInset={rootBottomInset}>')&&dockGeometrySource.includes('export const taskDockKeyboardGap=spacing.sm;')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');
+assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="library-native-keyboard-viewport"')&&libraryKeyboardPage.includes('<RNHostView>{content}</RNHostView>')&&libraryKeyboardPage.includes('<RNHostView matchContents={{vertical:true}}>{search}</RNHostView>')&&libraryKeyboardPage.includes('nativeDockOwnsBottomInset={native}')&&libraryKeyboardPage.includes('<VStack spacing={spacing.sm}>')&&libraryKeyboardPage.includes('mode="search" placement="inline"')&&canonicalQuickSearch.includes('<BottomTaskDockTransition placement={placement} keyboardPresented={enabled&&keyboardPresented}')&&dockGeometrySource.includes('export const taskDockKeyboardGap=spacing.sm;')&&!libraryKeyboardPage.includes('KeyboardAvoidingView'),'Library viewport uses SwiftUI keyboard safe-area resizing');
 
 // Global transient feedback must use the native glass owner without a new modal.
 const toastMaster=read('src/ui/ToastMaster.tsx');
 assert.ok(toastMaster.includes('<GlassSurface variant="popup"')&&toastMaster.includes('pointerEvents="none"')&&toastMaster.includes('numberOfLines={1}')&&!toastMaster.includes('<Modal '),'Shared status toast remains nonblocking native glass');
 assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/ModalPresentation.tsx').includes('<ToastHost enabled={toastPresentation.enabled}')&&!read('app/(main)/today.tsx').includes('setCopyFeedback'),'Root and modal layers use one transient status owner');
 
-// Inline Library search shares one speech lease and never changes the dock geometry.
+// Both search modes share the same leased microphone and persistent dock.
 const inlineVoiceSource=read('src/ui/useInlineSpeechSearch.ts');
+const keyboardPresentationSource=read('src/ui/quickSearchKeyboard.ts');
 assert.ok(!nativeTabsSource.includes('disableAutomaticSearchActivation')&&!nativeTabsSource.includes('role="search" disabled'),'Preserve detached native Search-role Plus and automatic activation');
-assert.ok(librarySearchSource.includes('library-voice-waveform')&&librarySearchSource.includes('library-search-clear-text')&&librarySearchSource.includes('Transcribing')&&inlineVoiceSource.includes('useNativeSpeech()'),'Inline voice and typed queries share the existing Library glass search dock');
-assert.ok(librarySearchSource.includes('const active=glass&&activated;')&&librarySearchSource.includes('onTranscript:onChangeText')&&librarySearchSource.includes('active&&(voice.busy?<View pointerEvents="none" accessible={false} accessibilityElementsHidden')&&librarySearchSource.includes('importantForAccessibility="no-hide-descendants"')&&librarySearchSource.includes('testID="library-search-pill"'),'Library voice preserves the existing dock mode and occupied close slot');
-assert.equal((librarySearchSource.match(/<InnerSearchClearAction /g)||[]).length,2,'Both inner X actions use one wrapped action');
+assert.ok(canonicalQuickSearch.includes('quick-search-waveform')&&canonicalQuickSearch.includes('quick-search-clear-text')&&canonicalQuickSearch.includes('Transcribing')&&inlineVoiceSource.includes('useNativeSpeech()'),'Shared inline voice and typed query');
+assert.ok(canonicalQuickSearch.includes('onTranscript:changeText')&&canonicalQuickSearch.includes('if(enabled&&!active)onActivate()')&&canonicalQuickSearch.includes('{active?<SystemGlassAction')&&canonicalQuickSearch.includes('importantForAccessibility="no-hide-descendants"')&&canonicalQuickSearch.includes('testID="quick-search-pill"'),'Voice activation retains actual outer Close and the same native input');
+assert.equal((canonicalQuickSearch.match(/<InnerAction /g)||[]).length,3,'Cancel, clear and stop use one wrapped action');
+assert.ok(keyboardPresentationSource.includes('keyboardWillHide')&&keyboardPresentationSource.includes('keyboardDidHide')&&keyboardPresentationSource.includes('useSyncExternalStore')&&canonicalQuickSearch.includes('useQuickSearchKeyboardPresented()'),'Native keyboard lifecycle, not input focus, owns clearance');
+

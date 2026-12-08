@@ -87,7 +87,7 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  const shared=read('src/ui/SharedList.tsx');
  assert.match(page,/const allSearchSectionsEmpty=!!query\.trim\(\)&&!hasLogFoodSearchResults\(sections\)/);
  assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
- assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(page,/\.\.\.\(allSearchSectionsEmpty\?\{flexGrow:1\}:\{\}\)/);
  assert.match(read('src/ui/taskDockGeometry.ts'),/export const taskDockEmptySearchClearance=taskDockScrollClearance/);
  assert.match(page,/sections\.map\(section=><View key=\{section\.key\}/);
@@ -97,45 +97,39 @@ test('Only a complete no-match search uses one shared centered unboxed empty sta
  assert.doesNotMatch(shared.slice(shared.indexOf('export function ListSearchEmptyState'),shared.indexOf('/** Native-like centered empty content')),/<ListGroup|backgroundColor|onCreate/);
 });
 
-test('one persistent native iOS TextInput is vertically centered compact and adds exactly one line per wrap expanded',()=>{
- const page=read('src/ui/LoggingModal.tsx');
- const dock=read('src/ui/BottomTaskDockTransition.tsx');
- const geometry=read('src/ui/taskDockGeometry.ts');
- assert.equal((page.match(/testID="food-quick-search-input"/g)||[]).length,1);
- assert.equal((page.match(/testID="quick-add-dock"/g)||[]).length,1);
- assert.equal((page.match(/<GlassSurface variant="floating" radius=\{controlSizes\.confirmation\/2\} interactive/g)||[]).length,1);
- assert.match(page,/justifyContent:composerStacked\?'flex-start':'center'/);
- assert.match(page,/height:composerStacked\?searchInputHeight:quickSearchInputMinHeight/);
+test('one persistent native iOS TextInput is shared, measured at both actual widths and reflows without replacing the editor',()=>{
+ const page=read('src/ui/LoggingModal.tsx'),library=read('app/library/[category].tsx');
+ const quick=read('src/ui/QuickSearch.tsx'),dock=read('src/ui/BottomTaskDockTransition.tsx');
  const input=read('src/ui/GlassSearchInput.tsx');
- assert.match(page,/<GlassSearchInput testID="food-quick-search-input"/);
+ assert.equal((quick.match(/<GlassSearchInput /g)||[]).length,1);
+ assert.match(quick,/<GlassSearchInput ref=\{inputRef\}/);
  assert.match(input,/textAlignVertical="top"/);
  assert.match(input,/ref=\{ref\} multiline/);
- assert.match(page,/scrollEnabled=\{composerStacked&&searchInputScrollEnabled\}/);
- assert.match(page,/const expandedMeasureWidth=quickSearchExpandedTextWidth\(composerWidth\)/);
- assert.match(page,/quickSearchInputGeometry\(event\.nativeEvent\.lines\)/);
- assert.match(page,/setSearchInputHeight\(previous=>previous===next\.height\?previous:next\.height\)/);
- assert.match(page,/setSearchInputScrollEnabled\(previous=>previous===next\.scrollEnabled\?previous:next\.scrollEnabled\)/);
- assert.match(page,/query\.endsWith\('\\n'\)\?query\+'\\u200b':query/);
- assert.match(page,/quickSearchNeedsExpandedComposer\(query,event\.nativeEvent\.lines,compactMeasureWidth\)/);
- assert.match(page,/paddingTop:composerStacked\?quickSearchEditorMetrics\.expandedTopInset:quickSearchEditorMetrics\.compactVerticalInset/);
- assert.match(page,/paddingBottom:composerStacked\?quickSearchEditorMetrics\.expandedBottomInset:quickSearchEditorMetrics\.compactVerticalInset/);
- assert.match(page,/paddingLeft:composerStacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
- assert.match(page,/testID="quick-search-action-row"/);
- assert.match(page,/composerStacked\?\{\}:\{position:'absolute'/);
+ assert.match(quick,/scrollEnabled=\{stacked&&geometry.scrollEnabled\}/);
+ assert.match(quick,/const compactWidth=quickSearchCompactTextWidth\(composerWidth,trailingWidth\)/);
+ assert.match(quick,/const expandedWidth=quickSearchExpandedTextWidth\(composerWidth\)/);
+ assert.match(quick,/quickSearchInputGeometry\(measurement.expanded!\)/);
+ assert.match(quick,/quickSearchNeedsExpandedComposer\(value,measurement.compact,compactWidth\)/);
+ assert.match(quick,/currentMeasurement.current!==measurement/);
+ assert.match(quick,/<View key=\{measurement.key\} pointerEvents="none"/);
+ assert.match(quick,/value\.endsWith\('\\n'\)\?value\+'\\u200b':value/);
+ assert.match(quick,/paddingTop:stacked\?quickSearchEditorMetrics\.expandedTopInset:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(quick,/paddingBottom:stacked\?quickSearchEditorMetrics\.expandedBottomInset:quickSearchEditorMetrics\.compactVerticalInset/);
+ assert.match(quick,/paddingLeft:stacked\?quickSearchEditorMetrics\.expandedHorizontalInset:quickSearchLeadingActionWidth\+quickSearchComposerInset/);
+ assert.match(quick,/testID="quick-search-action-row"/);
+ assert.match(quick,/stacked\?\{\}:\{position:'absolute'/);
  assert.match(input,/submitBehavior="blurAndSubmit"/);
- assert.match(page,/onFocus=\{\(\)=>\{setInputFocused\(true\)/);
- assert.match(page,/onChangeText=\{setSearchQuery\}/);
- assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*taskDockContentClearance\(searchInputHeight,composerStacked\)\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
- assert.match(page,/<BottomTaskDockTransition keyboardFocused=\{inputFocused\} active=\{inputFocused\|\|browseScreen==='search'\} rootBottomInset=\{geometry.safeAreaBottom\}>/);
- assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardFocused,active\)/);
- assert.match(geometry,/export function quickSearchInputGeometry\(lines:/);
- assert.doesNotMatch(page,/onContentSizeChange=\{event=>setSearchInputHeight/);
- assert.doesNotMatch(page,/fontSize:15,lineHeight:21/);
- assert.doesNotMatch(page,/label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
+ assert.match(page,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"/);
+ assert.match(library,/<QuickSearch ref=\{quickSearch\} mode="search" placement="inline"/);
+ assert.doesNotMatch(page+library,/<GlassSearchInput|onTextLayout=|<BottomTaskDockTransition/);
+ assert.match(page,/onContentClearanceChange=\{setSearchDockClearance\}/);
+ assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(dock,/taskDockBottomClearance\(rootBottomInset,keyboardPresented,active\)/);
+ assert.doesNotMatch(quick,/onContentSizeChange=|label="Expand"|label="Collapse"|expandComposer|composerExpanded/);
  assert.doesNotMatch(dock,/backgroundColor|borderColor|GlassSurface/);
 });
 
-test('centered no-results state suppresses only duplicate Ask and voice no-match statuses',()=>{
+test('centered no-results state suppresses only duplicate Ask no-match status',()=>{
  for(const message of Object.values(logFoodNoMatchFeedback)){
   assert.equal(shouldShowLogFoodFeedback(message,'search',true),false,
    'No second red no-match message beneath the dock when the center is empty');
@@ -154,9 +148,9 @@ test('centered no-results state suppresses only duplicate Ask and voice no-match
  assert.equal(shouldShowLogFoodFeedback('','search',true),false);
  const page=read('src/ui/LoggingModal.tsx');
  assert.match(page,/const showLogFoodFeedback=shouldShowLogFoodFeedback\(message,screen,allSearchSectionsEmpty\)/);
- assert.match(page,/\{showLogFoodFeedback\?<Text accessibilityRole="alert"/);
+ assert.match(page,/screen!=='review'&&showLogFoodFeedback\?<Text accessibilityRole="alert"/);
  assert.match(page,/setMessage\(logFoodNoMatchFeedback\.ask\)/);
- assert.match(page,/resolution\.status==='ambiguous'\?'Choose the closest match in the library\.':logFoodNoMatchFeedback\.voice/);
+ assert.doesNotMatch(page,/logFoodNoMatchFeedback\.voice|onUse=|VoiceRecorderModal/);
  assert.match(page,/\{allSearchSectionsEmpty\?\s*<ListSearchEmptyState title="No Results Found"/);
  assert.doesNotMatch(page,/\{message\?<Text accessibilityRole="alert"/);
 });
