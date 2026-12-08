@@ -31,7 +31,8 @@ import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {useNativeSpeech} from './NativeSpeech';
 import {createSubmissionGate} from './submissionGate';
-import {useLastMainRoute} from './Shell';
+import {useDiaryNavigation,useLastMainRoute} from './Shell';
+import {completeDiarySave,restoreMainRoute} from './diaryNavigation';
 import {useAppearance} from './appearance';
 import {showToast} from './ToastMaster';
 import {logFoodNoMatchFeedback,shouldShowLogFoodFeedback} from './logFoodFeedback';
@@ -88,6 +89,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
  const router=useRouter(),pathname=usePathname(),{state,updateEntries}=useDemo();
  const lastMainRoute=useLastMainRoute();
+ const diary=useDiaryNavigation();
+ const openedFromLogs=useRef(false);
  // One food-log commit per sheet opening; fast double taps cannot duplicate meals.
  const saveGate=useRef(createSubmissionGate());
  const saveStamps=useRef(new Map<string,{id:string;createdAt:number}>());
@@ -116,9 +119,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(composerPhaseRef.current==='idle')return;
   const destination=pendingComposerRoute.current;pendingComposerRoute.current=null;
   composerPhaseRef.current='idle';setComposerPhase('idle');
-  if(destination?.meal)router.push({pathname:'/manual',params:{day:destination.day,meal:destination.meal}});
-  else if(destination)router.replace({pathname:'/today',params:{day:destination.day}});
- },[router]);
+  if(destination?.meal)router.push({pathname:'/manual',params:{day:destination.day,meal:destination.meal,returnToLogs:openedFromLogs.current?'1':'0'}});
+  else if(destination)completeDiarySave(diary,router,destination.day,openedFromLogs.current);
+ },[diary,router]);
  const [barcode,setBarcode]=useState(''),[message,setMessage]=useState('');
  const [voiceText,setVoiceText]=useState(''),[listening,setListening]=useState(false);
  const [voiceOpen,setVoiceOpen]=useState(false),[inputFocused,setInputFocused]=useState(false);
@@ -245,17 +248,19 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const start=useCallback((input:Start={})=>{
   if(composerPhaseRef.current!=='idle')return;
   composerPhaseRef.current='open';
-  resetDraft(input);pendingComposerRoute.current=null;setComposerPhase('open');
- },[resetDraft]);
+  openedFromLogs.current=pathname==='/today';
+  resetDraft({...input,day:input.day??(openedFromLogs.current?diary.getSnapshot().selectedDay:undefined)});
+  pendingComposerRoute.current=null;setComposerPhase('open');
+ },[diary,pathname,resetDraft]);
  // Native Search activation trial and legacy links share this route recovery.
  // Restore the previous content route before opening; Add Food remains direct.
  React.useEffect(()=>{
   if(pathname==='/log'||pathname==='/log-entry'){
-   if(!legacyPending.current){legacyPending.current=true;router.replace(lastMainRoute);}
+   if(!legacyPending.current){legacyPending.current=true;router.replace(restoreMainRoute(lastMainRoute,diary.getSnapshot()));}
    return;
   }
   if(legacyPending.current){legacyPending.current=false;start();}
- },[pathname,router,lastMainRoute,start]);
+ },[pathname,router,lastMainRoute,start,diary]);
  const setSearchQuery=useCallback((value:string)=>{
   setQuery(value);if(!value.length){setCompactTextWraps(false);
    setSearchInputHeight(quickSearchInputMinHeight);setSearchInputScrollEnabled(false);}

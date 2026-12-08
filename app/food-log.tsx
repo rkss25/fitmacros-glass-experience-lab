@@ -12,7 +12,8 @@ import {dateKey,makeEntry,makeNutrients} from '../src/domain/logic';
 import {defaultLogAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
-import {Shell} from '../src/ui/Shell';
+import {Shell,useDiaryNavigation} from '../src/ui/Shell';
+import {completeDiarySave} from '../src/ui/diaryNavigation';
 import {MatteAction} from '../src/ui/MatteAction';
 import {PageHeader} from '../src/ui/PageHeader';
 import {SearchField} from '../src/ui/SearchField';
@@ -38,7 +39,7 @@ export default function FoodLogRoute(){
 }
 function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;foodId?:string;dayParam?:string;mealParam?:Meal}){
  const {isDark}=useAppearance();
- const router=useRouter(),pathname=usePathname();
+ const router=useRouter(),pathname=usePathname(),diary=useDiaryNavigation();
  const {state,updateEntry,commitDiaryDeletion}=useDemo();
  const today=dayParam&&/^\d{4}-\d{2}-\d{2}$/.test(dayParam)?dayParam:dateKey();
  const initialEntry=state.entries.find(e=>e.id===entryId)??null;
@@ -46,6 +47,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const initialFood=foodId?catalog.detail(foodId):null;
  const savedSnapshot=initialEntry?snapshotFood(initialEntry):null;
  const [selected,setSelected]=useState<Food|null>(savedSnapshot??initialFood),[editing,setEditing]=useState<LogEntry|null>(initialEntry);
+ const [editorOpen,setEditorOpen]=useState(Boolean(savedSnapshot??initialFood));
+ const closing=useRef(false),savedDestination=useRef<string|null>(null);
  const [mode,setMode]=useState<'search'|'barcode'>('search');
  const [query,setQuery]=useState(''),[barcode,setBarcode]=useState('');
  const [barcodeAsked,setBarcodeAsked]=useState(false),[filter,setFilter]=useState<Filter>('All');
@@ -74,12 +77,21 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   return searchCatalogPages(catalog,query,filter==='Ingredients'?'food':null,Math.min(500,limit+1));
  },[barcode,barcodeAsked,filter,limit,mode,query,catalog,meal]);
  const shown=results.slice(0,limit);
- function choose(food:Food){saveStamp.current=null;setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
-  setSelectedDay(today);setRemoved(false);setFormError('');}
- function close(){saveStamp.current=null;setSelected(null);setEditing(null);setRemoved(false);setFormError('');}
- function done(){const returnDay=selectedDay;close();router.replace({pathname:'/today',params:{day:returnDay}});}
+ function choose(food:Food){if(closing.current||savePending.current)return;saveStamp.current=null;setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
+  setSelectedDay(today);setRemoved(false);setFormError('');setEditorOpen(true);}
+ // Keep the original editor and draft mounted through native dismissal.
+ function close(){if(closing.current)return;closing.current=true;setEditorOpen(false);}
+ function finishDismissal(){
+  if(!closing.current)return;
+  closing.current=false;
+  const destination=savedDestination.current;savedDestination.current=null;
+  saveStamp.current=null;setSelected(null);setEditing(null);setRemoved(false);setFormError('');
+  if(destination)completeDiarySave(diary,router,destination,false);
+ }
+ function done(){savedDestination.current=selectedDay;close();}
  async function save(){
   if(!selected||savePending.current)return;
+  if(closing.current)return;
   const n=enteredGrams;
   if(!removed&&(!validPortion(portion,activeUnit,selected.gramsPerMl)||!Number.isFinite(n)||n<=0||n>5000)){setFormError('Enter a valid amount up to 5000 g equivalent.');return;}
   savePending.current=true;setSaving(true);setFormError('');
@@ -158,8 +170,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   <Text style={{fontSize:11,color:'#9BA69F',marginTop:18}}>
    USDA FoodData Central · locally bundled · nutrients per 100 g
   </Text>
-  <FixedModal visible={Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
-   onClose={()=>{if(!savePending.current)close();}} onConfirm={save}
+  <FixedModal visible={editorOpen&&Boolean(selected)&&pathname==='/food-log'} title={selected?.name??'Food editor'}
+   onClose={()=>{if(!savePending.current)close();}} onConfirm={save} onDismissComplete={finishDismissal}
     dismissDisabled={saving} confirmDisabled={saving||(removed?!editing:!validPortion(portion,activeUnit,selected?.gramsPerMl)||!Number.isFinite(enteredGrams)||enteredGrams<=0||enteredGrams>5000)}
      confirmLabel={editing?'Save changes':'Add to diary'} dirty={editing?dirtySelection:dirtySelection?true:undefined}
    testID="food-serving-fixed-modal">

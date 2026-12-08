@@ -71,7 +71,7 @@ test('Search-role Plus trial routes through the shared fixed-modal recovery path
  assert.doesNotMatch(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);
  assert.doesNotMatch(log,/router.navigate\(lastMainRoute\)|router.push\('\/log-entry'\)/);
  assert.match(log,/testID="log-food-fixed-modal"/);
- assert.match(log,/router\.replace\(lastMainRoute\)/);
+ assert.match(log,/router\.replace\(restoreMainRoute\(lastMainRoute,diary\.getSnapshot\(\)\)\)/);
  assert.match(log,/if\(legacyPending\.current\)\{legacyPending\.current=false;start\(\);\}/);
  assert.match(read('app/log-entry.tsx'),/return null/);
 });

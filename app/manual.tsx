@@ -7,7 +7,8 @@ import {useDemo} from '../src/data/demo';
 import {dateKey,makeEntry} from '../src/domain/logic';
 import type {Food,Meal} from '../src/domain/types';
 import {ChoiceOptions,Field,FormGroupLabel,Panel} from '../src/ui/kit';
-import {Shell} from '../src/ui/Shell';
+import {Shell,useDiaryNavigation} from '../src/ui/Shell';
+import {completeDiarySave} from '../src/ui/diaryNavigation';
 import {PageHeader} from '../src/ui/PageHeader';
 import {FoodDetailsContent} from '../src/ui/FoodDetailsContent';
 import {newPortion,portionMass,portionSnapshot,validPortion} from '../src/domain/servingAmount';
@@ -16,8 +17,8 @@ import {colors,spacing} from '../src/ui/tokens';
 const meals:Meal[]=['Breakfast','Lunch','Dinner','Snack'];
 export default function ManualFood(){
  useAppearance();
- const router=useRouter(),{commitManualFood}=useDemo();
- const {day,meal:mealParam}=useLocalSearchParams<{day?:string;meal?:Meal}>();
+ const router=useRouter(),{commitManualFood}=useDemo(),diary=useDiaryNavigation();
+ const {day,meal:mealParam,returnToLogs}=useLocalSearchParams<{day?:string;meal?:Meal;returnToLogs?:string}>();
  const [selectedDay,setSelectedDay]=useState(day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey());
  const [name,setName]=useState(''),[grams,setGrams]=useState('100');
  const [calories,setCalories]=useState(''),[protein,setProtein]=useState('');
@@ -46,7 +47,7 @@ export default function ManualFood(){
   setFood(food);setPortion(newPortion(g));setRemoved(false);setFavorite(false);setError('');
  }
  async function save(){
-  if(!food||removed||gate.current||!validPortion(portion,'g'))return;
+  if(!food||removed||gate.current||saved.current||!validPortion(portion,'g'))return;
   gate.current=true;setSaving(true);setError('');
   try{
    if(!saveStamp.current){const now=Date.now();saveStamp.current={id:'log-'+now+'-'+Math.random().toString(36).slice(2),createdAt:now};}
@@ -57,7 +58,7 @@ export default function ManualFood(){
   }catch{setError('Could not save this food. Try again.');}
   finally{gate.current=false;setSaving(false);}
  }
- const onDismiss=()=>{if(saved.current)router.replace({pathname:'/today',params:{day:selectedDay}});else if(router.canGoBack())router.back();else router.replace('/today');};
+ const onDismiss=()=>{if(saved.current)completeDiarySave(diary,router,selectedDay,returnToLogs==='1',true);else if(router.canGoBack())router.back();else router.replace('/today');};
  return <Shell active="/food-log" stickyHeader={progress=><PageHeader title="Manual food"
   progress={progress} backPreviewLabel="Add Food" onBack={()=>router.back()}/>}>
   <FixedModal visible={visible} title={food?'Confirm Food':'Manual food'}

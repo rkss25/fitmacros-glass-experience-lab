@@ -19,7 +19,9 @@ test('status toast has fixed default dimensions, semantic badges and bounded lif
 test('one master routes the same nonblocking native capsule to the foremost presentation',()=>{
  const toast=read('src/ui/ToastMaster.tsx'),layout=read('app/_layout.tsx'),modal=read('src/ui/ModalPresentation.tsx');
  assert.equal((layout.match(/<ToastMaster\/>/g)||[]).length,1);
- assert.match(modal,/<ToastHost enabled=\{visible\}/);
+ assert.match(modal,/<ToastHost enabled=\{toastPresentation.enabled\}/);
+ assert.match(modal,/toastPresentation\.complete\(\)/);
+ assert.match(toast,/toastMotionFrame\(/);
  assert.match(modal,/<ToastLayer>/);
  assert.match(toast,/current.host!==id/);
  assert.match(toast,/clearTimer\(\);\s*const id=\+\+sequence/);

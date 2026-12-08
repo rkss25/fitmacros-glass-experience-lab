@@ -115,12 +115,12 @@ export function NativeAdaptiveHeader({items,menuItems,onAction,fixedHostWidth=tr
   <Host style={{width,height:SIZE}}>
    <HStack spacing={SEPARATION} modifiers={[
     frame({width,height:SIZE}),
-    animation(Animation.spring({duration:0.36}),signature)
+    ...(!reduceMotion?[animation(Animation.spring({duration:0.36}),signature)]:[])
    ]}>
     {grouped.length?<HStack spacing={GAP} modifiers={[
      frame({width:groupWidth,height:SIZE}),
      glassEffect({shape:'capsule',glass:{variant:'regular',interactive:true}}),
-     animation(Animation.spring({duration:0.36}),grouped.length)
+     ...(!reduceMotion?[animation(Animation.spring({duration:0.36}),grouped.length)]:[])
     ]}>{grouped.map(control)}</HStack>:null}
     {isolated.map(item=><HStack key={item.id} spacing={0} modifiers={[
      frame({width:SIZE,height:SIZE}),

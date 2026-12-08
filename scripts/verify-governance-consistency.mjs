@@ -126,7 +126,7 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   /role="prominent"|prominent disabled|NativeDetachedLogAction/.test(layout))
   fail('app/(main)/_layout.ios.tsx','native four content tabs and Search-role Plus contract missing');
  const log=src('src/ui/LoggingModal.tsx');
- if(!log.includes('router.replace(lastMainRoute)')||!log.includes('if(legacyPending.current){legacyPending.current=false;start();}'))
+ if(!log.includes('router.replace(restoreMainRoute(lastMainRoute,diary.getSnapshot()))')||!log.includes('if(legacyPending.current){legacyPending.current=false;start();}'))
   fail('src/ui/LoggingModal.tsx','native Search activation trial must recover before opening');
  if(!src('app/(main)/log/index.tsx').includes('return null')||
   !log.includes('testID="log-food-fixed-modal"')||

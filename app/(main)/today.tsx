@@ -1,13 +1,14 @@
 import {useAppearance} from '../../src/ui/appearance';
-import React,{useRef,useState} from 'react';
-import {useLocalSearchParams} from 'expo-router';
+import React,{useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {useLocalSearchParams,usePathname} from 'expo-router';
 import {Platform,Text,View,useWindowDimensions} from 'react-native';
 import {CalendarDays,Copy,FileText,Trash2} from 'lucide-react-native';
 import {useDemo} from '../../src/data/demo';
 import {normalizeGoalMetrics} from '../../src/ui/widgetPresets';
 import {dateKey,sumNutrient,targetsForDay} from '../../src/domain/logic';
 import {nutrientKeys,type LogEntry,type Meal,type Nutrients,type NutrientKey} from '../../src/domain/types';
-import {Shell,ScreenHeader} from '../../src/ui/Shell';
+import {Shell,ScreenHeader,useDiaryNavigation} from '../../src/ui/Shell';
+import {diaryDayForRoute} from '../../src/ui/diaryNavigation';
 import {MealSection} from '../../src/ui/MealSection';
 import {PastMealSheet} from '../../src/ui/PastMealSheet';
 import {MealDestinationSheet} from '../../src/ui/MealDestinationSheet';
@@ -46,12 +47,19 @@ function aggregate(foods:LogEntry[]):Nutrients{
 export default function Today(){
  useAppearance();
  const {day}=useLocalSearchParams<{day?:string}>();
- const key=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:dateKey();
- return <Diary key={key} initialDay={key}/>;
+ const pathname=usePathname();
+ const routeDay=day&&/^\d{4}-\d{2}-\d{2}$/.test(day)?day:undefined;
+ const diary=useDiaryNavigation();
+ const selection=useSyncExternalStore(diary.subscribe,diary.getSnapshot,diary.getSnapshot);
+ const selected=diaryDayForRoute(selection,routeDay,dateKey());
+ // A hidden tab must not overwrite the captured route during Plus recovery.
+ useLayoutEffect(()=>{if(pathname==='/today')diary.reconcileRoute(routeDay,dateKey());},[diary,pathname,routeDay]);
+ // A changed explicit route still owns its fresh diary context; a save on
+ // the displayed day never changes this key or the underlying scroll view.
+ return <Diary key={routeDay??'default'} selected={selected} setSelected={diary.selectDay}/>;
 }
-function Diary({initialDay}:{initialDay:string}){
+function Diary({selected,setSelected}:{selected:string;setSelected:(day:string)=>void}){
  const {state,updateEntry,updateEntries,commitDiaryDeletion}=useDemo(),logging=useLogging(),{width}=useWindowDimensions();
- const [selected,setSelected]=useState(initialDay);
  const [food,setFood]=useState<LogEntry|null>(null),[pendingDelete,setPendingDelete]=useState<LogEntry|null>(null);
  const [pendingDeleteMeal,setPendingDeleteMeal]=useState<Meal|null>(null);
  const [copyMealChoice,setCopyMealChoiceState]=useState<MealChoice|null>(null);

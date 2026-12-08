@@ -38,7 +38,7 @@ test('native Toggle selected boolean is forwarded through shared meal selection 
 test('Go to Date updates selection without dismissing until the Close action',()=>{
  const source=readFileSync('src/ui/GoToDateSheet.tsx','utf8');
  assert.match(source,/const select=\(day:string\)=>/);
- assert.match(source,/const select=\(day:string\)=>\{\s*onSelect\(day\);\s*\}/);
+ assert.match(source,/const select=\(day:string\)=>\{\s*if\(visible\)onSelect\(day\);\s*\}/);
  assert.doesNotMatch(source,/onClose\(\);\s*onSelect\(day\)/);
  assert.match(source,/onClose=\{onClose\}/);
  assert.match(source,/onChange=\{dates=>\{if\(dates\[0\]\)select\(dates\[0\]\);\}\}/);

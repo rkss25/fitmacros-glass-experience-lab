@@ -37,7 +37,7 @@ test('FixedModal retains scroll ownership and inline source review',()=>{
  assert.match(modal,/scrollToEndSignal\?:number/);
  assert.match(modal,/const contentScrollRef=useRef<ScrollView>\(null\)/);
  assert.match(modal,/if\(scrollToEndSignal>lastScrollRequest\.current\)/);
- assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd\(\{animated:true\}\)/);
+ assert.match(modal,/contentScrollRef\.current\?\.scrollToEnd\(\{animated:!reduceMotion\}\)/);
  assert.match(modal,/onContentSizeChange=\{onFixedContentSizeChange\}/);
  assert.match(modal,/maximumSheetHeight=Math\.max\(0,usable-modalTop\)/);
  assert.match(summary,/<ConfirmationContent items=/);

@@ -7,7 +7,7 @@ import {Share as ShareIcon,X,Eraser} from 'lucide-react-native';
 import {EdgeBlur,ModalHeaderBlur} from './HeaderChrome';
 import {HEADER_ACTION_SIZE,FIXED_MODAL_HEADER_HEIGHT,IOS_FIXED_MODAL_HEADER_HEIGHT,scrollBlurStrength,scrollHeaderGeometry,SCROLL_HEADER_FADE_TAIL,fixedModalTop,modalHeaderSideInset,modalHeaderVerticalPadding,CALENDAR_HEADER_TOP_PADDING,largeModalRadius,iosModalCornerRadius,useHeaderPillBounds} from './headerMaterialMath';
 import {GlassControl,GlassSurface} from './GlassSurface';
-import {ToastHost,ToastLayer} from './ToastMaster';
+import {ToastHost,ToastLayer,useToastPresentationHost} from './ToastMaster';
 import {ConfirmActionGlyph} from './HeaderActionGlyph';
 import {ConfirmationActions} from './ConfirmationActions';
 import {positionAnchoredMenu,type Rect} from './modalGeometry';
@@ -76,6 +76,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
  // Refs guard the whole dismissal transaction synchronously, even before a
  // React state flush. A stopped exit cannot later close a newly shown popup.
  const [dismissGate]=useState(()=>createDismissGate(visible));
+ const toastPresentation=useToastPresentationHost(visible,Platform.OS==='ios'&&!embedded);
  useLayoutEffect(()=>{
   dismissGate.sync(visible);
   if(!visible){
@@ -108,6 +109,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   if(dismissGate.isVisible())return;
   setAnchor(null);setContentHeight(null);
   if(isCalendar)setBottomTaskTabHidden(calendarTabToken.current,false);
+  toastPresentation.complete();
   onDismissComplete?.();
  };
  const open=!isCalendar&&!isBottomTask&&placement==='anchored';
@@ -292,7 +294,7 @@ export function FloatingModal({visible,title,onClose,children,variant='default',
   onShow={onShow} onDismiss={completeDismiss}
   statusBarTranslucent navigationBarTranslucent accessibilityViewIsModal>
   {isCalendar?calendarBody:body}
- <ToastHost enabled={visible} top={insets.top+spacing.sm}/>
+ <ToastHost enabled={toastPresentation.enabled} top={insets.top+spacing.sm}/>
  </Modal></ToastLayer>;
 }
 /** A native list or keyboard-aware task owns its viewport; FixedModal owns geometry and chrome. */
@@ -345,6 +347,8 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const {height}=useWindowDimensions();
  const insets=useSafeAreaInsets();
  const headerPill=useHeaderPillBounds();
+ const reduceMotion=useReducedMotion();
+ const toastPresentation=useToastPresentationHost(visible,true);
  const [discard,setDiscard]=useState(false);
  const [measuredCompactHeight,setMeasuredCompactHeight]=useState<number|null>(null);
  const [compactTitle,setCompactTitle]=useState(false);
@@ -377,6 +381,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
   if(lastDismissedSession.current>=scrollSession)return;
   lastDismissedSession.current=scrollSession;
   // SwiftUI invokes this after the native transition finishes.
+  toastPresentation.complete();
   onDismissComplete?.();
  };
  const headerHeight=IOS_FIXED_MODAL_HEADER_HEIGHT;
@@ -393,13 +398,13 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const scrollToEnd=()=>{
   if(scrollToEndSignal<=lastScrollRequest.current)return;
   lastScrollRequest.current=scrollToEndSignal;
-  scrollRef.current?.scrollToEnd({animated:true});
+  scrollRef.current?.scrollToEnd({animated:!reduceMotion});
  };
  useEffect(()=>{
   if(scrollToEndSignal<=lastScrollRequest.current)return;
   lastScrollRequest.current=scrollToEndSignal;
-  scrollRef.current?.scrollToEnd({animated:true});
- },[scrollToEndSignal]);
+  scrollRef.current?.scrollToEnd({animated:!reduceMotion});
+ },[scrollToEndSignal,reduceMotion]);
  const handleNativeBodyScroll=useCallback((y:number)=>{
   if(!Number.isFinite(y))return;
   const next=y>60;
@@ -446,7 +451,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
     interactiveDismissDisabled(hasChanges||dismissDisabled)
    ]}>
     <RNHostView>
-   {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}<ToastHost enabled={visible} top={spacing.sm}/></View>:
+   {immersive?<View testID={testID??'fixed-modal-immersive'} style={{flex:1,backgroundColor:'#08090B'}}>{children}<ToastHost enabled={toastPresentation.enabled} top={spacing.sm}/></View>:
    <View testID={testID??'fixed-modal'} style={{flex:1,backgroundColor:fixedModalFill}}>
     {nativeScrollBody?<React.Fragment key={scrollSession}>{nativeScrollBody({
       topInset:scrollChrome.contentStart,bottomInset:Math.max(insets.bottom,8)+spacing.lg,
@@ -485,7 +490,7 @@ function NativeFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
       onConfirm={()=>{setDiscard(false);onClose();}}/>
     </FloatingModal>
     {floatingOverlay}
-   <ToastHost enabled={visible} top={spacing.sm}/>
+   <ToastHost enabled={toastPresentation.enabled} top={spacing.sm}/>
    </View>}
     </RNHostView>
    </Group>
@@ -548,7 +553,7 @@ function LegacyFixedModal({visible,title,onClose,onDismissComplete,onConfirm,chi
  const onFixedContentSizeChange=()=>{
   if(scrollToEndSignal>lastScrollRequest.current){
    lastScrollRequest.current=scrollToEndSignal;
-   contentScrollRef.current?.scrollToEnd({animated:true});
+   contentScrollRef.current?.scrollToEnd({animated:!reduceMotion});
   }
  };
  const usable=Math.max(320,height-keyboardHeight);

@@ -157,7 +157,7 @@ assert.ok(tabs.includes('name="log" role="search" accessibilityLabel="Log Food"'
 assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'));
 assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);
 const logModal=read('src/ui/LoggingModal.tsx');
-assert.ok(logModal.includes('router.replace(lastMainRoute)')&&logModal.includes('if(legacyPending.current){legacyPending.current=false;start();}'),'Search route recovers before opening');
+assert.ok(logModal.includes('router.replace(restoreMainRoute(lastMainRoute,diary.getSnapshot()))')&&logModal.includes('if(legacyPending.current){legacyPending.current=false;start();}'),'Search route recovers before opening');
 const dockTransitionSource=read('src/ui/BottomTaskDockTransition.tsx');
 assert.ok(logModal.includes('testID="log-food-fixed-modal"')&&logModal.includes('nativeScrollBody={geometry=>')&&
  logModal.includes('paddingTop:geometry.topInset')&&logModal.includes('geometry.onScroll(event.nativeEvent.contentOffset.y)')&&
@@ -403,7 +403,7 @@ assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="libra
 // Global transient feedback must use the native glass owner without a new modal.
 const toastMaster=read('src/ui/ToastMaster.tsx');
 assert.ok(toastMaster.includes('<GlassSurface variant="popup"')&&toastMaster.includes('pointerEvents="none"')&&toastMaster.includes('numberOfLines={1}')&&!toastMaster.includes('<Modal '),'Shared status toast remains nonblocking native glass');
-assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/ModalPresentation.tsx').includes('<ToastHost enabled={visible}')&&!read('app/(main)/today.tsx').includes('setCopyFeedback'),'Root and modal layers use one transient status owner');
+assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/ModalPresentation.tsx').includes('<ToastHost enabled={toastPresentation.enabled}')&&!read('app/(main)/today.tsx').includes('setCopyFeedback'),'Root and modal layers use one transient status owner');
 
 // Inline Library search shares one speech lease and never changes the dock geometry.
 const inlineVoiceSource=read('src/ui/useInlineSpeechSearch.ts');

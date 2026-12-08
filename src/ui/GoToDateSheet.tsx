@@ -18,8 +18,16 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  // A command revision, not a new calendar or a remount: Today must focus
  // the native visible month even if today was already the selected day.
  const [todayFocus,setTodayFocus]=useState({day:'',revision:0});
- const select=(day:string)=>onSelect(day);
+ const [presentation,setPresentation]=useState({visible,epoch:0});
+ // Keep the native calendar identity while UIKit fades it out. A fresh
+ // opening resets the cursor and any previous Today command only once.
+ if(presentation.visible!==visible){
+  setPresentation({visible,epoch:presentation.epoch+(visible?1:0)});
+  if(visible)setTodayFocus({day:'',revision:0});
+ }
+ const select=(day:string)=>{if(visible)onSelect(day);};
  const jumpToToday=()=>{
+  if(!visible)return;
   const day=localToday();
   setTodayFocus(previous=>({day,revision:previous.revision+1}));
   select(day);
@@ -27,7 +35,7 @@ export function GoToDateSheet({visible,selected,onClose,onSelect}:{
  return <FloatingModal variant="calendar" scrollContent={false} visible={visible} title="Go to Date"
   onClose={onClose} dismissLabel="Close date navigation" testID="logs-go-to-date-sheet">
   <View style={{width:'100%',gap:spacing.sm}}>
-   <DateCalendar key={visible?'open':'closed'} multiple={false}
+   <DateCalendar key={presentation.epoch} multiple={false}
     initialDay={selected} selectedDays={[selected]}
     focusRequest={todayFocus.revision?todayFocus.day+'#'+todayFocus.revision:undefined}
     onChange={dates=>{if(dates[0])select(dates[0]);}}/>

@@ -8,6 +8,8 @@ import {isDesktopExperience} from './platformLayout';
 import {GlassSurface} from './GlassSurface';
 import {GroupedMenu,sharedMenuRowStyle} from './ContextualMenu';
 import {useDemo} from '../data/demo';
+import {dateKey} from '../domain/logic';
+import {createDiaryNavigation,type DiaryNavigation,type MainRoute} from './diaryNavigation';
 import {headerTransition,calendarDateProgress} from './headerTransition';
 import {headerRegistrationKey} from './headerRegistration';
 import type {NativeMenuAssetName} from './nativeMenuGlyphAssets';
@@ -31,7 +33,7 @@ type NavMotion={position:Animated.Value;move:(slot:number)=>void;moving:boolean;
  headerScroll:{route:string;progress:number};setHeaderScroll:(route:string,progress:number)=>void;
  registerHeader:(route:string,config:HeaderConfig)=>(()=>void);
  getHeader:(route:string)=>HeaderConfig|undefined;
- lastMainRoute:React.MutableRefObject<'/today'|'/insights'|'/outlook'|'/library'>};
+ lastMainRoute:React.MutableRefObject<MainRoute>;diary:DiaryNavigation};
 const ShellScrollContext=createContext(0);
 export const useShellScrollProgress=()=>useContext(ShellScrollContext);
 /** Native SwiftUI List and RN ScrollView feed the SAME main-header
@@ -65,6 +67,7 @@ type MoreNavigation={openMore:()=>void;returnToMore:()=>void;};
 const MoreNavContext=createContext<MoreNavigation|null>(null);
 export function useMoreNavigation(){const context=useContext(MoreNavContext);if(!context)throw new Error('More navigation not available');return context;}
 export function useLastMainRoute(){return useContext(NavContext)?.lastMainRoute.current??'/today';}
+export function useDiaryNavigation(){const nav=useContext(NavContext);if(!nav)throw Error('NavMotionProvider missing');return nav.diary;}
 export function NavMotionProvider({children}:{children:React.ReactNode}){
  useAppearance();
  const router=useRouter();
@@ -76,7 +79,9 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
  const headerRecovery=useRef<()=>void>(()=>{});
  const registerHeaderRecovery=useCallback((recover:()=>void)=>{headerRecovery.current=recover;},[]);
  const pathname=usePathname();
- const lastMainRoute=useRef<'/today'|'/insights'|'/outlook'|'/library'>('/today');
+ const lastMainRoute=useRef<MainRoute>('/today');
+ const [diary]=useState(()=>createDiaryNavigation(dateKey()));
+ useLayoutEffect(()=>{if(pathname==='/'||pathname==='/onboarding')diary.reset(dateKey());},[diary,pathname]);
  useEffect(()=>{if(pathname==='/today'||pathname==='/insights'||pathname==='/outlook'||pathname==='/library')lastMainRoute.current=pathname;},[pathname]);
  const openMore=useCallback(()=>router.push('/settings-hub'),[router]);
  const returnToMore=useCallback(()=>{
@@ -112,7 +117,7 @@ export function NavMotionProvider({children}:{children:React.ReactNode}){
    easing:Easing.inOut(Easing.cubic),useNativeDriver:true})
    .start(({finished})=>{if(finished)setMoving(false);});
  },[position]);
- return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute}}>
+ return <MoreNavContext.Provider value={{openMore,returnToMore}}><NavContext.Provider value={{position,move,moving,registerHeader,getHeader,headerScroll,setHeaderScroll,lastMainRoute,diary}}>
   <View style={{flex:1}}>{children}<PersistentHeaderActions getHeader={getHeader} subscribeHeader={subscribeHeader} registerDismissRecovery={registerHeaderRecovery}/>
   </View>
  </NavContext.Provider></MoreNavContext.Provider>;

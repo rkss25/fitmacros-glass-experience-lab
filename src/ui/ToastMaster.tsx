@@ -1,4 +1,4 @@
-import React,{createContext,useContext,useEffect,useLayoutEffect,useRef,useSyncExternalStore} from 'react';
+import React,{createContext,useContext,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {AccessibilityInfo,Animated,AppState,Easing,Platform,Text,View,useWindowDimensions} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {Check,X} from 'lucide-react-native';
@@ -8,9 +8,9 @@ import {useReducedMotion} from './motionPreference';
 import {useAppearance} from './appearance';
 import {colors,spacing} from './tokens';
 import {transitions} from './interactionMotion';
-import {toastColors,toastDimensions,toastLifetime,toastMessage,type ToastKind} from './toastPolicy';
+import {toastColors,toastDimensions,toastLifetime,toastMessage,toastMotionFrame,syncToastPresentation,completeToastPresentation,type ToastKind} from './toastPolicy';
 
-type Toast={id:number;kind:ToastKind;message:string;phase:'visible'|'exiting'};
+type Toast={id:number;kind:ToastKind;message:string;phase:'visible'|'exiting';phaseStartedAt:number};
 type Host={id:symbol;depth:number;order:number};
 type Snapshot={toast:Toast|null;host:symbol|null};
 const hosts=new Map<symbol,Host>();
@@ -46,12 +46,12 @@ export function showToast(kind:ToastKind,message:string):void{
  const text=toastMessage(message);if(!text)return;
  clearTimer();
  const id=++sequence;
- publish({id,kind,message:text,phase:'visible'});
+ publish({id,kind,message:text,phase:'visible',phaseStartedAt:Date.now()});
  if(Platform.OS==='ios')void Haptics.notificationAsync(hapticKind[kind]).catch(()=>{});
  if(screenReader)AccessibilityInfo.announceForAccessibility(text);
  timer=setTimeout(()=>{
   if(snapshot.toast?.id!==id)return;
-  publish({...snapshot.toast,phase:'exiting'});
+  publish({...snapshot.toast,phase:'exiting',phaseStartedAt:Date.now()});
   timer=setTimeout(()=>{if(snapshot.toast?.id===id)clearToast();},transitions.toast.exitMs);
  },toastLifetime(kind,screenReader));
 }
@@ -61,6 +61,14 @@ export function showToast(kind:ToastKind,message:string):void{
 export function ToastLayer({children}:{children:React.ReactNode}){
  const depth=useContext(Layer);
  return <Layer.Provider value={depth+1}>{children}</Layer.Provider>;
+}
+/** A native presentation stays the toast owner until its actual dismissal
+ * (or host unmount). Do not transfer to the underlying window on X alone. */
+export function useToastPresentationHost(visible:boolean,retainThroughDismissal:boolean){
+ const [presentation,setPresentation]=useState({visible,session:0,active:visible});
+ if(presentation.visible!==visible)setPresentation(syncToastPresentation(presentation,visible));
+ const complete=()=>setPresentation(current=>completeToastPresentation(current,presentation.session));
+ return {enabled:retainThroughDismissal?presentation.active:visible,complete};
 }
 export function ToastHost({enabled=true,top}:{enabled?:boolean;top:number}){
  const depth=useContext(Layer);
@@ -81,16 +89,23 @@ function ToastCapsule({toast,top}:{toast:Toast;top:number}){
  const height=Math.max(toastDimensions.height,Math.ceil(toastDimensions.fontSize*Math.max(1,fontScale)*1.3)+2*spacing.sm);
  const capsuleWidth=Math.min(Math.max(0,width-2*spacing.screen),Math.max(toastDimensions.width,Math.ceil(toastDimensions.width*Math.min(Math.max(1,fontScale),1.3))));
  const travel=top+height+spacing.sm;
- const [offset]=React.useState(()=>new Animated.Value(reduced?0:-travel));
+ const duration=toast.phase==='exiting'?transitions.toast.exitMs:transitions.toast.enterMs;
+ const [offset]=React.useState(()=>new Animated.Value(travel*toastMotionFrame(
+  toast.phase,Date.now()-toast.phaseStartedAt,duration,reduced).offsetFraction));
  useEffect(()=>{
+  const frame=toastMotionFrame(toast.phase,Date.now()-toast.phaseStartedAt,duration,reduced);
   const destination=toast.phase==='exiting'?-travel:0;
-  if(reduced){offset.setValue(destination);return;}
-  const animation=Animated.timing(offset,{toValue:destination,
-   duration:toast.phase==='exiting'?transitions.toast.exitMs:transitions.toast.enterMs,
-   easing:toast.phase==='exiting'?Easing.in(Easing.cubic):Easing.out(Easing.cubic),useNativeDriver:true});
+  offset.setValue(frame.offsetFraction*travel);
+  if(!frame.remainingMs)return;
+  // Continue the original cubic from its current time, rather than replaying
+  // the whole curve when a different presentation host mounts this toast.
+  const curve=toast.phase==='exiting'?Easing.in(Easing.cubic):Easing.out(Easing.cubic);
+  const elapsed=1-frame.remainingMs/duration,start=curve(elapsed);
+  const animation=Animated.timing(offset,{toValue:destination,duration:frame.remainingMs,
+   easing:t=>start>=1?1:(curve(elapsed+(1-elapsed)*t)-start)/(1-start),useNativeDriver:true});
   animation.start();
   return ()=>animation.stop();
- },[toast.phase,reduced,travel,offset]);
+ },[toast.phase,toast.phaseStartedAt,duration,reduced,travel,offset]);
  const palette=toastColors[toast.kind];
  return <View pointerEvents="none" accessible={false}
   accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
