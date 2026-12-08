@@ -151,7 +151,7 @@ for(const p of ['src/ui/CopyDaySheet.tsx','src/ui/MealDestinationSheet.tsx'])
 for(const p of ['src/ui/DateCalendarFallback.tsx','src/ui/MonthYearWheelPicker.tsx','src/ui/NativeDetachedLogAction.ios.tsx','src/ui/LiquidPlusAction.ios.tsx','src/ui/NativeLiquidButton.ios.tsx','src/ui/NativeLiquidButton.tsx','vercel.json','playwright.config.ts'])
  assert.equal(existsSync(p),false,'Retired non-iOS or conflicting source '+p);
 const tabs=read('app/(main)/_layout.ios.tsx');
-assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
+assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','outlook','library','log']);
 assert.ok(tabs.includes('name="log" role="search" accessibilityLabel="Log Food"')&&
  !tabs.includes('listeners={{tabPress:()=>logging.open()}}'),'Native Search trial uses one route recovery path');
 assert.ok(tabs.includes('<NativeTabs.Trigger.Icon sf="plus"/>'));
@@ -407,5 +407,5 @@ assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/Modal
 
 // Inline Library search shares one speech lease and never changes the dock geometry.
 const inlineVoiceSource=read('src/ui/useInlineSpeechSearch.ts');
-assert.ok(nativeTabsSource.includes('disableAutomaticSearchActivation')&&!nativeTabsSource.includes('role="search" disabled'),'Separate system search activation from native Plus selection');
+assert.ok(!nativeTabsSource.includes('disableAutomaticSearchActivation')&&!nativeTabsSource.includes('role="search" disabled'),'Preserve detached native Search-role Plus and automatic activation');
 assert.ok(librarySearchSource.includes('library-voice-waveform')&&librarySearchSource.includes('library-search-clear-text')&&librarySearchSource.includes('Transcribing')&&inlineVoiceSource.includes('useNativeSpeech()'),'Inline voice and typed queries share the existing Library glass search dock');

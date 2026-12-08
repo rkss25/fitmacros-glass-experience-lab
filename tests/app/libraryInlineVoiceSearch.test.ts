@@ -9,6 +9,8 @@ test('Library uses the original glass dock, one inline query, and four real voic
  assert.equal((field.match(/<GlassSearchInput /g)||[]).length,1);
  assert.match(field,/<BottomTaskDockTransition placement="inline" keyboardFocused=\{keyboardFocused\} active=\{active\} rootBottomInset=\{rootBottomInset\}>/);
  assert.match(field,/testID="library-search-mic"/);
+ assert.match(field,/<Search size=\{20\} color=\{colors.ink\} accessible=\{false\}\/>/);
+ assert.match(field,/<Mic size=\{21\} color=\{colors.ink\}\/>/);
  assert.match(field,/testID="library-voice-cancel" onPress=\{voice.cancel\}/);
  assert.match(field,/testID="library-voice-stop"/);
  assert.match(field,/onPress=\{voice.complete\}/);
@@ -32,11 +34,12 @@ test('Library uses the original glass dock, one inline query, and four real voic
  assert.doesNotMatch(voice,/setTimeout|setInterval|Math.random|ExpoSpeechRecognitionModule/);
 });
 
-test('Plus disables automatic system search activation without suppressing native selection',()=>{
+test('Plus preserves detached native Search-role presentation and automatic activation',()=>{
  const tabs=read('app/(main)/_layout.ios.tsx');
  const plus=tabs.slice(tabs.indexOf('<NativeTabs.Trigger name="log"'));
  assert.match(plus,/role="search"/);
- assert.match(plus,/disableAutomaticSearchActivation/);
+ assert.doesNotMatch(plus,/disableAutomaticSearchActivation/);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','outlook','library','log']);
  assert.doesNotMatch(plus,/\sdisabled(?:[\s=>]|$)|tabPress|hidden=\{/);
  assert.match(plus,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.match(tabs,/tintColor=\{nativeAccent\} minimizeBehavior="never"/);

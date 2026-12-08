@@ -68,7 +68,7 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
       <View style={{width:32,height:32,borderRadius:16,backgroundColor:colors.line,alignItems:'center',justifyContent:'center'}}>
        <X size={20} color={colors.ink}/>
       </View>
-     </FlatIconAction>:<Search size={20} color={colors.muted} accessible={false}/>}
+     </FlatIconAction>:<Search size={20} color={colors.ink} accessible={false}/>}
    </View>
    <View style={{position:'absolute',right:quickSearchComposerInset,bottom:quickSearchEditorMetrics.compactVerticalInset,
     width:quickSearchLeadingActionWidth,height:quickSearchLeadingActionWidth,alignItems:'center',justifyContent:'center'}}>

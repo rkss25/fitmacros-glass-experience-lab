@@ -34,7 +34,7 @@ test('every secondary route inherits a single Stack push preset, while main tabs
 test('Search-role Plus trial routes through the shared fixed-modal recovery path',()=>{
  const tabs=source('app/(main)/_layout.ios.tsx');
  const log=source('src/ui/LoggingModal.tsx');
- assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','library','outlook','log']);
+ assert.deepEqual([...tabs.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(x=>x[1]),['today','insights','outlook','library','log']);
  assert.match(tabs,/<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"/);
  assert.match(tabs,/<NativeTabs.Trigger.Icon sf="plus"\/>/);
  assert.doesNotMatch(tabs,/role="prominent"|prominent disabled|setBottomTaskTabHidden|bottomTaskTabChromeHidden/);

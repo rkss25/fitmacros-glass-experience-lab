@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR PLUS ONLY — 08 DEC 2026:** The user requested restoring the separated Plus; automatic-activation suppression is reverted. Library voice and its evidence below remain intact; the glass magnifier now uses the same ink token as Mic. See [detached Plus restoration](IOS_DETACHED_PLUS_OUTLOOK_ORDER_2026_12_08.md).
+
 # Inline Library voice search and Plus search activation — 8 December 2026
 
 Pinned base: cfb114305ce4e6dabe1183cf2f0e91203ea5e51e. User approved the following UI change for all Library category search fields using their screenshot as visual reference: existing search glyph becomes a cancel X during voice capture, center displays a live waveform, right Mic becomes Stop; when stopped, show Transcribing and spinner until recognition ends, insert recorded text in the original editable search input and replace Mic with clear X. Same clear X for ordinary typed text. No separate Voice Log modal, no send/Ask/AI interpretation, no change to Library sort/filter or domain data. Preserve previous accepted search geometry, haptics/Toast Master and existing Log Food voice flow.

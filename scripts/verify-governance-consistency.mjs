@@ -118,10 +118,11 @@ export function checkGovernance({read=(file)=>readFileSync(file,'utf8'),exists=(
   fail('src/ui/DateCalendar.ios.tsx','shared native iOS calendar integration/one-owner contract missing');
  const layout=src('app/(main)/_layout.ios.tsx');
  const tabs=[...layout.matchAll(/<NativeTabs\.Trigger name="([^"]+)"/g)].map(m=>m[1]);
- if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','library','outlook','log'])||
+ if(JSON.stringify(tabs)!==JSON.stringify(['today','insights','outlook','library','log'])||
   !layout.includes('<NativeTabs.Trigger name="log" role="search" accessibilityLabel="Log Food"')||
   !layout.includes('<NativeTabs.Trigger.Icon sf="plus"/>')||
   layout.includes('listeners={{tabPress:()=>logging.open()}}')||
+  layout.includes('disableAutomaticSearchActivation')||
   /role="prominent"|prominent disabled|NativeDetachedLogAction/.test(layout))
   fail('app/(main)/_layout.ios.tsx','native four content tabs and Search-role Plus contract missing');
  const log=src('src/ui/LoggingModal.tsx');
