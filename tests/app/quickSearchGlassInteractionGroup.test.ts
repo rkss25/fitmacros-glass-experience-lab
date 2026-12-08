@@ -59,7 +59,9 @@ test('Search dock families use one reduced native merge distance without changin
  assert.match(tokens,/export const spacing=\{hair:2,xs:4,sm:8,/);
  assert.match(field,/<GlassInteractionGroup spacing=\{searchGlassMergeDistance\} testID="library-search-glass-group"/);
  assert.match(field,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
- assert.match(field,/\{active&&!voice.busy&&<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
+ assert.match(field,/\{active&&\(voice.busy\?<View pointerEvents="none" accessible=\{false\} accessibilityElementsHidden/);
+ assert.match(field,/<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
+ assert.match(field,/testID="library-search-pill"\s*style=\{\{flex:1,minWidth:0,height:controlSizes\.confirmation,/);
  assert.doesNotMatch(field,/closeSlot|showClose|overflow:'hidden'/);
  assert.equal((field.match(/<Animated\.View/g)||[]).length,1,'Only live microphone waveform bars may animate');
  assert.match(field,/<GlassSearchInput ref=\{inputRef\}/);

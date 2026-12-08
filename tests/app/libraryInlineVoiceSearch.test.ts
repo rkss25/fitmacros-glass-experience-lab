@@ -19,8 +19,14 @@ test('Library uses the original glass dock, one inline query, and four real voic
  assert.match(field,/<ActivityIndicator /);
  assert.match(field,/value.length>0\?/);
  assert.match(field,/testID="library-search-clear-text" onPress=\{\(\)=>onChangeText\(''\)\}/);
- assert.match(field,/onChangeText\(text\);setActivated\(true\)/);
- assert.match(field,/active&&!voice.busy&&<SystemGlassAction/);
+ assert.match(field,/onTranscript:onChangeText/);
+ assert.match(field,/const active=glass&&activated;/);
+ assert.doesNotMatch(field,/const active=[^;]*(?:voice\.busy|value\.length)/);
+ assert.match(field,/active&&\(voice.busy\?<View pointerEvents="none" accessible=\{false\} accessibilityElementsHidden/);
+ assert.match(field,/importantForAccessibility="no-hide-descendants" style=\{\{width:controlSizes\.confirmation,height:controlSizes\.confirmation,flexShrink:0\}\}/);
+ assert.match(field,/<InnerSearchClearAction label="Cancel recording"/);
+ assert.match(field,/<InnerSearchClearAction label="Clear search text"/);
+ assert.match(field,/function InnerSearchClearAction[\s\S]*?<FlatIconAction label=\{label\} immediate testID=\{testID\} onPress=\{onPress\}>[\s\S]*?width:32,height:32,borderRadius:16[\s\S]*?<X size=\{20\} color=\{colors\.ink\}\/>/);
  assert.match(page,/voiceEnabled=\{editing===null\}/);
  assert.doesNotMatch(field,/<FloatingModal|<FixedModal|<VoiceRecorderModal|<Modal /);
  assert.match(voice,/onVolume:value=>/);

@@ -10,6 +10,15 @@ import {useInlineSpeechSearch} from './useInlineSpeechSearch';
 import {colors,controlSizes,searchFieldFill,radii,spacing} from './tokens';
 import {quickSearchComposerInset,quickSearchEditorMetrics,quickSearchInputMinHeight,quickSearchLeadingActionWidth,searchGlassMergeDistance} from './taskDockGeometry';
 
+/** Both inner X actions share the same visible circular badge and 44pt action. */
+function InnerSearchClearAction({label,testID,onPress}:{label:string;testID:string;onPress:()=>void}){
+ return <FlatIconAction label={label} immediate testID={testID} onPress={onPress}>
+  <View style={{width:32,height:32,borderRadius:16,backgroundColor:colors.line,alignItems:'center',justifyContent:'center'}}>
+   <X size={20} color={colors.ink}/>
+  </View>
+ </FlatIconAction>;
+}
+
 /** Canonical local-query field. Library uses compact glass; legacy direct
  * food search keeps its ordinary field. Query ownership stays with callers. */
 export function SearchField({value,onChangeText,placeholder,label='Search',testID,presentation='standard',rootBottomInset=0,voiceEnabled=true}:{
@@ -20,10 +29,10 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
  const [activated,setActivated]=useState(false);
  const [keyboardFocused,setKeyboardFocused]=useState(false);
  const inputRef=useRef<TextInput>(null);
- const voice=useInlineSpeechSearch({enabled:glass&&voiceEnabled,onTranscript:text=>{
-  onChangeText(text);setActivated(true);
- }});
- const active=glass&&(activated||value.length>0||voice.busy);
+ // Only explicit keyboard activation changes the dock layout. Voice and its
+ // final query inherit the existing layout, including an idle-origin result.
+ const voice=useInlineSpeechSearch({enabled:glass&&voiceEnabled,onTranscript:onChangeText});
+ const active=glass&&activated;
  const startVoice=()=>{inputRef.current?.blur();Keyboard.dismiss();setKeyboardFocused(false);voice.begin();};
  const close=()=>{
   voice.cancel();inputRef.current?.blur();Keyboard.dismiss();onChangeText('');setActivated(false);setKeyboardFocused(false);
@@ -31,8 +40,8 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
  if(glass)return <BottomTaskDockTransition placement="inline" keyboardFocused={keyboardFocused} active={active} rootBottomInset={rootBottomInset}>
  <GlassInteractionGroup spacing={searchGlassMergeDistance} testID="library-search-glass-group"
   style={{width:'100%',flexDirection:'row',alignItems:'center',minHeight:controlSizes.confirmation,gap:spacing.sm}}>
-  <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive
-   style={{flex:1,minWidth:0,minHeight:controlSizes.confirmation,
+  <GlassSurface variant="floating" radius={controlSizes.confirmation/2} interactive testID="library-search-pill"
+   style={{flex:1,minWidth:0,height:controlSizes.confirmation,
     borderRadius:controlSizes.confirmation/2,paddingHorizontal:quickSearchComposerInset,
     justifyContent:'center',paddingTop:quickSearchEditorMetrics.compactVerticalInset,
     paddingBottom:quickSearchEditorMetrics.compactVerticalInset}}>
@@ -64,11 +73,7 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
     accessible={false}
     style={{position:'absolute',left:quickSearchComposerInset,bottom:quickSearchEditorMetrics.compactVerticalInset,
      width:quickSearchLeadingActionWidth,height:quickSearchLeadingActionWidth,alignItems:'center',justifyContent:'center'}}>
-    {voice.busy?<FlatIconAction label="Cancel recording" immediate testID="library-voice-cancel" onPress={voice.cancel}>
-      <View style={{width:32,height:32,borderRadius:16,backgroundColor:colors.line,alignItems:'center',justifyContent:'center'}}>
-       <X size={20} color={colors.ink}/>
-      </View>
-     </FlatIconAction>:<Search size={20} color={colors.ink} accessible={false}/>}
+    {voice.busy?<InnerSearchClearAction label="Cancel recording" testID="library-voice-cancel" onPress={voice.cancel}/>:<Search size={20} color={colors.ink} accessible={false}/>}
    </View>
    <View style={{position:'absolute',right:quickSearchComposerInset,bottom:quickSearchEditorMetrics.compactVerticalInset,
     width:quickSearchLeadingActionWidth,height:quickSearchLeadingActionWidth,alignItems:'center',justifyContent:'center'}}>
@@ -79,18 +84,18 @@ export function SearchField({value,onChangeText,placeholder,label='Search',testI
        <Square size={13} color={colors.ink} fill={colors.ink}/>
       </View>
      </FlatIconAction>:value.length>0?
-     <FlatIconAction label="Clear search text" immediate testID="library-search-clear-text" onPress={()=>onChangeText('')}>
-      <X size={20} color={colors.muted}/>
-     </FlatIconAction>:
+     <InnerSearchClearAction label="Clear search text" testID="library-search-clear-text" onPress={()=>onChangeText('')}/>:
      <FlatIconAction label="Voice search" immediate testID="library-search-mic" disabled={!voiceEnabled} onPress={startVoice}>
       <Mic size={21} color={colors.ink}/>
      </FlatIconAction>}
    </View>
   </GlassSurface>
-  {/* Match Quick Search: direct native glass sibling, no clipped/animated
-      wrapper. The actual layout gap is independent of glass merge spacing. */}
-  {active&&!voice.busy&&<SystemGlassAction size={controlSizes.confirmation} label="Close search"
-    onPress={close} testID="library-search-close"><X size={21} color={colors.ink}/></SystemGlassAction>}
+  {/* Keep the direct glass sibling in normal expanded search. During voice,
+      replace only its occupied slot with an inert layout spacer; idle has no slot. */}
+  {active&&(voice.busy?<View pointerEvents="none" accessible={false} accessibilityElementsHidden
+    importantForAccessibility="no-hide-descendants" style={{width:controlSizes.confirmation,height:controlSizes.confirmation,flexShrink:0}}/>:
+    <SystemGlassAction size={controlSizes.confirmation} label="Close search"
+     onPress={close} testID="library-search-close"><X size={21} color={colors.ink}/></SystemGlassAction>)}
  </GlassInteractionGroup>
  </BottomTaskDockTransition>;
  return <View style={{backgroundColor:searchFieldFill,borderRadius:controlSizes.field/2,
