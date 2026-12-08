@@ -404,3 +404,8 @@ assert.ok(libraryKeyboardPage.includes('ignoreSafeArea="container" testID="libra
 const toastMaster=read('src/ui/ToastMaster.tsx');
 assert.ok(toastMaster.includes('<GlassSurface variant="popup"')&&toastMaster.includes('pointerEvents="none"')&&toastMaster.includes('numberOfLines={1}')&&!toastMaster.includes('<Modal '),'Shared status toast remains nonblocking native glass');
 assert.ok(read('app/_layout.tsx').includes('<ToastMaster/>')&&read('src/ui/ModalPresentation.tsx').includes('<ToastHost enabled={visible}')&&!read('app/(main)/today.tsx').includes('setCopyFeedback'),'Root and modal layers use one transient status owner');
+
+// Inline Library search shares one speech lease and never changes the dock geometry.
+const inlineVoiceSource=read('src/ui/useInlineSpeechSearch.ts');
+assert.ok(nativeTabsSource.includes('disableAutomaticSearchActivation')&&!nativeTabsSource.includes('role="search" disabled'),'Separate system search activation from native Plus selection');
+assert.ok(librarySearchSource.includes('library-voice-waveform')&&librarySearchSource.includes('library-search-clear-text')&&librarySearchSource.includes('Transcribing')&&inlineVoiceSource.includes('useNativeSpeech()'),'Inline voice and typed queries share the existing Library glass search dock');

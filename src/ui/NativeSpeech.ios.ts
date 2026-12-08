@@ -1,125 +1,131 @@
 import {useCallback,useEffect,useRef} from 'react';
 import {AppState} from 'react-native';
 import {ExpoSpeechRecognitionModule} from 'expo-speech-recognition';
-import type {SpeechCallbacks} from './NativeSpeech';
+import type {SpeechCallbacks,SpeechOptions} from './NativeSpeech';
 
-type Phase='idle'|'permission'|'starting'|'listening'|'stopping';
+type Phase='idle'|'permission'|'starting'|'listening'|'finishing'|'stopping';
+type Session={owner:symbol;handlers:SpeechCallbacks;options:SpeechOptions;segments:string[]};
+/** One process-wide recognizer lease, shared by Voice Log and inline voice
+ * search. The native module emits untagged events. Only the lease owner can
+ * finish or cancel, and a restart waits for native end, not a timer. */
+let phase:Phase='idle';
+let active:Session|null=null;
+let queued:Session|null=null;
+let generation=0;
+let users=0;
+let detach:()=>void=()=>{};
+const reset=()=>{phase='idle';active=null;};
 
-/** One iOS recognizer owner. Native events have no session identifier, so
- * a retry must wait for the previous recognizer's actual end event.
- * Stop also invalidates an unresolved permission request synchronously.
- */
+async function begin(session:Session):Promise<boolean>{
+ if(phase==='stopping'){
+  if(active?.owner===session.owner){queued=session;return false;}
+  session.handlers.onError('Another microphone session is finishing.');return false;
+ }
+ if(phase!=='idle'){session.handlers.onError('Another microphone session is active.');return false;}
+ const request=++generation;
+ phase='permission';active=session;
+ try{
+  if(!ExpoSpeechRecognitionModule.isRecognitionAvailable()){
+   reset();session.handlers.onError('Speech recognition is unavailable. Check device restrictions and try again.');return false;
+  }
+  const permission=await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+  if(generation!==request||phase!=='permission'||active!==session)return false;
+  if(!permission.granted){
+   reset();session.handlers.onError('Microphone or speech recognition permission was denied. Enable access in iOS Settings.');return false;
+  }
+  const nativeState=await ExpoSpeechRecognitionModule.getStateAsync();
+  if(generation!==request||phase!=='permission'||active!==session)return false;
+  if(nativeState!=='inactive'){
+   reset();session.handlers.onError('Previous microphone session is still finishing. Please retry.');return false;
+  }
+  phase='starting';
+  ExpoSpeechRecognitionModule.start({lang:'en-US',interimResults:true,continuous:session.options.continuous??false,
+   ...(session.handlers.onVolume?{volumeChangeEventOptions:{enabled:true,intervalMillis:80}}:{})});
+  return true;
+ }catch(error){
+  if(generation===request&&active===session){
+   reset();session.handlers.onError(error instanceof Error?error.message:'Speech recognition could not start.');
+  }
+  return false;
+ }
+}
+function cancel(owner:symbol){
+ if(queued?.owner===owner)queued=null;
+ if(active?.owner!==owner||phase==='stopping')return;
+ generation++;
+ if(phase==='permission'){reset();return;}
+ if(phase==='starting'||phase==='listening'||phase==='finishing'){
+  phase='stopping';
+  try{ExpoSpeechRecognitionModule.abort();}catch{reset();}
+ }
+}
+function finish(owner:symbol){
+ if(active?.owner!==owner||phase!=='listening')return;
+ phase='finishing';
+ try{ExpoSpeechRecognitionModule.stop();}catch(error){
+  const handler=active.handlers;
+  cancel(owner);
+  handler.onError(error instanceof Error?error.message:'Speech recognition could not finish.');
+ }
+}
+function attach(){
+ const listeners=[
+  ExpoSpeechRecognitionModule.addListener('start',()=>{
+   if(phase!=='starting'||!active)return;
+   phase='listening';active.handlers.onStart();
+  }),
+  ExpoSpeechRecognitionModule.addListener('result',event=>{
+   if((phase!=='listening'&&phase!=='finishing')||!active)return;
+   const words=event.results[0]?.transcript.trim()??'';
+   if(!words)return;
+   const session=active;
+   // Continuous iOS final-like results are successive segments; use only
+   // the best alternative, not all alternative hypotheses concatenated.
+   const transcript=[...session.segments,words].join(' ');
+   if(session.options.continuous&&event.isFinal)session.segments.push(words);
+   session.handlers.onResult(transcript,event.isFinal);
+  }),
+  ExpoSpeechRecognitionModule.addListener('volumechange',event=>{
+   if(phase==='listening')active?.handlers.onVolume?.(event.value);
+  }),
+  ExpoSpeechRecognitionModule.addListener('end',()=>{
+   if(phase==='idle'||phase==='permission')return;
+   const handler=phase==='stopping'?null:active?.handlers;
+   const next=phase==='stopping'?queued:null;
+   queued=null;reset();
+   handler?.onEnd();
+   if(next)void begin(next);
+  }),
+  ExpoSpeechRecognitionModule.addListener('error',event=>{
+   if(event.error==='aborted'||!active||(phase!=='starting'&&phase!=='listening'&&phase!=='finishing'))return;
+   const session=active;
+   // Suppress any later result from a failed/canceled capture.
+   cancel(session.owner);
+   session.handlers.onError(event.message||event.error);
+  })
+ ];
+ const appState=AppState.addEventListener('change',next=>{
+  if(next!=='background')return;
+  queued=null;
+  if(active&&phase!=='stopping'){
+   const session=active;cancel(session.owner);
+   (session.handlers.onInterrupted??session.handlers.onEnd)();
+  }
+ });
+ return ()=>{appState.remove();listeners.forEach(listener=>listener.remove());};
+}
 export function useNativeSpeech(){
- const active=useRef<SpeechCallbacks|null>(null);
- const queued=useRef<SpeechCallbacks|null>(null);
- const phase=useRef<Phase>('idle');
- const requestGeneration=useRef(0);
- const invalidatePending=useCallback(()=>{requestGeneration.current++;},[]);
-
- const start=useCallback(async (handlers:SpeechCallbacks):Promise<boolean>=>{
-  if(phase.current==='stopping'){
-   // Only the last requested restart is meaningful.
-   queued.current=handlers;
-   return false;
-  }
-  if(phase.current!=='idle')return false;
-  const generation=++requestGeneration.current;
-  phase.current='permission';
-  active.current=handlers;
-  try{
-   if(!ExpoSpeechRecognitionModule.isRecognitionAvailable()){
-    phase.current='idle';active.current=null;
-    handlers.onError('Speech recognition is unavailable. Check device restrictions and try again.');
-    return false;
-   }
-   const permission=await ExpoSpeechRecognitionModule.requestPermissionsAsync();
-   if(requestGeneration.current!==generation||phase.current!=='permission'||
-      active.current!==handlers)return false;
-   if(!permission.granted){
-    phase.current='idle';active.current=null;
-    handlers.onError('Microphone or speech recognition permission was denied. Enable access in iOS Settings.');
-    return false;
-   }
-   // Native abort/reset is asynchronous. Never overlap a fresh start with stop.
-   const nativeState=await ExpoSpeechRecognitionModule.getStateAsync();
-   if(requestGeneration.current!==generation||phase.current!=='permission'||
-      active.current!==handlers)return false;
-   if(nativeState!=='inactive'){
-    phase.current='idle';active.current=null;
-    handlers.onError('Previous microphone session is still finishing. Please retry.');
-    return false;
-   }
-   phase.current='starting';
-   ExpoSpeechRecognitionModule.start({lang:'en-US',interimResults:true,continuous:false});
-   return true;
-  }catch(error){
-   if(requestGeneration.current===generation&&active.current===handlers){
-    phase.current='idle';active.current=null;
-    handlers.onError(error instanceof Error?error.message:'Speech recognition could not start.');
-   }
-   return false;
-  }
- },[]);
-
- const stop=useCallback(()=>{
-  requestGeneration.current++;
-  queued.current=null;
-  const previous=phase.current;
-  active.current=null;
-  if(previous==='permission'){phase.current='idle';return;}
-  if(previous==='starting'||previous==='listening'){
-   phase.current='stopping';
-   try{ExpoSpeechRecognitionModule.abort();}
-   catch{phase.current='idle';}
-  }
- },[]);
-
+ const owner=useRef(Symbol('speech-consumer')).current;
+ const start=useCallback((handlers:SpeechCallbacks,options:SpeechOptions={})=>
+  begin({owner,handlers,options,segments:[]}),[owner]);
+ const stop=useCallback(()=>cancel(owner),[owner]);
+ const complete=useCallback(()=>finish(owner),[owner]);
  useEffect(()=>{
-  const listeners=[
-   ExpoSpeechRecognitionModule.addListener('start',()=>{
-    if(phase.current!=='starting')return;
-    phase.current='listening';active.current?.onStart();
-   }),
-   ExpoSpeechRecognitionModule.addListener('result',event=>{
-    if(phase.current!=='listening')return;
-    const words=event.results.map(result=>result.transcript).join(' ').trim();
-    if(words)active.current?.onResult(words);
-   }),
-   ExpoSpeechRecognitionModule.addListener('end',()=>{
-    // A late duplicate end must never cancel an unrelated permission request.
-    if(phase.current==='idle'||phase.current==='permission')return;
-    const wasStopping=phase.current==='stopping';
-    const handler=!wasStopping?active.current:null;
-    phase.current='idle';active.current=null;
-    handler?.onEnd();
-    if(wasStopping&&queued.current){
-     const next=queued.current;queued.current=null;
-     void start(next);
-    }
-   }),
-   ExpoSpeechRecognitionModule.addListener('error',event=>{
-    if(event.error==='aborted'||(phase.current!=='starting'&&phase.current!=='listening'))return;
-    active.current?.onError(event.message||event.error);
-   })
-  ];
-  const appState=AppState.addEventListener('change',next=>{
-   // Permission prompts may temporarily deactivate the app; do not cancel
-   // that request. An actual live session cannot continue in the background.
-   if(next==='background'&&phase.current!=='idle'){
-    // Stop revokes native callbacks, but the Voice Log sheet can stay mounted.
-    const interrupted=active.current;
-    stop();
-    interrupted?.onEnd();
-   }
-  });
+  if(users++===0)detach=attach();
   return ()=>{
-   invalidatePending();
-   queued.current=null;active.current=null;
-   const shouldAbort=phase.current==='starting'||phase.current==='listening';
-   phase.current='idle';
-   appState.remove();listeners.forEach(listener=>listener.remove());
-   if(shouldAbort)try{ExpoSpeechRecognitionModule.abort();}catch{/* Already stopped. */}
+   cancel(owner);
+   if(--users===0){detach();queued=null;generation++;reset();}
   };
- },[start,stop,invalidatePending]);
- return {start,stop};
+ },[owner]);
+ return {start,stop,finish:complete};
 }

@@ -5,8 +5,9 @@ import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 
 type Session={
- start:(handlers:{onStart:()=>void;onEnd:()=>void;onResult:(words:string)=>void;onError:(message:string)=>void})=>Promise<boolean>;
+ start:(handlers:{onStart:()=>void;onEnd:()=>void;onResult:(words:string,isFinal?:boolean)=>void;onError:(message:string)=>void;onVolume?:(level:number)=>void;onInterrupted?:()=>void},options?:{continuous?:boolean})=>Promise<boolean>;
  stop:()=>void;
+ finish:()=>void;
 };
 type EventHandler=(payload?:unknown)=>void;
 
@@ -21,11 +22,13 @@ function mount(requestPermissionsAsync=async()=>({granted:true})){
  const appListeners=new Map<string,EventHandler>();
  const effects:Array<()=>()=>void>=[];
  const native={
-  starts:0,aborts:0,
+  starts:0,aborts:0,finishes:0,
+  options:null as unknown,
   isRecognitionAvailable:()=>true,
   requestPermissionsAsync,
   getStateAsync:async()=>'inactive',
-  start(){this.starts++;},
+  start(options:unknown){this.starts++;this.options=options;},
+  stop(){this.finishes++;},
   abort(){this.aborts++;},
   addListener:(event:string,handler:EventHandler)=>{
    speechListeners.set(event,handler);
@@ -55,6 +58,7 @@ function mount(requestPermissionsAsync=async()=>({granted:true})){
  const cleanup=effects.map(effect=>effect());
  return {
   ...session,native,
+  another:()=>{const first=effects.length;const next=exports.useNativeSpeech();const releases=effects.slice(first).map(effect=>effect());return {...next,dispose:()=>releases.forEach(release=>release())};},
   state:(next:string)=>appListeners.get('change')?.(next),
   event:(name:string,payload?:unknown)=>speechListeners.get(name)?.(payload),
   dispose:()=>cleanup.forEach(effect=>effect()),
@@ -131,5 +135,58 @@ test('manual retry still waits for native end; a backgrounded retry never starts
  assert.equal(voice.native.starts,2);
  assert.deepEqual(second.events,['start']);
  assert.deepEqual(abandoned.events,[]);
+ voice.dispose();
+});
+
+test('graceful stop retains the final result; abort suppresses late results',async()=>{
+ const voice=mount(),capture=observer(),levels:number[]=[];
+ assert.equal(await voice.start({...capture.handlers,onVolume:value=>levels.push(value)},{continuous:true}),true);
+ voice.event('start');
+ voice.event('volumechange',{value:6});
+ voice.event('result',{results:[{transcript:'chicken'},{transcript:'alternative'}],isFinal:true});
+ voice.finish();
+ assert.equal(voice.native.finishes,1);
+ assert.equal(voice.native.aborts,0);
+ voice.event('result',{results:[{transcript:'breast'}],isFinal:true});
+ voice.event('end');
+ assert.deepEqual(capture.events,['start','chicken','chicken breast','end']);
+ assert.deepEqual(levels,[6]);
+ assert.deepEqual(JSON.parse(JSON.stringify(voice.native.options)),{lang:'en-US',interimResults:true,continuous:true,volumeChangeEventOptions:{enabled:true,intervalMillis:80}});
+ const canceled=observer();
+ await voice.start(canceled.handlers);voice.event('start');voice.finish();voice.stop();
+ voice.event('result',{results:[{transcript:'late'}],isFinal:true});
+ voice.event('end');
+ assert.deepEqual(canceled.events,['start']);
+ assert.equal(voice.native.aborts,1);
+ voice.dispose();
+});
+
+test('Library and Log Food lease owners never cancel or receive each other’s speech',async()=>{
+ const first=mount(),second=first.another(),a=observer(),b=observer();
+ await first.start(a.handlers);first.event('start');
+ second.stop();second.finish();
+ assert.equal(first.native.aborts,0);
+ assert.equal(first.native.finishes,0);
+ assert.equal(await second.start(b.handlers),false);
+ assert.match(b.events[0]!,/Another microphone session is active/);
+ first.event('result',{results:[{transcript:'rice'}]});
+ first.finish();first.event('end');
+ assert.deepEqual(a.events,['start','rice','end']);
+ const later=observer();
+ assert.equal(await second.start(later.handlers),true);
+ first.event('start');first.stop();
+ first.event('result',{results:[{transcript:'egg'}]});
+ second.finish();first.event('end');
+ assert.deepEqual(later.events,['start','egg','end']);
+ second.dispose();first.dispose();
+});
+
+test('backgrounding inline voice cancels rather than committing an unfinished query',async()=>{
+ const voice=mount(),capture=observer();let interrupted=0;
+ await voice.start({...capture.handlers,onInterrupted:()=>interrupted++});voice.event('start');
+ voice.event('result',{results:[{transcript:'unfinished'}]});voice.state('background');
+ voice.event('result',{results:[{transcript:'late'}]});voice.event('end');
+ assert.deepEqual(capture.events,['start','unfinished']);
+ assert.equal(interrupted,1);
  voice.dispose();
 });

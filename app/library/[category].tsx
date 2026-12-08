@@ -75,7 +75,7 @@ export default function LibraryCategoryPage(){
   </View>;
  const search=<View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0}}>
    <SearchField presentation="glass" value={query} onChangeText={setQuery}
-    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search" rootBottomInset={insets.bottom}/>
+    placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search" rootBottomInset={insets.bottom} voiceEnabled={editing===null}/>
   </View>;
  // The shared search dock owns both resting and focused clearance.
  return <Shell active="/library" scrollContent={!native} headerRowHeight={SECONDARY_SCREEN_HEADER_HEIGHT} nativeDockOwnsBottomInset={native} stickyHeader={progress=><PageHeader

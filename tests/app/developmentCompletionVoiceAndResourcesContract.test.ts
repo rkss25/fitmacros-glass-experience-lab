@@ -19,14 +19,14 @@ test('iOS-only scope retains the one native speech and permissions owner',()=>{
 
 test('iOS recognizer serializes permissions, native restart and background cleanup',()=>{
  const native=source('src/ui/NativeSpeech.ios.ts');
- assert.match(native,/requestGeneration=useRef\(0\)/);
- assert.match(native,/requestGeneration\.current!==generation/);
+ assert.match(native,/let generation=0/);
+ assert.match(native,/generation!==request/);
  assert.match(native,/ExpoSpeechRecognitionModule\.requestPermissionsAsync\(\)/);
  assert.match(native,/ExpoSpeechRecognitionModule\.getStateAsync\(\)/);
- assert.match(native,/phase\.current==='stopping'/);
- assert.match(native,/queued\.current=handlers/);
+ assert.match(native,/phase==='stopping'/);
+ assert.match(native,/queued=session/);
  assert.match(native,/ExpoSpeechRecognitionModule\.addListener\('end'/);
- assert.match(native,/if\(wasStopping&&queued\.current\)/);
+ assert.match(native,/if\(next\)void begin\(next\)/);
  assert.match(native,/AppState\.addEventListener\('change'/);
  assert.match(native,/listeners\.forEach\(listener=>listener\.remove\(\)\)/);
 });
@@ -37,7 +37,7 @@ test('shared Log Food defers native voice restart until modal dismissal',()=>{
  assert.match(logging,/const voiceDidDismiss=\(\)=>/);
  assert.match(logging,/onDismissComplete=\{nativeIos\?voiceDidDismiss:undefined\}/);
  assert.match(logging,/onShown=\{nativeIos\?startVoice:undefined\}/);
- assert.match(native,/if\(phase\.current==='idle'\|\|phase\.current==='permission'\)return/);
+ assert.match(native,/if\(phase==='idle'\|\|phase==='permission'\)return/);
 });
 
 test('Pages offers actual primary and secondary routes rather than a partial placeholder',()=>{

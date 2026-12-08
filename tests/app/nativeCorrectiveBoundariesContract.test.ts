@@ -27,14 +27,14 @@ test('native camera asynchronous results cannot be delivered from invalidated se
 });
 test('native speech serializes retries using a real native end signal',()=>{
  const speech=source('src/ui/NativeSpeech.ios.ts');
- assert.match(speech,/type Phase='idle'\|'permission'\|'starting'\|'listening'\|'stopping'/);
- assert.match(speech,/if\(phase.current==='stopping'\)/);
- assert.match(speech,/queued.current=handlers/);
+ assert.match(speech,/type Phase='idle'\|'permission'\|'starting'\|'listening'\|'finishing'\|'stopping'/);
+ assert.match(speech,/if\(phase==='stopping'\)/);
+ assert.match(speech,/queued=session/);
  assert.match(speech,/ExpoSpeechRecognitionModule.getStateAsync\(\)/);
  assert.match(speech,/ExpoSpeechRecognitionModule.addListener\('end'/);
- assert.match(speech,/if\(wasStopping&&queued.current\)/);
- assert.match(speech,/if\(phase.current==='idle'\|\|phase.current==='permission'\)return/);
- assert.match(speech,/if\(next==='background'&&phase.current!=='idle'\)stop\(\)/);
+ assert.match(speech,/if\(next\)void begin\(next\)/);
+ assert.match(speech,/if\(phase==='idle'\|\|phase==='permission'\)return/);
+ assert.match(speech,/if\(next!=='background'\)return/);
 });
 test('retired pilots cannot own native selection or a competing gesture',()=>{
  const native=source('app/(main)/_layout.ios.tsx');
