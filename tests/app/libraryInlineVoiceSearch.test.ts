@@ -20,7 +20,7 @@ test('both modes use one persistent native editor and the same four inline speec
  assert.match(quick,/testID="quick-search-clear-text" onPress=\{\(\)=>changeText\(''\)\}/);
  assert.match(quick,/onTranscript:changeText/);
  assert.match(quick,/activate\(\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\);voice.begin\(\)/);
- assert.match(quick,/\{active\?<SystemGlassAction size=\{controlSizes.confirmation\} label="Close search"/);
+ assert.match(quick,/\{hasClose\?<SystemGlassAction size=\{controlSizes.confirmation\} label="Close search"/);
  assert.match(quick,/<InnerAction label="Cancel recording"/);
  assert.match(quick,/<InnerAction label="Clear search text"/);
  assert.match(quick,/function InnerAction[\s\S]*?<FlatIconAction label=\{label\} testID=\{testID\} immediate[\s\S]*?width:32,height:32,borderRadius:16[\s\S]*?<X size=\{20\} color=\{colors.ink\}\/>/);

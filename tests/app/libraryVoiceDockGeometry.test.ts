@@ -30,10 +30,11 @@ const same=(a:unknown[],b:unknown[])=>a.length===b.length&&a.every((v,i)=>Object
 function mount(mode:Mode){
  const states:unknown[]=[],refs:Array<{current:unknown}>=[],memos:Array<{deps:unknown[];value:unknown}>=[],
   effects:Array<{deps:unknown[];cleanup?:()=>void}>=[];
- let si=0,ri=0,mi=0,ei=0,query='',phase:Phase='idle',active=false,keyboard=false,
+ let si=0,ri=0,mi=0,ei=0,query='',phase:Phase='idle',sessionOpen=false,keyboard=false,
   focused=false,enabled=true,dismissals=0,asks=0,scans=0,cancels=0,clearance=0;
  let transcript:(text:string)=>void=()=>{};
- const nativeInput={blur:()=>{focused=false;}};
+ let onNativeBlur:()=>void=()=>{};
+ const nativeInput={blur:()=>{focused=false;onNativeBlur();}};
  const imperative={current:null as null|{cancelSpeech:()=>void}};
  const effect=(callback:()=>void|(()=>void),deps:unknown[])=>{
   const i=ei++,prior=effects[i];if(prior&&same(prior.deps,deps))return;
@@ -44,7 +45,9 @@ function mount(mode:Mode){
   Fragment:'Fragment',
   createElement:(type:string|((props:unknown)=>Element),props:Record<string,unknown>|null,...children:unknown[])=>{
    const all={...props,children};
-   if(type==='GlassSearchInput'&&props?.ref)(props.ref as {current:unknown}).current=nativeInput;
+   if(type==='GlassSearchInput'&&props?.ref){
+    (props.ref as {current:unknown}).current=nativeInput;onNativeBlur=props.onBlur as ()=>void;
+   }
    return typeof type==='function'?type(all):{type,props:all};
   },
   forwardRef:(render:unknown)=>render,
@@ -62,7 +65,7 @@ function mount(mode:Mode){
  };
  const modules:Record<string,unknown>={
   react,'react-native':{AccessibilityInfo:{announceForAccessibility:()=>{}},ActivityIndicator:'ActivityIndicator',
-   Animated:{View:'AnimatedView'},Keyboard:{dismiss:()=>{dismissals++;focused=false;}},
+   Animated:{View:'AnimatedView'},Keyboard:{dismiss:()=>{dismissals++;nativeInput.blur();}},
    Platform:{OS:'ios'},Text:'Text',TextInput:'TextInput',View:'View',useWindowDimensions:()=>({fontScale:1})},
   'lucide-react-native':{Mic:'Mic',Search:'Search',ScanBarcode:'ScanBarcode',Sparkles:'Sparkles',Square:'Square',X:'X'},
   './FlatIconAction':{FlatIconAction:'FlatIconAction'},
@@ -88,7 +91,7 @@ function mount(mode:Mode){
  const render=()=>{
   si=ri=mi=ei=0;
   return exports.QuickSearch({mode,value:query,onChangeText:change,placeholder:'Search',label:'Search',
-   testID:'query',active,onActivate:()=>{active=true;},onClose:()=>{active=false;},
+   testID:'query',sessionOpen,onActivate:()=>{sessionOpen=true;},onClose:()=>{sessionOpen=false;},
    placement:mode==='search'?'inline':'overlay',rootBottomInset:34,enabled,
    onContentClearanceChange:reserve,...(mode==='search-and-ask'?{
     leadingAction:{type:'PhotoMenu',props:{}},onAsk:()=>{asks++;},onScan:()=>{scans++;}
@@ -130,14 +133,14 @@ function mount(mode:Mode){
  return {find,get,press,snapshot,layout,measureHandlers,apply,badge,query:()=>query,
   dismissals:()=>dismissals,asks:()=>asks,scans:()=>scans,cancels:()=>cancels,clearance:()=>clearance,
   focus:()=>{focused=true;get('query').props.onFocus();},focused:()=>focused,
-  blur:()=>{focused=false;},setKeyboard:(value:boolean)=>{keyboard=value;},
+  blur:()=>{nativeInput.blur();},setKeyboard:(value:boolean)=>{keyboard=value;},
   type:(text:string)=>get('query').props.onChangeText(text),
   recording:()=>{phase='recording';},end:(text:string)=>{phase='idle';if(text)transcript(text);},
   disable:()=>{enabled=false;},cancelFromParent:()=>imperative.current?.cancelSpeech()};
 }
 
 for(const mode of ['search','search-and-ask'] as const){
- test(mode+' has intentional rest width, canonical active width and persistent session on keyboard Search',()=>{
+ test(mode+' has intentional rest width, canonical active width and restored resting geometry after keyboard Search',()=>{
   const field=mount(mode),rest=field.snapshot();
   assert.deepEqual(rest,{x:29,width:mode==='search'?335:279,height:48,radius:24,bottom:29,
    slotWidth:mode==='search'?0:48,active:false,keyboard:false});
@@ -150,13 +153,18 @@ for(const mode of ['search','search-and-ask'] as const){
   const inputRef=field.get('query').props.ref;
   assert.equal(!!field.find('food-quick-ask'),mode==='search-and-ask');
   field.blur();assert.deepEqual(field.snapshot(),active,'blur must not change clearance before native didHide');
-  field.setKeyboard(false);assert.deepEqual(field.snapshot(),{...active,bottom:17,keyboard:false});
+  field.setKeyboard(false);
+  const populatedRest={...rest,width:279,slotWidth:48};
+  assert.deepEqual(field.snapshot(),populatedRest,'resting width includes external Close');
+  assert.ok(field.find('quick-search-close'));
   assert.equal(field.query(),'apple');assert.equal(field.asks(),0);
   field.focus();field.setKeyboard(true);
   const before=field.dismissals();
   field.press('quick-search-clear-text');assert.equal(field.query(),'');assert.equal(field.dismissals(),before);
   assert.equal(field.focused(),true);assert.equal(field.get('query').props.ref,inputRef);
   assert.deepEqual(field.snapshot(),active,'empty active search remains active');
+  field.blur();field.setKeyboard(false);assert.deepEqual(field.snapshot(),populatedRest,'cleared but open search is inactive');
+  assert.ok(field.find('quick-search-close'));
   field.press('quick-search-close');field.setKeyboard(false);
   assert.deepEqual(field.snapshot(),rest);assert.equal(field.query(),'');
  });
@@ -164,6 +172,7 @@ for(const mode of ['search','search-and-ask'] as const){
  test(mode+' voice activation, cancel/stop/loader/clear, explicit Ask and repeated sessions',()=>{
   const field=mount(mode);const inputRef=field.get('query').props.ref;
   const active={x:17,width:303,height:48,radius:24,bottom:17,slotWidth:48,active:true,keyboard:false};
+  const settled={...active,x:29,width:279,bottom:29,active:false};
   for(let run=0;run<3;run++){
    field.press('quick-search-mic');assert.deepEqual(field.snapshot(),active);
    const cancel=field.badge('quick-search-voice-cancel');
@@ -177,6 +186,7 @@ for(const mode of ['search','search-and-ask'] as const){
    if(run===0){field.press('quick-search-voice-cancel');assert.equal(field.query(),'');}
    else if(run===1){
     field.end('chicken breast');assert.equal(field.query(),'chicken breast');assert.equal(field.asks(),0);
+    assert.deepEqual(field.snapshot(),settled,'transcript retains Close but restores original group bounds');
     assert.equal(field.get('query').props.editable,true);assert.equal(field.focused(),false);
     assert.equal(field.get('query').props.ref,inputRef);
     assert.deepEqual(field.badge('quick-search-clear-text'),cancel);
@@ -185,7 +195,7 @@ for(const mode of ['search','search-and-ask'] as const){
    }else{
     field.press('quick-search-close');assert.equal(field.snapshot().active,false);break;
    }
-   assert.deepEqual(field.snapshot(),active);
+   assert.deepEqual(field.snapshot(),settled);
   }
   field.focus();field.setKeyboard(true);field.press('quick-search-mic');
   assert.equal(field.focused(),false);assert.equal(field.snapshot().bottom,8);
@@ -211,9 +221,23 @@ for(const mode of ['search','search-and-ask'] as const){
   assert.equal(field.get('query').props.style.marginBottom,0);
   assert.equal(field.get('query').props.scrollEnabled,false);assert.equal(field.get('query').props.ref,ref);
   field.type('');field.press('quick-search-mic');field.recording();field.press('quick-search-voice-stop');
-  field.end('a long dictated phrase');field.layout(303,mode==='search'?44:116);
+  field.end('a long dictated phrase');
+  assert.equal(field.snapshot().bottom,29);assert.equal(field.snapshot().width,279);
+  field.layout(279,mode==='search'?44:116);
   field.apply(field.measureHandlers(),3,2);
   assert.equal(field.get('query').props.style.height,56);assert.equal(field.asks(),0);
+  assert.ok(field.find('quick-search-close'));
+  assert.equal(field.snapshot().width,279);
+  field.focus();field.setKeyboard(true);field.layout(303,mode==='search'?44:116);
+  field.apply(field.measureHandlers(),3,2);
+  field.blur();field.setKeyboard(false);field.layout(279,mode==='search'?44:116);
+  field.apply(field.measureHandlers(),4,3);
+  assert.equal(field.get('query').props.style.height,82,'long text stays expanded at narrower resting width');
+  assert.equal(field.snapshot().bottom,29);assert.equal(field.snapshot().width,279);
+  assert.equal(field.query(),'a long dictated phrase');assert.ok(field.find('quick-search-close'));
+  field.focus();field.setKeyboard(true);field.snapshot();
+  field.setKeyboard(false);field.snapshot();
+  assert.equal(field.snapshot().active,false,'native hide without onBlur also settles');
   if(mode==='search'){field.type('rice\nchicken');assert.equal(field.query(),'rice chicken');}
   assert.equal(field.get('query').props.ref,ref);
  });

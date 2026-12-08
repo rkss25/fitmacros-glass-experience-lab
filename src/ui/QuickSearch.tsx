@@ -18,7 +18,7 @@ import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMe
 
 type BaseProps={
  value:string;onChangeText:(value:string)=>void;placeholder:string;label:string;testID:string;
- active:boolean;onActivate:()=>void;onClose:()=>void;rootBottomInset:number;
+ sessionOpen:boolean;onActivate:()=>void;onClose:()=>void;rootBottomInset:number;
  enabled?:boolean;voiceEnabled?:boolean;placement:'inline'|'overlay';
  onContentClearanceChange?:(clearance:number)=>void;
 };
@@ -47,15 +47,24 @@ function InnerAction({label,testID,onPress,stop=false,disabled=false}:{
 /** The only floating search composer. Consumers supply content semantics and
  * explicit activation/reset callbacks, not renderers or keyboard policies. */
 export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearch(props,ref){
- const {mode,value,onChangeText,placeholder,label,testID,active,onActivate,onClose,
+ const {mode,value,onChangeText,placeholder,label,testID,sessionOpen,onActivate,onClose,
   rootBottomInset,placement,enabled=true,voiceEnabled=true,onContentClearanceChange}=props;
  useAppearance();
  const {fontScale}=useWindowDimensions();
  const inputRef=useRef<TextInput>(null);
+ const [focused,setFocused]=useState(false);
  const [composerWidth,setComposerWidth]=useState(0);
  const [measuredTrailing,setMeasuredTrailing]=useState<{key:string;width:number}|null>(null);
  const [geometry,setGeometry]=useState<ComposerGeometry>(compactGeometry);
  const keyboardPresented=useQuickSearchKeyboardPresented();
+ const wasKeyboardPresented=useRef(keyboardPresented);
+ // A keyboard can also be dismissed by the native host, independently of
+ // TextInput blur. Only a settled hide ends keyboard-driven expansion.
+ useLayoutEffect(()=>{
+  const didHide=wasKeyboardPresented.current&&!keyboardPresented;
+  wasKeyboardPresented.current=keyboardPresented;
+  if(!enabled||didHide){setFocused(false);inputRef.current?.blur();}
+ },[enabled,keyboardPresented]);
  const changeText=(text:string)=>{
   const next=mode==='search'?text.replace(/[\r\n]+/g,' '):text;
   if(!next.length)setGeometry(compactGeometry);
@@ -69,7 +78,12 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
  },[voice.phase]);
  const hasText=value.length>0;
  const hasAsk=mode==='search-and-ask'&&!!value.trim();
- const hasOuter=active||mode==='search-and-ask';
+ // Search content/page ownership is deliberately separate from dock geometry.
+ // Keep the active gutter through native keyboard dismissal; settle to the
+ // resting gutter after DidHide or the terminal speech phase, even with text.
+ const active=enabled&&(focused||voice.busy||keyboardPresented);
+ const hasClose=sessionOpen||hasText||active;
+ const hasOuter=hasClose||mode==='search-and-ask';
  const trailingKey=String(fontScale)+':'+(voice.busy?'speech':hasAsk?'ask':hasText?'clear':'mic');
  // Before the trailing row's first measurement, reserve both actual hitboxes
  // and the Ask glyph/label/padding. The measured width replaces this estimate.
@@ -91,7 +105,7 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
  // Both passive native measurements use the same font/line height as the input.
  // Collect both results for one committed measurement epoch. Old text, widths,
  // action variants and presentation changes cannot apply an obsolete result.
- const measurementKey=JSON.stringify([value,compactWidth,expandedWidth,fontScale,trailingKey,active,enabled,voice.busy]);
+ const measurementKey=JSON.stringify([value,compactWidth,expandedWidth,fontScale,trailingKey,active,hasOuter,enabled,voice.busy]);
  const measurement=useMemo(()=>({key:measurementKey,compact:null as Lines|null,expanded:null as Lines|null}),[measurementKey]);
  const currentMeasurement=useRef<typeof measurement|null>(null);
  useLayoutEffect(()=>{
@@ -114,14 +128,16 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
   currentLayout.current=layoutEpoch;
   return ()=>{if(currentLayout.current===layoutEpoch)currentLayout.current=null;};
  },[layoutEpoch]);
- const activate=()=>{if(enabled&&!active)onActivate();};
+ const activate=()=>{if(enabled&&!sessionOpen)onActivate();};
+ const focus=()=>{if(enabled&&!voice.busy){setFocused(true);activate();}};
+ const blur=()=>setFocused(false);
  const startVoice=()=>{
   if(!enabled||!voiceEnabled||voice.busy)return;
-  activate();inputRef.current?.blur();Keyboard.dismiss();voice.begin();
+  activate();setFocused(false);inputRef.current?.blur();Keyboard.dismiss();voice.begin();
  };
  const close=()=>{
   if(!enabled)return;
-  voice.cancel();inputRef.current?.blur();Keyboard.dismiss();
+  voice.cancel();setFocused(false);inputRef.current?.blur();Keyboard.dismiss();
   setGeometry(compactGeometry);onChangeText('');onClose();
  };
  return <BottomTaskDockTransition placement={placement} keyboardPresented={enabled&&keyboardPresented}
@@ -154,7 +170,7 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
     <View pointerEvents={voice.busy?'none':'auto'} accessibilityElementsHidden={voice.busy}
      importantForAccessibility={voice.busy?'no-hide-descendants':'auto'}>
      <GlassSearchInput ref={inputRef} testID={testID} accessibilityLabel={label} placeholder={placeholder}
-      value={value} editable={enabled&&!voice.busy} onFocus={activate} onChangeText={changeText}
+      value={value} editable={enabled&&!voice.busy} onFocus={focus} onBlur={blur} onChangeText={changeText}
       scrollEnabled={stacked&&geometry.scrollEnabled}
       style={{height:inputHeight,opacity:voice.busy?0:1,
        paddingLeft:stacked?quickSearchEditorMetrics.expandedHorizontalInset:quickSearchLeadingActionWidth+quickSearchComposerInset,
@@ -210,7 +226,7 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
      </View>
     </View>
    </GlassSurface>
-   {active?<SystemGlassAction size={controlSizes.confirmation} label="Close search"
+   {hasClose?<SystemGlassAction size={controlSizes.confirmation} label="Close search"
     testID="quick-search-close" disabled={!enabled} onPress={close}><X size={21} color={colors.ink}/></SystemGlassAction>:
     mode==='search-and-ask'?<SystemGlassAction size={controlSizes.confirmation} label="Scan barcode"
      testID="quick-search-scan" disabled={!enabled} onPress={props.onScan}><ScanBarcode size={22} color={colors.ink}/></SystemGlassAction>:null}

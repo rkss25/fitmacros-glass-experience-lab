@@ -1,3 +1,5 @@
+> **Superseded in part:** [9 December resting geometry correction](IOS_QUICK_SEARCH_RESTING_GEOMETRY_2026_12_09.md) overrides the persistent active-layout interpretation. Search page/outer X can persist, active geometry cannot. Long text stays expanded at rest.
+
 # Canonical QuickSearch — 8 December 2026
 
 Baseline: `b074e19a2caa728b8eb53a8de15363dda776f067`. Scope: Lab only; user-approved QuickSearch consolidation supersedes earlier separate voice/search dock behavior.

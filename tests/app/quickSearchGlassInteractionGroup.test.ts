@@ -27,7 +27,7 @@ test('shared glass group retains 48pt geometry, direct sibling spacing, and expl
  assert.match(quick,/style=\{\{width:'100%',flexDirection:'row',alignItems:'flex-end',minHeight:controlSizes\.confirmation,gap:spacing\.sm\}\}/);
  assert.match(quick,/style=\{\{flex:1,minWidth:0,minHeight:pillMinHeight,borderRadius:controlSizes\.confirmation\/2/);
  assert.match(quick,/const pillMinHeight=Math.max\(controlSizes.confirmation/);
- assert.match(quick,/\{active\?<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
+ assert.match(quick,/\{hasClose\?<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
  assert.match(quick,/mode==='search-and-ask'\?<SystemGlassAction size=\{controlSizes\.confirmation\} label="Scan barcode"/);
  assert.match(quick,/onPress=\{props.onAsk\}/);
  assert.match(quick,/onPress=\{startVoice\}/);
@@ -52,7 +52,7 @@ test('Search dock families use one reduced native merge distance and real Close 
  assert.match(geometry,/export const searchGlassMergeDistance=spacing\.xs/);
  assert.match(tokens,/export const spacing=\{hair:2,xs:4,sm:8,/);
  assert.match(quick,/minHeight:controlSizes\.confirmation,gap:spacing\.sm/);
- assert.match(quick,/\{active\?<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
+ assert.match(quick,/\{hasClose\?<SystemGlassAction size=\{controlSizes\.confirmation\} label="Close search"/);
  assert.doesNotMatch(quick,/closeSlot|showClose|overflow:'hidden'|active&&\(voice.busy/);
  assert.equal((quick.match(/<Animated\.View/g)||[]).length,1,'Only live microphone waveform bars animate');
  assert.match(quick,/<GlassSearchInput ref=\{inputRef\}/);

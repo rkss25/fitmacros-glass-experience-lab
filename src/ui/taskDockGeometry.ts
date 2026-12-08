@@ -1,7 +1,7 @@
 import {spacing} from './tokens';
 import {bottomFloatingClearance} from './safeAreaGeometry';
 
-/** Resting search dock is optically narrower; focused/Search mode expands
+/** Resting search dock is optically narrower; typing/voice interaction expands
  * to the app's standard side gutter. One owner for both page variants.
  */
 export function taskDockExtraSideInset(active:boolean):number{

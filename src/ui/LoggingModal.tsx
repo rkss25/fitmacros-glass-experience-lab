@@ -410,7 +410,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
      {screen!=='review'&&showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(browseScreen==='suggestions'||browseScreen==='search')&&
        <QuickSearch ref={quickSearch} mode="search-and-ask" placement="overlay"
-        value={query} onChangeText={setSearchQuery} active={browseScreen==='search'}
+        value={query} onChangeText={setSearchQuery} sessionOpen={browseScreen==='search'}
         onActivate={()=>setScreen(current=>current==='suggestions'?'search':current)}
         onClose={resetSearch} enabled={open&&screen!=='review'&&cameraPhase==='idle'}
         rootBottomInset={geometry.safeAreaBottom} onContentClearanceChange={setSearchDockClearance}

@@ -30,7 +30,7 @@ export default function LibraryCategoryPage(){
  const kind=personalLibraryKindFromSlug(slug);
  const items=usePersonalLibraryItems();
  const [query,setQuery]=useState('');
- const [searchActive,setSearchActive]=useState(false);
+ const [searchOpen,setSearchOpen]=useState(false);
  const quickSearch=useRef<QuickSearchHandle>(null);
  const [order,setOrder]=useState<PersonalLibrarySort>('recent');
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
@@ -83,7 +83,7 @@ export default function LibraryCategoryPage(){
   </View>;
  const search=<View testID="library-category-bottom-search" style={{paddingHorizontal:native?spacing.screen:0}}>
    <QuickSearch ref={quickSearch} mode="search" placement="inline" value={query} onChangeText={setQuery}
-    active={searchActive} onActivate={()=>setSearchActive(true)} onClose={()=>setSearchActive(false)}
+    sessionOpen={searchOpen} onActivate={()=>setSearchOpen(true)} onClose={()=>setSearchOpen(false)}
     placeholder={'Search '+presentation.title} label={'Search '+presentation.title} testID="library-category-search"
     rootBottomInset={insets.bottom} enabled={editing===null}/>
   </View>;

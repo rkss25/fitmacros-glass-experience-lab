@@ -46,7 +46,10 @@ test('native input submits by blur, never invokes Ask; search hosts retain one n
  const log=read('src/ui/LoggingModal.tsx'),library=read('app/library/[category].tsx');
  assert.match(input,/multiline submitBehavior="blurAndSubmit"/);
  assert.match(input,/returnKeyType="search"/);
- assert.doesNotMatch(quick,/onSubmitEditing=|onBlur=|KeyboardAvoidingView|setTimeout|keyboardHeight/);
+ assert.match(quick,/onFocus=\{focus\} onBlur=\{blur\}/);
+ assert.match(quick,/const active=enabled&&\(focused\|\|voice\.busy\|\|keyboardPresented\)/);
+ assert.match(quick,/const hasClose=sessionOpen\|\|hasText\|\|active/);
+ assert.doesNotMatch(quick,/onSubmitEditing=|KeyboardAvoidingView|setTimeout|keyboardHeight/);
  assert.match(quick,/keyboardPresented=\{enabled&&keyboardPresented\}/);
  assert.match(log,/enabled=\{!nativeIos\}/);
  assert.match(library,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container"/);
