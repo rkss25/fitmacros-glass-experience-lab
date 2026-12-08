@@ -10,6 +10,8 @@ export type CatalogAccess={
  historical:(id:string)=>CatalogFood|null;
  barcode:(value:string)=>CatalogFood|null;
  demoFoods:()=>Food[];
+ /** Editable curated dishes for the isolated Library recipe browser. */
+ browseDishes?:(query:string)=>CatalogFood[];
 };
 export const CatalogContext=createContext<CatalogAccess|null>(null);
 export function useCatalog(){const value=useContext(CatalogContext);if(!value)throw Error('CatalogProvider missing');return value;}

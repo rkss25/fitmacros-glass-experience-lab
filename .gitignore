@@ -23,4 +23,3 @@ catalog/.staging/
 
 # Explicitly staged, checksum-verified CL-4 native validation asset (not source archives)
 assets/catalog/*.db
-src/data/catalogBinding.ios.tsx

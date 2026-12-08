@@ -1,0 +1,13 @@
+# Protected embedded catalog — 8 December 2026
+
+## Runtime and authoring
+
+One private normalized JSON authoring source (`catalog/authoring/curated-v1.json.gz`); shared nutrient profiles referenced by dish ingredients; no SQLite or online activation at runtime. The iOS CocoaPods resource bundle contains only `catalog.bin`, a raw-DEFLATE compressed AES-256-GCM payload with Ed25519 signature and pinned public key. CryptoKit and Compression verify and decode in memory. The native module returns search metadata once, then hydrates pages of at most 100 identities. The existing unified discovery ranker handles whole words, punctuation, bounded typeahead and reviewed equivalences. Historical snapshots and existing USDA fallback remain separate. No plaintext catalog is written to disk. The embedded key and runtime data can be recovered by a skilled reverse engineer: this is a casual-extraction deterrent, not DRM, secret storage or a guarantee of confidentiality. Do not expose the private repository, keys or authoring exports publicly. Source attribution required for user-visible nutrition remains available; private research material is not an app resource.
+
+## Maintenance
+
+Edit the normalized authoring source, preserve stable IDs, nutrient values, provenance, aliases, recipe yields and shared profile references; rebuild via `node scripts/catalog/build-protected-catalog.mjs` (see script usage), then run `node --test tests/protected-catalog.test.mjs`. The build generates a new per-release key and signature and updates the protected-runtime lock. Keep lock, generated Swift keys and encrypted asset together. Existing retired SQLite stage is not the active app build. The one-time migration audit script is not a production dependency.
+
+## Evidence and remaining gates
+
+Original verified source migration: 9,473 exact details (7,253 foods, 1,956 recipes, 264 meals), 258 representative Filipino dishes plus 4 chain estimates, 3,047 barcode mappings, 277 shared profiles; 843 search/page/category comparisons. Exact runtime asset fingerprint in `catalog/protected-runtime-lock.json`. Four independent component tests cover artifact fingerprint, authenticated failure on tampering, bounded page hydration and normalized authoring/index round-trip. Native source parsing is not an iOS build or device test. Full app typecheck/lint/tests, CocoaPods resource packaging, Expo autolinking, cold launch offline, memory and real UI regression acceptance remain required when Mac/dependencies are available. Never infer these from component tests. Preserve current navigation, diary save, keyboard, voice and glass owners. No production/Firebase/deployment changes.

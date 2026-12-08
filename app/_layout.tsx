@@ -30,6 +30,7 @@ function Routes(){
    <Stack.Screen name="(main)" options={transitions.tabRoot}/>
    <Stack.Screen name="metric"/>
    <Stack.Screen name="food-log"/>
+   <Stack.Screen name="recipe/[id]"/>
    <Stack.Screen name="log-entry" options={{animation:'none',gestureEnabled:false}}/>
    <Stack.Screen name="manual"/>
    <Stack.Screen name="simulator"/>

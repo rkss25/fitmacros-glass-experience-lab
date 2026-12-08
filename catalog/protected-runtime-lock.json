@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "format": "FMCAT001",
+  "catalogVersion": "clean-library-candidate-v2",
+  "records": 9473,
+  "counts": {
+    "food": 7253,
+    "recipe": 1956,
+    "meal": 264,
+    "barcodes": 3047
+  },
+  "genericFilipinoDishes": 258,
+  "restaurantEstimates": 4,
+  "sharedProfileCount": 277,
+  "sourceDatabaseSha256": "c01095871473a403eb00a0df8e9d857f1a79281dbf97a857cbc4a0e2e38a4259",
+  "sourceBundleSha256": "e70e1c2a98abacc57d35b794a22e2503f1917e2de8e96da0f6fffc2357c79555",
+  "sourceRestaurantSha256": "6a9751f30b06d2824ad3081c2137a666ac5ddd6cc63ae954ca6a5f1bdb0c5558",
+  "authoringPath": "catalog/authoring/curated-v1.json.gz",
+  "authoringSha256": "7642fa013cbb251027a014f32f1c4f29c554d8e9b521df0ff7f11c6ef8fb64b6",
+  "assetPath": "modules/fitmacros-catalog/ios/Resources/catalog.bin",
+  "assetSha256": "35c0b09de24ba31790da67c2b299115d7b58a86ea5236ecb68ca362d3e5d208e",
+  "assetBytes": 2716784,
+  "protection": "AES-256-GCM + Ed25519; embedded per-release key; offline first launch; not DRM",
+  "status": "source validated; native acceptance pending"
+}

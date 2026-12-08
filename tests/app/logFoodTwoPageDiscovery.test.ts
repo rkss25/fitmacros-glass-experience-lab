@@ -62,7 +62,7 @@ test('Page 2 keeps source identity and exact 4/8/4/4/4 initial caps',()=>{
  const logs=recentLoggedFoods(own.map((v,i)=>entry(v,100+i,i+1)),own);
  const sections=logFoodSearchSections('Chicken',refs,own,recipe,meal,logs);
  assert.deepEqual(sections.map(section=>section.title),
-  ['Previously Logged','Top Results','Foods','Recipes','Meals']);
+  ['Previously Logged','Top Results','Ingredients','Dishes','Meals']);
  assert.deepEqual(sections.map(section=>section.initialCount),[4,8,4,4,4]);
  assert.deepEqual(sections.map(section=>section.items.length),[7,13,7,6,6]);
  assert.ok(sections[3]!.items.every(row=>row.food.source==='Personal recipe'));

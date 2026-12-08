@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useMemo,useState} from 'react';
 import {useLocalSearchParams,useRouter,Redirect} from 'expo-router';
 import {Platform,View} from 'react-native';
 import {Host,RNHostView,VStack} from '@expo/ui/swift-ui';
@@ -7,6 +7,7 @@ import {Apple,CookingPot,UtensilsCrossed} from 'lucide-react-native';
 import {Shell} from '../../src/ui/Shell';
 import {PageHeader} from '../../src/ui/PageHeader';
 import {SearchField} from '../../src/ui/SearchField';
+import {useCatalog} from '../../src/data/catalogAccess';
 import {useAppearance} from '../../src/ui/appearance';
 import {usePersonalLibraryItems,personalLibraryKindFromSlug} from '../../src/ui/personalLibraryListing';
 import {personalLibraryPresentation,selectPersonalLibraryCategory,type PersonalLibrarySort} from '../../src/ui/personalLibraryCategory';
@@ -31,6 +32,8 @@ export default function LibraryCategoryPage(){
  const [query,setQuery]=useState('');
  const [order,setOrder]=useState<PersonalLibrarySort>('recent');
  const [editing,setEditing]=useState<PersonalSelection|null>(null);
+ const catalog=useCatalog();
+ const published=useMemo(()=>kind==='Recipes'?catalog.browseDishes?.(query)??[]:[],[catalog,kind,query]);
  if(!kind)return <Redirect href="/library"/>;
  const presentation=personalLibraryPresentation[kind];
  const normalized=query.trim().toLocaleLowerCase();
@@ -49,23 +52,26 @@ export default function LibraryCategoryPage(){
   Icon={kind==='Foods'?Apple:kind==='Recipes'?CookingPot:UtensilsCrossed}
   description={normalized?'Try another search or clear the search field.':presentation.emptyDescription}
   onCreate={create} createLabel={createLabel}/>;
- const nativeRows=categoryItems.map(item=>({
+ const nativeRows=[...published.map(food=>({
+  key:food.id,title:food.name,subtitle:food.resultQualifier??food.subtitle,
+  onPress:()=>router.push({pathname:'/recipe/[id]',params:{id:food.id}})
+ })),...categoryItems.map(item=>({
   key:item.id,title:item.name,subtitle:item.subtitle,
   onPress:()=>setEditing({kind,id:item.id})
- }));
+ }))];
  // SwiftUI positions the flexible results and intrinsic-height search as
  // separate native stack siblings. RN never calculates keyboard travel.
  const content=<View testID="library-category-content" style={{flex:1,minHeight:0,
-   justifyContent:categoryItems.length?'flex-start':'center'}}>
+   justifyContent:nativeRows.length?'flex-start':'center'}}>
   {/* The entire empty composition is one child of the actual available
       viewport. No second flexible empty wrapper or independent button alignment. */}
-  {categoryItems.length?(native?
+  {nativeRows.length?(native?
    <NativeGroupedList sections={[{key:kind,rows:nativeRows}]}/>:
    <View testID={'personal-library-category-'+kind.toLowerCase()} style={{gap:spacing.md,flex:1}}>
     <ListGroup>
-     {categoryItems.map((item,index)=><ListRow index={index}
-      key={item.id} label={item.name} subtitle={item.subtitle}
-      onPress={()=>setEditing({kind,id:item.id})}/>)}
+     {nativeRows.map((item,index)=><ListRow index={index}
+      key={item.key} label={item.title} subtitle={item.subtitle}
+      onPress={item.onPress}/>)}
     </ListGroup>
    </View>):
    <View testID={'personal-library-category-'+kind.toLowerCase()}

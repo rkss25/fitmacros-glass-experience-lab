@@ -53,3 +53,16 @@ test('every confirmation edits only individual portions in the shared floating e
  for(const path of ['src/ui/MealDestinationSheet.tsx','src/ui/CopyDaySheet.tsx'])
   assert.match(src(path),/<LogTaskTotal items=\{draft.items\}/);
 });
+
+ test('discovery reserves an equally sized detail line between title and metrics without changing diary layout',()=>{
+ const row=src('src/ui/FoodEntryContent.tsx');
+ const title=row.indexOf('testID="food-entry-name-row"'),detail=row.indexOf('testID="food-entry-detail-row"'),portion=row.indexOf('testID="food-entry-portion-row"');
+ assert.ok(title<detail&&detail<portion);
+ assert.match(row,/const discovery=resultDetail!==undefined/);
+ assert.match(row,/detailHeight=Math.ceil\(16\*Math.max\(1,fontScale\)\)/);
+ assert.match(row,/resultDetail\|\|' '/);
+ assert.match(row,/discovery\?1:compactTextLineLimit/);
+ assert.match(src('src/ui/FoodResultContent.tsx'),/resultDetail=\{qualifier\}/);
+ for(const file of ['src/ui/PersonalLibraryEditor.tsx','src/ui/DishIngredientsPanel.tsx'])assert.match(src(file),/<FoodResultContent/);
+ assert.match(src('src/ui/LoggingModal.tsx'),/section.key==='foods'\?'food'/);
+ });

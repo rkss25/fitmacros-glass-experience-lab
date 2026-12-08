@@ -93,7 +93,7 @@ test('Library category search is a single bottom dock and empty content centers 
  assert.match(page,/<Host style=\{\{flex:1\}\} ignoreSafeArea="container" testID="library-native-keyboard-viewport">\s*<VStack spacing=\{spacing\.sm\}>/);
  assert.match(page,/<RNHostView>\{content\}<\/RNHostView>\s*<RNHostView matchContents=\{\{vertical:true\}\}>\{search\}<\/RNHostView>/);
  assert.doesNotMatch(page,/KeyboardAvoidingView|Keyboard\.addListener|Animated\./);
- assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?\x27flex-start\x27:\x27center\x27\}\}/);
+ assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:nativeRows.length\?\x27flex-start\x27:\x27center\x27\}\}/);
  assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}/);
  assert.match(page,/rootBottomInset=\{insets\.bottom\}/);
  assert.doesNotMatch(page,/dockClearance|padding\(\{bottom:/);
@@ -113,7 +113,7 @@ test('secondary header and Library content reserve share actual row height',()=>
 
 test('one viewport centers the complete shared empty composition including Create',()=>{
  const page=source('app/library/[category].tsx'),shared=source('src/ui/SharedList.tsx');
- assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:categoryItems.length\?'flex-start':'center'\}\}/);
+ assert.match(page,/testID="library-category-content" style=\{\{flex:1,minHeight:0,\s*justifyContent:nativeRows.length\?'flex-start':'center'\}\}/);
  assert.match(page,/style=\{\{width:'100%',paddingHorizontal:native\?spacing.screen:0\}\}>\s*\{emptyState\}/);
  const empty=shared.slice(shared.indexOf('export function ListEmptyState('));
  assert.match(empty,/width:'100%',alignItems:'center',justifyContent:'center',paddingHorizontal:spacing\.lg,gap:spacing\.base/);

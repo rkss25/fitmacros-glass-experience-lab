@@ -69,6 +69,18 @@ export type PortionDraft={serving:string;weight:string};
 export function newPortion(weight:number|string):PortionDraft{
  return {serving:'1',weight:typeof weight==='number'?numberText(weight):weight};
 }
+/** Initial guess for a dish, not a restriction on the weight-per-serving field. */
+export function dishPortion(grams:number):PortionDraft{
+ const count=grams/FALLBACK_SERVING_GRAMS;
+ return count>=MIN_SERVING?
+  {serving:numberText(count),weight:numberText(FALLBACK_SERVING_GRAMS)}:newPortion(grams);
+}
+/** Component edits preserve the user’s serving count; only the resulting weight changes. */
+export function portionWithEditedMass(portion:PortionDraft,grams:number):PortionDraft{
+ const count=parsePortion(portion.serving);
+ return Number.isFinite(count)&&count>=MIN_SERVING?
+  {...portion,weight:numberText(grams/count)}:dishPortion(grams);
+}
 export function portionMass(portion:PortionDraft,unit:MeasureUnit,gramsPerMl?:number):number{
  const serving=parsePortion(portion.serving),weight=parsePortion(portion.weight);
  if(!Number.isFinite(serving)||serving<MIN_SERVING||!Number.isFinite(weight)||weight<=0)return NaN;

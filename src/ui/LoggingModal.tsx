@@ -9,10 +9,11 @@ import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
 import {favoriteFoods,hasLogFoodSearchResults,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
  type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
-import {defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
+import {dishPortion,parsePortion,portionWithEditedMass,defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {ConfirmationContent,type ConfirmationItem} from './FoodDetailsContent';
+import {dishAsPortionedFood} from '../domain/dishRecipe';
 import {applyLoggedPortion,loggedMeasureUnit,snapshotFood,reviewFood} from '../domain/confirmationDraft';
 import {FoodResultContent} from './FoodResultContent';
 import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
@@ -113,7 +114,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [reviewBaseline,setReviewBaseline]=useState<{day:string;meal:Meal;portions:string[]}>(()=>({day:dateKey(),meal:'Breakfast',portions:[]}));
  const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
  const reviewExit=useRef<{savedDay?:string;restoreDay:string;restoreMeal:Meal}|null>(null);
- const [items,setItems]=useState<(ResolvedFood&{reviewKey:string;original?:LogEntry;favoriteId?:string})[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
+ const [items,setItems]=useState<(ResolvedFood&{reviewKey:string;original?:LogEntry;favoriteId?:string;dishEdited?:true})[]>([]),[portions,setPortions]=useState<PortionDraft[]>([]);
  const reviewEpoch=useRef(0);
  const finishComposerDismissal=useCallback(()=>{
   if(composerPhaseRef.current==='idle')return;
@@ -180,8 +181,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   const base=logFoodSearchSections(query,catalog.curated?[]:catalog.demoFoods(),userFoods,recipeFoods,mealFoods,recentRows);
   if(!catalog.curated||!query.trim())return base;
   return base.map(section=>{
-   const kind=section.key==='topResults'?'food':section.key==='recipes'?'recipe':section.key==='meals'?'meal':null;
-   if(!kind)return section;
+   const kind=section.key==='topResults'?null:section.key==='foods'?'food':section.key==='recipes'?'recipe':section.key==='meals'?'meal':undefined;
+   if(kind===undefined)return section;
    const limit=expanded[section.key]?500:section.initialCount+1;
    const indexed:LogFoodResult[]=searchCatalogPages(catalog,query,kind,limit).map(food=>({food}));
    const seen=new Set(section.items.map(i=>i.food.id));
@@ -209,15 +210,20 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   closeVoice();setMessage('');closeComposer();
  },[closeVoice,closeComposer]);
  const reviewItems:ConfirmationItem[]=items.map((part,i)=>({
-      key:part.reviewKey,food:part.food,original:part.original,
+      key:part.reviewKey,food:part.food,original:part.dishEdited?undefined:part.original,
       portion:portions[i]??newPortion(defaultLogAmount(part.food)),reference:defaultLogAmount(part.food),
       onPortionChange:value=>setPortions(old=>old.map((item,j)=>j===i?value:item)),
+      onDishChange:part.food.dish?dish=>{
+       const food=dishAsPortionedFood(part.food,dish);
+       setItems(old=>old.map(item=>item.reviewKey===part.reviewKey?{...item,food,dishEdited:true}:item));
+       setPortions(old=>old.map((value,j)=>j===i?portionWithEditedMass(value,defaultLogAmount(food)):value));
+      }:undefined,
       onRemove:()=>{setItems(old=>old.filter((_,j)=>j!==i));setPortions(old=>old.filter((_,j)=>j!==i));},
       favoriteId:part.favoriteId,
      }));
- const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.original).valid);
+ const reviewInvalid=portions.length!==items.length||!items.length||portions.some((portion,i)=>!items[i]||!reviewFood(items[i]!.food,portion,defaultLogAmount(items[i]!.food),items[i]!.dishEdited?undefined:items[i]!.original).valid);
  const dirty=reviewHasUnsavedChanges(screen,meal,portions.flatMap(p=>[p.serving,p.weight]),reviewBaseline)||
-  (screen==='review'&&day!==reviewBaseline.day);
+  (screen==='review'&&(day!==reviewBaseline.day||items.some(part=>part.dishEdited)));
  const finishReviewDismissal=useCallback(()=>{
   const exit=reviewExit.current;
   if(!exit)return;
@@ -268,7 +274,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[]);
  const enterReview=(parts:ResolvedFood[],amounts:string[],from:'suggestions'|'search',
   activate=true,recall?:PortionDraft,original?:LogEntry,favoriteId?:string)=>{
-  const next=amounts.map((amount,index)=>index===0&&recall?recall:newPortion(amount));
+  const next=amounts.map((amount,index)=>index===0&&recall?recall:parts[index]?.food.dish?dishPortion(parsePortion(amount)):newPortion(amount));
   setReviewBaseline({day,meal,portions:next.flatMap(p=>[p.serving,p.weight])});
   setReviewOrigin(from);reviewExit.current=null;saveGate.current=createSubmissionGate();saveStamps.current.clear();
   setSavePending(false);setSaveError('');
@@ -344,7 +350,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  };
  const save=()=>{
   if(reviewInvalid||saveGate.current.locked)return;
-  const amounts=portions.map((value,i)=>reviewFood(items[i]!.food,value,defaultLogAmount(items[i]!.food),items[i]!.original).grams);
+  const amounts=portions.map((value,i)=>reviewFood(items[i]!.food,value,defaultLogAmount(items[i]!.food),items[i]!.dishEdited?undefined:items[i]!.original).grams);
   if(amounts.length!==items.length||amounts.some(v=>!Number.isFinite(v)||v<=0||v>5000)){
    setMessage('Enter a valid weight or volume (up to 5000 g equivalent).');return;
   }
@@ -356,7 +362,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
     let stamp=saveStamps.current.get(part.reviewKey);
     if(!stamp){stamp={id:'log-'+now+'-'+i+'-'+Math.random().toString(36).slice(2),createdAt:now+i};saveStamps.current.set(part.reviewKey,stamp);}
     const {id,createdAt}=stamp;
-    if(part.original){
+    if(part.original&&!part.dishEdited){
      const snapshot=applyLoggedPortion(part.original,portions[i]!);
      if(!snapshot)throw Error('Invalid portion');
      return {...snapshot,id,createdAt,meal,date:day};

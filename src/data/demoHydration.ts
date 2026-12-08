@@ -1,3 +1,4 @@
+import {isIngredientPortion,type IngredientPortion} from '../domain/dishRecipe';
 import {nutrientKeys,type DemoState,type InsightWidget} from '../domain/types';
 import {migrateCatalogReferences} from '../domain/catalogReference';
 import {normalizeGoalMetrics,normalizeInsightMetrics} from '../ui/widgetPresets';
@@ -23,6 +24,16 @@ const nutrients=(value:unknown,complete:boolean)=>object(value)&&nutrientKeys.ev
  complete?Object.prototype.hasOwnProperty.call(value,key)&&nutrient(value[key]):optional(value[key],nutrient));
 const composition=(value:unknown):boolean=>array(value,item=>object(item)&&nonempty(item.id)&&string(item.name)&&
  positive(item.grams)&&optional(item.items,composition));
+function validSavedDish(value:unknown){
+ if(!object(value)||!nonempty(value.recipeId)||!Array.isArray(value.ingredients)||
+    !value.ingredients.length||value.ingredients.length>80||
+    new Set(value.ingredients.map(p=>object(p)?p.key:undefined)).size!==value.ingredients.length)return false;
+ return value.ingredients.every(p=>{
+  if(!object(p)||!object(p.profile)||!object(p.profile.per100)||
+    ![p.key,p.ingredientId,p.name,p.basis,p.profile.id,p.profile.source,p.profile.url].every(nonempty))return false;
+  return isIngredientPortion(p as unknown as IngredientPortion);
+ });
+}
 const measurement=(item:Record<string,unknown>)=>optional(item.measureUnit,v=>oneOf(v,['g','mL']))&&
  optional(item.gramsPerMl,positive)&&optional(item.quantityGrams,positive)&&optional(item.servingGrams,positive);
 const food=(value:unknown)=>object(value)&&nonempty(value.id)&&string(value.name)&&string(value.subtitle)&&
@@ -32,7 +43,7 @@ const food=(value:unknown)=>object(value)&&nonempty(value.id)&&string(value.name
 const entry=(value:unknown)=>object(value)&&nonempty(value.id)&&nonempty(value.foodId)&&string(value.foodName)&&
  date(value.date)&&oneOf(value.meal,['Breakfast','Lunch','Dinner','Snack'])&&positive(value.grams)&&finite(value.createdAt)&&
  nutrients(value.nutrients,true)&&measurement(value)&&optional(value.referenceAmount,positive)&&
- optional(value.composition,composition)&&optional(value.portion,v=>object(v)&&positive(v.serving)&&positive(v.weight));
+ optional(value.composition,composition)&&optional(value.dish,validSavedDish)&&optional(value.portion,v=>object(v)&&positive(v.serving)&&positive(v.weight));
 const collection=(value:unknown)=>object(value)&&nonempty(value.id)&&string(value.name)&&oneOf(value.kind,['recipe','meal'])&&
  finite(value.updatedAt)&&optional(value.createdAt,finite)&&array(value.ingredients,p=>object(p)&&positive(p.grams)&&
  ((nonempty(p.foodId)&&p.recipeId===undefined)||(value.kind==='meal'&&nonempty(p.recipeId)&&p.foodId===undefined)));

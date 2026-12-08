@@ -6,10 +6,11 @@ import {ActivityIndicator,Text,View} from 'react-native';
 import {Plus,Search,ScanBarcode} from 'lucide-react-native';
 import {useDemo} from '../src/data/demo';
 import {useCatalog,searchCatalogPages,uniqueFoods} from '../src/data/catalogAccess';
+import {dishAsPortionedFood} from '../src/domain/dishRecipe';
 import {applyLoggedPortion,snapshotFood,loggedMeasureUnit} from '../src/domain/confirmationDraft';
 import {suggestedFoods} from '../src/domain/smartLog';
 import {dateKey,makeEntry,makeNutrients} from '../src/domain/logic';
-import {defaultLogAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
+import {dishPortion,portionWithEditedMass,defaultLogAmount,foodMeasureUnit,measuredToGrams,entryPortionDraft,newPortion,portionMass,portionSnapshot,samePortion,validPortion} from '../src/domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../src/domain/types';
 import {Button,Chip,Field} from '../src/ui/kit';
 import {Shell,useDiaryNavigation} from '../src/ui/Shell';
@@ -54,20 +55,20 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
  const [barcodeAsked,setBarcodeAsked]=useState(false),[filter,setFilter]=useState<Filter>('All');
  const [limit,setLimit]=useState(30),[portion,setPortion]=useState(initialEntry?
   entryPortionDraft(initialEntry,loggedMeasureUnit(initialEntry)):
-  newPortion(initialFood?defaultLogAmount(initialFood):100));
+  initialFood?.dish?dishPortion(defaultLogAmount(initialFood)):newPortion(initialFood?defaultLogAmount(initialFood):100));
  const [meal,setMeal]=useState<Meal>(initialEntry?.meal??mealParam??'Breakfast');
  const [selectedDay,setSelectedDay]=useState(initialEntry?.date??today);
- const [removed,setRemoved]=useState(false);
+ const [removed,setRemoved]=useState(false),[dishEdited,setDishEdited]=useState(false);
  const [formError,setFormError]=useState('');
  const [saving,setSaving]=useState(false);
  const savePending=useRef(false);
  const saveStamp=useRef<ReturnType<typeof newLogStamp>|null>(null);
  const activeUnit=selected?foodMeasureUnit(selected):'g';
  const baselinePortion=editing?entryPortionDraft(editing,loggedMeasureUnit(editing)):
-  newPortion(selected?defaultLogAmount(selected):100);
- const unchanged=samePortion(portion,baselinePortion);
+  selected?.dish?dishPortion(defaultLogAmount(selected)):newPortion(selected?defaultLogAmount(selected):100);
+ const unchanged=!dishEdited&&samePortion(portion,baselinePortion);
  const enteredGrams=editing&&unchanged?editing.grams:portionMass(portion,activeUnit,selected?.gramsPerMl);
- const dirtySelection=removed||Boolean(selected&&(!unchanged||
+ const dirtySelection=removed||dishEdited||Boolean(selected&&(!unchanged||
   meal!==(editing?.meal??mealParam??'Breakfast')||selectedDay!==(editing?.date??today)));
  const results=useMemo(()=>{
   if(mode==='barcode'){const found=barcodeAsked?catalog.barcode(barcode):null;return found?[found]:[];}
@@ -77,7 +78,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   return searchCatalogPages(catalog,query,filter==='Ingredients'?'food':null,Math.min(500,limit+1));
  },[barcode,barcodeAsked,filter,limit,mode,query,catalog,meal]);
  const shown=results.slice(0,limit);
- function choose(food:Food){if(closing.current||savePending.current)return;saveStamp.current=null;setSelected(food);setEditing(null);setPortion(newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
+ function choose(food:Food){if(closing.current||savePending.current)return;saveStamp.current=null;setSelected(food);setEditing(null);setDishEdited(false);setPortion(food.dish?dishPortion(defaultLogAmount(food)):newPortion(defaultLogAmount(food)));setMeal(mealParam??'Breakfast');
   setSelectedDay(today);setRemoved(false);setFormError('');setEditorOpen(true);}
  // Keep the original editor and draft mounted through native dismissal.
  function close(){if(closing.current)return;closing.current=true;setEditorOpen(false);}
@@ -85,7 +86,7 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
   if(!closing.current)return;
   closing.current=false;
   const destination=savedDestination.current;savedDestination.current=null;
-  saveStamp.current=null;setSelected(null);setEditing(null);setRemoved(false);setFormError('');
+  saveStamp.current=null;setSelected(null);setEditing(null);setDishEdited(false);setRemoved(false);setFormError('');
   if(destination)completeDiarySave(diary,router,destination,false);
  }
  function done(){savedDestination.current=selectedDay;close();}
@@ -100,7 +101,8 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
     if(editing)await commitDiaryDeletion([editing.id]);
     else {close();return;}
    }else if(editing){
-    const snapshot=applyLoggedPortion(editing,portion);
+    const snapshot=dishEdited?{...makeEntry(selected,n,meal,selectedDay,editing.id,editing.createdAt),
+     portion:portionSnapshot(portion)}:applyLoggedPortion(editing,portion);
     if(!snapshot)throw Error('Invalid portion');
     await updateEntry({...snapshot,meal,date:selectedDay});
    }else{
@@ -178,7 +180,11 @@ function FoodLogScreen({entryId,foodId,dayParam,mealParam}:{entryId?:string;food
      <View style={{gap:spacing.md}} pointerEvents={saving?'none':'auto'}>
       {selected&&<FoodDetailsContent food={selected} portion={portion} reference={defaultLogAmount(selected)}
        onPortionChange={setPortion} context={{day:selectedDay,meal,onDayChange:setSelectedDay,onMealChange:setMeal}}
-       original={editing??undefined} removed={removed} onRemove={()=>setRemoved(true)} amountTestID="serving-grams"/>}
+       original={dishEdited?undefined:editing??undefined}
+       onDishChange={selected.dish?dish=>{
+        const food=dishAsPortionedFood(selected,dish);
+        setSelected(food);setDishEdited(true);setPortion(value=>portionWithEditedMass(value,defaultLogAmount(food)));
+       }:undefined} removed={removed} onRemove={()=>setRemoved(true)} amountTestID="serving-grams"/>}
       {formError&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{formError}</Text>}
      </View>
   </FixedModal>

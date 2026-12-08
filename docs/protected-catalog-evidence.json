@@ -1,0 +1,16 @@
+{
+  "sourceSha256": "c01095871473a403eb00a0df8e9d857f1a79281dbf97a857cbc4a0e2e38a4259",
+  "records": 9473,
+  "barcodes": 3047,
+  "sharedProfiles": 277,
+  "plainBytes": 20077027,
+  "compressedBytes": 2716676,
+  "encryptedBytes": 2716784,
+  "encryptedSha256": "35c0b09de24ba31790da67c2b299115d7b58a86ea5236ecb68ca362d3e5d208e",
+  "queryCases": 843,
+  "detailCases": 9473,
+  "barcodeCases": 3047,
+  "signatureTamperRejected": true,
+  "byteExactRoundTrip": true,
+  "limitations": "Node source/component verification only; not integrated main; Swift/iOS runtime pending. Signing key ephemeral per bundled release; no online activation."
+}

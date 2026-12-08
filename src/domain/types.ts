@@ -1,3 +1,5 @@
+import type {DishRecipe,EditableDish} from './dishRecipe';
+
 export const nutrientKeys = [
   'calories','protein','carbohydrates','total_fat','fiber','total_sugars','added_sugars',
   'sugar_alcohols','net_carbs','saturated_fat','trans_fat','monounsaturated_fat',
@@ -24,6 +26,8 @@ export type Food = {
   /** Original creation instant, absent for legacy personal foods. */
   createdAt?: number;
   composition?: FoodCompositionItem[];
+  /** Verified reference dish contribution at the default logging amount. */
+  dish?: EditableDish; recipe?: DishRecipe;
 };
 export type Meal = 'Breakfast'|'Lunch'|'Dinner'|'Snack';
 export type LogEntry = { id: string; foodId: string; foodName: string; date: string; meal: Meal; grams: number; nutrients: Nutrients; createdAt: number;
@@ -33,6 +37,8 @@ export type LogEntry = { id: string; foodId: string; foodName: string; date: str
   servingGrams?: number;
   /** Optional immutable reference-portion snapshot for newly logged items. */
   referenceAmount?: number; composition?: FoodCompositionItem[];
+  /** Ingredient snapshot at the actual logged cooked weight, never a lookup. */
+  dish?: EditableDish;
   /** Chosen serving count and per-serving amount in measureUnit, not the USDA reference. */
   portion?: {serving:number;weight:number}; };
 export type Goal = 'lose'|'maintain'|'gain';

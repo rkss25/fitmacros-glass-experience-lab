@@ -1,5 +1,6 @@
 import { defaultLogAmount,resolveServingGrams } from './servingAmount';
 import {catalogSnapshot} from './catalogReference';
+import {calculateDish,dishAtWeight} from './dishRecipe';
 import {scaleComposition} from './personalLibrary';
 import {nutrientDisplayLabel} from './nutrientLabels';
 import { nutrientKeys, type Activity, type Food, type LogEntry, type Meal, type Nutrients, type Profile, type Targets, type WidgetMetric } from './types';
@@ -9,6 +10,7 @@ export function dateKey(date: Date = new Date()): string {
   return local.toISOString().slice(0,10);
 }
 export function makeNutrients(food: Food, grams: number): Nutrients {
+  if(food.dish)return calculateDish(dishAtWeight(food.dish,grams)).totals;
   const result = {} as Nutrients;
   for(const key of nutrientKeys) {
     const value = food.per100[key];
@@ -19,11 +21,13 @@ export function makeNutrients(food: Food, grams: number): Nutrients {
 }
 export function makeEntry(food: Food, grams: number, meal: Meal, day: string, id: string, createdAt: number): LogEntry {
   if (!Number.isFinite(grams) || grams <= 0 || grams > 5000) throw new Error('Serving must be between 1 and 5000 g');
+  const dish=food.dish?dishAtWeight(food.dish,grams):undefined;
   return {id,foodId:food.id,foodName:food.name,date:day,meal,grams,nutrients:makeNutrients(food,grams),createdAt,
     servingGrams:resolveServingGrams(food.quantityGrams??food.servingGrams),
     quantityGrams:food.quantityGrams,measureUnit:food.measureUnit??'g',
     gramsPerMl:food.gramsPerMl,referenceAmount:defaultLogAmount(food),...catalogSnapshot(food),
-    ...(food.composition?.length?{composition:scaleComposition(food.composition,1)}:{})};
+    ...(dish?{dish,composition:dish.ingredients.map(line=>({id:line.ingredientId,name:line.name,grams:line.grams}))}:
+     food.composition?.length?{composition:scaleComposition(food.composition,1)}:{})};
 }
 export function normalizeBarcode(value: string): string {
   return value.replace(/\D/g,'').replace(/^0(?=\d{12}$)/,'');

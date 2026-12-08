@@ -1,6 +1,9 @@
 import type {DemoState,Food,LogEntry} from './types';
+import type {WeightBasis} from './dishRecipe';
 export type CatalogKind='food'|'recipe'|'meal';
-export type CatalogFood=Food&{catalogKind?:CatalogKind;catalogVersion?:string};
+export type CatalogFood=Food&{catalogKind?:CatalogKind;catalogVersion?:string;resultQualifier?:string;ingredientReference?:{ingredientId:string;profileId:string;basis:WeightBasis}};
+export const catalogResultQualifier=(food:Food)=>(food as CatalogFood).resultQualifier;
+export const catalogResultLabel=(food:Food)=>[food.name,catalogResultQualifier(food)].filter(Boolean).join(', ');
 export const COLLIDING_ID='fitmacros-egg-raw';
 export const HISTORICAL_ID='legacy:'+COLLIDING_ID;
 export const referenceVersion=(value:Food|LogEntry)=>(value as {catalogVersion?:string}).catalogVersion;

@@ -8,7 +8,8 @@ import {defaultLogAmount,foodMeasureUnit,measuredToGrams} from '../domain/servin
 import {suggestedFoods} from '../domain/smartLog';
 import type {Food,NutrientKey} from '../domain/types';
 import {collectionAsFood,ingredientReferenceFoods,LibraryDependencyError,type LibraryCollection,type LibraryIngredient} from '../domain/personalLibrary';
-import {searchFoods} from '../domain/logic';
+import {searchFoods,makeNutrients} from '../domain/logic';
+import {FoodResultContent} from './FoodResultContent';
 import {FixedModal} from './ModalPresentation';
 import {Field} from './kit';
 import {MatteAction} from './MatteAction';
@@ -164,8 +165,7 @@ export function PersonalLibraryEditor({selection,visible,onDismissComplete,foods
      }}
      style={{minHeight:64,borderTopWidth:i>0?1:0,borderTopColor:colors.line,
       flexDirection:'row',alignItems:'center',gap:10}}>
-     <View style={{flex:1}}><Text style={{fontSize:14.5,fontWeight:'600',color:colors.ink}}>{food.name}</Text>
-      <Text numberOfLines={1} style={{fontSize:12,color:colors.muted}}>{food.subtitle}</Text></View>
+     <FoodResultContent presentation="choose" food={food} nutrients={makeNutrients(food,measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/>
      <Plus size={20} color={colors.accent}/>
     </MatteAction>)}
     {!results.length&&<Text style={{padding:16,color:colors.muted,textAlign:'center'}}>{type==='meal'?'No matching dishes or ingredients.':'No matching ingredients.'}</Text>}

@@ -3,6 +3,8 @@ import React,{useRef,useState} from 'react';
 import {Keyboard,Linking,Platform,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../data/demo';
 import {useCatalog} from '../data/catalogAccess';
+import {DishIngredientsPanel} from './DishIngredientsPanel';
+import type {EditableDish} from '../domain/dishRecipe';
 import {savedEntryCatalogId} from '../domain/catalogReference';
 import {foodNutrientGroups} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
@@ -28,7 +30,7 @@ const valueText=(amount:number|null|undefined,unit:string)=>amount==null||!Numbe
 type Context={day:string;meal:Meal;onDayChange:(day:string)=>void;onMealChange:(meal:Meal)=>void};
 export type ConfirmationItem={
  key:string;food:Food;portion:PortionDraft;reference:number;original?:LogEntry;
- onPortionChange:(portion:PortionDraft)=>void;onRemove:()=>void;
+ onPortionChange:(portion:PortionDraft)=>void;onRemove:()=>void;onDishChange?:(dish:EditableDish)=>void;
  favoriteId?:string;favorite?:{selected:boolean;onToggle:()=>void};amountTestID?:string;
 };
 
@@ -142,7 +144,7 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
         {id:'remove',title:'Remove',image:'trash',destructive:true,sectionStart:true,disabled:!canRemove,
          onPress:()=>{if(!canRemove)return;if(editing?.key===item.key)setEditing(null);item.onRemove();}}
        ]}><MoreActionLabel testID={'confirmation-more-'+item.key} label={'More actions for '+item.food.name}/></NativeActionMenu>}/>
-      {!!row.composition.length&&<Ingredients items={row.composition}/>}
+      {row.dish?<DishIngredientsPanel dish={row.dish} onChange={item.onDishChange}/>:!!row.composition.length&&<Ingredients items={row.composition}/>}
      </View>
     </ListContentRow>;
    })}
@@ -181,12 +183,12 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
 }
 
 /** Thin single-entry adapter: no separate summary/card implementation. */
-export function FoodDetailsContent({food,portion,reference,onPortionChange,context,favorite,summaryTestID,amountTestID,original,onRemove,removed=false}:{
+export function FoodDetailsContent({food,portion,reference,onPortionChange,context,favorite,summaryTestID,amountTestID,original,onRemove,onDishChange,removed=false}:{
  food:Food;portion:PortionDraft;reference:number;onPortionChange:(portion:PortionDraft)=>void;
  context?:Context;favorite?:ConfirmationItem['favorite'];summaryTestID?:string;amountTestID?:string;
- original?:LogEntry;onRemove:()=>void;removed?:boolean;
+ original?:LogEntry;onRemove:()=>void;onDishChange?:ConfirmationItem['onDishChange'];removed?:boolean;
 }){
- return <ConfirmationContent key={original?.id??food.id} items={removed?[]:[{key:original?.id??food.id,food,portion,reference,onPortionChange,favorite,amountTestID,original,onRemove}]}
+ return <ConfirmationContent key={original?.id??food.id} items={removed?[]:[{key:original?.id??food.id,food,portion,reference,onPortionChange,favorite,amountTestID,original,onRemove,onDishChange}]}
   context={removed?undefined:context} allowLastRemoval={!!original} summaryTestID={summaryTestID} removedMessage={original?'Entry will be removed when confirmed.':'No entries selected.'}/>;
 }
 

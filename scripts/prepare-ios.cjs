@@ -20,6 +20,9 @@ async function main() {
   if (!fs.existsSync(path.join(root, 'modules/fitmacros-camera-selector/package.json'))) {
     throw new Error('Local FitmacrosCameraSelector package manifest missing; native camera tab motion cannot be linked.');
   }
+  if (!fs.existsSync(path.join(root, 'modules/fitmacros-catalog/package.json'))) {
+    throw new Error('Local FitmacrosCatalog package manifest missing.');
+  }
   const resolved = JSON.parse(execFileSync('npx', [
     '--no-install', 'expo-modules-autolinking', 'resolve', '--platform', 'apple', '--json'
   ], { cwd: root, encoding: 'utf8' }));
@@ -28,6 +31,9 @@ async function main() {
   }
   if (!resolved.modules?.some((entry) => entry.modules?.some((module) => module.class === 'FitmacrosCameraSelectorModule'))) {
     throw new Error('FitmacrosCameraSelectorModule was not discovered by Expo autolinking. Verify modules/fitmacros-camera-selector/expo-module.config.json before installing pods.');
+  }
+  if (!resolved.modules?.some((entry) => entry.modules?.some((module) => module.class === 'FitmacrosCatalogModule'))) {
+    throw new Error('FitmacrosCatalogModule was not discovered by Expo autolinking.');
   }
   const backup = fs.mkdtempSync(path.join(os.homedir(), '.fitmacros-native-backup-'));
   // Protect native source, signing configuration and lockfile before running any mods.
@@ -48,6 +54,9 @@ async function main() {
   }
   if (!podLock.includes('  - ExpoHaptics (')) {
     throw new Error('CocoaPods did not link ExpoHaptics. Install the SDK-matched dependencies before preparing iOS.');
+  }
+  if (!podLock.includes('  - FitmacrosCatalog (')) {
+    throw new Error('CocoaPods did not link FitmacrosCatalog; protected offline catalog cannot open.');
   }
   const app = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8')).expo;
   const options = app.plugins.find((plugin) => Array.isArray(plugin) && plugin[0] === 'expo-build-properties')[1];
