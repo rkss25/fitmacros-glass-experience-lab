@@ -10,7 +10,9 @@ Pod::Spec.new do |s|
   s.swift_version = '5.9'
   s.static_framework = true
   s.dependency 'ExpoModulesCore'
-  s.frameworks = 'CryptoKit', 'Compression'
+  s.frameworks = 'CryptoKit'
+  # Compression is an SDK library, not a .framework bundle.
+  s.libraries = 'compression'
   s.source_files = '**/*.swift'
   s.resource_bundles = { 'FitmacrosCatalogResources' => ['Resources/catalog.bin'] }
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
