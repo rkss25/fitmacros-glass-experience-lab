@@ -1,37 +1,42 @@
 import {useSyncExternalStore} from 'react';
-import {Keyboard,Platform} from 'react-native';
+import {Keyboard,Platform,type KeyboardEvent} from 'react-native';
 
-/** One process-wide observation of native keyboard presentation. SwiftUI owns
- * viewport motion; this store supplies only the shared clearance state.
- * In particular, blur / keyboardWillHide must NOT select the resting gap:
- * the native keyboard still occupies the viewport until keyboardDidHide. */
-let presented=false;
-let transition:'settled'|'showing'|'hiding'='settled';
+/** SwiftUI moves the viewport; the shared dock targets its FINAL local
+ * geometry at WillShow/WillHide, in the same native animation transaction.
+ * DidShow/DidHide settle lifecycle only: they must not reposition the dock. */
+export type QuickSearchKeyboardPhase='hidden'|'showing'|'shown'|'hiding';
+let phase:QuickSearchKeyboardPhase='hidden';
 let subscriptions:ReturnType<typeof Keyboard.addListener>[]=[];
 const listeners=new Set<()=>void>();
-const snapshot=()=>presented;
-function publish(next:boolean){
- if(presented===next)return;
- presented=next;
+const snapshot=()=>phase;
+function publish(next:QuickSearchKeyboardPhase,event?:KeyboardEvent){
+ if(phase===next)return;
+ // Native keyboard duration/curve, never a guessed height or second travel.
+ // Only Will events schedule the animation, once for all consumers.
+ if(event)Keyboard.scheduleLayoutAnimation(event);
+ phase=next;
  listeners.forEach(notify=>notify());
 }
 function subscribe(notify:()=>void){
  listeners.add(notify);
  if(!subscriptions.length){
-  presented=Keyboard.isVisible();transition='settled';
+  phase=Keyboard.isVisible()?'shown':'hidden';
   subscriptions=[
    ...(Platform.OS==='ios'?[
-    Keyboard.addListener('keyboardWillShow',()=>{transition='showing';publish(true);}),
-    Keyboard.addListener('keyboardWillHide',()=>{transition='hiding';})
+    Keyboard.addListener('keyboardWillShow',event=>{
+     if(phase!=='shown'&&phase!=='showing')publish('showing',event);
+    }),
+    Keyboard.addListener('keyboardWillHide',event=>{
+     if(phase!=='hidden'&&phase!=='hiding')publish('hiding',event);
+    })
    ]:[]),
    Keyboard.addListener('keyboardDidShow',()=>{
-    if(transition==='hiding')return;
-    transition='settled';publish(true);
+    if(phase==='hiding')return;
+    publish('shown');
    }),
    Keyboard.addListener('keyboardDidHide',()=>{
-    // A superseding willShow means the keyboard is already returning.
-    if(transition==='showing')return;
-    transition='settled';publish(false);
+    if(phase==='showing')return;
+    publish('hidden');
    })
   ];
  }
@@ -42,6 +47,6 @@ function subscribe(notify:()=>void){
   }
  };
 }
-export function useQuickSearchKeyboardPresented(){
- return useSyncExternalStore(subscribe,snapshot,()=>false);
+export function useQuickSearchKeyboardPhase(){
+ return useSyncExternalStore(subscribe,snapshot,()=>'hidden' as const);
 }

@@ -114,7 +114,7 @@ test('shared dock separates physical resting clearance from compact keyboard cle
  assert.match(dock,/placement==='inline'\?\{paddingBottom:clearance\}:\{position:'absolute',left:0,right:0,zIndex:1,bottom:clearance\}/);
  assert.match(field,/onFocus=\{focus\} onBlur=\{blur\}/);
  assert.doesNotMatch(field,/setKeyboardFocused/);
- assert.match(field,/useQuickSearchKeyboardPresented\(\)/);
+ assert.match(field,/useQuickSearchKeyboardPhase\(\)/);
 });
 
 test('resting bottom equals both side gutters on standard iPhone safe areas',()=>{

@@ -5,37 +5,45 @@ import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 import {taskDockBottomClearance} from '../../src/ui/taskDockGeometry';
 
-test('both docks share native keyboard events, keep the gap during hide, and ignore interrupted transition completions',()=>{
+test('both docks target final geometry at native Will events and never reposition on Did events',()=>{
  const fileName='src/ui/quickSearchKeyboard.ts';
  const output=ts.transpileModule(readFileSync(fileName,'utf8'),{fileName,reportDiagnostics:true,
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
  assert.deepEqual(output.diagnostics?.filter(x=>x.category===ts.DiagnosticCategory.Error),[]);
- const handlers=new Map<string,()=>void>(),subscriptions:string[]=[];
- const cleanups:Array<()=>void>=[];let snapshot:()=>boolean=()=>false,notifications=0;
- const exports={} as {useQuickSearchKeyboardPresented:()=>boolean};
- const react={useSyncExternalStore:(subscribe:(notify:()=>void)=>()=>void,get:()=>boolean)=>{
+ const handlers=new Map<string,(event:unknown)=>void>(),subscriptions:string[]=[];
+ const animations:unknown[]=[];
+ const cleanups:Array<()=>void>=[];let snapshot:()=>string=()=>'hidden',notifications=0;
+ const exports={} as {useQuickSearchKeyboardPhase:()=>string};
+ const react={useSyncExternalStore:(subscribe:(notify:()=>void)=>()=>void,get:()=>string)=>{
   snapshot=get;cleanups.push(subscribe(()=>notifications++));return get();
  }};
- const keyboard={isVisible:()=>false,addListener:(event:string,callback:()=>void)=>{
+ const keyboard={isVisible:()=>false,scheduleLayoutAnimation:(event:unknown)=>animations.push(event),addListener:(event:string,callback:(event:unknown)=>void)=>{
   assert.equal(handlers.has(event),false,'one listener per process, not per dock');
   subscriptions.push(event);handlers.set(event,callback);
   return {remove:()=>handlers.delete(event)};
  }};
  runInNewContext(output.outputText,{exports,require:(name:string)=>
   name==='react'?react:{Keyboard:keyboard,Platform:{OS:'ios'}}},{filename:fileName});
- assert.equal(exports.useQuickSearchKeyboardPresented(),false);
- assert.equal(exports.useQuickSearchKeyboardPresented(),false);
+ assert.equal(exports.useQuickSearchKeyboardPhase(),'hidden');
+ assert.equal(exports.useQuickSearchKeyboardPhase(),'hidden');
  assert.equal(subscriptions.length,4);
- const emit=(name:string)=>{assert.ok(handlers.has(name));handlers.get(name)!();};
- const bottom=()=>taskDockBottomClearance(34,snapshot(),true);
- assert.equal(bottom(),17);emit('keyboardWillShow');assert.equal(bottom(),8);
+ const event={duration:250,easing:'keyboard'};
+ const emit=(name:string)=>{assert.ok(handlers.has(name));handlers.get(name)!(event);};
+ const bottom=()=>{const phase=snapshot();const presented=phase==='showing'||phase==='shown';
+  return taskDockBottomClearance(34,presented,presented);};
+ assert.equal(bottom(),29);emit('keyboardWillShow');assert.equal(bottom(),8);
+ assert.equal(snapshot(),'showing');assert.equal(animations.length,1);
+ emit('keyboardWillShow');assert.equal(animations.length,1,'duplicate Will event never reschedules');
  emit('keyboardDidShow');assert.equal(bottom(),8);
- emit('keyboardWillHide');assert.equal(bottom(),8,'focus/WillHide must not settle early');
+ emit('keyboardWillHide');assert.equal(bottom(),29,'target the final inset while native keyboard still travels');
+ assert.equal(snapshot(),'hiding');assert.equal(animations.length,2);
+ emit('keyboardDidShow');assert.equal(snapshot(),'hiding','stale show ignored');
  emit('keyboardWillShow');emit('keyboardDidHide');
  assert.equal(bottom(),8,'obsolete hide completion cannot flash the resting margin');
  emit('keyboardDidShow');emit('keyboardWillHide');
- assert.equal(bottom(),8);emit('keyboardDidHide');assert.equal(bottom(),17);
- assert.equal(notifications,4,'only actual presentation changes notify both consumers');
+ assert.equal(bottom(),29);emit('keyboardDidHide');assert.equal(bottom(),29,'no second reposition at completion');
+ assert.equal(animations.length,4);assert.ok(animations.every(e=>e===event),'use exact native duration and curve');
+ assert.equal(notifications,14,'seven phase changes notify both consumers');
  cleanups[0]!();assert.equal(handlers.size,4);
  cleanups[1]!();assert.equal(handlers.size,0);
 });
@@ -47,7 +55,7 @@ test('native input submits by blur, never invokes Ask; search hosts retain one n
  assert.match(input,/multiline submitBehavior="blurAndSubmit"/);
  assert.match(input,/returnKeyType="search"/);
  assert.match(quick,/onFocus=\{focus\} onBlur=\{blur\}/);
- assert.match(quick,/const active=enabled&&\(focused\|\|voice\.busy\|\|keyboardPresented\)/);
+ assert.match(quick,/const active=enabled&&\(voice\.busy\|\|keyboardPresented\|\|\(focused&&keyboardPhase!=='hiding'\)\)/);
  assert.match(quick,/const hasClose=sessionOpen\|\|hasText\|\|active/);
  assert.doesNotMatch(quick,/onSubmitEditing=|KeyboardAvoidingView|setTimeout|keyboardHeight/);
  assert.match(quick,/keyboardPresented=\{enabled&&keyboardPresented\}/);

@@ -8,7 +8,7 @@ import {MatteAction} from './MatteAction';
 import {SystemGlassAction} from './SystemGlassAction';
 import {BottomTaskDockTransition} from './BottomTaskDockTransition';
 import {useInlineSpeechSearch} from './useInlineSpeechSearch';
-import {useQuickSearchKeyboardPresented} from './quickSearchKeyboard';
+import {useQuickSearchKeyboardPhase} from './quickSearchKeyboard';
 import {useAppearance} from './appearance';
 import {colors,controlSizes,spacing} from './tokens';
 import {quickSearchCompactTextWidth,quickSearchComposerInset,quickSearchEditorMetrics,
@@ -56,15 +56,19 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
  const [composerWidth,setComposerWidth]=useState(0);
  const [measuredTrailing,setMeasuredTrailing]=useState<{key:string;width:number}|null>(null);
  const [geometry,setGeometry]=useState<ComposerGeometry>(compactGeometry);
- const keyboardPresented=useQuickSearchKeyboardPresented();
- const wasKeyboardPresented=useRef(keyboardPresented);
- // A keyboard can also be dismissed by the native host, independently of
- // TextInput blur. Only a settled hide ends keyboard-driven expansion.
+ const keyboardPhase=useQuickSearchKeyboardPhase();
+ const keyboardPresented=keyboardPhase==='showing'||keyboardPhase==='shown';
+ const priorKeyboardPhase=useRef(keyboardPhase);
+ // Suppress focus-driven geometry as soon as native dismissal starts.
+ // Clear the focus latch during the same transition; final hide only
+ // releases a remaining native first responder, not the dock geometry.
  useLayoutEffect(()=>{
-  const didHide=wasKeyboardPresented.current&&!keyboardPresented;
-  wasKeyboardPresented.current=keyboardPresented;
-  if(!enabled||didHide){setFocused(false);inputRef.current?.blur();}
- },[enabled,keyboardPresented]);
+  const prior=priorKeyboardPhase.current;
+  priorKeyboardPhase.current=keyboardPhase;
+  const didHide=keyboardPhase==='hidden'&&prior!=='hidden';
+  if(!enabled||keyboardPhase==='hiding'||didHide)setFocused(false);
+  if(!enabled||didHide)inputRef.current?.blur();
+ },[enabled,keyboardPhase]);
  const changeText=(text:string)=>{
   const next=mode==='search'?text.replace(/[\r\n]+/g,' '):text;
   if(!next.length)setGeometry(compactGeometry);
@@ -79,9 +83,9 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
  const hasText=value.length>0;
  const hasAsk=mode==='search-and-ask'&&!!value.trim();
  // Search content/page ownership is deliberately separate from dock geometry.
- // Keep the active gutter through native keyboard dismissal; settle to the
- // resting gutter after DidHide or the terminal speech phase, even with text.
- const active=enabled&&(focused||voice.busy||keyboardPresented);
+ // Target the resting gutter at WillHide, while SwiftUI is still moving
+ // the viewport. Voice can keep its active gutter independently.
+ const active=enabled&&(voice.busy||keyboardPresented||(focused&&keyboardPhase!=='hiding'));
  const hasClose=sessionOpen||hasText||active;
  const hasOuter=hasClose||mode==='search-and-ask';
  const trailingKey=String(fontScale)+':'+(voice.busy?'speech':hasAsk?'ask':hasText?'clear':'mic');

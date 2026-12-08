@@ -7,7 +7,8 @@ import {controlSizes} from './tokens';
  * displacement; this owner supplies only the same horizontal expansion and
  * bottom clearance for both surfaces. The fixed sheet overlays its scrolling
  * body; the native secondary-page VStack reserves an intrinsic footer instead.
- * Neither role adds glass, clipping, keyboard-height math or animation timers.
+ * Native keyboard Will events coordinate the target inset update; neither
+ * role adds glass, clipping, keyboard-height math or animation timers.
  */
 export function BottomTaskDockTransition({children,keyboardPresented=false,active=keyboardPresented,rootBottomInset,placement='overlay'}:{
  children:React.ReactNode;keyboardPresented?:boolean;active?:boolean;rootBottomInset:number;

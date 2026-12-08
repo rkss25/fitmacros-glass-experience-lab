@@ -30,7 +30,7 @@ const same=(a:unknown[],b:unknown[])=>a.length===b.length&&a.every((v,i)=>Object
 function mount(mode:Mode){
  const states:unknown[]=[],refs:Array<{current:unknown}>=[],memos:Array<{deps:unknown[];value:unknown}>=[],
   effects:Array<{deps:unknown[];cleanup?:()=>void}>=[];
- let si=0,ri=0,mi=0,ei=0,query='',phase:Phase='idle',sessionOpen=false,keyboard=false,
+ let si=0,ri=0,mi=0,ei=0,query='',phase:Phase='idle',sessionOpen=false,keyboardPhase:'hidden'|'showing'|'shown'|'hiding'='hidden',
   focused=false,enabled=true,dismissals=0,asks=0,scans=0,cancels=0,clearance=0;
  let transcript:(text:string)=>void=()=>{};
  let onNativeBlur:()=>void=()=>{};
@@ -75,7 +75,7 @@ function mount(mode:Mode){
   './MatteAction':{MatteAction:'MatteAction'},
   './BottomTaskDockTransition':{BottomTaskDockTransition:'BottomTaskDockTransition'},
   './tokens':tokens,'./taskDockGeometry':geometry,'./appearance':{useAppearance:()=>{}},
-  './quickSearchKeyboard':{useQuickSearchKeyboardPresented:()=>keyboard},
+  './quickSearchKeyboard':{useQuickSearchKeyboardPhase:()=>keyboardPhase},
   './useInlineSpeechSearch':{useInlineSpeechSearch:({onTranscript}:{onTranscript:(text:string)=>void})=>{
    transcript=onTranscript;
    return {phase,busy:phase!=='idle',bars:Array(25).fill(1),
@@ -133,7 +133,8 @@ function mount(mode:Mode){
  return {find,get,press,snapshot,layout,measureHandlers,apply,badge,query:()=>query,
   dismissals:()=>dismissals,asks:()=>asks,scans:()=>scans,cancels:()=>cancels,clearance:()=>clearance,
   focus:()=>{focused=true;get('query').props.onFocus();},focused:()=>focused,
-  blur:()=>{nativeInput.blur();},setKeyboard:(value:boolean)=>{keyboard=value;},
+  blur:()=>{nativeInput.blur();},setKeyboard:(value:boolean)=>{keyboardPhase=value?'shown':'hidden';},
+  willHide:()=>{keyboardPhase='hiding';},
   type:(text:string)=>get('query').props.onChangeText(text),
   recording:()=>{phase='recording';},end:(text:string)=>{phase='idle';if(text)transcript(text);},
   disable:()=>{enabled=false;},cancelFromParent:()=>imperative.current?.cancelSpeech()};
@@ -152,7 +153,8 @@ for(const mode of ['search','search-and-ask'] as const){
   field.type('apple');
   const inputRef=field.get('query').props.ref;
   assert.equal(!!field.find('food-quick-ask'),mode==='search-and-ask');
-  field.blur();assert.deepEqual(field.snapshot(),active,'blur must not change clearance before native didHide');
+  field.blur();assert.deepEqual(field.snapshot(),active,'blur alone must not change clearance before native WillHide');
+  field.willHide();assert.deepEqual(field.snapshot(),{...rest,width:279,slotWidth:48},'resting target participates in keyboard hide animation');
   field.setKeyboard(false);
   const populatedRest={...rest,width:279,slotWidth:48};
   assert.deepEqual(field.snapshot(),populatedRest,'resting width includes external Close');
@@ -236,8 +238,8 @@ for(const mode of ['search','search-and-ask'] as const){
   assert.equal(field.snapshot().bottom,29);assert.equal(field.snapshot().width,279);
   assert.equal(field.query(),'a long dictated phrase');assert.ok(field.find('quick-search-close'));
   field.focus();field.setKeyboard(true);field.snapshot();
-  field.setKeyboard(false);field.snapshot();
-  assert.equal(field.snapshot().active,false,'native hide without onBlur also settles');
+  field.willHide();assert.equal(field.snapshot().active,false,'native WillHide without onBlur targets resting geometry');
+  field.setKeyboard(false);assert.equal(field.snapshot().active,false,'DidHide cannot move the dock again');
   if(mode==='search'){field.type('rice\nchicken');assert.equal(field.query(),'rice chicken');}
   assert.equal(field.get('query').props.ref,ref);
  });
