@@ -46,3 +46,26 @@ try{initNavigation();}catch(error){console.error('Navigation initialization fail
 for(const track of document.querySelectorAll('[data-reel]'))try{initReel(track);}catch(error){console.error('Reel initialization failed',error);}
 for(const listing of document.querySelectorAll('[data-listing]'))initListing(listing).catch(error=>console.error('Listing initialization failed',error));
 if(!reduced.matches)document.documentElement.classList.add('enhanced');
+
+// Chapter choreography is progressive enhancement only. No hidden-by-default
+// content, no scroll hijacking, no endless motion or timers when offscreen.
+function initChapterMotion(){
+ if(reduced.matches||!('IntersectionObserver' in window)||!Element.prototype.animate)return;
+ const desktop=matchMedia('(min-width: 651px)');
+ const running=new Set();
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   if(reduced.matches||!desktop.matches||document.hidden)continue;
+   const animation=entry.target.animate([{transform:'translateY(24px)',opacity:.55},{transform:'translateY(0)',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.75,.25,1)'});
+   running.add(animation);animation.onfinish=animation.oncancel=()=>running.delete(animation);
+  }
+ },{threshold:.18});
+ for(const node of document.querySelectorAll('[data-visual-reveal]'))observer.observe(node);
+ const stop=()=>{for(const animation of running)animation.cancel();running.clear();};
+ reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
+ desktop.addEventListener('change',()=>{if(!desktop.matches)stop();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+}
+try{initChapterMotion();}catch(error){console.error('Chapter motion initialization failed',error);}

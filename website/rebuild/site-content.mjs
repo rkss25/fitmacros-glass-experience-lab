@@ -7951,3 +7951,7 @@ export const content = {
     "legalStatus": "existing web-service source retained; final approval outstanding"
   }
 };
+
+// Corrective visual direction: original photographic marketing asset, not product evidence.
+content.assets.push({"id":"ART-HOME-FOOD","kind":"marketing","section":"Home hero food photography","rights":"Original AI-generated marketing photography, December 9 2026; no competitor imagery","alt":"Grilled salmon, grains, avocado and vegetables on a deep blue table","file":"assets/product/home-food.webp","width":760,"height":760,"decodeEvidence":{"sha256":"9cfa5641d157f9c6145bdae415f2c6c57559ae186c643d50a3fb911d0ac0a9b5","width":760,"height":760,"decoder":"ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"},"variants":[{"file":"assets/product/home-food-380.webp","width":380,"height":380,"decodeEvidence":{"sha256":"d86b717f2689691d9a3a20cc13f204d4eaeb55fad24984d53d25fa2c6ee6b466","width":380,"height":380,"decoder":"ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"}}]});
+content.assetSlots.push({id:"ART-HOME-FOOD",kind:"marketing",section:"Home hero photography",status:"ready"});
