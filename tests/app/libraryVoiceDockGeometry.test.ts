@@ -134,7 +134,7 @@ function mount(mode:Mode){
   dismissals:()=>dismissals,asks:()=>asks,scans:()=>scans,cancels:()=>cancels,clearance:()=>clearance,
   focus:()=>{focused=true;get('query').props.onFocus();},focused:()=>focused,
   blur:()=>{nativeInput.blur();},setKeyboard:(value:boolean)=>{keyboardPhase=value?'shown':'hidden';},
-  willHide:()=>{keyboardPhase='hiding';},
+  willShow:()=>{keyboardPhase='showing';},willHide:()=>{keyboardPhase='hiding';},
   type:(text:string)=>get('query').props.onChangeText(text),
   recording:()=>{phase='recording';},end:(text:string)=>{phase='idle';if(text)transcript(text);},
   disable:()=>{enabled=false;},cancelFromParent:()=>imperative.current?.cancelSpeech()};
@@ -147,9 +147,11 @@ for(const mode of ['search','search-and-ask'] as const){
    slotWidth:mode==='search'?0:48,active:false,keyboard:false});
   assert.equal(!!field.find('quick-search-scan'),mode==='search-and-ask');
   if(mode==='search-and-ask'){field.press('quick-search-scan');assert.equal(field.scans(),1);}
-  field.focus();field.setKeyboard(true);
+  field.focus();
   const active={x:17,width:303,height:48,radius:24,bottom:8,slotWidth:48,active:true,keyboard:true};
-  assert.deepEqual(field.snapshot(),active);
+  assert.deepEqual(field.snapshot(),{...active,bottom:17,keyboard:false},'active width and Close appear immediately on focus');
+  field.willShow();assert.deepEqual(field.snapshot(),active,'8pt keyboard target at WillShow');
+  field.setKeyboard(true);assert.deepEqual(field.snapshot(),active,'DidShow never changes active geometry');
   field.type('apple');
   const inputRef=field.get('query').props.ref;
   assert.equal(!!field.find('food-quick-ask'),mode==='search-and-ask');
@@ -160,7 +162,8 @@ for(const mode of ['search','search-and-ask'] as const){
   assert.deepEqual(field.snapshot(),populatedRest,'resting width includes external Close');
   assert.ok(field.find('quick-search-close'));
   assert.equal(field.query(),'apple');assert.equal(field.asks(),0);
-  field.focus();field.setKeyboard(true);
+  field.focus();field.willShow();assert.deepEqual(field.snapshot(),active,'refocus restores active geometry with retained query');
+  field.setKeyboard(true);assert.deepEqual(field.snapshot(),active);
   const before=field.dismissals();
   field.press('quick-search-clear-text');assert.equal(field.query(),'');assert.equal(field.dismissals(),before);
   assert.equal(field.focused(),true);assert.equal(field.get('query').props.ref,inputRef);
@@ -199,9 +202,10 @@ for(const mode of ['search','search-and-ask'] as const){
    }
    assert.deepEqual(field.snapshot(),settled);
   }
-  field.focus();field.setKeyboard(true);field.press('quick-search-mic');
+  field.focus();field.willShow();field.setKeyboard(true);field.press('quick-search-mic');
   assert.equal(field.focused(),false);assert.equal(field.snapshot().bottom,8);
-  field.setKeyboard(false);assert.equal(field.snapshot().bottom,17);
+  field.willHide();assert.deepEqual(field.snapshot(),active,'voice keeps active width while keyboard is dismissed');
+  field.setKeyboard(false);assert.deepEqual(field.snapshot(),active,'DidHide cannot change active voice geometry');
   field.cancelFromParent();field.disable();assert.equal(field.get('query').props.editable,false);
  });
 
@@ -230,9 +234,14 @@ for(const mode of ['search','search-and-ask'] as const){
   assert.equal(field.get('query').props.style.height,56);assert.equal(field.asks(),0);
   assert.ok(field.find('quick-search-close'));
   assert.equal(field.snapshot().width,279);
-  field.focus();field.setKeyboard(true);field.layout(303,mode==='search'?44:116);
+  field.focus();field.willShow();field.layout(303,mode==='search'?44:116);
   field.apply(field.measureHandlers(),3,2);
-  field.blur();field.setKeyboard(false);field.layout(279,mode==='search'?44:116);
+  assert.equal(field.get('query').props.style.height,56,'opening preserves expanded editor');
+  assert.equal(field.snapshot().bottom,8);assert.equal(field.snapshot().width,303);
+  field.setKeyboard(true);assert.equal(field.get('query').props.style.height,56);
+  field.blur();field.willHide();field.layout(279,mode==='search'?44:116);
+  assert.equal(field.snapshot().bottom,29);assert.equal(field.snapshot().width,279);
+  field.setKeyboard(false);
   field.apply(field.measureHandlers(),4,3);
   assert.equal(field.get('query').props.style.height,82,'long text stays expanded at narrower resting width');
   assert.equal(field.snapshot().bottom,29);assert.equal(field.snapshot().width,279);

@@ -5,7 +5,7 @@ import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 import {taskDockBottomClearance} from '../../src/ui/taskDockGeometry';
 
-test('both docks target final geometry at native Will events and never reposition on Did events',()=>{
+test('native opening preserves active layout; only WillHide schedules the resting correction',()=>{
  const fileName='src/ui/quickSearchKeyboard.ts';
  const output=ts.transpileModule(readFileSync(fileName,'utf8'),{fileName,reportDiagnostics:true,
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}});
@@ -32,17 +32,18 @@ test('both docks target final geometry at native Will events and never repositio
  const bottom=()=>{const phase=snapshot();const presented=phase==='showing'||phase==='shown';
   return taskDockBottomClearance(34,presented,presented);};
  assert.equal(bottom(),29);emit('keyboardWillShow');assert.equal(bottom(),8);
- assert.equal(snapshot(),'showing');assert.equal(animations.length,1);
- emit('keyboardWillShow');assert.equal(animations.length,1,'duplicate Will event never reschedules');
+ assert.equal(snapshot(),'showing');assert.equal(animations.length,0,'opening must not globally animate active layout');
+ emit('keyboardWillShow');assert.equal(animations.length,0,'duplicate WillShow never schedules');
  emit('keyboardDidShow');assert.equal(bottom(),8);
  emit('keyboardWillHide');assert.equal(bottom(),29,'target the final inset while native keyboard still travels');
- assert.equal(snapshot(),'hiding');assert.equal(animations.length,2);
+ assert.equal(snapshot(),'hiding');assert.equal(animations.length,1);
+ emit('keyboardWillHide');assert.equal(animations.length,1,'duplicate WillHide never reschedules');
  emit('keyboardDidShow');assert.equal(snapshot(),'hiding','stale show ignored');
- emit('keyboardWillShow');emit('keyboardDidHide');
- assert.equal(bottom(),8,'obsolete hide completion cannot flash the resting margin');
+ emit('keyboardWillShow');assert.equal(animations.length,1,'reopening stays native');
+ emit('keyboardDidHide');assert.equal(bottom(),8,'obsolete hide completion cannot flash the resting margin');
  emit('keyboardDidShow');emit('keyboardWillHide');
  assert.equal(bottom(),29);emit('keyboardDidHide');assert.equal(bottom(),29,'no second reposition at completion');
- assert.equal(animations.length,4);assert.ok(animations.every(e=>e===event),'use exact native duration and curve');
+ assert.equal(animations.length,2);assert.ok(animations.every(e=>e===event),'only actual WillHide events schedule with native duration and curve');
  assert.equal(notifications,14,'seven phase changes notify both consumers');
  cleanups[0]!();assert.equal(handlers.size,4);
  cleanups[1]!();assert.equal(handlers.size,0);
