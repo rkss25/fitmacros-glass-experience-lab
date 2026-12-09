@@ -1,0 +1,7 @@
+// Local-only validation server. The P10 hosting configuration must reproduce 404/noindex semantics.
+import {createServer} from 'node:http';
+import {readFile,stat,realpath} from 'node:fs/promises';
+import {resolve,join,extname,sep} from 'node:path';
+const root=await realpath(resolve(process.argv[2]??'dist')),port=Number(process.argv[3]??4173);
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.webp':'image/webp','.txt':'text/plain; charset=utf-8','.xml':'application/xml'};
+createServer(async(req,res)=>{let file,status=200;try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const candidate=resolve(root,'.'+pathname);if(candidate!==root&&!candidate.startsWith(root+sep))throw new Error('Outside root');file=(await stat(candidate)).isDirectory()?join(candidate,'index.html'):candidate;file=await realpath(file);if(!file.startsWith(root+sep))throw new Error('Outside root');await stat(file);}catch{status=404;file=join(root,'404.html');}try{const bytes=await readFile(file);res.writeHead(status,{'Content-Type':mime[extname(file)]??'application/octet-stream','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:bytes);}catch{res.writeHead(500);res.end('Server error');}}).listen(port,'127.0.0.1',()=>console.log('Local website validation on port '+port));

@@ -1,0 +1,28 @@
+[
+  {
+    "family": "Work Sans",
+    "file": "assets/fonts/work-sans.woff2",
+    "licenseFile": "assets/fonts/work-sans-ofl.txt",
+    "weight": "100 900",
+    "style": "normal",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/worksans",
+    "sha256": "17884c07cd8202efe757fa1b0741fa65e21cc4bc4060bc5f7aa3342c31925614",
+    "upstreamFontBlobSha1": "588dc07e6904ba80deeefb88ecc41d139d56ebfb",
+    "upstreamLicenseBlobSha1": "d3a046cf574819c79d216914d71d987d6a2be34b",
+    "conversion": "FontTools variable WOFF2 subset of verified source TTF, Latin plus punctuation; original license retained."
+  },
+  {
+    "family": "Manrope",
+    "file": "assets/fonts/manrope.woff2",
+    "licenseFile": "assets/fonts/manrope-ofl.txt",
+    "weight": "200 800",
+    "style": "normal",
+    "license": "SIL Open Font License 1.1",
+    "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+    "sha256": "6fccee8721c35a24e7f129fa1f6dcd5d638a7921b927fdfdc2a93884d278e5ed",
+    "upstreamFontBlobSha1": "75274da58537d6123b14f2cd0c355ad4681fc2b3",
+    "upstreamLicenseBlobSha1": "e271172a9ed0cddc895aabb6509f1c7d880b492d",
+    "conversion": "FontTools variable WOFF2 subset of verified source TTF, Latin plus punctuation; original license retained."
+  }
+]

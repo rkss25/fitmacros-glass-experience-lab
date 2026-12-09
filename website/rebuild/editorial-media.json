@@ -1,0 +1,466 @@
+[
+  {
+    "id": "ART-01",
+    "kind": "editorial",
+    "section": "Energy expenditure",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Energy estimate components shown in a ring",
+    "file": "assets/editorial/art-01.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "b782ce83d48b7f9938052625888f81d54b0371dc15e65d665458bbd0bb5ac1a8",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-01-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "2c41c98c01fd30db36907c1477175c9e15c4eb61f76a3f953d8c0ccc7e01cf97",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-02",
+    "kind": "editorial",
+    "section": "Daily protein",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Protein portions on an illustrated plate",
+    "file": "assets/editorial/art-02.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "d6c95f45f704a2d07bbf2c5287e5eec71b491ffe1ca172a6cc7494610362fb8a",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-02-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "8e94c37952628b41893c2590a59e9beebd1706374cc673e5c4d75990464d79dd",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-03",
+    "kind": "editorial",
+    "section": "Choose a phase",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Three illustrative cut, maintain and build paths",
+    "file": "assets/editorial/art-03.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "a00227fc4f3d3e088e63391259a8eee570adbd528502ff14e9d6ec7f68380ead",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-03-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "46e855f14d93465931b3a519600846cbb6fc6bd81823daef15aa61f38db02364",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-04",
+    "kind": "editorial",
+    "section": "Keep showing up",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Three weeks on a tracking calendar",
+    "file": "assets/editorial/art-04.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "e4684e8caf267bd73b04cee84aff6962f8bb915eb4d8a4975a1cc99cbf55224b",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-04-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "bfe941ecaea2588a052a1631a32efa8ae722fe2c4ffabfd7bbccb426dbdb6e73",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-05",
+    "kind": "editorial",
+    "section": "Meal prep",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Three meal prep containers",
+    "file": "assets/editorial/art-05.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "1753cc4bbca10037644bb44bd674d78cc8e82f2eef412a6c6d1e245228665922",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-05-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "81c5b22ad270617b387e7e98c2f3ae5e793d5224881eabf6fc5b46050cf92d79",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-06",
+    "kind": "editorial",
+    "section": "Hold or adjust",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Two paths after evidence review",
+    "file": "assets/editorial/art-06.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "5c858fbd62c502286314b70954f14ae8fd50c48c03b3cd4d7edfdf72578eba10",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-06-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "b222eac70f640682f6d3e95e24e12a752c75b5439a0d697c6fd65c8b90d905fe",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-07",
+    "kind": "editorial",
+    "section": "Plan and execution",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Target and recorded intake traces",
+    "file": "assets/editorial/art-07.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "60d7748d58aefb225c3d1cdfee6307223d88de9e772807e3be3bd80517f6a64e",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-07-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "8a92b86d20461acaf54b423d94224352947c0f42ff1e922242f5175de047d8f9",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-08",
+    "kind": "editorial",
+    "section": "Missing is unknown",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Calendar with missing observations",
+    "file": "assets/editorial/art-08.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "f5657a63e783f6c9f9c423f1de3eebc9e412b8be493b2d731473b13d025e52b1",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-08-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "e7861f18e124594b03411e0853a50942bf532aa17c12c47fd51a1d19bd76455a",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-09",
+    "kind": "editorial",
+    "section": "Read the trend",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Noisy observations and a trend line",
+    "file": "assets/editorial/art-09.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "7c8a652c936ab6e1fb6ffcba55ff36a72ea3186dacf8d5523c73f1921bac2d56",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-09-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "199a9bea55212a65675aa2020b1f17b9e6d8a2365716023b751d5cfa7b3c98eb",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-10",
+    "kind": "editorial",
+    "section": "Manual or calculator",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Two adjacent planning input cards",
+    "file": "assets/editorial/art-10.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "57af95a24f71e35523b17f23ac9176f691646eae00e92cd5fa077ce4a462eac3",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-10-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "6a40727be31a11bc5fc5d971971d7b05683e9f12d153cfe22a13d4bacf7050ed",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-11",
+    "kind": "editorial",
+    "section": "Observed energy needs",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Highlighted observation window",
+    "file": "assets/editorial/art-11.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "552556cd81515faf0cd38f3f996c81d3712272eee955dd42ebd8f429f41ede8e",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-11-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "604ea6336fcc0414d698177798192676a1c035358bff51009a303070c1dd6604",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-12",
+    "kind": "editorial",
+    "section": "Historical context",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Two periods with different target lines",
+    "file": "assets/editorial/art-12.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "33dd9b6070326077c870e79f16b51347e8fc8f75a06f3d91848b105b963b621e",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-12-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "182d3d3cc725f5b86f3a8b732349acaeb577a42a28b717502d9cc13c194f147c",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-13",
+    "kind": "editorial",
+    "section": "Separate the signals",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Variable observations against a trend",
+    "file": "assets/editorial/art-13.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "422b043e08fc348427e9ff0b3373fafb0f1660b167c9db6545bbcf7355cd50ae",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-13-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "d5667fe4580cc3f02be23961f627f8e88cf52c72ca8c5c5944dd1e33035b5c10",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-14",
+    "kind": "editorial",
+    "section": "Macro balance",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Illustrative nutrient sectors on a plate",
+    "file": "assets/editorial/art-14.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "56baa30affca79133b0fee479045420e0d86d2b50a8968ecffeb12811b2f086c",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-14-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "9e709094119f98ee76eb45a26ed1c850fda8aaffff3ced56243b7d2985dc271c",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-15",
+    "kind": "editorial",
+    "section": "Modular meals",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Ingredients arranged into meal combinations",
+    "file": "assets/editorial/art-15.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "dce04634b0751fd0f148c18ef72d45ec7a0a8596a57bac5ff3cfcbc886ce792b",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-15-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "e57122941760a00c4363c239f22dce37295d85aadbf5ae88a92519303996ea38",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-16",
+    "kind": "editorial",
+    "section": "Thirty-day review",
+    "rights": "Original fitmacros editorial illustration; no third-party imagery",
+    "alt": "Thirty-day calendar and summary chart",
+    "file": "assets/editorial/art-16.webp",
+    "width": 1200,
+    "height": 760,
+    "decodeEvidence": {
+      "sha256": "0159d2cb2ec97d7f4e88eb9804de783f712dbe0d8a5dd15c79c786dd7fe4d069",
+      "width": 1200,
+      "height": 760,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "variants": [
+      {
+        "file": "assets/editorial/art-16-600.webp",
+        "width": 600,
+        "height": 380,
+        "decodeEvidence": {
+          "sha256": "24083ccaa8824c1e111acf8f6c0a7f157f996cf92d2f5b9180de89c0810f176f",
+          "width": 600,
+          "height": 380,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  }
+]

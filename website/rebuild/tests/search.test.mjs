@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rankSearch,normalize} from '../search.mjs';
+const r=(slug,title,extra={})=>({slug,title,status:'ready',category:'nutrition',description:'',publishedAt:'2026-08-24',...extra});
+const records=[r('a','Calorie target',{aliases:['energy goal'],description:'protein intake'}),r('b','Café Protein',{aliases:['calorie target'],headings:['daily energy']}),r('c','Protein planning',{description:'calorie target',publishedAt:'2026-09-01'}),r('d','Other',{description:'calorie target',status:'planned'}),r('e','Daily energy',{category:'logging',aliases:['protein plan']})];
+const ids=(q,opts={})=>rankSearch(records,{query:q,...opts}).map(x=>x.slug);
+test('diacritics punctuation case whitespace',()=>{assert.equal(normalize('  CAFÉ—Protein!! '),'cafe protein');assert.deepEqual(ids('cafe protein'),['b'])});
+test('exact title then alias then best field',()=>assert.deepEqual(ids('calorie target'),['a','b','c']));
+test('AND across fields, repeated tokens, prefix not interior',()=>{assert.deepEqual(ids('daily cafe'),['b']);assert.deepEqual(ids('cal cal target'),ids('cal target'));assert.deepEqual(ids('rotein'),[]);assert.ok(ids('prot').includes('b'))});
+test('category exact before ranking, excludes unpublished',()=>{assert.deepEqual(ids('protein',{category:'logging'}),['e']);assert.deepEqual(ids('protein',{category:'LOGGING'}),[]);assert.ok(!ids('').includes('d'))});
+test('article ties use date then slug; support ties title then slug',()=>{assert.deepEqual(ids(''),['c','a','b','e']);assert.deepEqual(ids('',{kind:'support'}),['b','a','e','c'])});
+test('best field score not cumulative and prefix half',()=>{const x=[r('x','Protein'),r('y','Other',{aliases:['protein'],description:'protein',headings:['protein']}),r('z','Proteins')];assert.deepEqual(rankSearch(x,{query:'protein'}).map(v=>v.slug),['x','y','z'])});

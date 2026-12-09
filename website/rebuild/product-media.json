@@ -1,0 +1,370 @@
+[
+  {
+    "id": "CAP-01",
+    "kind": "mockup",
+    "section": "Home hero",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Logs screen with daily goal rings and an empty Lunch section.",
+    "file": "assets/product/cap-01.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "ed9c7802526b98e4d9e792ba67deee5aa5e32b130220b2b5bf73bede74db6144",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-01-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "91231cbe7b6358a99309f55a6283cd7a01cc9177af47ad4a4e484d5859cc08a4",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-02",
+    "kind": "mockup",
+    "section": "Food logging search",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Log Food search with All, Recents and Favorites and synthetic rice results.",
+    "file": "assets/product/cap-02.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "6ecf26b7df25e7bb6de645a2e91bc893d9d760366aae9da77e2c999c6838c689",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-02-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "7f9a429772691fc46daa2829d2a4424ec26d45cedc570f0e2dd726c56788dc06",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-03",
+    "kind": "mockup",
+    "section": "Food logging confirmation",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Confirm Food with 150 grams of cooked rice, totals, date and Lunch category.",
+    "file": "assets/product/cap-03.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "bb1b6ebd10ad211085884961fd9659d9b3189b569a98c434ec2b28e3f097afe1",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-03-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "daef5ee1a08b517ffddf1ebe3c7600014ea27dab3f7ac67c807f4c091835316e",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-04",
+    "kind": "mockup",
+    "section": "Food logging result",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Logs showing the same cooked rice saved to Lunch.",
+    "file": "assets/product/cap-04.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "390ebb78ac5f481e832bb8fb07cbac8b33d3e91c4d863a399d12c517f73f50a5",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-04-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "8be5e76cdab455c55daa4a6e04dbde9e8cc6504e5ebadd1994958b4b58f4ff33",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-05",
+    "kind": "mockup",
+    "section": "Nutrition & Insights",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Insights weekly nutrient cards with synthetic averages.",
+    "file": "assets/product/cap-05.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "0f519ceba648c4be2eba55ad1dc86599c99a9768ce83c22fc15d6618d7fdbefa",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-05-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "da81290f79c0b58957837e216b9930176295892f17c416a44b40a5eff7effc91",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-06",
+    "kind": "mockup",
+    "section": "Nutrition weekly trend",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Insights weekly bars and calorie average.",
+    "file": "assets/product/cap-06.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "9bbe951601fefe4f7a689f4b1a442d2924cba4b577b6b813c172ae8527419035",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-06-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "17e67faf5a0aea2e5512bb7c99860b9010be072392b03a1c2efc65d30520764f",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-07",
+    "kind": "mockup",
+    "section": "Unknown nutrient data",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Insights with not-reported values and neutral unknown-day markers.",
+    "file": "assets/product/cap-07.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "d8b7c57cb07226a36a16b51434e94168a1b68de56d1876ba666f0780e5e80ce4",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-07-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "3a0e3dfaddd77dbde8acd9a31f9227b1c18874603e235ef4e46faf1de5273099",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-08",
+    "kind": "mockup",
+    "section": "Food library search",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated personal Ingredients category search showing synthetic rice records.",
+    "file": "assets/product/cap-08.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "d2497ba7fc455a0bb76454d1bdd7d4dd88c1b726ca80714feb4746f6f5d89bc8",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-08-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "2e5d1fc94d87cb0baec83f926fee71f5734857dad08d7e78b190bf2edea08bc5",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-09",
+    "kind": "mockup",
+    "section": "Dish ingredients",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Edit Dish showing chicken and rice ingredient weights.",
+    "file": "assets/product/cap-09.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "99d67f9d4d660353e600706356a9ed7b63ed30a6fb3b890f9514a7a5841c2bd6",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-09-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "ea2fd5b00336890857b2dadd217bf576e3022991dd3d09bda6e9040633c668e5",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "CAP-10",
+    "kind": "mockup",
+    "section": "Dish nutrition",
+    "rights": "Original static website illustration; synthetic data, no native capture or external catalog export",
+    "alt": "Illustrated Edit Dish showing derived nutrition for the 250 gram synthetic dish.",
+    "file": "assets/product/cap-10.webp",
+    "width": 780,
+    "height": 1520,
+    "decodeEvidence": {
+      "sha256": "0f585d2d1506266dc70b57685c016e90a646f2401bc1b02fccd3b06af7c3f5f1",
+      "width": 780,
+      "height": 1520,
+      "decoder": "Pillow actual WebP decode"
+    },
+    "platform": "ios",
+    "sourceRevision": "350765179cdf547f05278cd12f818d02dd2646c0",
+    "sourceState": "Source-informed illustrative draft, not native runtime evidence",
+    "variants": [
+      {
+        "file": "assets/product/cap-10-390.webp",
+        "width": 390,
+        "height": 760,
+        "decodeEvidence": {
+          "sha256": "d8298986e848dc2c3723b1d550bb07275f94ba1cab5503261189dee469929f51",
+          "width": 390,
+          "height": 760,
+          "decoder": "Pillow actual WebP decode"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ART-AUTO",
+    "kind": "decorative",
+    "section": "Auto-Log planned scope",
+    "rights": "Original website-only abstract illustration; no platform mark or app screen",
+    "alt": "Abstract cycle illustration for a planned feature; not an app screen.",
+    "file": "assets/product/art-auto.webp",
+    "width": 1200,
+    "height": 800,
+    "decodeEvidence": {
+      "sha256": "033bf01074806429c2a38602271dd7e790d2a3fdd02bc19fce9838a9cd45fb52",
+      "width": 1200,
+      "height": 800,
+      "decoder": "Pillow actual WebP decode"
+    }
+  },
+  {
+    "id": "ART-APPLE",
+    "kind": "decorative",
+    "section": "Apple Health planned scope",
+    "rights": "Original website-only abstract illustration; no platform mark or app screen",
+    "alt": "Abstract orbit illustration for a planned feature; not an app screen.",
+    "file": "assets/product/art-apple.webp",
+    "width": 1200,
+    "height": 800,
+    "decodeEvidence": {
+      "sha256": "60f5fbb02c3a1184e0654c18f2fe864a975187022dc15c78673f808c2c5be3df",
+      "width": 1200,
+      "height": 800,
+      "decoder": "Pillow actual WebP decode"
+    }
+  },
+  {
+    "id": "ART-CONNECT",
+    "kind": "decorative",
+    "section": "Health Connect planned scope",
+    "rights": "Original website-only abstract illustration; no platform mark or app screen",
+    "alt": "Abstract overlap illustration for a planned feature; not an app screen.",
+    "file": "assets/product/art-connect.webp",
+    "width": 1200,
+    "height": 800,
+    "decodeEvidence": {
+      "sha256": "08c37092d0924fa9eb7bbf6c397c51a89d24ff3d1da77027c33addcd2fb97668",
+      "width": 1200,
+      "height": 800,
+      "decoder": "Pillow actual WebP decode"
+    }
+  }
+]
