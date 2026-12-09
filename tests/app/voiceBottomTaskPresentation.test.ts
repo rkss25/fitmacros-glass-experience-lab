@@ -13,7 +13,7 @@ test('voice is an inline composer state, not a modal or a second native text inp
  assert.match(quick,/testID="quick-search-waveform"/);
  assert.match(quick,/'Starting…':'Transcribing'/);
  assert.match(quick,/\{hasClose\?<SystemGlassAction/);
- assert.match(quick,/voice.cancel\(\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\)/);
+ assert.match(quick,/voice.cancel\(\);setFocused\(false\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\)/);
  assert.match(log,/<QuickSearch ref=\{quickSearch\} mode="search-and-ask" placement="overlay"/);
  assert.match(library,/<QuickSearch ref=\{quickSearch\} mode="search" placement="inline"/);
  assert.match(log,/onAsk=\{interpret\}/);

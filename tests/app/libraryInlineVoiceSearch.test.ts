@@ -19,7 +19,7 @@ test('both modes use one persistent native editor and the same four inline speec
  assert.match(quick,/<ActivityIndicator /);
  assert.match(quick,/testID="quick-search-clear-text" onPress=\{\(\)=>changeText\(''\)\}/);
  assert.match(quick,/onTranscript:changeText/);
- assert.match(quick,/activate\(\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\);voice.begin\(\)/);
+ assert.match(quick,/activate\(\);setFocused\(false\);inputRef.current\?\.blur\(\);Keyboard.dismiss\(\);voice.begin\(\)/);
  assert.match(quick,/\{hasClose\?<SystemGlassAction size=\{controlSizes.confirmation\} label="Close search"/);
  assert.match(quick,/<InnerAction label="Cancel recording"/);
  assert.match(quick,/<InnerAction label="Clear search text"/);
@@ -32,10 +32,13 @@ test('both modes use one persistent native editor and the same four inline speec
  assert.match(voice,/useNativeDriver:true/);
  assert.match(voice,/set\('transcribing'\);finish\(\)/);
  assert.match(voice,/if\(text\)callback.current\(text\)/);
- assert.match(voice,/generation.current\+\+;stop\(\)/);
+ assert.match(voice,/generation.current\+\+;clearPresentation\(\);stop\(\)/);
  assert.match(voice,/useFocusEffect/);
  assert.match(voice,/onInterrupted/);
- assert.doesNotMatch(voice,/setTimeout|setInterval|Math.random|ExpoSpeechRecognitionModule|libraryInterpret/);
+ assert.match(voice,/minimumTranscribingMs=600/);
+ assert.match(voice,/presentationTimer\.current=setTimeout\(deliver,remaining\)/);
+ assert.match(voice,/clearTimeout\(presentationTimer\.current\)/);
+ assert.doesNotMatch(voice,/setInterval|Math.random|ExpoSpeechRecognitionModule|libraryInterpret/);
 });
 
 test('Plus preserves detached native Search-role presentation and automatic activation',()=>{

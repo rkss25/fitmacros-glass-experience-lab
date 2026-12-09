@@ -83,10 +83,11 @@ export const QuickSearch=forwardRef<QuickSearchHandle,Props>(function QuickSearc
  const hasText=value.length>0;
  const hasAsk=mode==='search-and-ask'&&!!value.trim();
  // Search content/page ownership is deliberately separate from dock geometry.
- // Target the resting gutter at WillHide, while SwiftUI is still moving
- // the viewport. Voice can keep its active gutter independently.
- const active=enabled&&(voice.busy||keyboardPresented||(focused&&keyboardPhase!=='hiding'));
- const hasClose=sessionOpen||hasText||active;
+ // Only typing uses the wider gutter. Voice keeps the resting group
+ // width and bottom position; a visible keyboard retains its existing
+ // geometry until WillHide targets the resting bounds.
+ const active=enabled&&(keyboardPresented||(!voice.busy&&focused&&keyboardPhase!=='hiding'));
+ const hasClose=sessionOpen||hasText||active||voice.busy;
  const hasOuter=hasClose||mode==='search-and-ask';
  const trailingKey=String(fontScale)+':'+(voice.busy?'speech':hasAsk?'ask':hasText?'clear':'mic');
  // Before the trailing row's first measurement, reserve both actual hitboxes

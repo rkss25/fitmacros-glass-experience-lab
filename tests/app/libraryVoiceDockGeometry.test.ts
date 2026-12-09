@@ -176,18 +176,18 @@ for(const mode of ['search','search-and-ask'] as const){
 
  test(mode+' voice activation, cancel/stop/loader/clear, explicit Ask and repeated sessions',()=>{
   const field=mount(mode);const inputRef=field.get('query').props.ref;
-  const active={x:17,width:303,height:48,radius:24,bottom:17,slotWidth:48,active:true,keyboard:false};
-  const settled={...active,x:29,width:279,bottom:29,active:false};
+  const settled={x:29,width:279,height:48,radius:24,bottom:29,slotWidth:48,active:false,keyboard:false};
   for(let run=0;run<3;run++){
-   field.press('quick-search-mic');assert.deepEqual(field.snapshot(),active);
+   field.press('quick-search-mic');assert.deepEqual(field.snapshot(),settled,'voice uses resting group bounds');
    const cancel=field.badge('quick-search-voice-cancel');
    assert.ok(field.find('quick-search-close'));assert.equal(field.get('query').props.editable,false);
    assert.equal(field.get('query').props.ref,inputRef);
    field.recording();assert.ok(field.find('quick-search-waveform'));
-   assert.deepEqual(field.snapshot(),active);
+   assert.deepEqual(field.snapshot(),settled,'recording must not expand or descend');
    field.press('quick-search-voice-stop');
    assert.equal(field.get('quick-search-voice-stop').props.disabled,true);
    assert.ok(field.find('quick-search-voice-content'));assert.ok(field.find('quick-search-close'));
+   assert.deepEqual(field.snapshot(),settled,'transcription retains resting geometry');
    if(run===0){field.press('quick-search-voice-cancel');assert.equal(field.query(),'');}
    else if(run===1){
     field.end('chicken breast');assert.equal(field.query(),'chicken breast');assert.equal(field.asks(),0);
@@ -204,8 +204,8 @@ for(const mode of ['search','search-and-ask'] as const){
   }
   field.focus();field.willShow();field.setKeyboard(true);field.press('quick-search-mic');
   assert.equal(field.focused(),false);assert.equal(field.snapshot().bottom,8);
-  field.willHide();assert.deepEqual(field.snapshot(),active,'voice keeps active width while keyboard is dismissed');
-  field.setKeyboard(false);assert.deepEqual(field.snapshot(),active,'DidHide cannot change active voice geometry');
+  field.willHide();assert.deepEqual(field.snapshot(),settled,'keyboard-to-voice targets resting width at WillHide');
+  field.setKeyboard(false);assert.deepEqual(field.snapshot(),settled,'DidHide cannot move voice dock again');
   field.cancelFromParent();field.disable();assert.equal(field.get('query').props.editable,false);
  });
 

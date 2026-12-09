@@ -56,8 +56,8 @@ test('native input submits by blur, never invokes Ask; search hosts retain one n
  assert.match(input,/multiline submitBehavior="blurAndSubmit"/);
  assert.match(input,/returnKeyType="search"/);
  assert.match(quick,/onFocus=\{focus\} onBlur=\{blur\}/);
- assert.match(quick,/const active=enabled&&\(voice\.busy\|\|keyboardPresented\|\|\(focused&&keyboardPhase!=='hiding'\)\)/);
- assert.match(quick,/const hasClose=sessionOpen\|\|hasText\|\|active/);
+ assert.match(quick,/const active=enabled&&\(keyboardPresented\|\|\(!voice\.busy&&focused&&keyboardPhase!=='hiding'\)\)/);
+ assert.match(quick,/const hasClose=sessionOpen\|\|hasText\|\|active\|\|voice\.busy/);
  assert.doesNotMatch(quick,/onSubmitEditing=|KeyboardAvoidingView|setTimeout|keyboardHeight/);
  assert.match(quick,/keyboardPresented=\{enabled&&keyboardPresented\}/);
  assert.match(log,/enabled=\{!nativeIos\}/);
