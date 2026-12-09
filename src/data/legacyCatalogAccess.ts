@@ -2,6 +2,7 @@ import {foodCatalog,CATALOG_VERSION,bundledFoodCount} from './catalog';
 import {findByBarcode,searchFoods} from '../domain/logic';
 import {COLLIDING_ID,HISTORICAL_ID} from '../domain/catalogReference';
 import type {CatalogAccess,CatalogOptions} from './catalogAccess';
+import {createFoodSearchIndex} from '../domain/searchResults.mjs';
 
 const byId=new Map(foodCatalog.map(food=>[food.id,food]));
 const historical:CatalogAccess['historical']=(id)=>{
@@ -9,6 +10,8 @@ const historical:CatalogAccess['historical']=(id)=>{
  return food?{...food,id,catalogKind:'food',catalogVersion:'legacy'}:null;
 };
 const usda=foodCatalog.filter(food=>!food.curated);
+const legacyIndex=createFoodSearchIndex(foodCatalog);
+const usdaIndex=createFoodSearchIndex(usda);
 export function searchUsdaFallback(query:string,{kind=null,limit=30,offset=0}:CatalogOptions={}){
  if((kind&&kind!=='food')||query.length>160||!/[\p{L}\p{N}]/u.test(query)||!Number.isSafeInteger(limit)||limit<1||limit>100||
   !Number.isSafeInteger(offset)||offset<0||offset>500)return [];
@@ -17,7 +20,13 @@ export function searchUsdaFallback(query:string,{kind=null,limit=30,offset=0}:Ca
  }));
 }
 export function withUsdaFallback(indexed:Omit<CatalogAccess,'demoFoods'>):CatalogAccess{
+ const searchIndex=indexed.searchIndex;
  return {...indexed,demoFoods:()=>foodCatalog,
+  ...(searchIndex?{searchIndex:{
+   matches:(q:string)=>{const hits=searchIndex.matches(q);return hits.length?hits:usdaIndex.matches(q);},
+   matchSaved:searchIndex.matchSaved,
+   hydrate:searchIndex.hydrate,
+  }}:{}),
   search:(query,options)=>{
    if(!query.trim())return [];
    const hits=indexed.search(query,options);
@@ -28,6 +37,6 @@ export function withUsdaFallback(indexed:Omit<CatalogAccess,'demoFoods'>):Catalo
   barcode:value=>indexed.barcode(value)??legacyCatalog.barcode(value),
  };
 }
-export const legacyCatalog:CatalogAccess={curated:false,version:CATALOG_VERSION,count:bundledFoodCount,
+export const legacyCatalog:CatalogAccess={curated:false,version:CATALOG_VERSION,count:bundledFoodCount,searchIndex:legacyIndex,
  search:(query,{kind=null,limit=30,offset=0}={})=>kind&&kind!=='food'?[]:searchFoods(foodCatalog,query,limit+offset).slice(offset,offset+limit),
  detail:historical,historical,barcode:value=>findByBarcode(foodCatalog,value)??null,demoFoods:()=>foodCatalog};

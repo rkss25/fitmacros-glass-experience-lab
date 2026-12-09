@@ -1,14 +1,16 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,View} from 'react-native';
+import {FlatList,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,View} from 'react-native';
 import {Plus,Search} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
-import {useCatalog,referencedCatalogFoods,uniqueFoods,searchCatalogPages} from '../data/catalogAccess';
+import {useCatalog,referencedCatalogFoods,uniqueFoods} from '../data/catalogAccess';
 import {savedEntryCatalogId} from '../domain/catalogReference';
 import {collectionAsFood} from '../domain/personalLibrary';
 import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
-import {favoriteFoods,hasLogFoodSearchResults,logFoodSearchSections,recentLoggedFoods,reviewHasUnsavedChanges,
- type LogFoodResult,type LogFoodSectionKey} from '../domain/logFoodDiscovery';
+import {favoriteFoods,isActualLoggedEntry,recentLoggedFoods,reviewHasUnsavedChanges,
+ type LogFoodResult} from '../domain/logFoodDiscovery';
+import {buildSearchResults,createFoodSearchIndex,hydrateSearchWindow,SEARCH_PAGE_SIZE,SEARCH_TABS,
+ searchTabCounts,type SearchResults,type SearchTab} from '../domain/searchResults.mjs';
 import {dishPortion,parsePortion,portionWithEditedMass,defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
@@ -16,7 +18,8 @@ import {ConfirmationContent,type ConfirmationItem} from './FoodDetailsContent';
 import {dishAsPortionedFood} from '../domain/dishRecipe';
 import {applyLoggedPortion,loggedMeasureUnit,snapshotFood,reviewFood} from '../domain/confirmationDraft';
 import {FoodResultContent} from './FoodResultContent';
-import {ListContentRow,ListEmptyRow,ListGroup,ListSearchEmptyState} from './SharedList';
+import {ListContentRow,ListEmptyRow,ListGroup,ListGroupCell,ListSearchEmptyState} from './SharedList';
+import {SegmentedTabs} from './SegmentedTabs';
 import {colors,spacing,sectionStackGap,sectionHeading,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
@@ -36,6 +39,15 @@ type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type Start={day?:string;meal?:Meal};
 type LoggingContextType={open:(start?:Start)=>void;close:()=>void;isOpen:boolean};
 const Context=createContext<LoggingContextType|null>(null);
+const emptySearchResults:SearchResults={All:[],Recents:[],Favorites:[]};
+const initialSearchLimits=():Record<SearchTab,number>=>({
+ All:SEARCH_PAGE_SIZE,Recents:SEARCH_PAGE_SIZE,Favorites:SEARCH_PAGE_SIZE,
+});
+const searchEmptyCopy:Record<SearchTab,{title:string;description:string}>={
+ All:{title:'No Results Found',description:'No foods match your search. Try another name or use Manual Entry.'},
+ Recents:{title:'No Matching Recents',description:'No previously logged foods match. Try another name or browse All.'},
+ Favorites:{title:'No Matching Favorites',description:'No favorites match. Try another name or browse All.'},
+};
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 /** A search suggestion is one shared menu-list row with a fixed glyph
@@ -96,7 +108,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [searchDockClearance,setSearchDockClearance]=useState(taskDockScrollClearance);
  const quickSearch=useRef<QuickSearchHandle>(null);
  const cancelSearchSpeech=useCallback(()=>quickSearch.current?.cancelSpeech(),[]);
- const [expanded,setExpanded]=useState<Partial<Record<LogFoodSectionKey,boolean>>>({});
+ const [searchTab,setSearchTab]=useState<SearchTab>('All');
+ const [searchWindow,setSearchWindow]=useState(()=>({query:'',limits:initialSearchLimits()}));
+ const searchList=useRef<FlatList<LogFoodResult&{identity:string}>>(null);
  const [reviewBaseline,setReviewBaseline]=useState<{day:string;meal:Meal;portions:string[]}>(()=>({day:dateKey(),meal:'Breakfast',portions:[]}));
  const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
  const reviewExit=useRef<{savedDay?:string;restoreDay:string;restoreMeal:Meal}|null>(null);
@@ -124,7 +138,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   }).catch(()=>setMessage('Unable to open the photo library. Check device permissions.'));
  };
  const resetSearch=()=>{
-  setScreen('suggestions');setExpanded({});setMessage('');
+  setScreen('suggestions');setQuery('');setSearchTab('All');setSearchWindow({query:'',limits:initialSearchLimits()});setMessage('');
   setSearchDockClearance(taskDockScrollClearance);
  };
  const closeCameraTo=(next:Source)=>{
@@ -154,26 +168,44 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  },[catalog,state.favoriteFoodIds,state.entries]);
  const allFoods=useMemo(()=>uniqueFoods([...personalFoods,...savedFoods]),[personalFoods,savedFoods]);
  const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods,catalog.curated),[state.entries,allFoods,catalog]);
- const favoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods,state.entries,catalog.curated).slice(0,4),[state.favoriteFoodIds,allFoods,state.entries,catalog.curated]);
+ const allFavoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods,state.entries,catalog.curated),[state.favoriteFoodIds,allFoods,state.entries,catalog.curated]);
+ const favoriteRows=useMemo(()=>allFavoriteRows.slice(0,4),[allFavoriteRows]);
  const indexedSearch=useCallback((term:string,limit:number)=>catalog.search(term,{limit}),[catalog]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,
   state.entries.slice(-20).reverse().map(e=>savedEntryCatalogId(e,catalog.curated)),meal,catalog.curated?indexedSearch:undefined).slice(0,4),
   [allFoods,meal,state.entries,catalog,indexedSearch]);
- const sections=useMemo(()=>{
-  const base=logFoodSearchSections(query,catalog.curated?[]:catalog.demoFoods(),userFoods,recipeFoods,mealFoods,recentRows);
-  if(!catalog.curated||!query.trim())return base;
-  return base.map(section=>{
-   const kind=section.key==='topResults'?null:section.key==='foods'?'food':section.key==='recipes'?'recipe':section.key==='meals'?'meal':undefined;
-   if(kind===undefined)return section;
-   const limit=expanded[section.key]?500:section.initialCount+1;
-   const indexed:LogFoodResult[]=searchCatalogPages(catalog,query,kind,limit).map(food=>({food}));
-   const seen=new Set(section.items.map(i=>i.food.id));
-   return {...section,items:[...section.items,...indexed.filter(i=>!seen.has(i.food.id))]};
+ const searchIndex=useMemo(()=>catalog.searchIndex??createFoodSearchIndex(catalog.demoFoods()),[catalog]);
+ const usage=useMemo(()=>{
+  const counts=new Map<string,number>();
+  for(const entry of state.entries){if(!isActualLoggedEntry(entry))continue;
+   const id=savedEntryCatalogId(entry,catalog.curated);counts.set(id,Math.min(3,(counts.get(id)??0)+1));}
+  return counts;
+ },[state.entries,catalog.curated]);
+ const searchSession=screen==='search'||(screen==='review'&&reviewOrigin==='search')||
+  ((screen==='photo'||screen==='barcode')&&cameraOrigin.current==='search');
+ const searchResults=useMemo(()=>searchSession?
+  buildSearchResults(query,personalFoods,recentRows,allFavoriteRows,searchIndex,usage):emptySearchResults,
+  [searchSession,query,personalFoods,recentRows,allFavoriteRows,searchIndex,usage]);
+ const resultCounts=useMemo(()=>searchTabCounts(searchResults),[searchResults]);
+ const selectedSearchRows=searchResults[searchTab];
+ const selectedSearchEmpty=selectedSearchRows.length===0;
+ const hydratedSearch=useMemo(()=>new Map<string,Food>(),[searchResults]);
+ const visibleLimit=searchWindow.query===query?searchWindow.limits[searchTab]:SEARCH_PAGE_SIZE;
+ const visibleSearchRows=useMemo(()=>hydrateSearchWindow(searchIndex,selectedSearchRows,
+  visibleLimit,hydratedSearch),[searchIndex,selectedSearchRows,visibleLimit,hydratedSearch]);
+ const loadMoreSearch=useCallback(()=>{
+  setSearchWindow(current=>{
+   if(current.query!==query)return current;
+   const next=Math.min(selectedSearchRows.length,current.limits[searchTab]+SEARCH_PAGE_SIZE);
+   return next<=current.limits[searchTab]?current:{...current,limits:{...current.limits,[searchTab]:next}};
   });
- },[query,userFoods,recipeFoods,mealFoods,recentRows,catalog,expanded]);
- const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections);
- // Centered no-results content owns routine search misses; keep actual errors.
- const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty);
+ },[query,searchTab,selectedSearchRows.length]);
+ const selectSearchTab=useCallback((index:number)=>{
+  const next=SEARCH_TABS[index];if(!next||next===searchTab)return;
+  searchList.current?.scrollToOffset({offset:0,animated:false});setSearchTab(next);
+ },[searchTab]);
+ // Centered tab empty content owns routine misses; keep actionable errors.
+ const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,selectedSearchEmpty);
  const closeComposer=useCallback(()=>{
   if(composerPhaseRef.current!=='open')return;
   // Native SwiftUI owns first-responder teardown during its dismissal.
@@ -220,7 +252,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setSavePending(false);setSaveError('');
   const draftDay=input.day??dateKey(),draftMeal=input.meal??fallbackMeal();
   setDay(draftDay);setMeal(draftMeal);
-  setScreen('suggestions');setQuery('');setSearchDockClearance(taskDockScrollClearance);setExpanded({});setItems([]);setPortions([]);
+  setScreen('suggestions');setQuery('');setSearchDockClearance(taskDockScrollClearance);setSearchTab('All');setSearchWindow({query:'',limits:initialSearchLimits()});setItems([]);setPortions([]);
   setReviewBaseline({day:draftDay,meal:draftMeal,portions:[]});
   setReviewOrigin('suggestions');reviewExit.current=null;
   setMessage('');setBarcode('');setCameraPhase('idle');cameraOrigin.current='suggestions';
@@ -242,8 +274,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(legacyPending.current){legacyPending.current=false;start();}
  },[pathname,router,lastMainRoute,start,diary]);
  const setSearchQuery=useCallback((value:string)=>{
-  setQuery(value);
-  setScreen('search');setExpanded({});setMessage('');
+  setQuery(value);setSearchWindow({query:value,limits:initialSearchLimits()});
+  searchList.current?.scrollToOffset({offset:0,animated:false});
+  setScreen('search');setMessage('');
  },[]);
  const enterReview=(parts:ResolvedFood[],amounts:string[],from:'suggestions'|'search',
   activate=true,recall?:PortionDraft,original?:LogEntry,favoriteId?:string)=>{
@@ -374,39 +407,31 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
       </MatteAction>
      </ScrollView>:
-     <ScrollView contentInsetAdjustmentBehavior="never" onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16} testID="log-food-page-two" style={{flex:1}} keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{gap:sectionStackGap,paddingTop:geometry.topInset,
-       // Empty-state centering uses the standard reserve. Populated
-        // results alone follow the canonical measured composer clearance.
-       paddingBottom:(allSearchSectionsEmpty?taskDockEmptySearchClearance:
-        searchDockClearance)+taskDockSafeAreaCompensation(geometry.safeAreaBottom),
-       ...(allSearchSectionsEmpty?{flexGrow:1}:{})}}>
-      {allSearchSectionsEmpty?
-       <ListSearchEmptyState title="No Results Found"
-        description="No foods match your search. Try another name or use Manual Entry."/>:
-       sections.map(section=><View key={section.key} style={{gap:spacing.xs}}>
-       <View style={{minHeight:sectionHeading.minHeight,justifyContent:'center'}}>
-        <Text style={{fontSize:sectionHeading.fontSize,fontWeight:sectionHeading.fontWeight,color:colors.ink}}>{section.title}</Text>
-       </View>
-       <ListGroup>
-        {section.items.length?
-         section.items.slice(0,expanded[section.key]?undefined:section.initialCount).map((item,index)=>
-          <LogFoodResultRow key={item.food.id} index={index} item={item}
-           onPress={()=>select(item.food,false,item.loggedEntry)}/>):
-         <ListEmptyRow message={'No matching '+section.title.toLowerCase()+'.'}/>}
-       </ListGroup>
-       {section.items.length>section.initialCount&&
-        <MatteAction kind="text" immediate
-         label={(expanded[section.key]?'Show Less':'Show More')+' '+section.title}
-         onPress={()=>setExpanded(current=>({...current,[section.key]:!current[section.key]}))}
-         style={{minHeight:44,alignSelf:'flex-start',paddingHorizontal:4,justifyContent:'center'}}>
-         <Text style={{fontSize:14,color:colors.accent}}>
-          {expanded[section.key]?'Show Less':'Show More'}
-         </Text>
-        </MatteAction>}
-      </View>)}
-     </ScrollView>}
+     <View style={{flex:1,paddingTop:geometry.topInset}}>
+      <SegmentedTabs items={SEARCH_TABS} counts={resultCounts}
+       selectedIndex={SEARCH_TABS.indexOf(searchTab)} onSelect={selectSearchTab}
+       testID="log-food-search-tabs"/>
+      {selectedSearchEmpty?
+       <ScrollView contentInsetAdjustmentBehavior="never" style={{flex:1}} keyboardShouldPersistTaps="handled"
+        onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16}
+        testID="log-food-page-two" showsVerticalScrollIndicator={false}
+        contentContainerStyle={{flexGrow:1,paddingBottom:taskDockEmptySearchClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)}}>
+        <ListSearchEmptyState title={searchEmptyCopy[searchTab].title}
+         description={searchEmptyCopy[searchTab].description}/>
+       </ScrollView>:
+       <FlatList ref={searchList} data={visibleSearchRows}
+        keyExtractor={item=>item.identity} initialNumToRender={10} maxToRenderPerBatch={10}
+        windowSize={7} onEndReached={loadMoreSearch} onEndReachedThreshold={0.5}
+        contentInsetAdjustmentBehavior="never" style={{flex:1}} keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="none" showsVerticalScrollIndicator={false}
+        onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16}
+        testID="log-food-page-two"
+        contentContainerStyle={{paddingBottom:searchDockClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)}}
+        renderItem={({item,index})=><ListGroupCell first={index===0} last={index===selectedSearchRows.length-1}>
+         <LogFoodResultRow index={index} item={item}
+          onPress={()=>select(item.food,false,item.loggedEntry)}/>
+        </ListGroupCell>}/>}
+     </View>}
      {screen!=='review'&&showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(browseScreen==='suggestions'||browseScreen==='search')&&
        <QuickSearch ref={quickSearch} mode="search-and-ask" placement="overlay"

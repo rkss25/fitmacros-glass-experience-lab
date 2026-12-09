@@ -5,8 +5,9 @@ import type {Food,LogEntry,Meal} from '../../src/domain/types';
 import {makeNutrients} from '../../src/domain/logic';
 import {collectionAsFood,type LibraryCollection} from '../../src/domain/personalLibrary';
 import {gramsToMeasured,measuredToGrams} from '../../src/domain/servingAmount';
-import {favoriteFoods,logFoodBackTarget,logFoodSearchSections,recentLoggedFoods,
- reviewHasUnsavedChanges,LOG_FOOD_SECTION_CAPS} from '../../src/domain/logFoodDiscovery';
+import {favoriteFoods,logFoodBackTarget,recentLoggedFoods,
+ reviewHasUnsavedChanges} from '../../src/domain/logFoodDiscovery';
+import {buildSearchResults,createFoodSearchIndex,searchTabCounts,SEARCH_TABS} from '../../src/domain/searchResults.mjs';
 
 const food=(id:string,name:string,source='Personal food'):Food=>({
  id,name,subtitle:'',source,sourceUrl:'',barcode:null,
@@ -51,25 +52,23 @@ test('Recent selections are distinct, newest first and retain the logged portion
   row.id.startsWith('seed-')),[a,b]),[],'Generated demo history cannot pose as Recents');
 });
 
-test('Page 2 keeps source identity and exact 4/8/4/4/4 initial caps',()=>{
- assert.deepEqual(LOG_FOOD_SECTION_CAPS,{
-  previouslyLogged:4,topResults:8,foods:4,recipes:4,meals:4
- });
+test('Page 2 unifies all identities and independently counts the three views',()=>{
+ assert.deepEqual(SEARCH_TABS,['All','Recents','Favorites']);
  const refs=Array.from({length:13},(_,i)=>food('ref-'+i,'Chicken '+i,'USDA'));
  const own=Array.from({length:7},(_,i)=>food('my-'+i,'Chicken custom '+i));
  const recipe=Array.from({length:6},(_,i)=>food('recipe-'+i,'Chicken recipe '+i,'Personal recipe'));
  const meal=Array.from({length:6},(_,i)=>food('meal-'+i,'Chicken meal '+i,'Personal meal'));
+ const personal=[...own,...recipe,...meal];
  const logs=recentLoggedFoods(own.map((v,i)=>entry(v,100+i,i+1)),own);
- const sections=logFoodSearchSections('Chicken',refs,own,recipe,meal,logs);
- assert.deepEqual(sections.map(section=>section.title),
-  ['Previously Logged','Top Results','Ingredients','Dishes','Meals']);
- assert.deepEqual(sections.map(section=>section.initialCount),[4,8,4,4,4]);
- assert.deepEqual(sections.map(section=>section.items.length),[7,13,7,6,6]);
- assert.ok(sections[3]!.items.every(row=>row.food.source==='Personal recipe'));
- assert.ok(sections[4]!.items.every(row=>row.food.source==='Personal meal'));
- assert.ok(sections[0]!.items[0]!.loggedEntry,'Previously Logged retains log portion');
- assert.deepEqual(logFoodSearchSections('unmatched',refs,own,recipe,meal,logs)
-  .map(section=>section.items.length),[0,0,0,0,0]);
+ const favorites=favoriteFoods([own[0]!.id,recipe[0]!.id,meal[0]!.id],personal);
+ const index=createFoodSearchIndex(refs);
+ const results=buildSearchResults('Chicken',personal,logs,favorites,index);
+ assert.deepEqual(searchTabCounts(results),[32,7,3]);
+ assert.equal(new Set(results.All.map(row=>row.identity)).size,32);
+ assert.ok(results.All.some(row=>row.food?.source==='Personal recipe'));
+ assert.ok(results.All.some(row=>row.food?.source==='Personal meal'));
+ assert.equal(results.Recents[0]!.loggedEntry,logs[0]!.loggedEntry);
+ assert.deepEqual(searchTabCounts(buildSearchResults('unmatched',personal,logs,favorites,index)),[0,0,0]);
 });
 
 test('Recipe and Meal results retain composition rather than fabricated flat nutrition',()=>{
@@ -112,14 +111,15 @@ test('Search and viewing never open discard; only real review portion/category e
  assert.equal(reviewHasUnsavedChanges('review','Lunch',[''],baseline),true);
 });
 
-test('One active Log Food renderer, grouped sections, one Search field and shared row',()=>{
+test('One active Log Food renderer, one shared selector, one Search field and shared row',()=>{
  const src=(path:string)=>readFileSync(path,'utf8');
  const modal=src('src/ui/LoggingModal.tsx');
  const row=src('src/ui/FoodEntryContent.tsx');
  assert.match(modal,/testID="log-food-page-one"/);
  assert.match(modal,/testID="log-food-page-two"/);
- assert.match(modal,/sections\.map\(section=>/);
- assert.match(modal,/expanded\[section\.key\]/);
+ assert.match(modal,/<SegmentedTabs items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
+ assert.match(modal,/<FlatList ref=\{searchList\} data=\{visibleSearchRows\}/);
+ assert.doesNotMatch(modal,/sections\.map\(section=>|expanded\[section\.key\]|Show More|Show Less|searchCatalogPages/);
  assert.match(modal,/screen==='review'/);
  assert.match(modal,/reviewHasUnsavedChanges\(/);
  assert.doesNotMatch(modal,/LibraryTab|setTab\(|results\.slice\(0,24\)/);
@@ -128,7 +128,7 @@ test('One active Log Food renderer, grouped sections, one Search field and share
  assert.match(row,/foodEntryLogRowLayout:ViewStyle/);
  assert.match(src('src/ui/MealSection.tsx'),/style=\{\{\.\.\.foodEntryLogRowLayout,gap:0,/);
  assert.match(modal,/<ListGroup>/);
- assert.equal((modal.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,4);
+ assert.equal((modal.match(/minHeight:sectionHeading\.minHeight,justifyContent:'center'/g)||[]).length,3);
  assert.match(src('src/ui/MealSection.tsx'),/minHeight:sectionHeading\.minHeight/);
  assert.match(src('src/ui/tokens.ts'),/export const sectionHeading=\{minHeight:44,fontSize:18/);
  assert.match(modal,/<ListContentRow index=\{index\}/);
@@ -177,7 +177,8 @@ test('Log Food uses the actual Logs section spacing and appearance-aware list ma
  assert.match(tokens,/export const sectionStackGap=14/);
  assert.match(diary,/gap:sectionStackGap,flex:wide\?1/);
  assert.match(quick,/contentContainerStyle=\{\{gap:sectionStackGap,paddingTop:geometry.topInset,\s*paddingBottom:taskDockScrollClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)\}\}/);
- assert.match(quick,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(quick,/paddingBottom:taskDockEmptySearchClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(quick,/paddingBottom:searchDockClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shared,/const \{isDark\}=useAppearance\(\)/);
  assert.match(shared,/backgroundColor:modal\?fixedModalCardFillForAppearance\(isDark\):cardFillForAppearance\(isDark\)/);
  assert.match(shared,/paddingVertical:groupedMenuRow\.verticalInset/);

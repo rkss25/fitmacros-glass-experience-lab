@@ -7,6 +7,8 @@ import {useReducedMotion} from './motionPreference';
 
 type Props={
  items:readonly string[];
+ /** Exact fetched counts, opt-in; ordinary content tabs are unchanged. */
+ counts?:readonly number[];
  selectedIndex:number;
  onSelect:(index:number)=>void;
  testID?:string;
@@ -19,7 +21,7 @@ type Props={
  * Do not add screen-specific matte-tab variants.
  */
 export function SegmentedTabs({
- items,selectedIndex,onSelect,testID='shared-segmented-tabs',
+ items,counts,selectedIndex,onSelect,testID='shared-segmented-tabs',
  selectionTestID='period-active-selection'
 }:Props){
  const reduced=useReducedMotion();
@@ -35,9 +37,11 @@ export function SegmentedTabs({
  },[selectedIndex,slide,reduced]);
  const segmentWidth=Math.max(0,(width-8)/Math.max(1,items.length));
  const maxIndex=Math.max(1,items.length-1);
+ const actualCounts=counts?.length===items.length?counts:undefined;
+ const labels=actualCounts?items.map((name,index)=>name+' '+String(actualCounts[index])):items;
  if(Platform.OS==='ios'){
   return <View testID={testID} style={{marginBottom:sectionStackGap}}>
-   <NativePeriodTabs items={items} selectedIndex={selectedIndex} onSelect={onSelect}
+   <NativePeriodTabs items={labels} selectedIndex={selectedIndex} onSelect={onSelect}
     testID={testID+'-native'}/>
   </View>;
  }
@@ -54,14 +58,14 @@ export function SegmentedTabs({
     style={{flex:1,borderRadius:20}}/>
   </Animated.View>}
   {items.map((name,index)=><Pressable key={name} accessibilityRole="button"
-   accessibilityLabel={name+' view'} accessibilityState={{selected:index===selectedIndex}}
+   accessibilityLabel={actualCounts?name+', '+String(actualCounts[index])+' results':name+' view'} accessibilityState={{selected:index===selectedIndex}}
    onPress={()=>{
     if(index===selectedIndex)return;
     setMoving(!reduced);onSelect(index);
    }}
    style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center'}}>
    <Text style={{fontSize:13,fontWeight:index===selectedIndex?'600':'500',
-    color:colors.ink}}>{name}</Text>
+    color:colors.ink}} numberOfLines={actualCounts?1:undefined}>{name}{actualCounts?<Text style={{fontSize:11,fontWeight:'400'}}> {actualCounts[index]}</Text>:null}</Text>
   </Pressable>)}
  </View>;
 }

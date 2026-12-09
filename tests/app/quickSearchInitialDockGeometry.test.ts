@@ -51,7 +51,8 @@ test('no dock reveal/translation workaround, duplicate absolute owner, or keyboa
  assert.match(page,/<View testID="logging-avoiding-viewport" style=\{\{flex:1\}\}>/);
  assert.match(page,/enabled=\{!nativeIos\}/);
  assert.equal((page.match(/paddingBottom:taskDockScrollClearance/g)||[]).length,1);
- assert.match(page,/paddingBottom:\(allSearchSectionsEmpty\?taskDockEmptySearchClearance:\s*searchDockClearance\)\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(page,/paddingBottom:taskDockEmptySearchClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
+ assert.match(page,/paddingBottom:searchDockClearance\+taskDockSafeAreaCompensation\(geometry.safeAreaBottom\)/);
  assert.match(shell,/paddingBottom:nativeDockOwnsBottomInset\?0:fullScreenTask\?0:Math\.max\(insets\.bottom,8\)/);
  assert.doesNotMatch(tabs,/hidden=\{taskPresented\}/);
  assert.doesNotMatch(tabs,/listeners=\{\{tabPress:\(\)=>logging.open\(\)\}\}/);

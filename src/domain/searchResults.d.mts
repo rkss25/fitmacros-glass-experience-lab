@@ -1,0 +1,15 @@
+import type {Food,LogEntry} from './types';
+import type {LogFoodResult} from './logFoodDiscovery';
+export const SEARCH_TABS:readonly ['All','Recents','Favorites'];
+export const SEARCH_PAGE_SIZE:20;
+export type SearchTab=typeof SEARCH_TABS[number];
+export type SearchHit={id:string;name:string;detail:string;resultQualifier:string;group?:string;matchReason:string;rank:readonly (number|string)[];food?:Food};
+export type SearchIndex={matches:(query:string)=>readonly SearchHit[];matchSaved:(query:string,ids:readonly string[])=>readonly SearchHit[];hydrate:(hits:readonly SearchHit[])=>Food[]};
+export type SearchResult={identity:string;hit:SearchHit;food?:Food;loggedEntry?:LogEntry};
+export type SearchResults=Record<SearchTab,SearchResult[]>;
+export function matchFood(food:Food,input:string):SearchHit|null;
+export function createFoodSearchIndex(foods:readonly Food[]):SearchIndex;
+export function relevanceTier(input:string,hit:SearchHit):number;
+export function buildSearchResults(query:string,personalFoods:readonly Food[],recents:readonly LogFoodResult[],favorites:readonly LogFoodResult[],index:SearchIndex,usage?:ReadonlyMap<string,number>):SearchResults;
+export function searchTabCounts(results:SearchResults):number[];
+export function hydrateSearchWindow(index:SearchIndex,rows:readonly SearchResult[],limit:number,cache:Map<string,Food>):(LogFoodResult&{identity:string})[];

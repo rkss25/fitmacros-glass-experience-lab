@@ -1,7 +1,6 @@
 import type {Food,LogEntry,Meal} from './types';
 import {savedEntryCatalogId} from './catalogReference';
 import {snapshotFood} from './confirmationDraft';
-import {searchFoods} from './logic';
 
 /** Pure source-aware list model for the ONE two-page Log Food experience.
  * Data is never seeded or fabricated here; missing/removed IDs are omitted.
@@ -9,12 +8,6 @@ import {searchFoods} from './logic';
  * original per100 nutrition, with the most recent logged mass when relevant.
  */
 export type LogFoodResult={food:Food;loggedEntry?:LogEntry};
-export type LogFoodSectionKey='previouslyLogged'|'topResults'|'foods'|'recipes'|'meals';
-export type LogFoodSection={key:LogFoodSectionKey;title:string;initialCount:number;items:LogFoodResult[]};
-export const LOG_FOOD_SECTION_CAPS={
- previouslyLogged:4,topResults:8,foods:4,recipes:4,meals:4
-} as const;
-
 /** Generated example entries are not user logging events. */
 export function isActualLoggedEntry(entry:LogEntry):boolean{
  return !entry.id.startsWith('demo-history-')&&!entry.id.startsWith('seed-');
@@ -46,37 +39,6 @@ export function favoriteFoods(ids:readonly string[],foods:readonly Food[],entrie
   const loggedEntry=snapshots.get(id);
   return loggedEntry?[{food:{...snapshotFood(loggedEntry),id},loggedEntry}]:[];
  });
-}
-
-/** Preserve the established searchFoods matching and ranking for each data source.
- * A section's Show More never changes another section's default cap.
- */
-export function logFoodSearchSections(query:string,referenceFoods:Food[],
- userFoods:Food[],recipes:Food[],meals:Food[],
- logged:readonly LogFoodResult[]):LogFoodSection[]{
- const matching=(items:Food[])=>searchFoods(items,query,500).map(food=>({food}));
- const recentMatches=query.trim()?
-  new Set(searchFoods(logged.map(row=>row.food),query,500).map(food=>food.id)):null;
- return [
-  {key:'previouslyLogged',title:'Previously Logged',
-   initialCount:LOG_FOOD_SECTION_CAPS.previouslyLogged,
-   items:logged.filter(row=>recentMatches===null||recentMatches.has(row.food.id))},
-  {key:'topResults',title:'Top Results',initialCount:LOG_FOOD_SECTION_CAPS.topResults,
-   items:matching(referenceFoods)},
-  {key:'foods',title:'Ingredients',initialCount:LOG_FOOD_SECTION_CAPS.foods,
-   items:matching(userFoods)},
-  {key:'recipes',title:'Dishes',initialCount:LOG_FOOD_SECTION_CAPS.recipes,
-   items:matching(recipes)},
-  {key:'meals',title:'Meals',initialCount:LOG_FOOD_SECTION_CAPS.meals,
-   items:matching(meals)}
- ];
-}
-
-/** Empty results belong to the complete search, not each individual source.
- * Keep existing sections unchanged when even one source has a match.
- */
-export function hasLogFoodSearchResults(sections:readonly LogFoodSection[]):boolean{
- return sections.some(section=>section.items.length>0);
 }
 
 export function reviewHasUnsavedChanges(screen:string,meal:Meal,portions:readonly string[],

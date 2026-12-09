@@ -7,3 +7,24 @@ test('signature rejects header, ciphertext, tag, signature alteration and trunca
 test('split native transport bounds hydration and matches local adapter',()=>{const {foods,profiles,...index}=data,byId=new Map(foods.map(f=>[f.id,f]));let calls=0,max=0;const native=createEmbeddedCatalog(index,()=>null,ids=>{calls++;max=Math.max(max,ids.length);assert(ids.length<=100);return ids.map(id=>{const f=structuredClone(byId.get(id));for(const k of ['recipe','dish'])if(f[k])for(const line of f[k].ingredients){line.profile=profiles[line.profileIndex];delete line.profileIndex;}return f;});});assert.equal(calls,0);for(const q of ['egg','potato','adobo','lye water','eggpl','potatp','Pinoy spaghetti','calamansi'])assert.deepEqual(native.search(q,{limit:30}),local.search(q,{limit:30}));assert.deepEqual(native.browseDishes(''),local.browseDishes(''));assert(max<=100);assert.deepEqual(native.detail('ph-dish-fried-egg'),local.detail('ph-dish-fried-egg'));});
 
 test('private authoring source reproduces the exact runtime data and search index',()=>{const bytes=readFileSync(new URL('../'+report.authoringPath,import.meta.url));assert.equal(createHash('sha256').update(bytes).digest('hex'),report.authoringSha256);const authoring=JSON.parse(gunzipSync(bytes));const {postings,deletions,...master}=data;assert.deepEqual(authoring,master);const rebuilt=buildEmbeddedIndex(master.entries);assert.deepEqual(rebuilt.postings,postings);assert.deepEqual(rebuilt.deletions,deletions);});
+
+import {buildSearchResults,hydrateSearchWindow,searchTabCounts,SEARCH_PAGE_SIZE} from '../src/domain/searchResults.mjs';
+test('unified results count all indexed identities before hydrating one visible page',()=>{
+ const {foods,profiles,...index}=data,byId=new Map(foods.map(f=>[f.id,f]));let hydrated=0,calls=0;
+ const native=createEmbeddedCatalog(index,()=>null,ids=>{calls++;hydrated+=ids.length;return ids.map(id=>{const f=structuredClone(byId.get(id));for(const k of ['recipe','dish'])if(f[k])for(const line of f[k].ingredients){line.profile=profiles[line.profileIndex];delete line.profileIndex;}return f;});});
+ const search=native.searchIndex;
+ for(const [q,count] of [['Egg',294],['Fried Egg',31],['Chicken',592],['Chicken Breast',59],['Chicken Adobo',4],['Rice',500],['Pinoy spaghetti',1],['lye water',3],['zzqvxnomatch',0]]){
+  const before=hydrated,results=buildSearchResults(q,[],[],[],search);
+  assert.deepEqual(searchTabCounts(results),[count,0,0],q);
+  assert.equal(hydrated,before);
+  assert.equal(new Set(results.All.map(r=>r.identity)).size,count);
+  const cache=new Map(),first=hydrateSearchWindow(search,results.All,SEARCH_PAGE_SIZE,cache);
+  assert.equal(first.length,Math.min(count,SEARCH_PAGE_SIZE));
+  assert.equal(hydrated-before,first.length);
+  const second=hydrateSearchWindow(search,results.All,SEARCH_PAGE_SIZE*2,cache);
+  assert.equal(hydrated-before,second.length);
+  hydrateSearchWindow(search,results.All,SEARCH_PAGE_SIZE,cache);
+  assert.equal(hydrated-before,second.length);
+ }
+ assert(calls>0);
+});

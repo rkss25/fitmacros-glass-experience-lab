@@ -220,7 +220,7 @@ const sharedSearchInputSource=read('src/ui/GlassSearchInput.tsx');
 const librarySearchSource=read('src/ui/SearchField.tsx');
 const libraryCategorySource=read('app/library/[category].tsx');
 const listEmptySource=read('src/ui/SharedList.tsx');
-const logDiscoverySource=read('src/domain/logFoodDiscovery.ts');
+const logDiscoverySource=read('src/domain/searchResults.mjs');
 assert.equal((canonicalQuickSearch.match(/<GlassSearchInput /g)||[]).length,1,'One persistent native input in shared owner');
 assert.ok(logFoodSource.includes('mode="search-and-ask" placement="overlay"')&&
  libraryCategorySource.includes('mode="search" placement="inline"')&&
@@ -235,7 +235,8 @@ assert.ok(logFoodSource.includes('mode="search-and-ask" placement="overlay"')&&
  canonicalQuickSearch.includes('currentMeasurement.current!==measurement')&&
  canonicalQuickSearch.includes('testID="quick-search-action-row"')&&
  canonicalQuickSearch.includes("stacked?{}:{position:'absolute'")&&
- logFoodSource.includes('paddingBottom:(allSearchSectionsEmpty?taskDockEmptySearchClearance:')&&
+ logFoodSource.includes('paddingBottom:taskDockEmptySearchClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)')&&
+ logFoodSource.includes('paddingBottom:searchDockClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)')&&
  logFoodSource.includes('onContentClearanceChange={setSearchDockClearance}')&&
  canonicalQuickSearch.includes('taskDockContentClearance(inputHeight,stacked,actionRowHeight)')&&
  !canonicalQuickSearch.includes('onContentSizeChange=')&&
@@ -246,7 +247,7 @@ assert.ok(logFoodSource.includes('mode="search-and-ask" placement="overlay"')&&
  dockGeometrySource.includes('export const quickSearchVisibleLineLimit=4')&&
  dockGeometrySource.includes('export const taskDockEmptySearchClearance=taskDockScrollClearance;')&&
  dockGeometrySource.includes('export const taskDockScrollClearance=48+spacing.base+spacing.xxl;')&&
- logFoodSource.includes('...(allSearchSectionsEmpty?{flexGrow:1}:{})'),
+ logFoodSource.includes('contentContainerStyle={{flexGrow:1,paddingBottom:taskDockEmptySearchClearance'),
  'Shared UIKit search grows to four lines, rejects stale measurement and reserves actual height; empty state stays fixed');
 assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')&&
  dockGeometrySource.includes('fontSize:18,')&&dockGeometrySource.includes('lineHeight:26,')&&
@@ -258,15 +259,19 @@ assert.ok(dockGeometrySource.includes('export const quickSearchEditorMetrics={')
  canonicalQuickSearch.includes('marginBottom:stacked?quickSearchEditorMetrics.expandedActionGap:0')&&
  dockGeometrySource.includes('const expandedHeight=Math.max(quickSearchInputMinHeight,inputHeight)+Math.max(quickSearchLeadingActionWidth,actionRowHeight)+'),
  'Shared QuickSearch preserves typography, actual action-row height, glass insets and scroll clearance');
-assert.ok(logFoodSource.includes('const allSearchSectionsEmpty=!!query.trim()&&!hasLogFoodSearchResults(sections)')&&
- logFoodSource.includes('<ListSearchEmptyState title="No Results Found"')&&
+assert.ok(logFoodSource.includes('const selectedSearchEmpty=selectedSearchRows.length===0')&&
+ logFoodSource.includes('<ListSearchEmptyState title={searchEmptyCopy[searchTab].title}')&&
  listEmptySource.includes('export function ListSearchEmptyState')&&
- logDiscoverySource.includes('return sections.some(section=>section.items.length>0)')&&
- logFoodSource.includes('const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,allSearchSectionsEmpty)')&&
+ logDiscoverySource.includes("SEARCH_TABS=['All','Recents','Favorites']")&&
+ logDiscoverySource.includes('SEARCH_TABS.map(tab=>results[tab].length)')&&
+ logFoodSource.includes('<SegmentedTabs items={SEARCH_TABS} counts={resultCounts}')&&
+ logFoodSource.includes('<FlatList ref={searchList} data={visibleSearchRows}')&&
+ !logFoodSource.includes('sections.map(section=>')&&!logFoodSource.includes('searchCatalogPages')&&
+ logFoodSource.includes('const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,selectedSearchEmpty)')&&
  logFoodSource.includes('{screen!==\'review\'&&showLogFoodFeedback?<Text accessibilityRole="alert"')&&
  !logFoodSource.includes('{message?<Text accessibilityRole="alert"')&&
  read('src/ui/logFoodFeedback.ts').includes("screen==='search'&&allSearchSectionsEmpty&&routineNoMatchMessages.has(message)"),
- 'Only completely empty multi-source searches show one centered shared no-results state');
+ 'Every selected empty tab keeps the canonical selector and exactly one centered shared empty state');
 
 // Library home must adopt the SAME heading rhythm as Logs and Log Food,
 // while keeping its first grouped menu first beneath the existing Shell.

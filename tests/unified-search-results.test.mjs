@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildSearchResults,createFoodSearchIndex,hydrateSearchWindow,searchTabCounts,SEARCH_TABS,SEARCH_PAGE_SIZE} from '../src/domain/searchResults.mjs';
+const food=(id,name,subtitle='')=>({id,name,subtitle,calories:100});
+test('one query, independent saved membership, complete counts and canonical identities',()=>{
+ const foods=Array.from({length:650},(_,i)=>food('f'+i,'Chicken '+i));
+ const base=createFoodSearchIndex(foods);let searches=0;
+ const index={...base,matches:q=>{searches++;return base.matches(q);}};
+ const recent={food:foods[649],loggedEntry:{id:'latest',createdAt:9,grams:123}};
+ const fav={food:foods[648]};
+ const personal=food('personal','Chicken 1');
+ const result=buildSearchResults('Chicken',[personal],[recent],[fav],index);
+ assert.equal(searches,1);assert.deepEqual(SEARCH_TABS,['All','Recents','Favorites']);
+ assert.deepEqual(searchTabCounts(result),[651,1,1]);
+ assert.equal(result.Recents[0].loggedEntry,recent.loggedEntry);
+ assert.equal(result.Favorites[0].food,fav.food);
+ assert.equal(hydrateSearchWindow(index,result.All,SEARCH_PAGE_SIZE,new Map()).length,SEARCH_PAGE_SIZE);
+ assert.equal(result.All.filter(r=>r.hit.name==='Chicken 1').length,2);
+ assert.deepEqual(searchTabCounts(buildSearchResults('Chicken',[],[recent],[],index)),[650,1,0]);
+});
+test('exact preparation dominates frequency; saved-only queries and removal are independent',()=>{
+ const raw=food('raw','Egg','raw fried egg ingredient'),fried=food('fried','Fried Egg');
+ const recent={food:raw,loggedEntry:{createdAt:50,grams:75}};
+ const index=createFoodSearchIndex([raw,fried]);
+ const r=buildSearchResults('Fried Egg',[],[recent],[],index,new Map([['raw',1000]]));
+ assert.equal(r.All[0].hit.id,'fried');
+ const only=food('custom','Unique snack');
+ assert.deepEqual(searchTabCounts(buildSearchResults('Unique snack',[],[{food:only}],[],index)),[1,1,0]);
+ assert.deepEqual(searchTabCounts(buildSearchResults('Unique snack',[],[],[{food:only}],index)),[1,0,1]);
+ assert.deepEqual(searchTabCounts(buildSearchResults('Unique snack',[],[],[],index)),[0,0,0]);
+});
+test('verified equivalence groups collapse but distinct same-name variants survive',()=>{
+ const a={id:'a',name:'Egg',group:'same',rank:[0]},b={id:'b',name:'Egg',group:'same',rank:[1]},c={id:'c',name:'Egg',rank:[2]};
+ const index={matches:()=>[a,b,c],matchSaved:()=>[],hydrate:hs=>hs.map(h=>food(h.id,h.name))};
+ const r=buildSearchResults('Egg',[],[],[{food:food('b','Egg')}],index);
+ assert.deepEqual(searchTabCounts(r),[2,0,1]);
+ assert.equal(r.Favorites[0].hit.id,'b');
+ assert.equal(r.All[0].hit.id,'b');
+});
+test('active search owns one shared selector and virtualized list without changing the input owner',()=>{
+ const page=readFileSync('src/ui/LoggingModal.tsx','utf8');
+ assert.equal((page.match(/<QuickSearch /g)||[]).length,1);
+ assert.equal((page.match(/<SegmentedTabs /g)||[]).length,1);
+ assert.match(page,/items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
+ assert.match(page,/<FlatList ref=\{searchList\}/);
+ assert.match(page,/const selectedSearchEmpty=selectedSearchRows.length===0/);
+ assert.doesNotMatch(page,/Previously Logged|Top Results|Show More|Show Less|logFoodSearchSections\(/);
+ const input=page.slice(page.indexOf('const setSearchQuery='),page.indexOf('const enterReview='));
+ assert.doesNotMatch(input,/setSearchTab|Keyboard.dismiss|interpret/);
+ const selector=page.slice(page.indexOf('const selectSearchTab='),page.indexOf('const showLogFoodFeedback='));
+ assert.doesNotMatch(selector,/setQuery|Keyboard.dismiss|interpret/);
+});

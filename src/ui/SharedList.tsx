@@ -21,6 +21,13 @@ export function ListGroup({children,style}:{children:React.ReactNode;style?:View
   {children}
  </View>;
 }
+/** A virtualized list cell uses the same canonical surface and silhouette.
+ * Only the first/last actual result receives the group's outer corners. */
+export function ListGroupCell({children,first,last}:{children:React.ReactNode;first:boolean;last:boolean}){
+ return <ListGroup style={{borderRadius:0,borderTopLeftRadius:first?radii.panel:0,
+  borderTopRightRadius:first?radii.panel:0,borderBottomLeftRadius:last?radii.panel:0,
+  borderBottomRightRadius:last?radii.panel:0}}>{children}</ListGroup>;
+}
 /** One section title and outer contour; inner list rows use straight dividers. */
 export function ListSection({title,children}:{title:string;children:React.ReactNode}){
  return <View style={{gap:spacing.xs}}>
@@ -107,8 +114,8 @@ export function ListEmptyRow({message}:{message:string}){
   </Text>
  </View>;
 }
-/** One unboxed, centered no-results presentation for an ENTIRE empty search.
- * Never repeat it as a grouped row in each empty category.
+/** One unboxed, centered no-results presentation for the active search view.
+ * Never repeat it as grouped rows in individual sources or hidden tabs.
  */
 export function ListSearchEmptyState({title,description}:{
  title:string;description:string;

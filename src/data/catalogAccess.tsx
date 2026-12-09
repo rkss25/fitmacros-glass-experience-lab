@@ -2,9 +2,13 @@ import {createContext,useContext} from 'react';
 import type {Food} from '../domain/types';
 import type {CatalogFood,CatalogKind} from '../domain/catalogReference';
 import type {LibraryCollection,LibraryIngredient} from '../domain/personalLibrary';
+import type {SearchIndex} from '../domain/searchResults.mjs';
 export type CatalogOptions={kind?:CatalogKind|null;limit?:number;offset?:number};
 export type CatalogAccess={
  curated:boolean;version:string;count:number;
+ /** Complete metadata matches, independent saved-identity lookup and bounded hydration.
+  * Optional only for the retired SQLite compatibility adapter. */
+ searchIndex?:SearchIndex;
  search:(query:string,options?:CatalogOptions)=>CatalogFood[];
  detail:(id:string,options?:{historical?:boolean})=>CatalogFood|null;
  historical:(id:string)=>CatalogFood|null;

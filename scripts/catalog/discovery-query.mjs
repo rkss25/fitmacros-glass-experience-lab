@@ -34,10 +34,15 @@ export function scoreDiscovery(row,input,prefix=false){
   row.preferred??1,form,variant,row.brand?1:0,words(row.name).length,n,row.id];
  return {...row,matchReason:reason,resultQualifier:label(detail),rank};
 }
-export function orderedDiscovery(rows,input,prefix=false){
- const hits=rows.map(r=>scoreDiscovery(r,input,prefix)).filter(Boolean).sort((a,b)=>compare(a.rank,b.rank));
+function rankedDiscovery(rows,input,prefix=false){
+ return rows.map(r=>scoreDiscovery(r,input,prefix)).filter(Boolean).sort((a,b)=>compare(a.rank,b.rank));
+}
+function distinctGroups(hits){
  // Explicit equivalence groups only; all IDs remain independently addressable.
  const used=new Set();return hits.filter(h=>{if(!h.group)return true;if(used.has(h.group))return false;used.add(h.group);return true;});
+}
+export function orderedDiscovery(rows,input,prefix=false){
+ return distinctGroups(rankedDiscovery(rows,input,prefix));
 }
 export function createDiscoverySearch(query){
  const all=(sql,params=[])=>query(sql,params);
@@ -46,15 +51,16 @@ export function createDiscoverySearch(query){
  return createDiscoverySearchFromIndex(rowsFor,keys=>all('select distinct term from discovery_deletions where signature in ('+keys.map(()=>'?').join(',')+') order by term limit 256',keys).map(r=>r.term));
 }
 export function createDiscoverySearchFromIndex(rowsFor,lookupSuggestions){
- const cache=new Map(); // bounded results only, no nutrition profiles in cache
- return (input,{kind=null,limit=30,offset=0,scope='all'}={})=>{
+ const cache=new Map(); // bounded query cache, metadata only
+ const empty={all:[],unique:[]};
+ const collect=(input,{kind=null,scope='all'}={})=>{
   const q=discoveryKey(input),w=unique(words(input));
-  if(!w.length||q.length>160||w.length>12||!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0||!['all','base','supplement'].includes(scope)||(kind!==null&&!['food','recipe','meal'].includes(kind)))return [];
+  if(!w.length||q.length>160||w.length>12||!['all','base','supplement'].includes(scope)||(kind!==null&&!['food','recipe','meal'].includes(kind)))return empty;
   const closed=/[^\p{L}\p{N}]$/u.test(String(input));
-  const key=JSON.stringify([q,closed,kind,scope]);let hits=cache.get(key);
-  if(!hits){
-   hits=orderedDiscovery(rowsFor(w,false,kind,scope),q);
-   if(!hits.length&&!closed)hits=orderedDiscovery(rowsFor(w,true,kind,scope),q,true);
+  const key=JSON.stringify([q,closed,kind,scope]);let cached=cache.get(key);
+  if(!cached){
+   let hits=rankedDiscovery(rowsFor(w,false,kind,scope),q);
+   if(!hits.length&&!closed)hits=rankedDiscovery(rowsFor(w,true,kind,scope),q,true);
    // Preserve bounded one-edit fallback only after no primary matches. Do not
    // change an already valid search or use typo/prefix matching on ingredients.
    if(!hits.length&&!closed){
@@ -63,12 +69,21 @@ export function createDiscoverySearchFromIndex(rowsFor,lookupSuggestions){
      const suggestions=lookupSuggestions(keys).filter(t=>oneEdit(w[i],t)).slice(0,8);
      const alternatives=[];
      for(const s of suggestions){const corrected=w.map((v,j)=>i===j?s:v).join(' ');
-      alternatives.push(...orderedDiscovery(rowsFor(words(corrected),false,kind,scope),corrected).filter(r=>r.matchReason!=='ingredient').map(r=>({...r,matchReason:'spelling: '+corrected})));}
-     const seen=new Set();hits=alternatives.sort((a,b)=>compare(a.rank,b.rank)).filter(r=>{const id=r.group||r.id;if(seen.has(id))return false;seen.add(id);return true;});
+      alternatives.push(...rankedDiscovery(rowsFor(words(corrected),false,kind,scope),corrected).filter(r=>r.matchReason!=='ingredient').map(r=>({...r,matchReason:'spelling: '+corrected})));}
+     const seen=new Set();hits=alternatives.sort((a,b)=>compare(a.rank,b.rank)).filter(r=>{const id=r.id;if(seen.has(id))return false;seen.add(id);return true;});
     }
    }
-   cache.set(key,hits);if(cache.size>12)cache.delete(cache.keys().next().value);
+   cached={all:hits,unique:distinctGroups(hits)};
+   cache.set(key,cached);if(cache.size>12)cache.delete(cache.keys().next().value);
   }
-  return hits.slice(offset,offset+limit);
+  return cached;
  };
+ const search=(input,{kind=null,limit=30,offset=0,scope='all'}={})=>{
+  if(!Number.isSafeInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0)return [];
+  return collect(input,{kind,scope}).unique.slice(offset,offset+limit);
+ };
+ // Log Food needs complete identities and ranks before any expensive nutrition
+ // hydration. Other consumers retain the original grouped, bounded page API.
+ search.matches=(input,options)=>collect(input,options).all;
+ return search;
 }
