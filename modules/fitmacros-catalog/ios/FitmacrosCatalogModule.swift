@@ -112,6 +112,27 @@ public final class FitmacrosCatalogModule: Module {
       guard let id = entry["id"] as? String else { return false }
       return byId[id] != nil
     }) else { throw CatalogError.invalidPayload }
+    // Send only eligibility metadata, never the full nutrition payload. The
+    // shared JS search policy owns the eligibility decision and the dish
+    // domain revalidates the complete profile when the user chooses it.
+    payload["ingredientMetadata"] = entries.compactMap { entry -> [Any]? in
+      guard let id = entry["id"] as? String, let food = byId[id] else { return nil }
+      let ref = food["ingredientReference"] as? [String: Any] ?? [:]
+      let nutrients = food["per100"] as? [String: Any] ?? [:]
+      let coreKnown = ["calories", "protein", "carbohydrates", "total_fat"].allSatisfy { key in
+        guard let number = nutrients[key] as? NSNumber else { return false }
+        return number.doubleValue.isFinite && number.doubleValue >= 0
+      }
+      var meta: [String: Any] = [
+        "kind": entry["kind"] ?? "food", "ingredientId": ref["ingredientId"] ?? id,
+        "source": food["source"] ?? "", "url": food["sourceUrl"] ?? "",
+        "amount": food["defaultLogAmount"] ?? 100, "unit": food["measureUnit"] ?? "g",
+        "coreKnown": coreKnown
+      ]
+      if let basis = ref["basis"] ?? food["preparation"] { meta["basis"] = basis }
+      if let density = food["gramsPerMl"] { meta["density"] = density }
+      return [id, meta]
+    }
     // No plaintext file, no full nutrient dump across the JS bridge. Index metadata
     // and requested details remain observable at runtime; the embedded key is recoverable.
     return CatalogStore(index: try jsonString(payload), foods: byId, profiles: profiles)

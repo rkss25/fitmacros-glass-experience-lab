@@ -35,9 +35,9 @@ export function foodEntryMetricColumnWidth(fontScale:number,entries:readonly Ent
 /** Diary and confirmation retain the three-row body. Discovery reserves a fourth line.
  * The name alone reserves More space; portion and nutrition use full width.
  * An entry's parent owns hitboxes, menu actions and persistence. */
-export function FoodEntryContent({name,grams,serving,measureUnit='g',gramsPerMl,nutrients,trailingAction,metricColumnWidth,resultDetail}:{
+export function FoodEntryContent({name,grams,serving,measureUnit='g',gramsPerMl,nutrients,trailingAction,metricColumnWidth,resultDetail,descriptor}:{
  name:string;grams:number;serving:number;measureUnit?:'g'|'mL';gramsPerMl?:number;
- nutrients:MetricValues;trailingAction?:React.ReactNode;metricColumnWidth?:number;resultDetail?:string;
+ nutrients:MetricValues;trailingAction?:React.ReactNode;metricColumnWidth?:number;resultDetail?:string;descriptor?:string;
 }){
  const {fontScale}=useWindowDimensions();
  const discovery=resultDetail!==undefined;
@@ -52,10 +52,10 @@ export function FoodEntryContent({name,grams,serving,measureUnit='g',gramsPerMl,
     style={{fontSize:15,fontWeight:'500',color:colors.ink,...(discovery?{lineHeight:20}:{})}}>{name}</Text>
    {trailingAction&&<View style={{...moreActionPlacement,zIndex:1}}>{trailingAction}</View>}
   </View>
-  {discovery&&<View testID="food-entry-detail-row" style={{height:detailHeight,justifyContent:'center'}}>
-   <Text numberOfLines={1} accessible={!!resultDetail} accessibilityElementsHidden={!resultDetail}
-    style={{fontSize:12,lineHeight:16,color:colors.muted}}>{resultDetail||' '}</Text>
-  </View>}
+  <View testID="food-entry-detail-row" style={{...(discovery?{height:detailHeight}:{minHeight:detailHeight}),justifyContent:'center'}}>
+   <Text numberOfLines={discovery?1:compactTextLineLimit(fontScale,2)}
+    style={{fontSize:12,lineHeight:16,color:colors.muted}}>{descriptor||resultDetail||'Food entry'}</Text>
+  </View>
   <SearchPortionLine enabled={discovery} height={metricHeight}>
   <View testID="food-entry-portion-row" style={{flexDirection:'row',flexWrap:discovery?'nowrap':'wrap',alignItems:'center',columnGap:spacing.sm,rowGap:spacing.xs}}>
    <View accessible accessibilityLabel={'Amount: '+amountText} style={{width:columnWidth,flexShrink:0,flexDirection:'row',alignItems:'center',gap:4}}>

@@ -2,7 +2,7 @@ import {foodCatalog,CATALOG_VERSION,bundledFoodCount} from './catalog';
 import {findByBarcode,searchFoods} from '../domain/logic';
 import {COLLIDING_ID,HISTORICAL_ID} from '../domain/catalogReference';
 import type {CatalogAccess,CatalogOptions} from './catalogAccess';
-import {createFoodSearchIndex} from '../domain/searchResults.mjs';
+import {createFoodSearchIndex,type SearchContext} from '../domain/searchResults.mjs';
 
 const byId=new Map(foodCatalog.map(food=>[food.id,food]));
 const historical:CatalogAccess['historical']=(id)=>{
@@ -23,7 +23,7 @@ export function withUsdaFallback(indexed:Omit<CatalogAccess,'demoFoods'>):Catalo
  const searchIndex=indexed.searchIndex;
  return {...indexed,demoFoods:()=>foodCatalog,
   ...(searchIndex?{searchIndex:{
-   matches:(q:string)=>{const hits=searchIndex.matches(q);return hits.length?hits:usdaIndex.matches(q);},
+   matches:(q:string,context?:SearchContext)=>{const hits=searchIndex.matches(q,context);return hits.length?hits:usdaIndex.matches(q,context);},
    matchSaved:searchIndex.matchSaved,
    hydrate:searchIndex.hydrate,
   }}:{}),

@@ -196,3 +196,15 @@ The authoritative iOS-only decision supersedes earlier fallback rules in `NATIVE
 ## Delivery gates (distinct)
 
 **Source candidate:** native fixed sheet and shared glass-action ownership migrated; old non-iOS renderer retained outside the iOS execution path for build safety. **Automated lint/types/functional tests:** NOT TESTED until executed against checked-out dependencies. **Expo autolinking/CocoaPods:** NOT TESTED; stale `ios/Podfile.lock` does not contain `FitmacrosCalendar`. **Swift/Xcode build:** NOT TESTED. **Install/launch:** NOT TESTED. **iPhone long press/corners/wheels/voice/camera:** NOT TESTED. **User visual acceptance:** PENDING. Never infer a device PASS from a successful commit or source inspection.
+
+### Food entry refinement (10 December 2026)
+| Responsibility | Canonical owner |
+|---|---|
+| Food descriptor | catalogReference.ts |
+| Plus and ingredient search results | FoodSearchResults.tsx + searchResults.mjs |
+| Ingredient eligibility | ingredientSearch.mjs; dishRecipe.ts final validation |
+| Search interaction / motion | QuickSearch.tsx (unchanged) |
+| Single portion modal | FoodPortionEditor.tsx + PortionFields.tsx |
+| Nested disclosure | Disclosure.tsx |
+| Nutrient column geometry | FoodEntryContent.tsx + NutrientIcons.tsx |
+| Native counted tabs | SegmentedTabs.tsx + NativePeriodTabs.ios.tsx |

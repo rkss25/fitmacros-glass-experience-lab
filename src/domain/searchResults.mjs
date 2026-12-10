@@ -1,4 +1,5 @@
 // The Log Food result model is independent of rendering and nutrition hydration.
+import {eligibleIngredientFood,eligibleIngredientHit} from './ingredientSearch.mjs';
 import {discoveryKey,scoreDiscovery} from '../../scripts/catalog/discovery-query.mjs';
 
 export const SEARCH_TABS=['All','Recents','Favorites'];
@@ -35,10 +36,11 @@ export function createFoodSearchIndex(foods){
  const byId=new Map(foods.map(f=>[f.id,f])),cache=new Map();
  const match=(q,items)=>items.flatMap(f=>{const h=matchFood(f,q);return h?[h]:[];});
  return {
-  matches:q=>{
+  matches:(q,context)=>{
    if(!q.trim())return [];
-   if(cache.has(q))return cache.get(q);
-   const hits=match(q,foods);cache.set(q,hits);if(cache.size>8)cache.delete(cache.keys().next().value);
+   const key=JSON.stringify([q,context??'food']);
+   if(cache.has(key))return cache.get(key);
+   const hits=match(q,context==='ingredient'?foods.filter(eligibleIngredientFood):foods);cache.set(key,hits);if(cache.size>8)cache.delete(cache.keys().next().value);
    return hits;
   },
   matchSaved:(q,ids)=>match(q,[...new Set(ids)].flatMap(id=>byId.has(id)?[byId.get(id)]:[])),
@@ -60,18 +62,19 @@ export function relevanceTier(input,hit){
  return 4;
 }
 
-export function buildSearchResults(query,personalFoods,recents,favorites,index,usage=new Map()){
- const personal=new Map(personalFoods.map(f=>[f.id,f]));
- const recent=new Map(recents.map(r=>[r.food.id,r]));
- const favorite=new Map(favorites.map(r=>[r.food.id,r]));
+export function buildSearchResults(query,personalFoods,recents,favorites,index,usage=new Map(),context='food'){
+ const eligible=f=>context!=='ingredient'||eligibleIngredientFood(f);
+ const personal=new Map(personalFoods.filter(eligible).map(f=>[f.id,f]));
+ const recent=new Map(recents.filter(r=>eligible(r.food)).map(r=>[r.food.id,r]));
+ const favorite=new Map(favorites.filter(r=>eligible(r.food)).map(r=>[r.food.id,r]));
  const savedIds=[...new Set([...recent.keys(),...favorite.keys()])];
  // ONE indexed query, returning metadata for all actual matches; saved identities
  // not present in the global result set receive direct metadata lookup, not a
  // second indexed search or a truncated initial-page intersection.
  const hits=new Map();
- for(const hit of (query.trim()?index.matches(query):[]))if(!hits.has(hit.id))hits.set(hit.id,hit);
- for(const hit of index.matchSaved(query,savedIds.filter(id=>!hits.has(id))))if(!hits.has(hit.id))hits.set(hit.id,hit);
- for(const food of [...personal.values(),...recents.map(r=>r.food),...favorites.map(r=>r.food)]){
+ for(const hit of (query.trim()?index.matches(query,context):[]))if((context!=='ingredient'||eligibleIngredientHit(hit))&&!hits.has(hit.id))hits.set(hit.id,hit);
+ for(const hit of index.matchSaved(query,savedIds.filter(id=>!hits.has(id))))if((context!=='ingredient'||eligibleIngredientHit(hit))&&!hits.has(hit.id))hits.set(hit.id,hit);
+ for(const food of [...personal.values(),...[...recent.values()].map(r=>r.food),...[...favorite.values()].map(r=>r.food)]){
   if(hits.has(food.id))continue;
   const hit=matchFood(food,query);if(hit)hits.set(hit.id,hit);
  }

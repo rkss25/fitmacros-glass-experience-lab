@@ -1,9 +1,7 @@
-import {Text,View,useWindowDimensions} from 'react-native';
-import {HStack,Host,Image,Menu,Picker,RNHostView,Spacer,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
+import {useWindowDimensions} from 'react-native';
+import {HStack,Host,Image,Menu,Picker,Spacer,Text as SwiftText,Toggle} from '@expo/ui/swift-ui';
 import {accessibilityLabel,buttonStyle,font,frame,menuActionDismissBehavior,menuIndicator,menuStyle,pickerStyle,tag,foregroundColor} from '@expo/ui/swift-ui/modifiers';
-import {ChevronRight} from 'lucide-react-native';
 import {colors,spacing,controlSizes} from './tokens';
-import {managerMenuRow} from './SharedList';
 
 export type NativeValueOption<T extends string>={value:T;label:string};
 type Props<T extends string>={
@@ -37,12 +35,10 @@ export function NativeValueMenu<T extends string>({valueLabel,fieldLabel,fieldCo
  // Grouped value rows require a stable, muted, single-line label rather than
  // Picker's system-selected value (which can wrap or tint the text).
  if(groupedValue)return <Host style={{width:contentWidth,height:fieldHeight}} testID="native-value-menu-host">
-  <Menu label={<RNHostView matchContents>
-   <View style={{width:contentWidth,height:fieldHeight,flexDirection:'row',alignItems:'center',justifyContent:'flex-end',gap:8}}>
-    <Text numberOfLines={1} adjustsFontSizeToFit style={{...managerMenuRow.value,color:colors.muted,flexShrink:1}}>{valueLabel}</Text>
-    <ChevronRight size={17} color={colors.muted}/>
-   </View>
-  </RNHostView>} modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden'),
+  <Menu label={<HStack spacing={8} modifiers={[frame({width:contentWidth,height:fieldHeight,alignment:'trailing'})]}>
+   <SwiftText modifiers={[font({size:16,weight:'regular'}),foregroundColor(colors.muted)]}>{valueLabel}</SwiftText>
+   <Image systemName="chevron.right" size={14} color={colors.muted}/>
+  </HStack>} modifiers={[menuStyle('button'),buttonStyle('plain'),menuIndicator('hidden'),
    frame({width:contentWidth,height:fieldHeight}),accessibilityLabel(accessibilityName)]}>
    {options.map(option=><Toggle key={option.value} label={option.label}
     isOn={selected.includes(option.value)}

@@ -114,11 +114,12 @@ test('Search and viewing never open discard; only real review portion/category e
 test('One active Log Food renderer, one shared selector, one Search field and shared row',()=>{
  const src=(path:string)=>readFileSync(path,'utf8');
  const modal=src('src/ui/LoggingModal.tsx');
+ const shared=src('src/ui/FoodSearchResults.tsx');
  const row=src('src/ui/FoodEntryContent.tsx');
  assert.match(modal,/testID="log-food-page-one"/);
- assert.match(modal,/testID="log-food-page-two"/);
- assert.match(modal,/<SegmentedTabs items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
- assert.match(modal,/<FlatList ref=\{searchList\} data=\{visibleSearchRows\}/);
+ assert.match(shared,/testID="log-food-page-two"/);
+ assert.match(shared,/<SegmentedTabs items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
+ assert.match(shared,/<FlatList ref=\{searchList\} data=\{visibleSearchRows\}/);
  assert.doesNotMatch(modal,/sections\.map\(section=>|expanded\[section\.key\]|Show More|Show Less|searchCatalogPages/);
  assert.match(modal,/screen==='review'/);
  assert.match(modal,/reviewHasUnsavedChanges\(/);
@@ -137,7 +138,7 @@ test('One active Log Food renderer, one shared selector, one Search field and sh
  assert.match(src('src/ui/SharedList.tsx'),/export function ListEmptyRow/);
  assert.doesNotMatch(modal,/kind="card" feedback="darken" immediate/);
  assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
- assert.match(modal,/label=\{'Review '\+food\.name\}/);
+ assert.match(shared,/label=\{actionLabel\+' '\+food\.name\}/);
  assert.match(modal,/suggestions\.map\(\(food,index\)=>/);
  assert.match(modal,/<ScrollView horizontal directionalLockEnabled/);
  assert.match(modal,/createSubmissionGate\(\)/);

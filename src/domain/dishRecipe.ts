@@ -1,4 +1,6 @@
-import {FALLBACK_SERVING_GRAMS} from './servingAmount';
+import {FALLBACK_SERVING_GRAMS,defaultLogAmount,foodMeasureUnit,measuredToGrams} from './servingAmount';
+import type {CatalogFood} from './catalogReference';
+import {eligibleIngredientFood} from './ingredientSearch.mjs';
 import {nutrientKeys,type Food,type NutrientKey,type Nutrients} from './types';
 
 export type WeightBasis='raw'|'dry'|'cooked'|'as-sold'|'drained'|'prepared';
@@ -41,6 +43,17 @@ export function isIngredientPortion(line:IngredientPortion){
   standardNutrients.every(k=>line.profile.per100[k]!==null)&&
   Object.entries(line.retainedNutrients??{}).every(([k,v])=>nutrientKeys.includes(k as NutrientKey)&&
    (v===null?!standardNutrients.includes(k as typeof standardNutrients[number]):typeof v==='number'&&Number.isFinite(v)&&v>=0));
+}
+/** One verified ingredient conversion, shared by search selection and editing.
+ * The chosen amount is mass; retained profile values stay per 100 g. */
+export function ingredientPortionFromFood(food:Food,key:string,grams=measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl)):IngredientPortion|null{
+ if(!eligibleIngredientFood(food))return null;
+ const ref=(food as CatalogFood).ingredientReference,basis=ref?.basis??food.preparation;
+ if(!basis)return null;
+ const line:IngredientPortion={key,ingredientId:ref?.ingredientId??food.id,name:food.name,basis,
+  grams,edibleGrams:grams,nutritionGrams:grams,profile:{id:ref?.profileId??food.id,source:food.source,url:food.sourceUrl,basis,
+  per100:Object.fromEntries(nutrientKeys.map(k=>[k,food.per100[k]??null])) as Nutrients}};
+ return isIngredientPortion(line)?line:null;
 }
 export function assertRecipeReady(recipe:DishRecipe):asserts recipe is DishRecipe{
  if(!recipe.id.trim()||!recipe.name.trim()||(!validUrl(recipe.sourceUrl)&&recipe.yieldEvidence?.type!=='fitmacros-estimate')||

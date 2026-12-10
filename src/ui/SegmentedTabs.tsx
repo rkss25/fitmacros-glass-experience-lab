@@ -38,10 +38,9 @@ export function SegmentedTabs({
  const segmentWidth=Math.max(0,(width-8)/Math.max(1,items.length));
  const maxIndex=Math.max(1,items.length-1);
  const actualCounts=counts?.length===items.length?counts:undefined;
- const labels=actualCounts?items.map((name,index)=>name+' '+String(actualCounts[index])):items;
  if(Platform.OS==='ios'){
   return <View testID={testID} style={{marginBottom:sectionStackGap}}>
-   <NativePeriodTabs items={labels} selectedIndex={selectedIndex} onSelect={onSelect}
+   <NativePeriodTabs items={items} counts={actualCounts} selectedIndex={selectedIndex} onSelect={onSelect}
     testID={testID+'-native'}/>
   </View>;
  }
@@ -64,8 +63,8 @@ export function SegmentedTabs({
     setMoving(!reduced);onSelect(index);
    }}
    style={{flex:1,minHeight:44,alignItems:'center',justifyContent:'center'}}>
-   <Text style={{fontSize:13,fontWeight:index===selectedIndex?'600':'500',
-    color:colors.ink}} numberOfLines={actualCounts?1:undefined}>{name}{actualCounts?<Text style={{fontSize:11,fontWeight:'400'}}> {actualCounts[index]}</Text>:null}</Text>
+   <Text style={{fontSize:13,fontWeight:actualCounts?'500':index===selectedIndex?'600':'500',
+    color:colors.ink}} numberOfLines={actualCounts?1:undefined}>{name}{actualCounts?<Text style={{fontSize:13,fontWeight:'400',color:colors.muted}}> ({actualCounts[index]})</Text>:null}</Text>
   </Pressable>)}
  </View>;
 }

@@ -4,6 +4,7 @@ import {Ellipsis,type LucideIcon} from 'lucide-react-native';
 import {DisclosureChevron,CollapsibleContent} from './Disclosure';
 import type {LogEntry,Meal,Nutrients} from '../domain/types';
 import {entryPortionDraft,parsePortion} from '../domain/servingAmount';
+import {loggedFoodDescriptor} from '../domain/catalogReference';
 import {loggedMeasureUnit} from '../domain/confirmationDraft';
 import {MoreActionLabel} from './NativeActionMenu';
 import {FoodEntryContent,FoodEntryTotal,foodEntryLogRowLayout,foodEntryMetricColumnWidth} from './FoodEntryContent';
@@ -35,7 +36,7 @@ function FoodEntryRow({entry,onDetails,onHold,focused,metricColumnWidth}:{
  const holdPoint=useRef({x:0,y:0});
  const didHold=useRef(false);
  const unit=loggedMeasureUnit(entry);
- const content=<FoodEntryContent name={entry.foodName} grams={entry.grams}
+ const content=<FoodEntryContent name={entry.foodName} descriptor={loggedFoodDescriptor(entry)} grams={entry.grams}
   serving={parsePortion(entryPortionDraft(entry,unit).serving)} measureUnit={unit} gramsPerMl={entry.gramsPerMl}
   nutrients={entry.nutrients} metricColumnWidth={metricColumnWidth}/>;
  if(Platform.OS==='ios'){

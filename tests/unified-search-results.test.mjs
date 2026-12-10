@@ -38,16 +38,32 @@ test('verified equivalence groups collapse but distinct same-name variants survi
  assert.equal(r.Favorites[0].hit.id,'b');
  assert.equal(r.All[0].hit.id,'b');
 });
-test('active search owns one shared selector and virtualized list without changing the input owner',()=>{
+test('ingredient context excludes recipes and unverified foods before counts and hydration',()=>{
+ const egg={id:'egg',name:'Egg',subtitle:'Raw',preparation:'raw',source:'USDA',sourceUrl:'https://example.com',per100:{calories:140,protein:12,carbohydrates:1,total_fat:10},defaultLogAmount:50};
+ const dish={...egg,id:'dish',name:'Egg dish',catalogKind:'recipe'};
+ const meal={...egg,id:'meal',name:'Egg meal',catalogKind:'meal'};
+ const invalid={...egg,id:'invalid',name:'Egg unknown',sourceUrl:''};
+ const liquid={...egg,id:'liquid',name:'Egg liquid',measureUnit:'mL',gramsPerMl:undefined};
+ const foods=[egg,dish,meal,invalid,liquid],idx=createFoodSearchIndex(foods);
+ const recent=foods.map(food=>({food,loggedEntry:{createdAt:1}})),fav=foods.map(food=>({food}));
+ const result=buildSearchResults('Egg',foods,recent,fav,idx,new Map(),'ingredient');
+ assert.deepEqual(searchTabCounts(result),[1,1,1]);
+ assert.deepEqual(searchTabCounts(buildSearchResults('Egg',foods,recent,fav,idx)),[5,5,5]);
+ assert.equal(hydrateSearchWindow(idx,result.All,20,new Map())[0].food.id,'egg');
+});
+test('Plus and Add Ingredient share the virtualized results and QuickSearch owner',()=>{
  const page=readFileSync('src/ui/LoggingModal.tsx','utf8');
- assert.equal((page.match(/<QuickSearch /g)||[]).length,1);
- assert.equal((page.match(/<SegmentedTabs /g)||[]).length,1);
- assert.match(page,/items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
- assert.match(page,/<FlatList ref=\{searchList\}/);
- assert.match(page,/const selectedSearchEmpty=selectedSearchRows.length===0/);
+ const add=readFileSync('src/ui/AddIngredientSearch.tsx','utf8');
+ const shared=readFileSync('src/ui/FoodSearchResults.tsx','utf8');
+ for(const source of [page,add]){
+  assert.equal((source.match(/<QuickSearch /g)||[]).length,1);
+  assert.equal((source.match(/<FoodSearchResults /g)||[]).length,1);
+  assert.doesNotMatch(source,/<SegmentedTabs |<FlatList /);
+ }
+ assert.equal((shared.match(/<SegmentedTabs /g)||[]).length,1);
+ assert.match(shared,/items=\{SEARCH_TABS\} counts=\{resultCounts\}/);
+ assert.match(shared,/<FlatList ref=\{searchList\}/);
+ assert.match(add,/context:'ingredient'/);
+ assert.match(add,/context="ingredient"/);
  assert.doesNotMatch(page,/Previously Logged|Top Results|Show More|Show Less|logFoodSearchSections\(/);
- const input=page.slice(page.indexOf('const setSearchQuery='),page.indexOf('const enterReview='));
- assert.doesNotMatch(input,/setSearchTab|Keyboard.dismiss|interpret/);
- const selector=page.slice(page.indexOf('const selectSearchTab='),page.indexOf('const showLogFoodFeedback='));
- assert.doesNotMatch(selector,/setQuery|Keyboard.dismiss|interpret/);
 });

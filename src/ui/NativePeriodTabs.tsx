@@ -2,5 +2,5 @@
  * period selection UI in MetricDetail.
  */
 export function NativePeriodTabs(_props:{
- items:readonly string[];selectedIndex:number;onSelect:(index:number)=>void;testID?:string
+ items:readonly string[];counts?:readonly number[];selectedIndex:number;onSelect:(index:number)=>void;testID?:string
 }){return null;}

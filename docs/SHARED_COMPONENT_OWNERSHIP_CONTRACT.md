@@ -169,3 +169,9 @@ The current source-consolidation work retains the sole SwiftUI calendar renderer
 **Still open:** freshly installing CocoaPods, Xcode/Swift compilation, real iPhone calendar and Plus hold behavior, fixed/floating modal curvature, light/dark accessibility, and user visual acceptance. Treat every unexecuted native/build check as **NOT TESTED**.
 
 **This policy names owners; the component registry inventories them. Neither is a substitute for actual native rendering, testing or evidence.**
+
+### Food-entry and ingredient refinement — 10 December 2026
+- `FoodEntryContent` owns the name, meaningful descriptor, portion and five-nutrient row. `catalogReference.foodDescriptor` and `loggedFoodDescriptor` resolve known metadata without reinterpreting immutable diary snapshots. Nested ingredient rows retain their compact preparation/portion presentation.
+- `FoodSearchResults` and its source/result hooks own the three tabs, ranking results, exact counts, bounded hydration, empty state and list. Both Plus and `AddIngredientSearch` use these owners and `QuickSearch`. Ingredient eligibility is applied before ranking/deduplication/counting, and the dish domain revalidates selection.
+- `FoodPortionEditor` owns isolated weight/serving edits and shared Apply/Cancel; `PortionFields`, servingAmount and dishRecipe retain conversion/calculation ownership. Ingredient additions return a parent draft, not a separate log.
+- `DishIngredientsPanel` uses shared `DisclosureChevron`, `CollapsibleContent`, and shared nutrient-column sizing. Grouped native value menus retain native aligned layout. Counted native tabs use system segmented Picker with composed labels; uncounted tabs retain their existing control.

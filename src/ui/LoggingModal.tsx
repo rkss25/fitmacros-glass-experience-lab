@@ -1,31 +1,25 @@
 import React,{createContext,useCallback,useContext,useMemo,useRef,useState} from 'react';
-import {FlatList,Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,View} from 'react-native';
+import {Keyboard,KeyboardAvoidingView,Platform,ScrollView,Text,View} from 'react-native';
 import {Plus,Search} from 'lucide-react-native';
 import {usePathname,useRouter} from 'expo-router';
 import {useDemo} from '../data/demo';
-import {useCatalog,referencedCatalogFoods,uniqueFoods} from '../data/catalogAccess';
 import {savedEntryCatalogId} from '../domain/catalogReference';
-import {collectionAsFood} from '../domain/personalLibrary';
-import {dateKey,findByBarcode,makeEntry,makeNutrients} from '../domain/logic';
-import {favoriteFoods,isActualLoggedEntry,recentLoggedFoods,reviewHasUnsavedChanges,
- type LogFoodResult} from '../domain/logFoodDiscovery';
-import {buildSearchResults,createFoodSearchIndex,hydrateSearchWindow,SEARCH_PAGE_SIZE,SEARCH_TABS,
- searchTabCounts,type SearchResults,type SearchTab} from '../domain/searchResults.mjs';
+import {dateKey,findByBarcode,makeEntry} from '../domain/logic';
+import {reviewHasUnsavedChanges} from '../domain/logFoodDiscovery';
 import {dishPortion,parsePortion,portionWithEditedMass,defaultLogAmount,foodMeasureUnit,gramsToMeasured,measuredToGrams,numberText,newPortion,entryPortionDraft,portionSnapshot,type PortionDraft} from '../domain/servingAmount';
 import type {Food,LogEntry,Meal} from '../domain/types';
 import {libraryInterpret,suggestedFoods,type ResolvedFood} from '../domain/smartLog';
 import {ConfirmationContent,type ConfirmationItem} from './FoodDetailsContent';
 import {dishAsPortionedFood} from '../domain/dishRecipe';
 import {applyLoggedPortion,loggedMeasureUnit,snapshotFood,reviewFood} from '../domain/confirmationDraft';
-import {FoodResultContent} from './FoodResultContent';
-import {ListContentRow,ListEmptyRow,ListGroup,ListGroupCell,ListSearchEmptyState} from './SharedList';
-import {SegmentedTabs} from './SegmentedTabs';
+import {FoodSearchResults,LogFoodResultRow,useFoodSearchResults,useFoodSearchSources} from './FoodSearchResults';
+import {ListContentRow,ListEmptyRow,ListGroup} from './SharedList';
 import {colors,spacing,sectionStackGap,sectionHeading,fullWidthAccentTintActionStyle} from './tokens';
 import {MatteAction} from './MatteAction';
 import {FullscreenCamera} from './FullscreenCamera';
 import {FixedModal,type NativeFixedScrollBody} from './ModalPresentation';
 import {QuickSearch,type QuickSearchHandle} from './QuickSearch';
-import {taskDockEmptySearchClearance,taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
+import {taskDockScrollClearance,taskDockSafeAreaCompensation} from './taskDockGeometry';
 import {NativeActionMenu} from './NativeActionMenu';
 import {chooseFoodPhotoFromLibrary} from './foodPhotoPicker';
 import {createSubmissionGate} from './submissionGate';
@@ -39,15 +33,6 @@ type Source='suggestions'|'search'|'barcode'|'photo'|'review';
 type Start={day?:string;meal?:Meal};
 type LoggingContextType={open:(start?:Start)=>void;close:()=>void;isOpen:boolean};
 const Context=createContext<LoggingContextType|null>(null);
-const emptySearchResults:SearchResults={All:[],Recents:[],Favorites:[]};
-const initialSearchLimits=():Record<SearchTab,number>=>({
- All:SEARCH_PAGE_SIZE,Recents:SEARCH_PAGE_SIZE,Favorites:SEARCH_PAGE_SIZE,
-});
-const searchEmptyCopy:Record<SearchTab,{title:string;description:string}>={
- All:{title:'No Results Found',description:'No foods match your search. Try another name or use Manual Entry.'},
- Recents:{title:'No Matching Recents',description:'No previously logged foods match. Try another name or browse All.'},
- Favorites:{title:'No Matching Favorites',description:'No favorites match. Try another name or browse All.'},
-};
 export function useLogging(){const ctx=useContext(Context);if(!ctx)throw Error('LoggingProvider missing');return ctx;}
 const fallbackMeal=():Meal=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snack';};
 /** A search suggestion is one shared menu-list row with a fixed glyph
@@ -69,23 +54,6 @@ function SearchSuggestionRow({name,onPress,index}:{
   </View>
  </ListContentRow>;
 }
-/** A result uses the exact same grouped-list press, divider, inset and
- * shared food presentation as the other menu lists. No standalone cards.
- */
-function LogFoodResultRow({item,onPress,index}:{
- item:LogFoodResult;onPress:()=>void;index:number;
-}){
- const food=item.food;
- const mass=item.loggedEntry?.grams??measuredToGrams(defaultLogAmount(food),
-  foodMeasureUnit(food),food.gramsPerMl);
- const nutrients=item.loggedEntry?.nutrients??(
-  Number.isFinite(mass)?makeNutrients(food,mass):{});
- return <ListContentRow index={index} label={'Review '+food.name} onPress={onPress}>
-  <FoodResultContent presentation="compact" food={food}
-   loggedEntry={item.loggedEntry} nutrients={nutrients}/>
- </ListContentRow>;
-}
-
 export function LoggingProvider({children}:{children:React.ReactNode}){
  useAppearance(); // Theme changes refresh search, review and row token colors.
  const router=useRouter(),pathname=usePathname(),{state,updateEntries}=useDemo();
@@ -108,9 +76,6 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const [searchDockClearance,setSearchDockClearance]=useState(taskDockScrollClearance);
  const quickSearch=useRef<QuickSearchHandle>(null);
  const cancelSearchSpeech=useCallback(()=>quickSearch.current?.cancelSpeech(),[]);
- const [searchTab,setSearchTab]=useState<SearchTab>('All');
- const [searchWindow,setSearchWindow]=useState(()=>({query:'',limits:initialSearchLimits()}));
- const searchList=useRef<FlatList<LogFoodResult&{identity:string}>>(null);
  const [reviewBaseline,setReviewBaseline]=useState<{day:string;meal:Meal;portions:string[]}>(()=>({day:dateKey(),meal:'Breakfast',portions:[]}));
  const [reviewOrigin,setReviewOrigin]=useState<'suggestions'|'search'>('suggestions');
  const reviewExit=useRef<{savedDay?:string;restoreDay:string;restoreMeal:Meal}|null>(null);
@@ -138,7 +103,7 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   }).catch(()=>setMessage('Unable to open the photo library. Check device permissions.'));
  };
  const resetSearch=()=>{
-  setScreen('suggestions');setQuery('');setSearchTab('All');setSearchWindow({query:'',limits:initialSearchLimits()});setMessage('');
+  setScreen('suggestions');setQuery('');resetResults();setMessage('');
   setSearchDockClearance(taskDockScrollClearance);
  };
  const closeCameraTo=(next:Source)=>{
@@ -148,62 +113,16 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
  const cameraDidDismiss=()=>{
   if(nativeIos&&cameraPhase==='closing'){setCameraPhase('idle');setScreen(cameraReturn.current);}
  };
- const catalog=useCatalog();
- // Keep Personal Food, Recipe and Meal identities distinct at the source.
- const userFoods=useMemo(()=>state.userFoods??[],[state.userFoods]);
- const referenceFoods=useMemo(()=>catalog.curated?referencedCatalogFoods(catalog,state.userCollections??[]):catalog.demoFoods(),[catalog,state.userCollections]);
- const publishedRecipes=useMemo(()=>referenceFoods.filter(f=>('catalogKind' in f)&&f.catalogKind==='recipe'),[referenceFoods]);
- const collectionFoods=useMemo(()=>(state.userCollections??[]).map(collection=>({
-  kind:collection.kind,
-  food:collectionAsFood(collection,[...userFoods,...referenceFoods],state.userCollections??[],publishedRecipes)
- })).filter((row):row is {kind:'recipe'|'meal';food:Food}=>row.food!==null),
- [userFoods,state.userCollections,referenceFoods,publishedRecipes]);
- const recipeFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='recipe').map(row=>row.food),[collectionFoods]);
- const mealFoods=useMemo(()=>collectionFoods.filter(row=>row.kind==='meal').map(row=>row.food),[collectionFoods]);
- const personalFoods=useMemo(()=>[...userFoods,...recipeFoods,...mealFoods],[userFoods,recipeFoods,mealFoods]);
- const savedFoods=useMemo(()=>{
-  if(!catalog.curated)return catalog.demoFoods();
-  const ids=new Set([...(state.favoriteFoodIds??[]),...state.entries.filter(e=>!e.id.startsWith('demo-history-')&&!e.id.startsWith('seed-')).map(e=>savedEntryCatalogId(e,true))]);
-  return [...ids].flatMap(id=>{const f=catalog.detail(id);return f?[f]:[]});
- },[catalog,state.favoriteFoodIds,state.entries]);
- const allFoods=useMemo(()=>uniqueFoods([...personalFoods,...savedFoods]),[personalFoods,savedFoods]);
- const recentRows=useMemo(()=>recentLoggedFoods(state.entries,allFoods,catalog.curated),[state.entries,allFoods,catalog]);
- const allFavoriteRows=useMemo(()=>favoriteFoods(state.favoriteFoodIds??[],allFoods,state.entries,catalog.curated),[state.favoriteFoodIds,allFoods,state.entries,catalog.curated]);
- const favoriteRows=useMemo(()=>allFavoriteRows.slice(0,4),[allFavoriteRows]);
+ const searchSources=useFoodSearchSources();
+ const {catalog,userFoods,personalFoods,allFoods,recentRows,favoriteRows}=searchSources;
  const indexedSearch=useCallback((term:string,limit:number)=>catalog.search(term,{limit}),[catalog]);
  const suggestions=useMemo(()=>suggestedFoods(allFoods,
   state.entries.slice(-20).reverse().map(e=>savedEntryCatalogId(e,catalog.curated)),meal,catalog.curated?indexedSearch:undefined).slice(0,4),
   [allFoods,meal,state.entries,catalog,indexedSearch]);
- const searchIndex=useMemo(()=>catalog.searchIndex??createFoodSearchIndex(catalog.demoFoods()),[catalog]);
- const usage=useMemo(()=>{
-  const counts=new Map<string,number>();
-  for(const entry of state.entries){if(!isActualLoggedEntry(entry))continue;
-   const id=savedEntryCatalogId(entry,catalog.curated);counts.set(id,Math.min(3,(counts.get(id)??0)+1));}
-  return counts;
- },[state.entries,catalog.curated]);
  const searchSession=screen==='search'||(screen==='review'&&reviewOrigin==='search')||
   ((screen==='photo'||screen==='barcode')&&cameraOrigin.current==='search');
- const searchResults=useMemo(()=>searchSession?
-  buildSearchResults(query,personalFoods,recentRows,allFavoriteRows,searchIndex,usage):emptySearchResults,
-  [searchSession,query,personalFoods,recentRows,allFavoriteRows,searchIndex,usage]);
- const resultCounts=useMemo(()=>searchTabCounts(searchResults),[searchResults]);
- const selectedSearchRows=searchResults[searchTab];
- const selectedSearchEmpty=selectedSearchRows.length===0;
- const hydratedSearch=useMemo(()=>new Map<string,Food>(),[searchResults]);
- const visibleLimit=searchWindow.query===query?searchWindow.limits[searchTab]:SEARCH_PAGE_SIZE;
- const visibleSearchRows=useMemo(()=>hydrateSearchWindow(searchIndex,selectedSearchRows,
-  visibleLimit,hydratedSearch),[searchIndex,selectedSearchRows,visibleLimit,hydratedSearch]);
- const loadMoreSearch=useCallback(()=>{
-  setSearchWindow(current=>{
-   if(current.query!==query)return current;
-   const next=Math.min(selectedSearchRows.length,current.limits[searchTab]+SEARCH_PAGE_SIZE);
-   return next<=current.limits[searchTab]?current:{...current,limits:{...current.limits,[searchTab]:next}};
-  });
- },[query,searchTab,selectedSearchRows.length]);
- const selectSearchTab=useCallback((index:number)=>{
-  const next=SEARCH_TABS[index];if(!next||next===searchTab)return;
-  searchList.current?.scrollToOffset({offset:0,animated:false});setSearchTab(next);
- },[searchTab]);
+ const searchModel=useFoodSearchResults({query,active:searchSession,sources:searchSources});
+ const {selectedSearchEmpty,resetResults,updateResultQuery}=searchModel;
  // Centered tab empty content owns routine misses; keep actionable errors.
  const showLogFoodFeedback=shouldShowLogFoodFeedback(message,screen,selectedSearchEmpty);
  const closeComposer=useCallback(()=>{
@@ -252,11 +171,11 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   setSavePending(false);setSaveError('');
   const draftDay=input.day??dateKey(),draftMeal=input.meal??fallbackMeal();
   setDay(draftDay);setMeal(draftMeal);
-  setScreen('suggestions');setQuery('');setSearchDockClearance(taskDockScrollClearance);setSearchTab('All');setSearchWindow({query:'',limits:initialSearchLimits()});setItems([]);setPortions([]);
+  setScreen('suggestions');setQuery('');setSearchDockClearance(taskDockScrollClearance);resetResults();setItems([]);setPortions([]);
   setReviewBaseline({day:draftDay,meal:draftMeal,portions:[]});
   setReviewOrigin('suggestions');reviewExit.current=null;
   setMessage('');setBarcode('');setCameraPhase('idle');cameraOrigin.current='suggestions';
- },[]);
+ },[resetResults]);
  const start=useCallback((input:Start={})=>{
   if(composerPhaseRef.current!=='idle')return;
   composerPhaseRef.current='open';
@@ -274,10 +193,9 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
   if(legacyPending.current){legacyPending.current=false;start();}
  },[pathname,router,lastMainRoute,start,diary]);
  const setSearchQuery=useCallback((value:string)=>{
-  setQuery(value);setSearchWindow({query:value,limits:initialSearchLimits()});
-  searchList.current?.scrollToOffset({offset:0,animated:false});
+  setQuery(value);updateResultQuery(value);
   setScreen('search');setMessage('');
- },[]);
+ },[updateResultQuery]);
  const enterReview=(parts:ResolvedFood[],amounts:string[],from:'suggestions'|'search',
   activate=true,recall?:PortionDraft,original?:LogEntry,favoriteId?:string)=>{
   const next=amounts.map((amount,index)=>index===0&&recall?recall:parts[index]?.food.dish?dishPortion(parsePortion(amount)):newPortion(amount));
@@ -407,31 +325,8 @@ export function LoggingProvider({children}:{children:React.ReactNode}){
        <Text style={{fontSize:16,fontWeight:'600',color:colors.accent}}>Manual Entry</Text>
       </MatteAction>
      </ScrollView>:
-     <View style={{flex:1,paddingTop:geometry.topInset}}>
-      <SegmentedTabs items={SEARCH_TABS} counts={resultCounts}
-       selectedIndex={SEARCH_TABS.indexOf(searchTab)} onSelect={selectSearchTab}
-       testID="log-food-search-tabs"/>
-      {selectedSearchEmpty?
-       <ScrollView contentInsetAdjustmentBehavior="never" style={{flex:1}} keyboardShouldPersistTaps="handled"
-        onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16}
-        testID="log-food-page-two" showsVerticalScrollIndicator={false}
-        contentContainerStyle={{flexGrow:1,paddingBottom:taskDockEmptySearchClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)}}>
-        <ListSearchEmptyState title={searchEmptyCopy[searchTab].title}
-         description={searchEmptyCopy[searchTab].description}/>
-       </ScrollView>:
-       <FlatList ref={searchList} data={visibleSearchRows}
-        keyExtractor={item=>item.identity} initialNumToRender={10} maxToRenderPerBatch={10}
-        windowSize={7} onEndReached={loadMoreSearch} onEndReachedThreshold={0.5}
-        contentInsetAdjustmentBehavior="never" style={{flex:1}} keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="none" showsVerticalScrollIndicator={false}
-        onScroll={event=>geometry.onScroll(event.nativeEvent.contentOffset.y)} scrollEventThrottle={16}
-        testID="log-food-page-two"
-        contentContainerStyle={{paddingBottom:searchDockClearance+taskDockSafeAreaCompensation(geometry.safeAreaBottom)}}
-        renderItem={({item,index})=><ListGroupCell first={index===0} last={index===selectedSearchRows.length-1}>
-         <LogFoodResultRow index={index} item={item}
-          onPress={()=>select(item.food,false,item.loggedEntry)}/>
-        </ListGroupCell>}/>}
-     </View>}
+     <FoodSearchResults model={searchModel} geometry={geometry} searchDockClearance={searchDockClearance}
+      onSelect={item=>select(item.food,false,item.loggedEntry)}/>}
      {screen!=='review'&&showLogFoodFeedback?<Text accessibilityRole="alert" style={{fontSize:12,color:message.startsWith('Matched')?colors.accent:colors.danger,lineHeight:17}}>{message}</Text>:null}
      {(browseScreen==='suggestions'||browseScreen==='search')&&
        <QuickSearch ref={quickSearch} mode="search-and-ask" placement="overlay"

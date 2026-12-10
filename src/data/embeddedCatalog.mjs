@@ -1,10 +1,12 @@
 import {createDiscoverySearchFromIndex,discoveryKey,scoreDiscovery} from '../../scripts/catalog/discovery-query.mjs';
+import {ingredientSearchMetadata,isIngredientMetadataEligible} from '../domain/ingredientSearch.mjs';
 import {gtin} from '../../scripts/catalog/runtime-query.mjs';
 // One existing ranker; only candidate retrieval and page hydration change.
 // Native supplies metadata once and hydrates a bounded page, never the entire nutrient payload.
 export function createEmbeddedCatalog(data,historical=()=>null,readFoods){
  if(data.schema!==1||!Array.isArray(data.entries)||data.entries.length!==data.count)throw Error('Invalid embedded catalog');
- const entries=data.entries,entryById=new Map(entries.map(e=>[e.id,e]));
+ const metadata=new Map(data.ingredientMetadata??(data.foods??[]).map(f=>[f.id,ingredientSearchMetadata(f)]));
+ const entries=data.entries.map(e=>({...e,ingredientMetadata:metadata.get(e.id)})),entryById=new Map(entries.map(e=>[e.id,e]));
  if(entryById.size!==data.count)throw Error('Duplicate catalog IDs');
  if(!readFoods){
   // Build-time verification transport, never used by the native binding.
@@ -21,14 +23,15 @@ export function createEmbeddedCatalog(data,historical=()=>null,readFoods){
   const groups=words.map((word,i)=>{if(!prefix||i!==words.length-1)return postings.get(word)??[];let lo=0,hi=terms.length;while(lo<hi){const mid=(lo+hi)>>>1;if(terms[mid]<word)lo=mid+1;else hi=mid;}const result=new Set();for(let i=lo;i<terms.length&&terms[i].startsWith(word);i++)for(const n of postings.get(terms[i]))result.add(n);return [...result];}).sort((a,b)=>a.length-b.length);
   let ids=new Set(groups[0]);for(const group of groups.slice(1)){const next=new Set(group);ids=new Set([...ids].filter(id=>next.has(id)));if(!ids.size)break;}return [...ids];
  }
- const rank=createDiscoverySearchFromIndex((words,prefix,kind,scope)=>lookup(words,prefix).filter(i=>(kind===null||entries[i].kind===kind)&&(scope==='all'||entries[i].scope===scope)).map(i=>entries[i]),
+ const makeRank=ingredientOnly=>createDiscoverySearchFromIndex((words,prefix,kind,scope)=>lookup(words,prefix).filter(i=>(kind===null||entries[i].kind===kind)&&(scope==='all'||entries[i].scope===scope)&&(!ingredientOnly||isIngredientMetadataEligible(entries[i].ingredientMetadata))).map(i=>entries[i]),
   keys=>[...new Set(keys.flatMap(k=>deletions.get(k)??[]))].sort().slice(0,256));
+ const rank=makeRank(false),ingredientRank=makeRank(true);
  const overrides=new Map((data.searchOverrides??[]).map(([id,remove,set])=>[id,{remove,set}]));
  const present=(h,food)=>{if(!food)throw Error('Missing indexed catalog identity');const f={...food},patch=overrides.get(h.id);if(patch){for(const k of patch.remove)delete f[k];Object.assign(f,patch.set);}return {...f,name:h.name,subtitle:h.detail,resultQualifier:h.resultQualifier??h.detail};};
  const presentPage=hits=>{const byId=hydrate(hits.map(h=>h.id));return hits.map(h=>present(h,byId.get(h.id)));};
  const get=id=>entryById.has(id)?hydrate([id]).get(id)??null:null;
  const searchIndex={
-  matches:q=>rank.matches(q),
+  matches:(q,context)=>context==='ingredient'?ingredientRank.matches(q,{kind:'food'}):rank.matches(q),
   matchSaved:(q,ids)=>{
    const normalized=discoveryKey(q);
    if(normalized.length>160||new Set(normalized.split(' ')).size>12||(!normalized&&q.trim()))return [];

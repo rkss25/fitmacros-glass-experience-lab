@@ -1,57 +1,35 @@
-import React,{useMemo,useState} from 'react';
-import {Keyboard,Platform,Text,TextInput,View} from 'react-native';
-import {ChevronDown,ChevronUp,Plus} from 'lucide-react-native';
-import {useCatalog} from '../data/catalogAccess';
-import {calculateDish,editDishIngredient,isIngredientPortion,type EditableDish,type IngredientPortion} from '../domain/dishRecipe';
-import type {CatalogFood} from '../domain/catalogReference';
-import {makeNutrients} from '../domain/logic';
-import {FoodResultContent} from './FoodResultContent';
-import {nutrientKeys,type Food,type Nutrients} from '../domain/types';
-import {defaultLogAmount,foodMeasureUnit,measuredToGrams,parsePortion} from '../domain/servingAmount';
-import {ConfirmationActions} from './ConfirmationActions';
+import React,{useState} from 'react';
+import {Keyboard,Platform,Text,View,useWindowDimensions} from 'react-native';
+import {Plus} from 'lucide-react-native';
+import {calculateDish,calculateIngredient,editDishIngredient,type EditableDish,type IngredientPortion} from '../domain/dishRecipe';
+import {newPortion,portionMass,type PortionDraft} from '../domain/servingAmount';
+import {FoodPortionEditor} from './FoodPortionEditor';
+import {AddIngredientSearch} from './AddIngredientSearch';
 import {MatteAction} from './MatteAction';
-import {FloatingModal} from './ModalPresentation';
 import {MoreActionLabel,NativeActionMenu,moreActionPlacement,moreActionTitleHeight} from './NativeActionMenu';
+import {DisclosureChevron,CollapsibleContent} from './Disclosure';
+import {foodEntryMetricColumnWidth} from './FoodEntryContent';
 import {NutrientStrip} from './NutrientIcons';
-import {SearchField} from './SearchField';
-import {ListGroup,ListContentRow} from './SharedList';
 import {MetricGlyph} from './MetricGlyph';
 import {displayNumber} from './metricMath';
 import {colors,spacing,textRoles} from './tokens';
 
 const basisLabel={raw:'Raw',dry:'Dry',cooked:'Cooked','as-sold':'As sold',drained:'Drained',prepared:'Prepared'} as const;
-function candidate(food:Food,key:string):IngredientPortion|null{
- const ref=(food as CatalogFood).ingredientReference;
- const basis=ref?.basis??food.preparation;
- if(!basis||ref?.ingredientId==='ph-input-lye-water-food-grade')return null;
- const grams=measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl);
- const line:IngredientPortion={key,ingredientId:ref?.ingredientId??food.id,name:food.name,basis,
-  grams,edibleGrams:grams,nutritionGrams:grams,profile:{
-   id:ref?.profileId??food.id,source:food.source,url:food.sourceUrl,basis,
-   per100:Object.fromEntries(nutrientKeys.map(k=>[k,food.per100[k]??null])) as Nutrients}};
- return isIngredientPortion(line)?line:null;
-}
 export function DishIngredientsPanel({dish,onChange}:{dish:EditableDish;onChange?:(next:EditableDish)=>void}){
- const catalog=useCatalog();
  const [expanded,setExpanded]=useState(false);
  const [editor,setEditor]=useState<{mode:'add'|'amount';key?:string;visible:boolean}|null>(null);
- const [text,setText]=useState('');
- const [query,setQuery]=useState('');
  const [error,setError]=useState('');
  const close=()=>{
   Keyboard.dismiss();
   setEditor(old=>old&&Platform.OS==='ios'?{...old,visible:false}:null);
  };
- const results=useMemo(()=>editor?.mode==='add'&&query.trim()?
-  catalog.search(query,{kind:'food',limit:35}).filter(food=>candidate(food,'check')).slice(0,10):[],
- [catalog,editor?.mode,query]);
  const openWeight=(line:IngredientPortion)=>{
   if(editor||!onChange)return;
-  setError('');setText(String(line.grams));setEditor({mode:'amount',key:line.key,visible:true});
+  setError('');setEditor({mode:'amount',key:line.key,visible:true});
  };
  const openAdd=()=>{
   if(editor||!onChange)return;
-  setQuery('');setError('');setEditor({mode:'add',visible:true});
+  setError('');setEditor({mode:'add',visible:true});
  };
  const apply=(next:EditableDish|null,shouldClose=false)=>{
   if(!onChange)return;
@@ -59,16 +37,17 @@ export function DishIngredientsPanel({dish,onChange}:{dish:EditableDish;onChange
   onChange(next);setError('');if(shouldClose)close();
  };
  const rows=calculateDish(dish).lines;
+ const editingLine=editor?.mode==='amount'?dish.ingredients.find(line=>line.key===editor.key):undefined;
+ const previewEdit=(line:IngredientPortion,draft:PortionDraft)=>editDishIngredient(dish,{type:'setWeight',key:line.key,grams:portionMass(draft,'g')});
+ const {fontScale}=useWindowDimensions();
+ const columnWidth=foodEntryMetricColumnWidth(fontScale,rows.map(({line,nutrients})=>({grams:line.grams,nutrients})));
  return <View style={{paddingTop:spacing.xs}}>
   <MatteAction kind="text" label={(expanded?'Hide':'Show')+' ingredients, '+rows.length} immediate
    onPress={()=>setExpanded(v=>!v)} style={{minHeight:44,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
-   <Text style={{...textRoles.pageRowLabel,color:colors.ink}}>Ingredients</Text>
-   <View style={{flexDirection:'row',alignItems:'center',gap:spacing.sm}}>
-    <Text style={{fontSize:13,color:colors.muted}}>{rows.length}</Text>
-    {expanded?<ChevronUp size={17} color={colors.muted}/>:<ChevronDown size={17} color={colors.muted}/>}
-   </View>
+   <Text style={{...textRoles.pageRowSubtitle,color:colors.muted}}>Ingredients ({rows.length})</Text>
+   <DisclosureChevron expanded={expanded} size={17} color={colors.muted}/>
   </MatteAction>
-  {expanded?<View style={{paddingLeft:spacing.sm}}>
+  <CollapsibleContent expanded={expanded} style={{paddingLeft:spacing.sm}}>
    {rows.map(({line,nutrients})=><View key={line.key} style={{borderTopColor:colors.line,borderTopWidth:1,paddingVertical:spacing.sm,gap:spacing.xs}}>
     <View style={{minHeight:moreActionTitleHeight,justifyContent:'center',paddingRight:onChange?44:0}}>
      <Text style={{...textRoles.pageRowLabel,color:colors.ink}}>{line.name}</Text>
@@ -86,37 +65,19 @@ export function DishIngredientsPanel({dish,onChange}:{dish:EditableDish;onChange
       {line.profile.basis&&line.profile.basis!==line.basis?' · '+displayNumber(line.nutritionGrams)+' g '+basisLabel[line.profile.basis].toLowerCase():''}
      </Text>
     </View>
-    <NutrientStrip compact singleLine nutrients={nutrients}/>
+    <NutrientStrip compact singleLine nutrients={nutrients} columnWidth={columnWidth}/>
    </View>)}
    {onChange?<MatteAction label="Add Ingredient" kind="text" immediate onPress={openAdd}
     style={{minHeight:44,flexDirection:'row',gap:spacing.sm,alignItems:'center',borderTopWidth:1,borderTopColor:colors.line}}>
     <Plus size={17} color={colors.accent}/><Text style={{color:colors.accent}}>Add Ingredient</Text>
    </MatteAction>:null}
-  </View>:null}
+  </CollapsibleContent>
   {!editor&&!!error&&<Text accessibilityRole="alert" style={{color:colors.danger,fontSize:13}}>{error}</Text>}
-  {editor?.mode==='amount'?<FloatingModal visible={editor.visible} title="Edit Portion" scrollContent
-    onClose={close} onDismissComplete={()=>setEditor(null)}>
-   <ConfirmationActions visible={editor.visible} cancelLabel="Cancel" confirmLabel="Apply"
-    confirmDisabled={!(parsePortion(text)>0)} onCancel={close} onConfirm={()=>{
-      if(editor.key)apply(editDishIngredient(dish,{type:'setWeight',key:editor.key,grams:parsePortion(text)}),true);
-    }}>
-    <TextInput accessibilityLabel="Ingredient weight in grams" keyboardType="decimal-pad" value={text}
-      onChangeText={setText} style={{color:colors.ink,minHeight:44,fontSize:16,paddingHorizontal:spacing.md}}/>
-    {!!error&&<Text accessibilityRole="alert" style={{color:colors.danger}}>{error}</Text>}
-   </ConfirmationActions>
-  </FloatingModal>:null}
-  {editor?.mode==='add'?<FloatingModal visible={editor.visible} title="Add Ingredient" scrollContent
-    onClose={close} onDismissComplete={()=>setEditor(null)}>
-   <ConfirmationActions visible={editor.visible} cancelLabel="Close" confirmLabel="Add" showConfirm={false} onCancel={close} onConfirm={close}>
-    <SearchField value={query} onChangeText={setQuery} placeholder="Find a verified ingredient"/>
-    <ListGroup>{results.map((food,index)=><ListContentRow index={index} key={food.id} label={food.name} onPress={()=>{
-       let seq=1;while(dish.ingredients.some(x=>x.key===food.id+':'+seq))seq++;
-       const line=candidate(food,food.id+':'+seq);
-       apply(line?editDishIngredient(dish,{type:'add',ingredient:line}):null,true);
-      }}><FoodResultContent presentation="choose" food={food} nutrients={makeNutrients(food,measuredToGrams(defaultLogAmount(food),foodMeasureUnit(food),food.gramsPerMl))}/></ListContentRow>)}</ListGroup>
-    {!!query.trim()&&!results.length&&<Text style={{color:colors.muted}}>No ingredient with a verified preparation and weight profile was found.</Text>}
-    {!!error&&<Text accessibilityRole="alert" style={{color:colors.danger}}>{error}</Text>}
-   </ConfirmationActions>
-  </FloatingModal>:null}
+  {editor?.mode==='amount'&&editingLine?<FoodPortionEditor key={editingLine.key} name={editingLine.name}
+    descriptor={basisLabel[editingLine.basis]} visible={editor.visible} initial={newPortion(editingLine.grams)}
+    review={draft=>{const next=previewEdit(editingLine,draft);const line=next?.ingredients.find(x=>x.key===editingLine.key);
+     return {valid:!!line,grams:line?.grams??NaN,unit:'g',nutrients:line?calculateIngredient(line):{}};}}
+    onApply={draft=>apply(previewEdit(editingLine,draft))} onClose={close} onDismissComplete={()=>setEditor(null)}/>:null}
+  {editor?.mode==='add'?<AddIngredientSearch dish={dish} visible={editor.visible} onApply={next=>apply(next)} onClose={close} onDismissComplete={()=>setEditor(null)}/>:null}
  </View>;
 }

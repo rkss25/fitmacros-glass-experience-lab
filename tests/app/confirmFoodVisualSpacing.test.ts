@@ -9,8 +9,8 @@ test('confirmation and discovery use the same shared grouped content row; Total 
  assert.match(card,/<ListContentRow key=\{item.key\} index=\{index\+1\}/);
  assert.match(card,/<FoodEntryContent/);
  assert.doesNotMatch(card,/paddingHorizontal:|paddingTop:spacing.md|item.accessory|Source: \{/);
- const log=read('src/ui/LoggingModal.tsx');
- assert.match(log,/<ListContentRow index=\{index\} label=\{'Review '\+food\.name\}/);
+ const log=read('src/ui/FoodSearchResults.tsx');
+ assert.match(log,/<ListContentRow index=\{index\} label=\{actionLabel\+' '\+food\.name\}/);
  assert.match(read('src/ui/MealSection.tsx'),/<FoodEntryTotal count=\{foods.length\}/);
  const list=read('src/ui/SharedList.tsx');
  assert.match(list,/if\(!onPress\)return <View testID=\{testID\} style=\{\{\.\.\.sharedListRowStyle\(index\)/);
@@ -21,8 +21,8 @@ test('all top-level confirmations expose the same More actions and shared confir
  for(const action of ['portion','favorite','source','remove'])assert.ok(details.includes("{id:'"+action+"'"));
  assert.match(details,/title:'Source'/);
  assert.match(details,/title:favorited\?'Unfavorite':'Favorite'/);
- assert.match(details,/title="Edit Portion" titleAlign="left"/);
- assert.match(details,/<ConfirmationActions visible=\{visible\}/);
+ assert.match(read('src/ui/FoodPortionEditor.tsx'),/title=\{title\} titleAlign="left"/);
+ assert.match(read('src/ui/FoodPortionEditor.tsx'),/<ConfirmationActions visible=\{visible\}/);
  assert.doesNotMatch(details,/showSource|accessory/);
  assert.doesNotMatch(read('src/ui/LoggingModal.tsx'),/accessory:<MatteAction|<Star size=/);
  assert.match(read('src/ui/NativeActionMenu.tsx'),/moreActionTitleHeight=26/);

@@ -1,11 +1,11 @@
 import {showToast} from './ToastMaster';
-import React,{useRef,useState} from 'react';
+import React,{useState} from 'react';
 import {Keyboard,Linking,Platform,Text,View,useWindowDimensions} from 'react-native';
 import {useDemo} from '../data/demo';
 import {useCatalog} from '../data/catalogAccess';
 import {DishIngredientsPanel} from './DishIngredientsPanel';
 import type {EditableDish} from '../domain/dishRecipe';
-import {savedEntryCatalogId} from '../domain/catalogReference';
+import {foodDescriptor,savedEntryCatalogId} from '../domain/catalogReference';
 import {foodNutrientGroups} from '../domain/nutrientGroups';
 import {nutrientDisplayLabel} from '../domain/nutrientLabels';
 import {reviewFood,confirmationNutrients} from '../domain/confirmationDraft';
@@ -14,7 +14,7 @@ import type {Food,FoodCompositionItem,LogEntry,Meal,Nutrients} from '../domain/t
 import {FoodEntryContent,FoodEntryTotal,foodEntryMetricColumnWidth} from './FoodEntryContent';
 import {DatePickerField,SelectDropdown} from './FormDropdowns';
 import {ListGroup,ListValueRow,ManagerSectionHeading,ListEmptyRow,ListContentRow} from './SharedList';
-import {PortionFields} from './PortionFields';
+import {FoodPortionEditor} from './FoodPortionEditor';
 import {MetricGlyph} from './MetricGlyph';
 import {NativeActionMenu,MoreActionLabel} from './NativeActionMenu';
 import {FloatingModal} from './ModalPresentation';
@@ -45,33 +45,6 @@ export function Ingredients({items,depth=0}:{items:FoodCompositionItem[];depth?:
   </View>
   {!!item.items?.length&&<Ingredients items={item.items} depth={depth+1}/>}
  </React.Fragment>)}</>;
-}
-
-/** The only individual editor. Its local draft is isolated from the
- * confirmation until Apply; outside dismissal and Cancel never mutate it. */
-function IndividualPortionEditor({item,visible,onClose,onDismissComplete}:{item:ConfirmationItem;visible:boolean;onClose:()=>void;onDismissComplete:()=>void}){
- const [draft,setDraft]=useState<PortionDraft>(()=>({...item.portion}));
- const completed=useRef(false);
- const review=reviewFood(item.food,draft,item.reference,item.original);
- const close=()=>{if(completed.current)return;completed.current=true;Keyboard.dismiss();onClose();};
- return <FloatingModal visible={visible} title="Edit Portion" titleAlign="left"
-  testID="individual-portion-floating-modal" maxWidth={390} scrollContent
-  onClose={close} onDismissComplete={onDismissComplete}>
-  <ConfirmationActions visible={visible} confirmLabel="Apply"
-   cancelLabel="Cancel" confirmTone="accent" confirmDisabled={!review.valid} onCancel={close}
-   onConfirm={()=>{if(completed.current||!review.valid)return;item.onPortionChange(draft);close();}}
-   confirmTestID="individual-portion-apply">
-   <FoodEntryContent name={item.food.name} grams={review.grams} serving={parsePortion(draft.serving)}
-    measureUnit={review.unit} gramsPerMl={item.food.gramsPerMl} nutrients={review.nutrients}/>
-   <View style={{gap:spacing.xs}}>
-    <PortionFields portion={draft} onChange={setDraft} unit={review.unit} gramsPerMl={item.food.gramsPerMl}
-     amountTestID={item.amountTestID??"individual-portion-amount"} servingTestID="individual-portion-serving"/>
-   </View>
-   <Text style={{...textRoles.pageRowSubtitle,color:review.valid?colors.muted:colors.danger}}>
-    {review.valid?(review.unit==='mL'?'Set the volume per serving and the number of servings consumed.':'Set the weight per serving and the number of servings consumed.'):'Enter a valid portion up to 5000 g equivalent.'}
-   </Text>
-  </ConfirmationActions>
- </FloatingModal>;
 }
 
 /** One first-card owner for every entry point. All portion editing is
@@ -135,7 +108,7 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
      testID={index===0?summaryTestID:undefined}>
      <View style={{gap:spacing.xs}}>
       {group&&<Text accessibilityRole="header" style={{color:colors.muted,fontSize:13}}>{group}</Text>}
-      <FoodEntryContent name={item.food.name} grams={row.grams} serving={parsePortion(item.portion.serving)}
+      <FoodEntryContent name={item.food.name} descriptor={foodDescriptor(item.food,item.original)} grams={row.grams} serving={parsePortion(item.portion.serving)}
        measureUnit={row.unit} gramsPerMl={item.food.gramsPerMl} nutrients={row.nutrients} metricColumnWidth={metricColumnWidth}
        trailingAction={<NativeActionMenu items={[
         {id:'favorite',title:favorited?'Unfavorite':'Favorite',image:favorited?'star.fill':'star',onPress:()=>toggleFavorite(item)},
@@ -168,7 +141,10 @@ export function ConfirmationContent({items,context,children,feedback,summaryTest
   </View>:null}
   {feedback}
   <FoodNutrientSections nutrients={nutrients}/>
-  {editor&&editing?.kind==='portion'&&<IndividualPortionEditor key={editor.key} item={editor} visible={editing.visible}
+  {editor&&editing?.kind==='portion'&&<FoodPortionEditor key={editor.key} name={editor.food.name}
+   descriptor={foodDescriptor(editor.food,editor.original)} initial={editor.portion}
+   gramsPerMl={editor.food.gramsPerMl} visible={editing.visible} amountTestID={editor.amountTestID}
+   review={draft=>reviewFood(editor.food,draft,editor.reference,editor.original)} onApply={editor.onPortionChange}
    onClose={closeEditor} onDismissComplete={finishEditor}/>}
   {editor&&editing?.kind==='source'&&<FloatingModal visible={editing.visible} title="Source" titleAlign="left"
    maxWidth={390} scrollContent testID="food-source-floating-modal" onClose={closeEditor} onDismissComplete={finishEditor}>
